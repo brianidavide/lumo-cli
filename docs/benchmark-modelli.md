@@ -30,3 +30,21 @@ Livello facile (`--level facili`, solo lite, una ripetizione): tutti i compiti a
 ## Limiti
 
 Sui compiti misurabili i modelli lite e max si equivalgono: la differenza osservata è di costo (quota Lite contro Max), tempo e numero di giri. I ruoli di design di swissknife (direzione, giudizio visivo, build) non sono misurati: richiedono che Lumo veda le immagini degli strumenti, che lumo-cli non passa ancora. Due ripetizioni per compito: varianza poco stimata.
+
+## Apertus-15: perché non usa gli strumenti (verifica del 2026-12-12)
+
+Non è un problema di lumo-cli. Con `LUMO_CLI_DEBUG_STREAM=1` (righe SSE e testo decifrato su stderr) si vede che la richiesta porta gli strumenti come per gli altri modelli, e che apertus-15 li sa chiamare: con un prompt breve ("Read the file segreto.txt…", "Usa read_file su segreto.txt") chiama `read_file` e risponde giusto, e nel compito writer ha letto quattro file e scritto il risultato. Sui compiti più lunghi invece scrive cosa farà ("Devo prima leggere il file usando read_file…") e chiude la risposta senza la chiamata, oppure dice di non avere accesso ai file. Un'istruzione esplicita nel prompt di sistema ("call the tool in this same reply, never announce it and stop") non cambia niente: 0 su 4.
+
+Giro di prova solo in chat (testi nel prompt, nessuno strumento, risposta JSON con `--json-schema`), 2 ripetizioni, lumo-lite come riferimento:
+
+| compito | apertus-15 | lumo-lite |
+|---|---|---|
+| editor | 0.60, 0.60 | 1.00 |
+| giudizio | 0, 0 | 1.00 |
+| writer | 0.75, 0.75 | 0.92 |
+
+- editor: trova 3 difetti su 5, e sul numero sbagliato propone un testo che lascia "40" (la fonte dice 45).
+- giudizio: dà per corrette A, B e C (solo C lo è) e attribuisce a D un difetto inesistente.
+- writer: toglie l'opinione dell'autore ("è stato troppo") e "anche a gennaio", cioè proprio le distorsioni che il ruolo writer deve evitare. Anche lumo-lite, in chat, passa a "sono stati troppi", mentre con gli strumenti l'aveva tenuta.
+
+Conclusione: apertus-15 resta fuori da tutti i ruoli. Costo della verifica: circa 20 messaggi Lite.
