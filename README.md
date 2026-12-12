@@ -105,7 +105,7 @@ Sub-agents use Claude Code's format: `<name>.md` files in `./.lumo/agents/` or `
 
 Models: a Lumo model name in `model` (`lumo-lite`, `lumo-max`, ...) is used as is. Claude names go through a table chosen from a benchmark (`docs/benchmark-modelli.md`): `haiku` → `lumo-lite`, `sonnet` → `lumo-lite` with reasoning, `opus` → `lumo-max`; `inherit` uses the session's model. Override it with `agentModels` in `settings.json`, e.g. `{"agentModels": {"opus": {"model": "lumo-max", "reasoning": true}}}`.
 
-Each sub-agent step uses one Lumo message.
+Several delegations in the same reply run in parallel (at most 3 at once; their approvals come one at a time). Each sub-agent step uses one Lumo message.
 
 ## Claude Code plugins
 
