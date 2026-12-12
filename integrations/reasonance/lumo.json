@@ -26,8 +26,8 @@
 	"mcpInject": "argv-mcp-config",
 	"systemInstructions": "argv-append-system-prompt",
 	"media": {
-		"images": "none",
-		"documents": "none"
+		"images": "inline",
+		"documents": "inline"
 	},
 	"models": [
 		{ "id": "default", "label": "Automatico" },

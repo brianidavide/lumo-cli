@@ -13,6 +13,7 @@ import { Agent, PERMISSION_MODES, parseMode, type AgentEvent, type ApprovalReque
 import { memoryFiles, remember } from '../agent/memory.js';
 import { loadSkills, skillDirs, type Skill } from '../agent/skills.js';
 import { HookRunner, readSettings } from '../agent/hooks.js';
+import { attachBlocks, attachMentions } from '../agent/attachments.js';
 import { commandDirs, expandCommand, loadCommands, type SlashCommand } from '../agent/commands.js';
 import { agentDirs, DEFAULT_AGENT_MODELS, loadAgents, routeModel, type AgentDefinition, type AgentModelTable } from '../agent/subagents.js';
 import { discoverPlugins, pluginAgentsDir, pluginHooks, pluginMcpConfig, pluginSkillsDir, type Plugin } from '../agent/plugins.js';
@@ -297,7 +298,9 @@ async function runPrint(opts: Options, prompt: string): Promise<void> {
     let isError = false;
     let finalText = '';
     prompt = (await customCommand(prompt, opts.cwd)) ?? prompt;
-    await agent.run(prompt, (e) => {
+    const attached = await attachMentions(prompt, opts.cwd);
+    for (const note of attached.notes) process.stderr.write(dim(`${note}\n`));
+    await agent.run(attached.text, (e) => {
         if (e.type === 'turn_end') {
             isError = e.isError;
             finalText = e.text;
@@ -305,7 +308,7 @@ async function runPrint(opts: Options, prompt: string): Promise<void> {
         // With --json-schema stdout carries only the JSON answer; progress goes to stderr if verbose.
         if (!opts.jsonSchema) renderer.handle(e);
         else if (e.type === 'error') process.stderr.write(`${red(`✗ ${e.message}`)}\n`);
-    }, ac.signal);
+    }, ac.signal, attached.images.length ? attached.images : undefined);
     if (opts.jsonSchema) process.stdout.write(`${finalText.trim()}\n`);
     await saveTurns(opts.sessionId, opts.cwd, agent.turns);
     process.exitCode = isError ? 1 : 0;
@@ -393,7 +396,7 @@ async function runStreamJson(opts: Options, firstPrompt: string | undefined): Pr
     });
 
     let current: AbortController | undefined;
-    const queue: string[] = [];
+    const queue: { text: string; images: TurnImage[] }[] = [];
     let running = false;
     let stdinClosed = opts.inputFormat !== 'stream-json';
 
@@ -401,9 +404,9 @@ async function runStreamJson(opts: Options, firstPrompt: string | undefined): Pr
         if (running) return;
         running = true;
         while (queue.length) {
-            const prompt = queue.shift()!;
+            const next = queue.shift()!;
             current = new AbortController();
-            await agent.run(prompt, (e: AgentEvent) => emitter.handle(e), current.signal);
+            await agent.run(next.text, (e: AgentEvent) => emitter.handle(e), current.signal, next.images.length ? next.images : undefined);
             current = undefined;
             await saveTurns(opts.sessionId, opts.cwd, agent.turns);
         }
@@ -411,8 +414,9 @@ async function runStreamJson(opts: Options, firstPrompt: string | undefined): Pr
         if (stdinClosed) process.exit(0);
     };
 
-    if (firstPrompt) queue.push(firstPrompt);
+    if (firstPrompt) queue.push(await attachMentions(firstPrompt, opts.cwd));
 
+    let pending: Promise<void> = Promise.resolve();
     if (opts.inputFormat === 'stream-json') {
         const rl = createInterface({ input: process.stdin });
         rl.on('line', (line) => {
@@ -425,18 +429,12 @@ async function runStreamJson(opts: Options, firstPrompt: string | undefined): Pr
                 return;
             }
             if (msg.type === 'user') {
-                const content = msg.message?.content;
-                const text =
-                    typeof content === 'string'
-                        ? content
-                        : Array.isArray(content)
-                          ? content
-                                .filter((b: any) => b?.type === 'text')
-                                .map((b: any) => String(b.text ?? ''))
-                                .join('\n')
-                          : '';
-                queue.push(text);
-                void pump();
+                // Text, images and PDFs (Claude's content blocks); kept in arrival order.
+                const ready = attachBlocks(msg.message?.content);
+                pending = pending.then(async () => {
+                    queue.push(await ready);
+                    void pump();
+                });
             } else if (msg.type === 'control_request') {
                 const sub = msg.request?.subtype;
                 if (sub === 'interrupt') {
@@ -463,7 +461,9 @@ async function runStreamJson(opts: Options, firstPrompt: string | undefined): Pr
         });
         rl.on('close', () => {
             stdinClosed = true;
-            if (!running && queue.length === 0) process.exit(0);
+            void pending.then(() => {
+                if (!running && queue.length === 0) process.exit(0);
+            });
         });
     }
     await pump();
@@ -557,8 +557,10 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
             }
             lastShare = undefined;
         }
-        const full = pendingContext ? `${pendingContext}\n\n${prompt}` : prompt;
-        const images = pendingImages;
+        const attached = await attachMentions(prompt, opts.cwd);
+        for (const note of attached.notes) process.stdout.write(dim(`${note}\n`));
+        const full = pendingContext ? `${pendingContext}\n\n${attached.text}` : attached.text;
+        const images = [...pendingImages, ...attached.images];
         pendingContext = '';
         pendingImages = [];
         await agent.run(
