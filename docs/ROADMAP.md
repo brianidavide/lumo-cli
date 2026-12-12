@@ -15,20 +15,29 @@ What lumo-cli should become: a terminal agent as useful as Claude Code or Codex 
 - [x] Reasonance recipe that passes the add-on contract validator
 - [x] Verified end to end on a real Lumo account (12/12/2026): sign-in, limits, chat, local tools, web search, image generation, stream-json, resume
 
+## v0.2 (12/12/2026), all verified live
+
+- [x] Documents, slide decks, web pages, scripts: Lumo's `create_artifact`, saved as Word/PDF/PowerPoint/HTML (#15)
+- [x] Modes `auto-edit` and `yolo`, Shift+Tab; risky actions always confirmed; confirmation again after web content (#16, #17)
+- [x] `/compact`, `/rewind`, `/fork`, `/sessions`, `/rename`, `/remember` + `LUMO.md`, `/terse`, `/image`, `/usage`, `!cmd` (#18)
+- [x] Lumo's multiple-choice questions as a terminal menu (#19)
+- [x] `--json-schema`, `--aspect`, `--answer-now` (not seen live yet), session titles, resume of dropped streams (#20)
+- [x] Local skills in the Agent Skills format (#21)
+
 ## M1: solid agent
 
 - Each agent round counts as one Lumo message: batch tool calls where possible to save quota
-- Context management: estimate tokens, compact long sessions (summary turn, as the web app does)
+- Context management: estimate tokens and suggest `/compact` before the window fills
 - Better editing: show diffs, approve once per file, undo the last change
 - Interrupting a running tool cleanly; long-running commands in the background
-- Images and files in input (paste a screenshot, attach a PDF)
-- Project instructions file (`LUMO.md`/`AGENTS.md`) loaded into the system prompt
+- Files in input (attach a PDF); images already work with `/image`
+- Also read `AGENTS.md` next to `LUMO.md`
 
 ## M2: on par with the other CLIs
 
 - MCP servers (stdio and HTTP), so Reasonance can inject its own (`mcpInject`)
-- Document creation helpers (DOCX, PDF, PPTX through local converters)
-- Session list and picker, conversation export
+- Spreadsheets (XLSX) from `create_artifact`; conversation export
+- Sync sessions with the Lumo account, so they show in the web app (#22, needs a decision on storing the key password)
 - Keychain storage for the session (macOS Keychain, libsecret, Windows Credential Manager)
 - Prebuilt binaries / npm package, `lumo-cli update`
 
