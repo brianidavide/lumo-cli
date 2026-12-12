@@ -92,6 +92,7 @@ export async function runCompletion(
                 return;
             case 'text': {
                 const text = await decrypt(ev.content, ev.encrypted);
+                if (process.env.LUMO_CLI_DEBUG_STREAM) process.stderr.write(`[lumo-cli] text ${JSON.stringify(text)}\n`);
                 if (text) {
                     result.text += text;
                     onEvent({ type: 'text', text });
@@ -160,6 +161,7 @@ export async function runCompletion(
         let index = 0;
         const feed = async (batch: string[]) => {
             for (const line of batch) {
+                if (process.env.LUMO_CLI_DEBUG_STREAM && line.trim()) process.stderr.write(`[lumo-cli] sse ${line.slice(0, 400)}\n`);
                 for (const ev of events.parseLine(line)) {
                     index++;
                     if (index <= handled) continue;
