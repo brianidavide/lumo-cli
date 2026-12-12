@@ -141,8 +141,13 @@ interface McpContentItem {
     name?: string;
 }
 
-/** MCP tool result → text for Lumo. Images are saved under ./lumo-images and named by path. */
-async function resultText(content: McpContentItem[], cwd: string, structured?: unknown): Promise<string> {
+/** MCP tool result → text for Lumo; images are also saved under ./lumo-images and passed on for Lumo to see. */
+async function resultText(
+    content: McpContentItem[],
+    cwd: string,
+    structured?: unknown,
+    images: { data: string; mimeType: string }[] = []
+): Promise<string> {
     const parts: string[] = [];
     for (const item of content) {
         if (item.type === 'text' && typeof item.text === 'string') parts.push(item.text);
@@ -152,7 +157,8 @@ async function resultText(content: McpContentItem[], cwd: string, structured?: u
             await mkdir(dir, { recursive: true });
             const file = join(dir, `mcp-${new Date().toISOString().replace(/[:.]/g, '-')}.${ext}`);
             await writeFile(file, Buffer.from(item.data, 'base64'));
-            parts.push(`[${item.type} saved to ${file}]`);
+            if (item.type === 'image') images.push({ data: item.data, mimeType: item.mimeType ?? 'image/png' });
+            parts.push(`[${item.type} saved to ${file}${item.type === 'image' ? ', attached for you to look at' : ''}]`);
         } else if (item.type === 'resource' && item.resource) {
             parts.push(item.resource.text ?? `[resource ${item.resource.uri ?? ''}]`);
         } else if (item.type === 'resource_link') {
@@ -218,8 +224,9 @@ export class McpHub {
                                 timeout: CALL_TIMEOUT_MS,
                                 ...(ctx.signal ? { signal: ctx.signal } : {}),
                             });
-                            const text = await resultText((res.content ?? []) as McpContentItem[], ctx.cwd, res.structuredContent);
-                            return { content: truncate(text, 30_000), ...(res.isError ? { isError: true } : {}) };
+                            const images: { data: string; mimeType: string }[] = [];
+                            const text = await resultText((res.content ?? []) as McpContentItem[], ctx.cwd, res.structuredContent, images);
+                            return { content: truncate(text, 30_000), ...(res.isError ? { isError: true } : {}), ...(images.length ? { images } : {}) };
                         } catch (error) {
                             return { content: `MCP error (${name}/${t.name}): ${(error as Error).message}`, isError: true };
                         }

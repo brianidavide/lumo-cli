@@ -63,6 +63,12 @@ export type AgentEvent =
     | { type: 'error'; code: string; message: string }
     | { type: 'turn_end'; text: string; rounds: number; usage?: StreamUsage; isError: boolean };
 
+/** Models that see images in user turns (verified live for lumo-lite; 'auto' is sent as lumo-lite). */
+const VISION_MODEL: ModelChoice = 'lumo-lite';
+export const seesImages = (model: ModelChoice) => model === 'lumo-lite' || model === 'auto';
+const MAX_IMAGES_PER_ROUND = 4;
+export const TOOL_IMAGES_PREFIX = '[Images returned by';
+
 export interface AgentOptions {
     api: LumoApi;
     cwd: string;
@@ -182,7 +188,28 @@ export class Agent {
         this.opts.terse = on;
     }
 
-    private requestTurns(): Turn[] {
+    /**
+     * The model for the next request. Only lumo-lite sees images (verified live: lumo-max says it cannot
+     * see them, or invents their content); a step whose newest turns carry images goes to lumo-lite.
+     */
+    private roundModel(emit?: (e: AgentEvent) => void): ModelChoice {
+        const model = this.opts.model;
+        if (seesImages(model)) return model;
+        let fresh = false;
+        for (let i = this.turns.length - 1; i >= 0; i--) {
+            const t = this.turns[i]!;
+            if (t.images?.length) {
+                fresh = true;
+                break;
+            }
+            if (t.role === 'assistant' && t.content) break;
+        }
+        if (!fresh) return model;
+        emit?.({ type: 'notice', message: `${model} cannot see images: this step uses ${VISION_MODEL}` });
+        return VISION_MODEL;
+    }
+
+    private requestTurns(model: ModelChoice = this.opts.model): Turn[] {
         const parts = [systemPrompt(this.opts.cwd, this.opts.mode)];
         if (this.opts.terse) parts.push('TERSE: answer in as few words as possible. No preamble, no recap, no lists unless asked.');
         if (this.sessionContext) parts.push(this.sessionContext);
@@ -202,6 +229,10 @@ export class Agent {
                     first.content.slice(SUMMARY_PREFIX.length).trim()
             );
             turns = turns.slice(1);
+        }
+        // A model that cannot see images gets a placeholder instead of the bytes.
+        if (!seesImages(model)) {
+            turns = turns.map((t) => (t.images?.length ? { role: t.role, content: `${t.content}\n[${t.images.length} image(s), not visible to this model]` } : t));
         }
         return [{ role: 'system', content: parts.join('\n\n') }, ...turns];
     }
@@ -243,7 +274,7 @@ export class Agent {
     userPrompts(): { index: number; text: string }[] {
         return this.turns
             .map((t, index) => ({ index, t }))
-            .filter(({ t }) => t.role === 'user' && !t.content.startsWith(SUMMARY_PREFIX))
+            .filter(({ t }) => t.role === 'user' && !t.content.startsWith(SUMMARY_PREFIX) && !t.content.startsWith(TOOL_IMAGES_PREFIX) && !t.content.startsWith('<stop-hook-feedback>'))
             .map(({ index, t }) => ({ index, text: t.content }));
     }
 
@@ -327,9 +358,9 @@ export class Agent {
                 emit({ type: 'round_start', round: rounds });
                 const result: CompletionResult = await runCompletion(
                     this.opts.api,
-                    this.requestTurns(),
+                    this.requestTurns(this.roundModel()),
                     {
-                        model: this.opts.model,
+                        model: this.roundModel(emit),
                         reasoning: this.opts.reasoning,
                         serverTools: this.serverTools(),
                         clientTools: this.clientTools(),
@@ -421,6 +452,7 @@ export class Agent {
                     break;
                 }
 
+                const roundImages: { tool: string; data: string }[] = [];
                 for (const call of calls) {
                     const input = safeParseObject(call.arguments);
                     emit({ type: 'tool_use', id: call.id, name: call.name, input, local: true });
@@ -431,6 +463,17 @@ export class Agent {
                         content: JSON.stringify({ id: call.id, name: call.name, arguments: input }),
                     });
                     this.turns.push({ role: 'tool_result', content: outcome.content });
+                    for (const img of outcome.images ?? []) roundImages.push({ tool: call.name, data: img.data });
+                }
+                // Lumo reads images only in user turns (verified live: in a tool turn they are ignored).
+                if (roundImages.length) {
+                    const kept = roundImages.slice(-MAX_IMAGES_PER_ROUND);
+                    const names = [...new Set(kept.map((i) => i.tool))].join(', ');
+                    this.turns.push({
+                        role: 'user',
+                        content: `${TOOL_IMAGES_PREFIX} ${names}${roundImages.length > kept.length ? ` (last ${kept.length} of ${roundImages.length})` : ''}]`,
+                        images: kept.map((i) => ({ id: randomUUID(), data: i.data })),
+                    });
                 }
                 this.turns.push({ role: 'assistant', content: '' });
                 if (this.hookStop) {

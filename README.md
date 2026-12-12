@@ -87,6 +87,10 @@ lumo-cli --mcp-config servers.json                 # or inline JSON; --strict-mc
 
 Tools the server marks read-only run without asking; the others follow the command approval rules. MCP results count as outside content: in `yolo` and `auto-edit` the next actions are confirmed again. Mark a server you trust with `"trusted": true` to skip that. Tool definitions go to Proton outside the encrypted messages, as for every client tool: don't put secrets in them.
 
+## Images
+
+Lumo sees images from `/image`, from `read_file` on an image file, and from tools that return images (such as MCP screenshots). Only `lumo-lite` can see them (verified live: `lumo-max` says it cannot, or makes up their content), so a step that has to look at new images runs on `lumo-lite` with a notice, and the next steps go back to your model.
+
 ## Hooks
 
 Hooks use Claude Code's format, so existing hooks work unchanged: in `~/.config/lumo-cli/settings.json` or `./.lumo/settings.json`, `{"hooks": {"<Event>": [{"matcher": "Edit|Write", "hooks": [{"type": "command", "command": "...", "timeout": 60}]}]}}`.

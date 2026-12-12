@@ -69,8 +69,9 @@ describe('MCP servers as tools', () => {
         expect(await echo!.run({ msg: 'ciao' }, { cwd })).toEqual({ content: 'echo: ciao' });
         expect((await add!.run({ a: 2, b: 40 }, { cwd })).content).toBe('42');
         const img = await pixel!.run({}, { cwd });
-        const path = /saved to (.+\.png)\]/.exec(img.content)?.[1];
+        const path = /saved to (.+\.png)[,\]]/.exec(img.content)?.[1];
         expect(path && existsSync(path)).toBe(true);
+        expect(img.images).toEqual([{ data: expect.any(String), mimeType: 'image/png' }]);
         expect(await fail!.run({}, { cwd })).toEqual({ content: 'nope', isError: true });
     });
 
