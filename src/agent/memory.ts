@@ -1,6 +1,6 @@
 /**
  * Persistent notes Lumo reads at the start of every request, like CLAUDE.md:
- * - project: LUMO.md in the working folder (shareable, versionable)
+ * - project: LUMO.md and AGENTS.md in the working folder (shareable, versionable)
  * - personal: ~/.config/lumo-cli/LUMO.md (applies everywhere)
  * `/remember <note>` appends to the project file.
  */
@@ -17,6 +17,8 @@ export function memoryFiles(cwd: string): { scope: 'personal' | 'project'; path:
     return [
         { scope: 'personal', path: join(configDir(), MEMORY_FILE) },
         { scope: 'project', path: join(cwd, MEMORY_FILE) },
+        // The cross-tool convention (Codex, Cursor, Jules, ...): read it too, never written by /remember.
+        { scope: 'project', path: join(cwd, 'AGENTS.md') },
     ];
 }
 

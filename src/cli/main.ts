@@ -21,11 +21,11 @@ import { loginWithBrowser } from '../auth/fork.js';
 import { clearSession, loadSession, saveSession } from '../auth/session.js';
 import { CLI_VERSION } from '../config.js';
 import { IMAGE_ASPECT_RATIOS, type ClientType, type ImageAspectRatio } from '../lumo/body.js';
-import { fetchLimits, fetchModels } from '../lumo/client.js';
+import { contextWindows, fetchLimits, fetchModels, servedModel } from '../lumo/client.js';
 import { MODELS, type ModelChoice, type TurnImage } from '../lumo/types.js';
 import { fetchUsage, formatUsage } from '../lumo/usage.js';
 import { ndjsonWriter, StreamJsonEmitter } from '../output/stream-json.js';
-import { bold, cyan, dim, red, TextRenderer, yellow } from '../output/text.js';
+import { bold, COMPACT_AUTO, contextShare, cyan, dim, red, TextRenderer, yellow } from '../output/text.js';
 
 const HELP = `lumo-cli ${CLI_VERSION} — unofficial terminal agent for Proton Lumo (uses your Lumo plan, not API credits)
 
@@ -159,7 +159,7 @@ async function cmdStatus(): Promise<void> {
     try {
         const models = await fetchModels(api);
         process.stdout.write(
-            `Models: ${models.map((m) => `${m.id}${m.context_window ? ` (${m.context_window} ctx)` : ''}`).join(', ') || '(none listed)'}\n`
+            `Models: ${models.map((m) => { const w = m.max_context_length ?? m.context_window; return `${m.id}${w ? ` (${Math.round(w / 1024)}k context)` : ''}`; }).join(', ') || '(none listed)'}\n`
         );
     } catch (error) {
         process.stdout.write(red(`Models: ${(error as Error).message}\n`));
@@ -197,6 +197,7 @@ async function makeAgent(opts: Options, approve?: (req: ApprovalRequest) => Prom
 /** One-shot `-p` with text output. */
 async function runPrint(opts: Options, prompt: string): Promise<void> {
     const renderer = new TextRenderer();
+    renderer.contextWindow = (await contextWindows(await LumoApi.fromStoredSession())).get(servedModel(opts.model));
     const tty = process.stdin.isTTY;
     const agent = await makeAgent(opts, tty ? ttyApprover() : undefined, tty ? terminalAskUser(lineReader()) : undefined);
     const ac = new AbortController();
@@ -273,7 +274,8 @@ function ttyApprover(): (req: ApprovalRequest) => Promise<boolean> {
 async function runStreamJson(opts: Options, firstPrompt: string | undefined): Promise<void> {
     const write = ndjsonWriter();
     const agent = await makeAgent(opts);
-    const emitter = new StreamJsonEmitter(write, opts.sessionId);
+    const windows = await contextWindows(await LumoApi.fromStoredSession());
+    const emitter = new StreamJsonEmitter(write, opts.sessionId, windows.get(servedModel(opts.model)));
     emitter.init({
         model: opts.model,
         cwd: opts.cwd,
@@ -411,14 +413,36 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
     let titling: Promise<unknown> = Promise.resolve();
     let pendingContext = '';
     let pendingImages: TurnImage[] = [];
+    const windows = await contextWindows(await LumoApi.fromStoredSession());
+    const syncWindow = () => (renderer.contextWindow = windows.get(servedModel(agent.model)));
+    syncWindow();
+    let lastShare: number | undefined;
     const save = () => saveTurns(opts.sessionId, opts.cwd, agent.turns);
     const turn = async (prompt: string) => {
         current = new AbortController();
+        if (lastShare !== undefined && lastShare >= COMPACT_AUTO) {
+            process.stdout.write(dim(`context ${Math.round(lastShare * 100)}% full: summarizing the conversation first (one message)…\n`));
+            try {
+                await agent.compact('', current.signal);
+                await save();
+            } catch (error) {
+                process.stdout.write(red(`compact failed: ${(error as Error).message}\n`));
+            }
+            lastShare = undefined;
+        }
         const full = pendingContext ? `${pendingContext}\n\n${prompt}` : prompt;
         const images = pendingImages;
         pendingContext = '';
         pendingImages = [];
-        await agent.run(full, (e) => renderer.handle(e), current.signal, images);
+        await agent.run(
+            full,
+            (e) => {
+                if (e.type === 'turn_end') lastShare = contextShare(e.usage, renderer.contextWindow);
+                renderer.handle(e);
+            },
+            current.signal,
+            images
+        );
         current = undefined;
         await save();
         if (opts.titles && !titled && agent.userPrompts().length >= 1) {
@@ -464,6 +488,7 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
                 case 'model':
                     if ((MODELS as readonly string[]).includes(arg)) {
                         agent.setModel(arg as ModelChoice);
+                        syncWindow();
                         process.stdout.write(`model: ${arg}\n`);
                     } else process.stdout.write(`models: ${MODELS.join(', ')} (current: ${agent.model})\n`);
                     break;
@@ -490,6 +515,7 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
                         const before = agent.turns.length;
                         current = new AbortController();
                         const summary = await agent.compact(arg, current.signal);
+                        lastShare = undefined;
                         await save();
                         process.stdout.write(summary ? `${dim(`compacted ${before} turns into a summary:`)}\n${summary}\n` : 'nothing to compact\n');
                     } catch (error) {

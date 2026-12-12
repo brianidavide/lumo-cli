@@ -54,11 +54,11 @@ Interactive commands:
 | --- | --- |
 | `/model lumo-max\|lumo-lite\|auto` | switch model |
 | `/mode ask\|auto-edit\|yolo\|plan` | switch mode (or Shift+Tab) |
-| `/compact [focus]` | Lumo summarizes the conversation so far, to save room (one message) |
+| `/compact [focus]` | Lumo summarizes the conversation so far, to save room (one message). After each reply the context share is shown; above 75% Lumo suggests it, above 90% it happens before your next message |
 | `/rewind [n]` | undo the last n exchanges |
 | `/fork` | continue in a copy of this session; the original is kept |
 | `/sessions`, `/rename <title>` | saved sessions; name this one |
-| `/remember <note>`, `/memory` | notes Lumo reads every time: `./LUMO.md` for the project, `~/.config/lumo-cli/LUMO.md` for you |
+| `/remember <note>`, `/memory` | notes Lumo reads every time: `./LUMO.md` (and `AGENTS.md`) for the project, `~/.config/lumo-cli/LUMO.md` for you |
 | `/terse [on\|off]` | shortest answers |
 | `/image <file>` | attach an image to your next message |
 | `/usage`, `/limits` | tokens used per model; messages left |
