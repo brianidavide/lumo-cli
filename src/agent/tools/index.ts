@@ -1,3 +1,4 @@
+import { createArtifactTool } from './artifact.js';
 import { editFileTool, listDirTool, readFileTool, writeFileTool } from './files.js';
 import { globTool, grepTool } from './search.js';
 import { shellTool } from './shell.js';
@@ -11,6 +12,7 @@ export const ALL_TOOLS: LocalTool[] = [
     globTool,
     grepTool,
     shellTool,
+    createArtifactTool(),
 ];
 
 export function toolByName(name: string): LocalTool | undefined {

@@ -20,10 +20,16 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "openpgp": "^6.1.0"
+    "docx": "^9.16.2",
+    "marked": "^18.4.1",
+    "openpgp": "^6.1.0",
+    "pdfkit": "^0.21.0",
+    "pptxgenjs": "^4.0.1"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
+    "@types/pdfkit": "^0.17.7",
+    "jszip": "^3.10.2",
     "tsx": "^4.19.0",
     "typescript": "^5.7.0",
     "vitest": "^3.0.0"

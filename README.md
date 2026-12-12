@@ -45,7 +45,7 @@ Permission modes:
 
 In an interactive session the commands are `/model lumo-max|lumo-lite|auto`, `/mode ask|auto|plan`, `/limits`, `/clear` and `/exit`.
 
-Images Lumo generates are saved in `./lumo-images/`.
+Images Lumo generates are saved in `./lumo-images/`. Documents, slide decks, web pages and scripts Lumo creates are saved in the working folder: documents as Markdown plus Word (and PDF on request), presentations as PowerPoint. No pandoc or LibreOffice needed.
 
 ## Use from other programs
 

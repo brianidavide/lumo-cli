@@ -33,6 +33,8 @@ function toolLabel(name: string, input: unknown): string {
             return `glob ${String(i.pattern ?? '')}`;
         case 'grep_search':
             return `grep ${String(i.pattern ?? '')}`;
+        case 'create_artifact':
+            return `create ${String(i.type ?? 'document')} "${String(i.title ?? i.id ?? '')}"`;
         default:
             return `${name} ${oneLine(input, 120)}`;
     }
@@ -46,6 +48,7 @@ function summarizeResult(content: string): string[] {
             return (data.results as Record<string, unknown>[]).map((r) => `${String(r.title ?? '')} — ${String(r.url ?? '')}`);
         }
         if (typeof data.info === 'string') return [data.info];
+        if (Array.isArray(data.files)) return [`saved: ${(data.files as string[]).join(', ')}`];
     } catch {
         /* plain text */
     }
