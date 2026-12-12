@@ -13,6 +13,7 @@ import { Agent, PERMISSION_MODES, parseMode, type AgentEvent, type ApprovalReque
 import { memoryFiles, remember } from '../agent/memory.js';
 import { loadSkills, skillDirs, type Skill } from '../agent/skills.js';
 import { HookRunner, readSettings } from '../agent/hooks.js';
+import { commandDirs, expandCommand, loadCommands, type SlashCommand } from '../agent/commands.js';
 import { agentDirs, DEFAULT_AGENT_MODELS, loadAgents, routeModel, type AgentDefinition, type AgentModelTable } from '../agent/subagents.js';
 import { discoverPlugins, pluginAgentsDir, pluginHooks, pluginMcpConfig, pluginSkillsDir, type Plugin } from '../agent/plugins.js';
 import { addPersonalServer, loadMcpConfigs, McpHub, parseMcpConfig, personalMcpFile, removePersonalServer, type McpServerConfig, type McpServerStatus } from '../agent/mcp.js';
@@ -89,6 +90,7 @@ Interactive commands:
   /mcp                MCP servers and their tools
   /agents             sub-agents and the model each one uses
   /plugins            loaded plugins
+  /commands           custom commands (.lumo/commands, plugins); run them as /<name> [args]
   /skills             list local skills       /thinking, /clear, /help, /exit
 `;
 
@@ -123,6 +125,15 @@ let mcpHub: McpHub | undefined;
 let loadedPlugins: Plugin[] = [];
 let loadedSkills: Skill[] = [];
 let loadedAgents: AgentDefinition[] = [];
+let loadedCommands: SlashCommand[] = [];
+
+/** A custom command line (`/name args`) expanded to its prompt, or undefined when it is not one. */
+async function customCommand(line: string, cwd: string): Promise<string | undefined> {
+    const m = /^\/(\S+)\s*([\s\S]*)$/.exec(line.trim());
+    if (!m) return undefined;
+    const cmd = loadedCommands.find((c) => c.name === m[1]) ?? loadedCommands.filter((c) => c.name.split(':').pop() === m[1]).at(0);
+    return cmd ? expandCommand(cmd, m[2]!.trim(), cwd) : undefined;
+}
 
 async function connectMcp(opts: Options, quiet: boolean, extra: Record<string, McpServerConfig> = {}): Promise<McpHub> {
     // --strict-mcp-config: only the configs given on the command line, not the personal file or plugins.
@@ -239,6 +250,10 @@ async function makeAgent(opts: Options, approve?: (req: ApprovalRequest) => Prom
         ...(await loadAgents(agentDirs(opts.cwd))),
         ...(await Promise.all(plugins.map((p) => loadAgents([pluginAgentsDir(p)], p.name)))).flat(),
     ];
+    loadedCommands = [
+        ...(await loadCommands(commandDirs(opts.cwd))),
+        ...(await Promise.all(plugins.map((p) => loadCommands([join(p.root, 'commands')], p.name)))).flat(),
+    ];
     loadedPlugins = plugins;
     loadedSkills = skills;
     loadedAgents = agents;
@@ -281,6 +296,7 @@ async function runPrint(opts: Options, prompt: string): Promise<void> {
     process.once('SIGINT', () => ac.abort());
     let isError = false;
     let finalText = '';
+    prompt = (await customCommand(prompt, opts.cwd)) ?? prompt;
     await agent.run(prompt, (e) => {
         if (e.type === 'turn_end') {
             isError = e.isError;
@@ -754,8 +770,21 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
                     agent.turns = [];
                     process.stdout.write('conversation cleared\n');
                     break;
-                default:
-                    process.stdout.write(`unknown command /${cmd}\n`);
+                case 'commands':
+                    process.stdout.write(
+                        loadedCommands.length
+                            ? `${loadedCommands.map((c) => `${bold(`/${c.name}`)}${c.argumentHint ? ` ${dim(c.argumentHint)}` : ''}\n  ${c.description.slice(0, 160)}`).join('\n')}\n`
+                            : `no custom commands; add <name>.md files to ${commandDirs(opts.cwd).join(' or ')}\n`
+                    );
+                    break;
+                default: {
+                    const expanded = await customCommand(input, opts.cwd);
+                    if (expanded === undefined) {
+                        process.stdout.write(`unknown command /${cmd}\n`);
+                        break;
+                    }
+                    await turn(expanded);
+                }
             }
             continue;
         }

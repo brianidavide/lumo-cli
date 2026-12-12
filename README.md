@@ -107,6 +107,10 @@ Models: a Lumo model name in `model` (`lumo-lite`, `lumo-max`, ...) is used as i
 
 Several delegations in the same reply run in parallel (at most 3 at once; their approvals come one at a time). Each sub-agent step uses one Lumo message.
 
+## Custom commands
+
+Commands use Claude Code's format: `<name>.md` in `./.lumo/commands/` or `~/.config/lumo-cli/commands/` (a subfolder adds a namespace: `git/commit.md` is `/git:commit`), with frontmatter `description`, `argument-hint`, `allowed-tools`. The body becomes the prompt: `$ARGUMENTS` and `$1`…`$9` take the arguments, `@path` puts in a file's content, and `` !`command` `` the output of a shell command (only when `allowed-tools` lists `Bash`). Run one as `/<name> args`, in the REPL or with `-p`; `/commands` lists them.
+
 ## Claude Code plugins
 
 lumo-cli loads Claude Code plugins: their skills (`<plugin>:<skill>`), sub-agents (`<plugin>:<agent>`), hooks (`hooks/hooks.json`, with `CLAUDE_PLUGIN_ROOT`) and MCP servers (`.mcp.json`, tools named `mcp__plugin_<plugin>_<server>__<tool>`, as in Claude Code).
@@ -114,7 +118,7 @@ lumo-cli loads Claude Code plugins: their skills (`<plugin>:<skill>`), sub-agent
 - `--plugin-dir <dir>`: a plugin folder (or a marketplace checkout with the plugin in `plugin/`); repeatable, and it wins over an installed copy.
 - `--claude-plugins`, or `"claudePlugins": true` in `settings.json`: the plugins installed and enabled in Claude Code.
 
-`/plugins` lists them. Plugin commands (`commands/`) are not loaded yet.
+`/plugins` lists them. Their `commands/` are loaded as `/<plugin>:<name>`.
 
 ## More options
 
