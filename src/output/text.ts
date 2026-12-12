@@ -1,0 +1,121 @@
+/** Human-readable terminal rendering of agent events. */
+import type { AgentEvent } from '../agent/agent.js';
+
+const tty = process.stdout.isTTY && !process.env.NO_COLOR;
+const c = (code: string) => (s: string) => (tty ? `\x1b[${code}m${s}\x1b[0m` : s);
+export const dim = c('2');
+export const bold = c('1');
+export const cyan = c('36');
+export const yellow = c('33');
+export const red = c('31');
+export const green = c('32');
+
+function oneLine(v: unknown, max = 160): string {
+    const s = typeof v === 'string' ? v : JSON.stringify(v);
+    const flat = (s ?? '').replace(/\s+/g, ' ').trim();
+    return flat.length > max ? `${flat.slice(0, max - 1)}…` : flat;
+}
+
+function toolLabel(name: string, input: unknown): string {
+    const i = (input ?? {}) as Record<string, unknown>;
+    switch (name) {
+        case 'run_shell_command':
+            return `$ ${oneLine(i.command, 200)}`;
+        case 'read_file':
+            return `read ${String(i.file_path ?? '')}`;
+        case 'write_file':
+            return `write ${String(i.file_path ?? '')}`;
+        case 'edit':
+            return `edit ${String(i.file_path ?? '')}`;
+        case 'list_directory':
+            return `ls ${String(i.path ?? '.')}`;
+        case 'glob':
+            return `glob ${String(i.pattern ?? '')}`;
+        case 'grep_search':
+            return `grep ${String(i.pattern ?? '')}`;
+        default:
+            return `${name} ${oneLine(input, 120)}`;
+    }
+}
+
+export class TextRenderer {
+    private inReasoning = false;
+    private atLineStart = true;
+
+    constructor(
+        private readonly out: NodeJS.WritableStream = process.stdout,
+        private readonly showReasoning = true
+    ) {}
+
+    private w(s: string): void {
+        if (!s) return;
+        this.out.write(s);
+        this.atLineStart = s.endsWith('\n');
+    }
+
+    private newline(): void {
+        if (!this.atLineStart) this.w('\n');
+    }
+
+    handle(ev: AgentEvent): void {
+        switch (ev.type) {
+            case 'queued':
+                this.newline();
+                this.w(dim('… queued, waiting for Lumo\n'));
+                return;
+            case 'reasoning':
+                if (!this.showReasoning) return;
+                if (!this.inReasoning) {
+                    this.newline();
+                    this.w(dim('thinking: '));
+                    this.inReasoning = true;
+                }
+                this.w(dim(ev.text));
+                return;
+            case 'text':
+                if (this.inReasoning) {
+                    this.inReasoning = false;
+                    this.newline();
+                }
+                this.w(ev.text);
+                return;
+            case 'text_end':
+                this.inReasoning = false;
+                this.newline();
+                return;
+            case 'tool_use':
+                this.newline();
+                this.w(`${cyan(ev.local ? '●' : '◆')} ${cyan(toolLabel(ev.name, ev.input))}${ev.local ? '' : dim(' (Lumo)')}\n`);
+                return;
+            case 'tool_result': {
+                const first = ev.content.split('\n').slice(0, 4).join('\n  ');
+                const more = ev.content.split('\n').length > 4 ? dim(' …') : '';
+                this.w(`  ${ev.isError ? red(first) : dim(first)}${more}\n`);
+                return;
+            }
+            case 'image':
+                this.newline();
+                this.w(`${green('🖼')}  image saved: ${ev.path}\n`);
+                return;
+            case 'error':
+                this.newline();
+                this.w(red(`✗ ${ev.message}\n`));
+                return;
+            case 'turn_end': {
+                this.newline();
+                const rl = ev.usage?.remaining_limits;
+                if (rl && (rl.max !== undefined || rl.lite !== undefined)) {
+                    const parts = [
+                        rl.max !== undefined ? `max ${rl.max}` : '',
+                        rl.lite !== undefined ? `lite ${rl.lite}` : '',
+                        rl.images !== undefined ? `images ${rl.images}` : '',
+                    ].filter(Boolean);
+                    this.w(dim(`[remaining: ${parts.join(' · ')}]\n`));
+                }
+                return;
+            }
+            default:
+                return;
+        }
+    }
+}

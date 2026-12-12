@@ -1,0 +1,20 @@
+import { editFileTool, listDirTool, readFileTool, writeFileTool } from './files.js';
+import { globTool, grepTool } from './search.js';
+import { shellTool } from './shell.js';
+import type { LocalTool } from './types.js';
+
+export const ALL_TOOLS: LocalTool[] = [
+    readFileTool,
+    writeFileTool,
+    editFileTool,
+    listDirTool,
+    globTool,
+    grepTool,
+    shellTool,
+];
+
+export function toolByName(name: string): LocalTool | undefined {
+    return ALL_TOOLS.find((t) => t.definition.function.name === name);
+}
+
+export type { LocalTool, ToolContext, ToolResult } from './types.js';

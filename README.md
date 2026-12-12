@@ -1,0 +1,64 @@
+# lumo-cli
+
+An unofficial terminal agent for [Proton Lumo](https://lumo.proton.me), in the style of Claude Code and Codex. It runs on your Lumo plan, the same usage you have in the browser, so you need no API credits. It lets Lumo work on the machine where it is installed: it reads and edits files, searches code, runs commands and installs dependencies. Lumo's own web search and image generation work too.
+
+> **Not affiliated with Proton.** lumo-cli is an independent project. It talks to the same service as the Lumo web app, and it may stop working if Proton changes it.
+
+## How it works
+
+- **Sign-in**: through Proton's session fork, the same method the Lumo desktop app uses. `lumo-cli login` gives you a link. You sign in with your Proton account in any browser, on any device, and 2FA and passkeys work. lumo-cli never sees your password. The session is saved in `~/.config/lumo-cli/session.json` (mode 0600).
+- **Chat**: sent to `POST lumo.proton.me/api/ai/v1/chat/completions`, the endpoint the web app uses, with the same per-request U2L encryption (AES-GCM, with the key sent encrypted to Lumo's public key). Your text never leaves the machine in clear.
+- **Agent**: Lumo calls the functions lumo-cli exposes (`read_file`, `write_file`, `edit`, `list_directory`, `glob`, `grep_search`, `run_shell_command`) as native client tools, the same mechanism the desktop app uses for its connectors. lumo-cli runs them locally and sends the results back.
+
+The notes on the protocol, from Proton's GPL-3.0 sources, are in [docs/protocollo-lumo.md](docs/protocollo-lumo.md).
+
+## Install (from source)
+
+Requires Node.js 22 or later.
+
+```sh
+git clone https://github.com/brianidavide/lumo-cli.git
+cd lumo-cli
+npm install
+npm run build
+npm link        # puts `lumo-cli` on your PATH
+```
+
+## Use
+
+```sh
+lumo-cli login                 # once
+lumo-cli status                # remaining usage and models
+lumo-cli                       # interactive session in the current folder
+lumo-cli -p "explain this repo" --plan     # one prompt, read-only
+lumo-cli -p "add tests for utils.ts" --yolo   # one prompt, acts without asking
+lumo-cli -r <session-id>       # resume a session
+```
+
+Permission modes:
+
+| mode | what Lumo can do |
+| --- | --- |
+| `ask` (default) | reads freely; asks before writing files or running commands |
+| `auto` / `--yolo` | acts without asking |
+| `plan` / `--plan` | read and search only |
+
+In an interactive session the commands are `/model lumo-max|lumo-lite|auto`, `/mode ask|auto|plan`, `/limits`, `/clear` and `/exit`.
+
+Images Lumo generates are saved in `./lumo-images/`.
+
+## Use from other programs
+
+`--input-format stream-json --output-format stream-json` speaks the same NDJSON as Claude Code. Programs that already drive Claude Code can drive lumo-cli the same way. [integrations/reasonance/lumo.json](integrations/reasonance/lumo.json) is the recipe for the Reasonance IDE.
+
+## Development
+
+```sh
+npm run dev -- -p "hello"   # run from source
+npm test                    # unit tests, including Reasonance stream-json compatibility
+npm run check               # type-check
+```
+
+## License
+
+GPL-3.0-only. Parts of the protocol handling are derived from Proton's [WebClients](https://github.com/ProtonMail/WebClients) and from [lumo-tamer](https://github.com/ZeroTricks/lumo-tamer), both GPL-3.0.

@@ -1,0 +1,106 @@
+{
+	"cliId": "lumo-cli__lumo",
+	"displayName": "Lumo",
+	"presentation": {
+		"productName": "Lumo",
+		"menuLabel": "Lumo (lumo-cli)",
+		"initial": "L",
+		"tint": "lilla",
+		"connectedVia": "lumo-cli",
+		"settingsLine": "con il tuo piano Proton che include Lumo (nessun credito API).",
+		"installUrl": "https://github.com/brianidavide/lumo-cli",
+		"connect": [
+			{
+				"code": "lumo-cli login"
+			},
+			", poi accedi con il tuo account Proton nel browser."
+		]
+	},
+	"binary": "lumo-cli",
+	"detect": {
+		"args": ["--version"]
+	},
+	"dialect": "claude-stream-json",
+	"turnDelivery": "stdin-stream-json",
+	"interrupt": "control-line",
+	"mcpInject": "none",
+	"systemInstructions": "argv-append-system-prompt",
+	"media": {
+		"images": "none",
+		"documents": "none"
+	},
+	"models": [
+		{ "id": "default", "label": "Automatico" },
+		{ "id": "lumo-max", "label": "Lumo Max" },
+		{ "id": "lumo-lite", "label": "Lumo Lite" }
+	],
+	"modelSwitch": "control-line",
+	"sessionIdOwner": "host",
+	"launch": {
+		"newSession": [
+			"--input-format",
+			"stream-json",
+			"--output-format",
+			"stream-json",
+			"--yolo",
+			"--session-id",
+			"{sessionId}",
+			{
+				"when": "model",
+				"skipIf": ["", "default"],
+				"args": ["--model", "{model}"]
+			}
+		],
+		"resume": [
+			"--input-format",
+			"stream-json",
+			"--output-format",
+			"stream-json",
+			"--yolo",
+			"--resume",
+			"{sessionId}",
+			{
+				"when": "model",
+				"skipIf": ["", "default"],
+				"args": ["--model", "{model}"]
+			}
+		],
+		"placeholders": ["sessionId", "model"]
+	},
+	"access": {
+		"args": ["auth", "status", "--json"],
+		"reader": "json-flag",
+		"field": "loggedIn",
+		"lostSigns": ["Not signed in", "Session expired", "run `lumo-cli login`"]
+	},
+	"compaction": {
+		"auto": false,
+		"threshold": 0.9
+	},
+	"login": {
+		"methods": [
+			{
+				"id": "account-proton",
+				"label": "Con il tuo account Proton",
+				"kind": "link-wait",
+				"remote": true,
+				"args": ["login", "--no-browser"],
+				"timeoutSeconds": 600,
+				"hint": ["Si apre la pagina di accesso di Proton: entra con il tuo account, anche da un altro dispositivo."]
+			}
+		]
+	},
+	"tools": {
+		"names": {
+			"write_file": { "action": "write-file", "fields": { "path": "file_path" } },
+			"edit": { "action": "edit-file", "fields": { "path": "file_path" } },
+			"read_file": { "action": "read-file", "fields": { "path": "file_path" } },
+			"list_directory": { "action": "list-dir", "fields": { "path": "path" } },
+			"run_shell_command": { "action": "run-command", "fields": { "command": "command" } },
+			"glob": { "action": "find-files", "fields": { "pattern": "pattern" } },
+			"grep_search": { "action": "search-text", "fields": { "pattern": "pattern" } },
+			"web_search": { "action": "web-search", "fields": { "query": "query" } }
+		},
+		"prefixes": []
+	}
+}

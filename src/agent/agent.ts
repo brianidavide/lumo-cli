@@ -1,0 +1,238 @@
+/**
+ * The agent loop: send the conversation to Lumo, run the client tools it asks for on this
+ * machine, feed the results back, and repeat until Lumo answers without tool calls.
+ * Turn bookkeeping mirrors Proton's client (`appendClientToolResults` in lumo-api-client).
+ */
+import { mkdir, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+
+import type { LumoApi } from '../auth/api.js';
+import type { ClientType } from '../lumo/body.js';
+import { runCompletion, type CompletionResult } from '../lumo/client.js';
+import type { ModelChoice, ServerToolName, StreamUsage, Turn } from '../lumo/types.js';
+import { systemPrompt } from './prompt.js';
+import { ALL_TOOLS, toolByName, type ToolResult } from './tools/index.js';
+
+export type PermissionMode = 'ask' | 'auto' | 'plan';
+
+export type AgentEvent =
+    | { type: 'round_start'; round: number }
+    | { type: 'queued' }
+    | { type: 'model'; model: string }
+    | { type: 'text'; text: string }
+    | { type: 'reasoning'; text: string }
+    | { type: 'text_end' }
+    | { type: 'tool_use'; id: string; name: string; input: unknown; local: boolean }
+    | { type: 'tool_result'; id: string; content: string; isError: boolean }
+    | { type: 'image'; id: string; path: string }
+    | { type: 'usage'; usage: StreamUsage }
+    | { type: 'error'; code: string; message: string }
+    | { type: 'turn_end'; text: string; rounds: number; usage?: StreamUsage; isError: boolean };
+
+export interface AgentOptions {
+    api: LumoApi;
+    cwd: string;
+    model: ModelChoice;
+    reasoning: boolean;
+    mode: PermissionMode;
+    webSearch: boolean;
+    images: boolean;
+    clientType: ClientType;
+    /** Extra instructions from the host (`--append-system-prompt`). */
+    appendSystemPrompt?: string;
+    /** Asked before a non-read-only tool runs in `ask` mode. */
+    approve?: (name: string, summary: string, input: Record<string, unknown>) => Promise<boolean>;
+    maxRounds?: number;
+}
+
+export class Agent {
+    turns: Turn[] = [];
+
+    constructor(private opts: AgentOptions) {}
+
+    setModel(model: ModelChoice): void {
+        this.opts.model = model;
+    }
+
+    get model(): ModelChoice {
+        return this.opts.model;
+    }
+
+    get mode(): PermissionMode {
+        return this.opts.mode;
+    }
+
+    setMode(mode: PermissionMode): void {
+        this.opts.mode = mode;
+    }
+
+    private serverTools(): ServerToolName[] {
+        const tools: ServerToolName[] = ['proton_info'];
+        if (this.opts.webSearch) tools.push('web_search', 'web_extract', 'weather', 'stock', 'cryptocurrency');
+        if (this.opts.images) tools.push('generate_image', 'edit_image', 'describe_image');
+        return tools;
+    }
+
+    private clientTools() {
+        const tools = this.opts.mode === 'plan' ? ALL_TOOLS.filter((t) => t.readOnly) : ALL_TOOLS;
+        return tools.map((t) => t.definition);
+    }
+
+    private requestTurns(): Turn[] {
+        const extra = this.opts.appendSystemPrompt ? `\n\n${this.opts.appendSystemPrompt}` : '';
+        return [{ role: 'system', content: systemPrompt(this.opts.cwd, this.opts.mode) + extra }, ...this.turns];
+    }
+
+    private stripTrailingEmptyAssistant(): void {
+        const last = this.turns[this.turns.length - 1];
+        if (last && last.role === 'assistant' && !last.content.trim()) this.turns.pop();
+    }
+
+    async run(prompt: string, emit: (e: AgentEvent) => void, signal?: AbortSignal): Promise<string> {
+        this.turns.push({ role: 'user', content: prompt });
+        const maxRounds = this.opts.maxRounds ?? 60;
+        let finalText = '';
+        let lastUsage: StreamUsage | undefined;
+        let rounds = 0;
+        let isError = false;
+        const pendingImages: Promise<void>[] = [];
+
+        try {
+            for (rounds = 1; rounds <= maxRounds; rounds++) {
+                if (signal?.aborted) break;
+                emit({ type: 'round_start', round: rounds });
+                const result: CompletionResult = await runCompletion(
+                    this.opts.api,
+                    this.requestTurns(),
+                    {
+                        model: this.opts.model,
+                        reasoning: this.opts.reasoning,
+                        serverTools: this.serverTools(),
+                        clientTools: this.clientTools(),
+                        clientType: this.opts.clientType,
+                    },
+                    (ev) => {
+                        switch (ev.type) {
+                            case 'queued':
+                            case 'model':
+                            case 'text':
+                            case 'reasoning':
+                            case 'usage':
+                                emit(ev);
+                                return;
+                            case 'error':
+                                emit(ev);
+                                return;
+                            case 'server_tool_call':
+                                // Announce (no arguments) then dispatch (with arguments): show the dispatch only.
+                                if (ev.arguments !== undefined) {
+                                    emit({ type: 'tool_use', id: ev.id, name: ev.name, input: safeParse(ev.arguments), local: false });
+                                }
+                                return;
+                            case 'server_tool_result':
+                                emit({ type: 'tool_result', id: ev.id, content: ev.content, isError: false });
+                                return;
+                            case 'image':
+                                pendingImages.push(
+                                    this.saveImage(ev.id, ev.data).then(
+                                        (path) => emit({ type: 'image', id: ev.id, path }),
+                                        (err: unknown) => emit({ type: 'error', code: 'image_save', message: String(err) })
+                                    )
+                                );
+                                return;
+                        }
+                    },
+                    signal
+                );
+                await Promise.all(pendingImages.splice(0));
+                if (result.usage) lastUsage = result.usage;
+                emit({ type: 'text_end' });
+
+                if (result.error) {
+                    isError = true;
+                    finalText = result.text || result.error.message;
+                    this.stripTrailingEmptyAssistant();
+                    if (result.text.trim()) this.turns.push({ role: 'assistant', content: result.text });
+                    break;
+                }
+
+                this.stripTrailingEmptyAssistant();
+                if (result.text.trim()) this.turns.push({ role: 'assistant', content: result.text });
+
+                const calls = result.toolCalls.filter((c) => toolByName(c.name));
+                if (calls.length === 0) {
+                    finalText = result.text;
+                    break;
+                }
+
+                for (const call of calls) {
+                    const input = safeParseObject(call.arguments);
+                    emit({ type: 'tool_use', id: call.id, name: call.name, input, local: true });
+                    const outcome = await this.execute(call.name, input, signal);
+                    emit({ type: 'tool_result', id: call.id, content: outcome.content, isError: Boolean(outcome.isError) });
+                    this.turns.push({
+                        role: 'tool_call',
+                        content: JSON.stringify({ id: call.id, name: call.name, arguments: input }),
+                    });
+                    this.turns.push({ role: 'tool_result', content: outcome.content });
+                }
+                this.turns.push({ role: 'assistant', content: '' });
+            }
+            if (rounds > maxRounds) {
+                isError = true;
+                finalText = `Stopped after ${maxRounds} tool rounds.`;
+                emit({ type: 'error', code: 'max_rounds', message: finalText });
+            }
+        } catch (error) {
+            this.stripTrailingEmptyAssistant();
+            isError = true;
+            finalText = error instanceof Error ? error.message : String(error);
+            if (!signal?.aborted) emit({ type: 'error', code: 'exception', message: finalText });
+        }
+        this.stripTrailingEmptyAssistant();
+        emit({ type: 'turn_end', text: finalText, rounds: Math.min(rounds, maxRounds), ...(lastUsage ? { usage: lastUsage } : {}), isError });
+        return finalText;
+    }
+
+    private async execute(name: string, input: Record<string, unknown>, signal?: AbortSignal): Promise<ToolResult> {
+        const tool = toolByName(name);
+        if (!tool) return { content: `Unknown tool ${name}`, isError: true };
+        if (!tool.readOnly) {
+            if (this.opts.mode === 'plan') {
+                return { content: 'Plan mode: this action is not allowed. Propose it in your plan instead.', isError: true };
+            }
+            if (this.opts.mode === 'ask') {
+                const ok = this.opts.approve ? await this.opts.approve(name, tool.describe(input), input) : false;
+                if (!ok) return { content: 'The user denied this action.', isError: true };
+            }
+        }
+        try {
+            return await tool.run(input, { cwd: this.opts.cwd, ...(signal ? { signal } : {}) });
+        } catch (error) {
+            return { content: `Error: ${error instanceof Error ? error.message : String(error)}`, isError: true };
+        }
+    }
+
+    private async saveImage(id: string, base64: string): Promise<string> {
+        const dir = join(this.opts.cwd, 'lumo-images');
+        await mkdir(dir, { recursive: true });
+        const bytes = Buffer.from(base64, 'base64');
+        const ext = bytes.subarray(0, 4).toString('hex') === '89504e47' ? 'png' : bytes[0] === 0xff ? 'jpg' : 'webp';
+        const file = join(dir, `${new Date().toISOString().replace(/[:.]/g, '-')}-${(id || 'image').slice(0, 8)}.${ext}`);
+        await writeFile(file, bytes);
+        return file;
+    }
+}
+
+function safeParse(s: string): unknown {
+    try {
+        return JSON.parse(s);
+    } catch {
+        return s;
+    }
+}
+
+function safeParseObject(s: string): Record<string, unknown> {
+    const v = safeParse(s);
+    return v && typeof v === 'object' && !Array.isArray(v) ? (v as Record<string, unknown>) : {};
+}

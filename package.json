@@ -1,0 +1,31 @@
+{
+  "name": "lumo-cli",
+  "version": "0.1.0",
+  "description": "Unofficial agentic terminal client for Proton Lumo that uses your Lumo subscription",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "bin": {
+    "lumo-cli": "dist/cli/main.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsx src/cli/main.ts",
+    "check": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "openpgp": "^6.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
