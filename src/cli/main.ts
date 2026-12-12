@@ -24,7 +24,7 @@ import { shellTool } from '../agent/tools/shell.js';
 import { ALL_TOOLS } from '../agent/tools/index.js';
 import { ApiError, LumoApi } from '../auth/api.js';
 import { loginWithBrowser } from '../auth/fork.js';
-import { clearSession, loadSession, saveSession } from '../auth/session.js';
+import { clearSession, loadSession, saveSession, sessionStore } from '../auth/session.js';
 import { CLI_VERSION, sessionsDir } from '../config.js';
 import { IMAGE_ASPECT_RATIOS, type ClientType, type ImageAspectRatio } from '../lumo/body.js';
 import { contextWindows, fetchLimits, fetchModels, servedModel } from '../lumo/client.js';
@@ -201,7 +201,7 @@ async function cmdLogin(noBrowser: boolean): Promise<void> {
 async function cmdStatus(): Promise<void> {
     const session = await loadSession();
     if (!session) fail('not signed in. Run `lumo-cli login`.');
-    process.stdout.write(`Session: ${session.uid.slice(0, 8)}… (signed in ${session.createdAt})\n`);
+    process.stdout.write(`Session: ${session.uid.slice(0, 8)}… (signed in ${session.createdAt}) · stored in ${await sessionStore()}\n`);
     const api = await LumoApi.fromStoredSession();
     try {
         process.stdout.write(`Remaining usage: ${JSON.stringify(await fetchLimits(api))}\n`);
