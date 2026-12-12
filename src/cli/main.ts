@@ -7,6 +7,8 @@ import { readFile } from 'node:fs/promises';
 import { extname, join, resolve as resolvePath } from 'node:path';
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
+import { banner, PromptFrame, Spinner, violet, type StatusState } from './screen.js';
+import { homedir } from 'node:os';
 import { parseArgs } from 'node:util';
 
 import { Agent, PERMISSION_MODES, parseMode, TOOL_IMAGES_PREFIX, type AgentEvent, type ApprovalRequest, type PermissionMode } from '../agent/agent.js';
@@ -29,7 +31,7 @@ import { clearSession, loadSession, saveSession, sessionStore } from '../auth/se
 import { CLI_VERSION, sessionsDir } from '../config.js';
 import { IMAGE_ASPECT_RATIOS, type ClientType, type ImageAspectRatio } from '../lumo/body.js';
 import { contextWindows, fetchLimits, fetchModels, servedModel } from '../lumo/client.js';
-import { MODELS, type ModelChoice, type TurnImage } from '../lumo/types.js';
+import { MODELS, type ModelChoice, type StreamUsage, type TurnImage } from '../lumo/types.js';
 import { fetchUsage, formatUsage } from '../lumo/usage.js';
 import { ndjsonWriter, StreamJsonEmitter } from '../output/stream-json.js';
 import { unifiedDiff } from '../output/diff.js';
@@ -608,16 +610,47 @@ function formatMcpStatus(status: McpServerStatus[]): string {
 /** Interactive REPL. */
 async function runInteractive(opts: Options, initialPrompt: string | undefined): Promise<void> {
     const rl = createInterface({ input: process.stdin, output: process.stdout, terminal: true });
-    const ask = (q: string) => new Promise<string>((resolve) => rl.question(q, resolve));
+    // Lines typed before a prompt is shown (at startup, while Lumo works) wait for the next main prompt
+    // instead of being lost. Questions (approvals, ask_user) take only a line typed after they appear.
+    const typedAhead: string[] = [];
+    let waiting: { resolve: (l: string) => void; reject: (e: Error) => void } | undefined;
+    let closed = false;
+    rl.on('line', (l) => {
+        const w = waiting;
+        waiting = undefined;
+        if (w) w.resolve(l);
+        else typedAhead.push(l);
+    });
+    rl.on('close', () => {
+        closed = true;
+        waiting?.reject(new Error('closed'));
+        waiting = undefined;
+    });
+    const readLine = (q: string, fresh: boolean) => {
+        if (closed) return Promise.reject(new Error('closed'));
+        if (!fresh && typedAhead.length) {
+            const l = typedAhead.shift()!;
+            process.stdout.write(`${q}${l}\n`);
+            return Promise.resolve(l);
+        }
+        rl.setPrompt(q);
+        rl.prompt();
+        return new Promise<string>((resolve, reject) => (waiting = { resolve, reject }));
+    };
+    const ask = (q: string) => readLine(q, true);
+    const nextPrompt = (q: string) => readLine(q, false);
     const alwaysAllowed = new Set<string>();
+    const spinner = new Spinner();
 
     const allowedFiles = new Set<string>();
     const agent = await makeAgent(opts, async (req) => {
         // "always" never covers calls that must be confirmed whatever the mode.
         if (!req.reason && alwaysAllowed.has(req.name)) return true;
         if (!req.reason && req.change && allowedFiles.has(req.change.path)) return true;
+        spinner.stop();
         printChange(req);
         const a = (await ask(approvalQuestion(req, !req.reason))).trim().toLowerCase();
+        spinner.start('working');
         if (!req.reason && (a === 'a' || a === 'always')) {
             alwaysAllowed.add(req.name);
             return true;
@@ -629,7 +662,23 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
         return a === 'y' || a === 'yes';
     }, terminalAskUser(ask));
     const renderer = new TextRenderer();
-    const promptText = () => `${dim(agent.mode)} ${cyan('›')} `;
+    let lastUsage: StreamUsage | undefined;
+    let remaining: StatusState['remaining'];
+    const status = (): StatusState => ({
+        model: agent.model,
+        served: servedModel(agent.model),
+        thinking: agent.reasoning,
+        mode: agent.mode,
+        contextShare: contextShare(lastUsage, renderer.contextWindow),
+        contextWindow: renderer.contextWindow,
+        remaining,
+    });
+    const frame = new PromptFrame(rl, status);
+    if (frame.enabled) {
+        renderer.spinner = spinner;
+        renderer.statusLine = true;
+    }
+    const promptText = () => (frame.enabled ? `${violet('›')} ` : `${dim(agent.mode)} ${cyan('›')} `);
 
     // Shift+Tab cycles the permission mode, as in Lumo Code and Claude Code.
     process.stdin.on('keypress', (_s: string, key: { name?: string; shift?: boolean } | undefined) => {
@@ -638,17 +687,29 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
         agent.setMode(PERMISSION_MODES[(i + 1) % PERMISSION_MODES.length]!);
         rl.setPrompt(promptText());
         rl.prompt(true);
+        frame.schedule();
     });
 
     process.stdout.write(
-        `${bold('lumo-cli')} ${dim(CLI_VERSION)} · model ${cyan(agent.model)} · mode ${cyan(agent.mode)} · ${dim(opts.cwd)}\n` +
-            dim('Type /help for commands, Ctrl+C to stop a reply, Ctrl+D to quit.\n')
+        frame.enabled
+            ? `\n${banner({ version: CLI_VERSION, model: agent.model, mode: agent.mode, cwd: opts.cwd, home: homedir() }, process.stdout.columns || 80)}\n`
+            : `${bold('lumo-cli')} ${dim(CLI_VERSION)} · model ${cyan(agent.model)} · mode ${cyan(agent.mode)} · ${dim(opts.cwd)}\n` +
+                  dim('Type /help for commands, Ctrl+C to stop a reply, Ctrl+D to quit.\n')
     );
+    // Quota for the status line, without waiting for it.
+    LumoApi.fromStoredSession()
+        .then((api) => fetchLimits(api))
+        .then((l) => {
+            remaining = l as StatusState['remaining'];
+            frame.schedule();
+        })
+        .catch(() => undefined);
 
     let current: AbortController | undefined;
     rl.on('SIGINT', () => {
         if (current) {
             current.abort();
+            spinner.stop();
             process.stdout.write(dim('\n[stopped]\n'));
         } else {
             rl.close();
@@ -675,6 +736,7 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
                 process.stdout.write(red(`compact failed: ${(error as Error).message}\n`));
             }
             lastShare = undefined;
+            lastUsage = undefined;
         }
         const attached = await attachMentions(prompt, opts.cwd);
         for (const note of attached.notes) process.stdout.write(dim(`${note}\n`));
@@ -682,15 +744,25 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
         const images = [...pendingImages, ...attached.images];
         pendingContext = '';
         pendingImages = [];
-        await agent.run(
-            full,
-            (e) => {
-                if (e.type === 'turn_end') lastShare = contextShare(e.usage, renderer.contextWindow);
-                renderer.handle(e);
-            },
-            current.signal,
-            images
-        );
+        spinner.start();
+        try {
+            await agent.run(
+                full,
+                (e) => {
+                    if (e.type === 'turn_end') {
+                        lastShare = contextShare(e.usage, renderer.contextWindow);
+                        if (e.usage) lastUsage = e.usage;
+                        if (e.usage?.remaining_limits) remaining = { ...remaining, ...e.usage.remaining_limits };
+                        spinner.stop();
+                    }
+                    renderer.handle(e);
+                },
+                current.signal,
+                images
+            );
+        } finally {
+            spinner.stop();
+        }
         current = undefined;
         await save();
         if (opts.titles && !titled && agent.userPrompts().length >= 1) {
@@ -708,8 +780,13 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
     repl: for (;;) {
         let line: string;
         try {
-            line = await ask(promptText());
+            process.stdout.write(frame.top());
+            const asked = nextPrompt(promptText());
+            frame.show();
+            line = await asked;
+            frame.hide();
         } catch {
+            frame.hide();
             break;
         }
         const input = line.trim();
@@ -747,8 +824,9 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
                     } else process.stdout.write(`modes: ${PERMISSION_MODES.join(', ')} (current: ${agent.mode}; Shift+Tab cycles)\n`);
                     break;
                 case 'thinking':
-                    opts.thinking = !opts.thinking;
-                    process.stdout.write(`thinking: ${opts.thinking ? 'on' : 'off'} (applies to new sessions; restart to change)\n`);
+                    opts.thinking = !agent.reasoning;
+                    agent.setReasoning(opts.thinking);
+                    process.stdout.write(`thinking: ${opts.thinking ? 'on' : 'off'}\n`);
                     break;
                 case 'limits':
                     try {
@@ -764,6 +842,7 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
                         current = new AbortController();
                         const summary = await agent.compact(arg, current.signal);
                         lastShare = undefined;
+                        lastUsage = undefined;
                         await save();
                         process.stdout.write(summary ? `${dim(`compacted ${before} turns into a summary:`)}\n${summary}\n` : 'nothing to compact\n');
                     } catch (error) {
@@ -889,6 +968,8 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
                     break;
                 case 'clear':
                     agent.turns = [];
+                    lastShare = undefined;
+                    lastUsage = undefined;
                     process.stdout.write('conversation cleared\n');
                     break;
                 case 'commands':

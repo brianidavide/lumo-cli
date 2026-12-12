@@ -169,6 +169,14 @@ export class Agent {
         return this.opts.model;
     }
 
+    get reasoning(): boolean {
+        return this.opts.reasoning;
+    }
+
+    setReasoning(on: boolean): void {
+        this.opts.reasoning = on;
+    }
+
     get mode(): PermissionMode {
         return this.opts.mode;
     }

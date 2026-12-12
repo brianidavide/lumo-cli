@@ -43,6 +43,8 @@ lumo-cli -p "add tests for utils.ts" --yolo   # one prompt, acts without asking
 lumo-cli -r <session-id>       # resume a session
 ```
 
+In a terminal the session opens with a banner, and a status line stays under the prompt while you type: the model (and the one that answers, with `auto`), thinking on or off, the permission mode, a bar with the share of the context in use, and the remaining Max and Lite messages. While Lumo works, a spinner shows what is running and for how long. Lines you type before the prompt appears are kept for the next prompt. `LUMO_CLI_PLAIN=1` or `NO_COLOR` give the plain look; `-p` and stream-json are unchanged. `/thinking` now switches reasoning on or off in the running session.
+
 Permission modes:
 
 | mode | what Lumo can do |

@@ -1,6 +1,7 @@
 /** Human-readable terminal rendering of agent events. */
 import type { AgentEvent } from '../agent/agent.js';
 import type { StreamUsage } from '../lumo/types.js';
+import type { Spinner } from '../cli/screen.js';
 
 const tty = process.stdout.isTTY && !process.env.NO_COLOR;
 const c = (code: string) => (s: string) => (tty ? `\x1b[${code}m${s}\x1b[0m` : s);
@@ -90,6 +91,10 @@ export class TextRenderer {
     /** Context window of the current model, for the "context N%" readout. */
     contextWindow: number | undefined;
 
+    /** Set by the interactive session: a working indicator, and whether the status line shows quota and context. */
+    spinner: Spinner | undefined;
+    statusLine = false;
+
     constructor(
         private readonly out: NodeJS.WritableStream = process.stdout,
         private readonly showReasoning = true
@@ -97,8 +102,10 @@ export class TextRenderer {
 
     private w(s: string): void {
         if (!s) return;
+        this.spinner?.clear();
         this.out.write(s);
         this.atLineStart = s.endsWith('\n');
+        if (this.spinner) this.spinner.idle = this.atLineStart;
     }
 
     private newline(): void {
@@ -140,6 +147,7 @@ export class TextRenderer {
                     return;
                 }
                 this.w(`${cyan(ev.local ? '●' : '◆')} ${cyan(toolLabel(ev.name, ev.input))}${ev.local ? '' : dim(' (Lumo)')}\n`);
+                this.spinner?.set(oneLine(toolLabel(ev.name, ev.input), 60));
                 return;
             case 'tool_result': {
                 if (this.quiet.has(ev.id) && !ev.isError) return;
@@ -147,6 +155,7 @@ export class TextRenderer {
                 const shown = lines.slice(0, 4).map((l) => (l.length > 160 ? `${l.slice(0, 159)}…` : l));
                 const more = lines.length > 4 ? dim(` … (+${lines.length - 4} lines)`) : '';
                 this.w(`  ${ev.isError ? red(shown.join('\n  ')) : dim(shown.join('\n  '))}${more}\n`);
+                this.spinner?.set('thinking');
                 return;
             }
             case 'image':
@@ -189,7 +198,7 @@ export class TextRenderer {
                     rl?.images !== undefined ? `images ${rl.images}` : '',
                 ].filter(Boolean);
                 const ctxText = ctx !== undefined ? `context ${Math.round(ctx * 100)}%` : '';
-                if (parts.length || ctxText) {
+                if (!this.statusLine && (parts.length || ctxText)) {
                     this.w(dim(`[${[parts.length ? `remaining: ${parts.join(' · ')}` : '', ctxText].filter(Boolean).join(' · ')}]\n`));
                 }
                 if (ctx !== undefined && ctx >= COMPACT_SUGGEST) {
