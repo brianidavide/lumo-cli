@@ -7,7 +7,7 @@ import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
 import { parseArgs } from 'node:util';
 
-import { Agent, type AgentEvent, type PermissionMode } from '../agent/agent.js';
+import { Agent, PERMISSION_MODES, parseMode, type AgentEvent, type ApprovalRequest, type PermissionMode } from '../agent/agent.js';
 import { loadTurns, saveTurns } from '../agent/sessions.js';
 import { ALL_TOOLS } from '../agent/tools/index.js';
 import { ApiError, LumoApi } from '../auth/api.js';
@@ -33,8 +33,9 @@ Usage:
 Options:
   -m, --model <name>        ${MODELS.join(' | ')} (default: lumo-max)
       --thinking            Enable reasoning (thinking) mode
-      --mode <mode>         ask (default) | auto | plan
-      --yolo                Same as --mode auto: run actions without asking
+      --mode <mode>         ask (default) | auto-edit | yolo | plan
+      --auto-edit           Same as --mode auto-edit: edit files without asking, ask before commands
+      --yolo                Same as --mode yolo: run actions without asking
       --plan                Same as --mode plan: read-only
       --no-web              Disable Lumo's web search tools
       --no-images           Disable Lumo's image generation tools
@@ -47,7 +48,7 @@ Options:
   -v, --version             Print version
   -h, --help                Show this help
 
-Interactive commands: /model <name>, /mode <ask|auto|plan>, /thinking, /limits, /clear, /help, /exit
+Interactive commands: /model <name>, /mode <ask|auto-edit|yolo|plan> (Shift+Tab cycles), /thinking, /limits, /clear, /help, /exit
 `;
 
 interface Options {
@@ -121,7 +122,7 @@ async function cmdStatus(): Promise<void> {
     }
 }
 
-async function makeAgent(opts: Options, approve?: (name: string, summary: string) => Promise<boolean>): Promise<Agent> {
+async function makeAgent(opts: Options, approve?: (req: ApprovalRequest) => Promise<boolean>): Promise<Agent> {
     const api = await LumoApi.fromStoredSession();
     const agent = new Agent({
         api,
@@ -133,7 +134,7 @@ async function makeAgent(opts: Options, approve?: (name: string, summary: string
         images: opts.images,
         clientType: opts.clientType,
         ...(opts.appendSystemPrompt ? { appendSystemPrompt: opts.appendSystemPrompt } : {}),
-        ...(approve ? { approve: (n, s) => approve(n, s) } : {}),
+        ...(approve ? { approve } : {}),
     });
     if (opts.resume) {
         const turns = await loadTurns(opts.sessionId);
@@ -146,7 +147,7 @@ async function makeAgent(opts: Options, approve?: (name: string, summary: string
 /** One-shot `-p` with text output. */
 async function runPrint(opts: Options, prompt: string): Promise<void> {
     const renderer = new TextRenderer();
-    const agent = await makeAgent(opts, opts.mode === 'ask' && process.stdin.isTTY ? ttyApprover() : undefined);
+    const agent = await makeAgent(opts, process.stdin.isTTY ? ttyApprover() : undefined);
     const ac = new AbortController();
     process.once('SIGINT', () => ac.abort());
     let isError = false;
@@ -158,11 +159,16 @@ async function runPrint(opts: Options, prompt: string): Promise<void> {
     process.exitCode = isError ? 1 : 0;
 }
 
-function ttyApprover(): (name: string, summary: string) => Promise<boolean> {
-    return (_name, summary) =>
+function approvalQuestion(req: ApprovalRequest, always: boolean): string {
+    const why = req.reason ? ` ${red(`(${req.reason})`)}` : '';
+    return `${yellow('?')} Allow ${bold(req.summary)}${why} ? ${always ? `[y]es / [n]o / [a]lways for ${req.name}` : '[y/N]'}: `;
+}
+
+function ttyApprover(): (req: ApprovalRequest) => Promise<boolean> {
+    return (req) =>
         new Promise((resolve) => {
             const rl = createInterface({ input: process.stdin, output: process.stdout });
-            rl.question(`${yellow('?')} Allow ${bold(summary)} ? [y/N] `, (a) => {
+            rl.question(approvalQuestion(req, false), (a) => {
                 rl.close();
                 resolve(/^y(es)?$/i.test(a.trim()));
             });
@@ -178,7 +184,7 @@ async function runStreamJson(opts: Options, firstPrompt: string | undefined): Pr
         model: opts.model,
         cwd: opts.cwd,
         tools: ALL_TOOLS.map((t) => t.definition.function.name),
-        permissionMode: opts.mode === 'auto' ? 'bypassPermissions' : opts.mode === 'plan' ? 'plan' : 'default',
+        permissionMode: opts.mode === 'yolo' ? 'bypassPermissions' : opts.mode === 'auto-edit' ? 'acceptEdits' : opts.mode === 'plan' ? 'plan' : 'default',
     });
 
     let current: AbortController | undefined;
@@ -264,16 +270,27 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
     const ask = (q: string) => new Promise<string>((resolve) => rl.question(q, resolve));
     const alwaysAllowed = new Set<string>();
 
-    const agent = await makeAgent(opts, async (name, summary) => {
-        if (alwaysAllowed.has(name)) return true;
-        const a = (await ask(`${yellow('?')} Allow ${bold(summary)} ? [y]es / [n]o / [a]lways for ${name}: `)).trim().toLowerCase();
-        if (a === 'a' || a === 'always') {
-            alwaysAllowed.add(name);
+    const agent = await makeAgent(opts, async (req) => {
+        // "always" never covers calls that must be confirmed whatever the mode.
+        if (!req.reason && alwaysAllowed.has(req.name)) return true;
+        const a = (await ask(approvalQuestion(req, !req.reason))).trim().toLowerCase();
+        if (!req.reason && (a === 'a' || a === 'always')) {
+            alwaysAllowed.add(req.name);
             return true;
         }
         return a === 'y' || a === 'yes';
     });
     const renderer = new TextRenderer();
+    const promptText = () => `${dim(agent.mode)} ${cyan('›')} `;
+
+    // Shift+Tab cycles the permission mode, as in Lumo Code and Claude Code.
+    process.stdin.on('keypress', (_s: string, key: { name?: string; shift?: boolean } | undefined) => {
+        if (key?.name !== 'tab' || !key.shift) return;
+        const i = PERMISSION_MODES.indexOf(agent.mode);
+        agent.setMode(PERMISSION_MODES[(i + 1) % PERMISSION_MODES.length]!);
+        rl.setPrompt(promptText());
+        rl.prompt(true);
+    });
 
     process.stdout.write(
         `${bold('lumo-cli')} ${dim(CLI_VERSION)} · model ${cyan(agent.model)} · mode ${cyan(agent.mode)} · ${dim(opts.cwd)}\n` +
@@ -302,7 +319,7 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
     for (;;) {
         let line: string;
         try {
-            line = await ask(`${cyan('›')} `);
+            line = await ask(promptText());
         } catch {
             break;
         }
@@ -326,10 +343,10 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
                     } else process.stdout.write(`models: ${MODELS.join(', ')} (current: ${agent.model})\n`);
                     break;
                 case 'mode':
-                    if (arg === 'ask' || arg === 'auto' || arg === 'plan') {
-                        agent.setMode(arg);
-                        process.stdout.write(`mode: ${arg}\n`);
-                    } else process.stdout.write(`modes: ask, auto, plan (current: ${agent.mode})\n`);
+                    if (parseMode(arg)) {
+                        agent.setMode(parseMode(arg)!);
+                        process.stdout.write(`mode: ${agent.mode}\n`);
+                    } else process.stdout.write(`modes: ${PERMISSION_MODES.join(', ')} (current: ${agent.mode}; Shift+Tab cycles)\n`);
                     break;
                 case 'thinking':
                     opts.thinking = !opts.thinking;
@@ -364,6 +381,7 @@ async function main(): Promise<void> {
             model: { type: 'string', short: 'm' },
             thinking: { type: 'boolean' },
             mode: { type: 'string' },
+            'auto-edit': { type: 'boolean' },
             yolo: { type: 'boolean' },
             plan: { type: 'boolean' },
             'no-web': { type: 'boolean' },
@@ -415,10 +433,12 @@ async function main(): Promise<void> {
     if (!(MODELS as readonly string[]).includes(model)) fail(`unknown model "${model}" (${MODELS.join(', ')})`);
     let mode: PermissionMode = 'ask';
     if (values.mode) {
-        if (!['ask', 'auto', 'plan'].includes(values.mode)) fail(`unknown mode "${values.mode}"`);
-        mode = values.mode as PermissionMode;
+        const m = parseMode(values.mode);
+        if (!m) fail(`unknown mode "${values.mode}" (${PERMISSION_MODES.join(', ')})`);
+        mode = m;
     }
-    if (values.yolo) mode = 'auto';
+    if (values['auto-edit']) mode = 'auto-edit';
+    if (values.yolo) mode = 'yolo';
     if (values.plan) mode = 'plan';
     const outputFormat = (values['output-format'] ?? 'text') as Options['outputFormat'];
     const inputFormat = (values['input-format'] ?? 'text') as Options['inputFormat'];

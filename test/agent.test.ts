@@ -59,7 +59,7 @@ describe('Agent loop', () => {
             cwd: work,
             model: 'lumo-max',
             reasoning: false,
-            mode: 'auto',
+            mode: 'yolo',
             webSearch: true,
             images: false,
             clientType: 'frontend',
@@ -133,7 +133,7 @@ describe('Agent loop', () => {
             webSearch: false,
             images: false,
             clientType: 'frontend',
-            approve: async (_n, summary) => {
+            approve: async ({ summary }) => {
                 asked.push(summary);
                 return false;
             },
@@ -151,7 +151,7 @@ describe('Agent loop', () => {
             cwd: tmpdir(),
             model: 'lumo-max',
             reasoning: false,
-            mode: 'auto',
+            mode: 'yolo',
             webSearch: false,
             images: false,
             clientType: 'frontend',

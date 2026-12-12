@@ -1,0 +1,72 @@
+/**
+ * Safety checks that apply whatever the permission mode (like Lumo Code's "commands that are
+ * always checked"). They read the call, they are not a sandbox: a determined command can get
+ * around any pattern list. Their job is to stop the obvious damage and prompt-injection exfiltration.
+ */
+import { homedir, tmpdir } from 'node:os';
+import { isAbsolute, relative, resolve } from 'node:path';
+
+interface Rule {
+    re: RegExp;
+    reason: string;
+}
+
+const COMMAND_RULES: Rule[] = [
+    { re: /\bsudo\b|\bdoas\b|\bsu\s+-?\s*\w*\s*-c\b/, reason: 'runs with administrator rights' },
+    { re: /\brm\s+(-[a-zA-Z]*\s+)*-[a-zA-Z]*[rR][a-zA-Z]*\s+.*(\s|^)(\/|~|\$HOME|\/\*|\.\.)(\s|\/?$|\/\*)/, reason: 'deletes outside the project' },
+    { re: /\brm\s+-[a-zA-Z]*[rR][a-zA-Z]*f?\s+(\/|~)\S*/, reason: 'deletes an absolute or home path' },
+    { re: /\b(curl|wget)\b[^|;&]*\|\s*(sudo\s+)?(ba|z|da|k)?sh\b/, reason: 'downloads and runs a script' },
+    { re: /\b(curl|wget|http|httpie)\b.*(\s-d\b|\s--data\b|\s-F\b|\s--form\b|\s-T\b|\s--upload-file\b|\s--post-(data|file)\b|\s-X\s*(POST|PUT|PATCH))/i, reason: 'sends data to the network' },
+    { re: /\b(nc|ncat|netcat|socat|telnet)\b/, reason: 'opens a raw network connection' },
+    { re: /\b(scp|sftp|rsync)\b.*\S+@?\S+:/, reason: 'copies files to another machine' },
+    { re: /\bgit\s+push\b/, reason: 'publishes to a remote repository' },
+    { re: /\bgit\s+(reset\s+--hard|clean\s+-[a-zA-Z]*f|checkout\s+--\s+\.)/, reason: 'discards uncommitted work' },
+    { re: /\b(npm|pnpm|yarn)\s+publish\b|\bcargo\s+publish\b|\btwine\s+upload\b/, reason: 'publishes a package' },
+    { re: /\b(mkfs(\.\w+)?|fdisk|parted|wipefs)\b|\bdd\b.*\bof=\/dev\//, reason: 'writes to a disk device' },
+    { re: /\b(shutdown|reboot|poweroff|halt)\b|\bsystemctl\s+(stop|disable|mask|poweroff|reboot)\b/, reason: 'changes the system state' },
+    { re: /\bchmod\s+(-R\s+)?[0-7]*7[0-7]*7\b.*\s\/|\bchown\s+-R\b.*\s\//, reason: 'changes permissions system-wide' },
+    { re: /(\.ssh\/|id_rsa|id_ed25519|\.aws\/credentials|\.gnupg|\.netrc|\.npmrc|\.pypirc|\.docker\/config\.json|\.kube\/config|lumo-cli\/session\.json)/, reason: 'touches credentials' },
+    { re: /\b(printenv|env)\b\s*($|[|>;&])|\bset\b\s*\|/, reason: 'dumps environment variables (may contain secrets)' },
+    { re: /\bcrontab\s+(-r|-e|\S+)|\/etc\/(cron|systemd|sudoers|passwd|shadow)/, reason: 'changes system configuration' },
+    { re: /:\(\)\s*\{\s*:\s*\|\s*:\s*&\s*\}\s*;\s*:/, reason: 'fork bomb' },
+];
+
+const SECRET_FILE = /(^|\/)(\.env(\.[\w.-]+)?|id_rsa|id_ed25519|id_ecdsa|credentials(\.json)?|\.netrc|\.npmrc|\.pypirc|secrets?\.(json|ya?ml|toml)|.*\.pem|.*\.key)$|\/\.ssh\/|\/\.aws\/|\/\.gnupg\/|lumo-cli\/session\.json$/;
+
+/** Reason the shell command is risky, or undefined. */
+export function riskyCommand(command: string): string | undefined {
+    for (const rule of COMMAND_RULES) if (rule.re.test(command)) return rule.reason;
+    return undefined;
+}
+
+function inside(base: string, p: string): boolean {
+    const rel = relative(base, p);
+    return rel === '' || (!rel.startsWith('..') && !isAbsolute(rel));
+}
+
+export function isOutsideProject(cwd: string, path: string): boolean {
+    const abs = isAbsolute(path) ? path : resolve(cwd, path);
+    return !inside(cwd, abs) && !inside(tmpdir(), abs) && !inside('/tmp', abs);
+}
+
+/** Reason a tool call must be confirmed whatever the mode, or undefined. */
+export function riskyCall(name: string, input: Record<string, unknown>, cwd: string): string | undefined {
+    const path = typeof input.file_path === 'string' ? input.file_path : typeof input.path === 'string' ? input.path : undefined;
+    switch (name) {
+        case 'run_shell_command':
+            return typeof input.command === 'string' ? riskyCommand(input.command) : undefined;
+        case 'read_file':
+            if (path && SECRET_FILE.test(resolve(cwd, path.replace(/^~(?=\/)/, homedir())))) return 'reads a file that may hold secrets';
+            return undefined;
+        case 'write_file':
+        case 'edit':
+            if (path && isOutsideProject(cwd, path.replace(/^~(?=\/)/, homedir()))) return 'changes a file outside the project';
+            if (path && SECRET_FILE.test(resolve(cwd, path))) return 'changes a file that may hold secrets';
+            return undefined;
+        default:
+            return undefined;
+    }
+}
+
+/** Server tools whose results come from the open web (untrusted text). */
+export const EXTERNAL_SERVER_TOOLS = new Set(['web_search', 'web_extract']);
