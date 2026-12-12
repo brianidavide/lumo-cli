@@ -89,7 +89,9 @@ Tools the server marks read-only run without asking; the others follow the comma
 
 ## Images
 
-Lumo sees images from `/image`, from `read_file` on an image file, and from tools that return images (such as MCP screenshots). Only `lumo-lite` can see them (verified live: `lumo-max` says it cannot, or makes up their content), so a step that has to look at new images runs on `lumo-lite` with a notice, and the next steps go back to your model.
+`@path` in a prompt attaches a file (quote paths with spaces: `@"my file.txt"`): text files go into the message, PDFs as their extracted text, images as images; `read_file` also reads PDFs. In stream-json input, `image` and `document` (PDF) content blocks are accepted, as Claude Code does.
+
+Lumo sees images from `/image`, from `@image.png`, from `read_file` on an image file, and from tools that return images (such as MCP screenshots). Only `lumo-lite` can see them (verified live: `lumo-max` says it cannot, or makes up their content), so a step that has to look at new images runs on `lumo-lite` with a notice, and the next steps go back to your model.
 
 ## Hooks
 

@@ -1,6 +1,7 @@
 import { mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { dirname, isAbsolute, relative, resolve, extname } from 'node:path';
 
+import { pdfText } from '../attachments.js';
 import { num, str, truncate, type LocalTool, type ToolContext } from './types.js';
 
 export function resolvePath(ctx: ToolContext, p: string): string {
@@ -23,7 +24,7 @@ export const readFileTool: LocalTool = {
             name: 'read_file',
             description:
                 'Read a file from the local machine. Text files come back as numbered lines (use offset/limit for large ' +
-                'files); images (png, jpg, gif, webp) are shown to you so you can look at them.',
+                'files); PDFs as their extracted text; images (png, jpg, gif, webp) are shown to you so you can look at them.',
             parameters: {
                 type: 'object',
                 properties: {
@@ -44,7 +45,7 @@ export const readFileTool: LocalTool = {
             if (bytes.length > MAX_IMAGE_BYTES) return { content: `${file} is an image of ${bytes.length} bytes: too large to show (max ${MAX_IMAGE_BYTES}).`, isError: true };
             return { content: `[image ${file}, ${bytes.length} bytes: attached for you to look at]`, images: [{ data: bytes.toString('base64'), mimeType: mime }] };
         }
-        const text = await readFile(file, 'utf8');
+        const text = extname(file).toLowerCase() === '.pdf' ? (await pdfText(await readFile(file))).text : await readFile(file, 'utf8');
         const lines = text.split('\n');
         const offset = Math.max(1, num(args, 'offset') ?? 1);
         const limit = num(args, 'limit') ?? 2000;
