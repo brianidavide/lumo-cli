@@ -3,6 +3,7 @@
  * machine, feed the results back, and repeat until Lumo answers without tool calls.
  * Turn bookkeeping mirrors Proton's client (`appendClientToolResults` in lumo-api-client).
  */
+import { randomUUID } from 'node:crypto';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
@@ -13,6 +14,7 @@ import type { ModelChoice, ServerToolName, StreamUsage, Turn, TurnImage } from '
 import { EXTERNAL_SERVER_TOOLS, isOutsideProject, riskyCall } from './guard.js';
 import { claudeToolName, type HookOutcome, type HookRunner } from './hooks.js';
 import { memoryPrompt } from './memory.js';
+import { DELEGATE_TOOL_NAME, delegateToolDefinition, routeModel, type AgentDefinition, type AgentModelTable } from './subagents.js';
 import { skillCatalogue, skillTools, type Skill } from './skills.js';
 import { ASK_USER_TOOL_NAME, askUserToolDefinition, formatAnswers, parseQuestions, type AskUser } from './tools/ask-user.js';
 import { systemPrompt } from './prompt.js';
@@ -57,6 +59,7 @@ export type AgentEvent =
     | { type: 'image'; id: string; path: string }
     | { type: 'usage'; usage: StreamUsage }
     | { type: 'notice'; message: string }
+    | { type: 'subagent'; name: string; event: AgentEvent }
     | { type: 'error'; code: string; message: string }
     | { type: 'turn_end'; text: string; rounds: number; usage?: StreamUsage; isError: boolean };
 
@@ -86,6 +89,13 @@ export interface AgentOptions {
     extraTools?: LocalTool[];
     /** Hooks in Claude Code's format. */
     hooks?: HookRunner;
+    /** Sub-agent roles; with at least one, Lumo gets the `delegate` tool. */
+    agents?: AgentDefinition[];
+    agentModels?: AgentModelTable;
+    /** Set when this agent is itself a sub-agent. */
+    subagent?: { id: string; type: string };
+    /** Only these client tools (by lumo-cli name) are offered, when set. */
+    toolFilter?: (name: string) => boolean;
     /** Shows Lumo's multiple-choice questions to the user. Without it the tool is not offered. */
     askUser?: AskUser;
     /** Asked when a call needs the user's confirmation. Without it such calls are denied. */
@@ -111,7 +121,18 @@ export class Agent {
         this.extraTools = [...skillTools(opts.skills ?? []), ...(opts.extraTools ?? [])];
     }
 
+    private canDelegate(): boolean {
+        return Boolean(this.opts.agents?.length) && !this.opts.subagent && this.opts.mode !== 'plan';
+    }
+
+    /** Extra fields hooks get inside a sub-agent (as in Claude Code). */
+    private hookFields(fields: Record<string, unknown>): Record<string, unknown> {
+        return this.opts.subagent ? { ...fields, agent_id: this.opts.subagent.id, agent_type: this.opts.subagent.type } : fields;
+    }
+
     private tool(name: string): LocalTool | undefined {
+        // The filter applies to calls too: a tool not offered is never run, even if Lumo names it.
+        if (this.opts.toolFilter && !this.opts.toolFilter(name)) return undefined;
         return toolByName(name) ?? this.extraTools.find((t) => t.definition.function.name === name);
     }
 
@@ -143,9 +164,14 @@ export class Agent {
 
     private clientTools() {
         if (this.opts.jsonSchema) return [];
-        const all = [...ALL_TOOLS, ...this.extraTools];
+        const filter = this.opts.toolFilter ?? (() => true);
+        const all = [...ALL_TOOLS, ...this.extraTools].filter((t) => filter(t.definition.function.name));
         const tools = this.opts.mode === 'plan' ? all.filter((t) => t.readOnly) : all;
-        return [...tools.map((t) => t.definition), ...(this.opts.askUser ? [askUserToolDefinition] : [])];
+        return [
+            ...tools.map((t) => t.definition),
+            ...(this.opts.askUser ? [askUserToolDefinition] : []),
+            ...(this.canDelegate() ? [delegateToolDefinition(this.opts.agents!)] : []),
+        ];
     }
 
     get terse(): boolean {
@@ -269,12 +295,12 @@ export class Agent {
         this.emitCurrent = emit;
         this.hookStop = undefined;
         const hooks = this.opts.hooks;
-        if (hooks && this.sessionContext === undefined) {
+        if (hooks && this.sessionContext === undefined && !this.opts.subagent) {
             const o = await hooks.run('SessionStart', { source: this.turns.length ? 'resume' : 'startup' });
             this.hookNotices(o);
             this.sessionContext = o.context.join('\n\n');
         }
-        if (hooks?.has('UserPromptSubmit')) {
+        if (hooks?.has('UserPromptSubmit') && !this.opts.subagent) {
             const o = await hooks.run('UserPromptSubmit', { prompt });
             this.hookNotices(o);
             const blocked = o.block ?? o.stop;
@@ -376,11 +402,13 @@ export class Agent {
                 this.stripTrailingEmptyAssistant();
                 if (result.text.trim()) this.turns.push({ role: 'assistant', content: result.text });
 
-                const calls = result.toolCalls.filter((c) => this.tool(c.name) || (c.name === ASK_USER_TOOL_NAME && this.opts.askUser));
+                const calls = result.toolCalls.filter(
+                    (c) => this.tool(c.name) || (c.name === ASK_USER_TOOL_NAME && this.opts.askUser) || (c.name === DELEGATE_TOOL_NAME && this.canDelegate())
+                );
                 if (calls.length === 0) {
                     finalText = result.text;
                     // Stop hooks may send Lumo back to work (Claude Code's `decision: block`), at most 3 times.
-                    if (hooks?.has('Stop') && !this.hookStop && stopBlocks < 3) {
+                    if (hooks?.has('Stop') && !this.opts.subagent && !this.hookStop && stopBlocks < 3) {
                         const o = await hooks.run('Stop', { stop_hook_active: stopBlocks > 0, last_assistant_message: result.text });
                         this.hookNotices(o);
                         if (o.block && !o.stop) {
@@ -454,6 +482,16 @@ export class Agent {
             }
             return { content: formatAnswers(await this.opts.askUser(parsed.questions)) };
         }
+        if (name === DELEGATE_TOOL_NAME && this.canDelegate()) {
+            const hooks = this.opts.hooks;
+            if (hooks?.has('PreToolUse')) {
+                const o = await hooks.run('PreToolUse', { tool_name: 'Agent', tool_input: input }, 'Agent');
+                this.hookNotices(o);
+                if (o.permission === 'deny') return { content: `Blocked by a hook: ${o.permissionReason ?? 'no reason given'}`, isError: true };
+                if (o.updatedInput) input = o.updatedInput;
+            }
+            return this.delegate(input, signal);
+        }
         const tool = this.tool(name);
         if (!tool) return { content: `Unknown tool ${name}`, isError: true };
         const hooks = this.opts.hooks;
@@ -461,7 +499,7 @@ export class Agent {
         let hookAllows = false;
         let hookAsks: string | undefined;
         if (hooks?.has('PreToolUse')) {
-            const o = await hooks.run('PreToolUse', { tool_name: hookTool, tool_input: input }, hookTool);
+            const o = await hooks.run('PreToolUse', this.hookFields({ tool_name: hookTool, tool_input: input }), hookTool);
             this.hookNotices(o);
             if (o.stop) {
                 this.hookStop = o.stop;
@@ -479,7 +517,7 @@ export class Agent {
         if (hookAllows && decision.action === 'ask' && !risky) decision = { action: 'allow' };
         if (hookAsks && decision.action === 'allow') decision = { action: 'ask', reason: hookAsks };
         if (decision.action === 'ask' && hooks?.has('PermissionRequest')) {
-            const o = await hooks.run('PermissionRequest', { tool_name: hookTool, tool_input: input, permission_suggestions: [] }, hookTool);
+            const o = await hooks.run('PermissionRequest', this.hookFields({ tool_name: hookTool, tool_input: input, permission_suggestions: [] }), hookTool);
             this.hookNotices(o);
             if (o.permission === 'deny') return { content: o.permissionReason ?? 'Denied by a permission hook.', isError: true };
             if (o.updatedInput) input = o.updatedInput;
@@ -518,7 +556,7 @@ export class Agent {
             if (hooks?.has('PostToolUse')) {
                 const o = await hooks.run(
                     'PostToolUse',
-                    { tool_name: hookTool, tool_input: input, tool_response: { content: result.content, is_error: Boolean(result.isError) } },
+                    this.hookFields({ tool_name: hookTool, tool_input: input, tool_response: { content: result.content, is_error: Boolean(result.isError) } }),
                     hookTool
                 );
                 this.hookNotices(o);
@@ -530,6 +568,61 @@ export class Agent {
         } catch (error) {
             return { content: `Error: ${error instanceof Error ? error.message : String(error)}`, isError: true };
         }
+    }
+
+    /** Run a sub-agent for a `delegate` call and return its final report. */
+    private async delegate(input: Record<string, unknown>, signal?: AbortSignal): Promise<ToolResult> {
+        const type = typeof input.subagent_type === 'string' && input.subagent_type.trim() ? input.subagent_type.trim() : 'general-purpose';
+        const prompt = typeof input.prompt === 'string' ? input.prompt : '';
+        if (!prompt.trim()) return { content: 'delegate needs a prompt with the full task.', isError: true };
+        const agents = this.opts.agents ?? [];
+        const def = agents.find((a) => a.name === type || a.name.split(':').pop() === type);
+        if (type !== 'general-purpose' && !def) {
+            return { content: `Unknown subagent_type "${type}". Use one of: general-purpose, ${agents.map((a) => a.name).join(', ')}`, isError: true };
+        }
+        const route = routeModel(def, this.opts.agentModels ?? {}, { model: this.opts.model, reasoning: this.opts.reasoning });
+        const allowed = def?.tools ? new Set(def.tools) : undefined;
+        const denied = new Set(def?.disallowedTools ?? []);
+        const toolFilter = (n: string) => {
+            const claude = claudeToolName(n);
+            if (denied.has(claude) || denied.has(n)) return false;
+            return !allowed || allowed.has(claude) || allowed.has(n);
+        };
+        const label = def?.name ?? type;
+        const parentApprove = this.opts.approve;
+        // Sub-agents don't ask the user questions; their approvals go through the parent's, labelled.
+        const { askUser: _askUser, ...base } = this.opts;
+        const sub = new Agent({
+            ...base,
+            model: route.model,
+            reasoning: route.reasoning,
+            agents: [],
+            subagent: { id: randomUUID(), type: label },
+            toolFilter,
+            maxRounds: 30,
+            ...(def ? { appendSystemPrompt: `You are the "${label}" sub-agent. Your final answer is your report to the agent that gave you the task.\n\n${def.instructions}` } : {}),
+            ...(parentApprove ? { approve: (req: ApprovalRequest) => parentApprove({ ...req, summary: `[${label}] ${req.summary}` }) } : {}),
+        });
+        const emit = this.emitCurrent;
+        emit({ type: 'subagent', name: label, event: { type: 'notice', message: `started (${route.model}${route.reasoning ? ', thinking' : ''}; ${route.via})` } });
+        let rounds = 0;
+        let isError = false;
+        const text = await sub.run(
+            prompt,
+            (e) => {
+                if (e.type === 'turn_end') {
+                    rounds = e.rounds;
+                    isError = e.isError;
+                }
+                emit({ type: 'subagent', name: label, event: e });
+            },
+            signal
+        );
+        if (sub.tainted) this.tainted = true;
+        return {
+            content: `${text || '(no report)'}\n\n[sub-agent ${label}: ${rounds} step${rounds === 1 ? '' : 's'}, model ${route.model}]`,
+            ...(isError ? { isError: true } : {}),
+        };
     }
 
     private async saveImage(id: string, base64: string): Promise<string> {
