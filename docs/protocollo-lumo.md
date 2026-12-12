@@ -31,3 +31,14 @@ Eventi: `queued`, `ingesting`, `model`, `token_data` (target: message|reasoning|
 
 ## Login (desktop, `browser_login.rs`)
 Session fork Proton: `GET /api/auth/v4/sessions/forks` (riserva selector) → utente fa login nel browser su account.proton.me → callback → redeem del fork. Nessuna password gestita dal client; 2FA/passkey funzionano.
+
+## Verificato dal vivo (12/12/2026, v0.2)
+
+- `ai/v1/usage/summary?From=YYYY-MM-DD&To=YYYY-MM-DD`: consumo per canale e modello. Il canale `frontend` (lumo-cli, app web) risulta `Billed: false`; `api` (Lumo Code, chiavi API) `Billed: true`.
+- `ai/v1/models`: la finestra è in `max_context_length` (262144 per lumo-max e lumo-lite, 131072 per apertus-15).
+- `lumo.target: "title"`: titolo breve della conversazione, costa 1 messaggio Lite anche se la sessione usa Max.
+- `apertus-15` e `lumo-preview` rispondono e scalano dalla quota Lite.
+- `response_format: json_schema` funziona. **Con strumenti nella stessa richiesta Lumo chiama strumenti in loop**: per questo le risposte con schema vanno senza strumenti.
+- `lumo.image_aspect_ratio: "16:9"` produce 1280×720.
+- Generazione riprendibile: `lumo.job_id` + `resumable: true` + header `x-lumo-resume-token` (64 hex). `GET ai/v1/jobs/{id}/resume` con lo stesso header **ripete lo stream dall'inizio**, con la stessa chiave di cifratura e senza costi extra. Il client salta gli eventi già ricevuti.
+- Answer now: con `lumo.answer_now: true` e `feature_flags.LumoAnswerNow`, quando Max è in coda arriva `{"object":"lumo.answer_now","job_id","wait"}`; `POST ai/v1/jobs/{id}/answer-now` fa rispondere Lite. Non ancora osservato dal vivo.

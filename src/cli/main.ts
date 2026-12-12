@@ -25,7 +25,8 @@ import { contextWindows, fetchLimits, fetchModels, servedModel } from '../lumo/c
 import { MODELS, type ModelChoice, type TurnImage } from '../lumo/types.js';
 import { fetchUsage, formatUsage } from '../lumo/usage.js';
 import { ndjsonWriter, StreamJsonEmitter } from '../output/stream-json.js';
-import { bold, COMPACT_AUTO, contextShare, cyan, dim, red, TextRenderer, yellow } from '../output/text.js';
+import { unifiedDiff } from '../output/diff.js';
+import { bold, COMPACT_AUTO, contextShare, cyan, dim, green, red, TextRenderer, yellow } from '../output/text.js';
 
 const HELP = `lumo-cli ${CLI_VERSION} — unofficial terminal agent for Proton Lumo (uses your Lumo plan, not API credits)
 
@@ -71,6 +72,7 @@ Interactive commands:
   /memory             show the notes files    /terse [on|off]    shortest answers
   /image <file>       attach an image          /usage, /limits    usage and remaining quota
   !<command>          run a shell command yourself; its output goes with your next message
+  /undo               undo Lumo's last file change
   /skills             list local skills       /thinking, /clear, /help, /exit
 `;
 
@@ -254,15 +256,31 @@ function lineReader(): (q: string) => Promise<string> {
         });
 }
 
+/** The diff of a file change, colored, for the approval prompt. */
+function printChange(req: ApprovalRequest): void {
+    if (!req.change) return;
+    const lines = unifiedDiff(req.change.before, req.change.after);
+    process.stdout.write(
+        `${lines
+            .map((l) => (l.startsWith('@@') ? cyan(l) : l.startsWith('+') ? green(l) : l.startsWith('-') ? red(l) : dim(l)))
+            .map((l) => `  ${l}`)
+            .join('\n')}\n`
+    );
+}
+
 function approvalQuestion(req: ApprovalRequest, always: boolean): string {
     const why = req.reason ? ` ${red(`(${req.reason})`)}` : '';
-    return `${yellow('?')} Allow ${bold(req.summary)}${why} ? ${always ? `[y]es / [n]o / [a]lways for ${req.name}` : '[y/N]'}: `;
+    const choices = always
+        ? `[y]es / [n]o / [a]lways for ${req.name}${req.change ? ' / [f] always for this file' : ''}`
+        : '[y/N]';
+    return `${yellow('?')} Allow ${bold(req.summary)}${why} ? ${choices}: `;
 }
 
 function ttyApprover(): (req: ApprovalRequest) => Promise<boolean> {
     return (req) =>
         new Promise((resolve) => {
             const rl = createInterface({ input: process.stdin, output: process.stdout });
+            printChange(req);
             rl.question(approvalQuestion(req, false), (a) => {
                 rl.close();
                 resolve(/^y(es)?$/i.test(a.trim()));
@@ -372,12 +390,19 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
     const ask = (q: string) => new Promise<string>((resolve) => rl.question(q, resolve));
     const alwaysAllowed = new Set<string>();
 
+    const allowedFiles = new Set<string>();
     const agent = await makeAgent(opts, async (req) => {
         // "always" never covers calls that must be confirmed whatever the mode.
         if (!req.reason && alwaysAllowed.has(req.name)) return true;
+        if (!req.reason && req.change && allowedFiles.has(req.change.path)) return true;
+        printChange(req);
         const a = (await ask(approvalQuestion(req, !req.reason))).trim().toLowerCase();
         if (!req.reason && (a === 'a' || a === 'always')) {
             alwaysAllowed.add(req.name);
+            return true;
+        }
+        if (!req.reason && req.change && a === 'f') {
+            allowedFiles.add(req.change.path);
             return true;
         }
         return a === 'y' || a === 'yes';
@@ -583,6 +608,17 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
                         process.stdout.write(`attached ${arg} ${dim('(sent with your next message)')}\n`);
                     } catch (error) {
                         process.stdout.write(red(`${(error as Error).message}\n`));
+                    }
+                    break;
+                }
+                case 'undo': {
+                    try {
+                        const undone = await agent.undo();
+                        process.stdout.write(
+                            undone ? `${undone.removed ? 'removed' : 'restored'} ${undone.path}\n` : 'no changes by Lumo to undo in this session\n'
+                        );
+                    } catch (error) {
+                        process.stdout.write(red(`undo failed: ${(error as Error).message}\n`));
                     }
                     break;
                 }

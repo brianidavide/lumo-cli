@@ -10,12 +10,25 @@ export interface ToolResult {
     isError?: boolean;
 }
 
+export interface FileChange {
+    /** Absolute path. */
+    path: string;
+    /** Content before the call; null when the file does not exist yet. */
+    before: string | null;
+    after: string;
+}
+
 export interface LocalTool {
     definition: FunctionTool;
     /** Read-only tools never need approval and stay available in plan mode. */
     readOnly: boolean;
     /** Runs programs (approval rules differ from file edits in auto-edit mode). */
     exec?: boolean;
+    /**
+     * For tools that change one file: the change the call would make, without making it
+     * (approval preview and /undo). Undefined when the call would fail.
+     */
+    plan?(args: Record<string, unknown>, ctx: ToolContext): Promise<FileChange | undefined>;
     /** One-line human summary of a call, for approvals and logs. */
     describe(args: Record<string, unknown>): string;
     run(args: Record<string, unknown>, ctx: ToolContext): Promise<ToolResult>;
