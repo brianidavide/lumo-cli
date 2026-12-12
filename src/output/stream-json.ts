@@ -10,6 +10,9 @@ import type { StreamUsage } from '../lumo/types.js';
 
 type Write = (obj: unknown) => void;
 
+/** Remaining messages at or below which hosts are warned. */
+const LOW_QUOTA = 10;
+
 export function ndjsonWriter(out: NodeJS.WritableStream = process.stdout): Write {
     return (obj) => {
         out.write(`${JSON.stringify(obj)}\n`);
@@ -120,12 +123,22 @@ export class StreamJsonEmitter {
                 return;
             case 'usage':
                 this.lastUsage = ev.usage;
-                if (ev.usage.applied_limit_category || ev.usage.image_limit_applied) {
-                    this.write({
-                        type: 'rate_limit_event',
-                        session_id: this.sessionId,
-                        rate_limit_info: { status: ev.usage.applied_limit_category ?? 'image_limit', remaining: ev.usage.remaining_limits },
-                    });
+                {
+                    // `applied_limit_category` only says which quota the message was billed to ("max", "lite").
+                    // Signal a limit only when that quota is running out.
+                    const cat = ev.usage.applied_limit_category as keyof NonNullable<StreamUsage['remaining_limits']> | undefined;
+                    const left = cat ? ev.usage.remaining_limits?.[cat] : undefined;
+                    if (typeof left === 'number' && left <= LOW_QUOTA) {
+                        this.write({
+                            type: 'rate_limit_event',
+                            session_id: this.sessionId,
+                            rate_limit_info: {
+                                status: left <= 0 ? 'rejected' : 'allowed_warning',
+                                category: cat,
+                                remaining: ev.usage.remaining_limits,
+                            },
+                        });
+                    }
                 }
                 return;
             case 'error':

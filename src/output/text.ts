@@ -38,9 +38,24 @@ function toolLabel(name: string, input: unknown): string {
     }
 }
 
+/** Lumo server tools answer with JSON (e.g. web search results): show a readable digest. */
+function summarizeResult(content: string): string[] {
+    try {
+        const data = JSON.parse(content) as Record<string, unknown>;
+        if (Array.isArray(data.results)) {
+            return (data.results as Record<string, unknown>[]).map((r) => `${String(r.title ?? '')} — ${String(r.url ?? '')}`);
+        }
+        if (typeof data.info === 'string') return [data.info];
+    } catch {
+        /* plain text */
+    }
+    return content.split('\n');
+}
+
 export class TextRenderer {
     private inReasoning = false;
     private atLineStart = true;
+    private queuedShown = false;
 
     constructor(
         private readonly out: NodeJS.WritableStream = process.stdout,
@@ -60,6 +75,8 @@ export class TextRenderer {
     handle(ev: AgentEvent): void {
         switch (ev.type) {
             case 'queued':
+                if (this.queuedShown) return;
+                this.queuedShown = true;
                 this.newline();
                 this.w(dim('… queued, waiting for Lumo\n'));
                 return;
@@ -88,9 +105,10 @@ export class TextRenderer {
                 this.w(`${cyan(ev.local ? '●' : '◆')} ${cyan(toolLabel(ev.name, ev.input))}${ev.local ? '' : dim(' (Lumo)')}\n`);
                 return;
             case 'tool_result': {
-                const first = ev.content.split('\n').slice(0, 4).join('\n  ');
-                const more = ev.content.split('\n').length > 4 ? dim(' …') : '';
-                this.w(`  ${ev.isError ? red(first) : dim(first)}${more}\n`);
+                const lines = summarizeResult(ev.content);
+                const shown = lines.slice(0, 4).map((l) => (l.length > 160 ? `${l.slice(0, 159)}…` : l));
+                const more = lines.length > 4 ? dim(` … (+${lines.length - 4} lines)`) : '';
+                this.w(`  ${ev.isError ? red(shown.join('\n  ')) : dim(shown.join('\n  '))}${more}\n`);
                 return;
             }
             case 'image':
@@ -102,6 +120,7 @@ export class TextRenderer {
                 this.w(red(`✗ ${ev.message}\n`));
                 return;
             case 'turn_end': {
+                this.queuedShown = false;
                 this.newline();
                 const rl = ev.usage?.remaining_limits;
                 if (rl && (rl.max !== undefined || rl.lite !== undefined)) {

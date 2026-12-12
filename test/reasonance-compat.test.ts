@@ -77,3 +77,18 @@ describe.skipIf(!existsSync(PARSER))('Reasonance claude-stream-json compatibilit
         expect(events.at(-1)).toMatchObject({ type: 'done', status: 'error' });
     });
 });
+
+describe.skipIf(!existsSync(PARSER))('Lumo quota → Reasonance status', () => {
+    it('stays silent while quota is fine and warns when it runs low', async () => {
+        const { StreamJsonParser } = (await import(PARSER)) as { StreamJsonParser: new (id: string) => { push(l: string): any[] } };
+        const run = (max: number) => {
+            const lines: string[] = [];
+            const emitter = new StreamJsonEmitter((o) => lines.push(JSON.stringify(o)), 'sess-q');
+            emitter.handle({ type: 'usage', usage: { applied_limit_category: 'max', remaining_limits: { max, lite: 1000 } } });
+            const parser = new StreamJsonParser('q');
+            return lines.flatMap((l) => parser.push(l)).filter((e) => e.type === 'status');
+        };
+        expect(run(986)).toEqual([]);
+        expect(run(3)).toHaveLength(1);
+    });
+});

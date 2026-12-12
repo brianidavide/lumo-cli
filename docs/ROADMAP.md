@@ -13,11 +13,11 @@ What lumo-cli should become: a terminal agent as useful as Claude Code or Codex 
 - [x] Interactive session, one-shot `-p`, resume with `-r`
 - [x] `stream-json` input/output compatible with Claude Code (Reasonance dialect `claude-stream-json`)
 - [x] Reasonance recipe that passes the add-on contract validator
-- [ ] **Verified end to end on a real Lumo account** (needs the owner's sign-in)
+- [x] Verified end to end on a real Lumo account (12/12/2026): sign-in, limits, chat, local tools, web search, image generation, stream-json, resume
 
 ## M1: solid agent
 
-- Confirm on a real account that native client tools work; if the backend refuses them for this client, fall back to tool calls described in the prompt
+- Each agent round counts as one Lumo message: batch tool calls where possible to save quota
 - Context management: estimate tokens, compact long sessions (summary turn, as the web app does)
 - Better editing: show diffs, approve once per file, undo the last change
 - Interrupting a running tool cleanly; long-running commands in the background
