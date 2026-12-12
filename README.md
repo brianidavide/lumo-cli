@@ -99,7 +99,7 @@ A hook's "allow" skips the usual question but never the always-confirmed actions
 
 Sub-agents use Claude Code's format: `<name>.md` files in `./.lumo/agents/` or `~/.config/lumo-cli/agents/`, with frontmatter `name`, `description`, `model`, `tools` or `disallowedTools` (Claude Code tool names), and the role's instructions as body. When there is at least one, Lumo gets a `delegate` tool: the sub-agent works in a clean context with only its tools, and its final report comes back to Lumo. Approvals inside a sub-agent are labelled with its role. `/agents` lists them.
 
-Models: a Lumo model name in `model` (`lumo-lite`, `lumo-max`, ...) is used as is. Claude names (`haiku`, `sonnet`, `opus`) go through `agentModels` in `settings.json`, e.g. `{"agentModels": {"haiku": {"model": "lumo-lite", "reasoning": false}}}`. Without an entry they use the session's model: the default table will come from benchmarks (#34).
+Models: a Lumo model name in `model` (`lumo-lite`, `lumo-max`, ...) is used as is. Claude names go through a table chosen from a benchmark (`docs/benchmark-modelli.md`): `haiku` → `lumo-lite`, `sonnet` → `lumo-lite` with reasoning, `opus` → `lumo-max`; `inherit` uses the session's model. Override it with `agentModels` in `settings.json`, e.g. `{"agentModels": {"opus": {"model": "lumo-max", "reasoning": true}}}`.
 
 Each sub-agent step uses one Lumo message.
 
