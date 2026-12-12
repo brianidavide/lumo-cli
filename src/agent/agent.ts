@@ -67,6 +67,24 @@ export type AgentEvent =
 const VISION_MODEL: ModelChoice = 'lumo-lite';
 export const seesImages = (model: ModelChoice) => model === 'lumo-lite' || model === 'auto';
 const MAX_IMAGES_PER_ROUND = 4;
+const MAX_PARALLEL_DELEGATES = 3;
+
+/** At most `size` tasks at once. */
+class Semaphore {
+    private active = 0;
+    private readonly waiting: (() => void)[] = [];
+    constructor(private readonly size: number) {}
+    async run<T>(task: () => Promise<T>): Promise<T> {
+        if (this.active >= this.size) await new Promise<void>((r) => this.waiting.push(r));
+        this.active++;
+        try {
+            return await task();
+        } finally {
+            this.active--;
+            this.waiting.shift()?.();
+        }
+    }
+}
 export const TOOL_IMAGES_PREFIX = '[Images returned by';
 
 export interface AgentOptions {
@@ -118,6 +136,7 @@ export class Agent {
     /** Context from SessionStart hooks, added to the system prompt. */
     private sessionContext: string | undefined;
     private emitCurrent: (e: AgentEvent) => void = () => {};
+    private readonly approvals = new Semaphore(1);
     /** Set by a hook's `continue: false`: the turn ends after the current step. */
     private hookStop: string | undefined;
     /** File contents before each change Lumo made, newest last, for /undo. */
@@ -453,10 +472,27 @@ export class Agent {
                 }
 
                 const roundImages: { tool: string; data: string }[] = [];
+                // Delegations in the same reply run in parallel (at most MAX_PARALLEL_DELEGATES at once);
+                // their results still go back to Lumo in the order of the calls.
+                const early = new Map<string, Promise<ToolResult>>();
+                const delegates = this.canDelegate() ? calls.filter((c) => c.name === DELEGATE_TOOL_NAME) : [];
+                if (delegates.length > 1) {
+                    const slots = new Semaphore(MAX_PARALLEL_DELEGATES);
+                    const seen = new Map<string, number>();
+                    for (const call of delegates) {
+                        const input = safeParseObject(call.arguments);
+                        const type = typeof input.subagent_type === 'string' && input.subagent_type.trim() ? input.subagent_type.trim() : 'general-purpose';
+                        const n = (seen.get(type) ?? 0) + 1;
+                        seen.set(type, n);
+                        emit({ type: 'tool_use', id: call.id, name: call.name, input, local: true });
+                        early.set(call.id, slots.run(() => this.execute(call.name, input, signal, `#${n}`)));
+                    }
+                }
                 for (const call of calls) {
                     const input = safeParseObject(call.arguments);
-                    emit({ type: 'tool_use', id: call.id, name: call.name, input, local: true });
-                    const outcome = await this.execute(call.name, input, signal);
+                    const started = early.get(call.id);
+                    if (!started) emit({ type: 'tool_use', id: call.id, name: call.name, input, local: true });
+                    const outcome = await (started ?? this.execute(call.name, input, signal));
                     emit({ type: 'tool_result', id: call.id, content: outcome.content, isError: Boolean(outcome.isError) });
                     this.turns.push({
                         role: 'tool_call',
@@ -517,7 +553,7 @@ export class Agent {
         return { action: 'ask' };
     }
 
-    private async execute(name: string, input: Record<string, unknown>, signal?: AbortSignal): Promise<ToolResult> {
+    private async execute(name: string, input: Record<string, unknown>, signal?: AbortSignal, tag = ''): Promise<ToolResult> {
         if (name === ASK_USER_TOOL_NAME && this.opts.askUser) {
             const parsed = parseQuestions(input);
             if (!parsed.ok) {
@@ -533,7 +569,7 @@ export class Agent {
                 if (o.permission === 'deny') return { content: `Blocked by a hook: ${o.permissionReason ?? 'no reason given'}`, isError: true };
                 if (o.updatedInput) input = o.updatedInput;
             }
-            return this.delegate(input, signal);
+            return this.delegate(input, signal, tag);
         }
         const tool = this.tool(name);
         if (!tool) return { content: `Unknown tool ${name}`, isError: true };
@@ -614,7 +650,7 @@ export class Agent {
     }
 
     /** Run a sub-agent for a `delegate` call and return its final report. */
-    private async delegate(input: Record<string, unknown>, signal?: AbortSignal): Promise<ToolResult> {
+    private async delegate(input: Record<string, unknown>, signal?: AbortSignal, tag = ''): Promise<ToolResult> {
         const type = typeof input.subagent_type === 'string' && input.subagent_type.trim() ? input.subagent_type.trim() : 'general-purpose';
         const prompt = typeof input.prompt === 'string' ? input.prompt : '';
         if (!prompt.trim()) return { content: 'delegate needs a prompt with the full task.', isError: true };
@@ -631,7 +667,7 @@ export class Agent {
             if (denied.has(claude) || denied.has(n)) return false;
             return !allowed || allowed.has(claude) || allowed.has(n);
         };
-        const label = def?.name ?? type;
+        const label = `${def?.name ?? type}${tag}`;
         const parentApprove = this.opts.approve;
         // Sub-agents don't ask the user questions; their approvals go through the parent's, labelled.
         const { askUser: _askUser, ...base } = this.opts;
@@ -644,7 +680,8 @@ export class Agent {
             toolFilter,
             maxRounds: 30,
             ...(def ? { appendSystemPrompt: `You are the "${label}" sub-agent. Your final answer is your report to the agent that gave you the task.\n\n${def.instructions}` } : {}),
-            ...(parentApprove ? { approve: (req: ApprovalRequest) => parentApprove({ ...req, summary: `[${label}] ${req.summary}` }) } : {}),
+            // Parallel sub-agents ask one question at a time.
+            ...(parentApprove ? { approve: (req: ApprovalRequest) => this.approvals.run(() => parentApprove({ ...req, summary: `[${label}] ${req.summary}` })) } : {}),
         });
         const emit = this.emitCurrent;
         emit({ type: 'subagent', name: label, event: { type: 'notice', message: `started (${route.model}${route.reasoning ? ', thinking' : ''}; ${route.via})` } });

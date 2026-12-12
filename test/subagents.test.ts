@@ -118,4 +118,39 @@ describe('delegate', () => {
         await new Agent({ api: await LumoApi.fromStoredSession(), cwd, model: 'lumo-max', reasoning: false, mode: 'yolo', webSearch: false, images: false, clientType: 'frontend' }).run('x', () => {});
         expect(toolNames(mock.requests[0]!.body)).not.toContain('delegate');
     });
+
+    it('runs the delegations of one reply in parallel and returns results in call order', async () => {
+        await writeFile(join(cwd, 'a.txt'), 'A');
+        mock = installMockLumo([
+            sse([
+                {
+                    choices: [
+                        {
+                            delta: {
+                                tool_calls: [
+                                    { index: 0, id: 'p1', type: 'function', function: { name: 'delegate', arguments: JSON.stringify({ description: 'x', prompt: 'leggi a.txt', subagent_type: 'reader' }) } },
+                                    { index: 1, id: 'p2', type: 'function', function: { name: 'delegate', arguments: JSON.stringify({ description: 'y', prompt: 'leggi a.txt', subagent_type: 'reader' }) } },
+                                ],
+                            },
+                        },
+                    ],
+                },
+            ]),
+            call('s1', 'read_file', { file_path: 'a.txt' }),
+            call('s2', 'read_file', { file_path: 'a.txt' }),
+            say('report'),
+            say('report'),
+            say('fatto'),
+        ]);
+        const events: AgentEvent[] = [];
+        await (await parent()).run('vai', (e) => events.push(e));
+        const chats = mock.requests.filter((r) => r.url.endsWith('/chat/completions'));
+        // Messages are encrypted; a sub-agent's first request has just system + user. In parallel both
+        // first requests come before either second one (sequential would be 2, then 4 messages).
+        expect(chats.slice(1, 3).map((r) => (r.body.messages as unknown[]).length)).toEqual([2, 2]);
+        expect(new Set(events.filter((e) => e.type === 'subagent').map((e) => (e as { name: string }).name))).toEqual(new Set(['reader#1', 'reader#2']));
+        const results = events.filter((e) => e.type === 'tool_result') as Extract<AgentEvent, { type: 'tool_result' }>[];
+        expect(results.map((r) => r.id)).toEqual(['p1', 'p2']);
+        expect(results[0]!.content).toContain('[sub-agent reader#1:');
+    });
 });
