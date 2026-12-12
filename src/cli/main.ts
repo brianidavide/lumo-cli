@@ -4,7 +4,7 @@
  */
 import { randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import { extname, resolve as resolvePath } from 'node:path';
+import { extname, join, resolve as resolvePath } from 'node:path';
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
 import { parseArgs } from 'node:util';
@@ -12,6 +12,7 @@ import { parseArgs } from 'node:util';
 import { Agent, PERMISSION_MODES, parseMode, type AgentEvent, type ApprovalRequest, type PermissionMode } from '../agent/agent.js';
 import { memoryFiles, remember } from '../agent/memory.js';
 import { loadSkills, skillDirs } from '../agent/skills.js';
+import { HookRunner } from '../agent/hooks.js';
 import { addPersonalServer, loadMcpConfigs, McpHub, personalMcpFile, removePersonalServer, type McpServerStatus } from '../agent/mcp.js';
 import { listSessions, loadSession as loadSavedSession, loadTurns, renameSession, saveTurns } from '../agent/sessions.js';
 import { interpretReply, type AskUser, type QuestionAnswer } from '../agent/tools/ask-user.js';
@@ -20,7 +21,7 @@ import { ALL_TOOLS } from '../agent/tools/index.js';
 import { ApiError, LumoApi } from '../auth/api.js';
 import { loginWithBrowser } from '../auth/fork.js';
 import { clearSession, loadSession, saveSession } from '../auth/session.js';
-import { CLI_VERSION } from '../config.js';
+import { CLI_VERSION, sessionsDir } from '../config.js';
 import { IMAGE_ASPECT_RATIOS, type ClientType, type ImageAspectRatio } from '../lumo/body.js';
 import { contextWindows, fetchLimits, fetchModels, servedModel } from '../lumo/client.js';
 import { MODELS, type ModelChoice, type TurnImage } from '../lumo/types.js';
@@ -63,6 +64,7 @@ Options:
                             ./.lumo/skills and ~/.config/lumo-cli/skills
       --mcp-config <json|file>  MCP servers, Claude Code schema {"mcpServers":{...}} (repeatable);
                             ~/.config/lumo-cli/mcp.json is always read unless --strict-mcp-config
+      --no-hooks            Ignore hooks in ~/.config/lumo-cli/settings.json and .lumo/settings.json
       --session-id <id>     Use this session id (new session)
   -r, --resume <id>         Resume a saved session
   -o, --output-format <f>   text (default) | stream-json
@@ -103,6 +105,7 @@ interface Options {
     skillDirs: string[];
     mcpConfigs: string[];
     strictMcp: boolean;
+    noHooks: boolean;
 }
 
 /** Connected MCP servers of this process; closed on exit. */
@@ -194,7 +197,15 @@ async function makeAgent(opts: Options, approve?: (req: ApprovalRequest) => Prom
     const api = await LumoApi.fromStoredSession();
     const skills = await loadSkills(skillDirs(opts.cwd, opts.skillDirs));
     mcpHub ??= await connectMcp(opts, opts.outputFormat === 'stream-json');
+    const hooks = new HookRunner({
+        cwd: opts.cwd,
+        sessionId: opts.sessionId,
+        transcriptPath: join(sessionsDir(), `${opts.sessionId}.json`),
+        permissionMode: opts.mode === 'yolo' ? 'bypassPermissions' : opts.mode === 'auto-edit' ? 'acceptEdits' : opts.mode === 'plan' ? 'plan' : 'default',
+    });
+    if (!opts.noHooks) await hooks.loadSettings();
     const agent = new Agent({
+        ...(hooks.count() ? { hooks } : {}),
         skills,
         extraTools: mcpHub.tools,
         api,
@@ -721,6 +732,7 @@ async function main(): Promise<void> {
             'skill-dir': { type: 'string', multiple: true },
             'mcp-config': { type: 'string', multiple: true },
             'strict-mcp-config': { type: 'boolean' },
+            'no-hooks': { type: 'boolean' },
             json: { type: 'boolean' },
             // Accepted for compatibility with hosts that launch Claude-style CLIs.
             verbose: { type: 'boolean' },
@@ -826,6 +838,7 @@ async function main(): Promise<void> {
         skillDirs: values['skill-dir'] ?? [],
         mcpConfigs: values['mcp-config'] ?? [],
         strictMcp: Boolean(values['strict-mcp-config']),
+        noHooks: Boolean(values['no-hooks']),
     };
 
     const prompt = [first, ...rest].filter((x): x is string => typeof x === 'string').join(' ') || undefined;

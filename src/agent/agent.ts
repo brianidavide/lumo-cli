@@ -11,6 +11,7 @@ import type { ClientType, ImageAspectRatio } from '../lumo/body.js';
 import { answerNow, newJob, runCompletion, type CompletionResult } from '../lumo/client.js';
 import type { ModelChoice, ServerToolName, StreamUsage, Turn, TurnImage } from '../lumo/types.js';
 import { EXTERNAL_SERVER_TOOLS, isOutsideProject, riskyCall } from './guard.js';
+import { claudeToolName, type HookOutcome, type HookRunner } from './hooks.js';
 import { memoryPrompt } from './memory.js';
 import { skillCatalogue, skillTools, type Skill } from './skills.js';
 import { ASK_USER_TOOL_NAME, askUserToolDefinition, formatAnswers, parseQuestions, type AskUser } from './tools/ask-user.js';
@@ -83,6 +84,8 @@ export interface AgentOptions {
     skills?: Skill[];
     /** More client tools, e.g. from MCP servers. */
     extraTools?: LocalTool[];
+    /** Hooks in Claude Code's format. */
+    hooks?: HookRunner;
     /** Shows Lumo's multiple-choice questions to the user. Without it the tool is not offered. */
     askUser?: AskUser;
     /** Asked when a call needs the user's confirmation. Without it such calls are denied. */
@@ -96,6 +99,11 @@ export class Agent {
     tainted = false;
 
     private readonly extraTools: LocalTool[];
+    /** Context from SessionStart hooks, added to the system prompt. */
+    private sessionContext: string | undefined;
+    private emitCurrent: (e: AgentEvent) => void = () => {};
+    /** Set by a hook's `continue: false`: the turn ends after the current step. */
+    private hookStop: string | undefined;
     /** File contents before each change Lumo made, newest last, for /undo. */
     private readonly undoStack: { path: string; before: string | null }[] = [];
 
@@ -151,6 +159,7 @@ export class Agent {
     private requestTurns(): Turn[] {
         const parts = [systemPrompt(this.opts.cwd, this.opts.mode)];
         if (this.opts.terse) parts.push('TERSE: answer in as few words as possible. No preamble, no recap, no lists unless asked.');
+        if (this.sessionContext) parts.push(this.sessionContext);
         const catalogue = skillCatalogue(this.opts.skills ?? []);
         if (catalogue) parts.push(catalogue);
         const memory = memoryPrompt(this.opts.cwd);
@@ -252,8 +261,32 @@ export class Agent {
         if (last && last.role === 'assistant' && !last.content.trim()) this.turns.pop();
     }
 
+    private hookNotices(o: HookOutcome): void {
+        for (const m of o.messages) this.emitCurrent({ type: 'notice', message: m });
+    }
+
     async run(prompt: string, emit: (e: AgentEvent) => void, signal?: AbortSignal, images?: TurnImage[]): Promise<string> {
+        this.emitCurrent = emit;
+        this.hookStop = undefined;
+        const hooks = this.opts.hooks;
+        if (hooks && this.sessionContext === undefined) {
+            const o = await hooks.run('SessionStart', { source: this.turns.length ? 'resume' : 'startup' });
+            this.hookNotices(o);
+            this.sessionContext = o.context.join('\n\n');
+        }
+        if (hooks?.has('UserPromptSubmit')) {
+            const o = await hooks.run('UserPromptSubmit', { prompt });
+            this.hookNotices(o);
+            const blocked = o.block ?? o.stop;
+            if (blocked) {
+                emit({ type: 'error', code: 'hook_blocked', message: `prompt blocked by a hook: ${blocked}` });
+                emit({ type: 'turn_end', text: '', rounds: 0, isError: true });
+                return '';
+            }
+            if (o.context.length) prompt = `${prompt}\n\n<hook-context>\n${o.context.join('\n\n')}\n</hook-context>`;
+        }
         this.turns.push({ role: 'user', content: prompt, ...(images?.length ? { images } : {}) });
+        let stopBlocks = 0;
         const maxRounds = this.opts.maxRounds ?? 60;
         let finalText = '';
         let lastUsage: StreamUsage | undefined;
@@ -346,6 +379,17 @@ export class Agent {
                 const calls = result.toolCalls.filter((c) => this.tool(c.name) || (c.name === ASK_USER_TOOL_NAME && this.opts.askUser));
                 if (calls.length === 0) {
                     finalText = result.text;
+                    // Stop hooks may send Lumo back to work (Claude Code's `decision: block`), at most 3 times.
+                    if (hooks?.has('Stop') && !this.hookStop && stopBlocks < 3) {
+                        const o = await hooks.run('Stop', { stop_hook_active: stopBlocks > 0, last_assistant_message: result.text });
+                        this.hookNotices(o);
+                        if (o.block && !o.stop) {
+                            stopBlocks++;
+                            emit({ type: 'notice', message: `a hook asks to continue: ${o.block.split('\n')[0]}` });
+                            this.turns.push({ role: 'user', content: `<stop-hook-feedback>\n${o.block}\n</stop-hook-feedback>` });
+                            continue;
+                        }
+                    }
                     break;
                 }
 
@@ -361,6 +405,11 @@ export class Agent {
                     this.turns.push({ role: 'tool_result', content: outcome.content });
                 }
                 this.turns.push({ role: 'assistant', content: '' });
+                if (this.hookStop) {
+                    finalText = `Stopped by a hook: ${this.hookStop}`;
+                    emit({ type: 'notice', message: finalText });
+                    break;
+                }
             }
             if (rounds > maxRounds) {
                 isError = true;
@@ -407,8 +456,35 @@ export class Agent {
         }
         const tool = this.tool(name);
         if (!tool) return { content: `Unknown tool ${name}`, isError: true };
-        const decision = this.decide(name, input);
+        const hooks = this.opts.hooks;
+        const hookTool = claudeToolName(name);
+        let hookAllows = false;
+        let hookAsks: string | undefined;
+        if (hooks?.has('PreToolUse')) {
+            const o = await hooks.run('PreToolUse', { tool_name: hookTool, tool_input: input }, hookTool);
+            this.hookNotices(o);
+            if (o.stop) {
+                this.hookStop = o.stop;
+                return { content: `Stopped by a hook: ${o.stop}`, isError: true };
+            }
+            if (o.updatedInput) input = o.updatedInput;
+            if (o.permission === 'deny') return { content: `Blocked by a hook: ${o.permissionReason ?? 'no reason given'}`, isError: true };
+            if (o.permission === 'allow') hookAllows = true;
+            if (o.permission === 'ask') hookAsks = o.permissionReason ?? 'a hook asks for confirmation';
+        }
+        let decision = this.decide(name, input);
         if (decision.action === 'deny') return { content: decision.why, isError: true };
+        const risky = riskyCall(name, input, this.opts.cwd);
+        // A hook's "allow" skips the usual question, never the always-confirmed ones.
+        if (hookAllows && decision.action === 'ask' && !risky) decision = { action: 'allow' };
+        if (hookAsks && decision.action === 'allow') decision = { action: 'ask', reason: hookAsks };
+        if (decision.action === 'ask' && hooks?.has('PermissionRequest')) {
+            const o = await hooks.run('PermissionRequest', { tool_name: hookTool, tool_input: input, permission_suggestions: [] }, hookTool);
+            this.hookNotices(o);
+            if (o.permission === 'deny') return { content: o.permissionReason ?? 'Denied by a permission hook.', isError: true };
+            if (o.updatedInput) input = o.updatedInput;
+            if (o.permission === 'allow' && !risky) decision = { action: 'allow' };
+        }
         const change = tool.plan ? await tool.plan(input, { cwd: this.opts.cwd }).catch(() => undefined) : undefined;
         if (decision.action === 'ask') {
             if (!this.opts.approve) {
@@ -439,6 +515,17 @@ export class Agent {
             const result = await tool.run(input, { cwd: this.opts.cwd, ...(signal ? { signal } : {}) });
             if (change && !result.isError) this.undoStack.push({ path: change.path, before: change.before });
             if (tool.external) this.tainted = true;
+            if (hooks?.has('PostToolUse')) {
+                const o = await hooks.run(
+                    'PostToolUse',
+                    { tool_name: hookTool, tool_input: input, tool_response: { content: result.content, is_error: Boolean(result.isError) } },
+                    hookTool
+                );
+                this.hookNotices(o);
+                if (o.stop) this.hookStop = o.stop;
+                const extra = [o.block ? `Hook feedback: ${o.block}` : '', ...o.context].filter(Boolean);
+                if (extra.length) return { ...result, content: `${result.content}\n\n${extra.join('\n')}` };
+            }
             return result;
         } catch (error) {
             return { content: `Error: ${error instanceof Error ? error.message : String(error)}`, isError: true };

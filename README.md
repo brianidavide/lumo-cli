@@ -87,6 +87,14 @@ lumo-cli --mcp-config servers.json                 # or inline JSON; --strict-mc
 
 Tools the server marks read-only run without asking; the others follow the command approval rules. MCP results count as outside content: in `yolo` and `auto-edit` the next actions are confirmed again. Mark a server you trust with `"trusted": true` to skip that. Tool definitions go to Proton outside the encrypted messages, as for every client tool: don't put secrets in them.
 
+## Hooks
+
+Hooks use Claude Code's format, so existing hooks work unchanged: in `~/.config/lumo-cli/settings.json` or `./.lumo/settings.json`, `{"hooks": {"<Event>": [{"matcher": "Edit|Write", "hooks": [{"type": "command", "command": "...", "timeout": 60}]}]}}`.
+
+Events: `SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PermissionRequest`, `PostToolUse`, `Stop`. The command gets the event as JSON on stdin and answers like in Claude Code: exit code 2 blocks, or JSON with `decision`, `hookSpecificOutput` (`additionalContext`, `permissionDecision`, `updatedInput`), `systemMessage`, `continue`. Tool names are Claude Code's (`Bash`, `Write`, `Edit`, `Read`, `Glob`, `Grep`, `LS`, MCP tools as `mcp__server__tool`). The environment has `CLAUDE_PROJECT_DIR`, `CLAUDE_PLUGIN_ROOT` for plugin hooks, and `LUMO_CLI=1` so a hook can tell it runs under lumo-cli.
+
+A hook's "allow" skips the usual question but never the always-confirmed actions. `--no-hooks` turns hooks off.
+
 ## More options
 
 - `--json-schema '<schema>'` (or a file): Lumo answers only with JSON matching the schema, and stdout carries just that JSON. One round, no tools.
