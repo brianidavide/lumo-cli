@@ -2,6 +2,8 @@
  * One completion round against Lumo's chat endpoint: encrypt, POST, stream, decrypt.
  * The agent loop (agent/loop.ts) calls this repeatedly while Lumo asks for client tools.
  */
+import { randomBytes, randomUUID } from 'node:crypto';
+
 import type { LumoApi } from '../auth/api.js';
 import { buildBody, CHAT_ENDPOINT, LIMITS_ENDPOINT, MODELS_ENDPOINT, type BodyOptions } from './body.js';
 import { RequestEncryption } from './crypto.js';
@@ -26,6 +28,18 @@ export class LumoError extends Error {
     }
 }
 
+const MAX_RESUMES = 3;
+export let RESUME_DELAY_MS = 1000;
+/** For tests. */
+export function setResumeDelay(ms: number): void {
+    RESUME_DELAY_MS = ms;
+}
+
+/** A new resumable job: id and secret token (same shape as the web client's). */
+export function newJob(): { id: string; token: string } {
+    return { id: randomUUID(), token: randomBytes(32).toString('hex') };
+}
+
 export async function runCompletion(
     api: LumoApi,
     turns: Turn[],
@@ -43,7 +57,7 @@ export async function runCompletion(
 
     const res = await api.request(CHAT_ENDPOINT, {
         json: body,
-        headers: { Accept: 'text/event-stream' },
+        headers: { Accept: 'text/event-stream', ...(opts.job ? { 'x-lumo-resume-token': opts.job.token } : {}) },
         ...(signal ? { signal } : {}),
     });
     if (!res.body) {
@@ -68,6 +82,9 @@ export async function runCompletion(
         switch (ev.kind) {
             case 'queued':
                 onEvent({ type: 'queued' });
+                return;
+            case 'answer_now':
+                onEvent({ type: 'answer_now', jobId: ev.jobId, wait: ev.wait });
                 return;
             case 'model':
                 result.model = ev.model;
@@ -136,16 +153,54 @@ export async function runCompletion(
         }
     };
 
-    const reader = res.body.getReader();
-    for (;;) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        for (const line of splitter.push(value)) {
-            for (const ev of parser.parseLine(line)) await handle(ev);
+    // A resumed job replays its stream from the start (verified live), so on reconnect the events
+    // already handled are skipped by position.
+    let handled = 0;
+    const consume = async (stream: ReadableStream<Uint8Array>, lines: LineSplitter, events: StreamParser) => {
+        let index = 0;
+        const feed = async (batch: string[]) => {
+            for (const line of batch) {
+                for (const ev of events.parseLine(line)) {
+                    index++;
+                    if (index <= handled) continue;
+                    handled = index;
+                    await handle(ev);
+                }
+            }
+        };
+        const reader = stream.getReader();
+        for (;;) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            await feed(lines.push(value));
         }
-    }
-    for (const line of splitter.flush()) {
-        for (const ev of parser.parseLine(line)) await handle(ev);
+        await feed(lines.flush());
+    };
+
+    let stream: ReadableStream<Uint8Array> = res.body;
+    let lines = splitter;
+    let events = parser;
+    for (let attempt = 0; ; attempt++) {
+        let failure: unknown;
+        try {
+            await consume(stream, lines, events);
+        } catch (error) {
+            failure = error;
+        }
+        // Only a broken connection is resumed; a stream that closes cleanly is taken as complete.
+        if (failure === undefined) break;
+        if (signal?.aborted || !opts.job || attempt >= MAX_RESUMES) throw failure;
+        onEvent({ type: 'reconnecting', attempt: attempt + 1 });
+        await new Promise((r) => setTimeout(r, RESUME_DELAY_MS * (attempt + 1)));
+        const again = await api.request(`ai/v1/jobs/${encodeURIComponent(opts.job.id)}/resume`, {
+            method: 'GET',
+            headers: { Accept: 'text/event-stream', 'x-lumo-resume-token': opts.job.token },
+            ...(signal ? { signal } : {}),
+        });
+        if (!again.body) throw new LumoError('no_body', 'Lumo returned an empty response on resume');
+        stream = again.body;
+        lines = new LineSplitter();
+        events = new StreamParser();
     }
 
     // Finalize client tool calls. Arguments arrive as JSON, or (with U2L on) as one ciphertext string.
@@ -186,4 +241,9 @@ export interface ModelInfo {
 export async function fetchModels(api: LumoApi): Promise<ModelInfo[]> {
     const data = await api.getJson<{ data?: ModelInfo[] }>(MODELS_ENDPOINT);
     return data.data ?? [];
+}
+
+/** Ask the backend to answer a queued Max request with Lite now (the web app's "Answer now"). */
+export async function answerNow(api: LumoApi, jobId: string): Promise<void> {
+    await api.request(`ai/v1/jobs/${encodeURIComponent(jobId)}/answer-now`, { method: 'POST' });
 }

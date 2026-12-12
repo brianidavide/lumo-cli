@@ -11,7 +11,7 @@ import { parseArgs } from 'node:util';
 
 import { Agent, PERMISSION_MODES, parseMode, type AgentEvent, type ApprovalRequest, type PermissionMode } from '../agent/agent.js';
 import { memoryFiles, remember } from '../agent/memory.js';
-import { listSessions, loadTurns, renameSession, saveTurns } from '../agent/sessions.js';
+import { listSessions, loadSession as loadSavedSession, loadTurns, renameSession, saveTurns } from '../agent/sessions.js';
 import { interpretReply, type AskUser, type QuestionAnswer } from '../agent/tools/ask-user.js';
 import { shellTool } from '../agent/tools/shell.js';
 import { ALL_TOOLS } from '../agent/tools/index.js';
@@ -19,7 +19,7 @@ import { ApiError, LumoApi } from '../auth/api.js';
 import { loginWithBrowser } from '../auth/fork.js';
 import { clearSession, loadSession, saveSession } from '../auth/session.js';
 import { CLI_VERSION } from '../config.js';
-import type { ClientType } from '../lumo/body.js';
+import { IMAGE_ASPECT_RATIOS, type ClientType, type ImageAspectRatio } from '../lumo/body.js';
 import { fetchLimits, fetchModels } from '../lumo/client.js';
 import { MODELS, type ModelChoice, type TurnImage } from '../lumo/types.js';
 import { fetchUsage, formatUsage } from '../lumo/usage.js';
@@ -49,6 +49,10 @@ Options:
       --no-images           Disable Lumo's image generation tools
       --cwd <dir>           Working directory (default: current)
       --append-system-prompt <text>  Extra instructions added to the system prompt
+      --json-schema <json|file>  Answer only with JSON matching this schema (prints just the JSON; no tools)
+      --aspect <ratio>      Generated images: 1:1 | 2:3 | 3:2 | 9:16 | 16:9
+      --answer-now          When Lumo Max is busy, answer with Lite instead of waiting
+      --no-title            Don't name new sessions automatically (naming uses one Lite message)
       --session-id <id>     Use this session id (new session)
   -r, --resume <id>         Resume a saved session
   -o, --output-format <f>   text (default) | stream-json
@@ -80,6 +84,26 @@ interface Options {
     inputFormat: 'text' | 'stream-json';
     clientType: ClientType;
     appendSystemPrompt?: string;
+    answerNow: boolean;
+    aspect?: ImageAspectRatio;
+    jsonSchema?: { name: string; schema: Record<string, unknown> };
+    titles: boolean;
+}
+
+/** `--json-schema` takes inline JSON or a file path; the schema may be wrapped as {name, schema}. */
+async function loadJsonSchema(arg: string): Promise<{ name: string; schema: Record<string, unknown> }> {
+    let text = arg.trim();
+    if (!text.startsWith('{')) text = await readFile(arg, 'utf8').catch(() => fail(`cannot read schema file "${arg}"`));
+    let parsed: Record<string, unknown>;
+    try {
+        parsed = JSON.parse(text) as Record<string, unknown>;
+    } catch (error) {
+        fail(`--json-schema is not valid JSON: ${(error as Error).message}`);
+    }
+    if (parsed.schema && typeof parsed.schema === 'object') {
+        return { name: typeof parsed.name === 'string' ? parsed.name : 'answer', schema: parsed.schema as Record<string, unknown> };
+    }
+    return { name: 'answer', schema: parsed };
 }
 
 function fail(msg: string): never {
@@ -149,6 +173,9 @@ async function makeAgent(opts: Options, approve?: (req: ApprovalRequest) => Prom
         webSearch: opts.web,
         images: opts.images,
         clientType: opts.clientType,
+        answerNow: opts.answerNow ? 'auto' : 'off',
+        ...(opts.aspect ? { imageAspectRatio: opts.aspect } : {}),
+        ...(opts.jsonSchema ? { jsonSchema: opts.jsonSchema } : {}),
         ...(opts.appendSystemPrompt ? { appendSystemPrompt: opts.appendSystemPrompt } : {}),
         ...(approve ? { approve } : {}),
         ...(askUser ? { askUser } : {}),
@@ -169,10 +196,17 @@ async function runPrint(opts: Options, prompt: string): Promise<void> {
     const ac = new AbortController();
     process.once('SIGINT', () => ac.abort());
     let isError = false;
+    let finalText = '';
     await agent.run(prompt, (e) => {
-        if (e.type === 'turn_end') isError = e.isError;
-        renderer.handle(e);
+        if (e.type === 'turn_end') {
+            isError = e.isError;
+            finalText = e.text;
+        }
+        // With --json-schema stdout carries only the JSON answer; progress goes to stderr if verbose.
+        if (!opts.jsonSchema) renderer.handle(e);
+        else if (e.type === 'error') process.stderr.write(`${red(`✗ ${e.message}`)}\n`);
     }, ac.signal);
+    if (opts.jsonSchema) process.stdout.write(`${finalText.trim()}\n`);
     await saveTurns(opts.sessionId, opts.cwd, agent.turns);
     process.exitCode = isError ? 1 : 0;
 }
@@ -367,6 +401,8 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
         }
     });
 
+    let titled = Boolean((await loadSavedSession(opts.sessionId))?.title);
+    let titling: Promise<unknown> = Promise.resolve();
     let pendingContext = '';
     let pendingImages: TurnImage[] = [];
     const save = () => saveTurns(opts.sessionId, opts.cwd, agent.turns);
@@ -379,11 +415,19 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
         await agent.run(full, (e) => renderer.handle(e), current.signal, images);
         current = undefined;
         await save();
+        if (opts.titles && !titled && agent.userPrompts().length >= 1) {
+            titled = true;
+            // In the background: one Lite message; the REPL does not wait for it.
+            titling = agent.title().then(
+                (title) => (title ? saveTurns(opts.sessionId, opts.cwd, agent.turns, title) : undefined),
+                () => undefined
+            );
+        }
     };
 
     if (initialPrompt) await turn(initialPrompt);
 
-    for (;;) {
+    repl: for (;;) {
         let line: string;
         try {
             line = await ask(promptText());
@@ -407,8 +451,7 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
             switch (cmd) {
                 case 'exit':
                 case 'quit':
-                    rl.close();
-                    return;
+                    break repl;
                 case 'help':
                     process.stdout.write(HELP);
                     break;
@@ -529,6 +572,9 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
         }
         await turn(input);
     }
+    rl.close();
+    // Let a title still on its way be saved (bounded wait).
+    await Promise.race([titling, new Promise((r) => setTimeout(r, 10_000).unref())]);
     process.stdout.write(dim(`\nSession saved. Resume with: lumo-cli -r ${opts.sessionId}\n`));
 }
 
@@ -553,6 +599,10 @@ async function main(): Promise<void> {
             'input-format': { type: 'string' },
             'client-type': { type: 'string' },
             'append-system-prompt': { type: 'string' },
+            'answer-now': { type: 'boolean' },
+            aspect: { type: 'string' },
+            'json-schema': { type: 'string' },
+            'no-title': { type: 'boolean' },
             json: { type: 'boolean' },
             // Accepted for compatibility with hosts that launch Claude-style CLIs.
             verbose: { type: 'boolean' },
@@ -608,6 +658,9 @@ async function main(): Promise<void> {
     if (values['auto-edit']) mode = 'auto-edit';
     if (values.yolo) mode = 'yolo';
     if (values.plan) mode = 'plan';
+    const aspect = values.aspect as ImageAspectRatio | undefined;
+    if (aspect && !(IMAGE_ASPECT_RATIOS as readonly string[]).includes(aspect)) fail(`unknown aspect "${aspect}" (${IMAGE_ASPECT_RATIOS.join(', ')})`);
+    const jsonSchema = values['json-schema'] ? await loadJsonSchema(values['json-schema']) : undefined;
     const outputFormat = (values['output-format'] ?? 'text') as Options['outputFormat'];
     const inputFormat = (values['input-format'] ?? 'text') as Options['inputFormat'];
     if (!['text', 'stream-json'].includes(outputFormat)) fail(`unknown output format "${outputFormat}"`);
@@ -626,6 +679,10 @@ async function main(): Promise<void> {
         inputFormat,
         clientType: (values['client-type'] ?? 'frontend') as ClientType,
         ...(values['append-system-prompt'] ? { appendSystemPrompt: values['append-system-prompt'] } : {}),
+        answerNow: Boolean(values['answer-now']),
+        ...(aspect ? { aspect } : {}),
+        ...(jsonSchema ? { jsonSchema } : {}),
+        titles: !values['no-title'],
     };
 
     const prompt = [first, ...rest].filter((x): x is string => typeof x === 'string').join(' ') || undefined;

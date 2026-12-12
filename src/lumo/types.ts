@@ -70,4 +70,6 @@ export type LumoEvent =
     | { type: 'server_tool_result'; id: string; content: string }
     | { type: 'image'; id: string; data: string; seed?: number }
     | { type: 'usage'; usage: StreamUsage }
+    | { type: 'answer_now'; jobId: string; wait: number | null }
+    | { type: 'reconnecting'; attempt: number }
     | { type: 'error'; code: string; message: string };
