@@ -9,11 +9,12 @@ import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
 import { parseArgs } from 'node:util';
 
-import { Agent, PERMISSION_MODES, parseMode, type AgentEvent, type ApprovalRequest, type PermissionMode } from '../agent/agent.js';
+import { Agent, PERMISSION_MODES, parseMode, TOOL_IMAGES_PREFIX, type AgentEvent, type ApprovalRequest, type PermissionMode } from '../agent/agent.js';
 import { memoryFiles, remember } from '../agent/memory.js';
 import { loadSkills, skillDirs, type Skill } from '../agent/skills.js';
 import { HookRunner, readSettings } from '../agent/hooks.js';
 import { attachBlocks, attachMentions } from '../agent/attachments.js';
+import { ACP_MODES, eventToUpdates, mcpServersFromAcp, permissionRequest, promptFromBlocks, type SessionUpdate } from '../acp/translate.js';
 import { commandDirs, expandCommand, loadCommands, type SlashCommand } from '../agent/commands.js';
 import { agentDirs, DEFAULT_AGENT_MODELS, loadAgents, routeModel, type AgentDefinition, type AgentModelTable } from '../agent/subagents.js';
 import { discoverPlugins, pluginAgentsDir, pluginHooks, pluginMcpConfig, pluginSkillsDir, type Plugin } from '../agent/plugins.js';
@@ -72,6 +73,7 @@ Options:
       --plugin-dir <dir>    Load a Claude Code plugin from this folder (repeatable)
       --claude-plugins      Also load the plugins installed and enabled in Claude Code
       --max-turns <n>       At most n Lumo messages per prompt (default 60)
+      --acp                 Speak the Agent Client Protocol on stdio (Zed and other ACP editors)
       --session-id <id>     Use this session id (new session)
   -r, --resume <id>         Resume a saved session
   -o, --output-format <f>   text (default) | stream-json
@@ -285,6 +287,123 @@ async function makeAgent(opts: Options, approve?: (req: ApprovalRequest) => Prom
         agent.turns = turns;
     }
     return agent;
+}
+
+/** ACP (Agent Client Protocol) over stdio, for Zed and other ACP editors. */
+async function runAcp(base: Options): Promise<void> {
+    const acp = await import('@agentclientprotocol/sdk');
+    type Session = { agent: Agent; cwd: string; abort?: AbortController; always: Set<string>; hub?: McpHub };
+    const sessions = new Map<string, Session>();
+    let client: { request: (m: string, p: unknown) => Promise<any>; notify: (m: string, p: unknown) => Promise<void> } | undefined;
+    const update = (sessionId: string, u: SessionUpdate) => client?.notify('session/update', { sessionId, update: u });
+
+    const open = async (sessionId: string, cwd: string, mcpServers: unknown[], resume: boolean): Promise<Session> => {
+        const servers = mcpServersFromAcp(mcpServers ?? []);
+        const opts: Options = {
+            ...base,
+            cwd,
+            sessionId,
+            resume,
+            outputFormat: 'stream-json',
+            mcpConfigs: [...base.mcpConfigs, ...(Object.keys(servers).length ? [JSON.stringify({ mcpServers: servers })] : [])],
+        };
+        const session: Session = { cwd, always: new Set(), agent: undefined as unknown as Agent };
+        mcpHub = undefined; // one MCP hub per session: the editor gives each session its servers
+        session.agent = await makeAgent(opts, async (req) => {
+            if (!req.reason && session.always.has(req.name)) return true;
+            if (!client) return false;
+            const res = await client.request('session/request_permission', { sessionId, ...permissionRequest(req, `perm-${randomUUID()}`, cwd) });
+            const choice = res?.outcome?.outcome === 'selected' ? String(res.outcome.optionId) : 'cancelled';
+            if (choice === 'allow_always') session.always.add(req.name);
+            return choice === 'allow_once' || choice === 'allow_always';
+        });
+        session.hub = mcpHub;
+        sessions.set(sessionId, session);
+        return session;
+    };
+    const modes = (agent: Agent) => ({ currentModeId: agent.mode, availableModes: ACP_MODES.map((m) => ({ ...m })) });
+
+    const app = acp
+        .agent({ name: 'lumo-cli', version: CLI_VERSION } as never)
+        .onConnect(((ctx: { client: typeof client }) => {
+            client = ctx.client;
+        }) as never)
+        .onRequest('initialize' as never, (async () => {
+            const signedIn = Boolean(await loadSession());
+            return {
+                protocolVersion: acp.PROTOCOL_VERSION,
+                agentCapabilities: { loadSession: true, promptCapabilities: { image: true, embeddedContext: true }, mcpCapabilities: { http: true, sse: true } },
+                agentInfo: { name: 'lumo-cli', title: 'Lumo (lumo-cli)', version: CLI_VERSION },
+                authMethods: signedIn ? [] : [{ id: 'lumo-login', name: 'Sign in to Proton', description: 'Run `lumo-cli login` in a terminal, then try again.' }],
+            };
+        }) as never)
+        .onRequest('authenticate' as never, (async () => {
+            if (!(await loadSession())) throw acp.RequestError.authRequired(undefined, 'Not signed in: run `lumo-cli login` in a terminal.');
+            return {};
+        }) as never)
+        .onRequest('session/new' as never, (async ({ params, client: c }: { params: { cwd: string; mcpServers: unknown[] }; client: typeof client }) => {
+            client ??= c;
+            const sessionId = randomUUID();
+            const s = await open(sessionId, params.cwd, params.mcpServers, false);
+            return { sessionId, modes: modes(s.agent) };
+        }) as never)
+        .onRequest('session/load' as never, (async ({ params, client: c }: { params: { sessionId: string; cwd: string; mcpServers: unknown[] }; client: typeof client }) => {
+            client ??= c;
+            const s = await open(params.sessionId, params.cwd, params.mcpServers, true);
+            // Replay the conversation so the editor shows it.
+            for (const t of s.agent.turns) {
+                if (t.role === 'user' && !t.content.startsWith(TOOL_IMAGES_PREFIX)) await update(params.sessionId, { sessionUpdate: 'user_message_chunk', content: { type: 'text', text: t.content } });
+                else if (t.role === 'assistant' && t.content) await update(params.sessionId, { sessionUpdate: 'agent_message_chunk', content: { type: 'text', text: t.content } });
+            }
+            return { modes: modes(s.agent) };
+        }) as never)
+        .onRequest('session/set_mode' as never, (async ({ params }: { params: { sessionId: string; modeId: string } }) => {
+            const s = sessions.get(params.sessionId);
+            if (!s) throw new Error(`unknown session ${params.sessionId}`);
+            const mode = parseMode(params.modeId);
+            if (!mode) throw new Error(`unknown mode ${params.modeId}`);
+            s.agent.setMode(mode);
+            await update(params.sessionId, { sessionUpdate: 'current_mode_update', currentModeId: mode });
+            return {};
+        }) as never)
+        .onRequest('session/prompt' as never, (async ({ params }: { params: { sessionId: string; prompt: unknown[] } }) => {
+            const s = sessions.get(params.sessionId);
+            if (!s) throw new Error(`unknown session ${params.sessionId}`);
+            const blocks = promptFromBlocks(params.prompt, s.cwd);
+            const attached = await attachMentions(blocks.text, s.cwd);
+            const images = [...blocks.images, ...attached.images];
+            s.abort = new AbortController();
+            let end: { isError: boolean; text: string } | undefined;
+            let errorCode = '';
+            await s.agent.run(
+                attached.text,
+                (e) => {
+                    if (e.type === 'turn_end') end = e;
+                    if (e.type === 'error') errorCode = e.code;
+                    for (const u of eventToUpdates(e, s.cwd)) void update(params.sessionId, u);
+                },
+                s.abort.signal,
+                images.length ? images : undefined
+            );
+            const cancelled = s.abort.signal.aborted;
+            s.abort = undefined;
+            await saveTurns(params.sessionId, s.cwd, s.agent.turns);
+            return { stopReason: cancelled ? 'cancelled' : errorCode === 'max_rounds' ? 'max_turn_requests' : end?.isError && errorCode === 'refusal' ? 'refusal' : 'end_turn' };
+        }) as never)
+        .onNotification('session/cancel' as never, (({ params }: { params: { sessionId: string } }) => {
+            sessions.get(params.sessionId)?.abort?.abort();
+        }) as never);
+
+    const output = new WritableStream<Uint8Array>({ write: (chunk) => void process.stdout.write(chunk) });
+    const input = new ReadableStream<Uint8Array>({
+        start(controller) {
+            process.stdin.on('data', (d: Buffer) => controller.enqueue(new Uint8Array(d)));
+            process.stdin.on('end', () => controller.close());
+        },
+    });
+    const conn = app.connect(acp.ndJsonStream(output, input));
+    await conn.closed;
+    await Promise.all([...sessions.values()].map((s) => s.hub?.close()));
 }
 
 /** One-shot `-p` with text output. */
@@ -830,6 +949,7 @@ async function main(): Promise<void> {
             'plugin-dir': { type: 'string', multiple: true },
             'claude-plugins': { type: 'boolean' },
             'max-turns': { type: 'string' },
+            acp: { type: 'boolean' },
             json: { type: 'boolean' },
             // Accepted for compatibility with hosts that launch Claude-style CLIs.
             verbose: { type: 'boolean' },
@@ -943,6 +1063,7 @@ async function main(): Promise<void> {
 
     const prompt = [first, ...rest].filter((x): x is string => typeof x === 'string').join(' ') || undefined;
 
+    if (values.acp) return runAcp(opts);
     if (outputFormat === 'stream-json' || inputFormat === 'stream-json') {
         if (inputFormat !== 'stream-json' && !prompt) fail('a prompt is required with --output-format stream-json');
         return runStreamJson(opts, prompt);
