@@ -1,0 +1,1 @@
+In questa cartella i test di carrello.py falliscono (`python3 -m unittest test_carrello -v`). Correggi carrello.py secondo la sua docstring, senza modificare i test, ed esegui i test per verificare. Alla fine rispondi con una riga per ogni bug corretto.
