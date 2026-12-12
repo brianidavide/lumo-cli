@@ -12,6 +12,7 @@ import { parseArgs } from 'node:util';
 import { Agent, PERMISSION_MODES, parseMode, type AgentEvent, type ApprovalRequest, type PermissionMode } from '../agent/agent.js';
 import { memoryFiles, remember } from '../agent/memory.js';
 import { loadSkills, skillDirs } from '../agent/skills.js';
+import { addPersonalServer, loadMcpConfigs, McpHub, personalMcpFile, removePersonalServer, type McpServerStatus } from '../agent/mcp.js';
 import { listSessions, loadSession as loadSavedSession, loadTurns, renameSession, saveTurns } from '../agent/sessions.js';
 import { interpretReply, type AskUser, type QuestionAnswer } from '../agent/tools/ask-user.js';
 import { shellTool } from '../agent/tools/shell.js';
@@ -36,6 +37,9 @@ Usage:
   lumo-cli status                   Show session, remaining usage and models
   lumo-cli usage [days]             Token usage per model (default: last 7 days)
   lumo-cli sessions                 Saved sessions, most recent first
+  lumo-cli mcp list                 MCP servers and their tools
+  lumo-cli mcp add <name> <command> [args...]   Add a stdio MCP server (or: add <name> --url <url>)
+  lumo-cli mcp remove <name>        Remove an MCP server
   lumo-cli auth status --json       Machine-readable sign-in check
   lumo-cli [options] [prompt]       Interactive session (prompt optional)
   lumo-cli -p "prompt" [options]    Run one prompt and exit
@@ -57,6 +61,8 @@ Options:
       --no-title            Don't name new sessions automatically (naming uses one Lite message)
       --skill-dir <dir>     Also load skills from this folder (repeatable); always loaded:
                             ./.lumo/skills and ~/.config/lumo-cli/skills
+      --mcp-config <json|file>  MCP servers, Claude Code schema {"mcpServers":{...}} (repeatable);
+                            ~/.config/lumo-cli/mcp.json is always read unless --strict-mcp-config
       --session-id <id>     Use this session id (new session)
   -r, --resume <id>         Resume a saved session
   -o, --output-format <f>   text (default) | stream-json
@@ -73,6 +79,7 @@ Interactive commands:
   /image <file>       attach an image          /usage, /limits    usage and remaining quota
   !<command>          run a shell command yourself; its output goes with your next message
   /undo               undo Lumo's last file change
+  /mcp                MCP servers and their tools
   /skills             list local skills       /thinking, /clear, /help, /exit
 `;
 
@@ -94,6 +101,21 @@ interface Options {
     jsonSchema?: { name: string; schema: Record<string, unknown> };
     titles: boolean;
     skillDirs: string[];
+    mcpConfigs: string[];
+    strictMcp: boolean;
+}
+
+/** Connected MCP servers of this process; closed on exit. */
+let mcpHub: McpHub | undefined;
+
+async function connectMcp(opts: Options, quiet: boolean): Promise<McpHub> {
+    // --strict-mcp-config: only the configs given on the command line, not the personal file.
+    const configs = await loadMcpConfigs(opts.mcpConfigs, opts.cwd, !opts.strictMcp);
+    const hub = await McpHub.connect(configs, opts.cwd);
+    if (!quiet) {
+        for (const st of hub.status) if (!st.ok) process.stderr.write(yellow(`MCP server "${st.name}" not available: ${st.error}\n`));
+    }
+    return hub;
 }
 
 /** `--json-schema` takes inline JSON or a file path; the schema may be wrapped as {name, schema}. */
@@ -171,8 +193,10 @@ async function cmdStatus(): Promise<void> {
 async function makeAgent(opts: Options, approve?: (req: ApprovalRequest) => Promise<boolean>, askUser?: AskUser): Promise<Agent> {
     const api = await LumoApi.fromStoredSession();
     const skills = await loadSkills(skillDirs(opts.cwd, opts.skillDirs));
+    mcpHub ??= await connectMcp(opts, opts.outputFormat === 'stream-json');
     const agent = new Agent({
         skills,
+        extraTools: mcpHub.tools,
         api,
         cwd: opts.cwd,
         model: opts.model,
@@ -297,7 +321,7 @@ async function runStreamJson(opts: Options, firstPrompt: string | undefined): Pr
     emitter.init({
         model: opts.model,
         cwd: opts.cwd,
-        tools: ALL_TOOLS.map((t) => t.definition.function.name),
+        tools: [...ALL_TOOLS, ...(mcpHub?.tools ?? [])].map((t) => t.definition.function.name),
         permissionMode: opts.mode === 'yolo' ? 'bypassPermissions' : opts.mode === 'auto-edit' ? 'acceptEdits' : opts.mode === 'plan' ? 'plan' : 'default',
     });
 
@@ -383,6 +407,17 @@ function formatSession(s: { id: string; updatedAt: string; title: string; prompt
 }
 
 const IMAGE_TYPES = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif']);
+
+function formatMcpStatus(status: McpServerStatus[]): string {
+    if (!status.length) return `no MCP servers (add one with: lumo-cli mcp add <name> <command> [args...], or --mcp-config)`;
+    return status
+        .map((st) =>
+            st.ok
+                ? `${green('●')} ${bold(st.name)} ${dim(`${st.tools.length} tools`)}\n  ${dim(st.tools.join(', '))}`
+                : `${red('●')} ${bold(st.name)} ${red(st.error ?? 'failed')}`
+        )
+        .join('\n');
+}
 
 /** Interactive REPL. */
 async function runInteractive(opts: Options, initialPrompt: string | undefined): Promise<void> {
@@ -622,6 +657,9 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
                     }
                     break;
                 }
+                case 'mcp':
+                    process.stdout.write(`${formatMcpStatus(mcpHub?.status ?? [])}\n`);
+                    break;
                 case 'skills': {
                     const list = await loadSkills(skillDirs(opts.cwd, opts.skillDirs));
                     process.stdout.write(
@@ -681,6 +719,8 @@ async function main(): Promise<void> {
             'json-schema': { type: 'string' },
             'no-title': { type: 'boolean' },
             'skill-dir': { type: 'string', multiple: true },
+            'mcp-config': { type: 'string', multiple: true },
+            'strict-mcp-config': { type: 'boolean' },
             json: { type: 'boolean' },
             // Accepted for compatibility with hosts that launch Claude-style CLIs.
             verbose: { type: 'boolean' },
@@ -709,6 +749,28 @@ async function main(): Promise<void> {
     if (first === 'status') return cmdStatus();
     if (first === 'usage') {
         process.stdout.write(`${formatUsage(await fetchUsage(await LumoApi.fromStoredSession(), Number(rest[0]) || 7))}\n`);
+        return;
+    }
+    if (first === 'mcp') {
+        const sub = rest[0];
+        if (sub === 'add') {
+            const name = rest[1];
+            if (!name) fail('usage: lumo-cli mcp add <name> <command> [args...]  |  mcp add <name> --url <url>');
+            const url = rest[2] === '--url' ? rest[3] : undefined;
+            if (url) await addPersonalServer(name, { type: url.endsWith('/sse') ? 'sse' : 'http', url });
+            else if (rest[2]) await addPersonalServer(name, { command: rest[2], args: rest.slice(3) });
+            else fail('missing command or --url');
+            process.stdout.write(`added "${name}" to ${personalMcpFile()}\n`);
+            return;
+        }
+        if (sub === 'remove') {
+            process.stdout.write((await removePersonalServer(rest[1] ?? '')) ? `removed "${rest[1]}"\n` : `no server "${rest[1]}"\n`);
+            return;
+        }
+        const configs = await loadMcpConfigs(values['mcp-config'] ?? [], values.cwd ?? process.cwd());
+        const hub = await McpHub.connect(configs, values.cwd ?? process.cwd());
+        process.stdout.write(`${formatMcpStatus(hub.status)}\n`);
+        await hub.close();
         return;
     }
     if (first === 'sessions') {
@@ -762,6 +824,8 @@ async function main(): Promise<void> {
         ...(jsonSchema ? { jsonSchema } : {}),
         titles: !values['no-title'],
         skillDirs: values['skill-dir'] ?? [],
+        mcpConfigs: values['mcp-config'] ?? [],
+        strictMcp: Boolean(values['strict-mcp-config']),
     };
 
     const prompt = [first, ...rest].filter((x): x is string => typeof x === 'string').join(' ') || undefined;
@@ -783,7 +847,9 @@ async function main(): Promise<void> {
     return runInteractive(opts, prompt);
 }
 
-main().catch((error: unknown) => {
+main()
+    .then(() => mcpHub?.close())
+    .catch((error: unknown) => {
     if (error instanceof ApiError && (error.status === 401 || error.status === 403)) {
         fail(`${error.message}\nYour session may have expired: run \`lumo-cli login\`.`);
     }

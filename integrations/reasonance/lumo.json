@@ -23,7 +23,7 @@
 	"dialect": "claude-stream-json",
 	"turnDelivery": "stdin-stream-json",
 	"interrupt": "control-line",
-	"mcpInject": "none",
+	"mcpInject": "argv-mcp-config",
 	"systemInstructions": "argv-append-system-prompt",
 	"media": {
 		"images": "none",
@@ -42,7 +42,7 @@
 			"stream-json",
 			"--output-format",
 			"stream-json",
-			"--yolo",
+			"--yolo", "--strict-mcp-config",
 			"--session-id",
 			"{sessionId}",
 			{
@@ -56,7 +56,7 @@
 			"stream-json",
 			"--output-format",
 			"stream-json",
-			"--yolo",
+			"--yolo", "--strict-mcp-config",
 			"--resume",
 			"{sessionId}",
 			{

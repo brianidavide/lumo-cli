@@ -74,6 +74,19 @@ Skills use the open Agent Skills format, the same one Lumo's web app uses: a fol
 
 Folders: `./.lumo/skills/<name>/` (project), `~/.config/lumo-cli/skills/<name>/` (personal), and any folder given with `--skill-dir`. `/skills` lists them.
 
+## MCP servers
+
+lumo-cli connects to MCP servers, local (stdio) or remote (HTTP, SSE), with the same configuration schema as Claude Code: `{"mcpServers": {"name": {"command", "args", "env"} | {"type": "http", "url", "headers"}}}`. Their tools reach Lumo as `mcp__<server>__<tool>`.
+
+```sh
+lumo-cli mcp add browser node /path/to/server.js   # saved in ~/.config/lumo-cli/mcp.json
+lumo-cli mcp add docs --url https://example.com/mcp
+lumo-cli mcp list
+lumo-cli --mcp-config servers.json                 # or inline JSON; --strict-mcp-config ignores mcp.json
+```
+
+Tools the server marks read-only run without asking; the others follow the command approval rules. MCP results count as outside content: in `yolo` and `auto-edit` the next actions are confirmed again. Mark a server you trust with `"trusted": true` to skip that. Tool definitions go to Proton outside the encrypted messages, as for every client tool: don't put secrets in them.
+
 ## More options
 
 - `--json-schema '<schema>'` (or a file): Lumo answers only with JSON matching the schema, and stdout carries just that JSON. One round, no tools.

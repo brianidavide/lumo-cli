@@ -19,6 +19,8 @@ function oneLine(v: unknown, max = 160): string {
 
 function toolLabel(name: string, input: unknown): string {
     const i = (input ?? {}) as Record<string, unknown>;
+    const mcp = /^mcp__(.+?)__(.+)$/.exec(name);
+    if (mcp) return `${mcp[1]}: ${mcp[2]}${Object.keys(i).length ? ` ${oneLine(JSON.stringify(i), 160)}` : ''}`;
     switch (name) {
         case 'run_shell_command':
             return `$ ${oneLine(i.command, 200)}`;

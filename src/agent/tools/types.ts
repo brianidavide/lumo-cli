@@ -24,6 +24,8 @@ export interface LocalTool {
     readOnly: boolean;
     /** Runs programs (approval rules differ from file edits in auto-edit mode). */
     exec?: boolean;
+    /** Its results may carry text from outside (web pages, other systems): treat as untrusted. */
+    external?: boolean;
     /**
      * For tools that change one file: the change the call would make, without making it
      * (approval preview and /undo). Undefined when the call would fail.
