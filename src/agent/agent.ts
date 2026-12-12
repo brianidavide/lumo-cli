@@ -3,7 +3,7 @@
  * machine, feed the results back, and repeat until Lumo answers without tool calls.
  * Turn bookkeeping mirrors Proton's client (`appendClientToolResults` in lumo-api-client).
  */
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import type { LumoApi } from '../auth/api.js';
@@ -17,6 +17,7 @@ import { ASK_USER_TOOL_NAME, askUserToolDefinition, formatAnswers, parseQuestion
 import { systemPrompt } from './prompt.js';
 import { SUMMARY_PREFIX } from './sessions.js';
 import { ALL_TOOLS, toolByName, type LocalTool, type ToolResult } from './tools/index.js';
+import type { FileChange } from './tools/types.js';
 
 /**
  * - ask: reads freely, asks before edits and commands
@@ -39,6 +40,8 @@ export interface ApprovalRequest {
     input: Record<string, unknown>;
     /** Set when the call needs confirmation whatever the mode; "always allow" must not skip it. */
     reason?: string;
+    /** For file edits: what the file looks like before and after, for a diff. */
+    change?: FileChange;
 }
 
 export type AgentEvent =
@@ -91,6 +94,8 @@ export class Agent {
     tainted = false;
 
     private readonly extraTools: LocalTool[];
+    /** File contents before each change Lumo made, newest last, for /undo. */
+    private readonly undoStack: { path: string; before: string | null }[] = [];
 
     constructor(private opts: AgentOptions) {
         this.extraTools = skillTools(opts.skills ?? []);
@@ -183,6 +188,18 @@ export class Agent {
         );
         const title = result.text.replace(/^["'“”\s]+|["'“”\s.]+$/g, '').trim();
         return title ? title.slice(0, 80) : undefined;
+    }
+
+    /** Undo the last file change Lumo made. Returns what was undone, or undefined when nothing is left. */
+    async undo(): Promise<{ path: string; removed: boolean } | undefined> {
+        const last = this.undoStack.pop();
+        if (!last) return undefined;
+        if (last.before === null) {
+            await rm(last.path, { force: true });
+            return { path: last.path, removed: true };
+        }
+        await writeFile(last.path, last.before, 'utf8');
+        return { path: last.path, removed: false };
     }
 
     /** Prompts the user typed, oldest first, with their index in `turns`. */
@@ -390,6 +407,7 @@ export class Agent {
         if (!tool) return { content: `Unknown tool ${name}`, isError: true };
         const decision = this.decide(name, input);
         if (decision.action === 'deny') return { content: decision.why, isError: true };
+        const change = tool.plan ? await tool.plan(input, { cwd: this.opts.cwd }).catch(() => undefined) : undefined;
         if (decision.action === 'ask') {
             if (!this.opts.approve) {
                 // No one to ask (scripts, hosts). In an autonomous mode chosen by the host, calls that
@@ -407,6 +425,7 @@ export class Agent {
                     summary: tool.describe(input),
                     input,
                     ...(decision.reason ? { reason: decision.reason } : {}),
+                    ...(change ? { change } : {}),
                 });
                 if (!ok) return { content: 'The user denied this action.', isError: true };
             }
@@ -415,7 +434,9 @@ export class Agent {
             this.tainted = true;
         }
         try {
-            return await tool.run(input, { cwd: this.opts.cwd, ...(signal ? { signal } : {}) });
+            const result = await tool.run(input, { cwd: this.opts.cwd, ...(signal ? { signal } : {}) });
+            if (change && !result.isError) this.undoStack.push({ path: change.path, before: change.before });
+            return result;
         } catch (error) {
             return { content: `Error: ${error instanceof Error ? error.message : String(error)}`, isError: true };
         }

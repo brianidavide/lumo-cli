@@ -65,6 +65,12 @@ export const writeFileTool: LocalTool = {
         },
     },
     describe: (a) => `write ${String(a.file_path)}`,
+    async plan(args, ctx) {
+        if (typeof args.file_path !== 'string' || typeof args.content !== 'string') return undefined;
+        const file = resolvePath(ctx, args.file_path);
+        const before = await readFile(file, 'utf8').catch(() => null);
+        return { path: file, before, after: args.content };
+    },
     async run(args, ctx) {
         const file = resolvePath(ctx, str(args, 'file_path'));
         const content = str(args, 'content');
@@ -96,6 +102,19 @@ export const editFileTool: LocalTool = {
         },
     },
     describe: (a) => `edit ${String(a.file_path)}`,
+    async plan(args, ctx) {
+        if (typeof args.file_path !== 'string' || typeof args.old_string !== 'string' || typeof args.new_string !== 'string') return undefined;
+        if (!args.old_string) return undefined;
+        const file = resolvePath(ctx, args.file_path);
+        const text = await readFile(file, 'utf8').catch(() => null);
+        if (text === null) return undefined;
+        const count = text.split(args.old_string).length - 1;
+        const all = args.replace_all === true;
+        if (count === 0 || (count > 1 && !all)) return undefined;
+        const newS = args.new_string;
+        const after = all ? text.split(args.old_string).join(newS) : text.replace(args.old_string, () => newS);
+        return { path: file, before: text, after };
+    },
     async run(args, ctx) {
         const file = resolvePath(ctx, str(args, 'file_path'));
         const oldS = str(args, 'old_string');
