@@ -10,10 +10,32 @@ import type { LumoApi } from '../auth/api.js';
 import type { ClientType } from '../lumo/body.js';
 import { runCompletion, type CompletionResult } from '../lumo/client.js';
 import type { ModelChoice, ServerToolName, StreamUsage, Turn } from '../lumo/types.js';
+import { EXTERNAL_SERVER_TOOLS, isOutsideProject, riskyCall } from './guard.js';
 import { systemPrompt } from './prompt.js';
 import { ALL_TOOLS, toolByName, type ToolResult } from './tools/index.js';
 
-export type PermissionMode = 'ask' | 'auto' | 'plan';
+/**
+ * - ask: reads freely, asks before edits and commands
+ * - auto-edit: edits files on its own, asks before commands
+ * - yolo: acts without asking
+ * - plan: read and search only
+ * Whatever the mode, risky calls (guard.ts) and actions after external content are confirmed.
+ */
+export const PERMISSION_MODES = ['ask', 'auto-edit', 'yolo', 'plan'] as const;
+export type PermissionMode = (typeof PERMISSION_MODES)[number];
+
+export function parseMode(value: string): PermissionMode | undefined {
+    if (value === 'auto') return 'yolo';
+    return (PERMISSION_MODES as readonly string[]).includes(value) ? (value as PermissionMode) : undefined;
+}
+
+export interface ApprovalRequest {
+    name: string;
+    summary: string;
+    input: Record<string, unknown>;
+    /** Set when the call needs confirmation whatever the mode; "always allow" must not skip it. */
+    reason?: string;
+}
 
 export type AgentEvent =
     | { type: 'round_start'; round: number }
@@ -40,13 +62,15 @@ export interface AgentOptions {
     clientType: ClientType;
     /** Extra instructions from the host (`--append-system-prompt`). */
     appendSystemPrompt?: string;
-    /** Asked before a non-read-only tool runs in `ask` mode. */
-    approve?: (name: string, summary: string, input: Record<string, unknown>) => Promise<boolean>;
+    /** Asked when a call needs the user's confirmation. Without it such calls are denied. */
+    approve?: (req: ApprovalRequest) => Promise<boolean>;
     maxRounds?: number;
 }
 
 export class Agent {
     turns: Turn[] = [];
+    /** The conversation has taken in text from outside (web results, files outside the project). */
+    tainted = false;
 
     constructor(private opts: AgentOptions) {}
 
@@ -96,6 +120,7 @@ export class Agent {
         let rounds = 0;
         let isError = false;
         const pendingImages: Promise<void>[] = [];
+        const serverCalls = new Map<string, string>();
 
         try {
             for (rounds = 1; rounds <= maxRounds; rounds++) {
@@ -125,11 +150,13 @@ export class Agent {
                                 return;
                             case 'server_tool_call':
                                 // Announce (no arguments) then dispatch (with arguments): show the dispatch only.
+                                serverCalls.set(ev.id, ev.name);
                                 if (ev.arguments !== undefined) {
                                     emit({ type: 'tool_use', id: ev.id, name: ev.name, input: safeParse(ev.arguments), local: false });
                                 }
                                 return;
                             case 'server_tool_result':
+                                if (serverCalls.get(ev.id) && EXTERNAL_SERVER_TOOLS.has(serverCalls.get(ev.id)!)) this.tainted = true;
                                 emit({ type: 'tool_result', id: ev.id, content: ev.content, isError: false });
                                 return;
                             case 'image':
@@ -194,17 +221,53 @@ export class Agent {
         return finalText;
     }
 
+    /** Decide whether a call runs, is denied, or needs the user's confirmation. */
+    decide(name: string, input: Record<string, unknown>): { action: 'allow' } | { action: 'deny'; why: string } | { action: 'ask'; reason?: string } {
+        const tool = toolByName(name);
+        if (!tool) return { action: 'deny', why: `Unknown tool ${name}` };
+        const mode = this.opts.mode;
+        if (mode === 'plan' && !tool.readOnly) {
+            return { action: 'deny', why: 'Plan mode: this action is not allowed. Propose it in your plan instead.' };
+        }
+        const risky = riskyCall(name, input, this.opts.cwd);
+        if (risky) return { action: 'ask', reason: risky };
+        if (tool.readOnly) return { action: 'allow' };
+        if (this.tainted && (mode === 'yolo' || mode === 'auto-edit')) {
+            return { action: 'ask', reason: 'the conversation contains content from outside (web or files outside the project)' };
+        }
+        if (mode === 'yolo') return { action: 'allow' };
+        if (mode === 'auto-edit' && !tool.exec) return { action: 'allow' };
+        return { action: 'ask' };
+    }
+
     private async execute(name: string, input: Record<string, unknown>, signal?: AbortSignal): Promise<ToolResult> {
         const tool = toolByName(name);
         if (!tool) return { content: `Unknown tool ${name}`, isError: true };
-        if (!tool.readOnly) {
-            if (this.opts.mode === 'plan') {
-                return { content: 'Plan mode: this action is not allowed. Propose it in your plan instead.', isError: true };
-            }
-            if (this.opts.mode === 'ask') {
-                const ok = this.opts.approve ? await this.opts.approve(name, tool.describe(input), input) : false;
+        const decision = this.decide(name, input);
+        if (decision.action === 'deny') return { content: decision.why, isError: true };
+        if (decision.action === 'ask') {
+            if (!this.opts.approve) {
+                // No one to ask (scripts, hosts). In an autonomous mode chosen by the host, calls that
+                // only follow external content go ahead; risky calls and plain ask-mode actions are denied.
+                const autonomous = this.opts.mode === 'yolo' || this.opts.mode === 'auto-edit';
+                if (!(autonomous && decision.reason && !riskyCall(name, input, this.opts.cwd))) {
+                    return {
+                        content: `Not allowed without the user's confirmation${decision.reason ? ` (${decision.reason})` : ''}. Find another way or ask the user to do it.`,
+                        isError: true,
+                    };
+                }
+            } else {
+                const ok = await this.opts.approve({
+                    name,
+                    summary: tool.describe(input),
+                    input,
+                    ...(decision.reason ? { reason: decision.reason } : {}),
+                });
                 if (!ok) return { content: 'The user denied this action.', isError: true };
             }
+        }
+        if (name === 'read_file' && typeof input.file_path === 'string' && isOutsideProject(this.opts.cwd, input.file_path)) {
+            this.tainted = true;
         }
         try {
             return await tool.run(input, { cwd: this.opts.cwd, ...(signal ? { signal } : {}) });

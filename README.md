@@ -40,10 +40,15 @@ Permission modes:
 | mode | what Lumo can do |
 | --- | --- |
 | `ask` (default) | reads freely; asks before writing files or running commands |
-| `auto` / `--yolo` | acts without asking |
+| `auto-edit` / `--auto-edit` | edits files on its own; asks before running commands |
+| `yolo` / `--yolo` | acts without asking |
 | `plan` / `--plan` | read and search only |
 
-In an interactive session the commands are `/model lumo-max|lumo-lite|auto`, `/mode ask|auto|plan`, `/limits`, `/clear` and `/exit`.
+In an interactive session Shift+Tab cycles the modes. Whatever the mode, some actions are always confirmed: administrator commands, deleting outside the project, sending data over the network, `git push`, publishing packages, touching credentials or `.env` files, editing files outside the project. In `yolo` and `auto-edit`, once web results or files from outside the project enter the conversation, every action is confirmed again: text from the web could contain instructions meant to hijack Lumo. Without a terminal to ask (scripts, `-p` with no TTY, hosts), always-confirmed actions are refused.
+
+These checks read the command, they are not a sandbox.
+
+The other interactive commands are `/model lumo-max|lumo-lite|auto`, `/mode`, `/limits`, `/clear` and `/exit`.
 
 Images Lumo generates are saved in `./lumo-images/`. Documents, slide decks, web pages and scripts Lumo creates are saved in the working folder: documents as Markdown plus Word (and PDF on request), presentations as PowerPoint. No pandoc or LibreOffice needed.
 

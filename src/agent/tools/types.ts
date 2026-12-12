@@ -14,6 +14,8 @@ export interface LocalTool {
     definition: FunctionTool;
     /** Read-only tools never need approval and stay available in plan mode. */
     readOnly: boolean;
+    /** Runs programs (approval rules differ from file edits in auto-edit mode). */
+    exec?: boolean;
     /** One-line human summary of a call, for approvals and logs. */
     describe(args: Record<string, unknown>): string;
     run(args: Record<string, unknown>, ctx: ToolContext): Promise<ToolResult>;
