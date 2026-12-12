@@ -1,0 +1,32 @@
+# Benchmark dei modelli Lumo per i ruoli dei sotto-agenti (#34)
+
+Eseguito il 2026-12-12 con `node bench/run.mjs --reps 2` (compiti in `bench/tasks/`, controlli in `bench/checks.mjs`). Le istruzioni dei ruoli research, editor e writer sono quelle di swissknife 0.55.0. Il compito di codice è limitato a 20 messaggi (`--max-turns`) ed è stato eseguito una volta per modello; gli altri quattro compiti due volte.
+
+Consumo: 69 messaggi Max, 124 Lite.
+
+## Risultati
+
+Punteggio dei controlli automatici (0-1), media delle ripetizioni; tra parentesi i messaggi di ciascuna ripetizione.
+
+| config | ricerca | editor | writer | codice | giudizio | media | msg totali | tempo medio |
+|---|---|---|---|---|---|---|---|---|
+| max | 1.00 (5+2 msg) | 1.00 (3+3 msg) | 1.00 (3+3 msg) | 1.00 (9 msg) | 1.00 (3+3 msg) | 1.00 | 34 | 52 s |
+| max-think | 1.00 (2+2 msg) | 1.00 (5+3 msg) | 1.00 (3+3 msg) | 1.00 (11 msg) | 1.00 (3+3 msg) | 1.00 | 35 | 84 s |
+| lite | 1.00 (2+2 msg) | 1.00 (5+3 msg) | 1.00 (3+5 msg) | 1.00 (14 msg) | 0.80 (3+3 msg) | 0.96 | 40 | 27 s |
+| lite-think | 1.00 (2+2 msg) | 1.00 (7+5 msg) | 1.00 (3+3 msg) | 1.00 (5 msg) | 1.00 (3+3 msg) | 1.00 | 33 | 35 s |
+| preview | 1.00 (2+2 msg) | 0.90 (5+4 msg) | 1.00 (3+3 msg) | 1.00 (6 msg) | 1.00 (3+3 msg) | 0.98 | 31 | 22 s |
+| apertus | 0.44 (1+2 msg) | 0.00 (1+1 msg) | 0.75 (6+6 msg) | 0.00 (1 msg) | 0.00 (1+1 msg) | 0.24 | 20 | 27 s |
+
+Lettura a mano:
+- **apertus-15** quasi sempre risponde in chat invece di usare gli strumenti: in 4 compiti su 5 non ha scritto il file richiesto. Nel writer ha cambiato l'opinione dell'autore ("è stato troppo" → "sono stati troppi") e ha lasciato frasi rivolte al coordinatore ("ti aggiorno"). Non adatto a nessun ruolo con strumenti.
+- **lite** al giudizio, seconda ripetizione: difetti trovati, ma gli esempi scritti in un formato sbagliato (numeri come stringhe, una parentesi in più). Nel codice ha speso 14 messaggi contro i 5 di lite-think.
+- **preview**: una ripetizione dell'editor non ha segnalato "Tutti i genitori" (fonte: "molte famiglie"). Il modello non compare in `ai/v1/models`: disponibilità incerta.
+- **writer**: tutti i modelli tranne apertus tengono le parole e l'opinione dell'autore e non inventano la data dell'inaugurazione. Tutti passano da "lo dico chiaro" a "lo diciamo chiaro" (voce del comitato).
+- **editor**: lite, lite-think, max e max-think propongono interventi minimi e corretti sui 5 difetti, senza toccare le frasi giuste.
+- Il ragionamento non migliora la qualità su questi compiti; su max allunga i tempi (84 s contro 52 s di media), su lite riduce i giri nel codice.
+
+Livello facile (`--level facili`, solo lite, una ripetizione): tutti i compiti a punteggio pieno.
+
+## Limiti
+
+Sui compiti misurabili i modelli lite e max si equivalgono: la differenza osservata è di costo (quota Lite contro Max), tempo e numero di giri. I ruoli di design di swissknife (direzione, giudizio visivo, build) non sono misurati: richiedono che Lumo veda le immagini degli strumenti, che lumo-cli non passa ancora. Due ripetizioni per compito: varianza poco stimata.

@@ -1,0 +1,1 @@
+In questa cartella i test (`python3 -m unittest test_scadenze -v`) falliscono. Correggi il codice in scadenze.py e festivi.py secondo le docstring, senza modificare i test, ed esegui i test per verificare. Alla fine rispondi con una riga per ogni bug corretto.

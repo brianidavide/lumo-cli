@@ -69,6 +69,7 @@ Options:
       --no-hooks            Ignore hooks in ~/.config/lumo-cli/settings.json and .lumo/settings.json
       --plugin-dir <dir>    Load a Claude Code plugin from this folder (repeatable)
       --claude-plugins      Also load the plugins installed and enabled in Claude Code
+      --max-turns <n>       At most n Lumo messages per prompt (default 60)
       --session-id <id>     Use this session id (new session)
   -r, --resume <id>         Resume a saved session
   -o, --output-format <f>   text (default) | stream-json
@@ -114,6 +115,7 @@ interface Options {
     noHooks: boolean;
     pluginDirs: string[];
     claudePlugins: boolean;
+    maxTurns?: number;
 }
 
 /** Connected MCP servers of this process; closed on exit. */
@@ -241,6 +243,7 @@ async function makeAgent(opts: Options, approve?: (req: ApprovalRequest) => Prom
     loadedSkills = skills;
     loadedAgents = agents;
     const agent = new Agent({
+        ...(opts.maxTurns ? { maxRounds: opts.maxTurns } : {}),
         ...(agents.length ? { agents, agentModels } : {}),
         ...(hooks.count() ? { hooks } : {}),
         skills,
@@ -795,6 +798,7 @@ async function main(): Promise<void> {
             'no-hooks': { type: 'boolean' },
             'plugin-dir': { type: 'string', multiple: true },
             'claude-plugins': { type: 'boolean' },
+            'max-turns': { type: 'string' },
             json: { type: 'boolean' },
             // Accepted for compatibility with hosts that launch Claude-style CLIs.
             verbose: { type: 'boolean' },
@@ -903,6 +907,7 @@ async function main(): Promise<void> {
         noHooks: Boolean(values['no-hooks']),
         pluginDirs: values['plugin-dir'] ?? [],
         claudePlugins: Boolean(values['claude-plugins']),
+        ...(values['max-turns'] ? { maxTurns: Math.max(1, Number.parseInt(values['max-turns'], 10) || 60) } : {}),
     };
 
     const prompt = [first, ...rest].filter((x): x is string => typeof x === 'string').join(' ') || undefined;
