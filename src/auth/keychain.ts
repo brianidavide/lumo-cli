@@ -39,6 +39,9 @@ function exec(cmd: string, args: string[], input?: string): Promise<{ code: numb
             clearTimeout(timer);
             done({ code: code ?? -1, stdout, stderr });
         });
+        // A program that exits before reading its input (a keyring that is not there) must not
+        // turn into an unhandled EPIPE.
+        child.stdin.on('error', () => undefined);
         child.stdin.end(input ?? '');
     });
 }
