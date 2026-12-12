@@ -1,8 +1,16 @@
 import { existsSync } from 'node:fs';
 
-import PDFDocument from 'pdfkit';
+import PDFDocument, * as pdfkit from 'pdfkit';
+import Courier from 'pdfkit/standard-fonts/Courier';
+import Helvetica from 'pdfkit/standard-fonts/Helvetica';
+import HelveticaBold from 'pdfkit/standard-fonts/HelveticaBold';
+import HelveticaOblique from 'pdfkit/standard-fonts/HelveticaOblique';
 
 import { parseMarkdown, runsText, type Run } from './markdown.js';
+
+// The core fonts this module can use, registered from pdfkit's modules: in a single-file build pdfkit
+// cannot read them from its package folder.
+(pdfkit as unknown as { registerStdFonts(...f: unknown[]): void }).registerStdFonts(Helvetica, HelveticaBold, HelveticaOblique, Courier);
 
 /** Unicode fonts when the system has them (accents, symbols); PDF core fonts otherwise. */
 const FONT_CANDIDATES = {

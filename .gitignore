@@ -3,3 +3,5 @@ dist/
 ref/
 *.log
 .env
+dist-bin/
+*.tgz
