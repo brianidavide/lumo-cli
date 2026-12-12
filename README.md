@@ -12,9 +12,17 @@ An unofficial terminal agent for [Proton Lumo](https://lumo.proton.me), in the s
 
 The notes on the protocol, from Proton's GPL-3.0 sources, are in [docs/protocollo-lumo.md](docs/protocollo-lumo.md).
 
-## Install (from source)
+## Install
 
-Requires Node.js 22 or later.
+With Node.js 22 or later, from npm:
+
+```sh
+npm install -g @brianidavide/lumo-cli
+```
+
+Without Node.js: download the executable for your system (Linux x64/arm64, macOS Apple/Intel, Windows x64) from the [releases](https://github.com/brianidavide/lumo-cli/releases), unpack it and put `lumo-cli` on your PATH. On macOS, if the system blocks it the first time: `xattr -d com.apple.quarantine lumo-cli`.
+
+From source:
 
 ```sh
 git clone https://github.com/brianidavide/lumo-cli.git
