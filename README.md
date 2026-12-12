@@ -103,6 +103,15 @@ Models: a Lumo model name in `model` (`lumo-lite`, `lumo-max`, ...) is used as i
 
 Each sub-agent step uses one Lumo message.
 
+## Claude Code plugins
+
+lumo-cli loads Claude Code plugins: their skills (`<plugin>:<skill>`), sub-agents (`<plugin>:<agent>`), hooks (`hooks/hooks.json`, with `CLAUDE_PLUGIN_ROOT`) and MCP servers (`.mcp.json`, tools named `mcp__plugin_<plugin>_<server>__<tool>`, as in Claude Code).
+
+- `--plugin-dir <dir>`: a plugin folder (or a marketplace checkout with the plugin in `plugin/`); repeatable, and it wins over an installed copy.
+- `--claude-plugins`, or `"claudePlugins": true` in `settings.json`: the plugins installed and enabled in Claude Code.
+
+`/plugins` lists them. Plugin commands (`commands/`) are not loaded yet.
+
 ## More options
 
 - `--json-schema '<schema>'` (or a file): Lumo answers only with JSON matching the schema, and stdout carries just that JSON. One round, no tools.
