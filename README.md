@@ -68,6 +68,15 @@ Outside a session: `lumo-cli sessions`, `lumo-cli usage [days]`. In `usage`, `fr
 
 Images Lumo generates are saved in `./lumo-images/`. Documents, slide decks, web pages and scripts Lumo creates are saved in the working folder: documents as Markdown plus Word (and PDF on request), presentations as PowerPoint. No pandoc or LibreOffice needed.
 
+## More options
+
+- `--json-schema '<schema>'` (or a file): Lumo answers only with JSON matching the schema, and stdout carries just that JSON. One round, no tools.
+- `--aspect 16:9`: proportions of generated images (`1:1`, `2:3`, `3:2`, `9:16`, `16:9`).
+- `--answer-now`: when Lumo Max is busy, answer with Lite instead of waiting (Lumo's "Answer now").
+- New interactive sessions get a title from Lumo (one Lite message); `--no-title` turns it off.
+- A reply interrupted by a dropped connection is picked up again where it stopped.
+- Models: `lumo-max` (default), `lumo-lite`, `apertus-15`, `lumo-preview`, `auto`. The last three count against the Lite quota.
+
 ## Use from other programs
 
 `--input-format stream-json --output-format stream-json` speaks the same NDJSON as Claude Code. Programs that already drive Claude Code can drive lumo-cli the same way. [integrations/reasonance/lumo.json](integrations/reasonance/lumo.json) is the recipe for the Reasonance IDE.

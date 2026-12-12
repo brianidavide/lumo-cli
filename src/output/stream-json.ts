@@ -141,6 +141,9 @@ export class StreamJsonEmitter {
                     }
                 }
                 return;
+            case 'notice':
+                this.write({ type: 'system', subtype: 'notice', session_id: this.sessionId, message: ev.message });
+                return;
             case 'error':
                 this.write({ type: 'system', subtype: 'error', session_id: this.sessionId, code: ev.code, message: ev.message });
                 return;

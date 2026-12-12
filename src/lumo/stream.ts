@@ -15,6 +15,7 @@ export type RawEvent =
     | { kind: 'server_tool_result'; id: string; content: string; encrypted: boolean }
     | { kind: 'image'; id: string; data: string; seed?: number; encrypted: boolean }
     | { kind: 'usage'; usage: Record<string, unknown> }
+    | { kind: 'answer_now'; jobId: string; wait: number | null }
     | { kind: 'error'; code: string; message: string }
     | { kind: 'done' };
 
@@ -103,8 +104,11 @@ export class StreamParser {
                 },
             ];
         }
+        if (item.object === 'lumo.answer_now' && typeof item.job_id === 'string' && item.job_id) {
+            return [{ kind: 'answer_now', jobId: item.job_id, wait: typeof item.wait === 'number' ? item.wait : null }];
+        }
         if (typeof item.object === 'string' && item.object.startsWith('lumo.')) {
-            return []; // lumo.answer_now, lumo.max_wait, ...
+            return []; // lumo.max_wait, ...
         }
         return this.parseOpenAi(item);
     }

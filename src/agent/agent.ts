@@ -7,8 +7,8 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import type { LumoApi } from '../auth/api.js';
-import type { ClientType } from '../lumo/body.js';
-import { runCompletion, type CompletionResult } from '../lumo/client.js';
+import type { ClientType, ImageAspectRatio } from '../lumo/body.js';
+import { answerNow, newJob, runCompletion, type CompletionResult } from '../lumo/client.js';
 import type { ModelChoice, ServerToolName, StreamUsage, Turn, TurnImage } from '../lumo/types.js';
 import { EXTERNAL_SERVER_TOOLS, isOutsideProject, riskyCall } from './guard.js';
 import { memoryPrompt } from './memory.js';
@@ -51,6 +51,7 @@ export type AgentEvent =
     | { type: 'tool_result'; id: string; content: string; isError: boolean }
     | { type: 'image'; id: string; path: string }
     | { type: 'usage'; usage: StreamUsage }
+    | { type: 'notice'; message: string }
     | { type: 'error'; code: string; message: string }
     | { type: 'turn_end'; text: string; rounds: number; usage?: StreamUsage; isError: boolean };
 
@@ -67,6 +68,13 @@ export interface AgentOptions {
     appendSystemPrompt?: string;
     /** Ask for the shortest useful answers (`/terse`). */
     terse?: boolean;
+    /** When Max is busy: `ask` just reports it, `auto` switches the answer to Lite at once. */
+    answerNow?: 'off' | 'auto';
+    imageAspectRatio?: ImageAspectRatio;
+    /** Constrain Lumo's final answer to this JSON schema. */
+    jsonSchema?: { name: string; schema: Record<string, unknown> };
+    /** Resume interrupted streams (default on). */
+    resumable?: boolean;
     /** Shows Lumo's multiple-choice questions to the user. Without it the tool is not offered. */
     askUser?: AskUser;
     /** Asked when a call needs the user's confirmation. Without it such calls are denied. */
@@ -98,6 +106,9 @@ export class Agent {
     }
 
     private serverTools(): ServerToolName[] {
+        // Structured output with tools makes Lumo call tools round after round (seen live, 8 Max
+        // messages for one answer): a JSON-schema answer is a single round without tools.
+        if (this.opts.jsonSchema) return [];
         const tools: ServerToolName[] = ['proton_info'];
         if (this.opts.webSearch) tools.push('web_search', 'web_extract', 'weather', 'stock', 'cryptocurrency');
         if (this.opts.images) tools.push('generate_image', 'edit_image', 'describe_image');
@@ -105,6 +116,7 @@ export class Agent {
     }
 
     private clientTools() {
+        if (this.opts.jsonSchema) return [];
         const tools = this.opts.mode === 'plan' ? ALL_TOOLS.filter((t) => t.readOnly) : ALL_TOOLS;
         return [...tools.map((t) => t.definition), ...(this.opts.askUser ? [askUserToolDefinition] : [])];
     }
@@ -136,6 +148,27 @@ export class Agent {
             turns = turns.slice(1);
         }
         return [{ role: 'system', content: parts.join('\n\n') }, ...turns];
+    }
+
+    /**
+     * A short title for the conversation, from Lumo's own title target (costs one Lite message,
+     * verified live). Uses the first prompt and the first reply.
+     */
+    async title(signal?: AbortSignal): Promise<string | undefined> {
+        const prompt = this.userPrompts()[0];
+        if (!prompt) return undefined;
+        const reply = this.turns.slice(prompt.index + 1).find((t) => t.role === 'assistant' && t.content.trim());
+        const turns: Turn[] = [{ role: 'user', content: prompt.text.slice(0, 4000) }];
+        if (reply) turns.push({ role: 'assistant', content: reply.content.slice(0, 4000) });
+        const result = await runCompletion(
+            this.opts.api,
+            turns,
+            { model: 'lumo-lite', reasoning: false, serverTools: [], clientTools: [], clientType: this.opts.clientType, target: 'title' },
+            () => {},
+            signal
+        );
+        const title = result.text.replace(/^["'“”\s]+|["'“”\s.]+$/g, '').trim();
+        return title ? title.slice(0, 80) : undefined;
     }
 
     /** Prompts the user typed, oldest first, with their index in `turns`. */
@@ -209,9 +242,26 @@ export class Agent {
                         serverTools: this.serverTools(),
                         clientTools: this.clientTools(),
                         clientType: this.opts.clientType,
+                        ...(this.opts.imageAspectRatio ? { imageAspectRatio: this.opts.imageAspectRatio } : {}),
+                        ...(this.opts.jsonSchema ? { jsonSchema: this.opts.jsonSchema } : {}),
+                        ...(this.opts.answerNow === 'auto' ? { answerNow: true } : {}),
+                        ...(this.opts.resumable !== false ? { job: newJob() } : {}),
                     },
                     (ev) => {
                         switch (ev.type) {
+                            case 'answer_now': {
+                                const wait = ev.wait ? ` (about ${Math.ceil(ev.wait / 1000)}s wait)` : '';
+                                if (this.opts.answerNow === 'auto') {
+                                    emit({ type: 'notice', message: `Lumo Max is busy${wait}: answering with Lite` });
+                                    answerNow(this.opts.api, ev.jobId).catch((err: unknown) =>
+                                        emit({ type: 'notice', message: `could not switch to Lite: ${String(err)}` })
+                                    );
+                                }
+                                return;
+                            }
+                            case 'reconnecting':
+                                emit({ type: 'notice', message: `connection lost, resuming (attempt ${ev.attempt})` });
+                                return;
                             case 'queued':
                             case 'model':
                             case 'text':

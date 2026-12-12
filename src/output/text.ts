@@ -124,6 +124,10 @@ export class TextRenderer {
                 this.newline();
                 this.w(`${green('🖼')}  image saved: ${ev.path}\n`);
                 return;
+            case 'notice':
+                this.newline();
+                this.w(dim(`… ${ev.message}\n`));
+                return;
             case 'error':
                 this.newline();
                 this.w(red(`✗ ${ev.message}\n`));

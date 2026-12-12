@@ -17,7 +17,20 @@ export interface BodyOptions {
     serverTools: ServerToolName[];
     clientTools: FunctionTool[];
     clientType: ClientType;
+    /** `message` (default) for answers, `title` for a short conversation title. */
+    target?: 'message' | 'title';
+    /** Constrain the answer to a JSON schema (OpenAI structured outputs). */
+    jsonSchema?: { name: string; schema: Record<string, unknown> };
+    /** Aspect ratio for generated images. */
+    imageAspectRatio?: ImageAspectRatio;
+    /** Let the backend offer a switch to Lite when Max is busy (`lumo.answer_now` events). */
+    answerNow?: boolean;
+    /** Resumable generation: the job can be picked up again with `ai/v1/jobs/{id}/resume`. */
+    job?: { id: string; token: string };
 }
+
+export const IMAGE_ASPECT_RATIOS = ['1:1', '2:3', '3:2', '9:16', '16:9'] as const;
+export type ImageAspectRatio = (typeof IMAGE_ASPECT_RATIOS)[number];
 
 function wireRole(role: TurnRole): string {
     switch (role) {
@@ -85,11 +98,19 @@ export async function buildBody(turns: Turn[], opts: BodyOptions, encryption: Re
         stream_options: { include_usage: true },
         reasoning_effort: opts.reasoning ? 'high' : 'none',
         ...(tools.length > 0 ? { tools, tool_choice: 'auto' } : {}),
+        ...(opts.jsonSchema
+            ? { response_format: { type: 'json_schema', json_schema: { name: opts.jsonSchema.name, schema: opts.jsonSchema.schema, strict: true } } }
+            : {}),
         lumo: {
             client_type: opts.clientType,
-            target: 'message',
+            target: opts.target ?? 'message',
             request_key: await encryption.encryptedRequestKey(),
             request_id: encryption.requestId,
+            ...(opts.imageAspectRatio ? { image_aspect_ratio: opts.imageAspectRatio } : {}),
+            ...(opts.answerNow && (opts.target ?? 'message') === 'message'
+                ? { answer_now: true, feature_flags: { LumoAnswerNow: 'true' } }
+                : {}),
+            ...(opts.job ? { job_id: opts.job.id, resumable: true } : {}),
         },
     };
 }
