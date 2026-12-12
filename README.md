@@ -95,6 +95,14 @@ Events: `SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PermissionRequest`, `
 
 A hook's "allow" skips the usual question but never the always-confirmed actions. `--no-hooks` turns hooks off.
 
+## Sub-agents
+
+Sub-agents use Claude Code's format: `<name>.md` files in `./.lumo/agents/` or `~/.config/lumo-cli/agents/`, with frontmatter `name`, `description`, `model`, `tools` or `disallowedTools` (Claude Code tool names), and the role's instructions as body. When there is at least one, Lumo gets a `delegate` tool: the sub-agent works in a clean context with only its tools, and its final report comes back to Lumo. Approvals inside a sub-agent are labelled with its role. `/agents` lists them.
+
+Models: a Lumo model name in `model` (`lumo-lite`, `lumo-max`, ...) is used as is. Claude names (`haiku`, `sonnet`, `opus`) go through `agentModels` in `settings.json`, e.g. `{"agentModels": {"haiku": {"model": "lumo-lite", "reasoning": false}}}`. Without an entry they use the session's model: the default table will come from benchmarks (#34).
+
+Each sub-agent step uses one Lumo message.
+
 ## More options
 
 - `--json-schema '<schema>'` (or a file): Lumo answers only with JSON matching the schema, and stdout carries just that JSON. One round, no tools.

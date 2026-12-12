@@ -89,6 +89,21 @@ function matches(matcher: string | undefined, tool: string | undefined): boolean
     }
 }
 
+/** ~/.config/lumo-cli/settings.json and <cwd>/.lumo/settings.json, parsed (broken files skipped). */
+export async function readSettings(cwd: string): Promise<{ file: string; data: Record<string, unknown> }[]> {
+    const out: { file: string; data: Record<string, unknown> }[] = [];
+    for (const file of [join(configDir(), 'settings.json'), join(cwd, '.lumo', 'settings.json')]) {
+        const text = await readFile(file, 'utf8').catch(() => undefined);
+        if (!text) continue;
+        try {
+            out.push({ file, data: JSON.parse(text) as Record<string, unknown> });
+        } catch {
+            /* ignore a broken settings file */
+        }
+    }
+    return out;
+}
+
 export class HookRunner {
     private entries: Partial<Record<HookEvent, HookEntry[]>> = {};
 
@@ -118,15 +133,7 @@ export class HookRunner {
 
     /** Personal and project settings files. */
     async loadSettings(): Promise<void> {
-        for (const file of [join(configDir(), 'settings.json'), join(this.opts.cwd, '.lumo', 'settings.json')]) {
-            const text = await readFile(file, 'utf8').catch(() => undefined);
-            if (!text) continue;
-            try {
-                this.add(JSON.parse(text), file);
-            } catch {
-                /* ignore a broken settings file */
-            }
-        }
+        for (const { file, data } of await readSettings(this.opts.cwd)) this.add(data, file);
     }
 
     has(event: HookEvent): boolean {

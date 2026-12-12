@@ -50,6 +50,8 @@ function toolLabel(name: string, input: unknown): string {
 }
 
 /** Lumo server tools answer with JSON (e.g. web search results): show a readable digest. */
+const magentaish = (t: string) => (process.stdout.isTTY ? `\x1b[35m${t}\x1b[0m` : t);
+
 export const COMPACT_SUGGEST = 0.75;
 export const COMPACT_AUTO = 0.9;
 
@@ -151,6 +153,23 @@ export class TextRenderer {
                 this.newline();
                 this.w(`${green('🖼')}  image saved: ${ev.path}\n`);
                 return;
+            case 'subagent': {
+                const e = ev.event;
+                const tag = magentaish(`  ↳ ${ev.name}`);
+                if (e.type === 'tool_use') {
+                    this.newline();
+                    this.w(`${tag} ${dim(toolLabel(e.name, e.input))}\n`);
+                } else if (e.type === 'tool_result' && e.isError) {
+                    this.w(`${tag} ${red(oneLine(e.content, 140))}\n`);
+                } else if (e.type === 'notice' || e.type === 'error') {
+                    this.newline();
+                    this.w(`${tag} ${e.type === 'error' ? red(e.message) : dim(e.message)}\n`);
+                } else if (e.type === 'turn_end') {
+                    this.newline();
+                    this.w(`${tag} ${dim(`done in ${e.rounds} step${e.rounds === 1 ? '' : 's'}`)}\n`);
+                }
+                return;
+            }
             case 'notice':
                 this.newline();
                 this.w(dim(`… ${ev.message}\n`));

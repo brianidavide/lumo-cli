@@ -12,7 +12,8 @@ import { parseArgs } from 'node:util';
 import { Agent, PERMISSION_MODES, parseMode, type AgentEvent, type ApprovalRequest, type PermissionMode } from '../agent/agent.js';
 import { memoryFiles, remember } from '../agent/memory.js';
 import { loadSkills, skillDirs } from '../agent/skills.js';
-import { HookRunner } from '../agent/hooks.js';
+import { HookRunner, readSettings } from '../agent/hooks.js';
+import { agentDirs, loadAgents, routeModel, type AgentModelTable } from '../agent/subagents.js';
 import { addPersonalServer, loadMcpConfigs, McpHub, personalMcpFile, removePersonalServer, type McpServerStatus } from '../agent/mcp.js';
 import { listSessions, loadSession as loadSavedSession, loadTurns, renameSession, saveTurns } from '../agent/sessions.js';
 import { interpretReply, type AskUser, type QuestionAnswer } from '../agent/tools/ask-user.js';
@@ -82,6 +83,7 @@ Interactive commands:
   !<command>          run a shell command yourself; its output goes with your next message
   /undo               undo Lumo's last file change
   /mcp                MCP servers and their tools
+  /agents             sub-agents and the model each one uses
   /skills             list local skills       /thinking, /clear, /help, /exit
 `;
 
@@ -204,7 +206,11 @@ async function makeAgent(opts: Options, approve?: (req: ApprovalRequest) => Prom
         permissionMode: opts.mode === 'yolo' ? 'bypassPermissions' : opts.mode === 'auto-edit' ? 'acceptEdits' : opts.mode === 'plan' ? 'plan' : 'default',
     });
     if (!opts.noHooks) await hooks.loadSettings();
+    const settings = await readSettings(opts.cwd);
+    const agentModels = Object.assign({}, ...settings.map((x) => (x.data.agentModels as AgentModelTable | undefined) ?? {})) as AgentModelTable;
+    const agents = await loadAgents(agentDirs(opts.cwd));
     const agent = new Agent({
+        ...(agents.length ? { agents, agentModels } : {}),
         ...(hooks.count() ? { hooks } : {}),
         skills,
         extraTools: mcpHub.tools,
@@ -666,6 +672,22 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
                     } catch (error) {
                         process.stdout.write(red(`undo failed: ${(error as Error).message}\n`));
                     }
+                    break;
+                }
+                case 'agents': {
+                    const settings = await readSettings(opts.cwd);
+                    const table = Object.assign({}, ...settings.map((x) => (x.data.agentModels as AgentModelTable | undefined) ?? {})) as AgentModelTable;
+                    const defs = await loadAgents(agentDirs(opts.cwd));
+                    process.stdout.write(
+                        defs.length
+                            ? `${defs
+                                  .map((d) => {
+                                      const r = routeModel(d, table, { model: agent.model, reasoning: opts.thinking });
+                                      return `${bold(d.name)} ${dim(`${d.model ?? 'inherit'} → ${r.model} (${r.via})`)}\n  ${d.description.slice(0, 160)}`;
+                                  })
+                                  .join('\n')}\n`
+                            : `no sub-agents; add <name>.md files to ${agentDirs(opts.cwd).join(' or ')}\n`
+                    );
                     break;
                 }
                 case 'mcp':
