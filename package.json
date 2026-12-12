@@ -8,7 +8,9 @@
     "lumo-cli": "dist/cli/main.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
   "engines": {
     "node": ">=22"
@@ -17,7 +19,9 @@
     "build": "tsc -p tsconfig.build.json",
     "dev": "tsx src/cli/main.ts",
     "check": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:binary": "node scripts/build-binary.mjs",
+    "prepack": "npm run build"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
@@ -31,9 +35,14 @@
   "devDependencies": {
     "@types/node": "^22.10.0",
     "@types/pdfkit": "^0.17.7",
+    "esbuild": "^0.28.2",
     "jszip": "^3.10.2",
     "tsx": "^4.19.0",
     "typescript": "^5.7.0",
     "vitest": "^3.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/brianidavide/lumo-cli.git"
   }
 }
