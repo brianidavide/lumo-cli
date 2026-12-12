@@ -11,6 +11,7 @@ import { parseArgs } from 'node:util';
 
 import { Agent, PERMISSION_MODES, parseMode, type AgentEvent, type ApprovalRequest, type PermissionMode } from '../agent/agent.js';
 import { memoryFiles, remember } from '../agent/memory.js';
+import { loadSkills, skillDirs } from '../agent/skills.js';
 import { listSessions, loadSession as loadSavedSession, loadTurns, renameSession, saveTurns } from '../agent/sessions.js';
 import { interpretReply, type AskUser, type QuestionAnswer } from '../agent/tools/ask-user.js';
 import { shellTool } from '../agent/tools/shell.js';
@@ -53,6 +54,8 @@ Options:
       --aspect <ratio>      Generated images: 1:1 | 2:3 | 3:2 | 9:16 | 16:9
       --answer-now          When Lumo Max is busy, answer with Lite instead of waiting
       --no-title            Don't name new sessions automatically (naming uses one Lite message)
+      --skill-dir <dir>     Also load skills from this folder (repeatable); always loaded:
+                            ./.lumo/skills and ~/.config/lumo-cli/skills
       --session-id <id>     Use this session id (new session)
   -r, --resume <id>         Resume a saved session
   -o, --output-format <f>   text (default) | stream-json
@@ -68,7 +71,7 @@ Interactive commands:
   /memory             show the notes files    /terse [on|off]    shortest answers
   /image <file>       attach an image          /usage, /limits    usage and remaining quota
   !<command>          run a shell command yourself; its output goes with your next message
-  /thinking, /clear, /help, /exit
+  /skills             list local skills       /thinking, /clear, /help, /exit
 `;
 
 interface Options {
@@ -88,6 +91,7 @@ interface Options {
     aspect?: ImageAspectRatio;
     jsonSchema?: { name: string; schema: Record<string, unknown> };
     titles: boolean;
+    skillDirs: string[];
 }
 
 /** `--json-schema` takes inline JSON or a file path; the schema may be wrapped as {name, schema}. */
@@ -164,7 +168,9 @@ async function cmdStatus(): Promise<void> {
 
 async function makeAgent(opts: Options, approve?: (req: ApprovalRequest) => Promise<boolean>, askUser?: AskUser): Promise<Agent> {
     const api = await LumoApi.fromStoredSession();
+    const skills = await loadSkills(skillDirs(opts.cwd, opts.skillDirs));
     const agent = new Agent({
+        skills,
         api,
         cwd: opts.cwd,
         model: opts.model,
@@ -554,6 +560,15 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
                     }
                     break;
                 }
+                case 'skills': {
+                    const list = await loadSkills(skillDirs(opts.cwd, opts.skillDirs));
+                    process.stdout.write(
+                        list.length
+                            ? `${list.map((k) => `${bold(k.handle)} ${dim(k.dir)}\n  ${k.description || dim('(no description)')}`).join('\n')}\n`
+                            : `no skills; add folders with a SKILL.md to ${skillDirs(opts.cwd).join(' or ')}\n`
+                    );
+                    break;
+                }
                 case 'usage':
                     try {
                         process.stdout.write(`${formatUsage(await fetchUsage(await LumoApi.fromStoredSession()))}\n`);
@@ -603,6 +618,7 @@ async function main(): Promise<void> {
             aspect: { type: 'string' },
             'json-schema': { type: 'string' },
             'no-title': { type: 'boolean' },
+            'skill-dir': { type: 'string', multiple: true },
             json: { type: 'boolean' },
             // Accepted for compatibility with hosts that launch Claude-style CLIs.
             verbose: { type: 'boolean' },
@@ -683,6 +699,7 @@ async function main(): Promise<void> {
         ...(aspect ? { aspect } : {}),
         ...(jsonSchema ? { jsonSchema } : {}),
         titles: !values['no-title'],
+        skillDirs: values['skill-dir'] ?? [],
     };
 
     const prompt = [first, ...rest].filter((x): x is string => typeof x === 'string').join(' ') || undefined;
