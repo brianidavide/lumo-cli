@@ -99,7 +99,10 @@
 			"run_shell_command": { "action": "run-command", "fields": { "command": "command" } },
 			"glob": { "action": "find-files", "fields": { "pattern": "pattern" } },
 			"grep_search": { "action": "search-text", "fields": { "pattern": "pattern" } },
-			"web_search": { "action": "web-search", "fields": { "query": "query" } }
+			"web_search": { "action": "web-search", "fields": { "query": "query" } },
+			"create_artifact": { "action": "write-file", "fields": { "path": "id" } },
+			"read_skill_file": { "action": "read-file", "fields": { "path": "path" } },
+			"execute_skill_script": { "action": "run-command", "fields": { "command": "path" } }
 		},
 		"prefixes": []
 	}
