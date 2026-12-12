@@ -12,6 +12,7 @@ import { runCompletion, type CompletionResult } from '../lumo/client.js';
 import type { ModelChoice, ServerToolName, StreamUsage, Turn, TurnImage } from '../lumo/types.js';
 import { EXTERNAL_SERVER_TOOLS, isOutsideProject, riskyCall } from './guard.js';
 import { memoryPrompt } from './memory.js';
+import { ASK_USER_TOOL_NAME, askUserToolDefinition, formatAnswers, parseQuestions, type AskUser } from './tools/ask-user.js';
 import { systemPrompt } from './prompt.js';
 import { SUMMARY_PREFIX } from './sessions.js';
 import { ALL_TOOLS, toolByName, type ToolResult } from './tools/index.js';
@@ -66,6 +67,8 @@ export interface AgentOptions {
     appendSystemPrompt?: string;
     /** Ask for the shortest useful answers (`/terse`). */
     terse?: boolean;
+    /** Shows Lumo's multiple-choice questions to the user. Without it the tool is not offered. */
+    askUser?: AskUser;
     /** Asked when a call needs the user's confirmation. Without it such calls are denied. */
     approve?: (req: ApprovalRequest) => Promise<boolean>;
     maxRounds?: number;
@@ -103,7 +106,7 @@ export class Agent {
 
     private clientTools() {
         const tools = this.opts.mode === 'plan' ? ALL_TOOLS.filter((t) => t.readOnly) : ALL_TOOLS;
-        return tools.map((t) => t.definition);
+        return [...tools.map((t) => t.definition), ...(this.opts.askUser ? [askUserToolDefinition] : [])];
     }
 
     get terse(): boolean {
@@ -257,7 +260,7 @@ export class Agent {
                 this.stripTrailingEmptyAssistant();
                 if (result.text.trim()) this.turns.push({ role: 'assistant', content: result.text });
 
-                const calls = result.toolCalls.filter((c) => toolByName(c.name));
+                const calls = result.toolCalls.filter((c) => toolByName(c.name) || (c.name === ASK_USER_TOOL_NAME && this.opts.askUser));
                 if (calls.length === 0) {
                     finalText = result.text;
                     break;
@@ -312,6 +315,13 @@ export class Agent {
     }
 
     private async execute(name: string, input: Record<string, unknown>, signal?: AbortSignal): Promise<ToolResult> {
+        if (name === ASK_USER_TOOL_NAME && this.opts.askUser) {
+            const parsed = parseQuestions(input);
+            if (!parsed.ok) {
+                return { content: JSON.stringify({ ok: false, error: parsed.error, message: 'Correct the reported fields and call ask_user_questions again.' }), isError: true };
+            }
+            return { content: formatAnswers(await this.opts.askUser(parsed.questions)) };
+        }
         const tool = toolByName(name);
         if (!tool) return { content: `Unknown tool ${name}`, isError: true };
         const decision = this.decide(name, input);

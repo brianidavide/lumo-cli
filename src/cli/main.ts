@@ -12,6 +12,7 @@ import { parseArgs } from 'node:util';
 import { Agent, PERMISSION_MODES, parseMode, type AgentEvent, type ApprovalRequest, type PermissionMode } from '../agent/agent.js';
 import { memoryFiles, remember } from '../agent/memory.js';
 import { listSessions, loadTurns, renameSession, saveTurns } from '../agent/sessions.js';
+import { interpretReply, type AskUser, type QuestionAnswer } from '../agent/tools/ask-user.js';
 import { shellTool } from '../agent/tools/shell.js';
 import { ALL_TOOLS } from '../agent/tools/index.js';
 import { ApiError, LumoApi } from '../auth/api.js';
@@ -137,7 +138,7 @@ async function cmdStatus(): Promise<void> {
     }
 }
 
-async function makeAgent(opts: Options, approve?: (req: ApprovalRequest) => Promise<boolean>): Promise<Agent> {
+async function makeAgent(opts: Options, approve?: (req: ApprovalRequest) => Promise<boolean>, askUser?: AskUser): Promise<Agent> {
     const api = await LumoApi.fromStoredSession();
     const agent = new Agent({
         api,
@@ -150,6 +151,7 @@ async function makeAgent(opts: Options, approve?: (req: ApprovalRequest) => Prom
         clientType: opts.clientType,
         ...(opts.appendSystemPrompt ? { appendSystemPrompt: opts.appendSystemPrompt } : {}),
         ...(approve ? { approve } : {}),
+        ...(askUser ? { askUser } : {}),
     });
     if (opts.resume) {
         const turns = await loadTurns(opts.sessionId);
@@ -162,7 +164,8 @@ async function makeAgent(opts: Options, approve?: (req: ApprovalRequest) => Prom
 /** One-shot `-p` with text output. */
 async function runPrint(opts: Options, prompt: string): Promise<void> {
     const renderer = new TextRenderer();
-    const agent = await makeAgent(opts, process.stdin.isTTY ? ttyApprover() : undefined);
+    const tty = process.stdin.isTTY;
+    const agent = await makeAgent(opts, tty ? ttyApprover() : undefined, tty ? terminalAskUser(lineReader()) : undefined);
     const ac = new AbortController();
     process.once('SIGINT', () => ac.abort());
     let isError = false;
@@ -172,6 +175,42 @@ async function runPrint(opts: Options, prompt: string): Promise<void> {
     }, ac.signal);
     await saveTurns(opts.sessionId, opts.cwd, agent.turns);
     process.exitCode = isError ? 1 : 0;
+}
+
+/** Numbered-menu UI for Lumo's multiple-choice questions, on top of any line reader. */
+function terminalAskUser(readLine: (q: string) => Promise<string>): AskUser {
+    return async (questions) => {
+        const out: QuestionAnswer[] = [];
+        for (const [i, q] of questions.entries()) {
+            const head = questions.length > 1 ? dim(`(${i + 1}/${questions.length}) `) : '';
+            process.stdout.write(`\n${yellow('?')} ${head}${bold(q.title)}\n`);
+            q.options.forEach((o, n) => {
+                process.stdout.write(`  ${cyan(String(n + 1))}. ${o.label}${o.description ? dim(` — ${o.description}`) : ''}\n`);
+            });
+            const how = [
+                q.allowMultiple ? 'numbers separated by commas' : 'a number',
+                q.allowCustomAnswer ? 'or type your answer' : '',
+                'Enter to skip',
+            ].filter(Boolean);
+            const reply = await readLine(`${dim(how.join(', '))} ${cyan('›')} `);
+            const answer = interpretReply(q, reply);
+            if (!answer.skipped) process.stdout.write(dim(`  → ${answer.answers.join(', ')}\n`));
+            out.push(answer);
+        }
+        process.stdout.write('\n');
+        return out;
+    };
+}
+
+function lineReader(): (q: string) => Promise<string> {
+    return (q) =>
+        new Promise((resolve) => {
+            const rl = createInterface({ input: process.stdin, output: process.stdout });
+            rl.question(q, (a) => {
+                rl.close();
+                resolve(a);
+            });
+        });
 }
 
 function approvalQuestion(req: ApprovalRequest, always: boolean): string {
@@ -300,7 +339,7 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
             return true;
         }
         return a === 'y' || a === 'yes';
-    });
+    }, terminalAskUser(ask));
     const renderer = new TextRenderer();
     const promptText = () => `${dim(agent.mode)} ${cyan('›')} `;
 

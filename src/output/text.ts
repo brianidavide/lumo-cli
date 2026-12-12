@@ -59,6 +59,7 @@ export class TextRenderer {
     private inReasoning = false;
     private atLineStart = true;
     private queuedShown = false;
+    private quiet = new Set<string>();
 
     constructor(
         private readonly out: NodeJS.WritableStream = process.stdout,
@@ -105,9 +106,14 @@ export class TextRenderer {
                 return;
             case 'tool_use':
                 this.newline();
+                if (ev.name === 'ask_user_questions') {
+                    this.quiet.add(ev.id); // the questions themselves are the display
+                    return;
+                }
                 this.w(`${cyan(ev.local ? '●' : '◆')} ${cyan(toolLabel(ev.name, ev.input))}${ev.local ? '' : dim(' (Lumo)')}\n`);
                 return;
             case 'tool_result': {
+                if (this.quiet.has(ev.id) && !ev.isError) return;
                 const lines = summarizeResult(ev.content);
                 const shown = lines.slice(0, 4).map((l) => (l.length > 160 ? `${l.slice(0, 159)}…` : l));
                 const more = lines.length > 4 ? dim(` … (+${lines.length - 4} lines)`) : '';
