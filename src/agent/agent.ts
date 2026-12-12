@@ -12,10 +12,11 @@ import { answerNow, newJob, runCompletion, type CompletionResult } from '../lumo
 import type { ModelChoice, ServerToolName, StreamUsage, Turn, TurnImage } from '../lumo/types.js';
 import { EXTERNAL_SERVER_TOOLS, isOutsideProject, riskyCall } from './guard.js';
 import { memoryPrompt } from './memory.js';
+import { skillCatalogue, skillTools, type Skill } from './skills.js';
 import { ASK_USER_TOOL_NAME, askUserToolDefinition, formatAnswers, parseQuestions, type AskUser } from './tools/ask-user.js';
 import { systemPrompt } from './prompt.js';
 import { SUMMARY_PREFIX } from './sessions.js';
-import { ALL_TOOLS, toolByName, type ToolResult } from './tools/index.js';
+import { ALL_TOOLS, toolByName, type LocalTool, type ToolResult } from './tools/index.js';
 
 /**
  * - ask: reads freely, asks before edits and commands
@@ -75,6 +76,8 @@ export interface AgentOptions {
     jsonSchema?: { name: string; schema: Record<string, unknown> };
     /** Resume interrupted streams (default on). */
     resumable?: boolean;
+    /** Local skills Lumo may load (catalogue in the system prompt, use_skill & co. as tools). */
+    skills?: Skill[];
     /** Shows Lumo's multiple-choice questions to the user. Without it the tool is not offered. */
     askUser?: AskUser;
     /** Asked when a call needs the user's confirmation. Without it such calls are denied. */
@@ -87,7 +90,15 @@ export class Agent {
     /** The conversation has taken in text from outside (web results, files outside the project). */
     tainted = false;
 
-    constructor(private opts: AgentOptions) {}
+    private readonly extraTools: LocalTool[];
+
+    constructor(private opts: AgentOptions) {
+        this.extraTools = skillTools(opts.skills ?? []);
+    }
+
+    private tool(name: string): LocalTool | undefined {
+        return toolByName(name) ?? this.extraTools.find((t) => t.definition.function.name === name);
+    }
 
     setModel(model: ModelChoice): void {
         this.opts.model = model;
@@ -117,7 +128,8 @@ export class Agent {
 
     private clientTools() {
         if (this.opts.jsonSchema) return [];
-        const tools = this.opts.mode === 'plan' ? ALL_TOOLS.filter((t) => t.readOnly) : ALL_TOOLS;
+        const all = [...ALL_TOOLS, ...this.extraTools];
+        const tools = this.opts.mode === 'plan' ? all.filter((t) => t.readOnly) : all;
         return [...tools.map((t) => t.definition), ...(this.opts.askUser ? [askUserToolDefinition] : [])];
     }
 
@@ -132,6 +144,8 @@ export class Agent {
     private requestTurns(): Turn[] {
         const parts = [systemPrompt(this.opts.cwd, this.opts.mode)];
         if (this.opts.terse) parts.push('TERSE: answer in as few words as possible. No preamble, no recap, no lists unless asked.');
+        const catalogue = skillCatalogue(this.opts.skills ?? []);
+        if (catalogue) parts.push(catalogue);
         const memory = memoryPrompt(this.opts.cwd);
         if (memory) parts.push(memory);
         if (this.opts.appendSystemPrompt) parts.push(this.opts.appendSystemPrompt);
@@ -310,7 +324,7 @@ export class Agent {
                 this.stripTrailingEmptyAssistant();
                 if (result.text.trim()) this.turns.push({ role: 'assistant', content: result.text });
 
-                const calls = result.toolCalls.filter((c) => toolByName(c.name) || (c.name === ASK_USER_TOOL_NAME && this.opts.askUser));
+                const calls = result.toolCalls.filter((c) => this.tool(c.name) || (c.name === ASK_USER_TOOL_NAME && this.opts.askUser));
                 if (calls.length === 0) {
                     finalText = result.text;
                     break;
@@ -347,7 +361,7 @@ export class Agent {
 
     /** Decide whether a call runs, is denied, or needs the user's confirmation. */
     decide(name: string, input: Record<string, unknown>): { action: 'allow' } | { action: 'deny'; why: string } | { action: 'ask'; reason?: string } {
-        const tool = toolByName(name);
+        const tool = this.tool(name);
         if (!tool) return { action: 'deny', why: `Unknown tool ${name}` };
         const mode = this.opts.mode;
         if (mode === 'plan' && !tool.readOnly) {
@@ -372,7 +386,7 @@ export class Agent {
             }
             return { content: formatAnswers(await this.opts.askUser(parsed.questions)) };
         }
-        const tool = toolByName(name);
+        const tool = this.tool(name);
         if (!tool) return { content: `Unknown tool ${name}`, isError: true };
         const decision = this.decide(name, input);
         if (decision.action === 'deny') return { content: decision.why, isError: true };

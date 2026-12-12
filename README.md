@@ -68,6 +68,12 @@ Outside a session: `lumo-cli sessions`, `lumo-cli usage [days]`. In `usage`, `fr
 
 Images Lumo generates are saved in `./lumo-images/`. Documents, slide decks, web pages and scripts Lumo creates are saved in the working folder: documents as Markdown plus Word (and PDF on request), presentations as PowerPoint. No pandoc or LibreOffice needed.
 
+## Skills
+
+Skills use the open Agent Skills format, the same one Lumo's web app uses: a folder with a `SKILL.md` (frontmatter `name` and `description`, then instructions) and any files the skill needs: templates, references, scripts. Lumo sees the list of names and descriptions and loads a skill when a request matches; it can read the skill's files and run its scripts (Python, shell, Node, Ruby, PowerShell). Running a script follows the same approval rules as any command.
+
+Folders: `./.lumo/skills/<name>/` (project), `~/.config/lumo-cli/skills/<name>/` (personal), and any folder given with `--skill-dir`. `/skills` lists them.
+
 ## More options
 
 - `--json-schema '<schema>'` (or a file): Lumo answers only with JSON matching the schema, and stdout carries just that JSON. One round, no tools.

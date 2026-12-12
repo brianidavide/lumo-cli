@@ -33,6 +33,12 @@ function toolLabel(name: string, input: unknown): string {
             return `glob ${String(i.pattern ?? '')}`;
         case 'grep_search':
             return `grep ${String(i.pattern ?? '')}`;
+        case 'use_skill':
+            return `skill ${String(i.name ?? '')}`;
+        case 'read_skill_file':
+            return `read ${String(i.skill ?? '')}/${String(i.path ?? '')}`;
+        case 'execute_skill_script':
+            return `run ${String(i.skill ?? '')}/${String(i.path ?? '')}${Array.isArray(i.args) ? ` ${(i.args as string[]).join(' ')}` : ''}`;
         case 'create_artifact':
             return `create ${String(i.type ?? 'document')} "${String(i.title ?? i.id ?? '')}"`;
         default:
@@ -48,6 +54,11 @@ function summarizeResult(content: string): string[] {
             return (data.results as Record<string, unknown>[]).map((r) => `${String(r.title ?? '')} — ${String(r.url ?? '')}`);
         }
         if (typeof data.info === 'string') return [data.info];
+        if (typeof data.instructions === 'string') {
+            const n = Array.isArray(data.files) ? data.files.length : 0;
+            return [`loaded skill ${String(data.skill ?? '')}${n ? ` (${n} files)` : ''}`];
+        }
+        if (typeof data.content === 'string' && typeof data.path === 'string') return [`read ${data.path} (${data.content.length} chars)`];
         if (Array.isArray(data.files)) return [`saved: ${(data.files as string[]).join(', ')}`];
     } catch {
         /* plain text */
