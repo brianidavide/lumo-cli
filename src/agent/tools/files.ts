@@ -1,5 +1,5 @@
 import { mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';
-import { dirname, isAbsolute, relative, resolve } from 'node:path';
+import { dirname, isAbsolute, relative, resolve, extname } from 'node:path';
 
 import { num, str, truncate, type LocalTool, type ToolContext } from './types.js';
 
@@ -12,6 +12,9 @@ function show(ctx: ToolContext, p: string): string {
     return rel && !rel.startsWith('..') ? rel : p;
 }
 
+const IMAGE_TYPES: Record<string, string> = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp' };
+export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+
 export const readFileTool: LocalTool = {
     readOnly: true,
     definition: {
@@ -19,7 +22,8 @@ export const readFileTool: LocalTool = {
         function: {
             name: 'read_file',
             description:
-                'Read a text file from the local machine. Returns numbered lines. Use offset/limit for large files.',
+                'Read a file from the local machine. Text files come back as numbered lines (use offset/limit for large ' +
+                'files); images (png, jpg, gif, webp) are shown to you so you can look at them.',
             parameters: {
                 type: 'object',
                 properties: {
@@ -34,6 +38,12 @@ export const readFileTool: LocalTool = {
     describe: (a) => `read ${String(a.file_path)}`,
     async run(args, ctx) {
         const file = resolvePath(ctx, str(args, 'file_path'));
+        const mime = IMAGE_TYPES[extname(file).toLowerCase()];
+        if (mime) {
+            const bytes = await readFile(file);
+            if (bytes.length > MAX_IMAGE_BYTES) return { content: `${file} is an image of ${bytes.length} bytes: too large to show (max ${MAX_IMAGE_BYTES}).`, isError: true };
+            return { content: `[image ${file}, ${bytes.length} bytes: attached for you to look at]`, images: [{ data: bytes.toString('base64'), mimeType: mime }] };
+        }
         const text = await readFile(file, 'utf8');
         const lines = text.split('\n');
         const offset = Math.max(1, num(args, 'offset') ?? 1);

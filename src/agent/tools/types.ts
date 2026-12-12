@@ -8,6 +8,8 @@ export interface ToolContext {
 export interface ToolResult {
     content: string;
     isError?: boolean;
+    /** Images for Lumo to look at (base64). Sent in a user turn after the tool results. */
+    images?: { data: string; mimeType: string }[];
 }
 
 export interface FileChange {

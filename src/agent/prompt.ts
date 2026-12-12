@@ -10,6 +10,9 @@ export function systemPrompt(cwd: string, mode: string): string {
             'and report what you did and what you verified. Prefer editing existing files over rewriting them.',
         'Call tools whenever an action on the machine is needed; do not just print commands for the user to run. ' +
             'When the task is done, answer in plain text without calling a tool.',
+        'You can see images: read_file on an image file (png, jpg, gif, webp) and tools that return images (for ' +
+            'example screenshots) show them to you in the next message. To look at a screenshot, take it without saving it ' +
+            'to a file, or open the saved file with read_file.',
         'Keep answers short and concrete. Answer in the language the user writes in.',
         mode === 'plan'
             ? 'PLAN MODE: you may only read and search. Do not try to change files or run commands; propose a plan instead.'

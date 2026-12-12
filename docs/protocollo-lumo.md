@@ -42,3 +42,9 @@ Session fork Proton: `GET /api/auth/v4/sessions/forks` (riserva selector) → ut
 - `lumo.image_aspect_ratio: "16:9"` produce 1280×720.
 - Generazione riprendibile: `lumo.job_id` + `resumable: true` + header `x-lumo-resume-token` (64 hex). `GET ai/v1/jobs/{id}/resume` con lo stesso header **ripete lo stream dall'inizio**, con la stessa chiave di cifratura e senza costi extra. Il client salta gli eventi già ricevuti.
 - Answer now: con `lumo.answer_now: true` e `feature_flags.LumoAnswerNow`, quando Max è in coda arriva `{"object":"lumo.answer_now","job_id","wait"}`; `POST ai/v1/jobs/{id}/answer-now` fa rispondere Lite. Non ancora osservato dal vivo.
+
+
+## Immagini (verificato dal vivo il 2026-12-12)
+
+- Le immagini vengono lette solo nei turni `user`: in un turno `tool` sono ignorate (Lumo risponde che non riesce ad analizzarle).
+- Solo `lumo-lite` (e `auto`, inviato come lumo-lite) le vede. `lumo-max` risponde "Non riesco a vedere i contenuti dell'immagine" oppure ne inventa il contenuto, anche con l'immagine in un semplice messaggio utente.
