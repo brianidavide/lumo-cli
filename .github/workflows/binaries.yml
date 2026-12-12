@@ -6,6 +6,8 @@ on:
   push:
     tags: ['v*']
   workflow_dispatch:
+  pull_request:
+    paths: ['scripts/build-binary.mjs', '.github/workflows/binaries.yml', 'package.json', 'package-lock.json']
 
 permissions:
   contents: write
