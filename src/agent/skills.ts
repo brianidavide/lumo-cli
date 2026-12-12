@@ -64,10 +64,10 @@ const normalize = (name: string) =>
         .trim()
         .replace(/^\//, '')
         .toLowerCase()
-        .replace(/[^a-z0-9_-]+/g, '-');
+        .replace(/[^a-z0-9_:-]+/g, '-');
 
 /** Discover skills; the first folder wins on a name clash (project before personal). */
-export async function loadSkills(dirs: string[]): Promise<Skill[]> {
+export async function loadSkills(dirs: string[], prefix = ''): Promise<Skill[]> {
     const found = new Map<string, Skill>();
     for (const root of dirs) {
         let entries: string[];
@@ -85,7 +85,8 @@ export async function loadSkills(dirs: string[]): Promise<Skill[]> {
                 continue;
             }
             const { frontmatter } = parseSkillMarkdown(text);
-            const handle = normalize(frontmatter.name || entry);
+            const base = normalize(frontmatter.name || entry);
+            const handle = prefix && base ? `${normalize(prefix)}:${base}` : base;
             if (!handle || found.has(handle)) continue;
             found.set(handle, { handle, description: (frontmatter.description ?? '').slice(0, 1024), dir });
         }

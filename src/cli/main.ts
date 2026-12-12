@@ -11,10 +11,11 @@ import { parseArgs } from 'node:util';
 
 import { Agent, PERMISSION_MODES, parseMode, type AgentEvent, type ApprovalRequest, type PermissionMode } from '../agent/agent.js';
 import { memoryFiles, remember } from '../agent/memory.js';
-import { loadSkills, skillDirs } from '../agent/skills.js';
+import { loadSkills, skillDirs, type Skill } from '../agent/skills.js';
 import { HookRunner, readSettings } from '../agent/hooks.js';
-import { agentDirs, loadAgents, routeModel, type AgentModelTable } from '../agent/subagents.js';
-import { addPersonalServer, loadMcpConfigs, McpHub, personalMcpFile, removePersonalServer, type McpServerStatus } from '../agent/mcp.js';
+import { agentDirs, loadAgents, routeModel, type AgentDefinition, type AgentModelTable } from '../agent/subagents.js';
+import { discoverPlugins, pluginAgentsDir, pluginHooks, pluginMcpConfig, pluginSkillsDir, type Plugin } from '../agent/plugins.js';
+import { addPersonalServer, loadMcpConfigs, McpHub, parseMcpConfig, personalMcpFile, removePersonalServer, type McpServerConfig, type McpServerStatus } from '../agent/mcp.js';
 import { listSessions, loadSession as loadSavedSession, loadTurns, renameSession, saveTurns } from '../agent/sessions.js';
 import { interpretReply, type AskUser, type QuestionAnswer } from '../agent/tools/ask-user.js';
 import { shellTool } from '../agent/tools/shell.js';
@@ -66,6 +67,8 @@ Options:
       --mcp-config <json|file>  MCP servers, Claude Code schema {"mcpServers":{...}} (repeatable);
                             ~/.config/lumo-cli/mcp.json is always read unless --strict-mcp-config
       --no-hooks            Ignore hooks in ~/.config/lumo-cli/settings.json and .lumo/settings.json
+      --plugin-dir <dir>    Load a Claude Code plugin from this folder (repeatable)
+      --claude-plugins      Also load the plugins installed and enabled in Claude Code
       --session-id <id>     Use this session id (new session)
   -r, --resume <id>         Resume a saved session
   -o, --output-format <f>   text (default) | stream-json
@@ -84,6 +87,7 @@ Interactive commands:
   /undo               undo Lumo's last file change
   /mcp                MCP servers and their tools
   /agents             sub-agents and the model each one uses
+  /plugins            loaded plugins
   /skills             list local skills       /thinking, /clear, /help, /exit
 `;
 
@@ -108,14 +112,19 @@ interface Options {
     mcpConfigs: string[];
     strictMcp: boolean;
     noHooks: boolean;
+    pluginDirs: string[];
+    claudePlugins: boolean;
 }
 
 /** Connected MCP servers of this process; closed on exit. */
 let mcpHub: McpHub | undefined;
+let loadedPlugins: Plugin[] = [];
+let loadedSkills: Skill[] = [];
+let loadedAgents: AgentDefinition[] = [];
 
-async function connectMcp(opts: Options, quiet: boolean): Promise<McpHub> {
-    // --strict-mcp-config: only the configs given on the command line, not the personal file.
-    const configs = await loadMcpConfigs(opts.mcpConfigs, opts.cwd, !opts.strictMcp);
+async function connectMcp(opts: Options, quiet: boolean, extra: Record<string, McpServerConfig> = {}): Promise<McpHub> {
+    // --strict-mcp-config: only the configs given on the command line, not the personal file or plugins.
+    const configs = { ...(opts.strictMcp ? {} : extra), ...(await loadMcpConfigs(opts.mcpConfigs, opts.cwd, !opts.strictMcp)) };
     const hub = await McpHub.connect(configs, opts.cwd);
     if (!quiet) {
         for (const st of hub.status) if (!st.ok) process.stderr.write(yellow(`MCP server "${st.name}" not available: ${st.error}\n`));
@@ -197,18 +206,40 @@ async function cmdStatus(): Promise<void> {
 
 async function makeAgent(opts: Options, approve?: (req: ApprovalRequest) => Promise<boolean>, askUser?: AskUser): Promise<Agent> {
     const api = await LumoApi.fromStoredSession();
-    const skills = await loadSkills(skillDirs(opts.cwd, opts.skillDirs));
-    mcpHub ??= await connectMcp(opts, opts.outputFormat === 'stream-json');
+    const settings = await readSettings(opts.cwd);
+    const claudePlugins = opts.claudePlugins || settings.some((x) => x.data.claudePlugins === true);
+    const plugins = await discoverPlugins(opts.pluginDirs, opts.cwd, claudePlugins);
+    const skills = [
+        ...(await loadSkills(skillDirs(opts.cwd, opts.skillDirs))),
+        ...(await Promise.all(plugins.map((p) => loadSkills([pluginSkillsDir(p)], p.name)))).flat(),
+    ];
+    const pluginMcp: Record<string, McpServerConfig> = {};
+    for (const p of plugins) {
+        const text = await pluginMcpConfig(p);
+        if (text) Object.assign(pluginMcp, parseMcpConfig(text, { CLAUDE_PLUGIN_ROOT: p.root }));
+    }
+    mcpHub ??= await connectMcp(opts, opts.outputFormat === 'stream-json', pluginMcp);
     const hooks = new HookRunner({
         cwd: opts.cwd,
         sessionId: opts.sessionId,
         transcriptPath: join(sessionsDir(), `${opts.sessionId}.json`),
         permissionMode: opts.mode === 'yolo' ? 'bypassPermissions' : opts.mode === 'auto-edit' ? 'acceptEdits' : opts.mode === 'plan' ? 'plan' : 'default',
     });
-    if (!opts.noHooks) await hooks.loadSettings();
-    const settings = await readSettings(opts.cwd);
+    if (!opts.noHooks) {
+        await hooks.loadSettings();
+        for (const p of plugins) {
+            const h = await pluginHooks(p);
+            if (h) hooks.add(h, `plugin ${p.name}`, p.root);
+        }
+    }
     const agentModels = Object.assign({}, ...settings.map((x) => (x.data.agentModels as AgentModelTable | undefined) ?? {})) as AgentModelTable;
-    const agents = await loadAgents(agentDirs(opts.cwd));
+    const agents = [
+        ...(await loadAgents(agentDirs(opts.cwd))),
+        ...(await Promise.all(plugins.map((p) => loadAgents([pluginAgentsDir(p)], p.name)))).flat(),
+    ];
+    loadedPlugins = plugins;
+    loadedSkills = skills;
+    loadedAgents = agents;
     const agent = new Agent({
         ...(agents.length ? { agents, agentModels } : {}),
         ...(hooks.count() ? { hooks } : {}),
@@ -674,10 +705,17 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
                     }
                     break;
                 }
+                case 'plugins':
+                    process.stdout.write(
+                        loadedPlugins.length
+                            ? `${loadedPlugins.map((p) => `${bold(p.name)} ${dim(`${p.version ?? ''} ${p.root}`)}\n  ${dim(p.source)}`).join('\n')}\n`
+                            : 'no plugins (use --plugin-dir <dir> or --claude-plugins)\n'
+                    );
+                    break;
                 case 'agents': {
                     const settings = await readSettings(opts.cwd);
                     const table = Object.assign({}, ...settings.map((x) => (x.data.agentModels as AgentModelTable | undefined) ?? {})) as AgentModelTable;
-                    const defs = await loadAgents(agentDirs(opts.cwd));
+                    const defs = loadedAgents;
                     process.stdout.write(
                         defs.length
                             ? `${defs
@@ -694,7 +732,7 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
                     process.stdout.write(`${formatMcpStatus(mcpHub?.status ?? [])}\n`);
                     break;
                 case 'skills': {
-                    const list = await loadSkills(skillDirs(opts.cwd, opts.skillDirs));
+                    const list = loadedSkills;
                     process.stdout.write(
                         list.length
                             ? `${list.map((k) => `${bold(k.handle)} ${dim(k.dir)}\n  ${k.description || dim('(no description)')}`).join('\n')}\n`
@@ -755,6 +793,8 @@ async function main(): Promise<void> {
             'mcp-config': { type: 'string', multiple: true },
             'strict-mcp-config': { type: 'boolean' },
             'no-hooks': { type: 'boolean' },
+            'plugin-dir': { type: 'string', multiple: true },
+            'claude-plugins': { type: 'boolean' },
             json: { type: 'boolean' },
             // Accepted for compatibility with hosts that launch Claude-style CLIs.
             verbose: { type: 'boolean' },
@@ -861,6 +901,8 @@ async function main(): Promise<void> {
         mcpConfigs: values['mcp-config'] ?? [],
         strictMcp: Boolean(values['strict-mcp-config']),
         noHooks: Boolean(values['no-hooks']),
+        pluginDirs: values['plugin-dir'] ?? [],
+        claudePlugins: Boolean(values['claude-plugins']),
     };
 
     const prompt = [first, ...rest].filter((x): x is string => typeof x === 'string').join(' ') || undefined;
