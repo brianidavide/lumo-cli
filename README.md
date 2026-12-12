@@ -122,6 +122,10 @@ lumo-cli loads Claude Code plugins: their skills (`<plugin>:<skill>`), sub-agent
 
 `/plugins` lists them. Their `commands/` are loaded as `/<plugin>:<name>`.
 
+## Where the session is stored
+
+The Proton session (tokens, never the password) goes into the system keychain when there is one: macOS Keychain, or the Secret Service on Linux (GNOME Keyring, KWallet, KeePassXC) through `secret-tool`. Then `~/.config/lumo-cli/session.json` holds only a marker. Without a keychain, and on Windows for now, the session stays in that file with mode 0600. `lumo-cli status` says where it is; `LUMO_CLI_SESSION_STORE=file` keeps the file.
+
 ## More options
 
 - `--json-schema '<schema>'` (or a file): Lumo answers only with JSON matching the schema, and stdout carries just that JSON. One round, no tools.

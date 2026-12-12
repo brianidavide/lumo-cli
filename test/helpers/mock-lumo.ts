@@ -49,5 +49,7 @@ export function installMockLumo(rounds: string[]): { requests: Recorded[]; resto
 export async function tempConfigHome(): Promise<string> {
     const dir = await mkdtemp(join(tmpdir(), 'lumo-cli-test-'));
     process.env.XDG_CONFIG_HOME = dir;
+    // Tests never touch the real system keychain (keychain.test.ts uses a fake one).
+    process.env.LUMO_CLI_SESSION_STORE = 'file';
     return dir;
 }
