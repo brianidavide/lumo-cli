@@ -1,6 +1,6 @@
 {
-  "name": "lumo-cli",
-  "version": "0.2.0",
+  "name": "@brianidavide/lumo-cli",
+  "version": "0.3.0",
   "description": "Unofficial agentic terminal client for Proton Lumo that uses your Lumo subscription",
   "license": "GPL-3.0-only",
   "type": "module",
@@ -45,5 +45,21 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/brianidavide/lumo-cli.git"
-  }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "homepage": "https://github.com/brianidavide/lumo-cli",
+  "bugs": {
+    "url": "https://github.com/brianidavide/lumo-cli/issues"
+  },
+  "keywords": [
+    "proton",
+    "lumo",
+    "cli",
+    "agent",
+    "coding-agent",
+    "acp",
+    "mcp"
+  ]
 }

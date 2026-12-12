@@ -24,6 +24,16 @@ What lumo-cli should become: a terminal agent as useful as Claude Code or Codex 
 - [x] `--json-schema`, `--aspect`, `--answer-now` (not seen live yet), session titles, resume of dropped streams (#20)
 - [x] Local skills in the Agent Skills format (#21)
 
+## v0.3 (13/12/2026), all verified live
+
+- MCP servers (Claude Code's schema), hooks, sub-agents (`delegate`, in parallel), custom `/` commands, and Claude Code plugins (`--claude-plugins`, `--plugin-dir`): swissknife runs unchanged.
+- Model table for sub-agent roles, from a benchmark ([benchmark-modelli.md](benchmark-modelli.md)).
+- Images from tools and from `@file`: only lumo-lite sees images, so the steps that look at them run on lumo-lite.
+- Files as input: `@path`, PDFs as text, image and document blocks in stream-json.
+- Session in the system keychain (macOS Keychain, Secret Service), with the 0600 file as fallback.
+- ACP mode (`--acp`) for Zed and other editors.
+- Distribution: npm package `@brianidavide/lumo-cli` and standalone executables for five platforms.
+
 ## M1: solid agent
 
 - Each agent round counts as one Lumo message: batch tool calls where possible to save quota
