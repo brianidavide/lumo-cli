@@ -81,6 +81,8 @@ export interface AgentOptions {
     resumable?: boolean;
     /** Local skills Lumo may load (catalogue in the system prompt, use_skill & co. as tools). */
     skills?: Skill[];
+    /** More client tools, e.g. from MCP servers. */
+    extraTools?: LocalTool[];
     /** Shows Lumo's multiple-choice questions to the user. Without it the tool is not offered. */
     askUser?: AskUser;
     /** Asked when a call needs the user's confirmation. Without it such calls are denied. */
@@ -98,7 +100,7 @@ export class Agent {
     private readonly undoStack: { path: string; before: string | null }[] = [];
 
     constructor(private opts: AgentOptions) {
-        this.extraTools = skillTools(opts.skills ?? []);
+        this.extraTools = [...skillTools(opts.skills ?? []), ...(opts.extraTools ?? [])];
     }
 
     private tool(name: string): LocalTool | undefined {
@@ -436,6 +438,7 @@ export class Agent {
         try {
             const result = await tool.run(input, { cwd: this.opts.cwd, ...(signal ? { signal } : {}) });
             if (change && !result.isError) this.undoStack.push({ path: change.path, before: change.before });
+            if (tool.external) this.tainted = true;
             return result;
         } catch (error) {
             return { content: `Error: ${error instanceof Error ? error.message : String(error)}`, isError: true };

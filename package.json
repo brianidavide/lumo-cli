@@ -20,6 +20,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "docx": "^9.16.2",
     "marked": "^18.4.1",
     "openpgp": "^6.1.0",
