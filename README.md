@@ -48,7 +48,23 @@ In an interactive session Shift+Tab cycles the modes. Whatever the mode, some ac
 
 These checks read the command, they are not a sandbox.
 
-The other interactive commands are `/model lumo-max|lumo-lite|auto`, `/mode`, `/limits`, `/clear` and `/exit`.
+Interactive commands:
+
+| command | what it does |
+| --- | --- |
+| `/model lumo-max\|lumo-lite\|auto` | switch model |
+| `/mode ask\|auto-edit\|yolo\|plan` | switch mode (or Shift+Tab) |
+| `/compact [focus]` | Lumo summarizes the conversation so far, to save room (one message) |
+| `/rewind [n]` | undo the last n exchanges |
+| `/fork` | continue in a copy of this session; the original is kept |
+| `/sessions`, `/rename <title>` | saved sessions; name this one |
+| `/remember <note>`, `/memory` | notes Lumo reads every time: `./LUMO.md` for the project, `~/.config/lumo-cli/LUMO.md` for you |
+| `/terse [on\|off]` | shortest answers |
+| `/image <file>` | attach an image to your next message |
+| `/usage`, `/limits` | tokens used per model; messages left |
+| `!<command>` | run a command yourself; its output goes with your next message |
+
+Outside a session: `lumo-cli sessions`, `lumo-cli usage [days]`. In `usage`, `frontend (plan)` is what lumo-cli and the web app use; `api (API credits)` is Lumo Code and API keys.
 
 Images Lumo generates are saved in `./lumo-images/`. Documents, slide decks, web pages and scripts Lumo creates are saved in the working folder: documents as Markdown plus Word (and PDF on request), presentations as PowerPoint. No pandoc or LibreOffice needed.
 

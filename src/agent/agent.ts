@@ -9,9 +9,11 @@ import { join } from 'node:path';
 import type { LumoApi } from '../auth/api.js';
 import type { ClientType } from '../lumo/body.js';
 import { runCompletion, type CompletionResult } from '../lumo/client.js';
-import type { ModelChoice, ServerToolName, StreamUsage, Turn } from '../lumo/types.js';
+import type { ModelChoice, ServerToolName, StreamUsage, Turn, TurnImage } from '../lumo/types.js';
 import { EXTERNAL_SERVER_TOOLS, isOutsideProject, riskyCall } from './guard.js';
+import { memoryPrompt } from './memory.js';
 import { systemPrompt } from './prompt.js';
+import { SUMMARY_PREFIX } from './sessions.js';
 import { ALL_TOOLS, toolByName, type ToolResult } from './tools/index.js';
 
 /**
@@ -62,6 +64,8 @@ export interface AgentOptions {
     clientType: ClientType;
     /** Extra instructions from the host (`--append-system-prompt`). */
     appendSystemPrompt?: string;
+    /** Ask for the shortest useful answers (`/terse`). */
+    terse?: boolean;
     /** Asked when a call needs the user's confirmation. Without it such calls are denied. */
     approve?: (req: ApprovalRequest) => Promise<boolean>;
     maxRounds?: number;
@@ -102,9 +106,76 @@ export class Agent {
         return tools.map((t) => t.definition);
     }
 
+    get terse(): boolean {
+        return Boolean(this.opts.terse);
+    }
+
+    setTerse(on: boolean): void {
+        this.opts.terse = on;
+    }
+
     private requestTurns(): Turn[] {
-        const extra = this.opts.appendSystemPrompt ? `\n\n${this.opts.appendSystemPrompt}` : '';
-        return [{ role: 'system', content: systemPrompt(this.opts.cwd, this.opts.mode) + extra }, ...this.turns];
+        const parts = [systemPrompt(this.opts.cwd, this.opts.mode)];
+        if (this.opts.terse) parts.push('TERSE: answer in as few words as possible. No preamble, no recap, no lists unless asked.');
+        const memory = memoryPrompt(this.opts.cwd);
+        if (memory) parts.push(memory);
+        if (this.opts.appendSystemPrompt) parts.push(this.opts.appendSystemPrompt);
+        // A /compact summary is stored as the first turn (so it is saved with the session) but sent
+        // as context in the system message: no fake exchange that could pull the reply off-language.
+        let turns = this.turns;
+        const first = turns[0];
+        if (first?.role === 'user' && first.content.startsWith(SUMMARY_PREFIX)) {
+            parts.push(
+                'Earlier part of this conversation, summarized (continue from it as if you remembered it; keep the language ' +
+                    'of the conversation and quote names, values and paths exactly as written):\n' +
+                    first.content.slice(SUMMARY_PREFIX.length).trim()
+            );
+            turns = turns.slice(1);
+        }
+        return [{ role: 'system', content: parts.join('\n\n') }, ...turns];
+    }
+
+    /** Prompts the user typed, oldest first, with their index in `turns`. */
+    userPrompts(): { index: number; text: string }[] {
+        return this.turns
+            .map((t, index) => ({ index, t }))
+            .filter(({ t }) => t.role === 'user' && !t.content.startsWith(SUMMARY_PREFIX))
+            .map(({ index, t }) => ({ index, text: t.content }));
+    }
+
+    /** Drop the last `n` exchanges (prompt, tool calls, reply). Returns the prompts removed, oldest first. */
+    rewind(n = 1): string[] {
+        const prompts = this.userPrompts();
+        if (n < 1 || prompts.length === 0) return [];
+        const cut = prompts[Math.max(0, prompts.length - n)]!;
+        const removed = prompts.slice(Math.max(0, prompts.length - n)).map((p) => p.text);
+        this.turns = this.turns.slice(0, cut.index);
+        return removed;
+    }
+
+    /**
+     * Replace the conversation with a summary written by Lumo (one request, no tools), so long
+     * sessions stay within the context window. Returns the summary.
+     */
+    async compact(instructions = '', signal?: AbortSignal): Promise<string> {
+        if (this.turns.length === 0) return '';
+        const request =
+            'Summarize our conversation so far for your own later use: the goal, decisions made, files created or changed ' +
+            '(with paths), commands that matter, what is done and what is still open. Be complete but compact; use the language ' +
+            'of the conversation. Answer with the summary only.' +
+            (instructions ? ` Focus: ${instructions}` : '');
+        const result = await runCompletion(
+            this.opts.api,
+            [...this.requestTurns(), { role: 'user', content: request }],
+            { model: this.opts.model, reasoning: false, serverTools: [], clientTools: [], clientType: this.opts.clientType },
+            () => {},
+            signal
+        );
+        if (result.error) throw new Error(result.error.message);
+        const summary = result.text.trim();
+        if (!summary) throw new Error('Lumo returned an empty summary');
+        this.turns = [{ role: 'user', content: `${SUMMARY_PREFIX}\n${summary}` }];
+        return summary;
     }
 
     private stripTrailingEmptyAssistant(): void {
@@ -112,8 +183,8 @@ export class Agent {
         if (last && last.role === 'assistant' && !last.content.trim()) this.turns.pop();
     }
 
-    async run(prompt: string, emit: (e: AgentEvent) => void, signal?: AbortSignal): Promise<string> {
-        this.turns.push({ role: 'user', content: prompt });
+    async run(prompt: string, emit: (e: AgentEvent) => void, signal?: AbortSignal, images?: TurnImage[]): Promise<string> {
+        this.turns.push({ role: 'user', content: prompt, ...(images?.length ? { images } : {}) });
         const maxRounds = this.opts.maxRounds ?? 60;
         let finalText = '';
         let lastUsage: StreamUsage | undefined;

@@ -3,12 +3,16 @@
  * lumo-cli — unofficial agentic terminal client for Proton Lumo, using your Lumo plan.
  */
 import { randomUUID } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { extname, resolve as resolvePath } from 'node:path';
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
 import { parseArgs } from 'node:util';
 
 import { Agent, PERMISSION_MODES, parseMode, type AgentEvent, type ApprovalRequest, type PermissionMode } from '../agent/agent.js';
-import { loadTurns, saveTurns } from '../agent/sessions.js';
+import { memoryFiles, remember } from '../agent/memory.js';
+import { listSessions, loadTurns, renameSession, saveTurns } from '../agent/sessions.js';
+import { shellTool } from '../agent/tools/shell.js';
 import { ALL_TOOLS } from '../agent/tools/index.js';
 import { ApiError, LumoApi } from '../auth/api.js';
 import { loginWithBrowser } from '../auth/fork.js';
@@ -16,7 +20,8 @@ import { clearSession, loadSession, saveSession } from '../auth/session.js';
 import { CLI_VERSION } from '../config.js';
 import type { ClientType } from '../lumo/body.js';
 import { fetchLimits, fetchModels } from '../lumo/client.js';
-import { MODELS, type ModelChoice } from '../lumo/types.js';
+import { MODELS, type ModelChoice, type TurnImage } from '../lumo/types.js';
+import { fetchUsage, formatUsage } from '../lumo/usage.js';
 import { ndjsonWriter, StreamJsonEmitter } from '../output/stream-json.js';
 import { bold, cyan, dim, red, TextRenderer, yellow } from '../output/text.js';
 
@@ -26,6 +31,8 @@ Usage:
   lumo-cli login [--no-browser]     Sign in with your Proton account (opens the browser)
   lumo-cli logout                   Forget the local session
   lumo-cli status                   Show session, remaining usage and models
+  lumo-cli usage [days]             Token usage per model (default: last 7 days)
+  lumo-cli sessions                 Saved sessions, most recent first
   lumo-cli auth status --json       Machine-readable sign-in check
   lumo-cli [options] [prompt]       Interactive session (prompt optional)
   lumo-cli -p "prompt" [options]    Run one prompt and exit
@@ -48,7 +55,15 @@ Options:
   -v, --version             Print version
   -h, --help                Show this help
 
-Interactive commands: /model <name>, /mode <ask|auto-edit|yolo|plan> (Shift+Tab cycles), /thinking, /limits, /clear, /help, /exit
+Interactive commands:
+  /model <name>       switch model            /mode <m>          ask | auto-edit | yolo | plan (Shift+Tab cycles)
+  /compact [focus]    summarize to save room  /rewind [n]        undo the last n exchanges
+  /fork               continue in a copy      /sessions          saved sessions
+  /rename <title>     name this session       /remember <note>   add a note to ./LUMO.md
+  /memory             show the notes files    /terse [on|off]    shortest answers
+  /image <file>       attach an image          /usage, /limits    usage and remaining quota
+  !<command>          run a shell command yourself; its output goes with your next message
+  /thinking, /clear, /help, /exit
 `;
 
 interface Options {
@@ -264,6 +279,12 @@ async function runStreamJson(opts: Options, firstPrompt: string | undefined): Pr
     await pump();
 }
 
+function formatSession(s: { id: string; updatedAt: string; title: string; prompts: number; cwd: string }): string {
+    return `${s.id}  ${dim(s.updatedAt.slice(0, 16).replace('T', ' '))}  ${bold(s.title)} ${dim(`(${s.prompts} prompts, ${s.cwd})`)}`;
+}
+
+const IMAGE_TYPES = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif']);
+
 /** Interactive REPL. */
 async function runInteractive(opts: Options, initialPrompt: string | undefined): Promise<void> {
     const rl = createInterface({ input: process.stdin, output: process.stdout, terminal: true });
@@ -307,11 +328,18 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
         }
     });
 
+    let pendingContext = '';
+    let pendingImages: TurnImage[] = [];
+    const save = () => saveTurns(opts.sessionId, opts.cwd, agent.turns);
     const turn = async (prompt: string) => {
         current = new AbortController();
-        await agent.run(prompt, (e) => renderer.handle(e), current.signal);
+        const full = pendingContext ? `${pendingContext}\n\n${prompt}` : prompt;
+        const images = pendingImages;
+        pendingContext = '';
+        pendingImages = [];
+        await agent.run(full, (e) => renderer.handle(e), current.signal, images);
         current = undefined;
-        await saveTurns(opts.sessionId, opts.cwd, agent.turns);
+        await save();
     };
 
     if (initialPrompt) await turn(initialPrompt);
@@ -325,6 +353,15 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
         }
         const input = line.trim();
         if (!input) continue;
+        if (input.startsWith('!')) {
+            const command = input.slice(1).trim();
+            if (!command) continue;
+            const res = await shellTool.run({ command }, { cwd: opts.cwd });
+            process.stdout.write(`${res.content}\n`);
+            pendingContext += `${pendingContext ? '\n\n' : ''}I ran \`${command}\` myself in the terminal. Output:\n${res.content.slice(0, 8000)}`;
+            process.stdout.write(dim('(output will be sent with your next message)\n'));
+            continue;
+        }
         if (input.startsWith('/')) {
             const [cmd, ...rest] = input.slice(1).split(/\s+/);
             const arg = rest.join(' ');
@@ -355,6 +392,89 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
                 case 'limits':
                     try {
                         process.stdout.write(`${JSON.stringify(await fetchLimits(await LumoApi.fromStoredSession()))}\n`);
+                    } catch (error) {
+                        process.stdout.write(red(`${(error as Error).message}\n`));
+                    }
+                    break;
+                case 'compact': {
+                    process.stdout.write(dim('summarizing… (uses one message)\n'));
+                    try {
+                        const before = agent.turns.length;
+                        current = new AbortController();
+                        const summary = await agent.compact(arg, current.signal);
+                        await save();
+                        process.stdout.write(summary ? `${dim(`compacted ${before} turns into a summary:`)}\n${summary}\n` : 'nothing to compact\n');
+                    } catch (error) {
+                        process.stdout.write(red(`compact failed: ${(error as Error).message}\n`));
+                    } finally {
+                        current = undefined;
+                    }
+                    break;
+                }
+                case 'rewind': {
+                    const removed = agent.rewind(Number(arg) || 1);
+                    await save();
+                    process.stdout.write(
+                        removed.length ? `removed ${removed.length} exchange(s), from: ${dim(removed[0]!.slice(0, 80))}\n` : 'nothing to rewind\n'
+                    );
+                    break;
+                }
+                case 'fork': {
+                    const old = opts.sessionId;
+                    opts.sessionId = randomUUID();
+                    await saveTurns(opts.sessionId, opts.cwd, agent.turns, arg || undefined);
+                    process.stdout.write(`forked: now in ${cyan(opts.sessionId)} ${dim(`(original kept: ${old})`)}\n`);
+                    break;
+                }
+                case 'sessions': {
+                    const list = await listSessions(15);
+                    process.stdout.write(list.length ? `${list.map(formatSession).join('\n')}\n${dim('resume with: lumo-cli -r <id>')}\n` : 'no saved sessions\n');
+                    break;
+                }
+                case 'rename':
+                    if (!arg) {
+                        process.stdout.write('usage: /rename <title>\n');
+                        break;
+                    }
+                    await save();
+                    await renameSession(opts.sessionId, arg);
+                    process.stdout.write(`renamed: ${arg}\n`);
+                    break;
+                case 'remember':
+                    if (!arg) {
+                        process.stdout.write('usage: /remember <note>\n');
+                        break;
+                    }
+                    process.stdout.write(`noted in ${await remember(opts.cwd, arg)}\n`);
+                    break;
+                case 'memory':
+                    for (const f of memoryFiles(opts.cwd)) {
+                        const text = await readFile(f.path, 'utf8').catch(() => '');
+                        process.stdout.write(`${bold(f.scope)} ${dim(f.path)}\n${text.trim() || dim('(empty)')}\n\n`);
+                    }
+                    break;
+                case 'terse':
+                    agent.setTerse(arg ? arg === 'on' : !agent.terse);
+                    process.stdout.write(`terse: ${agent.terse ? 'on' : 'off'}\n`);
+                    break;
+                case 'image': {
+                    const path = resolvePath(opts.cwd, arg);
+                    if (!arg || !IMAGE_TYPES.has(extname(path).toLowerCase())) {
+                        process.stdout.write('usage: /image <file.png|jpg|webp|gif>\n');
+                        break;
+                    }
+                    try {
+                        const data = await readFile(path);
+                        pendingImages.push({ id: randomUUID(), data: data.toString('base64') });
+                        process.stdout.write(`attached ${arg} ${dim('(sent with your next message)')}\n`);
+                    } catch (error) {
+                        process.stdout.write(red(`${(error as Error).message}\n`));
+                    }
+                    break;
+                }
+                case 'usage':
+                    try {
+                        process.stdout.write(`${formatUsage(await fetchUsage(await LumoApi.fromStoredSession()))}\n`);
                     } catch (error) {
                         process.stdout.write(red(`${(error as Error).message}\n`));
                     }
@@ -420,6 +540,15 @@ async function main(): Promise<void> {
         return;
     }
     if (first === 'status') return cmdStatus();
+    if (first === 'usage') {
+        process.stdout.write(`${formatUsage(await fetchUsage(await LumoApi.fromStoredSession(), Number(rest[0]) || 7))}\n`);
+        return;
+    }
+    if (first === 'sessions') {
+        const list = await listSessions(30);
+        process.stdout.write(list.length ? `${list.map(formatSession).join('\n')}\n` : 'No saved sessions.\n');
+        return;
+    }
     if (first === 'auth' && rest[0] === 'status') {
         // Machine-readable access check for hosts (Reasonance recipe `access.reader: json-flag`).
         const session = await loadSession();
