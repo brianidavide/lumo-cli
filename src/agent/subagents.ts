@@ -4,8 +4,8 @@
  * role's instructions as body. Lumo hands work to one with the `delegate` tool (Claude Code's
  * `Agent`/`Task`); the sub-agent runs its own loop and its final answer is the tool result.
  *
- * Model routing: Claude names (haiku/sonnet/opus) map through `agentModels` in settings.json. Until
- * that table is set (from benchmarks, issue #34) they inherit the session's model.
+ * Model routing: Claude names (haiku/sonnet/opus) map through DEFAULT_AGENT_MODELS, chosen from the
+ * benchmark in docs/benchmark-modelli.md (issue #34); `agentModels` in settings.json overrides it.
  *
  * Folders: <cwd>/.lumo/agents, ~/.config/lumo-cli/agents, plus plugin agents.
  */
@@ -36,6 +36,13 @@ export interface ModelRoute {
 
 /** settings.json `agentModels`: {"haiku": {"model": "lumo-lite", "reasoning": false}, ...}. */
 export type AgentModelTable = Record<string, ModelRoute>;
+
+/** From the benchmark (docs/benchmark-modelli.md): same quality on lite and max, lite is cheaper and faster. */
+export const DEFAULT_AGENT_MODELS: AgentModelTable = {
+    haiku: { model: 'lumo-lite', reasoning: false },
+    sonnet: { model: 'lumo-lite', reasoning: true },
+    opus: { model: 'lumo-max', reasoning: false },
+};
 
 export const DELEGATE_TOOL_NAME = 'delegate';
 

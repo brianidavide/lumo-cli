@@ -13,7 +13,7 @@ import { Agent, PERMISSION_MODES, parseMode, type AgentEvent, type ApprovalReque
 import { memoryFiles, remember } from '../agent/memory.js';
 import { loadSkills, skillDirs, type Skill } from '../agent/skills.js';
 import { HookRunner, readSettings } from '../agent/hooks.js';
-import { agentDirs, loadAgents, routeModel, type AgentDefinition, type AgentModelTable } from '../agent/subagents.js';
+import { agentDirs, DEFAULT_AGENT_MODELS, loadAgents, routeModel, type AgentDefinition, type AgentModelTable } from '../agent/subagents.js';
 import { discoverPlugins, pluginAgentsDir, pluginHooks, pluginMcpConfig, pluginSkillsDir, type Plugin } from '../agent/plugins.js';
 import { addPersonalServer, loadMcpConfigs, McpHub, parseMcpConfig, personalMcpFile, removePersonalServer, type McpServerConfig, type McpServerStatus } from '../agent/mcp.js';
 import { listSessions, loadSession as loadSavedSession, loadTurns, renameSession, saveTurns } from '../agent/sessions.js';
@@ -234,7 +234,7 @@ async function makeAgent(opts: Options, approve?: (req: ApprovalRequest) => Prom
             if (h) hooks.add(h, `plugin ${p.name}`, p.root);
         }
     }
-    const agentModels = Object.assign({}, ...settings.map((x) => (x.data.agentModels as AgentModelTable | undefined) ?? {})) as AgentModelTable;
+    const agentModels = Object.assign({}, DEFAULT_AGENT_MODELS, ...settings.map((x) => (x.data.agentModels as AgentModelTable | undefined) ?? {})) as AgentModelTable;
     const agents = [
         ...(await loadAgents(agentDirs(opts.cwd))),
         ...(await Promise.all(plugins.map((p) => loadAgents([pluginAgentsDir(p)], p.name)))).flat(),
@@ -717,7 +717,7 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
                     break;
                 case 'agents': {
                     const settings = await readSettings(opts.cwd);
-                    const table = Object.assign({}, ...settings.map((x) => (x.data.agentModels as AgentModelTable | undefined) ?? {})) as AgentModelTable;
+                    const table = Object.assign({}, DEFAULT_AGENT_MODELS, ...settings.map((x) => (x.data.agentModels as AgentModelTable | undefined) ?? {})) as AgentModelTable;
                     const defs = loadedAgents;
                     process.stdout.write(
                         defs.length
