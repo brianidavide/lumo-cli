@@ -1,0 +1,80 @@
+name: release
+
+# Every push to main: if the commits since the last v* tag ask for it (fix: → patch, feat: → minor,
+# feat!: → major; see scripts/release.mjs), bump the version, tag it, publish a GitHub release with
+# notes, attach the executables, and publish to npm when the repository variable NPM_PUBLISH is "true".
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      release: ${{ steps.plan.outputs.release }}
+      version: ${{ steps.plan.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - id: plan
+        name: Decide the version
+        run: |
+          node scripts/release.mjs apply > plan.json
+          cat plan.json
+          echo "release=$(node -p "require('./plan.json').release")" >> "$GITHUB_OUTPUT"
+          echo "version=$(node -p "require('./plan.json').version || ''")" >> "$GITHUB_OUTPUT"
+          node -p "require('./plan.json').notes || ''" > notes.md
+      - name: Commit, tag and create the release
+        if: steps.plan.outputs.release == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.plan.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet; then
+            git commit -am "chore(release): v$VERSION"
+            git push origin HEAD:main
+          fi
+          git tag "v$VERSION"
+          git push origin "v$VERSION"
+          gh release create "v$VERSION" --title "v$VERSION" --notes-file notes.md --verify-tag
+
+  binaries:
+    needs: version
+    if: needs.version.outputs.release == 'true'
+    uses: ./.github/workflows/binaries.yml
+    with:
+      tag: v${{ needs.version.outputs.version }}
+
+  npm:
+    needs: version
+    if: needs.version.outputs.release == 'true' && vars.NPM_PUBLISH == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v${{ needs.version.outputs.version }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: npm test
+      # Trusted publishing (OIDC) when configured on npmjs.com; otherwise the NPM_TOKEN secret.
+      - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
