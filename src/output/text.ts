@@ -1,5 +1,6 @@
 /** Human-readable terminal rendering of agent events. */
 import type { AgentEvent } from '../agent/agent.js';
+import type { StreamUsage } from '../lumo/types.js';
 
 const tty = process.stdout.isTTY && !process.env.NO_COLOR;
 const c = (code: string) => (s: string) => (tty ? `\x1b[${code}m${s}\x1b[0m` : s);
@@ -47,6 +48,16 @@ function toolLabel(name: string, input: unknown): string {
 }
 
 /** Lumo server tools answer with JSON (e.g. web search results): show a readable digest. */
+export const COMPACT_SUGGEST = 0.75;
+export const COMPACT_AUTO = 0.9;
+
+/** Share of the context window the last request used (prompt + reply), or undefined. */
+export function contextShare(usage: StreamUsage | undefined, window: number | undefined): number | undefined {
+    if (!usage || !window) return undefined;
+    const used = usage.total_tokens ?? (usage.prompt_tokens ?? 0) + (usage.completion_tokens ?? 0);
+    return used > 0 ? used / window : undefined;
+}
+
 function summarizeResult(content: string): string[] {
     try {
         const data = JSON.parse(content) as Record<string, unknown>;
@@ -71,6 +82,9 @@ export class TextRenderer {
     private atLineStart = true;
     private queuedShown = false;
     private quiet = new Set<string>();
+
+    /** Context window of the current model, for the "context N%" readout. */
+    contextWindow: number | undefined;
 
     constructor(
         private readonly out: NodeJS.WritableStream = process.stdout,
@@ -147,13 +161,18 @@ export class TextRenderer {
                 this.queuedShown = false;
                 this.newline();
                 const rl = ev.usage?.remaining_limits;
-                if (rl && (rl.max !== undefined || rl.lite !== undefined)) {
-                    const parts = [
-                        rl.max !== undefined ? `max ${rl.max}` : '',
-                        rl.lite !== undefined ? `lite ${rl.lite}` : '',
-                        rl.images !== undefined ? `images ${rl.images}` : '',
-                    ].filter(Boolean);
-                    this.w(dim(`[remaining: ${parts.join(' · ')}]\n`));
+                const ctx = contextShare(ev.usage, this.contextWindow);
+                const parts = [
+                    rl?.max !== undefined ? `max ${rl.max}` : '',
+                    rl?.lite !== undefined ? `lite ${rl.lite}` : '',
+                    rl?.images !== undefined ? `images ${rl.images}` : '',
+                ].filter(Boolean);
+                const ctxText = ctx !== undefined ? `context ${Math.round(ctx * 100)}%` : '';
+                if (parts.length || ctxText) {
+                    this.w(dim(`[${[parts.length ? `remaining: ${parts.join(' · ')}` : '', ctxText].filter(Boolean).join(' · ')}]\n`));
+                }
+                if (ctx !== undefined && ctx >= COMPACT_SUGGEST) {
+                    this.w(yellow(`context ${Math.round(ctx * 100)}% full: /compact summarizes the conversation and frees room\n`));
                 }
                 return;
             }

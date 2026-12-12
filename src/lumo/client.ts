@@ -234,6 +234,8 @@ export async function fetchLimits(api: LumoApi): Promise<RemainingLimits> {
 
 export interface ModelInfo {
     id: string;
+    /** Context window in tokens (`max_context_length` in Lumo's list). */
+    max_context_length?: number;
     context_window?: number;
     [k: string]: unknown;
 }
@@ -246,4 +248,24 @@ export async function fetchModels(api: LumoApi): Promise<ModelInfo[]> {
 /** Ask the backend to answer a queued Max request with Lite now (the web app's "Answer now"). */
 export async function answerNow(api: LumoApi, jobId: string): Promise<void> {
     await api.request(`ai/v1/jobs/${encodeURIComponent(jobId)}/answer-now`, { method: 'POST' });
+}
+
+/** Context windows by model id; an empty map when the list can't be read. */
+export async function contextWindows(api: LumoApi): Promise<Map<string, number>> {
+    try {
+        const models = await fetchModels(api);
+        return new Map(
+            models.flatMap((m) => {
+                const w = m.max_context_length ?? m.context_window;
+                return typeof w === 'number' ? [[m.id, w] as [string, number]] : [];
+            })
+        );
+    } catch {
+        return new Map();
+    }
+}
+
+/** The model a choice is served by, for context-window lookups. */
+export function servedModel(choice: string): string {
+    return choice === 'auto' ? 'lumo-lite' : choice;
 }
