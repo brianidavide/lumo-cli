@@ -136,6 +136,8 @@ lumo-cli loads Claude Code plugins: their skills (`<plugin>:<skill>`), sub-agent
 
 The Proton session (tokens, never the password) goes into the system keychain when there is one: macOS Keychain, or the Secret Service on Linux (GNOME Keyring, KWallet, KeePassXC) through `secret-tool`. Then `~/.config/lumo-cli/session.json` holds only a marker. Without a keychain, and on Windows for now, the session stays in that file with mode 0600. `lumo-cli status` says where it is; `LUMO_CLI_SESSION_STORE=file` keeps the file.
 
+Conversations are saved on this machine only, as plain JSON in `~/.config/lumo-cli/sessions/` (that is what `-r`, `/sessions` and `/fork` read). They are not encrypted there and not synced to your Lumo account; delete the files to forget them. What is sent to Lumo is encrypted per request, as described above.
+
 ## Editors (ACP)
 
 `lumo-cli --acp` speaks the [Agent Client Protocol](https://agentclientprotocol.com) on stdio, so ACP editors can use Lumo as their agent. In Zed, add to `settings.json`:

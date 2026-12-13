@@ -1,6 +1,6 @@
 # Protocollo Lumo (chat web, quota abbonamento) — note da codice sorgente
 
-Fonti (clonate in `ref/`, sola lettura):
+Fonti (studiate da copie locali, non incluse nel repository; i sorgenti di Proton sono pubblici su GitHub con licenza GPL-3.0):
 - `ref/WebClients/packages/lumo-api-client` — client ufficiale (GPL-3.0)
 - `ref/WebClients/applications/lumo/src/app` — app web
 - `ref/lumo-desktop/src-tauri/src` — app desktop (Tauri)

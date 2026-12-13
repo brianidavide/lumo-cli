@@ -34,28 +34,18 @@ What lumo-cli should become: a terminal agent as useful as Claude Code or Codex 
 - ACP mode (`--acp`) for Zed and other editors.
 - Distribution: npm package `@brianidavide/lumo-cli` and standalone executables for five platforms.
 
-## M1: solid agent
+## Done since v0.1
 
-- Each agent round counts as one Lumo message: batch tool calls where possible to save quota
-- Context management: estimate tokens and suggest `/compact` before the window fills
-- Better editing: show diffs, approve once per file, undo the last change
+Context readout and `/compact`, diffs with approval per file and `/undo`, files in input (`@path`, PDFs), `AGENTS.md` next to `LUMO.md`, MCP servers, keychain storage (macOS, Linux), npm package and standalone executables, ACP mode, the Reasonance recipe. Details per version in the sections above and in the [releases](https://github.com/brianidavide/lumo-cli/releases).
+
+## Next
+
 - Interrupting a running tool cleanly; long-running commands in the background
-- Files in input (attach a PDF); images already work with `/image`
-- Also read `AGENTS.md` next to `LUMO.md`
-
-## M2: on par with the other CLIs
-
-- MCP servers (stdio and HTTP), so Reasonance can inject its own (`mcpInject`)
 - Spreadsheets (XLSX) from `create_artifact`; conversation export
-- Sync sessions with the Lumo account, so they show in the web app (#22, needs a decision on storing the key password)
-- Keychain storage for the session (macOS Keychain, libsecret, Windows Credential Manager)
-- Prebuilt binaries / npm package, `lumo-cli update`
+- Keychain on Windows (Credential Manager)
+- Reasonance: install the add-on from `reasonance-addons` once Reasonance loads external recipes (#11), then the Lumo-only extras: remaining-usage gauge, generated-image gallery (#12)
 
-## M3: Reasonance
-
-- Add-on `addon-lumo-cli` in `reasonance-addons` with the recipe
-- Lumo-only extras that make Reasonance worth it: remaining-usage gauge, generated-image gallery, model picker (needs a contract extension, to be discussed)
-- Agent Client Protocol (ACP) mode, which also makes lumo-cli usable from Zed and other ACP editors
+Not planned: syncing sessions with the Lumo account (#22). Like Claude Code and Codex, sessions stay local.
 
 ## Known risks
 
