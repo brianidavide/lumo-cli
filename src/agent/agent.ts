@@ -9,6 +9,7 @@ import { join } from 'node:path';
 
 import type { LumoApi } from '../auth/api.js';
 import type { ClientType, ImageAspectRatio } from '../lumo/body.js';
+import { CHARS_PER_TOKEN, usedTokens } from './context.js';
 import { answerNow, newJob, runCompletion, type CompletionResult } from '../lumo/client.js';
 import type { ModelChoice, ServerToolName, StreamUsage, Turn, TurnImage } from '../lumo/types.js';
 import { EXTERNAL_SERVER_TOOLS, isOutsideProject, riskyCall } from './guard.js';
@@ -86,6 +87,9 @@ class Semaphore {
     }
 }
 export const TOOL_IMAGES_PREFIX = '[Images returned by';
+/** A tool output cleared by pruneToolOutputs. */
+export const PRUNED_PREFIX = '[output cleared to save context:';
+const PRUNED_MIN = 400;
 
 export interface AgentOptions {
     api: LumoApi;
@@ -125,6 +129,8 @@ export interface AgentOptions {
     /** Asked when a call needs the user's confirmation. Without it such calls are denied. */
     approve?: (req: ApprovalRequest) => Promise<boolean>;
     maxRounds?: number;
+    /** Tokens at which old tool output is cleared during a turn (free: no request). */
+    contextLimit?: () => number | undefined;
 }
 
 export class Agent {
@@ -326,27 +332,70 @@ export class Agent {
     }
 
     /**
-     * Replace the conversation with a summary written by Lumo (one request, no tools), so long
-     * sessions stay within the context window. Returns the summary.
+     * Free context without asking Lumo anything: the output of all but the last `keep` tool results
+     * is replaced by a short note (the calls stay, so Lumo knows what it did and can run them again).
+     * Returns the number of characters removed.
      */
-    async compact(instructions = '', signal?: AbortSignal): Promise<string> {
+    pruneToolOutputs(keep = 3): number {
+        const results = this.turns.map((t, i) => ({ t, i })).filter(({ t }) => t.role === 'tool_result');
+        let freed = 0;
+        for (const { t, i } of results.slice(0, Math.max(0, results.length - keep))) {
+            if (t.content.length <= PRUNED_MIN || t.content.startsWith(PRUNED_PREFIX)) continue;
+            freed += t.content.length;
+            this.turns[i] = { role: 'tool_result', content: `${PRUNED_PREFIX} ${t.content.length} characters; run the tool again if you need it]` };
+        }
+        return freed;
+    }
+
+    /**
+     * Replace the older part of the conversation with a summary written by Lumo (one request, no
+     * tools), so long sessions stay within the context window. The most recent exchanges, up to about
+     * `keepRecentChars`, stay as they are. Returns the summary.
+     */
+    async compact(instructions = '', signal?: AbortSignal, opts: { keepRecentChars?: number; trigger?: 'manual' | 'auto' } = {}): Promise<string> {
         if (this.turns.length === 0) return '';
+        const hooks = this.opts.hooks;
+        if (hooks?.has('PreCompact') && !this.opts.subagent) {
+            this.hookNotices(await hooks.run('PreCompact', { trigger: opts.trigger ?? 'manual', custom_instructions: instructions }, opts.trigger ?? 'manual'));
+        }
+        // Keep the tail from the earliest user prompt whose exchanges fit in keepRecentChars.
+        const keepChars = opts.keepRecentChars ?? 0;
+        let cut = this.turns.length;
+        if (keepChars > 0) {
+            let size = 0;
+            for (let i = this.turns.length - 1; i > 0; i--) {
+                size += this.turns[i]!.content.length;
+                if (size > keepChars) break;
+                const t = this.turns[i]!;
+                if (t.role === 'user' && !t.content.startsWith(TOOL_IMAGES_PREFIX)) cut = i;
+            }
+        }
+        const head = this.turns.slice(0, cut);
+        const tail = this.turns.slice(cut);
+        if (head.length === 0) return '';
         const request =
             'Summarize our conversation so far for your own later use: the goal, decisions made, files created or changed ' +
             '(with paths), commands that matter, what is done and what is still open. Be complete but compact; use the language ' +
             'of the conversation. Answer with the summary only.' +
             (instructions ? ` Focus: ${instructions}` : '');
-        const result = await runCompletion(
-            this.opts.api,
-            [...this.requestTurns(), { role: 'user', content: request }],
-            { model: this.opts.model, reasoning: false, serverTools: [], clientTools: [], clientType: this.clientType },
-            () => {},
-            signal
-        );
+        const all = this.turns;
+        this.turns = head;
+        let result: CompletionResult;
+        try {
+            result = await runCompletion(
+                this.opts.api,
+                [...this.requestTurns(), { role: 'user', content: request }],
+                { model: this.opts.model, reasoning: false, serverTools: [], clientTools: [], clientType: this.clientType },
+                () => {},
+                signal
+            );
+        } finally {
+            this.turns = all;
+        }
         if (result.error) throw new Error(result.error.message);
         const summary = result.text.trim();
         if (!summary) throw new Error('Lumo returned an empty summary');
-        this.turns = [{ role: 'user', content: `${SUMMARY_PREFIX}\n${summary}` }];
+        this.turns = [{ role: 'user', content: `${SUMMARY_PREFIX}\n${summary}` }, ...tail];
         return summary;
     }
 
@@ -459,6 +508,12 @@ export class Agent {
                 await Promise.all(pendingImages.splice(0));
                 if (result.usage) lastUsage = result.usage;
                 emit({ type: 'text_end' });
+                const limit = this.opts.contextLimit?.();
+                const used = usedTokens(result.usage);
+                if (limit && used && used >= limit && !result.error) {
+                    const freed = this.pruneToolOutputs();
+                    if (freed) emit({ type: 'notice', message: `context nearly full: cleared old tool output (about ${Math.round(freed / CHARS_PER_TOKEN / 1000)}k tokens)` });
+                }
 
                 if (result.error) {
                     isError = true;

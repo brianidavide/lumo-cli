@@ -54,7 +54,6 @@ function toolLabel(name: string, input: unknown): string {
 const magentaish = (t: string) => (process.stdout.isTTY ? `\x1b[35m${t}\x1b[0m` : t);
 
 export const COMPACT_SUGGEST = 0.75;
-export const COMPACT_AUTO = 0.9;
 
 /** Share of the context window the last request used (prompt + reply), or undefined. */
 export function contextShare(usage: StreamUsage | undefined, window: number | undefined): number | undefined {

@@ -1,3 +1,4 @@
+import { keepOutput } from './output-store.js';
 import type { FunctionTool } from '../../lumo/types.js';
 
 export interface ToolContext {
@@ -53,10 +54,15 @@ export function num(args: Record<string, unknown>, key: string): number | undefi
     return n;
 }
 
-/** Keep tool output inside a size Lumo's context can take. */
-export function truncate(text: string, max = 30_000): string {
+/**
+ * Keep tool output inside a size Lumo's context can take. The whole text stays on this machine
+ * (`keepOutput`) and the cut says how to read it with `read_output`; `keep: false` for short summaries.
+ */
+export function truncate(text: string, max = 30_000, keep = max >= 1000): string {
     if (text.length <= max) return text;
     const head = text.slice(0, max * 0.7);
     const tail = text.slice(-max * 0.25);
-    return `${head}\n\n[... ${text.length - head.length - tail.length} characters omitted ...]\n\n${tail}`;
+    const omitted = text.length - head.length - tail.length;
+    const how = keep ? `; full output: ${keepOutput(text)}, read it with read_output (offset or grep)` : '';
+    return `${head}\n\n[... ${omitted} characters omitted${how} ...]\n\n${tail}`;
 }
