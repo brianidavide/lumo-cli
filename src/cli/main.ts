@@ -4,7 +4,7 @@
  */
 import { randomUUID } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
-import { extname, join, resolve as resolvePath } from 'node:path';
+import { basename, extname, join, resolve as resolvePath } from 'node:path';
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
 import { banner, PromptFrame, Spinner, violet, type StatusState } from './screen.js';
@@ -15,6 +15,7 @@ import { Agent, PERMISSION_MODES, parseMode, TOOL_IMAGES_PREFIX, type AgentEvent
 import { memoryFiles, remember } from '../agent/memory.js';
 import { loadSkills, skillDirs, type Skill } from '../agent/skills.js';
 import { HookRunner, readSettings } from '../agent/hooks.js';
+import { clipboardImage, Pastes } from './clipboard.js';
 import { forgetAuth } from '../agent/mcp-oauth.js';
 import { PermissionRules, rulesFromSettings, saveAllowRule } from '../agent/rules.js';
 import { isTrusted, projectNeedsTrust, trustFolder } from '../agent/trust.js';
@@ -120,6 +121,10 @@ Interactive commands:
 `;
 
 interface Options {
+    /** Ring the terminal bell when a long turn ends (settings "bell", LUMO_CLI_BELL=0). */
+    bell?: boolean;
+    /** Show what lumo-cli does in the terminal tab title (settings "terminalTitle"). */
+    terminalTitle?: boolean;
     /** When to make room in the context (--compact-at, settings compactAt). */
     compactAt: CompactAt;
     /** Overrides the context window of the models list (--context-window, settings contextWindow). */
@@ -732,11 +737,43 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
     const typedAhead: string[] = [];
     let waiting: { resolve: (l: string) => void; reject: (e: Error) => void } | undefined;
     let closed = false;
+    /** Set while a turn runs: a line typed then steers it (returns true when taken). */
+    let steerLine: ((l: string) => boolean) | undefined;
+    const pastes = new Pastes();
+    let pasting: { before: string; lines: string[] } | undefined;
     rl.on('line', (l) => {
+        if (pasting) {
+            pasting.lines.push(l); // a newline inside a paste does not send it
+            return;
+        }
         const w = waiting;
         waiting = undefined;
         if (w) w.resolve(l);
-        else typedAhead.push(l);
+        else if (!steerLine?.(l)) typedAhead.push(l);
+    });
+    const tty = process.stdout.isTTY && process.stdin.isTTY;
+    if (tty) {
+        process.stdout.write('\x1b[?2004h'); // bracketed paste: the terminal marks what is pasted
+        process.on('exit', () => process.stdout.write('\x1b[?2004l'));
+    }
+    const replaceLine = (text: string) => {
+        rl.write(null, { ctrl: true, name: 'e' });
+        rl.write(null, { ctrl: true, name: 'u' });
+        rl.write(text);
+    };
+    process.stdin.on('keypress', (_s: string, key: { name?: string } | undefined) => {
+        if (key?.name === 'paste-start') pasting = { before: rl.line, lines: [] };
+        else if (key?.name === 'paste-end' && pasting) {
+            const p = pasting;
+            pasting = undefined;
+            const whole = p.lines.length ? `${p.lines.join('\n')}\n${rl.line}` : rl.line;
+            const text = whole.startsWith(p.before) ? whole.slice(p.before.length) : whole;
+            const folded = pastes.fold(text);
+            if (!folded && !p.lines.length) return;
+            // Clear what the terminal echoed of the paste, then show the line with the placeholder.
+            if (p.lines.length) process.stdout.write(`\x1b[${p.lines.length}F\x1b[J`);
+            replaceLine(`${p.before}${folded ?? text.replace(/\n/g, ' ')}`);
+        }
     });
     rl.on('close', () => {
         closed = true;
@@ -832,7 +869,7 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
         frame.enabled
             ? `\n${banner({ version: CLI_VERSION, model: agent.model, mode: agent.mode, cwd: opts.cwd, home: homedir() }, process.stdout.columns || 80)}\n`
             : `${bold('lumo-cli')} ${dim(CLI_VERSION)} · model ${cyan(agent.model)} · mode ${cyan(agent.mode)} · ${dim(opts.cwd)}\n` +
-                  dim('Type /help for commands, Ctrl+C to stop a reply, Ctrl+D to quit.\n')
+                  dim('Type /help for commands, Esc or Ctrl+C to stop a reply, Ctrl+D to quit. While Lumo works, Enter steers it, Alt+Enter queues.\n')
     );
     // Quota for the status line, without waiting for it.
     LumoApi.fromStoredSession()
@@ -846,13 +883,51 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
         .catch(() => undefined);
 
     let current: AbortController | undefined;
+    const stop = () => {
+        current?.abort();
+        spinner.stop();
+        process.stdout.write(dim('\n[stopped]\n'));
+    };
     rl.on('SIGINT', () => {
-        if (current) {
-            current.abort();
-            spinner.stop();
-            process.stdout.write(dim('\n[stopped]\n'));
-        } else {
-            rl.close();
+        if (current) stop();
+        else rl.close();
+    });
+    const where = basename(opts.cwd) || opts.cwd;
+    const setTitle = (text: string) => {
+        if (tty && opts.terminalTitle !== false) process.stdout.write(`\x1b]0;${text.replace(/[\x00-\x1f\x7f]/g, '')}\x07`);
+    };
+    setTitle(`lumo-cli · ${where}`);
+    process.on('exit', () => setTitle(''));
+    let clipboardBusy = false;
+    process.stdin.on('keypress', (_s: string, key: { name?: string; ctrl?: boolean; meta?: boolean } | undefined) => {
+        // Esc stops the reply, like Ctrl+C (not while a question waits for an answer).
+        if (key?.name === 'escape' && current && !waiting) {
+            stop();
+            return;
+        }
+        // Alt+Enter while Lumo works: queue the line for after the turn instead of steering.
+        if (key?.name === 'return' && key.meta) {
+            const text = rl.line;
+            if (!text.trim()) return;
+            replaceLine('');
+            if (current && !waiting) {
+                typedAhead.push(text);
+                process.stdout.write(dim(`\n↳ queued for after this reply: ${text.slice(0, 60)}\n`));
+            } else rl.write('\r');
+            return;
+        }
+        // Ctrl+V: an image from the clipboard goes with the next message.
+        if (key?.name === 'v' && key.ctrl && !clipboardBusy) {
+            clipboardBusy = true;
+            void clipboardImage()
+                .then((data) => {
+                    if (data) {
+                        pendingImages.push({ id: randomUUID(), data });
+                        process.stdout.write(dim(`\n[image ${pendingImages.length} from the clipboard: sent with your next message]\n`));
+                    } else process.stdout.write(dim(`\n[no image in the clipboard; to paste text use your terminal's paste (Ctrl+Shift+V)]\n`));
+                    rl.prompt(true);
+                })
+                .finally(() => (clipboardBusy = false));
         }
     });
 
@@ -893,11 +968,21 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
         }
         const attached = await attachMentions(prompt, opts.cwd);
         for (const note of attached.notes) process.stdout.write(dim(`${note}\n`));
-        const full = pendingContext ? `${pendingContext}\n\n${attached.text}` : attached.text;
+        const said = pastes.expand(attached.text);
+        const full = pendingContext ? `${pendingContext}\n\n${said}` : said;
         const images = [...pendingImages, ...attached.images];
         pendingContext = '';
         pendingImages = [];
         spinner.start();
+        const started = Date.now();
+        setTitle(`◇ lumo-cli · ${where}: working`);
+        steerLine = (l) => {
+            if (!l.trim()) return true;
+            if (l.trim().startsWith('/') || l.trim().startsWith('!')) return false; // commands wait for the prompt
+            agent.steer(pastes.expand(l));
+            process.stdout.write(dim(`↳ Lumo will read this at its next step (Alt+Enter queues it instead)\n`));
+            return true;
+        };
         try {
             await agent.run(
                 full,
@@ -915,8 +1000,17 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
             );
         } finally {
             spinner.stop();
+            steerLine = undefined;
         }
         current = undefined;
+        setTitle(`lumo-cli · ${where}`);
+        if (opts.bell !== false && tty && Date.now() - started >= 10_000) process.stdout.write('\x07');
+        // Messages typed too late for this turn become the next prompt.
+        const late = agent.takeSteering();
+        if (late.length) {
+            typedAhead.unshift(late.join('\n\n'));
+            process.stdout.write(dim(`↳ your message arrived after the reply ended: it is sent now\n`));
+        }
         await save();
         if (opts.titles && !titled && agent.userPrompts().length >= 1) {
             titled = true;
@@ -1377,6 +1471,7 @@ async function main(): Promise<void> {
         return undefined;
     };
     const settingsList = (await readSettings(cwd).catch(() => [])).slice().reverse(); // project before user
+    const settingOff = (key: string) => settingsList.find(({ data }) => typeof data[key] === 'boolean')?.data[key] === false;
     const compactAtText = values['compact-at'] ?? fromSettings('compactAt');
     const compactAt = compactAtText ? parseCompactAt(compactAtText) : DEFAULT_COMPACT_AT;
     if (!compactAt) fail(`invalid --compact-at "${compactAtText}" (a share like 80% or tokens like 100k)`);
@@ -1393,6 +1488,8 @@ async function main(): Promise<void> {
 
     const opts: Options = {
         compactAt,
+        bell: !settingOff('bell') && process.env.LUMO_CLI_BELL !== '0',
+        terminalTitle: !settingOff('terminalTitle'),
         ...(contextWindow ? { contextWindow } : {}),
         model,
         thinking: Boolean(values.thinking),
