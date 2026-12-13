@@ -165,6 +165,16 @@ export class Agent {
         this.opts.model = model;
     }
 
+    /** True with the plan sign-in; false with an API key. */
+    get onPlan(): boolean {
+        return this.opts.api.mode === 'plan';
+    }
+
+    /** With an API key the request is billed as `api`, whatever --client-type says. */
+    private get clientType(): ClientType {
+        return this.onPlan ? this.opts.clientType : 'api';
+    }
+
     get model(): ModelChoice {
         return this.opts.model;
     }
@@ -277,7 +287,7 @@ export class Agent {
         const result = await runCompletion(
             this.opts.api,
             turns,
-            { model: 'lumo-lite', reasoning: false, serverTools: [], clientTools: [], clientType: this.opts.clientType, target: 'title' },
+            { model: 'lumo-lite', reasoning: false, serverTools: [], clientTools: [], clientType: this.clientType, target: 'title' },
             () => {},
             signal
         );
@@ -329,7 +339,7 @@ export class Agent {
         const result = await runCompletion(
             this.opts.api,
             [...this.requestTurns(), { role: 'user', content: request }],
-            { model: this.opts.model, reasoning: false, serverTools: [], clientTools: [], clientType: this.opts.clientType },
+            { model: this.opts.model, reasoning: false, serverTools: [], clientTools: [], clientType: this.clientType },
             () => {},
             signal
         );
@@ -391,11 +401,12 @@ export class Agent {
                         reasoning: this.opts.reasoning,
                         serverTools: this.serverTools(),
                         clientTools: this.clientTools(),
-                        clientType: this.opts.clientType,
+                        clientType: this.clientType,
                         ...(this.opts.imageAspectRatio ? { imageAspectRatio: this.opts.imageAspectRatio } : {}),
                         ...(this.opts.jsonSchema ? { jsonSchema: this.opts.jsonSchema } : {}),
-                        ...(this.opts.answerNow === 'auto' ? { answerNow: true } : {}),
-                        ...(this.opts.resumable !== false ? { job: newJob() } : {}),
+                        // Answer now and resumable jobs are plan features (ai/v1/jobs is not on the API host).
+                        ...(this.opts.answerNow === 'auto' && this.onPlan ? { answerNow: true } : {}),
+                        ...(this.opts.resumable !== false && this.onPlan ? { job: newJob() } : {}),
                     },
                     (ev) => {
                         switch (ev.type) {

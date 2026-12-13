@@ -25,7 +25,8 @@ import { listSessions, loadSession as loadSavedSession, loadTurns, renameSession
 import { interpretReply, type AskUser, type QuestionAnswer } from '../agent/tools/ask-user.js';
 import { shellTool } from '../agent/tools/shell.js';
 import { ALL_TOOLS } from '../agent/tools/index.js';
-import { ApiError, LumoApi } from '../auth/api.js';
+import { ApiError, LumoApi, setPreferredAuth } from '../auth/api.js';
+import { apiKey, clearApiKey, saveApiKey, setApiKeyOverride } from '../auth/apikey.js';
 import { loginWithBrowser } from '../auth/fork.js';
 import { clearSession, loadSession, saveSession, sessionStore } from '../auth/session.js';
 import { CLI_VERSION, sessionsDir } from '../config.js';
@@ -37,11 +38,12 @@ import { ndjsonWriter, StreamJsonEmitter } from '../output/stream-json.js';
 import { unifiedDiff } from '../output/diff.js';
 import { bold, COMPACT_AUTO, contextShare, cyan, dim, green, red, TextRenderer, yellow } from '../output/text.js';
 
-const HELP = `lumo-cli ${CLI_VERSION} — unofficial terminal agent for Proton Lumo (uses your Lumo plan, not API credits)
+const HELP = `lumo-cli ${CLI_VERSION} — unofficial terminal agent for Proton Lumo (uses your Lumo plan; an API key optionally)
 
 Usage:
-  lumo-cli login [--no-browser]     Sign in with your Proton account (opens the browser)
-  lumo-cli logout                   Forget the local session
+  lumo-cli login [--no-browser]     Sign in with your Proton account (opens the browser): your plan
+  lumo-cli login --with-api-key     Save a Lumo API key (read from stdin or typed hidden); billed in API credits
+  lumo-cli logout                   Forget the local session and the saved API key
   lumo-cli status                   Show session, remaining usage and models
   lumo-cli usage [days]             Token usage per model (default: last 7 days)
   lumo-cli sessions                 Saved sessions, most recent first
@@ -53,6 +55,8 @@ Usage:
   lumo-cli -p "prompt" [options]    Run one prompt and exit
 
 Options:
+      --api-key <key>       Use this Lumo API key for this run (also LUMO_API_KEY); billed in API credits
+      --auth <plan|api-key> Which credential to use when both are saved (default: plan; also LUMO_CLI_AUTH)
   -m, --model <name>        ${MODELS.join(' | ')} (default: lumo-max)
       --thinking            Enable reasoning (thinking) mode
       --mode <mode>         ask (default) | auto-edit | yolo | plan
@@ -202,15 +206,64 @@ async function cmdLogin(noBrowser: boolean): Promise<void> {
     }
 }
 
+/** Read a key from stdin (piped) or typed without echo, check it against the API host, save it. */
+async function cmdLoginApiKey(): Promise<void> {
+    let key = process.env.LUMO_API_KEY?.trim() ?? '';
+    if (!key && !process.stdin.isTTY) {
+        const chunks: Buffer[] = [];
+        for await (const c of process.stdin) chunks.push(c as Buffer);
+        key = Buffer.concat(chunks).toString('utf8').trim();
+    }
+    if (!key) key = (await readHidden('Lumo API key (input hidden): ')).trim();
+    if (!key) fail('no key given');
+    // GET /v1/models answers without a key, and a chat request costs credits: the key is checked on first use.
+    const where = await saveApiKey(key);
+    process.stdout.write(
+        `Saved in ${where} (checked on first use).\n` +
+            ((await loadSession())
+                ? dim('Your plan sign-in stays the default; use --auth api-key (or LUMO_CLI_AUTH=api-key) to bill API credits instead.\n')
+                : yellow('No plan sign-in: sessions will use this key and API credits. Run `lumo-cli login` to use your plan.\n'))
+    );
+}
+
+function readHidden(prompt: string): Promise<string> {
+    return new Promise((done) => {
+        const rl = createInterface({ input: process.stdin, output: process.stdout, terminal: true });
+        const write = (rl as unknown as { _writeToOutput: (s: string) => void })._writeToOutput.bind(rl);
+        let muted = false;
+        (rl as unknown as { _writeToOutput: (s: string) => void })._writeToOutput = (s: string) => {
+            if (!muted) write(s);
+        };
+        rl.question(prompt, (answer) => {
+            process.stdout.write('\n');
+            rl.close();
+            done(answer);
+        });
+        muted = true;
+    });
+}
+
 async function cmdStatus(): Promise<void> {
     const session = await loadSession();
-    if (!session) fail('not signed in. Run `lumo-cli login`.');
-    process.stdout.write(`Session: ${session.uid.slice(0, 8)}… (signed in ${session.createdAt}) · stored in ${await sessionStore()}\n`);
+    const key = await apiKey();
+    if (!session && !key) fail('not signed in. Run `lumo-cli login` (your plan) or `lumo-cli login --with-api-key`.');
+    if (session) process.stdout.write(`Session: ${session.uid.slice(0, 8)}… (signed in ${session.createdAt}) · stored in ${await sessionStore()}\n`);
+    if (key) {
+        const where = key.source === 'stored' ? 'saved' : key.source === 'env' ? 'LUMO_API_KEY' : '--api-key';
+        process.stdout.write(`API key: ${key.key.length > 16 ? `…${key.key.slice(-4)}` : "(set)"} (${where})\n`);
+    }
     const api = await LumoApi.fromStoredSession();
-    try {
-        process.stdout.write(`Remaining usage: ${JSON.stringify(await fetchLimits(api))}\n`);
-    } catch (error) {
-        process.stdout.write(red(`Limits: ${(error as Error).message}\n`));
+    process.stdout.write(
+        api.mode === 'plan'
+            ? `In use: your plan (chat quota)${key ? dim(' · the API key is used with --auth api-key') : ''}\n`
+            : yellow(`In use: API key — billed in API credits, not your plan's quota\n`)
+    );
+    if (api.mode === 'plan') {
+        try {
+            process.stdout.write(`Remaining usage: ${JSON.stringify(await fetchLimits(api))}\n`);
+        } catch (error) {
+            process.stdout.write(red(`Limits: ${(error as Error).message}\n`));
+        }
     }
     try {
         const models = await fetchModels(api);
@@ -664,6 +717,7 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
     const renderer = new TextRenderer();
     let lastUsage: StreamUsage | undefined;
     let remaining: StatusState['remaining'];
+    let onApiKey = false;
     const status = (): StatusState => ({
         model: agent.model,
         served: servedModel(agent.model),
@@ -672,6 +726,7 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
         contextShare: contextShare(lastUsage, renderer.contextWindow),
         contextWindow: renderer.contextWindow,
         remaining,
+        apiKey: onApiKey,
     });
     const frame = new PromptFrame(rl, status);
     if (frame.enabled) {
@@ -698,9 +753,11 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
     );
     // Quota for the status line, without waiting for it.
     LumoApi.fromStoredSession()
-        .then((api) => fetchLimits(api))
-        .then((l) => {
-            remaining = l as StatusState['remaining'];
+        .then(async (api) => {
+            if (api.mode === 'api-key') {
+                onApiKey = true;
+                process.stdout.write(yellow('Using an API key: turns are billed in API credits, not your plan.\n'));
+            } else remaining = (await fetchLimits(api)) as StatusState['remaining'];
             frame.schedule();
         })
         .catch(() => undefined);
@@ -752,7 +809,7 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
                     if (e.type === 'turn_end') {
                         lastShare = contextShare(e.usage, renderer.contextWindow);
                         if (e.usage) lastUsage = e.usage;
-                        if (e.usage?.remaining_limits) remaining = { ...remaining, ...e.usage.remaining_limits };
+                        if (e.usage?.remaining_limits && !onApiKey) remaining = { ...remaining, ...e.usage.remaining_limits };
                         spinner.stop();
                     }
                     renderer.handle(e);
@@ -1018,6 +1075,9 @@ async function main(): Promise<void> {
             'output-format': { type: 'string', short: 'o' },
             'input-format': { type: 'string' },
             'client-type': { type: 'string' },
+            'api-key': { type: 'string' },
+            auth: { type: 'string' },
+            'with-api-key': { type: 'boolean' },
             'append-system-prompt': { type: 'string' },
             'answer-now': { type: 'boolean' },
             aspect: { type: 'string' },
@@ -1049,11 +1109,19 @@ async function main(): Promise<void> {
         return;
     }
 
+    setApiKeyOverride(values['api-key']);
+    if (values.auth) {
+        if (values.auth !== 'plan' && values.auth !== 'api-key') fail(`unknown auth "${values.auth}" (plan, api-key)`);
+        setPreferredAuth(values.auth);
+    }
+
     const [first, ...rest] = positionals;
+    if ((first === 'login' || (first === 'auth' && rest[0] === 'login')) && values['with-api-key']) return cmdLoginApiKey();
     if (first === 'login') return cmdLogin(Boolean(values['no-browser']));
     if (first === 'logout') {
         await clearSession();
-        process.stdout.write('Signed out locally.\n');
+        await clearApiKey();
+        process.stdout.write('Signed out locally (session and saved API key).\n');
         return;
     }
     if (first === 'status') return cmdStatus();
@@ -1091,8 +1159,12 @@ async function main(): Promise<void> {
     if (first === 'auth' && rest[0] === 'status') {
         // Machine-readable access check for hosts (Reasonance recipe `access.reader: json-flag`).
         const session = await loadSession();
-        process.stdout.write(`${JSON.stringify({ loggedIn: Boolean(session), ...(session ? { since: session.createdAt } : {}) })}\n`);
-        process.exitCode = session ? 0 : 1;
+        const key = await apiKey();
+        const loggedIn = Boolean(session || key);
+        process.stdout.write(
+            `${JSON.stringify({ loggedIn, ...(session ? { since: session.createdAt } : {}), ...(key ? { apiKey: key.source } : {}) })}\n`
+        );
+        process.exitCode = loggedIn ? 0 : 1;
         return;
     }
     if (first === 'auth' && rest[0] === 'login') return cmdLogin(Boolean(values['no-browser']));

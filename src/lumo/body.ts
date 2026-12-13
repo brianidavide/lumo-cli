@@ -9,7 +9,8 @@ export const CHAT_ENDPOINT = 'ai/v1/chat/completions';
 export const LIMITS_ENDPOINT = 'ai/v1/limits';
 export const MODELS_ENDPOINT = 'ai/v1/models';
 
-export type ClientType = 'frontend' | 'lumo_desktop';
+/** `frontend` and `lumo_desktop` use the plan's quota; `api` is billed in API credits (API keys). */
+export type ClientType = 'frontend' | 'lumo_desktop' | 'api';
 
 export interface BodyOptions {
     model: ModelChoice;
