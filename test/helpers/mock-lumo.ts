@@ -26,7 +26,7 @@ export function installMockLumo(rounds: string[]): { requests: Recorded[]; resto
         const headers = Object.fromEntries(Object.entries((init.headers ?? {}) as Record<string, string>));
         const body = init.body ? JSON.parse(String(init.body)) : undefined;
         requests.push({ url, method: init.method ?? 'GET', headers, body });
-        if (url.endsWith('/ai/v1/chat/completions')) {
+        if (url.endsWith('/ai/v1/chat/completions') || url.endsWith('/v1/chat/completions')) {
             const payload = rounds[round++] ?? sse([{ choices: [{ delta: { content: 'fine' }, finish_reason: 'stop' }] }]);
             // Split into small chunks to exercise the line splitter.
             const bytes = new TextEncoder().encode(payload);

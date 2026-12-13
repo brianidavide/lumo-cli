@@ -1,6 +1,6 @@
 # lumo-cli
 
-An unofficial terminal agent for [Proton Lumo](https://lumo.proton.me), in the style of Claude Code and Codex. It runs on your Lumo plan, the same usage you have in the browser, so you need no API credits. It lets Lumo work on the machine where it is installed: it reads and edits files, searches code, runs commands and installs dependencies. Lumo's own web search and image generation work too.
+An unofficial terminal agent for [Proton Lumo](https://lumo.proton.me), in the style of Claude Code and Codex. It runs on your Lumo plan, the same usage you have in the browser, so you need no API credits. If you have a Lumo API key, it can use that instead (billed in API credits, like Lumo Code). It lets Lumo work on the machine where it is installed: it reads and edits files, searches code, runs commands and installs dependencies. Lumo's own web search and image generation work too.
 
 > **Not affiliated with Proton.** lumo-cli is an independent project. It talks to the same service as the Lumo web app, and it may stop working if Proton changes it.
 
@@ -132,9 +132,21 @@ lumo-cli loads Claude Code plugins: their skills (`<plugin>:<skill>`), sub-agent
 
 `/plugins` lists them. Their `commands/` are loaded as `/<plugin>:<name>`.
 
+## With an API key
+
+Your plan is the default and needs no key. To use a Lumo API key instead (billed in API credits, not your plan's quota):
+
+```sh
+lumo-cli login --with-api-key            # paste the key (hidden), or pipe it in; saved like the session
+lumo-cli --auth api-key                  # use the saved key even when you are also signed in with your plan
+LUMO_API_KEY=... lumo-cli -p "..."       # or for one run: --api-key <key>
+```
+
+An explicit key (`--api-key`, `LUMO_API_KEY`) always wins; a saved key is used when you are not signed in with your plan, or with `--auth api-key` (`LUMO_CLI_AUTH=api-key`). Requests then go to `lumo-api.proton.me/v1` as `client_type: api`. The status line shows *API credits* instead of the plan quota. Plan-only features are off with a key: the remaining-quota check, `usage`, resuming a dropped answer and *answer now*. `lumo-cli status` says which one is in use; `lumo-cli logout` forgets both. The key is not checked when saved (the only check would cost a request); a wrong key is reported on first use.
+
 ## Where the session is stored
 
-The Proton session (tokens, never the password) goes into the system keychain when there is one: macOS Keychain, or the Secret Service on Linux (GNOME Keyring, KWallet, KeePassXC) through `secret-tool`. Then `~/.config/lumo-cli/session.json` holds only a marker. Without a keychain, and on Windows for now, the session stays in that file with mode 0600. `lumo-cli status` says where it is; `LUMO_CLI_SESSION_STORE=file` keeps the file.
+The Proton session (tokens, never the password) goes into the system keychain when there is one: macOS Keychain, or the Secret Service on Linux (GNOME Keyring, KWallet, KeePassXC) through `secret-tool`. Then `~/.config/lumo-cli/session.json` holds only a marker. Without a keychain, and on Windows for now, the session stays in that file with mode 0600. A saved API key is kept the same way, in `api-key.json`. `lumo-cli status` says where it is; `LUMO_CLI_SESSION_STORE=file` keeps the file.
 
 Conversations are saved on this machine only, as plain JSON in `~/.config/lumo-cli/sessions/` (that is what `-r`, `/sessions` and `/fork` read). They are not encrypted there and not synced to your Lumo account; delete the files to forget them. What is sent to Lumo is encrypted per request, as described above.
 

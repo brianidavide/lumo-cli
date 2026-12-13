@@ -1,14 +1,39 @@
 /**
- * Authenticated calls to the Lumo API with the forked session. On 401 the access token
- * is refreshed once with the refresh token and the request is retried.
+ * Authenticated calls to Lumo, in one of two modes:
+ * - `plan`: the forked Proton session against lumo.proton.me, the quota of the user's plan. On 401 the
+ *   access token is refreshed once with the refresh token and the request is retried.
+ * - `api-key`: a Lumo API key against lumo-api.proton.me/v1, billed in API credits (as Lumo Code).
  */
-import { ACCOUNT_API, APP_VERSION_HEADER, LUMO_API } from '../config.js';
+import { ACCOUNT_API, APP_VERSION_HEADER, LUMO_API, LUMO_KEY_API } from '../config.js';
+import { apiKey } from './apikey.js';
 import { loadSession, saveSession, type StoredSession } from './session.js';
+
+export type AuthMode = 'plan' | 'api-key';
 
 export class NotSignedInError extends Error {
     constructor() {
-        super('Not signed in. Run `lumo-cli login` first.');
+        super('Not signed in. Run `lumo-cli login` (your plan) or set an API key (`lumo-cli login --api-key`, LUMO_API_KEY).');
     }
+}
+
+/** A plan-only endpoint (limits, usage, jobs) asked for in API-key mode. */
+export class NotInKeyModeError extends Error {
+    constructor(public readonly path: string) {
+        super(`${path} is available only with the plan sign-in, not with an API key`);
+    }
+}
+
+/** The paths the API-key host serves, mapped from the plan paths. */
+const KEY_PATHS: Record<string, string> = {
+    'ai/v1/chat/completions': 'chat/completions',
+    'ai/v1/models': 'models',
+};
+
+let preferred: AuthMode | undefined;
+
+/** `--auth plan|api-key` (or LUMO_CLI_AUTH): which credential to use when both exist. */
+export function setPreferredAuth(mode: AuthMode | undefined): void {
+    preferred = mode;
 }
 
 export class ApiError extends Error {
@@ -74,21 +99,43 @@ async function refresh(session: StoredSession): Promise<StoredSession> {
 }
 
 export class LumoApi {
-    private constructor(private session: StoredSession) {}
+    private constructor(
+        private session: StoredSession | null,
+        private readonly key: string | null = null
+    ) {}
 
+    /**
+     * The credential to use. An explicit key (`--api-key`, LUMO_API_KEY) wins; otherwise the plan
+     * session; a stored key is used when there is no session or when `--auth api-key` asks for it.
+     */
     static async fromStoredSession(): Promise<LumoApi> {
-        const session = await loadSession();
-        if (!session) {
-            throw new NotSignedInError();
+        const mode = preferred ?? (process.env.LUMO_CLI_AUTH as AuthMode | undefined);
+        const key = await apiKey();
+        if (key && (key.source !== 'stored' || mode === 'api-key')) return new LumoApi(null, key.key);
+        if (mode !== 'api-key') {
+            const session = await loadSession();
+            if (session) return new LumoApi(session);
         }
-        return new LumoApi(session);
+        if (key) return new LumoApi(null, key.key);
+        throw new NotSignedInError();
+    }
+
+    /** For tests and `status`: an API built on a given key. */
+    static withKey(key: string): LumoApi {
+        return new LumoApi(null, key);
+    }
+
+    get mode(): AuthMode {
+        return this.key ? 'api-key' : 'plan';
     }
 
     get uid(): string {
-        return this.session.uid;
+        return this.session?.uid ?? 'api-key';
     }
 
     private headers(extra: Record<string, string> = {}): Record<string, string> {
+        if (this.key) return { Authorization: `Bearer ${this.key}`, ...extra };
+        if (!this.session) throw new NotSignedInError();
         return {
             'x-pm-uid': this.session.uid,
             'x-pm-appversion': APP_VERSION_HEADER,
@@ -102,8 +149,14 @@ export class LumoApi {
         path: string,
         init: { method?: string; json?: unknown; headers?: Record<string, string>; signal?: AbortSignal } = {}
     ): Promise<Response> {
+        let url = `${LUMO_API}/${path}`;
+        if (this.key) {
+            const mapped = KEY_PATHS[path];
+            if (!mapped) throw new NotInKeyModeError(path);
+            url = `${LUMO_KEY_API}/${mapped}`;
+        }
         const doFetch = () =>
-            fetch(`${LUMO_API}/${path}`, {
+            fetch(url, {
                 method: init.method ?? (init.json !== undefined ? 'POST' : 'GET'),
                 headers: this.headers({
                     ...(init.json !== undefined ? { 'Content-Type': 'application/json' } : {}),
@@ -113,15 +166,18 @@ export class LumoApi {
                 ...(init.signal ? { signal: init.signal } : {}),
             });
 
-        if (Date.parse(this.session.expiresAt) - Date.now() < 60_000) {
+        if (this.session && Date.parse(this.session.expiresAt) - Date.now() < 60_000) {
             this.session = await refresh(this.session);
         }
         let res = await doFetch();
-        if (res.status === 401) {
+        if (res.status === 401 && this.session) {
             this.session = await refresh(this.session);
             res = await doFetch();
         }
         if (!res.ok) {
+            if (this.key && res.status === 401) {
+                throw new ApiError(401, 'the Lumo API refused the API key (wrong, revoked or expired). Check it, or use your plan: lumo-cli login', url);
+            }
             throw new ApiError(res.status, await res.text().catch(() => ''), path);
         }
         return res;
