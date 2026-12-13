@@ -18,16 +18,6 @@
     lingua.addEventListener('focusout', (e) => { if (!lingua.contains(e.relatedTarget)) apri(false); });
   }
 
-  // ---- copia del comando ----
-  for (const b of document.querySelectorAll('[data-copia]')) {
-    b.addEventListener('click', async () => {
-      const testo = document.getElementById(b.dataset.copia).textContent;
-      try { await navigator.clipboard.writeText(testo); b.dataset.copiato = 'true'; b.setAttribute('aria-label', 'Copied'); }
-      catch { b.dataset.errore = 'true'; }
-      setTimeout(() => { delete b.dataset.copiato; delete b.dataset.errore; b.setAttribute('aria-label', 'Copy'); }, 2500); // Tailscale: torna com'era entro 2,5 s
-    });
-  }
-
   const s = document.querySelector('[data-sessione]');
   if (!s) { requestAnimationFrame(() => radice.classList.add('pronta')); return; }
   const righe = s.querySelector('[data-righe]');
@@ -42,8 +32,27 @@
   const voce = document.createElement('p');
   voce.className = 'solo-lettori'; voce.setAttribute('aria-live', 'polite');
   s.append(voce);
-  s.querySelector('.schermo').removeAttribute('aria-live');
+  const schermo = s.querySelector('.schermo');
+  schermo.removeAttribute('aria-live');
+  const titolo = s.querySelector('.finestra__titolo');
+  if (titolo) { titolo.id ||= 'sessione-titolo'; schermo.setAttribute('aria-labelledby', titolo.id); }
+  schermo.setAttribute('role', 'group'); schermo.tabIndex = 0; // la tappa della tastiera, vedi sotto
   file.removeAttribute('aria-live');
+  modo.disabled = false; // senza lo script la modalità è testo, non un comando che non risponde (html:not(.js) in componenti.css)
+
+  // Al telefono la riga dei tasti è il comando per rispondere (grande, con il suo nome e il suo stato). Le lettere dentro la
+  // frase restano da vedere e da toccare, ma non si offrono una seconda volta a chi usa un lettore di schermo o la tastiera;
+  // lo stesso per la modalità nella riga di stato, che la riga dei tasti ha già. Al computer la riga dei tasti non c'è.
+  const telefono = matchMedia('(max-width: 39.99rem)');
+  let rigaDomanda = null;
+  const nascondi = (el, si) => { if (si) el.setAttribute('aria-hidden', 'true'); else el.removeAttribute('aria-hidden'); };
+  const sincronizza = () => {
+    const si = telefono.matches;
+    if (rigaDomanda) { nascondi(rigaDomanda, si); rigaDomanda.querySelectorAll('.tasto').forEach((b) => { if (si) b.tabIndex = -1; else b.removeAttribute('tabindex'); }); }
+    nascondi(modo, si); if (si) modo.tabIndex = -1; else modo.removeAttribute('tabindex');
+  };
+  telefono.addEventListener('change', sincronizza);
+  sincronizza();
 
   const MODI = ['ask', 'auto-edit', 'yolo', 'plan']; // agent.ts, PERMISSION_MODES: l'ordine di Maiusc+Tab
   let modoOra = 'ask';
@@ -53,14 +62,26 @@
   const PROMPT = 'Change the README.md heading from “Setup” to “Installation”.';
   const FRAMES = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏']; // screen.ts, Spinner
 
-  const dormi = (t) => new Promise((r) => setTimeout(r, ridotto.matches ? 0 : t));
+  // La scena non va avanti in una scheda in secondo piano (i timer rallentano a uno al secondo e la scena arriverebbe a metà
+  // quando si torna): aspetta di essere vista. Chi arriva sul terminale con la tastiera trova la domanda già pronta: le
+  // attese in corso finiscono subito e le altre non ci sono (affretta).
+  let veloce = false;
+  const attese = new Set();
+  const visibile = () => document.hidden ? new Promise((r) => document.addEventListener('visibilitychange', () => r(), { once: true })).then(visibile) : Promise.resolve();
+  const dormi = async (t) => {
+    await visibile();
+    if (ridotto.matches || veloce) return;
+    await new Promise((r) => { const fine = () => { clearTimeout(id); attese.delete(fine); r(); }; const id = setTimeout(fine, t); attese.add(fine); });
+    await visibile();
+  };
+  const affretta = () => { veloce = true; [...attese].forEach((f) => f()); };
   const riga = (classe, html) => { const p = document.createElement('p'); p.className = `riga ${classe || ''}`; p.innerHTML = html; righe.append(p); return p; };
   const esc = (t) => t.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
 
   async function scrivi(n) {
     const p = riga('', '<span class="t-violetto">›</span> <span data-prompt></span><span class="cursore" aria-hidden="true">_</span>');
     const dove = p.querySelector('[data-prompt]');
-    if (ridotto.matches) { dove.textContent = PROMPT; }
+    if (ridotto.matches || veloce) { dove.textContent = PROMPT; }
     else for (const ch of PROMPT) { if (n !== giro) return null; dove.textContent += ch; await dormi(tempi.battuta); }
     p.querySelector('.cursore').remove();
     return p;
@@ -103,6 +124,7 @@
       + '<span data-eco></span><span class="cursore" aria-hidden="true">_</span>');
     voce.textContent = 'Allow edit README.md ? y, n, a, f';
     attesa = (r) => rispondi(n, p, r);
+    veloce = false; rigaDomanda = p; sincronizza();
     accendiTasti(true);
     p.querySelectorAll('.tasto').forEach((b) => b.addEventListener('click', () => attesa && attesa(b.dataset.r)));
   }
@@ -123,7 +145,8 @@
 
   async function gioca(arrivo = false) {
     const n = ++giro;
-    attesa = null;
+    attesa = null; rigaDomanda = null;
+    veloce = schermo.matches(':focus-within') && schermo.matches(':focus-visible'); // chi è già sul terminale con la tastiera non aspetta la scrittura
     righe.replaceChildren();
     ripeti.hidden = true;
     accendiTasti(false);
@@ -164,6 +187,9 @@
     gioca();
   });
   ripeti.addEventListener('click', () => gioca());
+  // Il terminale è una tappa della tastiera: i tasti della domanda nascono con la domanda, e chi avanza con Tab li troverebbe
+  // dopo averli passati. Arrivare sul terminale con la tastiera porta la scena alla domanda (con il mouse non succede).
+  schermo.addEventListener('focusin', () => { if (!attesa && schermo.matches(':focus-visible')) affretta(); });
   tasti.forEach((b) => b.addEventListener('click', () => attesa && attesa(b.dataset.r)));
   if (tastoModo) { tastoModo.disabled = false; tastoModo.addEventListener('click', () => modo.click()); }
   document.addEventListener('keydown', (e) => {

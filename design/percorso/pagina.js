@@ -5,7 +5,9 @@
   const css = getComputedStyle(document.documentElement);
   const ms = (nome) => parseFloat(css.getPropertyValue(nome)) || 0;
   const ridotto = matchMedia('(prefers-reduced-motion: reduce)');
-  const dormi = (t) => new Promise((r) => setTimeout(r, ridotto.matches ? 0 : t));
+  // una scena non va avanti in una scheda in secondo piano (i timer rallentano a uno al secondo): aspetta di essere vista
+  const visibile = () => document.hidden ? new Promise((r) => document.addEventListener('visibilitychange', () => r(), { once: true })).then(visibile) : Promise.resolve();
+  const dormi = async (t) => { await visibile(); await new Promise((r) => setTimeout(r, ridotto.matches ? 0 : t)); await visibile(); };
   const T = { riga: ms('--pausa-riga'), battuta: ms('--battuta'), pensiero: ms('--pausa-pensiero'), vista: ms('--ritardo-vista'), viaggio: ms('--durata-viaggio') };
 
   // ---- quando una scena entra in vista ----
@@ -25,15 +27,6 @@
     document.addEventListener('click', (e) => { if (!menu.contains(e.target)) apri(false); });
     menu.addEventListener('focusout', (e) => { if (e.relatedTarget && !menu.contains(e.relatedTarget)) apri(false); });
     menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => apri(false)));
-  }
-
-  // ---- copia di un testo scritto nell'attributo (il file di Zed) ----
-  for (const b of document.querySelectorAll('[data-copia-testo]')) {
-    b.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(b.dataset.copiaTesto); b.dataset.copiato = 'true'; b.setAttribute('aria-label', 'Copied'); }
-      catch { b.dataset.errore = 'true'; }
-      setTimeout(() => { delete b.dataset.copiato; delete b.dataset.errore; b.setAttribute('aria-label', 'Copy'); }, 2500);
-    });
   }
 
   // ---- gruppi a scelta unica con le frecce (schede, modalità, modelli) ----
@@ -76,10 +69,16 @@
       gira = false;
     };
     const verso = (n) => { if (n > meta) { meta = n; avanza(); } };
+    const passi = [...document.querySelectorAll('[data-passo-avvio]')];
     if (matchMedia('(min-width: 64rem)').matches && 'IntersectionObserver' in window) {
       const o = new IntersectionObserver((voci) => { for (const v of voci) if (v.isIntersecting) verso(fine[v.target.dataset.passoAvvio]); }, { rootMargin: '-35% 0px -45% 0px' });
-      document.querySelectorAll('[data-passo-avvio]').forEach((p) => o.observe(p));
+      passi.forEach((p) => o.observe(p));
+      // il fuoco che entra in un passo lo rivela: la tastiera non passa dalla fascia di mezzo dello schermo
+      passi.forEach((p) => p.addEventListener('focusin', () => verso(fine[p.dataset.passoAvvio])));
     } else inVista(avvio, () => verso(righe.length));
+    // con il movimento ridotto non c'è niente da accompagnare: il terminale è già tutto scritto
+    const tutto = () => { if (ridotto.matches) verso(righe.length); };
+    ridotto.addEventListener('change', tutto); tutto();
   }
 
   // ---- 3. permessi: le stesse chiamate in ogni modalità, decise come in agent.ts decide() ----
@@ -108,6 +107,22 @@
       else e.innerHTML = `<span class="t-domanda">?</span> Allow <span class="t-forte"></span>${d.perche ? ' <span class="chiamata__perche"></span>' : ''} ? [y]es / [n]o`;
       if (d.tipo === 'ask') { e.querySelector('.t-forte').textContent = nome; if (d.perche) e.querySelector('.chiamata__perche').textContent = `(${d.perche})`; }
     };
+    // La tabella non cambia altezza fra una modalità e l'altra: ogni riga tiene il posto della sua risposta più lunga fra tutte
+    // le modalità, con e senza il contenuto dal web (le risposte con il motivo vanno a capo su più righe, e a 320 px la
+    // differenza era di 124 px). Si misura provando ogni risposta al suo posto; si rifà quando cambia la larghezza o arrivano i caratteri.
+    const riserva = () => {
+      const salva = { modo, esterno };
+      for (const c of chiamate) {
+        const e = c.querySelector('[data-esito]');
+        c.style.setProperty('--riserva', '0px');
+        let alto = 0;
+        for (const m of ['ask', 'auto-edit', 'yolo', 'plan']) for (const w of [false, true]) { modo = m; esterno = w; scrivi(c); alto = Math.max(alto, e.getBoundingClientRect().height); }
+        modo = salva.modo; esterno = salva.esterno; scrivi(c);
+        c.style.setProperty('--riserva', `${Math.ceil(alto)}px`);
+      }
+    };
+    let larghezza = 0;
+    const osserva = new ResizeObserver(() => { const w = perm.getBoundingClientRect().width; if (w !== larghezza) { larghezza = w; requestAnimationFrame(riserva); } }); // nel fotogramma dopo: cambiare l'altezza dentro la notifica fa dire a Safari «ResizeObserver loop completed with undelivered notifications»
     const rifai = async () => {
       const n = ++giro;
       // le righe si riscrivono una alla volta al loro posto, senza svuotare la tabella: niente sotto si sposta
@@ -123,6 +138,7 @@
     frecce(modi, scegli);
     web.addEventListener('click', () => { esterno = !esterno; web.setAttribute('aria-pressed', String(esterno)); rifai(); });
     chiamate.forEach(scrivi); testoModi.forEach((t) => { t.dataset.scelto = String(t.dataset.per === modo); });
+    osserva.observe(perm); (document.fonts ? document.fonts.ready : Promise.resolve()).then(riserva);
     inVista(perm, rifai);
   }
 

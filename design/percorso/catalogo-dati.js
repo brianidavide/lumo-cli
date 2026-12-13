@@ -1,4 +1,4 @@
-// Generato da lavoro/genera-dati-catalogo.mjs il 2026-12-13T11:07:17.547Z: non modificare a mano.
+// Generato da lavoro/genera-dati-catalogo.mjs il 2026-12-13T12:08:59.318Z: non modificare a mano.
 window.TOKEN = [
  {
   "gruppo": "Colori: la pagina",
@@ -703,6 +703,33 @@ window.TOKEN = [
   "stile": ""
  },
  {
+  "gruppo": "Completamento (incarico 11): stati ed errori",
+  "nome": "--durata-copia",
+  "valore": "2500ms",
+  "nota": "base: tailscale, il tasto di copia torna com'era entro 2,5 s (era scritto nello script)",
+  "controllo": "tracciato",
+  "fonteControllo": "nel campo misurato (75-6000 ms)",
+  "stile": ""
+ },
+ {
+  "gruppo": "Completamento (incarico 11): stati ed errori",
+  "nome": "--larghezza-vista",
+  "valore": "100vw",
+  "nota": "scelta: la larghezza dello schermo, per un elenco che si apre fuori dal suo contenitore e non deve uscire dai margini della pagina (le lingue a 320 px)",
+  "controllo": "",
+  "fonteControllo": "",
+  "stile": ""
+ },
+ {
+  "gruppo": "Completamento (incarico 11): stati ed errori",
+  "nome": "--durata-errore",
+  "valore": "6000ms",
+  "nota": "scelta: l'errore di copia resta più della conferma, perché chi lo legge faccia in tempo a copiare a mano il testo che la pagina gli ha selezionato",
+  "controllo": "dichiarato",
+  "fonteControllo": "nel campo misurato (75-6000 ms)",
+  "stile": ""
+ },
+ {
   "gruppo": "Catalogo (solo impaginazione del catalogo)",
   "nome": "--catalogo-campione",
   "valore": "16rem",
@@ -752,6 +779,15 @@ window.TOKEN = [
   "nome": "--catalogo-sessione",
   "valore": "56rem",
   "nota": "scelta: la sessione del catalogo alla larghezza della pagina vera",
+  "controllo": "",
+  "fonteControllo": "",
+  "stile": ""
+ },
+ {
+  "gruppo": "Catalogo (solo impaginazione del catalogo)",
+  "nome": "--catalogo-elenco",
+  "valore": "24rem",
+  "nota": "scelta: la colonna dell'elenco dei quindici dispositivi nel catalogo",
   "controllo": "",
   "fonteControllo": "",
   "stile": ""

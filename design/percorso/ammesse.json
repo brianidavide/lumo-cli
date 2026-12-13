@@ -138,13 +138,6 @@
   "perche": "riga del diff che entra nel primo schermo al telefono (decisione 7)"
  },
  {
-  "chi": "edit README.md",
-  "che": [
-   "IN PIÙ"
-  ],
-  "perche": "parte della domanda, decisione 7"
- },
- {
   "chi": "button",
   "che": [
    "IN PIÙ"
@@ -154,8 +147,7 @@
  {
   "chi": "stato",
   "che": [
-   "IN PIÙ",
-   "SPOSTATO"
+   "IN PIÙ"
   ],
   "perche": "la riga di stato entra nel primo schermo al telefono (decisione 7)"
  },
@@ -165,13 +157,6 @@
    "IN PIÙ"
   ],
   "perche": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
- },
- {
-  "chi": "p «",
-  "che": [
-   "IN PIÙ"
-  ],
-  "perche": "righe del terminale che entrano nel primo schermo al telefono (decisione 7)"
  },
  {
   "chi": "lumo-cli",
@@ -200,5 +185,25 @@
    "MANCA"
   ],
   "perche": "il comando npm scende sotto la sessione al telefono (decisione 7)"
+ },
+ {
+  "chi": "Enter to apply",
+  "che": "SPOSTATO",
+  "perche": "a 1024 la sessione tiene due righe in più (--righe-schermo-medio, giudizio problema 1) e la nota che la segue scende di 48 px con lei (dichiarata ora per nome: l'incarico 09 la lasciava senza)"
+ },
+ {
+  "chi": "code «y»",
+  "che": "SPOSTATO",
+  "perche": "a 1024 la sessione tiene due righe in più (--righe-schermo-medio, giudizio problema 1) e la nota che la segue scende di 48 px con lei (dichiarata ora per nome: l'incarico 09 la lasciava senza)"
+ },
+ {
+  "chi": "code «n»",
+  "che": "SPOSTATO",
+  "perche": "a 1024 la sessione tiene due righe in più (--righe-schermo-medio, giudizio problema 1) e la nota che la segue scende di 48 px con lei (dichiarata ora per nome: l'incarico 09 la lasciava senza)"
+ },
+ {
+  "chi": "code «/mode»",
+  "che": "SPOSTATO",
+  "perche": "a 1024 la sessione tiene due righe in più (--righe-schermo-medio, giudizio problema 1) e la nota che la segue scende di 48 px con lei (dichiarata ora per nome: l'incarico 09 la lasciava senza)"
  }
 ]

@@ -30,3 +30,14 @@ Testi che l'impaginazione chiede e che `testi/en/site.md` non ha. Per ora la pag
 | `quota.try` | Modelli e quota, comando che rifà i giri | nome del pulsante che rimanda la richiesta | 1-2 parole | «↻» con nome «Replay» (come `demo.replay`) |
 | `benchmark.caption` | Benchmark | didascalia della tabella per lettori di schermo | 1 frase | `benchmark.title` |
 | `footer.install` | piede | un invito a installare prima dei collegamenti, come la chiusura dei riferimenti | 1 frase | `install.title` («Install lumo-cli») |
+
+# Testi provvisori dello stato e degli errori (completamento, incarico 11)
+
+Etichette che la pagina ha dovuto avere per stati ed errori e che non stanno in `testi/en/site.md`. Sono mie e provvisorie: Codex le sostituisce (o le conferma). Nel codice stanno in un solo punto per ciascuna: gli attributi `data-copia-*` del `body` e la nota delle lingue nell'HTML.
+
+| Blocco | Dove | Motivo | Per ora |
+|---|---|---|---|
+| `copy.done` (già richiesto) | nome del tasto di copia dopo la copia, e annuncio per i lettori di schermo | `body[data-copia-fatta]` | «Copied» |
+| `copy.failed` (già richiesto, era «errore senza testo») | avviso sotto il comando quando la copia non riesce, nome del tasto e annuncio | la persona deve capire che cosa è successo e che cosa fare: il testo è già selezionato | «Copy failed. Select the text and copy it by hand.» (`body[data-copia-fallita]`) |
+| `lang.unavailable` (già richiesto, era «solo colore attenuato») | nota in fondo all'elenco delle lingue aperto | il grigio da solo non dice perché le lingue non rispondono | «Greyed-out languages are not published yet.» |
+| `a11y.language` | nome del pulsante della lingua al telefono, dove la scritta non si vede | «English» da solo non dice che cosa si sceglie | «Page language» (è già la scritta visibile al computer: nessun testo nuovo) |

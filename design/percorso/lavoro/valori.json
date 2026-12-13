@@ -422,6 +422,27 @@
     "testo": "una scena parte 0,2 s dopo che è entrata in vista, perché l'occhio arrivi prima del movimento"
    },
    "informativo": true
+  },
+  {
+   "tipo": "durata",
+   "nome": "--durata-copia",
+   "valore": "2500ms",
+   "riga": 103,
+   "fonte": "nel campo misurato (75-6000 ms)",
+   "nota": null,
+   "informativo": true
+  },
+  {
+   "tipo": "durata",
+   "nome": "--durata-errore",
+   "valore": "6000ms",
+   "riga": 105,
+   "fonte": "nel campo misurato (75-6000 ms)",
+   "nota": {
+    "tipo": "scelta",
+    "testo": "l'errore di copia resta più della conferma, perché chi lo legge faccia in tempo a copiare a mano il testo che la pagina gli ha selezionato"
+   },
+   "informativo": true
   }
  ],
  "senzaFonte": 0

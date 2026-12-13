@@ -7,14 +7,15 @@
 .tratto--superficie .riga-comando, .tratto--superficie .file { background: var(--colore-fondo); }
 .tratto--superficie .tabella-banco th, .tratto--superficie .tabella-banco td { border-bottom-color: var(--colore-bordo); }
 .tratto__dentro { max-width: var(--larghezza-pagina); margin: 0 auto; padding: 0 var(--margine-pagina); }
-.tratto__titolo { margin: 0 0 var(--spazio-6); font-size: var(--testo-tratto); line-height: var(--interlinea-titolo); letter-spacing: var(--spaziatura-titolo); font-weight: var(--peso-titolo); text-wrap: balance; max-width: var(--larghezza-lettura); }
+.tratto__titolo { margin: 0 0 var(--spazio-6); font-size: var(--testo-tratto); line-height: var(--interlinea-titolo); letter-spacing: var(--spaziatura-titolo); font-weight: var(--peso-titolo); text-wrap: balance; max-width: var(--larghezza-lettura); hyphens: auto; overflow-wrap: break-word; }
 :where(.tratto) p { max-width: var(--larghezza-lettura); color: var(--colore-testo-secondario); margin: 0 0 var(--spazio-4); }
 :where(.tratto--terminale) p { color: var(--colore-terminale-testo); }
 .tratto .riga, .tratto .pacco__riga { margin: 0; max-width: none; }
 .tratto .riga-comando { justify-content: space-between; }
-.tratto code { font-family: var(--font-terminale); font-size: var(--testo-piccolo); }
+.tratto code { font-family: var(--font-terminale); font-size: var(--testo-piccolo); overflow-wrap: anywhere; }
 .tratto a { color: var(--colore-accento-chiaro); text-underline-offset: var(--spazio-1); }
 .tratto a:hover { color: var(--colore-testo); }
+.tratto a:active { color: var(--colore-accento); }
 
 /* il titolo di un tratto entra quando entra in vista, ma solo il titolo: ogni scena ha poi il suo movimento */
 .js .tratto[data-visto="false"] .tratto__titolo { opacity: 0; transform: translateY(var(--spazio-3)); }
@@ -22,6 +23,7 @@
 
 /* ---------- 1. installazione ---------- */
 .installa { display: grid; gap: var(--spazio-6); }
+.installa, .avvio, .permessi, .viaggio, .integra, .quota, .domande, .piede__dentro { grid-template-columns: minmax(0, 1fr); } /* una colonna che non si allarga a ciò che non va a capo: la scheda «Source» faceva scorrere la pagina di lato fino a 402 px */
 .archivi { border-collapse: collapse; font-size: var(--testo-piccolo); margin: 0 0 var(--spazio-5); max-width: var(--larghezza-lettura); width: 100%; }
 .archivi th, .archivi td { text-align: left; padding: var(--spazio-2) var(--spazio-4) var(--spazio-2) 0; border-bottom: var(--linea) solid var(--colore-terminale-riga); vertical-align: top; }
 .archivi th { color: var(--colore-terminale-debole); font-weight: var(--peso-normale); }
@@ -44,6 +46,7 @@
 .modi dd { margin: 0; color: var(--colore-terminale-debole); }
 .modi > div[data-scelto="true"] dd { color: var(--colore-terminale-testo); }
 .permessi__prova .finestra { font-size: var(--testo-terminale-stretto); }
+.permessi__prova .finestra__barra { flex-wrap: wrap; row-gap: var(--spazio-2); } /* il titolo non si stringe a due righe accanto ai quattro tasti: sotto i 30rem i tasti vanno sotto di lui */
 .permessi__web { padding: 0 var(--spazio-4) var(--spazio-3); }
 .permessi__limite { color: var(--colore-terminale-testo); font-weight: var(--peso-forte); }
 
@@ -79,12 +82,13 @@
 
 /* ---------- 6. modelli e quota ---------- */
 .quota { display: grid; gap: var(--spazio-6); }
-.quota__scena { font-family: var(--font-terminale); font-size: var(--testo-cifra); border: var(--linea) solid var(--colore-terminale-riga); border-radius: var(--raggio-finestra); padding: var(--spazio-5); display: grid; gap: var(--spazio-5); }
+.quota__scena { font-family: var(--font-terminale); font-size: var(--testo-cifra); border: var(--linea) solid var(--colore-terminale-riga); border-radius: var(--raggio-finestra); padding: var(--spazio-5); display: grid; gap: var(--spazio-5);  grid-template-columns: minmax(0, 1fr); }
 .quota__modelli { display: flex; flex-wrap: wrap; gap: var(--spazio-2); font-size: var(--testo-piccolo); }
 .quota__modelli .modo { min-height: var(--tasto-dito); padding: 0 var(--spazio-3); }
 .quota__giri { font-size: var(--testo-terminale-stretto); line-height: var(--interlinea-terminale); min-height: calc(4 * var(--interlinea-terminale) * 1em); }
 .js .quota__giri [data-giro][data-stampata="false"] { visibility: hidden; }
 .stato--grande { padding: var(--spazio-3) 0 0; border-top: var(--linea) solid var(--colore-terminale-riga); }
+.quota__conti { display: inline-block; max-width: 100%; white-space: normal; } /* «max 817 · lite 748» va a capo tutto insieme, non con il punto da solo a inizio riga */
 .quota__conto { display: inline-block; }
 .quota__conto [data-n] { display: inline-block; }
 .quota__conto[data-scende="true"] [data-n] { animation: scende var(--durata-media) var(--curva-entrata); color: var(--colore-accento-chiaro); }
@@ -122,13 +126,14 @@
 /* ---------- 9. piede ---------- */
 .piede { border-top: var(--linea) solid var(--colore-bordo); padding: var(--spazio-10) 0 var(--spazio-7); }
 .piede__dentro { max-width: var(--larghezza-pagina); margin: 0 auto; padding: 0 var(--margine-pagina); display: grid; gap: var(--spazio-7); }
-.piede__invito { margin: 0 0 var(--spazio-5); font-size: var(--testo-tratto); line-height: var(--interlinea-titolo); letter-spacing: var(--spaziatura-titolo); font-weight: var(--peso-titolo); }
-.piede__progetto { display: flex; gap: var(--spazio-5); align-items: center; color: var(--colore-testo-secondario); font-size: var(--testo-piccolo); }
+.piede__invito { margin: 0 0 var(--spazio-5); hyphens: auto; overflow-wrap: break-word; font-size: var(--testo-tratto); line-height: var(--interlinea-titolo); letter-spacing: var(--spaziatura-titolo); font-weight: var(--peso-titolo); }
+.piede__progetto { display: flex; flex-wrap: wrap; gap: var(--spazio-3) var(--spazio-5); align-items: center; color: var(--colore-testo-secondario); font-size: var(--testo-piccolo); }
 .piede__progetto p { margin: 0; max-width: var(--larghezza-lettura); }
 .piede__gatto { white-space: pre; font-family: var(--font-terminale); font-size: var(--testo-minimo); line-height: 1.15; }
 .piede__collegamenti { list-style: none; margin: 0; padding: var(--spazio-5) 0 0; border-top: var(--linea) solid var(--colore-bordo); display: flex; flex-wrap: wrap; gap: var(--spazio-2) var(--spazio-5); font-size: var(--testo-piccolo); }
 .piede__collegamenti a { color: var(--colore-testo-secondario); text-underline-offset: var(--spazio-1); display: inline-flex; align-items: center; min-height: var(--tasto-dito); }
 .piede__collegamenti a:hover { color: var(--colore-testo); }
+.piede__collegamenti a:active { color: var(--colore-accento-chiaro); }
 
 /* ---------- misure ---------- */
 @media (min-width: 64rem) {
@@ -162,4 +167,6 @@
   .js .schede__pannello:not([hidden]) { animation: none; }
   .js .viaggio[data-fase="via"] .pacco, .quota__conto[data-scende="true"] [data-n], .chiamata[data-segnata="true"] .chiamata__esito { animation: none; }
   .domanda[open] summary::after { animation: none; }
+  .modi > div, .domanda summary { transition-duration: 0s; }
+  .js .tratto[data-visto="true"] .tratto__titolo, .js [data-zed] .zed__riga--nuova { transition-duration: 0s; transition-delay: 0s; }
 }

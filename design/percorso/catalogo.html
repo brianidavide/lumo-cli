@@ -8,16 +8,17 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="componenti.css">
+<link rel="stylesheet" href="pagina.css">
 <link rel="stylesheet" href="catalogo.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body class="cat">
+<body class="cat" data-copia-fatta="Copied" data-copia-fallita="Copy failed. Select the text and copy it by hand.">
 <header class="cat__testa">
-  <p class="cat__sopra">Catalogo vivo del percorso · incarichi 07 e 09 · stessi token e componenti della pagina</p>
+  <p class="cat__sopra">Catalogo vivo del percorso · incarichi 07, 09 e 11 · stessi token e componenti della pagina</p>
   <h1 class="cat__titolo">«La pagina ti chiede il permesso»</h1>
   <p class="cat__idea">Il primo schermo è una sessione vera di lumo-cli che si ferma a chiedere «Allow edit README.md?»: chi visita risponde con y o n, vede il file cambiare o restare com'era, e con la modalità nella riga di stato scopre che cosa l'agente fa senza chiedere.</p>
   <nav class="cat__indice" aria-label="Indice">
-    <a href="#colori">Colori</a><a href="#caratteri">Caratteri e scala</a><a href="#spazi">Spazi e forme</a><a href="#componenti">Componenti e stati</a><a href="#movimento">Movimento</a><a href="#anteprime">Anteprime</a><a href="#token">Tutti i token</a><a href="#lacune">Lacune</a>
+    <a href="#colori">Colori</a><a href="#caratteri">Caratteri e scala</a><a href="#spazi">Spazi e forme</a><a href="#componenti">Componenti e stati</a><a href="#tratti">Tratti della pagina</a><a href="#sistema">Senza script, ridotto, tastiera</a><a href="#movimento">Movimento</a><a href="#anteprime">Dispositivi</a><a href="#prove">Prove</a><a href="#token">Tutti i token</a><a href="#lacune">Lacune</a>
   </nav>
   <label class="cat__ridotto"><input type="checkbox" id="ridotto"> Mostra la variante con movimento ridotto (nelle anteprime: impostazione del sistema)</label>
 </header>
@@ -83,11 +84,12 @@
 
   <article class="scheda">
     <h3>Riga di comando da copiare <code>.riga-comando</code>, <code>.copia</code></h3>
-    <p class="cat__nota">Da Tailscale: un comando solo, con il tasto che diventa una spunta e torna com'era entro 2,5 s. Premi il tasto per provarlo; la copia fallita (permesso negato dal browser) colora il tasto di rosso.</p>
+    <p class="cat__nota">Da Tailscale: un comando solo, con il tasto che diventa una spunta e torna com'era entro 2,5 s. Premi il tasto per provarlo; la copia non riuscita (permesso negato dal browser, pagina senza fuoco) prova prima con il comando del browser sul testo selezionato; se nemmeno quello passa, il tasto diventa rosso con «!», il testo del comando resta selezionato (basta Ctrl+C) e sotto il comando compare un avviso che resta per <code>--durata-errore</code> (6 s: più della conferma, perché chi legge faccia in tempo a copiare a mano). L'avviso sta nello schermo, vicino al comando; il fuoco resta sul tasto. Senza JavaScript il tasto non c'è: il comando è testo da selezionare.</p>
     <div class="stati">
       <figure><div class="riga-comando"><code class="riga-comando__testo" id="c1">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="c1" aria-label="Copy"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div><figcaption>vivo</figcaption></figure>
       <figure><div class="riga-comando"><code class="riga-comando__testo">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copiato="true" tabindex="-1" aria-hidden="true"><svg class="copia__icona" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/></svg><span class="copia__fatto">✓</span></button></div><figcaption>copiato</figcaption></figure>
-      <figure><div class="riga-comando"><code class="riga-comando__testo">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-errore="true" tabindex="-1" aria-hidden="true"><svg class="copia__icona" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/></svg><span class="copia__fatto">✓</span></button></div><figcaption>errore</figcaption></figure>
+      <figure><div class="riga-comando"><code class="riga-comando__testo">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-errore="true" tabindex="-1" aria-hidden="true"><svg class="copia__icona" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/></svg><span class="copia__fatto">!</span></button></div><p class="copia__esito">Copy failed. Select the text and copy it by hand.</p><figcaption>errore (fermo): il tasto in rosso con «!», l'avviso sotto il comando</figcaption></figure>
+      <figure><div class="riga-comando"><code class="riga-comando__testo" id="c2">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="c2" data-copia-simula="errore" aria-label="Copy"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div><figcaption>vivo, con la copia che non riesce (simulata): il testo si seleziona, l'avviso resta <code>--durata-errore</code></figcaption></figure>
     </div>
   </article>
 
@@ -133,13 +135,13 @@
 
   <article class="scheda">
     <h3>Selettore della lingua <code>.lingua</code></h3>
-    <p class="cat__nota">In testata, a destra, sempre in vista (Suno e Lonely Planet lo mettono nel piè di pagina; qui le 24 lingue sono una decisione del proprietario). I nomi sono nella loro lingua. Si apre con clic, Invio o Spazio; si chiude con Esc (il fuoco torna al pulsante), con un clic fuori o uscendo con Tab. In questa direzione solo «Deutsch» porta a una pagina (la prova di lunghezza); le altre sono spente e lo si vede.</p>
+    <p class="cat__nota">In testata, a destra, sempre in vista (Suno e Lonely Planet lo mettono nel piè di pagina; qui le 24 lingue sono una decisione del proprietario). I nomi sono nella loro lingua. Si apre con clic, Invio o Spazio; si chiude con Esc (il fuoco torna al pulsante), con un clic fuori o uscendo con Tab. In questa direzione solo «Deutsch» porta a una pagina (la prova di lunghezza). Le lingue non ancora pubblicate sono testo grigio, non collegamenti spenti (<code>.lingua__spenta</code>): la tastiera passa dalle due che portano da qualche parte, e sotto l'elenco una nota (<code>.lingua__nota</code>, testo provvisorio in <code>richieste-testi.md</code>) dice perché sono grigie, così il significato non sta nel solo colore. Senza JavaScript il pulsante non c'è e l'elenco sta aperto sotto la testata, in riga, con la nota. Sugli schermi bassi (844×390) l'elenco passa a quattro colonne per stare nello schermo; a 320 px non esce dai margini.</p>
     <div class="stati stati--alto">
       <figure>
         <div class="lingua" data-aperto="false">
           <button class="lingua__pulsante" type="button" aria-expanded="false" aria-controls="lingue-cat"><span class="lingua__etichetta">Page language</span><span>English</span><span class="lingua__freccia" aria-hidden="true">▾</span></button>
           <ul class="lingua__elenco lingua__elenco--sinistra" id="lingue-cat">
-            <li><a lang="bg" aria-disabled="true">български</a></li><li><a lang="de" href="prova-de.html">Deutsch</a></li><li><a lang="el" aria-disabled="true">Ελληνικά</a></li><li><a lang="en" href="index.html" aria-current="true">English</a></li><li><a lang="mt" aria-disabled="true">Malti</a></li><li><a lang="ro" aria-disabled="true">română</a></li>
+            <li><span class="lingua__spenta" lang="bg">български</span></li><li><a lang="de" href="prova-de.html">Deutsch</a></li><li><span class="lingua__spenta" lang="el">Ελληνικά</span></li><li><a lang="en" href="index.html" aria-current="true">English</a></li><li><span class="lingua__spenta" lang="mt">Malti</span></li><li><span class="lingua__spenta" lang="ro">română</span></li><li class="lingua__nota">Greyed-out languages are not published yet.</li>
           </ul>
         </div>
         <figcaption>vivo (estratto di 6 lingue su 24)</figcaption>
@@ -159,6 +161,402 @@
       <figure><p class="segnaposto">[testo da Codex: …]</p><figcaption>segnaposto di un testo che manca</figcaption></figure>
     </div>
   </article>
+
+  <article class="scheda">
+    <h3>Collegamento nel testo e nel piede <code>.tratto a</code>, <code>.piede__collegamenti a</code></h3>
+    <p class="cat__nota">Quasi tutti i collegamenti della pagina escono dal sito (il repository su GitHub, le note del protocollo, la ricetta di Reasonance) e si aprono nella stessa scheda, come ogni collegamento: chi vuole tornare ha il tasto indietro del browser e la pagina ritrova il punto dov'era. Stati: riposo (violetto sottolineato), sopra (testo pieno), fuoco da tastiera (contorno viola, uguale per tutta la pagina), premuto (viola scuro). Nel piede i collegamenti sono grigi e alti quanto un dito. I collegamenti che portano a documenti in italiano lo dicono nel loro testo («(Italian)»: testo di Codex). Se il collegamento non si apre (rete assente) è la pagina d'errore del browser, non una nostra. Un segno «esce dal sito» accanto ai collegamenti non c'è: è una scelta per il proprietario (<code>progresso.md</code>).</p>
+    <div class="stati">
+      <figure><div class="tratto tratto--terminale cat__tratto"><p><a href="#tratti">Project roadmap</a></p></div><figcaption>riposo</figcaption></figure>
+      <figure><div class="tratto tratto--terminale cat__tratto"><p><a class="forza-sopra" href="#tratti">Project roadmap</a></p></div><figcaption>sopra</figcaption></figure>
+      <figure><div class="tratto tratto--terminale cat__tratto"><p><a class="forza-fuoco" href="#tratti">Project roadmap</a></p></div><figcaption>fuoco da tastiera</figcaption></figure>
+      <figure><div class="tratto tratto--terminale cat__tratto"><p><a class="forza-premuto" href="#tratti">Project roadmap</a></p></div><figcaption>premuto</figcaption></figure>
+      <figure><ul class="piede__collegamenti cat__piede"><li><a href="#tratti">Source code</a></li><li><a class="forza-sopra" href="#tratti">Releases</a></li><li><a class="forza-fuoco" href="#tratti">Report an issue</a></li><li><a class="forza-premuto" href="#tratti">License</a></li></ul><figcaption>nel piede: riposo, sopra, fuoco, premuto</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="scheda">
+    <h3>Il terminale della sessione come tappa della tastiera <code>.schermo:focus-visible</code></h3>
+    <p class="cat__nota">I tasti della domanda (y, n, a, f) nascono con la domanda, circa quattro secondi dopo l'arrivo: chi avanza con Tab li passerebbe prima che esistano. Il terminale è quindi una tappa (gruppo con il nome del titolo della finestra): arrivarci con la tastiera porta la scena subito alla domanda, e il Tab successivo cade sul tasto y. Con il mouse non succede (un clic sul testo non salta la scrittura). Il fuoco si vede dentro il bordo, per non essere tagliato dalla finestra. Al telefono la riga dei tasti da 44 px è il comando; le lettere dentro la frase restano da toccare ma non si offrono due volte a chi usa un lettore di schermo (<code>aria-hidden</code> e fuori dall'ordine di Tab sotto i 40rem), e lo stesso vale per la modalità nella riga di stato.</p>
+    <div class="stati finestra stati--term">
+      <figure><div class="schermo schermo--libero forza-fuoco-dentro"><p class="riga"><span class="t-violetto">›</span> Change the README.md heading from “Setup” to “Installation”.</p><p class="riga"><span class="t-domanda">?</span> Allow <span class="t-forte">edit README.md</span> ? [y]es / [n]o</p></div><figcaption>fuoco sul terminale (la sessione vera è in cima alla pagina: Tab, Tab, Tab…)</figcaption></figure>
+    </div>
+  </article>
+</section>
+
+<section id="tratti" class="cat__parte">
+  <h2>Tratti della pagina</h2>
+  <p class="cat__nota">Ogni tratto qui sotto è il tratto vero di <a href="index.html">index.html</a>, estratto dal suo codice da <code>lavoro/genera-catalogo.mjs</code> (non è ricopiato a mano) e acceso dagli stessi script: si prova com'è nella pagina. Per ciascuno: che cosa si muove e perché (dal <code>piano.md</code>), gli stati, il ripiego senza JavaScript e con il movimento ridotto. I testi sono quelli di Codex e i segnaposto marcati.</p>
+  <div class="comandi-movimento"><button class="comando comando--secondario" type="button" data-azione="titoli">Rivedi l'entrata dei titoli di tratto</button></div>
+<!-- tratti:inizio -->
+  <article class="scheda">
+    <h3>1. Installazione <code>.tratto--terminale · .schede</code></h3>
+    <p class="cat__nota"><strong>Che cosa si muove e perché.</strong> Cambio di scheda: il pannello entra in 400 ms dal basso con la curva di entrata (Tailscale: schede in 150 ms). Frecce, Home e Fine fra le schede; Tab porta al pannello.</p>
+    <p class="cat__nota"><strong>Stati e ripieghi.</strong> tre schede (riposo, scelta, fuoco); senza JavaScript le tre vie stanno una sotto l'altra e le schede spariscono; ridotto: cambio istantaneo.</p>
+    <div class="cat__vivo">
+<section class="tratto tratto--terminale" aria-labelledby="installtitle" data-tratto>
+  <div class="tratto__dentro installa">
+    <div class="tratto__testa">
+      <h2 class="tratto__titolo" id="installtitle">Install lumo-cli</h2>
+    </div>
+    <div class="schede" data-schede>
+      <div class="schede__elenco" role="tablist" aria-label="Install lumo-cli">
+        <button class="schede__scheda" type="button" role="tab" id="s-npm" aria-controls="p-npm" aria-selected="true">npm</button>
+        <button class="schede__scheda" type="button" role="tab" id="s-arch" aria-controls="p-arch" aria-selected="false" tabindex="-1">Archive</button>
+        <button class="schede__scheda" type="button" role="tab" id="s-src" aria-controls="p-src" aria-selected="false" tabindex="-1">Source</button>
+      </div>
+      <div class="schede__pannelli">
+        <div class="schede__pannello" role="tabpanel" id="p-npm" aria-labelledby="s-npm" tabindex="0">
+          <p>With Node.js 22 or later, install from npm.</p>
+          <div class="riga-comando riga-comando--largo"><code class="riga-comando__testo" id="cmd-npm-2">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm-2" aria-label="Copy"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+        </div>
+        <div class="schede__pannello" role="tabpanel" id="p-arch" aria-labelledby="s-arch" tabindex="0">
+          <p>To install without Node.js, download the archive for your computer. <a href="https://github.com/brianidavide/lumo-cli/releases/tag/v0.4.0">Download lumo-cli 0.4.0</a></p>
+          <table class="archivi">
+            <thead><tr><th scope="col">System</th><th scope="col">Archive for version 0.4.0</th></tr></thead>
+            <tbody>
+              <tr><td>Linux x64</td><td><code>lumo-cli-0.4.0-linux-x64.tar.gz</code></td></tr>
+              <tr><td>Linux arm64</td><td><code>lumo-cli-0.4.0-linux-arm64.tar.gz</code></td></tr>
+              <tr><td>macOS, Apple silicon</td><td><code>lumo-cli-0.4.0-macos-arm64.tar.gz</code></td></tr>
+              <tr><td>macOS, Intel</td><td><code>lumo-cli-0.4.0-macos-x64.tar.gz</code></td></tr>
+              <tr><td>Windows x64</td><td><code>lumo-cli-0.4.0-windows-x64.zip</code></td></tr>
+            </tbody>
+          </table>
+          <p>Unpack the archive. Put <code>lumo-cli</code> (or <code>lumo-cli.exe</code> on Windows) in a folder on your PATH. If macOS blocks the downloaded executable on first launch, run this from its folder.</p>
+          <div class="riga-comando riga-comando--largo"><code class="riga-comando__testo" id="cmd-xattr">xattr -d com.apple.quarantine lumo-cli</code><button class="copia" type="button" data-copia="cmd-xattr" aria-label="Copy"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+        </div>
+        <div class="schede__pannello" role="tabpanel" id="p-src" aria-labelledby="s-src" tabindex="0">
+          <p>Building from source requires Node.js 22 or later.</p>
+          <div class="blocco-comandi"><pre><code id="cmd-src">git clone https://github.com/brianidavide/lumo-cli.git
+cd lumo-cli
+npm install
+npm run build
+npm link</code></pre><button class="copia" type="button" data-copia="cmd-src" aria-label="Copy"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+    </div>
+  </article>
+  <article class="scheda">
+    <h3>2. Prima sessione <code>.avvio · .passo · .finestra--appesa</code></h3>
+    <p class="cat__nota"><strong>Che cosa si muove e perché.</strong> Al computer il terminale resta fermo (sticky) e stampa il passo che si sta leggendo, una riga ogni 110 ms, con una pausa su «Waiting…»; al telefono stampa tutto quando entra in vista. Il fuoco su un passo lo stampa.</p>
+    <p class="cat__nota"><strong>Stati e ripieghi.</strong> senza JavaScript e ridotto: il terminale è tutto scritto.</p>
+    <div class="cat__vivo">
+<section class="tratto" aria-labelledby="starttitle" data-tratto>
+  <div class="tratto__dentro avvio">
+    <div class="avvio__passi">
+      <h2 class="tratto__titolo" id="starttitle">Sign in and start a project session</h2>
+      <div class="passo" data-passo-avvio="login">
+        <p>Start sign-in from a terminal in your project folder.</p>
+        <div class="riga-comando"><code class="riga-comando__testo" id="cmd-login">lumo-cli login</code><button class="copia" type="button" data-copia="cmd-login" aria-label="Copy"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+        <p>Follow the link in a browser on any device. Sign in with Proton, then return to the terminal. The CLI waits up to ten minutes. If it times out, run the login command again.</p>
+      </div>
+      <div class="passo" data-passo-avvio="status">
+        <p>Check the available models and remaining messages, then start the interactive session.</p>
+        <div class="blocco-comandi"><pre><code id="cmd-run">lumo-cli status
+lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" aria-label="Copy"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+      </div>
+      <div class="passo" data-passo-avvio="lavoro">
+        <p>Lumo can also search the web and save generated images in <code>./lumo-images/</code>. It saves documents in the working folder as Markdown and Word, with PDF on request, and slide decks as PowerPoint.</p>
+      </div>
+    </div>
+    <div class="avvio__terminale">
+      <div class="finestra finestra--appesa" data-avvio>
+        <div class="finestra__barra"><span class="finestra__titolo">~/project</span></div>
+        <div class="schermo schermo--avvio" data-avvio-schermo>
+          <p class="riga"><span class="t-debole">$</span> lumo-cli login</p>
+          <p class="riga">Signing in to Proton for Lumo.</p>
+          <p class="riga riga--vuota"></p>
+          <p class="riga">Open this link to sign in (any browser, any device):</p>
+          <p class="riga riga--vuota"></p>
+          <p class="riga">  <span class="t-strumento">https://account.proton.me/…</span></p>
+          <p class="riga riga--vuota"></p>
+          <p class="riga">Waiting for you to finish signing in…</p>
+          <p class="riga riga--vuota"></p>
+          <p class="riga">Signed in. Session saved.</p>
+          <p class="riga"><span class="t-debole">$</span> lumo-cli status</p>
+          <p class="riga">Session: <span class="t-debole">…</span> · stored in <span class="t-debole">…</span></p>
+          <p class="riga"><span class="t-debole">$</span> lumo-cli</p>
+          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.4.0</span></p>
+          <p class="riga">lumo-max <span class="t-debole">·</span> ask <span class="t-debole">·</span> <span class="t-debole">~/project</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+    </div>
+  </article>
+  <article class="scheda">
+    <h3>3. Permessi <code>.tratto--terminale · .permessi · .modi · .chiamate · .scelta-modo · .web</code></h3>
+    <p class="cat__nota"><strong>Che cosa si muove e perché.</strong> Scegli la modalità (o premi ● web_search): le righe si riscrivono una alla volta al loro posto, a scatti come il terminale; la tabella non cambia altezza. Le stesse sei chiamate decise come agent.ts decide().</p>
+    <p class="cat__nota"><strong>Stati e ripieghi.</strong> la tabella è scritta nella pagina per la modalità ask; senza JavaScript spariscono la scelta della modalità e il comando web_search; ridotto: righe subito al loro posto.</p>
+    <div class="cat__vivo">
+<section class="tratto tratto--terminale" aria-labelledby="permissionstitle" data-tratto>
+  <div class="tratto__dentro permessi">
+    <div class="permessi__testo">
+      <h2 class="tratto__titolo" id="permissionstitle">Choose what Lumo can change</h2>
+      <p>Press Shift+Tab or use <code>/mode</code> to switch modes during a session.</p>
+      <dl class="modi" data-modi-testo>
+        <div data-per="ask"><dt><code>ask</code> (default)</dt><dd>Reads files. Asks before edits and shell commands.</dd></div>
+        <div data-per="auto-edit"><dt><code>auto-edit</code></dt><dd>Makes ordinary edits. Asks before shell commands.</dd></div>
+        <div data-per="yolo"><dt><code>yolo</code></dt><dd>Runs ordinary tools without asking.</dd></div>
+        <div data-per="plan"><dt><code>plan</code></dt><dd>Reads and searches.</dd></div>
+      </dl>
+    </div>
+    <div class="permessi__prova">
+      <div class="finestra" data-permessi>
+        <div class="finestra__barra">
+          <span class="finestra__titolo" id="permessi-tit">Local tools</span>
+          <div class="scelta-modo" role="radiogroup" aria-labelledby="permessi-tit">
+            <button class="modo" type="button" role="radio" aria-checked="true" data-imposta="ask"><span class="modo__nome">ask</span></button>
+            <button class="modo" type="button" role="radio" aria-checked="false" tabindex="-1" data-imposta="auto-edit"><span class="modo__nome">auto-edit</span></button>
+            <button class="modo" type="button" role="radio" aria-checked="false" tabindex="-1" data-imposta="yolo"><span class="modo__nome">yolo</span></button>
+            <button class="modo" type="button" role="radio" aria-checked="false" tabindex="-1" data-imposta="plan"><span class="modo__nome">plan</span></button>
+          </div>
+        </div>
+        <ol class="chiamate" data-chiamate aria-live="polite">
+          <li class="chiamata" data-strumento="read" data-sola-lettura><span class="chiamata__nome">read README.md</span><span class="chiamata__esito" data-esito data-tipo="allow">● read README.md</span></li>
+          <li class="chiamata" data-strumento="edit"><span class="chiamata__nome">edit README.md</span><span class="chiamata__esito" data-esito data-tipo="ask"><span class="t-domanda">?</span> Allow <span class="t-forte">edit README.md</span> ? [y]es / [n]o</span></li>
+          <li class="chiamata" data-strumento="shell" data-esegue><span class="chiamata__nome">$ npm test</span><span class="chiamata__esito" data-esito data-tipo="ask"><span class="t-domanda">?</span> Allow <span class="t-forte">$ npm test</span> ? [y]es / [n]o</span></li>
+          <li class="chiamata" data-strumento="shell" data-esegue data-rischio="publishes to a remote repository"><span class="chiamata__nome">$ git push</span><span class="chiamata__esito" data-esito data-tipo="ask"><span class="t-domanda">?</span> Allow <span class="t-forte">$ git push</span> <span class="chiamata__perche">(publishes to a remote repository)</span> ? [y]es / [n]o</span></li>
+          <li class="chiamata" data-strumento="read" data-sola-lettura data-rischio="reads a file that may hold secrets"><span class="chiamata__nome">read .env</span><span class="chiamata__esito" data-esito data-tipo="ask"><span class="t-domanda">?</span> Allow <span class="t-forte">read .env</span> <span class="chiamata__perche">(reads a file that may hold secrets)</span> ? [y]es / [n]o</span></li>
+          <li class="chiamata" data-strumento="edit" data-rischio="changes a file outside the project"><span class="chiamata__nome">edit ../notes.md</span><span class="chiamata__esito" data-esito data-tipo="ask"><span class="t-domanda">?</span> Allow <span class="t-forte">edit ../notes.md</span> <span class="chiamata__perche">(changes a file outside the project)</span> ? [y]es / [n]o</span></li>
+        </ol>
+        <div class="permessi__web">
+          <button class="web" type="button" aria-pressed="false" aria-label="Add web content to the session" data-web><span class="t-strumento">● web_search</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="permessi__guardie">
+      <p>When the CLI flags an action, it requires approval even in <code>yolo</code>. Examples include <code>git push</code>, uploads, package publishing, administrator commands, access to credentials or <code>.env</code> files, and edits or deletions outside the project. Without a way to ask, the CLI refuses flagged actions. <strong class="permessi__limite">These checks do not sandbox the shell.</strong></p>
+      <p>After untrusted web content or an outside file enters the session, interactive <code>auto-edit</code> and <code>yolo</code> ask before further edits and commands.</p>
+      <p class="segnaposto">[testo da Codex: regole di permesso salvate e fiducia del progetto, lumo-cli 0.7.0]</p>
+    </div>
+  </div>
+</section>
+    </div>
+  </article>
+  <article class="scheda">
+    <h3>4. Dati <code>.viaggio · .pacco</code></h3>
+    <p class="cat__nota"><strong>Che cosa si muove e perché.</strong> Quando entra in vista la richiesta scorre verso destra e il testo si cifra carattere per carattere (1,6 s) mentre la riga tools resta in chiaro. ↻ la rifà.</p>
+    <p class="cat__nota"><strong>Stati e ripieghi.</strong> senza JavaScript il testo resta in chiaro e il tasto ↻ non c'è; ridotto: il testo è subito cifrato.</p>
+    <div class="cat__vivo">
+<section class="tratto" aria-labelledby="datatitle" data-tratto>
+  <div class="tratto__dentro dati">
+    <h2 class="tratto__titolo" id="datatitle">What goes to Lumo and what stays on disk</h2>
+    <div class="viaggio" data-viaggio>
+      <div class="viaggio__lato viaggio__lato--qui">
+        <p class="viaggio__dove"><code>~/project</code></p>
+        <p>File and shell tools run locally and return results to Lumo.</p>
+        <p>The CLI saves conversation history in plain JSON at <code>~/.config/lumo-cli/sessions/&lt;id&gt;.json</code> by default. Local sessions do not sync with the Lumo web app. Use <code>lumo-cli sessions</code> to find an ID and <code>lumo-cli -r &lt;session-id&gt;</code> to resume.</p>
+      </div>
+      <div class="viaggio__strada" aria-hidden="true">
+        <div class="pacco" data-pacco>
+          <p class="pacco__riga pacco__riga--cifrata"><span class="pacco__chiave">AES-GCM</span> <span data-cifra>Change the README.md heading from “Setup” to “Installation”.</span></p>
+          <p class="pacco__riga pacco__riga--chiara"><span class="pacco__chiave">tools</span> read_file, edit, run_shell_command, mcp__…</p>
+        </div>
+        <button class="ripeti ripeti--viaggio" type="button" aria-label="Replay" data-ripeti-viaggio>↻</button>
+      </div>
+      <div class="viaggio__lato viaggio__lato--la">
+        <p class="viaggio__dove"><code>lumo.proton.me</code></p>
+        <p>For each chat request, the CLI encrypts the message content with a new <span class="intero">AES-GCM</span> key and encrypts that key for Lumo.</p>
+        <p>Client tool definitions, including MCP definitions, travel outside the encrypted message body. Keep secrets out of them. Configured hooks and MCP servers can contact other services. <a href="https://github.com/brianidavide/lumo-cli/blob/main/docs/protocollo-lumo.md">Protocol notes (Italian)</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+    </div>
+  </article>
+  <article class="scheda">
+    <h3>5. Integrazioni <code>.tratto--superficie · .integra · .file--codice</code></h3>
+    <p class="cat__nota"><strong>Che cosa si muove e perché.</strong> Le tre righe + del file settings.json di Zed entrano dal basso sfalsate di 110 ms, verdi come le righe aggiunte del primo schermo. Il tasto di copia copia il JSON intero.</p>
+    <p class="cat__nota"><strong>Stati e ripieghi.</strong> senza JavaScript il tasto di copia non c'è e il JSON è testo da selezionare; ridotto: righe subito al loro posto.</p>
+    <div class="cat__vivo">
+<section class="tratto tratto--superficie" aria-labelledby="integrationstitle" data-tratto>
+  <div class="tratto__dentro integra">
+    <div class="integra__testo">
+      <h2 class="tratto__titolo" id="integrationstitle">Claude Code configurations and editor integrations</h2>
+      <p>lumo-cli reads Claude Code formats for hooks, MCP servers, <span class="intero">sub-agents</span>, slash commands and plugins. It also loads Agent Skills. Use <code>--claude-plugins</code> to load plugins enabled in Claude Code. The project ran swissknife unchanged in live checks on a Visionary plan, <span class="intero">12–13 December 2026</span>. <a href="https://github.com/brianidavide/lumo-cli/blob/main/docs/ROADMAP.md">Project roadmap</a></p>
+      <p>Programs that use Claude Code’s newline-delimited JSON can start the CLI with these flags.</p>
+      <div class="riga-comando"><code class="riga-comando__testo" id="cmd-stream">lumo-cli --input-format stream-json --output-format stream-json</code><button class="copia" type="button" data-copia="cmd-stream" aria-label="Copy"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+      <p><a href="https://github.com/brianidavide/lumo-cli/blob/main/integrations/reasonance/lumo.json">Reasonance configuration recipe</a></p>
+    </div>
+    <div class="integra__zed">
+      <p>Zed and other Agent Client Protocol (ACP) editors run <code>lumo-cli --acp</code> over standard input and output. Sign in once in a terminal, then add the Lumo entry to Zed’s <code>settings.json</code>.</p>
+      <div class="file file--codice" data-zed>
+        <span class="file__nome">settings.json</span>
+        <pre class="file__codice"><code><span class="zed__riga">{</span><span class="zed__riga zed__riga--nuova">  "agent_servers": {</span><span class="zed__riga zed__riga--nuova">    "Lumo": { "command": "lumo-cli", "args": ["--acp"] }</span><span class="zed__riga zed__riga--nuova">  }</span><span class="zed__riga">}</span></code></pre>
+        <button class="copia file__copia" type="button" data-copia-testo='{
+  "agent_servers": {
+    "Lumo": { "command": "lumo-cli", "args": ["--acp"] }
+  }
+}' aria-label="Copy"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+    </div>
+  </article>
+  <article class="scheda">
+    <h3>6. Modelli e quota <code>.tratto--terminale · .quota · .quota__scena · .stato--grande</code></h3>
+    <p class="cat__nota"><strong>Che cosa si muove e perché.</strong> Scegli il modello: rifà la richiesta e il conto giusto (max o lite) scende di uno a ogni giro, con il numero che cade. Il conto va a capo tutto insieme.</p>
+    <p class="cat__nota"><strong>Stati e ripieghi.</strong> senza JavaScript spariscono la scelta del modello e ↻; i nomi dei modelli restano nel testo; ridotto: conto finale subito.</p>
+    <div class="cat__vivo">
+<section class="tratto tratto--terminale" aria-labelledby="quotatitle" data-tratto>
+  <div class="tratto__dentro quota">
+    <h2 class="tratto__titolo" id="quotatitle">Models and plan usage</h2>
+    <div class="quota__scena" data-quota>
+      <div class="quota__modelli" role="radiogroup" aria-label="Models and plan usage">
+        <button class="modo" type="button" role="radio" aria-checked="true" data-modello="lumo-max" data-conto="max"><span class="modo__nome">lumo-max</span></button>
+        <button class="modo" type="button" role="radio" aria-checked="false" tabindex="-1" data-modello="lumo-lite" data-conto="lite"><span class="modo__nome">lumo-lite</span></button>
+        <button class="modo" type="button" role="radio" aria-checked="false" tabindex="-1" data-modello="apertus-15" data-conto="lite"><span class="modo__nome">apertus-15</span></button>
+        <button class="modo" type="button" role="radio" aria-checked="false" tabindex="-1" data-modello="lumo-preview" data-conto="lite"><span class="modo__nome">lumo-preview</span></button>
+        <button class="modo" type="button" role="radio" aria-checked="false" tabindex="-1" data-modello="auto" data-conto="lite"><span class="modo__nome">auto</span></button>
+      </div>
+      <div class="quota__giri" data-giri aria-hidden="true">
+        <p class="riga"><span class="t-violetto">›</span> Change the README.md heading from “Setup” to “Installation”.</p>
+        <p class="riga t-strumento" data-giro>● read README.md</p>
+        <p class="riga t-strumento" data-giro>● edit README.md</p>
+        <p class="riga t-debole" data-giro>  Edited README.md (1 replacement)</p>
+      </div>
+      <div class="stato stato--grande" data-quota-stato>
+        <span class="t-viola">◆</span> <span class="t-forte" data-quota-modello>lumo-max</span>
+        <span class="stato__sep">│</span>
+        <span class="t-debole">mode </span>ask
+        <span class="stato__sep">│</span>
+        <span class="quota__conti"><span class="quota__conto" data-conto-max>max <span data-n>820</span></span><span class="t-debole"> · </span><span class="quota__conto" data-conto-lite>lite <span data-n>748</span></span></span>
+        <button class="ripeti" type="button" aria-label="Replay" data-ripeti-quota>↻</button>
+      </div>
+    </div>
+    <div class="quota__testo">
+      <p><code>lumo-max</code> is the default. Max and Lite have separate message allowances. <code>lumo-lite</code>, <code>apertus-15</code>, <code>lumo-preview</code> and <code>auto</code> use the Lite allowance. Preview availability can vary. Steps that inspect new images use Lite. Image generation has a separate allowance.</p>
+      <p>Each agent round uses one plan message, including each <span class="intero">sub-agent</span> step. A single request can take several rounds. An automatic session title uses one Lite message. Start with <code>lumo-cli --no-title</code> to skip it.</p>
+      <p>The status line shows remaining messages and the share of the context window in use. Enter <code>/limits</code> to check the message balance.</p>
+      <p>Long automated sessions can use many messages. The project’s roadmap notes that Lumo treats usage far beyond normal patterns as excessive. Changes to the web service can interrupt the CLI. The CLI has no automatic updater. <a href="https://github.com/brianidavide/lumo-cli/blob/main/docs/ROADMAP.md">Project roadmap</a></p>
+      <p class="segnaposto">[testo da Codex: uso con una chiave API, crediti API, lumo-cli 0.7.0]</p>
+    </div>
+  </div>
+</section>
+    </div>
+  </article>
+  <article class="scheda">
+    <h3>7. Benchmark <code>.tratto--superficie · .banco · .tabella-banco · .barra-cella</code></h3>
+    <p class="cat__nota"><strong>Che cosa si muove e perché.</strong> Le barre della media si riempiono a scatti, una riga dopo l'altra, con le celle ▰▱ della barra del contesto. Sotto i 40rem la tabella scorre di lato (regione con tabindex, nome dal titolo).</p>
+    <p class="cat__nota"><strong>Stati e ripieghi.</strong> senza JavaScript la media resta il numero; ridotto: barre piene subito.</p>
+    <div class="cat__vivo">
+<section class="tratto tratto--superficie" aria-labelledby="benchmarktitle" data-tratto>
+  <div class="tratto__dentro banco">
+    <h2 class="tratto__titolo" id="benchmarktitle">Model benchmark</h2>
+    <p class="banco__guida">On <span class="intero">12 December 2026</span> the project scored five tasks with automatic checks from 0 to 1. Each configuration ran the coding task once, with a 20-message limit, and each other task twice. The small sample limits comparisons.</p>
+    <div class="banco__tabella" tabindex="0" role="region" aria-labelledby="benchmarktitle">
+      <table class="tabella-banco" data-banco>
+        <thead><tr><th scope="col">Configuration</th><th scope="col">Research</th><th scope="col">Editing</th><th scope="col">Writing</th><th scope="col">Coding</th><th scope="col">Judgment</th><th scope="col">Mean score</th><th scope="col">Total messages</th><th scope="col">Mean time</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Max</th><td>1.00</td><td>1.00</td><td>1.00</td><td>1.00</td><td>1.00</td><td data-barra="1">1.00</td><td>34</td><td data-tempo="52">52 s</td></tr>
+          <tr><th scope="row">Max with reasoning</th><td>1.00</td><td>1.00</td><td>1.00</td><td>1.00</td><td>1.00</td><td data-barra="1">1.00</td><td>35</td><td data-tempo="84">84 s</td></tr>
+          <tr><th scope="row">Lite</th><td>1.00</td><td>1.00</td><td>1.00</td><td>1.00</td><td>0.80</td><td data-barra="0.96">0.96</td><td>40</td><td data-tempo="27">27 s</td></tr>
+          <tr><th scope="row">Lite with reasoning</th><td>1.00</td><td>1.00</td><td>1.00</td><td>1.00</td><td>1.00</td><td data-barra="1">1.00</td><td>33</td><td data-tempo="35">35 s</td></tr>
+          <tr><th scope="row">Preview</th><td>1.00</td><td>0.90</td><td>1.00</td><td>1.00</td><td>1.00</td><td data-barra="0.98">0.98</td><td>31</td><td data-tempo="22">22 s</td></tr>
+          <tr><th scope="row">Apertus</th><td>0.44</td><td>0.00</td><td>0.75</td><td>0.00</td><td>0.00</td><td data-barra="0.24">0.24</td><td>20</td><td data-tempo="27">27 s</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><a href="https://github.com/brianidavide/lumo-cli/blob/main/docs/benchmark-modelli.md">Benchmark tasks, results and limitations (Italian)</a></p>
+  </div>
+</section>
+    </div>
+  </article>
+  <article class="scheda">
+    <h3>8. Domande <code>.domande · .domanda</code></h3>
+    <p class="cat__nota"><strong>Che cosa si muove e perché.</strong> Apertura e chiusura con l'altezza che cresce (400 ms) e cala (300 ms) dove il browser sa animare ::details-content (Chrome); in Firefox e Safari l'apertura è istantanea. Il cursore _ lampeggia sulla domanda aperta. Una sola aperta alla volta (name="faq").</p>
+    <p class="cat__nota"><strong>Stati e ripieghi.</strong> senza JavaScript funziona uguale (details nativo); ridotto: istantanea, cursore fermo.</p>
+    <div class="cat__vivo">
+<section class="tratto" aria-labelledby="faqtitle" data-tratto>
+  <div class="tratto__dentro domande">
+    <h2 class="tratto__titolo" id="faqtitle">Frequently asked questions</h2>
+    <div class="domande__elenco">
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Does lumo-cli cost anything or require API credits?</span></summary>
+        <div class="domanda__risposta"><p>The CLI is free and open source. It uses the same quota as the Lumo web app on your plan. You need no API credits.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Who handles my Proton password?</span></summary>
+        <div class="domanda__risposta"><p>You sign in with Proton in a browser. Proton handles your password, two-factor authentication and passkeys. The CLI receives session tokens.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Where does the CLI keep my <span class="intero">sign-in</span> tokens?</span></summary>
+        <div class="domanda__risposta"><p>It uses macOS Keychain or Linux Secret Service when available. On Windows or without a keychain, the tokens go in ~/.config/lumo-cli/session.json by default. With a keychain, that file holds only a marker. Run lumo-cli status to check which store is in use.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+    </div>
+  </article>
+  <article class="scheda">
+    <h3>9. Piede <code>.piede · .piede__collegamenti</code></h3>
+    <p class="cat__nota"><strong>Che cosa si muove e perché.</strong> Niente: il piede sta fermo (i tre riferimenti chiudono con l'invito ripetuto prima dei collegamenti). Il comando ripetuto è lo stesso componente della testata; i collegamenti sono alti quanto un dito.</p>
+    <div class="cat__vivo">
+<footer class="piede">
+  <div class="piede__dentro">
+    <div class="piede__chiusa">
+      <p class="piede__invito">Install lumo-cli</p>
+      <div class="riga-comando riga-comando--largo"><code class="riga-comando__testo" id="cmd-npm-3">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm-3" aria-label="Copy"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+    </div>
+    <div class="piede__progetto">
+      <span class="piede__gatto t-violetto" aria-hidden="true">  /\_/\
+ ( •ᴥ• )
+ ╰─────╯</span>
+      <p>These examples use lumo-cli 0.4.0. The CLI’s commands, prompts and help are in English.</p>
+    </div>
+    <ul class="piede__collegamenti">
+      <li><a href="https://github.com/brianidavide/lumo-cli">Source code</a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.4.0/README.md">Command reference</a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/releases">Releases</a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/issues">Report an issue</a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md">Contributing guide</a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/LICENSE">GPL-3.0-only license</a></li>
+    </ul>
+  </div>
+</footer>
+    </div>
+  </article>
+<!-- tratti:fine -->
+</section>
+
+<section id="sistema" class="cat__parte">
+  <h2>Senza script, movimento ridotto, tastiera, testo grande</h2>
+  <p class="cat__nota">I bisogni di chi usa la pagina senza mouse, senza JavaScript, con meno movimento o con il testo più grande sono parte dell'esperienza, non una modalità a parte. Qui il ripiego di ogni cosa e dove si prova (i log stanno in <a href="#prove">Prove</a>).</p>
+  <h3>Senza JavaScript (anteprima viva: scripts spenti dalla cornice)</h3>
+  <p class="cat__nota">La cornice ha gli script spenti (<code>sandbox</code> senza <code>allow-scripts</code>), quindi è la pagina così com'è per chi non li ha: tutto il testo si legge, la tabella dei permessi mostra la modalità <code>ask</code> già scritta, le tre vie d'installazione stanno una sotto l'altra, il terminale della prima sessione mostra tutte le righe, le lingue stanno aperte in riga sotto la testata. Spariscono i comandi che senza script non risponderebbero (copia, ripeti, modalità e modelli, <code>● web_search</code>, riga dei tasti del telefono); i comandi restano testo da selezionare.</p>
+  <div class="anteprime">
+    <figure class="anteprima" style="--l:390;--a:844"><iframe src="index.html" sandbox="allow-same-origin" title="Senza JavaScript, telefono 390×844" width="390" height="844"></iframe><figcaption>senza script, telefono 390×844</figcaption></figure>
+    <figure class="anteprima" style="--l:1440;--a:900"><iframe src="index.html" sandbox="allow-same-origin" title="Senza JavaScript, computer 1440×900" width="1440" height="900"></iframe><figcaption>senza script, computer 1440×900</figcaption></figure>
+  </div>
+  <h3>Movimento ridotto (<code>prefers-reduced-motion: reduce</code>)</h3>
+  <div class="tabella-scorre"><table class="tabella">
+    <thead><tr><th>Scena</th><th>Con movimento</th><th>Ridotto: che cosa resta</th></tr></thead>
+    <tbody>
+      <tr><td>Arrivo e sessione del primo schermo</td><td>entrata sfalsata, prompt a caratteri, spinner, righe a 110 ms</td><td>la scena è già alla domanda; stessa informazione, nessuna scrittura; il cursore non lampeggia</td></tr>
+      <tr><td>Titoli dei tratti, diff di Zed</td><td>entrano dal basso quando il tratto è in vista</td><td>sono già al loro posto, senza passare dall'opacità zero</td></tr>
+      <tr><td>Prima sessione (passi e terminale appeso)</td><td>il terminale stampa il passo che si sta leggendo</td><td>il terminale è tutto scritto dall'inizio</td></tr>
+      <tr><td>Permessi, quota, dati, benchmark</td><td>righe riscritte una alla volta, conto che scende, testo che si cifra, barre che si riempiono</td><td>il risultato finale subito, a ogni scelta; le scelte restano comandi (modalità, modelli, ↻)</td></tr>
+      <tr><td>Menu del telefono, elenco delle lingue, schede, domande</td><td>aprono e chiudono in 300-400 ms</td><td>cambiano di colpo, senza spostamento né rotazione della freccia; i colori cambiano come prima</td></tr>
+      <tr><td>Tasti, comandi, copia</td><td>transizioni di colore e piccoli scambi da 150 ms</td><td>scambio istantaneo; la spunta di copia compare senza ingrandirsi</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Tastiera: un comando, una tappa; i gruppi a scelta unica con le frecce</h3>
+  <div class="tabella-scorre"><table class="tabella">
+    <thead><tr><th>Controllo</th><th>Tappe di Tab</th><th>Tasti</th><th>Prova</th></tr></thead>
+    <tbody>
+      <tr><td>Collegamento «Skip to content»</td><td>la prima, compare al fuoco</td><td>Invio</td><td>giro di Tab</td></tr>
+      <tr><td>Terminale della sessione (tappa)</td><td>una; portarvi il fuoco avvia la domanda</td><td>y, n, a, f da qualunque punto; Invio sul tasto</td><td>giro di Tab a due ritmi</td></tr>
+      <tr><td>Schede dell'installazione</td><td>una per il gruppo, poi il pannello</td><td>frecce, Home, Fine</td><td>controlli-completamento</td></tr>
+      <tr><td>Modalità dei permessi e modelli (gruppi di scelta)</td><td>una per gruppo (la scelta)</td><td>frecce, Home, Fine, Spazio, Invio</td><td>controlli-completamento</td></tr>
+      <tr><td>Domande frequenti</td><td>una per domanda</td><td>Invio, Spazio</td><td>controlli-completamento</td></tr>
+      <tr><td>Menu del telefono e lingua</td><td>il pulsante, poi le voci</td><td>Invio, Esc (il fuoco torna al pulsante); non restano aperti insieme</td><td>controlli-completamento</td></tr>
+    </tbody>
+  </table></div>
 </section>
 
 <section id="movimento" class="cat__parte">
@@ -189,7 +587,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
       </div>
       <div class="stato">
         <span class="t-viola">◆</span> <span class="t-forte">lumo-max</span><span class="stato__sep">│</span>
-        <button class="modo" type="button" data-modo aria-label="mode ask, press to switch"><span class="t-debole stato__lungo">mode </span><span class="modo__nome">ask</span><span class="t-debole stato__lungo"> (⇧⇥)</span></button>
+        <button class="modo" type="button" data-modo disabled aria-label="mode ask, press to switch"><span class="t-debole stato__lungo">mode </span><span class="modo__nome">ask</span><span class="t-debole stato__lungo"> (⇧⇥)</span></button>
         <span class="stato__sep">│</span><span><span class="t-violetto">▰</span><span class="t-debole">▱▱▱▱<span class="stato__lungo">▱▱▱▱▱</span></span> 3%<span class="t-debole stato__quota-lunga"> of 256k</span></span>
         <span class="stato__sep stato__sep--quota">│</span><span class="t-debole stato__quota-lunga">max 820 · lite 748</span>
       </div>
@@ -213,13 +611,24 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
 </section>
 
 <section id="anteprime" class="cat__parte">
-  <h2>Anteprime vive</h2>
-  <p class="cat__nota">La pagina vera in tre cornici: telefono 390×844, portatile basso 1366×640, computer 1440×900 (ridotte in scala). Le altre 12 voci di <code>dispositivi.mjs</code> entrano dopo l'approvazione, con la matrice delle prove.</p>
-  <div class="anteprime">
-    <figure class="anteprima" style="--l:390;--a:844"><iframe src="index.html" title="Telefono 390×844" width="390" height="844"></iframe><figcaption>Telefono 390×844</figcaption></figure>
-    <figure class="anteprima" style="--l:1366;--a:640"><iframe src="index.html" title="Portatile 1366×640" width="1366" height="640"></iframe><figcaption>Portatile basso 1366×640</figcaption></figure>
-    <figure class="anteprima" style="--l:1440;--a:900"><iframe src="index.html" title="Computer 1440×900" width="1440" height="900"></iframe><figcaption>Computer 1440×900</figcaption></figure>
+  <h2>Dispositivi: tutte le quindici voci di <code>dispositivi.mjs</code>, vive</h2>
+  <p class="cat__nota">L'elenco viene da <code>dispositivi.mjs</code> della skill (generato in <code>catalogo-prove.js</code> da <code>lavoro/genera-catalogo.mjs</code>, non ricopiato). Scegli una voce: la pagina vera si apre nella cornice, alla misura del dispositivo. Sono simulazioni di viewport (pixel CSS), non telefoni veri: le voci segnate «stima» non hanno misure ufficiali; piega e schermo esterno non sono simulati oltre la misura. A fianco di ogni voce l'esito dell'ultima corsa nei tre motori (la matrice completa è in «Prove»).</p>
+  <div class="dispositivi" data-dispositivi>
+    <ul class="dispositivi__elenco" data-dispositivi-elenco></ul>
+    <figure class="dispositivi__vista" data-dispositivi-vista>
+      <div class="dispositivi__cornice" data-dispositivi-cornice><iframe title="Anteprima del dispositivo scelto" src="about:blank"></iframe></div>
+      <figcaption data-dispositivi-didascalia>Scegli un dispositivo</figcaption>
+    </figure>
   </div>
+</section>
+
+<section id="prove" class="cat__parte">
+  <h2>Prove: esiti dai log</h2>
+  <p class="cat__nota">I numeri vengono dai log delle corse in <code>prove/completamento/</code> (non scritti a mano: <code>lavoro/genera-catalogo.mjs</code> li legge). Sono simulazioni di browser e di viewport; una simulazione non è una prova su un telefono vero. Un caso bloccato resta in elenco con il suo motivo.</p>
+  <h3>Matrice: dispositivi × motori (la pagina e i suoi quattordici stati, testo al 100%)</h3>
+  <div class="tabella-scorre"><table class="tabella" data-matrice><thead><tr><th>Dispositivo</th><th>Misura</th><th>Chromium</th><th>Firefox</th><th>WebKit</th></tr></thead><tbody></tbody></table></div>
+  <h3>Le altre prove</h3>
+  <div class="tabella-scorre"><table class="tabella" data-riepilogo><thead><tr><th>Prova</th><th>Motore</th><th>Esito</th><th>Dove</th></tr></thead><tbody></tbody></table></div>
 </section>
 
 <section id="token" class="cat__parte">
@@ -231,16 +640,19 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
 <section id="lacune" class="cat__parte">
   <h2>Lacune di questo catalogo</h2>
   <ul class="cat__elenco">
-    <li>Copre ciò che il primo schermo usa. Dopo l'approvazione cresce a tutti gli ambiti di <code>catalogo.md</code>: piè di pagina, sezioni sotto il primo schermo, tabelle (benchmark, modalità), domande frequenti.</li>
-    <li>Simulazioni dei 15 dispositivi e matrice dei tre motori: non fatte (prima dell'approvazione non si lanciano).</li>
-    <li>Senza JavaScript la sessione resta la scena ferma della domanda, con il testo intero; i tasti non rispondono e il selettore della lingua resta chiuso (da completare nel ruolo di costruzione con un elenco di collegamenti).</li>
-    <li>Tema chiaro: non previsto in questa direzione; colori forzati non provati.</li>
+    <li>Coperto: tutti gli ambiti di <code>catalogo.md</code> che la pagina usa (colori, caratteri, spazi, componenti con i loro stati, tratti vivi estratti dalla pagina, movimento con le misure, dispositivi, prove, token). Non applicabile a questa pagina: dati e grafici oltre alla tabella del benchmark, suono, vibrazione, 3D.</li>
+    <li>Tema chiaro: non previsto in questa direzione. Colori forzati (<code>forced-colors</code>): non provati con un browser che li applichi (solo l'emulazione di Chrome MCP era disponibile, non usata in questo giro).</li>
+    <li>Le prove sono simulazioni di viewport e di browser, non telefoni veri. Le voci dei dispositivi segnate «stima» non hanno misure ufficiali. WebKit gira con una copia di Playwright e librerie prese da pacchetti di altre distribuzioni (<code>progresso.md</code>): non è Safari.</li>
+    <li>Le altre 22 lingue non sono pubblicate (oltre all'inglese): la pagina in tedesco (<code>prova-de.html</code>) è l'inglese allungato per prova, non una traduzione. Il catalogo non mostra l'arabo né altre scritture da destra a sinistra: l'elenco delle 24 lingue dell'UE non ne ha.</li>
+    <li>I testi segnati «[testo da Codex: …]» e le etichette provvisorie (<code>richieste-testi.md</code>) vanno sostituiti quando arrivano i testi aggiornati.</li>
   </ul>
 </section>
 </main>
 <script src="catalogo-dati.js"></script>
+<script src="catalogo-prove.js"></script>
 <script src="pagina.js" defer></script>
 <script src="catalogo.js"></script>
+<script src="copia.js" defer></script>
 <script src="sessione.js" defer></script>
 </body>
 </html>

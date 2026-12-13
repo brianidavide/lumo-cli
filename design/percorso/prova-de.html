@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="text-scale" content="scale">
@@ -15,8 +14,8 @@
 <link rel="stylesheet" href="pagina.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
-<a class="salta" href="#principale">Skip to content</a>
+<body data-copia-fatta="Copied" data-copia-fallita="Copy failed. Select the text and copy it by hand.">
+<a class="salta" href="#principale">Skip to contentun</a>
 
 <header class="testata entra" style="--i:0">
   <a class="marchio" href="./" aria-label="lumo-cli 0.4.0">
@@ -25,45 +24,52 @@
     <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.4.0</span></span>
   </a>
   <div class="testata__voci">
-    <nav aria-label="Sections">
-      <ul class="testata__sezioni">
-        <li><a href="#starttitle">[de] First working session</a></li>
-        <li><a href="#permissionstitle">[de] Permission modes</a></li>
-        <li><a href="#datatitle">[de] Data and local storage</a></li>
-        <li><a href="#faqtitle">[de] Questions</a></li>
+    <nav class="menu" aria-label="Sections" data-aperto="false">
+      <button class="menu__pulsante" type="button" aria-expanded="false" aria-controls="sezioni" aria-label="Sections"><span class="menu__icona" aria-hidden="true"><span></span><span></span></span></button>
+      <ul class="testata__sezioni" id="sezioni">
+        <li class="testata__voce--menu"><a href="#installtitle">[de] Installke lumo-cli</a></li>
+        <li><a href="#starttitle">[de] Firstli sessionsc</a></li>
+        <li class="testata__voce--menu"><a href="#exampletitle">[de] Exampleie edit</a></li>
+        <li><a href="#permissionstitle">[de] Permissionsunge</a></li>
+        <li><a href="#datatitle">[de] Data and storageke</a></li>
+        <li class="testata__voce--menu"><a href="#integrationstitle">[de] Integrationslich</a></li>
+        <li class="testata__voce--menu"><a href="#quotatitle">[de] Modelssc and quotaie</a></li>
+        <li class="testata__voce--menu"><a href="#benchmarktitle">[de] Benchmarkung</a></li>
+        <li><a href="#faqtitle">[de] FAQ</a></li>
       </ul>
     </nav>
     <div class="lingua" data-aperto="false">
       <button class="lingua__pulsante" type="button" aria-expanded="false" aria-controls="lingue">
-        <span class="lingua__etichetta">[de] Language of this page</span>
-        <span>Deutsch</span>
+        <span class="lingua__etichetta">Page language</span>
+        <span>English</span>
         <span class="lingua__freccia" aria-hidden="true">▾</span>
       </button>
       <ul class="lingua__elenco" id="lingue">
-        <li><a lang="bg" aria-disabled="true">български</a></li>
-        <li><a lang="cs" aria-disabled="true">čeština</a></li>
-        <li><a lang="da" aria-disabled="true">dansk</a></li>
+        <li><span class="lingua__spenta" lang="bg">български</span></li>
+        <li><span class="lingua__spenta" lang="cs">čeština</span></li>
+        <li><span class="lingua__spenta" lang="da">dansk</span></li>
         <li><a lang="de" href="prova-de.html">Deutsch</a></li>
-        <li><a lang="el" aria-disabled="true">Ελληνικά</a></li>
+        <li><span class="lingua__spenta" lang="el">Ελληνικά</span></li>
         <li><a lang="en" href="./" aria-current="true">English</a></li>
-        <li><a lang="es" aria-disabled="true">español</a></li>
-        <li><a lang="et" aria-disabled="true">eesti</a></li>
-        <li><a lang="fi" aria-disabled="true">suomi</a></li>
-        <li><a lang="fr" aria-disabled="true">français</a></li>
-        <li><a lang="ga" aria-disabled="true">Gaeilge</a></li>
-        <li><a lang="hr" aria-disabled="true">hrvatski</a></li>
-        <li><a lang="hu" aria-disabled="true">magyar</a></li>
-        <li><a lang="it" aria-disabled="true">italiano</a></li>
-        <li><a lang="lt" aria-disabled="true">lietuvių</a></li>
-        <li><a lang="lv" aria-disabled="true">latviešu</a></li>
-        <li><a lang="mt" aria-disabled="true">Malti</a></li>
-        <li><a lang="nl" aria-disabled="true">Nederlands</a></li>
-        <li><a lang="pl" aria-disabled="true">polski</a></li>
-        <li><a lang="pt" aria-disabled="true">português</a></li>
-        <li><a lang="ro" aria-disabled="true">română</a></li>
-        <li><a lang="sk" aria-disabled="true">slovenčina</a></li>
-        <li><a lang="sl" aria-disabled="true">slovenščina</a></li>
-        <li><a lang="sv" aria-disabled="true">svenska</a></li>
+        <li><span class="lingua__spenta" lang="es">español</span></li>
+        <li><span class="lingua__spenta" lang="et">eesti</span></li>
+        <li><span class="lingua__spenta" lang="fi">suomi</span></li>
+        <li><span class="lingua__spenta" lang="fr">français</span></li>
+        <li><span class="lingua__spenta" lang="ga">Gaeilge</span></li>
+        <li><span class="lingua__spenta" lang="hr">hrvatski</span></li>
+        <li><span class="lingua__spenta" lang="hu">magyar</span></li>
+        <li><span class="lingua__spenta" lang="it">italiano</span></li>
+        <li><span class="lingua__spenta" lang="lt">lietuvių</span></li>
+        <li><span class="lingua__spenta" lang="lv">latviešu</span></li>
+        <li><span class="lingua__spenta" lang="mt">Malti</span></li>
+        <li><span class="lingua__spenta" lang="nl">Nederlands</span></li>
+        <li><span class="lingua__spenta" lang="pl">polski</span></li>
+        <li><span class="lingua__spenta" lang="pt">português</span></li>
+        <li><span class="lingua__spenta" lang="ro">română</span></li>
+        <li><span class="lingua__spenta" lang="sk">slovenčina</span></li>
+        <li><span class="lingua__spenta" lang="sl">slovenščina</span></li>
+        <li><span class="lingua__spenta" lang="sv">svenska</span></li>
+        <li class="lingua__nota">Greyed-out languages are not published yet.</li>
       </ul>
     </div>
   </div>
@@ -72,38 +78,36 @@
 <main id="principale">
 <section class="eroe" aria-labelledby="titolo">
   <div class="eroe__testo">
-    <h1 class="titolo entra" id="titolo" style="--i:1"><span class="titolo__nome">lumo-cli</span> <span class="titolo__sep">|</span> [de] Unofficial terminal agent placeholder for Proton Lumo users</h1>
-    <p class="guida entra" style="--i:2">[de] lumo-cli is an independent project with no affiliation to Proton whatsoever. Use your existing Lumo plan to read and edit project files, search source code and run commands directly from your terminal window.</p>
+    <h1 class="titolo entra" id="titolo" style="--i:1">[de] <span class="titolo__nome">lumo-cli</span> <span class="titolo__sep">|</span> Unofficialkeitterminallic agentsc for Protonie Lumo</h1>
+    <p class="guida entra" style="--i:2">lumo-cli is an independentunge projectke with no affiliationlich to Protonsc. Use your Lumo plan to read and edit projectie filesun, searchke code and run commandslic from your terminalsch.</p>
     <div class="azioni entra" style="--i:3">
-      <a class="comando" href="#installtitle">[de] Install it now for Linux, macOS or Windows computers <span class="comando__freccia" aria-hidden="true">↓</span></a>
+      <a class="comando" href="#installtitle">Installie for Linuxun, macOSke or Windowsli <span class="comando__freccia" aria-hidden="true">↓</span></a>
       <div class="riga-comando">
         <code class="riga-comando__testo" id="cmd-npm">npm install -g @brianidavide/lumo-cli</code>
         <button class="copia" type="button" data-copia="cmd-npm" aria-label="Copy">
-          <svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span>
+          <svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span>
         </button>
       </div>
     </div>
   </div>
 
-  <div class="sessione entra" style="--i:2" data-sessione>
+  <div class="sessione entra" style="--i:2" data-sessione="">
     <div class="finestra">
       <div class="finestra__barra">
-        <h2 class="finestra__titolo" id="exampletitle">[de] An example of approving or refusing a file edit</h2>
-        <button class="ripeti" type="button" aria-label="Replay" hidden>↻</button>
+        <h2 class="finestra__titolo" id="exampletitle">An example of approving a file edit</h2>
+        <button class="ripeti" type="button" aria-label="Replay" hidden="">↻</button>
       </div>
       <div class="schermo" aria-live="polite">
-        <div class="banner riga" data-passo>
+        <div class="banner riga" data-passo="">
           <span class="banner__largo banner__gatto"><span class="t-violetto">  /\_/\  </span>
 <span class="t-viola"> ( •ᴥ• ) </span>
 <span class="t-viola"> ╰─────╯ </span></span>
-          <span class="banner__largo banner__testo"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.4.0</span>
-lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span>
-<span class="t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
+          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.4.0</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner="">ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
           <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.4.0</span>
-lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span>
+lumo-max <span class="t-debole">·</span> <span data-modo-banner="">ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span>
         </div>
-        <div data-righe>
-          <p class="riga"><span class="t-violetto">›</span> <span data-prompt>Change the README.md heading from “Setup” to “Installation”.</span></p>
+        <div data-righe="">
+          <p class="riga"><span class="t-violetto">›</span> <span data-prompt="">Change the README.md heading from “Setup” to “Installation”.</span></p>
           <p class="riga t-strumento">● read README.md</p>
           <p class="riga t-debole">  1	# Setup</p>
           <p class="riga t-strumento">● edit README.md</p>
@@ -113,38 +117,323 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
           <p class="riga"><span class="t-domanda">?</span> Allow <span class="t-forte">edit README.md</span> ? [y]es / [n]o / [a]lways for edit / [f] always for this file: <span class="cursore" aria-hidden="true">_</span></p>
         </div>
       </div>
+      <div class="tasti" role="group" aria-label="Answer keys" data-tasti="">
+        <button class="tasti__tasto" type="button" data-r="y" disabled="">y</button>
+        <button class="tasti__tasto" type="button" data-r="n" disabled="">n</button>
+        <button class="tasti__tasto" type="button" data-r="a" disabled="">a</button>
+        <button class="tasti__tasto" type="button" data-r="f" disabled="">f</button>
+        <button class="tasti__tasto tasti__tasto--modo" type="button" data-tasto-modo="" aria-label="mode ask, press to switch" disabled="">⇧⇥</button>
+      </div>
       <div class="stato">
         <span class="t-viola">◆</span> <span class="t-forte">lumo-max</span>
         <span class="stato__sep">│</span>
-        <button class="modo" type="button" data-modo aria-label="mode ask, press to switch"><span class="t-debole stato__lungo">mode </span><span class="modo__nome">ask</span><span class="t-debole stato__lungo"> (⇧⇥)</span></button>
+        <button class="modo" type="button" data-modo="" disabled="" aria-label="mode ask, press to switch"><span class="t-debole stato__lungo">mode </span><span class="modo__nome">ask</span><span class="t-debole stato__lungo"> (⇧⇥)</span></button>
         <span class="stato__sep">│</span>
         <span><span class="t-violetto">▰</span><span class="t-debole">▱▱▱▱<span class="stato__lungo">▱▱▱▱▱</span></span> 3%<span class="t-debole stato__quota-lunga"> of 256k</span></span>
         <span class="stato__sep stato__sep--quota">│</span>
         <span class="t-debole stato__quota-lunga">max 820 · lite 748</span>
       </div>
     </div>
-    <div class="file" data-file aria-live="polite">
+    <div class="file" data-file="" aria-live="polite">
       <span class="file__nome">README.md</span>
       <span class="file__righe"><span class="file__riga file__riga--prima"># Setup</span><span class="file__riga file__riga--dopo" aria-hidden="true"># Installation</span></span>
     </div>
-    <p class="sessione__nota">Enter <code>y</code> to apply the edit or <code>n</code> to keep the original heading. Press Shift+Tab or use <code>/mode</code> to switch modes during a session.</p>
+    <p class="sessione__nota">Entersc <code>y</code> to applyie the edit or <code>n</code> to keep the originalung headingke. Pressli Shift+Tab or use <code>/mode</code> to switchsc modesie duringun a sessionke.</p>
   </div>
 </section>
 
-<div class="seguito" id="seguito">
-  <p class="seguito__nota">[direzione: sotto il primo schermo la pagina non è ancora resa; qui solo i titoli veri per far funzionare i collegamenti]</p>
-  <section aria-labelledby="installtitle">
-    <h2 id="installtitle">Install lumo-cli</h2>
-    <p>With Node.js 22 or later, install from npm.</p>
-    <pre><code>npm install -g @brianidavide/lumo-cli</code></pre>
-    <p>To install without Node.js, download the archive for your computer. <a href="https://github.com/brianidavide/lumo-cli/releases/tag/v0.4.0">Download lumo-cli 0.4.0</a></p>
-  </section>
-  <section aria-labelledby="starttitle"><h2 id="starttitle">Sign in and start a project session</h2><p>Start sign-in from a terminal in your project folder.</p></section>
-  <section aria-labelledby="permissionstitle"><h2 id="permissionstitle">Choose what Lumo can change</h2><p>Press Shift+Tab or use <code>/mode</code> to switch modes during a session.</p></section>
-  <section aria-labelledby="datatitle"><h2 id="datatitle">What goes to Lumo and what stays on disk</h2><p>File and shell tools run locally and return results to Lumo. For each chat request, the CLI encrypts the message content with a new AES-GCM key and encrypts that key for Lumo.</p></section>
-  <section aria-labelledby="faqtitle"><h2 id="faqtitle">Frequently asked questions</h2><p>Does lumo-cli cost anything or require API credits?</p></section>
-</div>
+<!-- 1. Installazione: il terminale si allarga a tutta la pagina -->
+<section class="tratto tratto--terminale" aria-labelledby="installtitle" data-tratto="">
+  <div class="tratto__dentro installa">
+    <div class="tratto__testa">
+      <h2 class="tratto__titolo" id="installtitle">[de] Installlilumo-cli</h2>
+    </div>
+    <div class="schede" data-schede="">
+      <div class="schede__elenco" role="tablist" aria-label="Install lumo-cli">
+        <button class="schede__scheda" type="button" role="tab" id="s-npm" aria-controls="p-npm" aria-selected="true">npm</button>
+        <button class="schede__scheda" type="button" role="tab" id="s-arch" aria-controls="p-arch" aria-selected="false" tabindex="-1">Archive</button>
+        <button class="schede__scheda" type="button" role="tab" id="s-src" aria-controls="p-src" aria-selected="false" tabindex="-1">Source</button>
+      </div>
+      <div class="schede__pannelli">
+        <div class="schede__pannello" role="tabpanel" id="p-npm" aria-labelledby="s-npm" tabindex="0">
+          <p>With Node.js 22 or latersc, installie from npm.</p>
+          <div class="riga-comando riga-comando--largo"><code class="riga-comando__testo" id="cmd-npm-2">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm-2" aria-label="Copy"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+        </div>
+        <div class="schede__pannello" role="tabpanel" id="p-arch" aria-labelledby="s-arch" tabindex="0">
+          <p>To installun withoutke Node.js, downloadlic the archivesc for your computerier. <a href="https://github.com/brianidavide/lumo-cli/releases/tag/v0.4.0">Downloadung lumo-cli 0.4.0</a></p>
+          <table class="archivi">
+            <thead><tr><th scope="col">Systemke</th><th scope="col">Archiveli for versionsc 0.4.0</th></tr></thead>
+            <tbody>
+              <tr><td>Linux x64</td><td><code>lumo-cli-0.4.0-linux-x64.tar.gz</code></td></tr>
+              <tr><td>Linux arm64</td><td><code>lumo-cli-0.4.0-linux-arm64.tar.gz</code></td></tr>
+              <tr><td>macOS, Apple silicon</td><td><code>lumo-cli-0.4.0-macos-arm64.tar.gz</code></td></tr>
+              <tr><td>macOS, Intel</td><td><code>lumo-cli-0.4.0-macos-x64.tar.gz</code></td></tr>
+              <tr><td>Windows x64</td><td><code>lumo-cli-0.4.0-windows-x64.zip</code></td></tr>
+            </tbody>
+          </table>
+          <p>Unpackie the archiveun. Put <code>lumo-cli</code> (or <code>lumo-cli.exe</code> on Windows) in a folderke on your PATH. If macOSli blockssc the downloadedieru executableunge on firstke launchli, run this from its foldersc.</p>
+          <div class="riga-comando riga-comando--largo"><code class="riga-comando__testo" id="cmd-xattr">xattr -d com.apple.quarantine lumo-cli</code><button class="copia" type="button" data-copia="cmd-xattr" aria-label="Copy"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+        </div>
+        <div class="schede__pannello" role="tabpanel" id="p-src" aria-labelledby="s-src" tabindex="0">
+          <p>Buildingier from sourceun requireskei Node.js 22 or laterli.</p>
+          <div class="blocco-comandi"><pre><code id="cmd-src">git clone https://github.com/brianidavide/lumo-cli.git
+cd lumo-cli
+npm install
+npm run build
+npm link</code></pre><button class="copia" type="button" data-copia="cmd-src" aria-label="Copy"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Prima sessione: i passi a sinistra, il terminale che li stampa a destra -->
+<section class="tratto" aria-labelledby="starttitle" data-tratto="">
+  <div class="tratto__dentro avvio">
+    <div class="avvio__passi">
+      <h2 class="tratto__titolo" id="starttitle">[de] Sign in and startsc a projectiesessionun</h2>
+      <div class="passo" data-passo-avvio="login">
+        <p>Startke sign-in from a terminallic in your projectsc folderie.</p>
+        <div class="riga-comando"><code class="riga-comando__testo" id="cmd-login">lumo-cli login</code><button class="copia" type="button" data-copia="cmd-login" aria-label="Copy"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+        <p>Followun the link in a browserke on any deviceli. Sign in with Protonsc, then returnie to the terminalung. The CLI waitske up to ten minutesli. If it timessc out, run the loginie commandun againke.</p>
+      </div>
+      <div class="passo" data-passo-avvio="status">
+        <p>Checkli the availablesch modelsie and remainingung messageskei, then startli the interactivescha sessionie.</p>
+        <div class="blocco-comandi"><pre><code id="cmd-run">lumo-cli status
+lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" aria-label="Copy"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+      </div>
+      <div class="passo" data-passo-avvio="lavoro">
+        <p>Lumo can also searchun the web and save generatedkei imagesli in <code>./lumo-images/</code>. It savessc documentsier in the workingun folderke as Markdownlic and Word, with PDF on requestsc, and slideie decksun as PowerPointkeit.</p>
+      </div>
+    </div>
+    <div class="avvio__terminale">
+      <div class="finestra finestra--appesa" data-avvio="">
+        <div class="finestra__barra"><span class="finestra__titolo">~/project</span></div>
+        <div class="schermo schermo--avvio" data-avvio-schermo="">
+          <p class="riga"><span class="t-debole">$</span> lumo-cli login</p>
+          <p class="riga">Signing in to Proton for Lumo.</p>
+          <p class="riga riga--vuota"></p>
+          <p class="riga">Open this link to sign in (any browser, any device):</p>
+          <p class="riga riga--vuota"></p>
+          <p class="riga">  <span class="t-strumento">https://account.proton.me/…</span></p>
+          <p class="riga riga--vuota"></p>
+          <p class="riga">Waiting for you to finish signing in…</p>
+          <p class="riga riga--vuota"></p>
+          <p class="riga">Signed in. Session saved.</p>
+          <p class="riga"><span class="t-debole">$</span> lumo-cli status</p>
+          <p class="riga">Session: <span class="t-debole">…</span> · stored in <span class="t-debole">…</span></p>
+          <p class="riga"><span class="t-debole">$</span> lumo-cli</p>
+          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.4.0</span></p>
+          <p class="riga">lumo-max <span class="t-debole">·</span> ask <span class="t-debole">·</span> <span class="t-debole">~/project</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Permessi: le stesse sei chiamate, rifatte in ogni modalità -->
+<section class="tratto tratto--terminale" aria-labelledby="permissionstitle" data-tratto="">
+  <div class="tratto__dentro permessi">
+    <div class="permessi__testo">
+      <h2 class="tratto__titolo" id="permissionstitle">[de] Chooseliwhat Lumo can changesc</h2>
+      <p>Pressie Shift+Tab or use <code>/mode</code> to switchun modeske duringli a sessionsc.</p>
+      <dl class="modi" data-modi-testo="">
+        <div data-per="ask"><dt><code>ask</code> (default)</dt><dd>Readsie filesun. Asks beforeke editsli and shellsc commandsier.</dd></div>
+        <div data-per="auto-edit"><dt><code>auto-edit</code></dt><dd>Makesun ordinarykei editsli. Asks beforesc shellie commandsung.</dd></div>
+        <div data-per="yolo"><dt><code>yolo</code></dt><dd>Runs ordinarykei toolsli withoutsc askingie.</dd></div>
+        <div data-per="plan"><dt><code>plan</code></dt><dd>Readsun and searcheskei.</dd></div>
+      </dl>
+    </div>
+    <div class="permessi__prova">
+      <div class="finestra" data-permessi="">
+        <div class="finestra__barra">
+          <span class="finestra__titolo" id="permessi-tit">Local tools</span>
+          <div class="scelta-modo" role="radiogroup" aria-labelledby="permessi-tit">
+            <button class="modo" type="button" role="radio" aria-checked="true" data-imposta="ask"><span class="modo__nome">ask</span></button>
+            <button class="modo" type="button" role="radio" aria-checked="false" tabindex="-1" data-imposta="auto-edit"><span class="modo__nome">auto-edit</span></button>
+            <button class="modo" type="button" role="radio" aria-checked="false" tabindex="-1" data-imposta="yolo"><span class="modo__nome">yolo</span></button>
+            <button class="modo" type="button" role="radio" aria-checked="false" tabindex="-1" data-imposta="plan"><span class="modo__nome">plan</span></button>
+          </div>
+        </div>
+        <ol class="chiamate" data-chiamate="" aria-live="polite">
+          <li class="chiamata" data-strumento="read" data-sola-lettura=""><span class="chiamata__nome">read README.md</span><span class="chiamata__esito" data-esito="" data-tipo="allow">● read README.md</span></li>
+          <li class="chiamata" data-strumento="edit"><span class="chiamata__nome">edit README.md</span><span class="chiamata__esito" data-esito="" data-tipo="ask"><span class="t-domanda">?</span> Allow <span class="t-forte">edit README.md</span> ? [y]es / [n]o</span></li>
+          <li class="chiamata" data-strumento="shell" data-esegue=""><span class="chiamata__nome">$ npm test</span><span class="chiamata__esito" data-esito="" data-tipo="ask"><span class="t-domanda">?</span> Allow <span class="t-forte">$ npm test</span> ? [y]es / [n]o</span></li>
+          <li class="chiamata" data-strumento="shell" data-esegue="" data-rischio="publishes to a remote repository"><span class="chiamata__nome">$ git push</span><span class="chiamata__esito" data-esito="" data-tipo="ask"><span class="t-domanda">?</span> Allow <span class="t-forte">$ git push</span> <span class="chiamata__perche">(publishes to a remote repository)</span> ? [y]es / [n]o</span></li>
+          <li class="chiamata" data-strumento="read" data-sola-lettura="" data-rischio="reads a file that may hold secrets"><span class="chiamata__nome">read .env</span><span class="chiamata__esito" data-esito="" data-tipo="ask"><span class="t-domanda">?</span> Allow <span class="t-forte">read .env</span> <span class="chiamata__perche">(reads a file that may hold secrets)</span> ? [y]es / [n]o</span></li>
+          <li class="chiamata" data-strumento="edit" data-rischio="changes a file outside the project"><span class="chiamata__nome">edit ../notes.md</span><span class="chiamata__esito" data-esito="" data-tipo="ask"><span class="t-domanda">?</span> Allow <span class="t-forte">edit ../notes.md</span> <span class="chiamata__perche">(changes a file outside the project)</span> ? [y]es / [n]o</span></li>
+        </ol>
+        <div class="permessi__web">
+          <button class="web" type="button" aria-pressed="false" aria-label="Add web content to the session" data-web=""><span class="t-strumento">● web_search</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="permessi__guardie">
+      <p>When the CLI flagsli an actionsc, it requiresier approvalung even in <code>yolo</code>. Exampleskei includeli <code>git push</code>, uploadssc, packageie publishingunge, administratorkeitl commandssch, accessie to credentialsunge or <code>.env</code> fileske, and editsli or deletionssch outsideie the projectun. Withoutke a way to ask, the CLI refusesli flaggedsc actionsie. <strong class="permessi__limite">Theseun checkske do not sandboxli the shellsc.</strong></p>
+      <p>Afterie untrustedung web contentke or an outsideli file enterssc the sessionie, interactiveunge <code>auto-edit</code> and <code>yolo</code> ask beforeke furtherli editssc and commandsier.</p>
+      <p class="segnaposto">[testo da Codex: regole di permesso salvate e fiducia del progetto, lumo-cli 0.7.0]</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Dati: che cosa resta sul disco, che cosa parte e come -->
+<section class="tratto" aria-labelledby="datatitle" data-tratto="">
+  <div class="tratto__dentro dati">
+    <h2 class="tratto__titolo" id="datatitle">[de] Whatgoes to Lumo and what staysun on disk</h2>
+    <div class="viaggio" data-viaggio="">
+      <div class="viaggio__lato viaggio__lato--qui">
+        <p class="viaggio__dove"><code>~/project</code></p>
+        <p>File and shellke toolsli run locallysc and returnie resultsun to Lumo.</p>
+        <p>The CLI saveske conversationlich historysc in plainie JSON at <code>~/.config/lumo-cli/sessions/&lt;id&gt;.json</code> by defaultun. Localke sessionslic do not sync with the Lumo web app. Use <code>lumo-cli sessions</code> to find an ID and <code>lumo-cli -r &lt;session-id&gt;</code> to resumesc.</p>
+      </div>
+      <div class="viaggio__strada" aria-hidden="true">
+        <div class="pacco" data-pacco="">
+          <p class="pacco__riga pacco__riga--cifrata"><span class="pacco__chiave">AES-GCM</span> <span data-cifra="">Change the README.md heading from “Setup” to “Installation”.</span></p>
+          <p class="pacco__riga pacco__riga--chiara"><span class="pacco__chiave">tools</span> read_file, edit, run_shell_command, mcp__…</p>
+        </div>
+        <button class="ripeti ripeti--viaggio" type="button" aria-label="Replay" data-ripeti-viaggio="">↻</button>
+      </div>
+      <div class="viaggio__lato viaggio__lato--la">
+        <p class="viaggio__dove"><code>lumo.proton.me</code></p>
+        <p>For each chat requestie, the CLI encryptsung the messageke contentli with a new <span class="intero">AES-GCM</span> key and encryptssch that key for Lumo.</p>
+        <p>Clientie tool definitionsunge, includingkei MCP definitionslich, travelsc outsideie the encryptedung messageke body. Keep secretsli out of them. Configuredscha hooksie and MCP serversun can contactke otherli servicessch. <a href="https://github.com/brianidavide/lumo-cli/blob/main/docs/protocollo-lumo.md">Protocolier notesun (Italian)</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Integrazioni: il file di Zed riceve la voce di Lumo come un diff -->
+<section class="tratto tratto--superficie" aria-labelledby="integrationstitle" data-tratto="">
+  <div class="tratto__dentro integra">
+    <div class="integra__testo">
+      <h2 class="tratto__titolo" id="integrationstitle">[de] Claudekecode configurationsliche and editorsc integrationsieru</h2>
+      <p>lumo-cli readsun Claudeke Code formatsli for hookssc, MCP serversie, <span class="intero">sub-agents</span>, slashun commandskei and pluginsli. It also loadssc Agentie Skillsun. Use <code>--claude-plugins</code> to load pluginske enabledli in Claudesc Code. The projectie ran swissknifeunge unchangedkei in live checksli on a Visionarysch plan, <span class="intero">12–13 Decemberier 2026</span>. <a href="https://github.com/brianidavide/lumo-cli/blob/main/docs/ROADMAP.md">Projectun roadmapke</a></p>
+      <p>Programslic that use Claudesc Code’s newline-delimited JSON can startie the CLI with theseun flagske.</p>
+      <div class="riga-comando"><code class="riga-comando__testo" id="cmd-stream">lumo-cli --input-format stream-json --output-format stream-json</code><button class="copia" type="button" data-copia="cmd-stream" aria-label="Copy"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+      <p><a href="https://github.com/brianidavide/lumo-cli/blob/main/integrations/reasonance/lumo.json">Reasonancelich configurationschaf recipeie</a></p>
+    </div>
+    <div class="integra__zed">
+      <p>Zed and otherun Agentke Clientli Protocolsch (ACP) editorsie run <code>lumo-cli --acp</code> over standardung inputke and outputli. Sign in once in a terminalsch, then add the Lumo entryie to Zed’s <code>settings.json</code>.</p>
+      <div class="file file--codice" data-zed="">
+        <span class="file__nome">settings.json</span>
+        <pre class="file__codice"><code><span class="zed__riga">{</span><span class="zed__riga zed__riga--nuova">  "agent_servers": {</span><span class="zed__riga zed__riga--nuova">    "Lumo": { "command": "lumo-cli", "args": ["--acp"] }</span><span class="zed__riga zed__riga--nuova">  }</span><span class="zed__riga">}</span></code></pre>
+        <button class="copia file__copia" type="button" data-copia-testo="{
+  &quot;agent_servers&quot;: {
+    &quot;Lumo&quot;: { &quot;command&quot;: &quot;lumo-cli&quot;, &quot;args&quot;: [&quot;--acp&quot;] }
+  }
+}" aria-label="Copy"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Modelli e quota: la riga di stato in grande, un giro un messaggio -->
+<section class="tratto tratto--terminale" aria-labelledby="quotatitle" data-tratto="">
+  <div class="tratto__dentro quota">
+    <h2 class="tratto__titolo" id="quotatitle">[de] Modelsun and planusageke</h2>
+    <div class="quota__scena" data-quota="">
+      <div class="quota__modelli" role="radiogroup" aria-label="Models and plan usage">
+        <button class="modo" type="button" role="radio" aria-checked="true" data-modello="lumo-max" data-conto="max"><span class="modo__nome">lumo-max</span></button>
+        <button class="modo" type="button" role="radio" aria-checked="false" tabindex="-1" data-modello="lumo-lite" data-conto="lite"><span class="modo__nome">lumo-lite</span></button>
+        <button class="modo" type="button" role="radio" aria-checked="false" tabindex="-1" data-modello="apertus-15" data-conto="lite"><span class="modo__nome">apertus-15</span></button>
+        <button class="modo" type="button" role="radio" aria-checked="false" tabindex="-1" data-modello="lumo-preview" data-conto="lite"><span class="modo__nome">lumo-preview</span></button>
+        <button class="modo" type="button" role="radio" aria-checked="false" tabindex="-1" data-modello="auto" data-conto="lite"><span class="modo__nome">auto</span></button>
+      </div>
+      <div class="quota__giri" data-giri="" aria-hidden="true">
+        <p class="riga"><span class="t-violetto">›</span> Change the README.md heading from “Setup” to “Installation”.</p>
+        <p class="riga t-strumento" data-giro="">● read README.md</p>
+        <p class="riga t-strumento" data-giro="">● edit README.md</p>
+        <p class="riga t-debole" data-giro="">  Edited README.md (1 replacement)</p>
+      </div>
+      <div class="stato stato--grande" data-quota-stato="">
+        <span class="t-viola">◆</span> <span class="t-forte" data-quota-modello="">lumo-max</span>
+        <span class="stato__sep">│</span>
+        <span class="t-debole">mode </span>ask
+        <span class="stato__sep">│</span>
+        <span class="quota__conti"><span class="quota__conto" data-conto-max="">max <span data-n="">820</span></span><span class="t-debole"> · </span><span class="quota__conto" data-conto-lite="">lite <span data-n="">748</span></span></span>
+        <button class="ripeti" type="button" aria-label="Replay" data-ripeti-quota="">↻</button>
+      </div>
+    </div>
+    <div class="quota__testo">
+      <p><code>lumo-max</code> is the defaultli. Max and Lite have separatesch messageie allowancesunge. <code>lumo-lite</code>, <code>apertus-15</code>, <code>lumo-preview</code> and <code>auto</code> use the Lite allowancekei. Previewli availabilityscha can vary. Stepsie that inspectun new imageske use Lite. Imageli generationscha has a separateier allowanceung.</p>
+      <p>Each agentke roundli uses one plan messagesc, includingier each <span class="intero">sub-agent</span> step. A singleun requestke can take severalli roundssc. An automaticier sessionun titleke uses one Lite messageli. Startsc with <code>lumo-cli --no-title</code> to skip it.</p>
+      <p>The statusie line showsun remainingkei messageslic and the sharesc of the contextie windowun in use. Enterke <code>/limits</code> to checkli the messagesc balanceie.</p>
+      <p>Long automatedung sessionskei can use many messageslic. The project’s roadmapsc notesie that Lumo treatsun usageke far beyondli normalsc patternsier as excessiveung. Changeske to the web serviceli can interruptsch the CLI. The CLI has no automaticier updaterun. <a href="https://github.com/brianidavide/lumo-cli/blob/main/docs/ROADMAP.md">Projectke roadmapli</a></p>
+      <p class="segnaposto">[testo da Codex: uso con una chiave API, crediti API, lumo-cli 0.7.0]</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Benchmark: la tabella vera, con le barre del terminale -->
+<section class="tratto tratto--superficie" aria-labelledby="benchmarktitle" data-tratto="">
+  <div class="tratto__dentro banco">
+    <h2 class="tratto__titolo" id="benchmarktitle">[de] Modelscbenchmarkier</h2>
+    <p class="banco__guida">On <span class="intero">12 Decemberung 2026</span> the projectke scoredli five taskssc with automaticier checksun from 0 to 1. Each configurationkeitl ran the codingsc task once, with a 20-message limitie, and each otherun task twiceke. The smallli samplesc limitsie comparisonsunge.</p>
+    <div class="banco__tabella" tabindex="0" role="region" aria-labelledby="benchmarktitle">
+      <table class="tabella-banco" data-banco="">
+        <thead><tr><th scope="col">Configurationkeitl</th><th scope="col">Researchsch</th><th scope="col">Editingie</th><th scope="col">Writingun</th><th scope="col">Codingke</th><th scope="col">Judgmentlic</th><th scope="col">Mean scoresc</th><th scope="col">Totalie messagesung</th><th scope="col">Mean time</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Max</th><td>1.00</td><td>1.00</td><td>1.00</td><td>1.00</td><td>1.00</td><td data-barra="1">1.00</td><td>34</td><td data-tempo="52">52 s</td></tr>
+          <tr><th scope="row">Max with reasoning</th><td>1.00</td><td>1.00</td><td>1.00</td><td>1.00</td><td>1.00</td><td data-barra="1">1.00</td><td>35</td><td data-tempo="84">84 s</td></tr>
+          <tr><th scope="row">Lite</th><td>1.00</td><td>1.00</td><td>1.00</td><td>1.00</td><td>0.80</td><td data-barra="0.96">0.96</td><td>40</td><td data-tempo="27">27 s</td></tr>
+          <tr><th scope="row">Lite with reasoning</th><td>1.00</td><td>1.00</td><td>1.00</td><td>1.00</td><td>1.00</td><td data-barra="1">1.00</td><td>33</td><td data-tempo="35">35 s</td></tr>
+          <tr><th scope="row">Preview</th><td>1.00</td><td>0.90</td><td>1.00</td><td>1.00</td><td>1.00</td><td data-barra="0.98">0.98</td><td>31</td><td data-tempo="22">22 s</td></tr>
+          <tr><th scope="row">Apertus</th><td>0.44</td><td>0.00</td><td>0.75</td><td>0.00</td><td>0.00</td><td data-barra="0.24">0.24</td><td>20</td><td data-tempo="27">27 s</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><a href="https://github.com/brianidavide/lumo-cli/blob/main/docs/benchmark-modelli.md">Benchmarkkei tasksli, resultssc and limitationsieru (Italian)</a></p>
+  </div>
+</section>
+
+<!-- 8. Domande: le domande come richieste del programma -->
+<section class="tratto" aria-labelledby="faqtitle" data-tratto="">
+  <div class="tratto__dentro domande">
+    <h2 class="tratto__titolo" id="faqtitle">[de] Frequentlyungeaskedke questionslic</h2>
+    <div class="domande__elenco">
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Does lumo-cli cost anythingsch or requireie API credits?</span></summary>
+        <div class="domanda__risposta"><p>The CLI is free and open sourceun. It uses the same quotake as the Lumo web app on your plan. You need no API creditsli.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Who handlessc my Protonie password?</span></summary>
+        <div class="domanda__risposta"><p>You sign in with Protonun in a browserke. Protonli handlessc your passwordier, two-factor authenticationungen and passkeyskei. The CLI receiveslic sessionsc tokensie.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Whereun does the CLI keep my <span class="intero">sign-in</span> tokens?</span></summary>
+        <div class="domanda__risposta"><p>It uses macOSke Keychainlic or Linuxsc Secretie Serviceun when availablekei. On Windowsli or withoutsc a keychainier, the tokensun go in ~/.config/lumo-cli/session.json by defaultke. With a keychainlic, that file holdssc only a markerie. Run lumo-cli statusun to checkke whichli storesc is in use.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
 </main>
-<script src="sessione.js" defer></script>
-</body>
-</html>
+
+<!-- 9. Piede: il comando ancora una volta, poi i collegamenti -->
+<footer class="piede">
+  <div class="piede__dentro">
+    <div class="piede__chiusa">
+      <p class="piede__invito">[de] Installielumo-cli</p>
+      <div class="riga-comando riga-comando--largo"><code class="riga-comando__testo" id="cmd-npm-3">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm-3" aria-label="Copy"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+    </div>
+    <div class="piede__progetto">
+      <span class="piede__gatto t-violetto" aria-hidden="true">  /\_/\
+ ( •ᴥ• )
+ ╰─────╯</span>
+      <p>Theseun exampleskei use lumo-cli 0.4.0. The CLI’s commandslic, promptssc and help are in Englishie.</p>
+    </div>
+    <ul class="piede__collegamenti">
+      <li><a href="https://github.com/brianidavide/lumo-cli">Sourceun code</a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.4.0/README.md">Commandke referencelic</a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/releases">Releasessch</a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/issues">Reportie an issueun</a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md">Contributingkeit guideli</a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/LICENSE">GPL-3.0-only licensesc</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="copia.js" defer=""></script>
+<script src="sessione.js" defer=""></script>
+<script src="pagina.js" defer=""></script>
+
+
+</body></html>

@@ -69,3 +69,32 @@
 .cat__elenco { color: var(--colore-testo-secondario); }
 html.ridotto-forzato * { transition-duration: 0s !important; animation: none !important; }
 .cat__parte .finestra__titolo { margin: 0; font-size: inherit; font-weight: var(--peso-normale); }
+
+/* Completamento (incarico 11): i tratti estratti dalla pagina vera, gli stati forzati dei collegamenti e del terminale */
+.cat__tratto { padding: var(--spazio-5) var(--spazio-5); border-radius: var(--raggio-comando); }
+.cat__tratto p { margin: 0; }
+.cat__piede { margin: 0; padding: 0; border-top: 0; }
+.tratto a.forza-sopra, .piede__collegamenti a.forza-sopra { color: var(--colore-testo); }
+.tratto a.forza-premuto { color: var(--colore-accento); }
+.piede__collegamenti a.forza-premuto { color: var(--colore-accento-chiaro); }
+.forza-fuoco-dentro { outline: var(--linea-fuoco) solid var(--colore-accento-chiaro); outline-offset: calc(-1 * var(--linea-fuoco)); }
+.cat__vivo { margin-top: var(--spazio-4); border: var(--linea) solid var(--colore-bordo); border-radius: var(--raggio-comando); overflow: clip; }
+.cat__vivo .tratto { padding: var(--spazio-8) 0; }
+
+/* Completamento: i quindici dispositivi con la cornice viva e la matrice */
+.dispositivi { display: grid; grid-template-columns: minmax(0, var(--catalogo-elenco)) minmax(0, 1fr); gap: var(--spazio-5); align-items: start; margin-top: var(--spazio-4); }
+.dispositivi__elenco { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--spazio-1); }
+.dispositivi__voce { width: 100%; text-align: left; font: inherit; font-size: var(--testo-minimo); color: var(--colore-testo-secondario); background: transparent; border: var(--linea) solid var(--colore-bordo); border-radius: var(--raggio-comando); padding: var(--spazio-2) var(--spazio-3); cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--spazio-1) var(--spazio-3); min-height: var(--tasto-dito); }
+.dispositivi__voce:hover { border-color: var(--colore-testo-debole); background: var(--colore-superficie); }
+.dispositivi__voce[aria-pressed="true"] { border-color: var(--colore-accento); color: var(--colore-testo); }
+.dispositivi__nome { color: var(--colore-testo); }
+.dispositivi__misura { font-family: var(--font-terminale); }
+.dispositivi__nota { grid-column: 1 / -1; color: var(--colore-testo-debole); }
+.dispositivi__vista { margin: 0; overflow: hidden; }
+.dispositivi__cornice { --scala: 1; width: calc(var(--l, 390) * var(--scala) * var(--linea)); height: calc(var(--a, 844) * var(--scala) * var(--linea)); max-width: 100%; border: var(--linea) solid var(--colore-bordo); border-radius: var(--raggio-comando); overflow: hidden; }
+.dispositivi__cornice iframe { display: block; width: calc(var(--l, 390) * var(--linea)); height: calc(var(--a, 844) * var(--linea)); border: 0; transform: scale(var(--scala)); transform-origin: 0 0; }
+.dispositivi__vista figcaption { margin-top: var(--spazio-2); font-family: var(--font-terminale); font-size: var(--testo-minimo); color: var(--colore-testo-debole); }
+.esito--ok { color: var(--colore-aggiunta); }
+.esito--no { color: var(--colore-rimozione); }
+.esito--na { color: var(--colore-testo-debole); }
+@media (max-width: 63.99rem) { .dispositivi { grid-template-columns: minmax(0, 1fr); } }

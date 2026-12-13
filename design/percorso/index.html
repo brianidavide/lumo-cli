@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="pagina.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
+<body data-copia-fatta="Copied" data-copia-fallita="Copy failed. Select the text and copy it by hand.">
 <a class="salta" href="#principale">Skip to content</a>
 
 <header class="testata entra" style="--i:0">
@@ -46,30 +46,31 @@
         <span class="lingua__freccia" aria-hidden="true">▾</span>
       </button>
       <ul class="lingua__elenco" id="lingue">
-        <li><a lang="bg" aria-disabled="true">български</a></li>
-        <li><a lang="cs" aria-disabled="true">čeština</a></li>
-        <li><a lang="da" aria-disabled="true">dansk</a></li>
+        <li><span class="lingua__spenta" lang="bg">български</span></li>
+        <li><span class="lingua__spenta" lang="cs">čeština</span></li>
+        <li><span class="lingua__spenta" lang="da">dansk</span></li>
         <li><a lang="de" href="prova-de.html">Deutsch</a></li>
-        <li><a lang="el" aria-disabled="true">Ελληνικά</a></li>
+        <li><span class="lingua__spenta" lang="el">Ελληνικά</span></li>
         <li><a lang="en" href="./" aria-current="true">English</a></li>
-        <li><a lang="es" aria-disabled="true">español</a></li>
-        <li><a lang="et" aria-disabled="true">eesti</a></li>
-        <li><a lang="fi" aria-disabled="true">suomi</a></li>
-        <li><a lang="fr" aria-disabled="true">français</a></li>
-        <li><a lang="ga" aria-disabled="true">Gaeilge</a></li>
-        <li><a lang="hr" aria-disabled="true">hrvatski</a></li>
-        <li><a lang="hu" aria-disabled="true">magyar</a></li>
-        <li><a lang="it" aria-disabled="true">italiano</a></li>
-        <li><a lang="lt" aria-disabled="true">lietuvių</a></li>
-        <li><a lang="lv" aria-disabled="true">latviešu</a></li>
-        <li><a lang="mt" aria-disabled="true">Malti</a></li>
-        <li><a lang="nl" aria-disabled="true">Nederlands</a></li>
-        <li><a lang="pl" aria-disabled="true">polski</a></li>
-        <li><a lang="pt" aria-disabled="true">português</a></li>
-        <li><a lang="ro" aria-disabled="true">română</a></li>
-        <li><a lang="sk" aria-disabled="true">slovenčina</a></li>
-        <li><a lang="sl" aria-disabled="true">slovenščina</a></li>
-        <li><a lang="sv" aria-disabled="true">svenska</a></li>
+        <li><span class="lingua__spenta" lang="es">español</span></li>
+        <li><span class="lingua__spenta" lang="et">eesti</span></li>
+        <li><span class="lingua__spenta" lang="fi">suomi</span></li>
+        <li><span class="lingua__spenta" lang="fr">français</span></li>
+        <li><span class="lingua__spenta" lang="ga">Gaeilge</span></li>
+        <li><span class="lingua__spenta" lang="hr">hrvatski</span></li>
+        <li><span class="lingua__spenta" lang="hu">magyar</span></li>
+        <li><span class="lingua__spenta" lang="it">italiano</span></li>
+        <li><span class="lingua__spenta" lang="lt">lietuvių</span></li>
+        <li><span class="lingua__spenta" lang="lv">latviešu</span></li>
+        <li><span class="lingua__spenta" lang="mt">Malti</span></li>
+        <li><span class="lingua__spenta" lang="nl">Nederlands</span></li>
+        <li><span class="lingua__spenta" lang="pl">polski</span></li>
+        <li><span class="lingua__spenta" lang="pt">português</span></li>
+        <li><span class="lingua__spenta" lang="ro">română</span></li>
+        <li><span class="lingua__spenta" lang="sk">slovenčina</span></li>
+        <li><span class="lingua__spenta" lang="sl">slovenščina</span></li>
+        <li><span class="lingua__spenta" lang="sv">svenska</span></li>
+        <li class="lingua__nota">Greyed-out languages are not published yet.</li>
       </ul>
     </div>
   </div>
@@ -127,7 +128,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
       <div class="stato">
         <span class="t-viola">◆</span> <span class="t-forte">lumo-max</span>
         <span class="stato__sep">│</span>
-        <button class="modo" type="button" data-modo aria-label="mode ask, press to switch"><span class="t-debole stato__lungo">mode </span><span class="modo__nome">ask</span><span class="t-debole stato__lungo"> (⇧⇥)</span></button>
+        <button class="modo" type="button" data-modo disabled aria-label="mode ask, press to switch"><span class="t-debole stato__lungo">mode </span><span class="modo__nome">ask</span><span class="t-debole stato__lungo"> (⇧⇥)</span></button>
         <span class="stato__sep">│</span>
         <span><span class="t-violetto">▰</span><span class="t-debole">▱▱▱▱<span class="stato__lungo">▱▱▱▱▱</span></span> 3%<span class="t-debole stato__quota-lunga"> of 256k</span></span>
         <span class="stato__sep stato__sep--quota">│</span>
@@ -256,12 +257,12 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
           </div>
         </div>
         <ol class="chiamate" data-chiamate aria-live="polite">
-          <li class="chiamata" data-strumento="read" data-sola-lettura><span class="chiamata__nome">read README.md</span><span class="chiamata__esito" data-esito></span></li>
-          <li class="chiamata" data-strumento="edit"><span class="chiamata__nome">edit README.md</span><span class="chiamata__esito" data-esito></span></li>
-          <li class="chiamata" data-strumento="shell" data-esegue><span class="chiamata__nome">$ npm test</span><span class="chiamata__esito" data-esito></span></li>
-          <li class="chiamata" data-strumento="shell" data-esegue data-rischio="publishes to a remote repository"><span class="chiamata__nome">$ git push</span><span class="chiamata__esito" data-esito></span></li>
-          <li class="chiamata" data-strumento="read" data-sola-lettura data-rischio="reads a file that may hold secrets"><span class="chiamata__nome">read .env</span><span class="chiamata__esito" data-esito></span></li>
-          <li class="chiamata" data-strumento="edit" data-rischio="changes a file outside the project"><span class="chiamata__nome">edit ../notes.md</span><span class="chiamata__esito" data-esito></span></li>
+          <li class="chiamata" data-strumento="read" data-sola-lettura><span class="chiamata__nome">read README.md</span><span class="chiamata__esito" data-esito data-tipo="allow">● read README.md</span></li>
+          <li class="chiamata" data-strumento="edit"><span class="chiamata__nome">edit README.md</span><span class="chiamata__esito" data-esito data-tipo="ask"><span class="t-domanda">?</span> Allow <span class="t-forte">edit README.md</span> ? [y]es / [n]o</span></li>
+          <li class="chiamata" data-strumento="shell" data-esegue><span class="chiamata__nome">$ npm test</span><span class="chiamata__esito" data-esito data-tipo="ask"><span class="t-domanda">?</span> Allow <span class="t-forte">$ npm test</span> ? [y]es / [n]o</span></li>
+          <li class="chiamata" data-strumento="shell" data-esegue data-rischio="publishes to a remote repository"><span class="chiamata__nome">$ git push</span><span class="chiamata__esito" data-esito data-tipo="ask"><span class="t-domanda">?</span> Allow <span class="t-forte">$ git push</span> <span class="chiamata__perche">(publishes to a remote repository)</span> ? [y]es / [n]o</span></li>
+          <li class="chiamata" data-strumento="read" data-sola-lettura data-rischio="reads a file that may hold secrets"><span class="chiamata__nome">read .env</span><span class="chiamata__esito" data-esito data-tipo="ask"><span class="t-domanda">?</span> Allow <span class="t-forte">read .env</span> <span class="chiamata__perche">(reads a file that may hold secrets)</span> ? [y]es / [n]o</span></li>
+          <li class="chiamata" data-strumento="edit" data-rischio="changes a file outside the project"><span class="chiamata__nome">edit ../notes.md</span><span class="chiamata__esito" data-esito data-tipo="ask"><span class="t-domanda">?</span> Allow <span class="t-forte">edit ../notes.md</span> <span class="chiamata__perche">(changes a file outside the project)</span> ? [y]es / [n]o</span></li>
         </ol>
         <div class="permessi__web">
           <button class="web" type="button" aria-pressed="false" aria-label="Add web content to the session" data-web><span class="t-strumento">● web_search</span></button>
@@ -295,7 +296,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
       </div>
       <div class="viaggio__lato viaggio__lato--la">
         <p class="viaggio__dove"><code>lumo.proton.me</code></p>
-        <p>For each chat request, the CLI encrypts the message content with a new AES-GCM key and encrypts that key for Lumo.</p>
+        <p>For each chat request, the CLI encrypts the message content with a new <span class="intero">AES-GCM</span> key and encrypts that key for Lumo.</p>
         <p>Client tool definitions, including MCP definitions, travel outside the encrypted message body. Keep secrets out of them. Configured hooks and MCP servers can contact other services. <a href="https://github.com/brianidavide/lumo-cli/blob/main/docs/protocollo-lumo.md">Protocol notes (Italian)</a></p>
       </div>
     </div>
@@ -307,7 +308,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
   <div class="tratto__dentro integra">
     <div class="integra__testo">
       <h2 class="tratto__titolo" id="integrationstitle">Claude Code configurations and editor integrations</h2>
-      <p>lumo-cli reads Claude Code formats for hooks, MCP servers, sub-agents, slash commands and plugins. It also loads Agent Skills. Use <code>--claude-plugins</code> to load plugins enabled in Claude Code. The project ran swissknife unchanged in live checks on a Visionary plan, 12–13 December 2026. <a href="https://github.com/brianidavide/lumo-cli/blob/main/docs/ROADMAP.md">Project roadmap</a></p>
+      <p>lumo-cli reads Claude Code formats for hooks, MCP servers, <span class="intero">sub-agents</span>, slash commands and plugins. It also loads Agent Skills. Use <code>--claude-plugins</code> to load plugins enabled in Claude Code. The project ran swissknife unchanged in live checks on a Visionary plan, <span class="intero">12–13 December 2026</span>. <a href="https://github.com/brianidavide/lumo-cli/blob/main/docs/ROADMAP.md">Project roadmap</a></p>
       <p>Programs that use Claude Code’s newline-delimited JSON can start the CLI with these flags.</p>
       <div class="riga-comando"><code class="riga-comando__testo" id="cmd-stream">lumo-cli --input-format stream-json --output-format stream-json</code><button class="copia" type="button" data-copia="cmd-stream" aria-label="Copy"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
       <p><a href="https://github.com/brianidavide/lumo-cli/blob/main/integrations/reasonance/lumo.json">Reasonance configuration recipe</a></p>
@@ -350,13 +351,13 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
         <span class="stato__sep">│</span>
         <span class="t-debole">mode </span>ask
         <span class="stato__sep">│</span>
-        <span class="quota__conto" data-conto-max>max <span data-n>820</span></span><span class="t-debole"> · </span><span class="quota__conto" data-conto-lite>lite <span data-n>748</span></span>
+        <span class="quota__conti"><span class="quota__conto" data-conto-max>max <span data-n>820</span></span><span class="t-debole"> · </span><span class="quota__conto" data-conto-lite>lite <span data-n>748</span></span></span>
         <button class="ripeti" type="button" aria-label="Replay" data-ripeti-quota>↻</button>
       </div>
     </div>
     <div class="quota__testo">
       <p><code>lumo-max</code> is the default. Max and Lite have separate message allowances. <code>lumo-lite</code>, <code>apertus-15</code>, <code>lumo-preview</code> and <code>auto</code> use the Lite allowance. Preview availability can vary. Steps that inspect new images use Lite. Image generation has a separate allowance.</p>
-      <p>Each agent round uses one plan message, including each sub-agent step. A single request can take several rounds. An automatic session title uses one Lite message. Start with <code>lumo-cli --no-title</code> to skip it.</p>
+      <p>Each agent round uses one plan message, including each <span class="intero">sub-agent</span> step. A single request can take several rounds. An automatic session title uses one Lite message. Start with <code>lumo-cli --no-title</code> to skip it.</p>
       <p>The status line shows remaining messages and the share of the context window in use. Enter <code>/limits</code> to check the message balance.</p>
       <p>Long automated sessions can use many messages. The project’s roadmap notes that Lumo treats usage far beyond normal patterns as excessive. Changes to the web service can interrupt the CLI. The CLI has no automatic updater. <a href="https://github.com/brianidavide/lumo-cli/blob/main/docs/ROADMAP.md">Project roadmap</a></p>
       <p class="segnaposto">[testo da Codex: uso con una chiave API, crediti API, lumo-cli 0.7.0]</p>
@@ -368,7 +369,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
 <section class="tratto tratto--superficie" aria-labelledby="benchmarktitle" data-tratto>
   <div class="tratto__dentro banco">
     <h2 class="tratto__titolo" id="benchmarktitle">Model benchmark</h2>
-    <p class="banco__guida">On 12 December 2026 the project scored five tasks with automatic checks from 0 to 1. Each configuration ran the coding task once, with a 20-message limit, and each other task twice. The small sample limits comparisons.</p>
+    <p class="banco__guida">On <span class="intero">12 December 2026</span> the project scored five tasks with automatic checks from 0 to 1. Each configuration ran the coding task once, with a 20-message limit, and each other task twice. The small sample limits comparisons.</p>
     <div class="banco__tabella" tabindex="0" role="region" aria-labelledby="benchmarktitle">
       <table class="tabella-banco" data-banco>
         <thead><tr><th scope="col">Configuration</th><th scope="col">Research</th><th scope="col">Editing</th><th scope="col">Writing</th><th scope="col">Coding</th><th scope="col">Judgment</th><th scope="col">Mean score</th><th scope="col">Total messages</th><th scope="col">Mean time</th></tr></thead>
@@ -392,15 +393,15 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
     <h2 class="tratto__titolo" id="faqtitle">Frequently asked questions</h2>
     <div class="domande__elenco">
       <details class="domanda" name="faq">
-        <summary><span class="t-domanda" aria-hidden="true">?</span> Does lumo-cli cost anything or require API credits?</summary>
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Does lumo-cli cost anything or require API credits?</span></summary>
         <div class="domanda__risposta"><p>The CLI is free and open source. It uses the same quota as the Lumo web app on your plan. You need no API credits.</p></div>
       </details>
       <details class="domanda" name="faq">
-        <summary><span class="t-domanda" aria-hidden="true">?</span> Who handles my Proton password?</summary>
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Who handles my Proton password?</span></summary>
         <div class="domanda__risposta"><p>You sign in with Proton in a browser. Proton handles your password, two-factor authentication and passkeys. The CLI receives session tokens.</p></div>
       </details>
       <details class="domanda" name="faq">
-        <summary><span class="t-domanda" aria-hidden="true">?</span> Where does the CLI keep my sign-in tokens?</summary>
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Where does the CLI keep my <span class="intero">sign-in</span> tokens?</span></summary>
         <div class="domanda__risposta"><p>It uses macOS Keychain or Linux Secret Service when available. On Windows or without a keychain, the tokens go in ~/.config/lumo-cli/session.json by default. With a keychain, that file holds only a marker. Run lumo-cli status to check which store is in use.</p></div>
       </details>
     </div>
@@ -431,6 +432,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
     </ul>
   </div>
 </footer>
+<script src="copia.js" defer></script>
 <script src="sessione.js" defer></script>
 <script src="pagina.js" defer></script>
 </body>

@@ -99,6 +99,11 @@
   --durata-viaggio: 1600ms;          /* scelta: la richiesta attraversa la strada in 1,6 s, abbastanza per vedere che il testo si cifra e le definizioni no */
   --ritardo-vista: 200ms;            /* scelta: una scena parte 0,2 s dopo che è entrata in vista, perché l'occhio arrivi prima del movimento */
 
+  /* ---- Completamento (incarico 11): stati ed errori ---- */
+  --durata-copia: 2500ms;            /* base: tailscale, il tasto di copia torna com'era entro 2,5 s (era scritto nello script) */
+  --larghezza-vista: 100vw;          /* scelta: la larghezza dello schermo, per un elenco che si apre fuori dal suo contenitore e non deve uscire dai margini della pagina (le lingue a 320 px) */
+  --durata-errore: 6000ms;           /* scelta: l'errore di copia resta più della conferma, perché chi lo legge faccia in tempo a copiare a mano il testo che la pagina gli ha selezionato */
+
   /* ---- Catalogo (solo impaginazione del catalogo) ---- */
   --catalogo-campione: 16rem;        /* scelta: larghezza minima di un campione di colore */
   --catalogo-etichetta: 12rem;       /* scelta: colonna dei nomi nella scala del testo */
@@ -106,5 +111,6 @@
   --catalogo-forma-alta: 6rem;       /* scelta */
   --catalogo-stati-alto: 18rem;      /* scelta: posto per l'elenco delle lingue aperto */
   --catalogo-sessione: 56rem;        /* scelta: la sessione del catalogo alla larghezza della pagina vera */
+  --catalogo-elenco: 24rem;          /* scelta: la colonna dell'elenco dei quindici dispositivi nel catalogo */
   --catalogo-scala: 0.34;            /* scelta: riduzione delle anteprime vive */
 }
