@@ -151,3 +151,38 @@ Vedi `movimento.md`.
 
 ## Lacune
 Disco 3D e mission nel primo schermo (WebGL assente); suono; tastiera (Tab, focus visibile); trascinamento e interruttore della gallery; `/anturax`; indietro del browser; uscita del gate al telefono (non c'era); movimento della mission registrato; testo grande; senza JS; tracce di prestazioni.
+
+---
+
+# Seconda visita con WebGL (13/12/2026)
+
+Ruolo design-visual, posto `lumo-webgl`, Chrome MCP. **WebGL verificato** (`webgl2` non nullo, ANGLE SwiftShader). Questa sezione **sostituisce la lettura «disco nero vuoto» della prima visita**: gli oggetti 3D di Spline ora si vedono e sono quattro canvas (1440x813, 505x505 e due ancora 1440x813) [M].
+**⚠ LENTO**: 1,9 fps a 1440x813, **3,3 fps a 1024x576**, 3,8 fps a 390x844 (telefono) [M]. Ho lavorato a 1024x576 (dichiarato: non è la misura della prima visita, 1440x900, e le sezioni cadono a scorrimenti diversi). Il gate è comparso di nuovo perché la pagina è aperta in un contesto nuovo: la mancanza del gate alle ricariche della prima visita era dovuta alla memoria della sessione.
+Le azioni sui comandi sono state fatte con eventi del mouse sintetici da `evaluate_script` (il `click` di Chrome MCP scade a 3 fps); lo scorrimento con `window.scrollTo` (Lenis lo segue).
+
+## Che cosa si è visto che prima non c'era (foto `foto/w*.png`, video `video/w*.mp4`)
+1. **Gate** (`foto/w01`, `w02`). Fondo nero; al centro un **anello a gradiente conico rosa-viola-pesca, fatto di decine di linee concentriche sottili** (disegnato nel canvas), dentro «‹‹‹ DISCOVER ›››» in giallo crema su nero; due blocchetti di console a sinistra e a destra; in basso «TURN UP THE VOLUME, BABY. THE FUTURE WON'T WAIT.»; croci agli angoli del riquadro centrale [V]. Il testo del DOM è un contatore «100 %» e centinaia di lettere sparse che si ricompongono (testo cifrato) [L].
+2. **Hero 3D** (`foto/w03`, `w09`; telefono `w10`). Dopo il clic su DISCOVER: cielo di nuvole rosa e azzurro (fotografia), il titolo **«FUTURE MODE OF DICH» a lettere da 203 px** (carattere «T 012») che scorre in orizzontale **dietro** un **oggetto 3D di Spline: una figura umanoide in pelle arancio-rosata granulosa senza volto, con la testa sostituita da un anello, dentro l'anello un pianeta d'oro con un satellite nero, cristalli neri sparsi sulle spalle, due mani alzate**; sotto, un banco di nuvole 3D (`w10`, telefono); «NEW» e «ERA» in basso ai lati, il pulsante ottagonale «DISCOVER ›››» al centro in basso [V]. **La figura cambia posa con il mouse**: tra `w03` (mouse fermo) e `w09` (mouse mosso da sinistra a destra) le braccia e l'anello cambiano angolo, mentre le coordinate in basso passano da «X.0124 // Y.1367» a «X.0230 // Y.0300» [V, mouse sintetico].
+3. **Collezioni** (`foto/w05`). Fondo pesca; in alto un **soffitto di nuvole 3D rosa che coprono la parte alta dello schermo** e dentro un **disco nero con un ritratto** (donna con occhiali arancio e fiori arancio) nel tondo di 360 px; a sinistra un blocco di «codice» («DARE_TO_DISRUPT», `<META CHARSET=…>`, `<BODY {`, `SERIE#BOLD`, `STYLE-DNA: FUTURE-PLAYFUL`); a destra «.01» a corpo grande e DISCOVER. Il **disco non è vuoto**: è una finestra tonda sull'oggetto/immagine; la prima visita lo vide nero perché senza WebGL [V].
+4. **Mission** (`foto/w06`, `w07`, `w08`). Fondo lilla; **un grande masso nero granuloso (scultura 3D) con anelli rosa sottili che orbitano**, la cui posizione, rotazione e dimensione cambiano da `.001` («SUSTAINABLE», testo «We cracked the code of ancient Egyptian luxury…», masso a destra, grande) a `.003` (masso al centro, anello verticale, miniatura a puntini sul bordo) [V]. È l'«area centrale vuota» della prima visita.
+5. **Past drop** (`foto/w08`, parte destra). Tre dischi con ritratti (immagini), «SIRIUS», coordinate stellari «RIGHT: 06H 45M 08.9173S / LEFT: −16° 42′ 58.017″» [V].
+6. **Menu** (`video/w02`, foglio `video/mw02-menu/foglio.png`). Cliccando «MENU» una **tendina nera scende dall'alto** coprendo la home (il titolo e l'hero restano visibili in trasparenza in basso nel primo fotogramma); dentro: «00. INDEX», «CASE STUDY», «01. ORANITHS», «02. ANTURAX» al centro e due figurini in 3D/immagine ai lati (uno a destra con abito rosso e copricapo, uno a sinistra bianco-oro); la chiusura la riporta alla home [V]. Misure sul video a ~7 fps di disegno: tre tratti di 451-499 ms con metà del cambiamento fra 0 e 251 ms; **non so attribuirli** con certezza a entrata di una voce o alla tendina; tratto iniziale di 3,3 s con 87% dello schermo cambiato (include l'hero che scorre) [M, ⚠ LENTO].
+7. **Telefono** (`foto/w10`, 390x844, 3,8 fps, `mobile,touch`). Il titolo si spezza su tre righe «FUTURE / MODE OF / DICH» a 22-23 px, la figura 3D occupa metà dello schermo, un **banco di nuvole 3D** copre il basso, il pulsante DISCOVER al centro in basso; l'interruttore del suono mostra «OFF» [V]. Il gate non è ricomparso alla ricarica.
+
+## Suono
+Registrazione di 6 s con `chrome.mjs suono --posto=lumo-webgl` sulla home del telefono: **SILENZIO** (-91 dB) [M]. Ripetuta la prova negativa della prima visita (anche lì silenzio): il suono non è confermato.
+
+## Valori misurati (`valori/w-1024x576-hero-webgl.json`)
+- Hero a 1024x576: fondo (DOM) `#ffdfc4`; testo `#070707` 99,9%; carattere **«T 012» 400 a 203 e 101 px** e Nbarchitektstd 7-13 px; la quota di canvas è l'86% dello schermo [M]. I colori del cielo, della figura e del masso sono immagini/3D: non misurati.
+- Transizioni lette dal runtime: 1000 ms `cubic-bezier(0.2, 1, 0.3, 1)` su `color, text-shadow`; 300 ms `ease` su `transform, opacity`; 200 ms `ease` su `transform`; 1000 ms `ease` su `background`; animazione 350 ms `ease-out` (`transform`, `opacity`); continue: `opacity` 1670 ms e 900 ms `linear`; **40 000 ms `linear` su `transform`** (il titolo che scorre in orizzontale: un giro in 40 s) [M].
+
+## Cosa insegna, adesso
+- **Peculiarità confermate dal vivo**: (1) **il titolo che scorre dietro l'oggetto 3D**, così che l'oggetto sta «in» una frase e non sopra; (2) **l'oggetto che segue il puntatore e le coordinate X/Y in basso che lo dicono** (l'effetto è dichiarato come dato); (3) **un oggetto 3D diverso per sezione**, con finestre tonde sullo schermo; (4) **il masso che si trasforma con lo scorrimento**; (5) **la tendina con figurini** al posto di un elenco di voci.
+- **Da non prendere**: il gate che nasconde la pagina dietro un anello; il titolo gigante che non si legge intero; il testo cifrato letto lettera per lettera dall'albero di accessibilità; nessun ripiego se Spline non parte.
+- **Per LUMO**: l'idea che **una sola cornice nera con etichetta e coordinate** orienta una pagina a oggetti 3D; l'oggetto per sezione è meno utile a chi deve installare un programma da terminale.
+
+## Esperienza e sensazioni (seconda visita)
+Primi cinque secondi: un anello colorato su nero, poi un cielo rosa con una figura enorme e un titolo che le passa dietro: **sognante, ostentato, scultoreo**. A 3 fps il movimento è inservibile come sensazione.
+
+## Lacune rimaste
+- Fluidità vera, risposta del disco di collezioni al puntatore, `/oraniths` e `/anturax` con WebGL, la sezione Gallery con la fila di figure, il piede, la 404 (non rifatti); suono; tocco vero; movimento ridotto.

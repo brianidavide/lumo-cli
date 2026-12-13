@@ -1,45 +1,283 @@
 {
-  "id": "07-aether-1",
-  "nome": "Aether 1",
-  "url": "https://www.aether1.ai/",
-  "categoria": "5 Best Use of Animation or Motion Graphics",
-  "anno": 2026,
-  "premio": "Webby Winner",
-  "visita": "2026-12-13, Chrome MCP, posto lumo-visita-2; senza WebGL: scena 3D non osservata",
-  "osservazioni": [
-    {"caratteristica": "scena 3D", "ambito": "computer e telefono", "stato": "non_osservato",
-     "motivo": "il Chrome del posto non ha WebGL (webgl e webgl2 null); il sito resta sulla schermata di riserva"},
-    {"caratteristica": "animazione legata allo scorrimento", "ambito": "computer", "stato": "non_osservato",
-     "motivo": "Lenis fermo (lenis-stopped) senza WebGL; scrollTo cambia scrollY ma non lo schermo"},
-    {"caratteristica": "suono", "ambito": "computer", "stato": "non_osservato", "motivo": "l'audio non parte senza la scena; registrazione non fatta"},
-    {"caratteristica": "apertura del pannello di menu", "ambito": "computer 1440x900, clic", "stato": "non_osservato",
-     "motivo": "il pulsante esiste ma Chrome MCP riferisce che non diventa interattivo; il modulo menu fallisce all'avvio"},
-    {"caratteristica": "schermata di riserva senza WebGL", "ambito": "computer 1440x900", "stato": "presente",
-     "valore": {"cerchi": 6, "diametro_px": 500, "punti_blu": 3, "fine": false, "testo_errore": false},
-     "descrizione": "cerchi concentrici e pillola Ask Aether; resta indefinitamente e non dice che manca il WebGL",
-     "evidenze": ["foto/001-desktop-arrivo-dopo-5s.png", "foto/002-desktop-arrivo-dopo-25s.png", "video/01-arrivo-desktop.mp4"]},
-    {"caratteristica": "schermata di riserva senza WebGL", "ambito": "telefono 390x844", "stato": "presente",
-     "valore": {"cerchi": 4, "diametro_px": 340, "punti_blu": 3, "fine": false, "testo_errore": false},
-     "descrizione": "stessa schermata con quattro cerchi", "evidenze": ["foto/008-telefono-arrivo.png"]},
-    {"caratteristica": "animazione continua di attesa", "ambito": "computer, a riposo", "stato": "presente",
-     "valore": {"pulsazione_cerchi_ms": 2500, "respiro_ms": 2000, "frecce_ms": 2000, "frecce_curva": "linear", "grana_ms": 300, "grana_curva": "steps(5)"},
-     "descrizione": "animazioni lette dal runtime (elemento della scala e opacità non identificato), sotto la soglia di movimento-visibile", "evidenze": ["valori/desktop-schermata-di-caricamento.json"]},
-    {"caratteristica": "etichetta del cursore dopo il clic", "ambito": "computer, clic su Ask Aether", "stato": "presente",
-     "valore": {"durata_visibile_ms": 966, "meta_ms": 532, "nove_decimi_ms": 884}, "non_misurati": ["curva"],
-     "descrizione": "compare l'etichetta click to enable sound; la finestra modale non si apre", "evidenze": ["foto/004-desktop-ask-aether.png", "video/02-ask-aether-desktop.mp4", "video/m-02-ask/misure.json"]},
-    {"caratteristica": "transizione di colore del testo", "ambito": "computer, schermata di riserva", "stato": "presente",
-     "valore": {"durata_ms": 800, "curva": "cubic-bezier(0.24,0.34,0,1)"}, "descrizione": "letta dal runtime", "evidenze": ["valori/desktop-schermata-di-caricamento.json"]},
-    {"caratteristica": "animazione di arrivo", "ambito": "computer, caricamento", "stato": "assente",
-     "descrizione": "nessun cambiamento sopra la soglia in 9,8 s nello stato di riserva", "evidenze": ["video/m01-arrivo/misure.json"]},
-    {"caratteristica": "ripiego quando manca una tecnologia", "ambito": "computer, senza WebGL", "stato": "assente",
-     "descrizione": "nessun testo leggibile né comandi funzionanti; il testo c'è nel DOM ma è coperto", "evidenze": ["foto/006-desktop-specs-DIAGNOSTICA-loader-nascosto.png", "valori/testo-specs-dom.txt"]},
-    {"caratteristica": "sovrapposizione di comandi", "ambito": "pagina specs, computer", "stato": "presente",
-     "valore": {"elementi": 2}, "descrizione": "l'etichetta [ XXX ] si sovrappone alla pillola Preorder in basso a destra", "evidenze": ["foto/005-desktop-specs.png"]},
-    {"caratteristica": "lingue", "ambito": "intero sito", "stato": "assente",
-     "descrizione": "lang vuoto, nessun hreflang, nessun selettore nel DOM; la parte visibile non è stata vista", "evidenze": ["valori/sorgente-u12.txt", "valori/testo-specs-dom.txt"]},
-    {"caratteristica": "dati per l'anteprima del link", "ambito": "sorgente della home", "stato": "presente",
-     "valore": {"og_title": true, "og_description": true, "og_image": true, "twitter_card": "summary_large_image", "canonical": false, "json_ld": false, "hreflang": false, "sitemap_xml": true, "llms_txt": false},
-     "descrizione": "letto con curl il 13/12/2026; il sitemap risponde come application/rss+xml", "evidenze": ["valori/sorgente-u12.txt"]},
-    {"caratteristica": "movimento ridotto", "ambito": "computer", "stato": "non_osservato", "motivo": "non emulato; il sito non mostra la parte principale"}
-  ]
+ "id": "07-aether-1",
+ "nome": "Aether 1",
+ "url": "https://www.aether1.ai/",
+ "categoria": "5 Best Use of Animation or Motion Graphics",
+ "anno": 2026,
+ "premio": "Webby Winner",
+ "visita": "2026-12-13; prima visita senza WebGL (posto lumo-visita-2) e seconda visita con WebGL SwiftShader (posto lumo-webgl, Chrome MCP), computer 1440x813 e 800x450, telefono 390x844",
+ "osservazioni": [
+  {
+   "caratteristica": "schermata di riserva senza WebGL",
+   "ambito": "computer 1440x900",
+   "stato": "presente",
+   "valore": {
+    "cerchi": 6,
+    "diametro_px": 500,
+    "punti_blu": 3,
+    "fine": false,
+    "testo_errore": false
+   },
+   "descrizione": "cerchi concentrici e pillola Ask Aether; resta indefinitamente e non dice che manca il WebGL (prima visita; con WebGL è il caricatore, che finisce)",
+   "evidenze": [
+    "foto/001-desktop-arrivo-dopo-5s.png",
+    "foto/002-desktop-arrivo-dopo-25s.png",
+    "video/01-arrivo-desktop.mp4"
+   ]
+  },
+  {
+   "caratteristica": "schermata di riserva senza WebGL",
+   "ambito": "telefono 390x844",
+   "stato": "presente",
+   "valore": {
+    "cerchi": 4,
+    "diametro_px": 340,
+    "punti_blu": 3,
+    "fine": false,
+    "testo_errore": false
+   },
+   "descrizione": "stessa schermata con quattro cerchi (prima visita; con WebGL è il caricatore, che finisce)",
+   "evidenze": [
+    "foto/008-telefono-arrivo.png"
+   ]
+  },
+  {
+   "caratteristica": "animazione continua di attesa",
+   "ambito": "computer, a riposo",
+   "stato": "presente",
+   "valore": {
+    "pulsazione_cerchi_ms": 2500,
+    "respiro_ms": 2000,
+    "frecce_ms": 2000,
+    "frecce_curva": "linear",
+    "grana_ms": 300,
+    "grana_curva": "steps(5)"
+   },
+   "descrizione": "animazioni lette dal runtime (elemento della scala e opacità non identificato), sotto la soglia di movimento-visibile",
+   "evidenze": [
+    "valori/desktop-schermata-di-caricamento.json"
+   ]
+  },
+  {
+   "caratteristica": "etichetta del cursore dopo il clic",
+   "ambito": "computer, clic su Ask Aether",
+   "stato": "presente",
+   "valore": {
+    "durata_visibile_ms": 966,
+    "meta_ms": 532,
+    "nove_decimi_ms": 884
+   },
+   "non_misurati": [
+    "curva"
+   ],
+   "descrizione": "compare l'etichetta click to enable sound; la finestra modale non si apre",
+   "evidenze": [
+    "foto/004-desktop-ask-aether.png",
+    "video/02-ask-aether-desktop.mp4",
+    "video/m-02-ask/misure.json"
+   ]
+  },
+  {
+   "caratteristica": "transizione di colore del testo",
+   "ambito": "computer, schermata di riserva",
+   "stato": "presente",
+   "valore": {
+    "durata_ms": 800,
+    "curva": "cubic-bezier(0.24,0.34,0,1)"
+   },
+   "descrizione": "letta dal runtime",
+   "evidenze": [
+    "valori/desktop-schermata-di-caricamento.json"
+   ]
+  },
+  {
+   "caratteristica": "animazione di arrivo",
+   "ambito": "computer, caricamento",
+   "stato": "assente",
+   "descrizione": "nessun cambiamento sopra la soglia in 9,8 s nello stato di riserva",
+   "evidenze": [
+    "video/m01-arrivo/misure.json"
+   ]
+  },
+  {
+   "caratteristica": "ripiego quando manca una tecnologia",
+   "ambito": "computer, senza WebGL",
+   "stato": "assente",
+   "descrizione": "nessun testo leggibile né comandi funzionanti; il testo c'è nel DOM ma è coperto (da confermare: senza WebGL non si apre; con WebGL non si è ritestato un ripiego)",
+   "evidenze": [
+    "foto/006-desktop-specs-DIAGNOSTICA-loader-nascosto.png",
+    "valori/testo-specs-dom.txt"
+   ]
+  },
+  {
+   "caratteristica": "lingue",
+   "ambito": "intero sito",
+   "stato": "assente",
+   "descrizione": "lang vuoto, nessun hreflang, nessun selettore nel DOM; la parte visibile non è stata vista",
+   "evidenze": [
+    "valori/sorgente-u12.txt",
+    "valori/testo-specs-dom.txt"
+   ]
+  },
+  {
+   "caratteristica": "dati per l'anteprima del link",
+   "ambito": "sorgente della home",
+   "stato": "presente",
+   "valore": {
+    "og_title": true,
+    "og_description": true,
+    "og_image": true,
+    "twitter_card": "summary_large_image",
+    "canonical": false,
+    "json_ld": false,
+    "hreflang": false,
+    "sitemap_xml": true,
+    "llms_txt": false
+   },
+   "descrizione": "letto con curl il 13/12/2026; il sitemap risponde come application/rss+xml",
+   "evidenze": [
+    "valori/sorgente-u12.txt"
+   ]
+  },
+  {
+   "caratteristica": "scena 3D reale",
+   "ambito": "computer 1440x813 e 800x450, WebGL SwiftShader",
+   "stato": "presente",
+   "valore": {
+    "fps_1440": 2.2,
+    "fps_800": 5.1,
+    "fps_telefono": 3.1,
+    "corpo_auricolari_riconosciuto": false,
+    "modello": "scene-258.glb"
+   },
+   "non_misurati": [
+    "camera",
+    "luci",
+    "materiali",
+    "shader"
+   ],
+   "descrizione": "la scena si carica (console «Assets loaded») e si vedono tracce luminose, archi e linee di richiamo; il corpo degli auricolari non si riconosce nei fotogrammi. ⚠ LENTO: sotto i 10 fps",
+   "evidenze": [
+    "foto/w05-desktop-scroll-1-pagedown.png",
+    "foto/w09-800-scroll-sez3.png",
+    "foto/w10-800-scroll-sez4.png"
+   ]
+  },
+  {
+   "caratteristica": "animazione legata allo scorrimento",
+   "ambito": "computer, PageDown e rotella sintetica",
+   "stato": "presente",
+   "valore": {
+    "sezioni_viste": 4,
+    "passo_sezioni_altezze_schermo": 1.25,
+    "rimbalzo_dopo_sezione": 4,
+    "pagedown_px": "760-960"
+   },
+   "non_misurati": [
+    "durata del passaggio",
+    "curva",
+    "sezione 5 non raggiunta"
+   ],
+   "descrizione": "i titoli e le scene cambiano con lo scorrimento (4 delle 5 sezioni viste); oltre la quarta la rotella sintetica torna a 2250 px",
+   "evidenze": [
+    "foto/w05-desktop-scroll-1-pagedown.png",
+    "foto/w09-800-scroll-sez3.png",
+    "foto/w10-800-scroll-sez4.png",
+    "video/w01-scroll-sezione-2-3.mp4"
+   ]
+  },
+  {
+   "caratteristica": "suono",
+   "ambito": "computer, clic sul comando audio",
+   "stato": "non_osservato",
+   "motivo": "il comando passa da Play audio a Mute audio ma la registrazione di 8 s con chrome.mjs suono è in silenzio; da far provare al proprietario"
+  },
+  {
+   "caratteristica": "pannello di menu a vetro",
+   "ambito": "computer 800x450, clic",
+   "stato": "presente",
+   "valore": {
+    "voci": 6,
+    "apertura_visibile_ms": 721,
+    "apertura_meta_ms": 269,
+    "chiusura_visibile_ms": 376,
+    "chiusura_meta_ms": 169,
+    "pulsante_preorder": true
+   },
+   "non_misurati": [
+    "curva",
+    "durata CSS"
+   ],
+   "descrizione": "la pillola MENU diventa un pannello traslucido sfocato; le voci entrano sfocate e sfalsate; la chiusura è più breve. ⚠ LENTO (5 fps)",
+   "evidenze": [
+    "foto/w12-800-menu-aperto.png",
+    "video/w02-menu-apre-chiude-800x450.mp4",
+    "video/mw02-menu-zona/tratto-4.jpg",
+    "video/mw02-menu-zona/tratto-5.jpg"
+   ]
+  },
+  {
+   "caratteristica": "voce di menu verso una sezione",
+   "ambito": "computer 800x450, clic su Power",
+   "stato": "assente",
+   "descrizione": "il clic chiude il menu ma lo scorrimento non raggiunge la sezione (collegamenti #) entro 12 s",
+   "evidenze": [
+    "foto/w13-800-dopo-clic-power.png"
+   ]
+  },
+  {
+   "caratteristica": "campo per fare domande (Ask Aether)",
+   "ambito": "computer 800x450, clic",
+   "stato": "presente",
+   "valore": {
+    "chiusura_visibile_ms": 239,
+    "chiusura_salto_percento": 98,
+    "chiude_con_escape": true
+   },
+   "non_misurati": [
+    "apertura",
+    "curva"
+   ],
+   "descrizione": "la pillola si apre in un riquadro con campo e suggerimento che cambia; nulla è stato inviato",
+   "evidenze": [
+    "foto/w16-800-ask-aether-aperto.png",
+    "video/w03-ask-chiude-riapre-800x450.mp4",
+    "video/mw03-ask/tratto-1.jpg"
+   ]
+  },
+  {
+   "caratteristica": "pagina specifiche leggibile",
+   "ambito": "computer 1440x813, /specs",
+   "stato": "presente",
+   "valore": {
+    "prezzo": "£399",
+    "altezza_documento_px": 5467,
+    "sovrapposizioni": 0
+   },
+   "descrizione": "titolo, tre righe di testo e Preorder: nessuna sovrapposizione (quella della prima visita era dello stato di riserva)",
+   "evidenze": [
+    "foto/w19-specs-desktop.png"
+   ]
+  },
+  {
+   "caratteristica": "telefono con WebGL",
+   "ambito": "telefono 390x844 mobile,touch",
+   "stato": "presente",
+   "valore": {
+    "fps": 3.1,
+    "altezza_documento_px": 9284
+   },
+   "descrizione": "barra superiore a pillola piena, titolo centrato in alto, forma d'onda e frase in basso",
+   "evidenze": [
+    "foto/w17-telefono-arrivo.png",
+    "valori/w-telefono-390x844-arrivo.json"
+   ]
+  },
+  {
+   "caratteristica": "movimento ridotto",
+   "ambito": "computer",
+   "stato": "non_osservato",
+   "motivo": "non emulato in questa seconda visita"
+  }
+ ]
 }

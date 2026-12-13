@@ -157,3 +157,80 @@ in inglese tra parentesi quadre [ XXX ]. A chi non è il pubblico (chi vuole sap
 ## 17. Scheda di giudizio (limitata)
 Problemi: bloccante (per questa visita) il sito non si usa senza WebGL e non lo dice; importante: etichette sovrapposte in basso a destra su /specs; importante: menu non raggiungibile.
 A. A1 non valutabile; A3 non si capisce cos'è né per chi né cosa fare; A4 riconoscibile per i cerchi e le parentesi quadre; A5 prodotto non visto. B (stima sulla schermata di riserva): B1 sì; B2 sì; B9 attraente, B11 ruolo non chiaro; B14 curato nei dettagli; B15 ha un concetto. C: C1 no; C2 no; C3 no. D: D1 niente di visibile si muove nei primi cinque secondi; D4 non valutabile; D5 misure in `movimento.md`; D8 non valutabile; D9 clic senza effetto.
+
+---
+
+# Seconda visita con WebGL (13/12/2026)
+
+Ruolo design-visual, posto `lumo-webgl`, Chrome MCP (Chrome/158, `navigator.webdriver` false). **WebGL verificato per primo**: `webgl2` e `webgl` non nulli, renderer
+«ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)), SwiftShader driver)» [M]. Il sito ora si carica davvero (`html.is-loaded.is-ready.lenis`, console «[WebGL] Assets loaded»,
+`scene-258.glb` e sette mp3 scaricati da `aether1.itsoffbrand.io`) [M, L]. **Questa sezione corregge la prima visita**: lo «schermo di riserva senza fine» era un effetto della mancanza di WebGL, non del sito
+con WebGL; il sito, con WebGL, ha un caricamento che finisce, un menu, un comando «Ask Aether» che si apre e le specifiche leggibili.
+
+## ⚠ LENTO (limite della prova, non ritmo del sito)
+Fotogrammi al secondo misurati con `requestAnimationFrame` per 4 s: **2,2 fps a 1440x813**, 5,1 fps a 800x450, 3,1 fps a 390x844 (telefono) [M]. Sono tutti sotto i 10 fps: la scena si muove appena, e lo
+scorrimento morbido (Lenis) avanza di decine di pixel ogni 10 s. Per questo ho esplorato le sezioni a **800x450** (dichiarato: impaginazione da tablet largo, non quella a 1440), tenendo 1440x813 per
+l'arrivo, il menu, le specifiche e la misura dei valori. Ciò che si vede lento qui non è il ritmo del sito sulla macchina di un utente; tempi e durate dei video sono anche della macchina.
+
+## Che cosa si è visto (foto in `foto/w*.png`, video in `video/w*.mp4`)
+1. **Caricamento** (`foto/w01`, `w02`). Dopo il primo secondo compare l'interfaccia fissa (logo «AETHER : 1» in alto a sinistra, comando «Sound» con una linea, pillola «MENU» larga con sei puntini,
+   «Ask Aether» in basso al centro, «[ DISCOVER SPEC ]» in basso a destra) sul fondo blu notte con la grana; i cerchi concentrici della prima visita sono il **caricatore**, e spariscono con il caricamento
+   [V]. A caricamento finito il titolo «Sound Without Boundaries» (Manrope, circa 56 px a 1440) sta a sinistra, la frase «Elevate your senses through timeless resonance» a destra, in basso a sinistra due frecce
+   «scorri» che si accendono a turno, a destra del titolo una piccola forma d'onda verticale (barre sottili animate) [V, `foto/w03`].
+2. **Scena 3D**: il sito dichiara un solo modello (`scene-258.glb`, Draco) e shader. Nei fotogrammi che ho ottenuto **non si riconosce il corpo degli auricolari**: si vedono la traccia luminosa blu di un arco con un punto
+   brillante in testa (sezione «Unrivalled audio quality», `foto/w05`, `w06`), un grande arco blu con linee di richiamo e punti a mano libera nella sezione «Crafted» (`foto/w09`), tre cerchi grigi con etichette in
+   monospazio nella sezione «Intuitive Controls» (`foto/w10`, `w11`). Può essere il modello scuro su fondo scuro, o non ancora disegnato a 2-5 fps: **non lo so, lo dichiaro non osservato** [V].
+3. **Scorrimento a sezioni** (`foto/w05`-`w11`). Cinque titoli come cinque sezioni (Sound Without Boundaries, Unrivalled audio quality, Crafted for pure clarity., Intuitive Controls, Sub Alphatonic Power Core), il
+   testo che cambia è pilotato dallo scorrimento: ogni sezione sta a 1,25 altezze di schermo dalla precedente (1015 px a 813 di altezza, 1688 e 2250 px a 450) [M: `scrollY` dopo PageDown e rotella sintetica]. **Un solo
+   PageDown muove di circa 760-960 px, non di una sezione**; la rotella sintetica oltre la sezione «Intuitive Controls» **torna a 2250** (rimbalzo, osservato tre volte): la sezione «Power» non è stata raggiunta [M, limite]. Altezza
+   documento: 8943 px a 1440x813, 4950 a 800x450, 9284 a 390x844 [M].
+4. **Menu** (`foto/w12`, `video/w02`). Il clic sulla pillola «MENU» apre un **pannello di vetro** (sfondo traslucido sfocato) che nasce dalla pillola: titolo «MENU», filo sottile, sei voci a corpo grande
+   (Home in bianco pieno e le altre sempre grigie: Sound, Craft, Controls, Power, Specs), un pulsante «Preorder» a tutta larghezza in basso. Le voci entrano sfalsate con una sfocatura che si toglie; chiudendo, le voci
+   si sfocano e il pannello si richiude nella pillola (`video/mw02-menu-zona/tratto-4.jpg` apertura, `tratto-5.jpg` chiusura) [V]. Il clic su «Power» ha chiuso il menu **senza** scorrere alla sezione (collegamenti `#`; la sezione non si è raggiunta) [M].
+5. **«Ask Aether»** (`foto/w16`, `video/w03`). La pillola si apre verso l'alto in un campo di testo con un suggerimento che cambia («Is the sound quality comparable to top ear buds on the market?»), «Press Enter to send», e la pillola
+   mostra «How can I guide you?»; la classe `has-ai-open` va sull'html. **Escape chiude** (classe rimossa) [V+M]. Non ho scritto né inviato niente (servizio esterno).
+6. **Specifiche** (`foto/w19`, 1440x813). La pagina `/specs` è **leggibile**: titolo «Aether:1, Specificity», una colonna a destra con «Timeless design. Pristine sound. Perfect harmony between craftsmanship and materials»,
+   «Launching Early 2026», «£399» a corpo grande, in basso a destra «Preorder» come pillola vuota. **Nessuna sovrapposizione** con `[ ... ]` (difetto della prima visita, scomparso: era dello stato di riserva) [V].
+7. **Telefono** (`foto/w17`, 390x844, `mobile,touch`). La barra superiore diventa una pillola a tutta larghezza (logo e sei puntini, niente «Sound» visibile), il titolo si centra in alto a 22-24 px, la forma d'onda e la frase
+   in basso, «Ask Aether» a sinistra, `[ DISCOVER SPECS ]` a destra [V]. Altezza documento 9284.
+8. **Suono**. Il comando in alto (`button` «Play audio» prima del clic, «Mute audio» dopo) cambia stato; **la registrazione di 8 s con `chrome.mjs suono --posto=lumo-webgl` dà SILENZIO**, come dopo il clic su
+   «Ask Aether»: non ho potuto ascoltare nessun suono (può essere la macchina lenta o l'uscita virtuale: da far provare al proprietario) [M].
+
+## Come guida la persona (con WebGL)
+- Tre comandi fissi sempre presenti: menu, Ask Aether, Specs; il suono è un comando discreto in alto («Sound ———»).
+- Dove sono: i titoli cambiano, un puntino azzurro a sinistra di `[ DISCOVER SPECS ]` pulsa; non c'è un contatore. Quanto manca: due frecce in basso a sinistra (la seconda più chiara) [V].
+- Corto subito (una frase sotto il titolo), lungo a richiesta (Specs, Ask Aether).
+- Il caricatore **finisce**; dopo il caricamento il sito non mostra il motivo del ritardo e non ha un testo per chi non ha WebGL (resta quello della prima visita).
+
+## Valori misurati (`valori/w-*.json`)
+- 800x450 sezione «Controls»: fondo `#050d15` 94%, pannelli `#ffffff14` 5%, pillola `#0a1a29` 1%; testo `#ffffff`; Manrope 400/500, grandezze 44/34/11/10/8 px; pillola `#0a1a29`, raggio 48,5, altezza 34 [M].
+- Movimento letto dal runtime: transizioni 450 ms `cubic-bezier(0.23, 1, 0.32, 1)` (colore, sfondo), 550 ms stessa curva (opacità), 800 ms `ease` (posizione dello sfondo), 300 ms `ease-in-out` (opacità, raggio dei puntini), 800 ms `cubic-bezier(0.24, 0.34, 0, 1)` (colore) e continue da 2000/2500/300 ms [M].
+- Azeret Mono è caricato per le etichette tra parentesi; `valori.js` le legge come «Arial» a 6 px, che non è ciò che si vede (limite dello strumento).
+
+## Cosa insegna, adesso
+- **Peculiarità confermate dal vivo**: (1) un **menu a pannello di vetro** che esce dalla pillola e le cui voci entrano sfocate in sequenza; (2) un **campo per fare domande** che nasce dal comando in basso e al suo posto lascia la scena visibile
+  dietro; (3) **etichette in monospazio tra parentesi quadre** come voce dei dati tecnici, con linee di richiamo che partono da punti della scena; (4) un titolo per sezione, centrato in uno schermo che non scorre in modo
+  continuo ma per tappe di 1,25 schermi.
+- **Da non prendere**: la dipendenza dalla scena senza testo per chi non ha WebGL (confermata: senza, il sito non si apre); lo scorrimento che torna indietro (rimbalzo dopo la quarta sezione) quando si insiste con la rotella.
+- **Per LUMO** (T3, mostrare un prodotto nel tempo): un'unica scena che cambia con le sezioni con il testo in primo piano è un modo di raccontare un prodotto; per un agente da terminale il corrispettivo sarebbe
+  una scena di terminale che cambia, non un oggetto.
+
+## Esperienza e sensazioni (seconda visita)
+Primi cinque secondi: buio, il titolo grande a sinistra, il resto in tono basso; tre aggettivi: **sospeso, composto, vuoto** (l'oggetto non si vede, resta lo strumento). A velocità 2-5 fps la sensazione di scorrimento è
+inservibile: va guardata sulla macchina del proprietario.
+
+## Copertura delle 21 dimensioni, aggiornamenti
+| Dimensione | Dopo la seconda visita | Prova |
+|---|---|---|
+| impaginazione | titolo a sinistra, frase a destra, comandi ai quattro angoli; telefono: titolo centrato | `foto/w02`, `w17` |
+| navigazione | menu a pannello con 6 voci e Preorder; la voce Power non porta alla sezione | `foto/w12`, `w13` |
+| avanzamento | frecce in basso, puntino che pulsa; sezioni a 1,25 schermi | `foto/w05`-`w11` |
+| movimento | scena che cambia con lo scorrimento, menu sfocato in sequenza, Ask che si apre; 2-5 fps | `movimento.md` |
+| interazione | Escape chiude Ask; il menu si apre con il clic; la rotella oltre la sezione 4 rimbalza | `foto/w16` |
+| suono | comando Play/Mute che cambia stato, registrazione in silenzio | `audio/w03` |
+| prestazioni | 2,2 fps a 1440, 5,1 a 800, 3,1 al telefono: ⚠ LENTO | misura rAF |
+| accessibilita | senza WebGL ancora nessun ripiego (prima visita); il pulsante audio ha l'etichetta che cambia | snapshot |
+
+## Lacune rimaste
+- Il corpo 3D degli auricolari non si riconosce nei fotogrammi; la sezione «Sub Alphatonic Power Core» non è raggiunta; i passaggi fra sezioni sono documentati da foto, non da una sequenza fluida (⚠ LENTO).
+- Suono non confermato (silenzio). Movimento ridotto e uscita con la tastiera del menu non provati.

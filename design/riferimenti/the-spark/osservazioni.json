@@ -1,43 +1,293 @@
 {
-  "id": "08-the-spark",
-  "nome": "The Spark",
-  "url": "https://spark.thedigitalpanda.com/",
-  "categoria": "5 Best Use of Animation or Motion Graphics",
-  "anno": 2026,
-  "premio": "People's Voice",
-  "visita": "2026-12-13, Chrome MCP, posto lumo-visita-2; senza WebGL: racconto a scorrimento non osservato",
-  "osservazioni": [
-    {"caratteristica": "racconto a scorrimento", "ambito": "computer 1440x900", "stato": "non_osservato",
-     "motivo": "senza WebGL il racconto non avanza con tasti né con rotellina sintetica; Chrome MCP non ha una rotellina vera"},
-    {"caratteristica": "suono", "ambito": "computer", "stato": "non_osservato", "motivo": "interruttore ON/OFF presente; suono non registrato"},
-    {"caratteristica": "movimento ridotto", "ambito": "computer", "stato": "non_osservato", "motivo": "non emulato"},
-    {"caratteristica": "ingresso con avvertenza dei requisiti", "ambito": "computer, arrivo", "stato": "presente",
-     "valore": {"righe": 3, "dice_dispositivo": true, "dice_cuffie": true}, "descrizione": "tre righe su fondo bianco prima del gesto di avvio",
-     "evidenze": ["foto/001-desktop-arrivo-dopo-5s.png"]},
-    {"caratteristica": "composizione del testo carattere per carattere", "ambito": "computer, arrivo", "stato": "presente",
-     "valore": {"durata_visibile_ms": 3217, "meta_ms": 1608, "nove_decimi_ms": 2885}, "non_misurati": ["curva"],
-     "descrizione": "il testo di ingresso compare di colpo lettera per lettera", "evidenze": ["video/01-arrivo-desktop.mp4", "video/m01-arrivo/misure.json"]},
-    {"caratteristica": "gesto di avvio tieni premuto", "ambito": "computer, gesto sintetico di 4 s", "stato": "presente",
-     "valore": {"pressione_ms": 4000, "durata_visibile_ms": 4241, "meta_ms": 2334, "nove_decimi_ms": 3869, "gesto_sintetico": true}, "non_misurati": ["curva"],
-     "descrizione": "dopo il rilascio compare il capitolo 01; una pressione vera non è provata", "evidenze": ["foto/002-desktop-dopo-tieni-premuto-sintetico.png", "video/02-tieni-premuto-desktop.mp4", "video/m-02-hold/misure.json"]},
-    {"caratteristica": "scorrimento con tastiera", "ambito": "computer, capitolo 01", "stato": "assente",
-     "descrizione": "PageDown e ArrowDown non cambiano lo schermo né scrollY", "evidenze": ["video/03-scorrimento-tastiera-desktop.mp4", "foto/003-desktop-dopo-tasti.png"]},
-    {"caratteristica": "schermo piccolo", "ambito": "telefono 390x844", "stato": "presente",
-     "valore": {"esperienza_disponibile": false, "ripiego_con_contenuto": false}, "descrizione": "messaggio Oh snap: finestra troppo piccola, sposta su schermo più grande",
-     "evidenze": ["foto/005-telefono-arrivo.png", "valori/telefono-intro.json"]},
-    {"caratteristica": "indicatore di avanzamento", "ambito": "computer, capitolo 01", "stato": "presente",
-     "valore": {"capitolo": "01", "righello_con_indicatore": true, "indicatore_ms": 4500, "indicatore_curva": "linear"},
-     "descrizione": "numero di capitolo in alto a sinistra e righello con indicatore", "evidenze": ["foto/003-desktop-dopo-tasti.png", "valori/telefono-intro.json"]},
-    {"caratteristica": "carattere unico", "ambito": "computer", "stato": "presente",
-     "valore": {"famiglia": "VT323", "peso": 400, "grandezze_px": [13, 38], "quota_maiuscolo": 0.7}, "descrizione": "monospazio a pixel per tutto",
-     "evidenze": ["valori/desktop-capitolo-01-hud.json"]},
-    {"caratteristica": "movimento continuo decorativo", "ambito": "computer, a riposo", "stato": "presente",
-     "valore": {"grana_ms": 200, "grana_curva": "ease", "indicatore_ms": 4500}, "descrizione": "grana e righello in movimento continuo", "evidenze": ["valori/desktop-capitolo-01-hud.json"]},
-    {"caratteristica": "lingue", "ambito": "intero sito", "stato": "assente", "descrizione": "lang vuoto, nessun hreflang, nessun selettore visto", "evidenze": ["foto/001-desktop-arrivo-dopo-5s.png", "valori/sorgente-u12.txt"]},
-    {"caratteristica": "dati per l'anteprima del link", "ambito": "sorgente della home", "stato": "presente",
-     "valore": {"og_title": true, "og_description": true, "og_image": true, "twitter_card": "summary_large_image", "canonical": false, "json_ld": false, "hreflang": false, "sitemap_xml": false, "llms_txt": false},
-     "descrizione": "letto con curl il 13/12/2026", "evidenze": ["valori/sorgente-u12.txt"]},
-    {"caratteristica": "dichiarazione di chi c'è dietro", "ambito": "ingresso, computer", "stato": "presente",
-     "valore": {"targa": true, "link_agenzia": true}, "descrizione": "targa PROPERTY OF con nome dell'agenzia e link", "evidenze": ["foto/001-desktop-arrivo-dopo-5s.png"]}
-  ]
+ "id": "08-the-spark",
+ "nome": "The Spark",
+ "url": "https://spark.thedigitalpanda.com/",
+ "categoria": "5 Best Use of Animation or Motion Graphics",
+ "anno": 2026,
+ "premio": "People's Voice",
+ "visita": "2026-12-13; prima visita senza WebGL (lumo-visita-2) e seconda visita con WebGL SwiftShader (lumo-webgl, Chrome MCP), computer 1440x813 e 1024x576",
+ "osservazioni": [
+  {
+   "caratteristica": "movimento ridotto",
+   "ambito": "computer",
+   "stato": "non_osservato",
+   "motivo": "non emulato"
+  },
+  {
+   "caratteristica": "ingresso con avvertenza dei requisiti",
+   "ambito": "computer, arrivo",
+   "stato": "presente",
+   "valore": {
+    "righe": 3,
+    "dice_dispositivo": true,
+    "dice_cuffie": true
+   },
+   "descrizione": "tre righe su fondo bianco prima del gesto di avvio",
+   "evidenze": [
+    "foto/001-desktop-arrivo-dopo-5s.png"
+   ]
+  },
+  {
+   "caratteristica": "composizione del testo carattere per carattere",
+   "ambito": "computer, arrivo",
+   "stato": "presente",
+   "valore": {
+    "durata_visibile_ms": 3217,
+    "meta_ms": 1608,
+    "nove_decimi_ms": 2885
+   },
+   "non_misurati": [
+    "curva"
+   ],
+   "descrizione": "il testo di ingresso compare di colpo lettera per lettera",
+   "evidenze": [
+    "video/01-arrivo-desktop.mp4",
+    "video/m01-arrivo/misure.json"
+   ]
+  },
+  {
+   "caratteristica": "gesto di avvio tieni premuto",
+   "ambito": "computer, gesto sintetico di 4 s",
+   "stato": "presente",
+   "valore": {
+    "pressione_ms": 4000,
+    "durata_visibile_ms": 4241,
+    "meta_ms": 2334,
+    "nove_decimi_ms": 3869,
+    "gesto_sintetico": true
+   },
+   "non_misurati": [
+    "curva"
+   ],
+   "descrizione": "dopo il rilascio compare il capitolo 01; una pressione vera non è provata (seconda visita: la pressione, sintetica, serve a ogni capitolo, con testo diverso)",
+   "evidenze": [
+    "foto/002-desktop-dopo-tieni-premuto-sintetico.png",
+    "video/02-tieni-premuto-desktop.mp4",
+    "video/m-02-hold/misure.json"
+   ]
+  },
+  {
+   "caratteristica": "scorrimento con tastiera",
+   "ambito": "computer, capitolo 01",
+   "stato": "assente",
+   "descrizione": "PageDown e ArrowDown non cambiano lo schermo né scrollY (seconda visita: nemmeno con WebGL il racconto risponde a tastiera o rotellina sintetica; scorre un div interno, non la finestra)",
+   "evidenze": [
+    "video/03-scorrimento-tastiera-desktop.mp4",
+    "foto/003-desktop-dopo-tasti.png"
+   ]
+  },
+  {
+   "caratteristica": "schermo piccolo",
+   "ambito": "telefono 390x844",
+   "stato": "presente",
+   "valore": {
+    "esperienza_disponibile": false,
+    "ripiego_con_contenuto": false
+   },
+   "descrizione": "messaggio Oh snap: finestra troppo piccola, sposta su schermo più grande",
+   "evidenze": [
+    "foto/005-telefono-arrivo.png",
+    "valori/telefono-intro.json"
+   ]
+  },
+  {
+   "caratteristica": "indicatore di avanzamento",
+   "ambito": "computer, capitolo 01",
+   "stato": "presente",
+   "valore": {
+    "capitolo": "01",
+    "righello_con_indicatore": true,
+    "indicatore_ms": 4500,
+    "indicatore_curva": "linear"
+   },
+   "descrizione": "numero di capitolo in alto a sinistra e righello con indicatore",
+   "evidenze": [
+    "foto/003-desktop-dopo-tasti.png",
+    "valori/telefono-intro.json"
+   ]
+  },
+  {
+   "caratteristica": "carattere unico",
+   "ambito": "computer",
+   "stato": "presente",
+   "valore": {
+    "famiglia": "VT323",
+    "peso": 400,
+    "grandezze_px": [
+     13,
+     38
+    ],
+    "quota_maiuscolo": 0.7
+   },
+   "descrizione": "monospazio a pixel per tutto",
+   "evidenze": [
+    "valori/desktop-capitolo-01-hud.json"
+   ]
+  },
+  {
+   "caratteristica": "movimento continuo decorativo",
+   "ambito": "computer, a riposo",
+   "stato": "presente",
+   "valore": {
+    "grana_ms": 200,
+    "grana_curva": "ease",
+    "indicatore_ms": 4500
+   },
+   "descrizione": "grana e righello in movimento continuo",
+   "evidenze": [
+    "valori/desktop-capitolo-01-hud.json"
+   ]
+  },
+  {
+   "caratteristica": "lingue",
+   "ambito": "intero sito",
+   "stato": "assente",
+   "descrizione": "lang vuoto, nessun hreflang, nessun selettore visto",
+   "evidenze": [
+    "foto/001-desktop-arrivo-dopo-5s.png",
+    "valori/sorgente-u12.txt"
+   ]
+  },
+  {
+   "caratteristica": "dati per l'anteprima del link",
+   "ambito": "sorgente della home",
+   "stato": "presente",
+   "valore": {
+    "og_title": true,
+    "og_description": true,
+    "og_image": true,
+    "twitter_card": "summary_large_image",
+    "canonical": false,
+    "json_ld": false,
+    "hreflang": false,
+    "sitemap_xml": false,
+    "llms_txt": false
+   },
+   "descrizione": "letto con curl il 13/12/2026",
+   "evidenze": [
+    "valori/sorgente-u12.txt"
+   ]
+  },
+  {
+   "caratteristica": "dichiarazione di chi c'è dietro",
+   "ambito": "ingresso, computer",
+   "stato": "presente",
+   "valore": {
+    "targa": true,
+    "link_agenzia": true
+   },
+   "descrizione": "targa PROPERTY OF con nome dell'agenzia e link",
+   "evidenze": [
+    "foto/001-desktop-arrivo-dopo-5s.png"
+   ]
+  },
+  {
+   "caratteristica": "racconto a scorrimento",
+   "ambito": "computer 1024x576, WebGL SwiftShader, scrollTop sul contenitore",
+   "stato": "presente",
+   "valore": {
+    "scene": 6,
+    "fps_1024": 3.1,
+    "fps_1440": 2.5,
+    "scorrimento_capitolo_1_px": 2604,
+    "scorrimento_capitolo_6_px": 5058,
+    "contenitore": "div.scroll-container",
+    "html_overflow": "hidden"
+   },
+   "non_misurati": [
+    "rotellina vera",
+    "pressione vera",
+    "scena di lotta",
+    "curve della camera"
+   ],
+   "descrizione": "sei scene dipinte con camera 3D, didascalie, un comando di pressione a fine capitolo; visto fino al finale con «Restart the experience». ⚠ LENTO",
+   "evidenze": [
+    "foto/w04-1024-scroll-1000.png",
+    "foto/w09-1024-capitolo-2.png",
+    "foto/w11-1024-capitolo-3.png",
+    "foto/w14-1024-capitolo-4.png",
+    "foto/w16-1024-capitolo-4-lotta.png",
+    "foto/w21-1024-scena-6.png",
+    "foto/w22-1024-scena-6-fine.png"
+   ]
+  },
+  {
+   "caratteristica": "comando di avanzamento a pressione per ogni capitolo",
+   "ambito": "computer, gesto sintetico di 9-10 s",
+   "stato": "presente",
+   "valore": {
+    "comandi": [
+     "START THE JOURNEY",
+     "CONTINUE",
+     "RUN AWAY",
+     "ESCAPE",
+     "FIGHT",
+     "SAY GOODBYE",
+     "RESTART THE EXPERIENCE"
+    ],
+    "compare_a_fine_corsa": true
+   },
+   "descrizione": "il testo del comando segue il racconto; compare solo a fine dello scorrimento di quel capitolo",
+   "evidenze": [
+    "foto/w08-1024-fine-capitolo1-bottone.png",
+    "foto/w15-1024-capitolo-4-fine.png",
+    "foto/w20-1024-scena-6.png",
+    "foto/w22-1024-scena-6-fine.png"
+   ]
+  },
+  {
+   "caratteristica": "cambio del linguaggio dell'interfaccia a metà racconto",
+   "ambito": "computer, passaggio capitolo 4 → 5",
+   "stato": "presente",
+   "valore": {
+    "carattere_prima": "VT323",
+    "carattere_dopo": "PP Eiko",
+    "interruttore_dopo": "pillola tonda",
+    "tema_prima": "notte",
+    "tema_dopo": "giorno"
+   },
+   "descrizione": "alla scena 5 il linguaggio da terminale (riquadri a spigoli vivi, croci) cede a un serif editoriale, a un reticolo circolare e a una luce diurna",
+   "evidenze": [
+    "foto/w15-1024-capitolo-4-fine.png",
+    "foto/w16-1024-capitolo-4-lotta.png",
+    "valori/w-1024x576-finale-tema-2.json"
+   ]
+  },
+  {
+   "caratteristica": "didascalie a riquadri bianchi",
+   "ambito": "computer, capitoli 01-04",
+   "stato": "presente",
+   "valore": {
+    "carattere": "VT323",
+    "righe_per_didascalia": "3-4",
+    "testo": "nero su bianco"
+   },
+   "descrizione": "la voce narrante sta in basso a sinistra, a righe spezzate, con un elenco di stato sopra",
+   "evidenze": [
+    "foto/w04-1024-scroll-1000.png",
+    "foto/w05-1024-scroll-1700.png",
+    "foto/w12-1024-capitolo-3-meta.png"
+   ]
+  },
+  {
+   "caratteristica": "suono",
+   "ambito": "computer, interruttore ON",
+   "stato": "non_osservato",
+   "motivo": "registrazione di 6 s con chrome.mjs suono in silenzio; il suono non è confermato"
+  },
+  {
+   "caratteristica": "carico della scena",
+   "ambito": "computer, software",
+   "stato": "presente",
+   "valore": {
+    "fps_1440": 2.5,
+    "fps_1024": 3.1,
+    "soglia_larghezza_per_caricare_scena_px": 1024
+   },
+   "descrizione": "⚠ LENTO: sotto i 10 fps; la scena si carica solo se la finestra è larga almeno 1024 px all'avvio (letto nel sorgente)",
+   "evidenze": [
+    "foto/w01-desktop-ingresso.png"
+   ]
+  }
+ ]
 }

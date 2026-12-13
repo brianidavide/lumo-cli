@@ -1,20 +1,383 @@
-{"riferimenti":[{"id":"follow-art","url":"https://follow.art/","categoria":"8 Best Visual Design - Function","anno":2026,"premio":"Webby Winner",
-"osservazioni":[
-{"caratteristica":"primo schermo","ambito":"computer 1440x900, caricamento diretto della home","stato":"presente","valore":{"contenuto":"pagina di errore 404","stato_http":200,"titolo_testo":"PAGE NOT FOUND","azione_unica":"Go to homepage"},"descrizione":"in questo Chrome la home si apre come 404, 3 volte su 3","evidenze":["foto/d-01-arrivo.png","foto/d-02-ricarica-404.jpeg"]},
-{"caratteristica":"velo di caricamento","ambito":"tutte le pagine visitate, computer e telefono","stato":"presente","valore":{"durata_osservata_s_minima":25,"termina":false,"contenuto":"segno a mano che cambia a scatti","blocca_scorrimento":true},"non_misurati":["causa"],"descrizione":"ipotesi non verificata: aspetta una scena WebGL che qui non esiste","evidenze":["mov/d-01-404-a-home/tratto-2.jpg","foto/d-04-home-dopo-precaricamento.png"]},
-{"caratteristica":"apertura di una risposta della FAQ","ambito":"computer 1440x900, mouse, stato forzato (velo nascosto)","stato":"presente","valore":{"durata_visibile_ms":733,"meta_cambiamento_ms":133,"nove_decimi_ms":466,"zona_cambiata_max_pct":27,"punti_spostati_da_altro_pct":44,"punti_che_sfumano_pct":42,"punti_che_saltano_pct":14},"non_misurati":["curva"],"evidenze":["video/d-02-faq-apri-chiudi.mp4","mov/d-02-faq/tratto-1.jpg"]},
-{"caratteristica":"chiusura di una risposta della FAQ","ambito":"computer 1440x900, mouse, stato forzato (velo nascosto)","stato":"presente","valore":{"durata_visibile_ms":782,"meta_cambiamento_ms":433,"nove_decimi_ms":633,"zona_cambiata_max_pct":28,"punti_spostati_da_altro_pct":53,"punti_che_sfumano_pct":40,"punti_che_saltano_pct":7},"non_misurati":["curva"],"evidenze":["video/d-02-faq-apri-chiudi.mp4","mov/d-02-faq/tratto-2.jpg"]},
-{"caratteristica":"interruttore dei piani","ambito":"computer 1440x900, mouse, stato forzato","stato":"presente","valore":{"durata_visibile_ms":0,"fotogrammi_di_cambio":1,"zona_cambiata_max_pct":5,"effetto":"il prezzo cambia sul posto"},"descrizione":"nessuna animazione","evidenze":["video/d-03-pricing-mensile.mp4","mov/d-03-pricing/tratto-1.jpg"]},
-{"caratteristica":"apertura del menu a tela intera","ambito":"telefono 390x844, tocco emulato come mouse","stato":"presente","valore":{"durata_visibile_ms":433,"meta_cambiamento_ms":100,"nove_decimi_ms":233,"schermo_cambiato_max_pct":72,"punti_che_sfumano_pct":73,"punti_che_saltano_pct":24},"non_misurati":["curva"],"evidenze":["video/t-01-menu-apri.mp4","mov/t-01-menu/tratto-1.jpg"]},
-{"caratteristica":"chiusura del menu a tela intera","ambito":"telefono 390x844, clic da script","stato":"presente","valore":{"durata_visibile_ms":399,"meta_cambiamento_ms":66,"nove_decimi_ms":200,"schermo_cambiato_max_pct":74,"punti_che_sfumano_pct":71,"punti_che_saltano_pct":26},"non_misurati":["curva","gesto con il dito"],"descrizione":"la X non ha nome accessibile: chiusura innescata da element.click()","evidenze":["video/t-02-menu-chiudi.mp4","mov/t-02-menu-chiudi/tratto-1.jpg"]},
-{"caratteristica":"tabella di confronto con spunte","ambito":"computer 1440x900, pricing","stato":"presente","valore":{"colonne":2,"gruppi":5,"funzioni":11,"stati_della_riga":["incluso in entrambi","solo nel livello alto","non incluso"]},"evidenze":["foto/d-13-pricing-y1000.png"]},
-{"caratteristica":"carattere dei titoli","ambito":"computer About","stato":"presente","valore":{"famiglia":"Hardbop","peso":700,"grandezza_px":257},"evidenze":["valori/d-about-overlay-nascosto-valori.json"]},
-{"caratteristica":"carattere del testo","ambito":"computer About","stato":"presente","valore":{"famiglia":"HeadingNow","peso":400,"grandezze_px":[13,20,51]},"evidenze":["valori/d-about-overlay-nascosto-valori.json"]},
-{"caratteristica":"fondo per sezione","ambito":"computer e telefono","stato":"presente","valore":{"colori":["#f4793a","#c5939d","#8e9487","#8498ac","#000000"],"transizione_background_ms":400,"curva":"ease"},"descrizione":"arancione e verde-grigio campionati dai pixel delle foto, gli altri da valori.js","evidenze":["foto/d-01-arrivo.png","foto/d-08-faq-overlay-nascosto.png","valori/d-about-overlay-nascosto-valori.json","valori/d-pricing-top-overlay-nascosto-valori.json"]},
-{"caratteristica":"movimento ridotto","ambito":"CSS leggibile","stato":"assente","descrizione":"nessuna regola prefers-reduced-motion nei fogli accessibili (conteggio 0); l'emulazione non è stata provata","evidenze":["fonte/sorgente-head.json"]},
-{"caratteristica":"robots.txt con segnali per assistenti","ambito":"origine del sito","stato":"presente","valore":{"content_signal":"ai-train=no, search=yes, ai-input=no","stato_http":200},"evidenze":["fonte/sorgente-head.json"]},
-{"caratteristica":"llms.txt","ambito":"origine del sito","stato":"presente","valore":{"stato_http":200},"evidenze":["fonte/sorgente-head.json"]},
-{"caratteristica":"dati strutturati JSON-LD","ambito":"sorgente /our-product","stato":"assente","evidenze":["fonte/sorgente-head.json"]},
-{"caratteristica":"lingue","ambito":"sorgente","stato":"presente","valore":{"lang":"en","hreflang":0},"evidenze":["fonte/sorgente-head.json"]},
-{"caratteristica":"introduzione WebGL della home","ambito":"computer","stato":"non_osservato","motivo":"WebGL assente in questo Chrome e velo di caricamento che non termina","evidenze":["foto/d-10-home-overlay-nascosto.png"]}
-]}]}
+{
+ "riferimenti": [
+  {
+   "id": "follow-art",
+   "url": "https://follow.art/",
+   "categoria": "8 Best Visual Design - Function",
+   "anno": 2026,
+   "premio": "Webby Winner",
+   "osservazioni": [
+    {
+     "caratteristica": "primo schermo",
+     "ambito": "computer 1440x900, caricamento diretto della home",
+     "stato": "presente",
+     "valore": {
+      "contenuto": "pagina di errore 404",
+      "stato_http": 200,
+      "titolo_testo": "PAGE NOT FOUND",
+      "azione_unica": "Go to homepage"
+     },
+     "descrizione": "in questo Chrome la home si apre come 404, 3 volte su 3 (prima visita: home aperta come 404; con WebGL la 404 non si è presentata in tre aperture)",
+     "evidenze": [
+      "foto/d-01-arrivo.png",
+      "foto/d-02-ricarica-404.jpeg"
+     ]
+    },
+    {
+     "caratteristica": "velo di caricamento",
+     "ambito": "tutte le pagine visitate, computer e telefono",
+     "stato": "presente",
+     "valore": {
+      "durata_osservata_s_minima": 25,
+      "termina": false,
+      "contenuto": "segno a mano che cambia a scatti",
+      "blocca_scorrimento": true
+     },
+     "non_misurati": [
+      "causa"
+     ],
+     "descrizione": "ipotesi non verificata: aspetta una scena WebGL che qui non esiste (prima visita, senza WebGL: non finiva; con WebGL finisce in circa 1-2 s)",
+     "evidenze": [
+      "mov/d-01-404-a-home/tratto-2.jpg",
+      "foto/d-04-home-dopo-precaricamento.png"
+     ]
+    },
+    {
+     "caratteristica": "apertura di una risposta della FAQ",
+     "ambito": "computer 1440x900, mouse, stato forzato (velo nascosto)",
+     "stato": "presente",
+     "valore": {
+      "durata_visibile_ms": 733,
+      "meta_cambiamento_ms": 133,
+      "nove_decimi_ms": 466,
+      "zona_cambiata_max_pct": 27,
+      "punti_spostati_da_altro_pct": 44,
+      "punti_che_sfumano_pct": 42,
+      "punti_che_saltano_pct": 14
+     },
+     "non_misurati": [
+      "curva"
+     ],
+     "evidenze": [
+      "video/d-02-faq-apri-chiudi.mp4",
+      "mov/d-02-faq/tratto-1.jpg"
+     ]
+    },
+    {
+     "caratteristica": "chiusura di una risposta della FAQ",
+     "ambito": "computer 1440x900, mouse, stato forzato (velo nascosto)",
+     "stato": "presente",
+     "valore": {
+      "durata_visibile_ms": 782,
+      "meta_cambiamento_ms": 433,
+      "nove_decimi_ms": 633,
+      "zona_cambiata_max_pct": 28,
+      "punti_spostati_da_altro_pct": 53,
+      "punti_che_sfumano_pct": 40,
+      "punti_che_saltano_pct": 7
+     },
+     "non_misurati": [
+      "curva"
+     ],
+     "evidenze": [
+      "video/d-02-faq-apri-chiudi.mp4",
+      "mov/d-02-faq/tratto-2.jpg"
+     ]
+    },
+    {
+     "caratteristica": "interruttore dei piani",
+     "ambito": "computer 1440x900, mouse, stato forzato",
+     "stato": "presente",
+     "valore": {
+      "durata_visibile_ms": 0,
+      "fotogrammi_di_cambio": 1,
+      "zona_cambiata_max_pct": 5,
+      "effetto": "il prezzo cambia sul posto"
+     },
+     "descrizione": "nessuna animazione",
+     "evidenze": [
+      "video/d-03-pricing-mensile.mp4",
+      "mov/d-03-pricing/tratto-1.jpg"
+     ]
+    },
+    {
+     "caratteristica": "apertura del menu a tela intera",
+     "ambito": "telefono 390x844, tocco emulato come mouse",
+     "stato": "presente",
+     "valore": {
+      "durata_visibile_ms": 433,
+      "meta_cambiamento_ms": 100,
+      "nove_decimi_ms": 233,
+      "schermo_cambiato_max_pct": 72,
+      "punti_che_sfumano_pct": 73,
+      "punti_che_saltano_pct": 24
+     },
+     "non_misurati": [
+      "curva"
+     ],
+     "evidenze": [
+      "video/t-01-menu-apri.mp4",
+      "mov/t-01-menu/tratto-1.jpg"
+     ]
+    },
+    {
+     "caratteristica": "chiusura del menu a tela intera",
+     "ambito": "telefono 390x844, clic da script",
+     "stato": "presente",
+     "valore": {
+      "durata_visibile_ms": 399,
+      "meta_cambiamento_ms": 66,
+      "nove_decimi_ms": 200,
+      "schermo_cambiato_max_pct": 74,
+      "punti_che_sfumano_pct": 71,
+      "punti_che_saltano_pct": 26
+     },
+     "non_misurati": [
+      "curva",
+      "gesto con il dito"
+     ],
+     "descrizione": "la X non ha nome accessibile: chiusura innescata da element.click()",
+     "evidenze": [
+      "video/t-02-menu-chiudi.mp4",
+      "mov/t-02-menu-chiudi/tratto-1.jpg"
+     ]
+    },
+    {
+     "caratteristica": "tabella di confronto con spunte",
+     "ambito": "computer 1440x900, pricing",
+     "stato": "presente",
+     "valore": {
+      "colonne": 2,
+      "gruppi": 5,
+      "funzioni": 11,
+      "stati_della_riga": [
+       "incluso in entrambi",
+       "solo nel livello alto",
+       "non incluso"
+      ]
+     },
+     "evidenze": [
+      "foto/d-13-pricing-y1000.png"
+     ]
+    },
+    {
+     "caratteristica": "carattere dei titoli",
+     "ambito": "computer About",
+     "stato": "presente",
+     "valore": {
+      "famiglia": "Hardbop",
+      "peso": 700,
+      "grandezza_px": 257
+     },
+     "evidenze": [
+      "valori/d-about-overlay-nascosto-valori.json"
+     ]
+    },
+    {
+     "caratteristica": "carattere del testo",
+     "ambito": "computer About",
+     "stato": "presente",
+     "valore": {
+      "famiglia": "HeadingNow",
+      "peso": 400,
+      "grandezze_px": [
+       13,
+       20,
+       51
+      ]
+     },
+     "evidenze": [
+      "valori/d-about-overlay-nascosto-valori.json"
+     ]
+    },
+    {
+     "caratteristica": "fondo per sezione",
+     "ambito": "computer e telefono",
+     "stato": "presente",
+     "valore": {
+      "colori": [
+       "#f4793a",
+       "#c5939d",
+       "#8e9487",
+       "#8498ac",
+       "#000000"
+      ],
+      "transizione_background_ms": 400,
+      "curva": "ease"
+     },
+     "descrizione": "arancione e verde-grigio campionati dai pixel delle foto, gli altri da valori.js",
+     "evidenze": [
+      "foto/d-01-arrivo.png",
+      "foto/d-08-faq-overlay-nascosto.png",
+      "valori/d-about-overlay-nascosto-valori.json",
+      "valori/d-pricing-top-overlay-nascosto-valori.json"
+     ]
+    },
+    {
+     "caratteristica": "movimento ridotto",
+     "ambito": "CSS leggibile",
+     "stato": "assente",
+     "descrizione": "nessuna regola prefers-reduced-motion nei fogli accessibili (conteggio 0); l'emulazione non è stata provata",
+     "evidenze": [
+      "fonte/sorgente-head.json"
+     ]
+    },
+    {
+     "caratteristica": "robots.txt con segnali per assistenti",
+     "ambito": "origine del sito",
+     "stato": "presente",
+     "valore": {
+      "content_signal": "ai-train=no, search=yes, ai-input=no",
+      "stato_http": 200
+     },
+     "evidenze": [
+      "fonte/sorgente-head.json"
+     ]
+    },
+    {
+     "caratteristica": "llms.txt",
+     "ambito": "origine del sito",
+     "stato": "presente",
+     "valore": {
+      "stato_http": 200
+     },
+     "evidenze": [
+      "fonte/sorgente-head.json"
+     ]
+    },
+    {
+     "caratteristica": "dati strutturati JSON-LD",
+     "ambito": "sorgente /our-product",
+     "stato": "assente",
+     "evidenze": [
+      "fonte/sorgente-head.json"
+     ]
+    },
+    {
+     "caratteristica": "lingue",
+     "ambito": "sorgente",
+     "stato": "presente",
+     "valore": {
+      "lang": "en",
+      "hreflang": 0
+     },
+     "evidenze": [
+      "fonte/sorgente-head.json"
+     ]
+    },
+    {
+     "caratteristica": "introduzione WebGL della home",
+     "ambito": "computer 1440x813, WebGL SwiftShader",
+     "stato": "presente",
+     "valore": {
+      "fps": 9.9,
+      "carattere": "Hardbop",
+      "dimensione_px": 257,
+      "fondo": "#f4793a",
+      "quota_canvas_percento": 75,
+      "carte_nel_carosello_viste": "circa 12"
+     },
+     "non_misurati": [
+      "velocità vera di rotazione",
+      "risposta al puntatore"
+     ],
+     "descrizione": "titolo FOLLOW. ART a tutta larghezza con un carosello 3D di carte-persona in rotazione continua e un tratto di pennello nero. ⚠ LENTO al limite",
+     "evidenze": [
+      "foto/w01-desktop-arrivo.png",
+      "foto/w03-desktop-mousemove-sinistra.png",
+      "video/w02-carosello-riposo-e-mouse.mp4",
+      "video/mw02-carosello/tratto-1.jpg",
+      "valori/w-desktop-1440-intro-webgl.json"
+     ]
+    },
+    {
+     "caratteristica": "velo di caricamento con WebGL",
+     "ambito": "computer, arrivo e ricarica",
+     "stato": "presente",
+     "valore": {
+      "durata_circa_s": "1-2",
+      "finisce": true,
+      "curva_titolo": "cubic-bezier(0.55, 0, 0.1, 1)",
+      "durata_titolo_ms": 1500
+     },
+     "non_misurati": [
+      "durata esatta del velo"
+     ],
+     "descrizione": "segni a mano su fondo arancione, poi il titolo sale e compare il resto in cascata",
+     "evidenze": [
+      "video/w04-ricarica-velo-e-intro.mp4",
+      "video/mw04-ricarica/foglio.png"
+     ]
+    },
+    {
+     "caratteristica": "sezioni a carte inclinate sovrapposte",
+     "ambito": "computer, scorrimento con scrollTop del contenitore",
+     "stato": "presente",
+     "valore": {
+      "scrollHeight_px": 7909,
+      "sezioni": 5,
+      "colori_sezione": 4
+     },
+     "non_misurati": [
+      "rotellina vera",
+      "curva dello scorrimento"
+     ],
+     "descrizione": "una carta con bordo obliquo sale e copre la precedente; la barra cambia colore con la sezione",
+     "evidenze": [
+      "foto/w04-07-foglio-home.png",
+      "video/w03-home-scorrimento.mp4",
+      "video/mw03-scorr/foglio.png"
+     ]
+    },
+    {
+     "caratteristica": "pennellata nera al passaggio sul collegamento",
+     "ambito": "computer, hover su Join",
+     "stato": "presente",
+     "valore": {
+      "colore": "nero",
+      "bersaglio": "voce Join della barra"
+     },
+     "non_misurati": [
+      "durata",
+      "curva"
+     ],
+     "descrizione": "un tratto di pennello compare dietro la parola; sulle altre voci il testo cambia colore in 167 ms visibili",
+     "evidenze": [
+      "foto/w03-desktop-mousemove-sinistra.png",
+      "video/w05-nav-hover-pennellata.mp4",
+      "video/mw05-nav/tratto-1.jpg"
+     ]
+    },
+    {
+     "caratteristica": "cambio di colore delle voci della barra",
+     "ambito": "computer, hover su Pricing e Login",
+     "stato": "presente",
+     "valore": {
+      "durata_visibile_ms": 167,
+      "meta_ms": 67,
+      "durata_css_ms": 300,
+      "curva_css": "cubic-bezier(0.25, 0.74, 0.22, 0.99)"
+     },
+     "descrizione": "il testo della voce cambia colore al passaggio",
+     "evidenze": [
+      "video/mw05-nav/tratto-1.jpg",
+      "valori/w-desktop-1440-intro-webgl.json"
+     ]
+    },
+    {
+     "caratteristica": "telefono con WebGL",
+     "ambito": "telefono 390x844 mobile,touch",
+     "stato": "presente",
+     "valore": {
+      "fps": 26.9
+     },
+     "descrizione": "titolo su due righe FOLLOW / ART, carte che attraversano la seconda riga, Join a tutta larghezza, banner cookie fisso in basso",
+     "evidenze": [
+      "foto/w09-telefono-arrivo.png"
+     ]
+    }
+   ],
+   "visita": "2026-12-13; prima visita senza WebGL (lumo-visita-3) con velo e 404; seconda visita con WebGL SwiftShader (lumo-webgl, Chrome MCP), computer 1440x813, telefono 390x844"
+  }
+ ]
+}

@@ -12,3 +12,4 @@ Valgono per tutti gli incarichi. Si aggiungono qui con la data e le sue parole; 
    - **Open Graph e Twitter Card** complete, con un'immagine 1200×630 per lingua.
 4. **Il testo.** «Il copy lascialo a codex da fargli fare con writer.» I testi visibili li scrive Codex con la skill `writer` di swissknife, non i ruoli di Claude. I ruoli di design lavorano con segnaposto marcati o con testi già scritti da Codex, e non riscrivono il copy.
 5. **Le lingue.** «Traduzione in tutte le lingue UE.» Le 24 lingue ufficiali dell'Unione europea: bg, cs, da, de, el, en, es, et, fi, fr, ga, hr, hu, it, lt, lv, mt, nl, pl, pt, ro, sk, sl, sv. L'impaginazione deve reggere testi più lunghi (de, fi, hu), gli alfabeti greco e cirillico (el, bg) e i segni diacritici di tutte.
+6. **Tono dei testi del sito**: «Sobrio» (scelta fra colloquiale, diretto, sobrio; 13/12/2026). Salvato con `tono.py` della skill `writer`.

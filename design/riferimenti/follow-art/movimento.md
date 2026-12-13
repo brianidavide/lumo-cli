@@ -68,3 +68,27 @@ Al telefono (`valori/t-pricing-top-overlay-nascosto-valori.json`) compare anche 
 ## Per il trasferimento
 - Candidati: fisarmonica (733/782 ms visibili, grosso del cambiamento a 133/433 ms), interruttore senza animazione (un fotogramma), menu pieno schermo al telefono (433/399 ms, dissolvenza).
 - Da non prendere: velo che non finisce, 404 sulla home, chiusura che non si può raggiungere con la tastiera (X senza nome).
+
+---
+
+# Seconda visita con WebGL (13/12/2026)
+
+Posto `lumo-webgl`. Fotogrammi al secondo: **9,9 a 1440x813** (⚠ LENTO al limite della soglia) e **26,9 a 390x844** [M]. I tempi sono anche della macchina. **M** misurato, **V** visto, **L** letto.
+
+| ID | Effetto | Trigger | Bersagli e proprietà | Misura | Prova |
+|---|---|---|---|---|---|
+| FA-20 | velo di caricamento con segni a mano che cambiano | arrivo e ricarica | fondo arancione, glifi (stella, scarabocchio, fiore) in basso al centro che si accendono uno dopo l'altro | circa 1-2 s [V, foglio a 2 fps]; `steps(1)` 450 ms letto dal runtime [M] | `video/mw04-ricarica/foglio.png` |
+| FA-21 | **titolo «FOLLOW. ART» che sale e si assesta** | fine del velo | lettere altissime in bianco, `transform` e `opacity`; la dimensione del carattere è tra le proprietà della transizione da 1500 ms | 1500 ms `cubic-bezier(0.55, 0, 0.1, 1)` su `opacity, transform, font-size` [L, runtime]; il tratto di cambio del video: 12 s non separabili (la scena è sempre in movimento) | `video/mw04-ricarica/tratto-2.jpg` |
+| FA-22 | frase, barra e «Join» che compaiono in cascata dopo il titolo | fine del velo | testo e riquadro | [V] | `video/mw04-ricarica/foglio.png` |
+| FA-23 | **tratto di pennello nero che si disegna** sotto le carte | fine del velo | forma nera disegnata a tratti (nel canvas o in un elemento a parte: non l'ho distinto) | [V] | `video/mw04-ricarica/foglio.png` (casella 10) |
+| FA-24 | **carosello 3D di carte in rotazione continua** | a riposo, sempre | carte nere curve con foto, ombra ellittica che gira, asse inclinato | 145 fotogrammi in 19 s, una carta ogni circa 3,5 s a ~7,6 fps di disegno; non so se la velocità vera sia più alta [M, `video/mw02-carosello/tratto-1.jpg`] | `foto/w01`, `w03` |
+| FA-25 | inclinazione del carosello | mouse sintetico che si sposta da destra a sinistra | angolo e posizione delle carte | cambia fra `w01` e `w03`; non distinto dalla rotazione a riposo [V] | `foto/w01`, `w03` |
+| FA-26 | **sezioni a carte inclinate che salgono e coprono la precedente** | scorrimento (`scrollTop` 40 px ogni 50 ms) | `transform` (traslazione e leggera rotazione), il primo schermo resta fermo sotto | tratti del video di 41 s: a ~8-12 fps; il bordo superiore della carta passa dal basso al titolo in circa 4-5 s con quella velocità di scorrimento [M, `video/mw03-scorr`] | `video/mw03-scorr/foglio.png`, `foto/w04`-`w07` |
+| FA-27 | barra in alto che prende il colore della sezione | scorrimento | `color`, `background` | 300 ms `cubic-bezier(0.25, 0.74, 0.22, 0.99)` e 400 ms `ease` [L, runtime] | `foto/w04`-`w07` |
+| FA-28 | **tratto di pennello dietro «Join»** al passaggio | hover sul collegamento | forma nera disegnata dietro la parola | non misurato separatamente (visto fermo in `foto/w03`) [V] | `foto/w03` |
+| FA-29 | cambio di colore delle voci della barra al passaggio | hover su «Pricing» e «Login» | `color` | **167 ms visibili** (6 fotogrammi, metà entro 67 ms, nove decimi entro 133 ms) e **100 ms** (3 fotogrammi) [M, `video/mw05-nav/`, zona 700,0 740x60]; CSS 300 ms | `video/w05-nav-hover-pennellata.mp4` |
+| FA-30 | moto lento continuo | sempre | `transform`, 50 000 ms `linear`, infinito | [L, runtime]; bersaglio non identificato | `valori/w-desktop-1440-intro-webgl.json` |
+| FA-31 | ripristino della posizione di scorrimento dopo la ricarica | ricarica | per 2 fotogrammi il fondo della pagina | [V] | `video/mw04-ricarica/foglio.png` |
+
+Interruzioni e inversioni: scorrimento all'indietro non provato; ricarica durante lo scorrimento sì (FA-31). Movimento ridotto non provato (la prima visita: nessuna regola `prefers-reduced-motion` nel CSS). Costo e controllo: il carosello gira sempre, senza un comando per fermarlo; 9,9 fps a 1440x813.
+Trasferimento (proposta): un oggetto di prova (la carta) che gira dietro il titolo; carte sovrapposte per i cambi di argomento; barra che prende il colore della sezione; 167 ms visibili per il cambio di colore di una voce.

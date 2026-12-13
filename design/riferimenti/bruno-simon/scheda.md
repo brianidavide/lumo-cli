@@ -108,3 +108,47 @@ Chiave: O = osservato, F = solo da fonte indiretta (CSS/DOM/foto ufficiale), N =
 
 ## Lacune
 Tutta la scena, l'arrivo animato (caricamento), il suono, la fluidità, i gesti, i due versi di ogni movimento, la versione tocco vera, il movimento ridotto, le prestazioni.
+
+---
+
+# Seconda visita con WebGL (13/12/2026)
+
+**Questa sezione sostituisce lo stato «BLOCCATA» della prima visita.** Ruolo design-visual, posto `lumo-webgl`, Chrome MCP. **WebGL verificato**: `webgl2` non nullo, `navigator.gpu` presente, renderer ANGLE SwiftShader [M]. Il sito si carica, parte e si gioca.
+**[V]** visto in foto o video, **[M]** misurato, **[L]** letto dal DOM.
+
+## ⚠ LENTO (molto)
+Fotogrammi al secondo con `requestAnimationFrame` per 4 s: **0,7 fps a 1440x813, 1,1 fps a 800x450, 1,4 fps a 390x844** (telefono) [M]. Non dipende dai pixel (a un quarto dei pixel va appena meglio): pesano la fisica, l'erba, le ombre e gli effetti.
+Per questo ho lavorato a 800x450, e **la guida dell'auto non è valutabile come sensazione**: l'auto avanza di un passo ogni secondo. Ciò che qui si vede lento non è il ritmo del sito sulla macchina di un utente. Le parti in HTML (menu, tendina) usano CSS e **non** sono rallentate allo stesso modo: i loro tempi sono attendibili (sotto).
+Inoltre: `click` di Chrome MCP scade sugli elementi della pagina («did not become interactive»); i comandi dell'interfaccia sono stati attivati con `element.click()` da `evaluate_script` (evento non attendibile), e la partenza con un tasto Invio vero (`press_key`). I tasti di guida (frecce e W) sono eventi `keydown`/`keyup` sintetici sulla finestra, tenuti 10 s.
+
+## Il percorso, passo per passo (foto `foto/w*.png`, video `video/w*.mp4`)
+1. **Caricamento e primo schermo** (`foto/w01`, 1440x813; `w02`, `w03`, 800x450). Un pavimento viola scuro con una griglia di piccole croci `x` e linee diagonali; al centro un **anello bianco luminoso** (`w01`) che **si allarga e rivela il mondo dentro il cerchio**: dentro, una piccola isola (un albero rosa a chiome puntinate, un lampione, una panchina, il fuoristrada rosso con i fari accesi, erba a punte); fuori restano la griglia e piccole luci blu come lucciole [V]. Lo schermo resta in questo stato con **«CLICK TO START» a mano libera, una freccia e l'icona dell'audio** accanto all'auto (`w03`); la classe `input-filter-intro` è sull'html [V+L]. Non c'è un indicatore di avanzamento del caricamento oltre l'anello. Il titolo della scheda del browser si anima con emoji («Bruno 🚗 🌳») [L].
+2. **Partenza**. Con Invio (vero) la classe passa a `input-filter-wandering`, compaiono in alto a destra **due pulsanti quadrati** (menu a tre righe, mappa) e un fulmine bianco attraversa il cielo a sinistra (`w05`) [V]. Non ho provato il clic vero sul canvas (nessun uid): il clic sintetico non ha avviato nulla da solo.
+3. **Il mondo** (`foto/w06`, `w05` del telefono `w15`). In pochi secondi l'auto si trova su una piazza lastricata con **lettere 3D enormi «BRUNO SIMON»** (blocchi di colore viola-blu che cambiano con l'ora), lanterne a fuoco caldo, panchine, casse di legno, una bacheca con la mappa, un cartello «Your message here» e etichette di visitatori sopra le teste; in alto al centro una **targa nera con testo verde lime in Amatic SC: «Server connected»** (`w06`). La luce cambia: nelle foto il mondo passa dal viola-blu notturno (`w06`) all'arancio del tramonto (`w08`-`w13`) in meno di due minuti di orologio [V; non so quanto duri il ciclo giorno/notte].
+4. **Menu** (`foto/w07`-`w12`). Un clic sul pulsante a tre righe apre un **pannello scuro** (`#251f2b`) a due colonne sulla scena: a sinistra un'**illustrazione 3D che cambia a ogni pagina** (la piazza, l'isola, una tastiera e un joystick su un prato, una fontana in rovina, un paddock del circuito, un fiore-guglia), a destra titolo in Amatic SC («BRUNO'S HOME», «OPTIONS», «ACHIEVEMENTS», «CIRCUIT»…) e testo in Nunito; in alto sette pulsanti-icona (casa, opzioni, comandi, medaglia, pellicola/circuito, stella, punto interrogativo) più la X per chiudere [V]. Pagine: **Home** («Welcome! My name is Bruno Simon…»), **Options** (Audio con icona altoparlante, Quality «High», «I'm stuck! Respawn», altri comandi sotto: Reset, Renderer, Server), **Controls** (tre schede: Mouse Keyboard, Mobile Tablet, Gamepad; elenco con tasti a tasto: WASD o frecce, MAIUSC turbo, CTRL SINISTRO o B freno, SPAZIO salto, INVIO interagisce, M mappa, L muto, T sussurro, R rigenera), **Achievements** («0 / 38», sei caselle di ricompense con lucchetto e le soglie «Unlock at 8/15/23/30/38»), **Circuit** (classifica con bandiere: 1 MIK 00:28:990 … 7 LKP 00:42:263), **Whispers** (campo «Your message», scelta bandiera, regole: «Everyone can see them / New whispers remove old ones (max 30) / One whisper per user / Choose a flag / No slur! / Max 30 characters»), **Behind the scene** (non aperto: elenco di collegamenti letto dal DOM) [V+L].
+5. **Mappa** (`foto/w13`). Un grande riquadro con **mappa dall'alto illustrata dell'isola**: circuito a bordi rosso-bianchi, mare turchese con alone, rombi bianchi per i punti d'interesse, l'auto come icona rossa; la scena sotto resta visibile e sfocata ai lati [V]. Apertura da pulsante, non provata la chiusura con M.
+6. **Telefono** (`foto/w14`, `w15`, 390x844 `mobile,touch`). Stessa scena in verticale: l'anello e l'isola riempiono lo schermo; dopo la partenza il mondo è inquadrato in verticale e le lettere «BRUNO SIMON» **escono dai bordi** (la «B» e la «N» finale tagliate) (`w15`); i due pulsanti in alto a destra sono più grandi. I comandi a tocco (un dito guida, due la camera, tocco sull'auto salta, dal testo dei Controls) **non sono provati**: Chrome MCP manda il tocco come mouse (`browser.md`).
+
+## Come guida la persona
+- Il primo schermo spiega con un solo gesto («CLICK TO START») e un solo simbolo (l'altoparlante: dice che c'è suono). Dopo, **nessuna istruzione**: la persona scopre che l'auto si muove. Il menu «Controls» è il manuale, a richiesta.
+- Dove sono: la mappa (M) e le lettere gigantesche; non c'è un indicatore di «avanzamento» tranne «Achievements 0/38».
+- Se sbaglia o si blocca: **«I'm stuck! Respawn»** (teletrasporta al punto più vicino) e «Reset» (rimette a posto gli oggetti) nelle Options.
+- Notifiche: un solo canale, la targa verde in alto («Server connected»), che **rimane** e a 800x450 **si sovrappone alla riga di icone del menu** (`foto/w07`-`w12`): un difetto di spazio a questa altezza, non so se scompare dopo un tempo (a 1 fps non l'ho visto sparire in 60 s).
+- Aiuto: tre modalità di input spiegate (mouse e tastiera, tocco, gamepad). Il tooltip dei pulsanti dice anche perché sono spenti («Your browser is not compatible», «Enjoy the multiplayer features…»).
+
+## Valori misurati (`valori/w-800x450-mappa-aperta.json`)
+- Pannello: fondo `#251f2b` (99% della parte DOM), testo bianco; Amatic SC 700 per i titoli, Nunito per il testo, targa notifica con testo `#d5ff95`-simile (verde lime, dal CSS letto nella prima visita) [M+L].
+- Transizioni lette dal runtime con il pannello aperto: `opacity` 300 ms `ease`, `transform` 150 ms `ease`, e una **animazione `transform` di 600 ms con `cubic-bezier(0.4, 1.6, 0.65, 1)`** (superamento 1,6) [M, `getAnimations`].
+- I colori della scena non sono nel DOM: pavimento viola scuro con croci `#6c3bff`-simili, anello bianco, tramonto arancio e rosa, notte blu-viola [V]; **non misurati a pixel**.
+
+## Cosa insegna (con la visita)
+- **Il prodotto si impara usandolo, per davvero**: un'auto, un mondo, e nel menu un manuale breve. Per LUMO (T3) l'equivalente non è un'auto ma **un mondo in cui si può provare l'agente senza installarlo** (non è una decisione, è un'idea da giudicare).
+- **Peculiarità viste**: (1) il **pannello con una piccola scena 3D diversa per ogni pagina**; (2) l'**anello di luce che rivela il mondo** come caricamento; (3) i **«sussurri»**: messaggi dei visitatori nel mondo (sei regole di moderazione scritte nel pannello); (4) un **ciclo di luce** che cambia l'aspetto di tutto; (5) la **mappa disegnata** come illustrazione, non una pianta; (6) l'onestà delle notifiche del server («Server connected» / «Server currently offline»).
+- **Da non prendere**: l'ingresso a tutto 3D come unica porta (T1, T2, T6, T9: la persona deve poter leggere subito); la notifica che copre i comandi; il testo del titolo tagliato in verticale.
+
+## Esperienza e sensazioni
+Primi cinque secondi: un cerchio di luce in un buio con la griglia, poi un mondo-giocattolo in cui si ha voglia di entrare; la scritta a mano «Click to start» invita. Tre aggettivi: **giocoso, caldo, generoso**. Tono: colloquiale, ironico («don't break anything!»). A chi non vuole giocare dice poco: il testo utile (chi è, cosa fa) sta in un pannello da aprire.
+La **sensazione di guida** non è valutabile (1 fps): lo dichiaro.
+
+## Lacune rimaste
+- Guida a velocità vera, fisica, rumori e musica (nessun suono registrato: l'uscita non è stata provata; `chrome.mjs suono` non lanciato perché l'audio parte dopo un clic vero), interazioni con gli oggetti (Invio), il circuito a tempo, i sussurri, «Behind the scene» resa, scena di notte/giorno completa, movimento ridotto, tocco vero.

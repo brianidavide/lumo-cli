@@ -146,3 +146,50 @@ Vedi `movimento.md`.
 
 ## Lacune
 Intro della home (WebGL), home reale senza velo, Community Board, pagine di iscrizione/accesso, uscita del velo, tastiera, passaggio del mouse sulle voci, «?» aperti, stato aperto simultaneo di più risposte FAQ, chiusura reale con input del mouse del menu telefono, movimento ridotto emulato, testo grande, senza JS, tracce di prestazioni, versione tablet.
+
+---
+
+# Seconda visita con WebGL (13/12/2026)
+
+Ruolo design-visual, posto `lumo-webgl`, Chrome MCP. **WebGL verificato** (`webgl2` non nullo, ANGLE SwiftShader) [M]. **Questa sezione corregge i due blocchi della prima visita** (velo che non finisce, home che si apre come 404) e aggiunge l'introduzione WebGL, mai vista.
+Fotogrammi al secondo (`requestAnimationFrame`, 3 s): **9,9 fps a 1440x813** (appena sotto i 10: ⚠ LENTO per soglia, la scena si muove ma a scatti), **26,9 fps a 390x844** [M]. I tempi dei video sono anche della macchina. Lingua del browser `it-IT`, come nella prima visita.
+
+## Che cosa è cambiato rispetto alla prima visita
+- **Il velo di caricamento finisce.** Dopo l'arrivo il `.loading-screen` ha `display: none`; nessuna forzatura del DOM (nessun `style.display` messo da me) [M]. Nella ricarica registrata (`video/w04-ricarica-velo-e-intro.mp4`, 13 s, foglio `video/mw04-ricarica/foglio.png`): per circa 1-2 s il fondo arancione con **segni a mano che cambiano** (stella, scarabocchio, fiore) in basso al centro del primo schermo; poi il titolo **«FOLLOW. ART»** a lettere altissime in bianco compare e sale, subito dopo la frase in basso a sinistra, la barra in alto (voci e «Join») e le carte; infine il tratto nero a pennello si disegna sotto le carte. In totale circa 4-5 secondi al computer [V, stima dal video a ~7 fps].
+- **La home non si è aperta come «PAGE NOT FOUND»** in nessuna delle tre aperture di questa visita (arrivo, ricarica a cache ignorata, ricarica da telefono) [M]. La 404 della prima visita era quindi, con ogni probabilità, un effetto dell'assenza di WebGL (non provato che sia la causa).
+- **La ricarica ripresenta per un istante la posizione di scorrimento precedente**: nei primi due fotogrammi dopo la ricarica si vede il fondo della pagina («JOIN US») prima del velo (`video/mw04-ricarica/foglio.png`, prime due caselle) [V].
+
+## L'introduzione WebGL (`foto/w01`, `w03`, `video/w02`)
+1. Il primo schermo è un **grande titolo «FOLLOW. ART» bianco su arancione (`#f4793a`)**, a lettere condensate altissime, che riempie la larghezza; sopra, la barra con il logo, la frase «Your creative practice, centralized», sette voci e «Join» [V+M].
+2. Davanti alle lettere, un **carosello 3D di carte nere curve** (persone vere: «Robert Banat, Artist, US, Brooklyn», «Georgina Koutifari-Magklara, Curator», «Gelly Gryntaki», «Burning House Collective»…) con il pulsante «Support Me» e «Add to Apple Wallet», sopra un'ombra ellittica più scura e un tratto di pennello nero a destra. Le carte **ruotano di continuo** attorno a un asse inclinato: nel video di 19 s (145 fotogrammi, uno ogni 133 ms) passano 5-6 carte, cioè circa una ogni 3,5 s a quel ritmo di disegno [M, `video/mw02-carosello/tratto-1.jpg`]; l'angolo di inclinazione cambia fra `w01` e `w03` (con il mouse sintetico fermo nel primo caso e in movimento nel secondo: **non so se segua il puntatore**, il movimento a riposo basta a spiegarlo) [V].
+3. In basso a sinistra: «One Card. Share it. Get connected. Be supported.» con una piccola freccia a mano; in basso a destra un riquadro nero «Join» con la freccia in un cerchio; in basso al centro il banner dei cookie (Deny / Accept) [V].
+4. **Al telefono** (390x844, `foto/w09`): il titolo si spezza su due righe «FOLLOW / ART», le carte attraversano la seconda riga, la frase sta a destra, «Join» a larghezza piena e il banner dei cookie a tutta larghezza in basso; a 26,9 fps la scena è fluida [V+M].
+
+## Lo scorrimento (`foto/w04`-`w07`, `video/w03`)
+Il contenitore che scorre è `.scrollable__area` (`scrollHeight` 7909 px a 1440x813, 12628 nella pagina About [M]); lo si è mosso con `scrollTop` (passi da 40 px ogni 50 ms), non con la rotellina. Le sezioni **entrano come carte inclinate che coprono la precedente**: una carta verde-grigio con bordo superiore obliquo («HEY CREATIVES», con una pagina di giornale e un disco arancione disegnato a pennello e un pulsante di play «How FOLLOW. ART works?»), poi una carta rosa («THE CARD», «CENTRALIZE», con quattro riquadri neri numerati), una carta blu-grigio («TESTIMONIALS», citazioni su fogli bianchi inclinati), una verde-grigio («the CONNECTORY», con il titolo grande a lettere che escono dai bordi) e il finale arancione («JOIN Us», con due ritratti, i collegamenti del piè di pagina e la riga «Digital product development by Vide Infra») [V]. Il primo schermo rimane fermo sotto mentre la carta sale: nel foglio di fotogrammi (`video/mw03-scorr/foglio.png`) la carta verde sale con una **leggera rotazione** e copre il carosello, che continua a girare finché è visibile [V]. La barra di navigazione resta in alto e **cambia colore con la sezione** (arancione, verde, rosa, blu) [V].
+
+## Gesti con il mouse
+- **Passaggio sul collegamento «Join» della barra**: compare un **tratto nero di pennello dietro la parola** (`foto/w03`, in alto a destra); passaggio su «Pricing» e «Login»: il testo cambia colore in **167 ms visibili** (6 fotogrammi, metà entro 67 ms) e 100 ms (3 fotogrammi) [M, `video/mw05-nav/`].
+- Scorrimento con la rotellina vera, hover sulle carte, clic sulle carte, «Play video»: non provati.
+
+## Valori misurati (`valori/w-desktop-1440-intro-webgl.json`)
+- Fondo `#f4793a` 94% e bianco 6%; testo letto nel DOM: nero 96% (le scritte nere sono nelle sezioni sotto, non nel primo schermo: **il misuratore conta anche testo coperto**), bianco 3%; la quota di «media» (canvas) è il 75% dello schermo [M].
+- Carattere: **Hardbop 700 a 257 px** (titolo), HeadingNow 400 a 13/20/26 px [M].
+- Transizioni lette dal runtime: 300 ms `cubic-bezier(0.25, 0.74, 0.22, 0.99)` su `color, opacity`; **1500 ms `cubic-bezier(0.55, 0, 0.1, 1)`** su `opacity, transform, font-size`; 400 ms `ease` su `background`; **450 ms `steps(1)`** continua su `transform` (i segni a mano che cambiano a scatti); **50 000 ms `linear`** continua su `transform` (un moto lento in loop di cui non ho identificato il bersaglio: non so se sia il carosello, che è disegnato nel canvas) [M].
+
+## Come guida la persona (aggiornamento)
+- Il primo schermo con WebGL dice subito che cos'è e che cosa fare: nome enorme, una frase («One Card. Share it. Get connected. Be supported.»), le carte di persone vere come prova di uso, un solo pulsante nero «Join». È il contrario del blocco della prima visita.
+- Il velo di caricamento è breve e ha il suo carattere (segni a mano); in questa visita non è mai una barriera.
+- Cookie: banner sempre presente (non toccato), copre un angolo del primo schermo e al telefono sta fisso in basso.
+
+## Cosa insegna, adesso
+- **Peculiarità confermata dal vivo**: il **carosello di carte-persona in 3D davanti a un titolo a tutta larghezza**: il prodotto (una carta) è anche l'oggetto di scena, e le persone vere sono la prova. Per LUMO l'equivalente sarebbe un registro di sessioni vere che gira dietro il titolo, non un'immagine.
+- **Sezioni come carte inclinate sovrapposte** con la barra che prende il colore della sezione: un modo di far percepire il cambio di argomento senza menu laterali.
+- **Da non prendere**: il banner dei cookie sul primo schermo; il titolo che esce dalla pagina; la ricarica che mostra per un istante la posizione precedente.
+- **Per il genere**: è l'unico dei riferimenti 3D in cui la scena (le carte) è anche un **elemento di contenuto leggibile** (nome, ruolo, città, foto) e il testo resta nel DOM.
+
+## Esperienza e sensazioni (seconda visita)
+Primi cinque secondi: arancione, un segno a mano che cambia, poi un titolo enorme che sale e carte nere che girano: **sfrontato, vivo, artigianale**. A 10 fps le carte girano a scatti: la sensazione vera del carosello è da far guardare al proprietario.
+
+## Lacune rimaste
+- Rotellina vera, tocco vero, «Play video», clic sulle carte; chiusura del banner dei cookie; menu telefono (non rifatto: valida la misura della prima visita, 433/399 ms); suono (nessuno cercato); movimento ridotto; riesame di FAQ e Pricing senza forzatura (la prima visita le ha viste con il velo nascosto da me: ora il velo non c'è, ma non le ho riaperte).

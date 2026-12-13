@@ -82,3 +82,26 @@ Il gate non si ripete nella stessa sessione. Menu: aperto e chiuso una volta sol
 
 ## Per il trasferimento
 Candidati: etichetta di sezione in testata (informa U3); pulsante con testo che scorre al passaggio (183 ms visibili, 5% dello schermo) come riferimento per un gesto piccolo; menu a tela intera 883/982 ms come riferimento per un pannello che sostituisce la pagina. **Da non prendere**: movimento non fermabile (404) senza rispetto del movimento ridotto.
+
+---
+
+# Seconda visita con WebGL (13/12/2026)
+
+Posto `lumo-webgl`. **⚠ LENTO**: 1,9 fps a 1440x813, 3,3 fps a 1024x576, 3,8 fps a 390x844 [M]. I gesti sono sintetici (clic e mouse da `evaluate_script`); lo scorrimento è `window.scrollTo`. **M** misurato, **V** visto, **L** letto.
+
+| ID | Effetto | Trigger | Bersagli e proprietà | Misura | Prova |
+|---|---|---|---|---|---|
+| DF-20 | gate: anello a linee concentriche con gradiente conico | arrivo | canvas con decine di linee sottili che ruotano il colore | solo foto [V] | `foto/w01`, `w02` |
+| DF-21 | testo cifrato che si ricompone («100 %» e lettere sparse) | arrivo | lettere casuali che diventano testo | [L, DOM]; durata non misurata | snapshot, `foto/w01` |
+| DF-22 | **passaggio gate → hero 3D** | clic su DISCOVER | l'anello si rimpicciolisce, appare il cielo con la figura | `video/w01-gate-discover-1024x576.mp4` registrato; la misura del passaggio non è stata estratta in questa visita (il video include 14 s di attesa) [V] | `foto/w02`, `w03` |
+| DF-23 | **figura di Spline che segue il mouse** | movimento del mouse (40 passi da 10 px ogni 100 ms, sintetico) | rotazione del busto, posizione delle mani e dell'anello; coordinate X/Y aggiornate | prima/dopo: `foto/w03` → `w09`; coordinate «X.0124 Y.1367» → «X.0230 Y.0300» [V] | `foto/w03`, `w09` |
+| DF-24 | titolo «FUTURE MODE OF DICH» che scorre in orizzontale dietro la figura | continuo | `transform` | **40 000 ms `linear`**, infinito [L, runtime] | `valori/w-1024x576-hero-webgl.json` |
+| DF-25 | soffitto di nuvole 3D che entra con lo scorrimento | scorrimento verso le collezioni | nuvole in alto alla sezione pesca | `foto/w05` (stato), non il movimento [V] | `foto/w05` |
+| DF-26 | **masso con anelli che si trasforma con lo scorrimento** | scorrimento nella sezione Mission | dimensione, posizione, rotazione del masso e degli anelli fra .001 e .003 | tre stati fotografati (`w06`, `w07`, `w08`); curva e scrub non misurati [V] | `foto/w06`, `w07`, `w08` |
+| DF-27 | etichetta della tacca alta e colore del fondo che cambiano per sezione | scorrimento | testo («DICH // MISSION» → «DICH // PAST_DROP») e fondo (lilla → orchidea) | cambio netto nei fotogrammi [V]; transizione `background` 1000 ms `ease` [L] | `foto/w07`, `w08` |
+| DF-28 | **tendina del menu dall'alto** | clic su MENU | pannello nero a tutta larghezza con voci e figurini | foglio a 1 fps: la tendina è completa entro un secondo; tratti da 451-499 ms (metà entro 0-251 ms) e 3,3 s nel video, **non attribuiti con certezza** [M, ⚠ LENTO] | `video/w02-menu-apre-chiude-1024x576.mp4`, `video/mw02-menu/foglio.png` |
+| DF-29 | chiusura della tendina | secondo clic | torna la home | tratto finale di 451 ms con metà entro 0 ms [M, non attribuito] | `video/mw02-menu/tratto-6.jpg` |
+| DF-30 | colore del testo e ombra al passaggio | hover | `color`, `text-shadow` 1000 ms `cubic-bezier(0.2, 1, 0.3, 1)` | [L, runtime] | `valori/w-1024x576-hero-webgl.json` |
+
+Interruzioni e inversioni: apertura e chiusura del menu una dopo l'altra; l'interruzione a metà non provata. Movimento ridotto: la prima visita ha registrato la striscia della 404 con movimento ridotto emulato (`foto/d-15`); la scena 3D con movimento ridotto non provata. Costo: sempre quattro canvas; nessun comando per fermarli (il suono ha un interruttore, silenzioso nella prova).
+Trasferimento (proposta): titolo che scorre in un giro lento (40 s) dietro l'oggetto; coordinate che dichiarano il tracciamento del mouse; tendina dall'alto per il menu.
