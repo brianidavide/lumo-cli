@@ -32,6 +32,8 @@ npm run build
 npm link        # puts `lumo-cli` on your PATH
 ```
 
+**Updates.** `lumo-cli update --check` says whether there is a newer version. `lumo-cli update` replaces the executable with the release for your system, downloaded from GitHub; installed with npm, it gives you the npm command instead. At the start of an interactive session lumo-cli looks for a new version at most once a day and only asks for its number (from npm or GitHub); `"updateCheck": false` in settings.json or `LUMO_CLI_NO_UPDATE_CHECK=1` turns that off.
+
 ## Use
 
 ```sh
@@ -84,6 +86,8 @@ Interactive commands:
 | `/sessions`, `/rename <title>` | saved sessions; name this one |
 | `/remember <note>`, `/memory` | notes Lumo reads every time: `./LUMO.md` (and `AGENTS.md`) for the project, `~/.config/lumo-cli/LUMO.md` for you |
 | `/terse [on\|off]` | shortest answers |
+| `/sign [on\|off]` | Lumo's commits end with `Co-authored-by: Lumo <lumo@proton.me>`, as in Lumo Code (off by default; `"sign": true` or your own trailer text in settings.json, or `--sign`). Added only to a plain `git commit` command, shown in the command before it runs |
+| `/feedback up\|down [style\|wrong\|instructions\|unsafe] [comment]` | rate the last answer for Proton, as the thumbs in the app; your prompt and Lumo's answer go with it only if you say yes when asked. Plan sign-in only |
 | `/image <file>` | attach an image to your next message |
 | `/usage`, `/limits` | tokens used per model; messages left |
 | `!<command>` | run a command yourself; its output goes with your next message |
@@ -111,6 +115,8 @@ lumo-cli mcp login docs                            # sign in once in the browser
 lumo-cli mcp list                                  # mcp tools <name>, mcp enable|disable <name>, mcp logout <name>
 lumo-cli --mcp-config servers.json                 # or inline JSON; --strict-mcp-config ignores mcp.json
 ```
+
+**Proton Mail.** `lumo-cli mcp add proton-mail` connects your mailbox through [Proton Mail Bridge](https://proton.me/mail/bridge), which decrypts mail on your computer and serves it on 127.0.0.1: nothing goes anywhere else. It asks for the username, password, ports and security Bridge shows for the account (Bridge's password, not your Proton one; it is kept in the system keychain). Lumo gets the same four tools as in Lumo Code and the desktop app: `list_messages`, `search_messages`, `read_message` (read-only), and `send_email`, which asks you every time, also in `yolo`. Mail text counts as outside content, like every MCP result.
 
 **Sign-in.** Most hosted servers (GitHub, Slack, Linear, Notion…) ask for OAuth. `lumo-cli mcp login <name>` opens the browser, registers lumo-cli with the server if it allows it, and keeps the tokens in the system keychain (or `~/.config/lumo-cli/mcp-auth/`, readable only by you); they are refreshed by themselves. A session never opens the browser: a server that needs signing in shows `needs sign-in: lumo-cli mcp login <name>` in `mcp list`. The browser comes back to `http://127.0.0.1:33418/callback`; when the server wants a registered app, give it in the config: `"oauth": {"clientId": "…", "clientSecret": "…", "redirectPort": 33418, "scopes": ["…"]}`.
 
@@ -157,6 +163,8 @@ lumo-cli loads Claude Code plugins: their skills (`<plugin>:<skill>`), sub-agent
 
 `/plugins` lists them. Their `commands/` are loaded as `/<plugin>:<name>`.
 
+**Proton's plugins.** The 15 plugins of the Lumo apps' Discover page (Writing, Research, Data, Productivity, Presentations, Privacy and security, Learning, Engineering, Design, Small business, Product management, Sales, Marketing, Finance, People and HR: 68 skills) come with lumo-cli, off. `lumo-cli proton-plugins` lists them; `lumo-cli proton-plugins enable privacy engineering` (or `all`) turns them on, `disable` off. They load as `proton-<name>:<skill>`, and Lumo picks one when a request matches. They are Proton's text, GPL-3.0 like lumo-cli, taken unchanged from the WebClients repository (`scripts/proton-plugins.mjs` regenerates them).
+
 ## With an API key
 
 Your plan is the default and needs no key. To use a Lumo API key instead (billed in API credits, not your plan's quota):
@@ -168,6 +176,38 @@ LUMO_API_KEY=... lumo-cli -p "..."       # or for one run: --api-key <key>
 ```
 
 An explicit key (`--api-key`, `LUMO_API_KEY`) always wins; a saved key is used when you are not signed in with your plan, or with `--auth api-key` (`LUMO_CLI_AUTH=api-key`). Requests then go to `lumo-api.proton.me/v1` as `client_type: api`. The status line shows *API credits* instead of the plan quota. Plan-only features are off with a key: the remaining-quota check, `usage`, resuming a dropped answer and *answer now*. `lumo-cli status` says which one is in use; `lumo-cli logout` forgets both. The key is not checked when saved (the only check would cost a request); a wrong key is reported on first use.
+
+
+Make and manage keys from the terminal (with the plan sign-in), as the web app's API keys panel does:
+
+```sh
+lumo-cli keys                                  # your keys, with expiry
+lumo-cli keys create "laptop" --days 90 --save # a new key, saved for lumo-cli without printing it
+lumo-cli keys create "ci"                      # prints the key once, for another program
+lumo-cli keys delete laptop
+```
+
+## Schedules
+
+```sh
+lumo-cli schedule add "0 9 * * 1-5" -p "Read the open TODOs and update TODO.md" --name todo --notify
+lumo-cli schedule list          # schedule run <id> runs one now; schedule log <id>; schedule remove <id>
+```
+
+The system runs them: crontab on Linux and macOS, a systemd user timer where there is no crontab (Windows is not supported yet). The time is the usual five cron fields (minute hour day month weekday) or `@hourly`, `@daily`, `@weekly`, `@monthly`. Each run is a `-p` prompt in the folder where you added it, on your plan, with nobody at the keyboard: in `--mode auto-edit` (the default) Lumo reads and changes files in that folder, in `--mode plan` it only reads; commands, network access and everything that needs a yes are refused. Runs are saved as sessions named `schedule: <name>` (resume one with `lumo-cli -r`) and appended to the log; `--notify` shows a desktop notification with the last line of the answer (`notify-send` on Linux).
+
+## Other services
+
+lumo-cli is made for Lumo, but like Lumo Code it can talk to any OpenAI-compatible service, with the same tools, permissions and sessions:
+
+```sh
+lumo-cli --provider ollama -m qwen3:8b                 # local, no key
+lumo-cli --provider openrouter -m deepseek/deepseek-chat   # key from $OPENROUTER_API_KEY or: lumo-cli providers set-key openrouter
+lumo-cli --base-url http://localhost:8080/v1 -m my-model
+lumo-cli models --provider ollama                       # the service's models
+```
+
+Presets: `openai`, `anthropic` (its OpenAI-compatible endpoint), `openrouter`, `ollama`, `lmstudio`. Your own go in `~/.config/lumo-cli/providers.json` with Lumo Code's fields: `{"mine": {"base_url": "…", "api_key_env": "MY_KEY", "model": "…", "context_window": 32768, "headers": {…}, "extra_body": {"temperature": 0}}}`. Keys come from `api_key_env`, the keychain (`lumo-cli providers set-key <name>`), or `api_key` in the file (not recommended). With another service the messages go to it as plain JSON, without Lumo's encryption; Lumo's quota, web search, image generation and resumable jobs are not there. The model has to support tool calling for lumo-cli's tools to work.
 
 ## Where the session is stored
 

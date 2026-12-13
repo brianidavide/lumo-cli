@@ -18,6 +18,8 @@ export interface StatusState {
     remaining?: { max?: number; lite?: number; images?: number };
     /** With an API key the turns are billed in API credits: shown instead of the plan quota. */
     apiKey?: boolean;
+    /** Another service answers (--provider): its name, shown instead of the quota. */
+    provider?: string;
     session?: string;
 }
 
@@ -95,7 +97,7 @@ export function statusLine(s: StatusState, cols: number, color = colorOn()): str
     const pct = `${Math.round(share * 100)}%`;
     const ctx = `${contextBar(share, 10, color)} ${pct}${s.contextWindow ? dim(` of ${Math.round(s.contextWindow / 1024)}k`, color) : ''}`;
     const r = s.remaining;
-    const quota = s.apiKey ? yellowish('API credits', color) : r ? dim([r.max !== undefined ? `max ${r.max}` : '', r.lite !== undefined ? `lite ${r.lite}` : ''].filter(Boolean).join(' · '), color) : '';
+    const quota = s.provider ? yellowish(s.provider, color) : s.apiKey ? yellowish('API credits', color) : r ? dim([r.max !== undefined ? `max ${r.max}` : '', r.lite !== undefined ? `lite ${r.lite}` : ''].filter(Boolean).join(' · '), color) : '';
     // Drop the least important pieces first when the terminal is narrow.
     const variants = [
         [model, mode, ctx, quota],

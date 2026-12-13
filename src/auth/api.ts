@@ -4,11 +4,12 @@
  *   access token is refreshed once with the refresh token and the request is retried.
  * - `api-key`: a Lumo API key against lumo-api.proton.me/v1, billed in API credits (as Lumo Code).
  */
+import { activeProvider } from '../providers/index.js';
 import { ACCOUNT_API, APP_VERSION_HEADER, LUMO_API, LUMO_KEY_API } from '../config.js';
 import { apiKey } from './apikey.js';
 import { loadSession, saveSession, type StoredSession } from './session.js';
 
-export type AuthMode = 'plan' | 'api-key';
+export type AuthMode = 'plan' | 'api-key' | 'provider';
 
 export class NotSignedInError extends Error {
     constructor() {
@@ -101,7 +102,9 @@ async function refresh(session: StoredSession): Promise<StoredSession> {
 export class LumoApi {
     private constructor(
         private session: StoredSession | null,
-        private readonly key: string | null = null
+        private readonly key: string | null = null,
+        /** Set with --provider: answers come from another service; Lumo is not called at all. */
+        readonly provider: string | null = null
     ) {}
 
     /**
@@ -109,6 +112,8 @@ export class LumoApi {
      * session; a stored key is used when there is no session or when `--auth api-key` asks for it.
      */
     static async fromStoredSession(): Promise<LumoApi> {
+        const other = activeProvider();
+        if (other) return new LumoApi(null, null, other.name);
         const mode = preferred ?? (process.env.LUMO_CLI_AUTH as AuthMode | undefined);
         const key = await apiKey();
         if (key && (key.source !== 'stored' || mode === 'api-key')) return new LumoApi(null, key.key);
@@ -126,7 +131,7 @@ export class LumoApi {
     }
 
     get mode(): AuthMode {
-        return this.key ? 'api-key' : 'plan';
+        return this.provider ? 'provider' : this.key ? 'api-key' : 'plan';
     }
 
     get uid(): string {
@@ -149,6 +154,7 @@ export class LumoApi {
         path: string,
         init: { method?: string; json?: unknown; headers?: Record<string, string>; signal?: AbortSignal } = {}
     ): Promise<Response> {
+        if (this.provider) throw new Error(`${path.replace(/^ai\/v1\//, '')} is a Lumo feature: not available with --provider ${this.provider}`);
         let url = `${LUMO_API}/${path}`;
         if (this.key) {
             const mapped = KEY_PATHS[path];

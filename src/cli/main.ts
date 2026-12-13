@@ -3,7 +3,7 @@
  * lumo-cli — unofficial agentic terminal client for Proton Lumo, using your Lumo plan.
  */
 import { randomUUID } from 'node:crypto';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, rm, writeFile } from 'node:fs/promises';
 import { basename, extname, join, resolve as resolvePath } from 'node:path';
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
@@ -15,6 +15,16 @@ import { Agent, PERMISSION_MODES, parseMode, TOOL_IMAGES_PREFIX, type AgentEvent
 import { memoryFiles, remember } from '../agent/memory.js';
 import { loadSkills, skillDirs, type Skill } from '../agent/skills.js';
 import { HookRunner, readSettings } from '../agent/hooks.js';
+import { systemKeychain } from '../auth/keychain.js';
+import { DEFAULT_SIGNATURE } from '../agent/sign.js';
+import { createKey, defaultKeyName, deleteKey, listKeys } from '../auth/keys.js';
+import { activeProvider, customProviders, deleteProviderKey, PRESETS, providerModels, providersFile, resolveProvider, saveProviderKey, setActiveProvider } from '../providers/index.js';
+import { providerCompletion } from '../providers/openai.js';
+import { disableProtonPlugins, enabledProtonPlugins, enableProtonPlugins, PROTON_CATALOG, protonPluginDirs } from '../proton-plugins/index.js';
+import { KEYCHAIN_ACCOUNT as BRIDGE_KEYCHAIN_ACCOUNT, passwordFile as bridgePasswordFile, serveProtonMail } from '../mail/proton-mail.js';
+import { addSchedule, loadSchedules, logFile, removeSchedule, runSchedule, selfCommand } from './schedule.js';
+import { compareVersions, installKind, latestVersion, selfUpdate, updateCommand, updateNotice } from './update.js';
+import { FEEDBACK_CATEGORIES, sendFeedback, type FeedbackCategory } from '../lumo/feedback.js';
 import { clipboardImage, Pastes } from './clipboard.js';
 import { forgetAuth } from '../agent/mcp-oauth.js';
 import { PermissionRules, rulesFromSettings, saveAllowRule } from '../agent/rules.js';
@@ -55,9 +65,19 @@ Usage:
   lumo-cli sessions search <words> [--all]   Search saved sessions (this folder; --all: every folder)
   lumo-cli export [id] [--json]     A saved session as Markdown (or JSON); default: the latest here
   lumo-cli trust [dir]              Use the hooks and allow rules in this folder's .lumo/ settings
+  lumo-cli proton-plugins [list|enable|disable] <name>|all
+                                    Proton's skill plugins from the Lumo apps (Writing, Engineering, Privacy…), off by default
+  lumo-cli schedule add "<cron>" -p "<prompt>" [--name n] [--mode auto-edit|plan] [--notify]
+                                    Run a prompt on a schedule (crontab or systemd timer); schedule list|run|log|remove <id>
+  lumo-cli keys [create [name] [--days N] [--save] | delete <name|id>]
+                                    Your Lumo API keys (needs the plan sign-in); --save keeps the new key for lumo-cli without printing it
+  lumo-cli providers [set-key|remove-key <name>]   Other OpenAI-compatible services (openai, anthropic, openrouter, ollama, lmstudio, yours)
+  lumo-cli models [--json]          Models of Lumo, or of the service given with --provider
+  lumo-cli update [--check]         Update lumo-cli (or say the npm command); --check only looks
   lumo-cli mcp list                 MCP servers and their tools
   lumo-cli mcp add <name> <command> [args...]   Add a stdio MCP server (or: add <name> --url <url>)
   lumo-cli mcp remove <name>        Remove an MCP server
+  lumo-cli mcp add proton-mail      Read and send Proton Mail through Proton Mail Bridge (asks for Bridge's settings)
   lumo-cli mcp login <name>         Sign in to a remote MCP server (OAuth in the browser); mcp logout <name> forgets it
   lumo-cli mcp enable|disable <name>  Turn a server on or off;  mcp tools <name>: its tools
   lumo-cli auth status --json       Machine-readable sign-in check
@@ -67,6 +87,9 @@ Usage:
 Options:
       --api-key <key>       Use this Lumo API key for this run (also LUMO_API_KEY); billed in API credits
       --auth <plan|api-key> Which credential to use when both are saved (default: plan; also LUMO_CLI_AUTH)
+      --provider <name>     Another OpenAI-compatible service instead of Lumo (openai, anthropic, openrouter, ollama, lmstudio,
+                            or yours in providers.json); -m names its model. Plain JSON, no Lumo encryption or quota
+      --base-url <url>      An OpenAI-compatible endpoint by address (with --provider: overrides its address)
   -m, --model <name>        ${MODELS.join(' | ')} (default: lumo-max)
       --thinking            Enable reasoning (thinking) mode
       --mode <mode>         ask (default) | auto-edit | yolo | plan
@@ -110,6 +133,8 @@ Interactive commands:
   /export [file]      save this session as Markdown
   /rename <title>     name this session       /remember <note>   add a note to ./LUMO.md
   /memory             show the notes files    /terse [on|off]    shortest answers
+  /feedback up|down [style|wrong|instructions|unsafe] [comment]   rate the last answer (asks before sending it)
+  /sign [on|off]      end Lumo's commits with Co-authored-by: Lumo (off by default)
   /image <file>       attach an image          /usage, /limits    usage and remaining quota
   !<command>          run a shell command yourself; its output goes with your next message
   /undo               undo Lumo's last file change
@@ -121,6 +146,10 @@ Interactive commands:
 `;
 
 interface Options {
+    /** Look for a new version once a day at the start of an interactive session. */
+    updateCheck?: boolean;
+    /** Co-authored-by trailer for Lumo's commits (--sign, settings "sign", /sign). */
+    sign?: string;
     /** Ring the terminal bell when a long turn ends (settings "bell", LUMO_CLI_BELL=0). */
     bell?: boolean;
     /** Show what lumo-cli does in the terminal tab title (settings "terminalTitle"). */
@@ -305,6 +334,21 @@ async function cmdStatus(): Promise<void> {
 let windowsCache: Promise<Map<string, number>> | undefined;
 /** The models' context windows, fetched once per process (empty when the list cannot be read). */
 function windowsOnce(api: LumoApi): Promise<Map<string, number>> {
+    const other = activeProvider();
+    if (other) {
+        // Another service: its context window for every model name the renderer may ask about.
+        windowsCache ??= (async () => {
+            const known =
+                other.context_window ??
+                (await providerModels(other, AbortSignal.timeout(5000)).then(
+                    (list) => list.find((m) => m.id === other.model)?.context_window,
+                    () => undefined
+                )) ??
+                128_000;
+            return new Map([...MODELS, ...MODELS.map(servedModel)].map((m) => [m, known]));
+        })();
+        return windowsCache;
+    }
     windowsCache ??= contextWindows(api).catch(() => new Map<string, number>());
     return windowsCache;
 }
@@ -339,7 +383,7 @@ async function makeAgent(opts: Options, approve?: (req: ApprovalRequest) => Prom
     const rules = rulesFromSettings(settings, trusted);
     if (rules.invalid.length) process.stderr.write(yellow(`lumo-cli: permission rules not understood: ${rules.invalid.join(', ')}\n`));
     const claudePlugins = opts.claudePlugins || settings.some((x) => (!x.project || trusted) && x.data.claudePlugins === true);
-    const plugins = await discoverPlugins(opts.pluginDirs, opts.cwd, claudePlugins);
+    const plugins = await discoverPlugins([...opts.pluginDirs, ...(await protonPluginDirs().catch(() => []))], opts.cwd, claudePlugins);
     const skills = [
         ...(await loadSkills(skillDirs(opts.cwd, opts.skillDirs))),
         ...(await Promise.all(plugins.map((p) => loadSkills([pluginSkillsDir(p)], p.name)))).flat(),
@@ -376,7 +420,10 @@ async function makeAgent(opts: Options, approve?: (req: ApprovalRequest) => Prom
     loadedSkills = skills;
     loadedAgents = agents;
     const windows = await windowsOnce(api);
+    const other = activeProvider();
     const agent: Agent = new Agent({
+        ...(other ? { completer: providerCompletion(other) } : {}),
+        ...(opts.sign ? { sign: opts.sign } : {}),
         contextLimit: () => compactLimit(opts.compactAt, opts.contextWindow ?? windows.get(servedModel(agent.model))),
         ...(opts.maxTurns ? { maxRounds: opts.maxTurns } : {}),
         ...(agents.length ? { agents, agentModels } : {}),
@@ -839,7 +886,8 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
     let remaining: StatusState['remaining'];
     let onApiKey = false;
     const status = (): StatusState => ({
-        model: agent.model,
+        model: activeProvider()?.model ?? agent.model,
+        ...(activeProvider() ? { provider: activeProvider()!.name } : {}),
         served: servedModel(agent.model),
         thinking: agent.reasoning,
         mode: agent.mode,
@@ -874,7 +922,13 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
     // Quota for the status line, without waiting for it.
     LumoApi.fromStoredSession()
         .then(async (api) => {
-            if (api.mode === 'api-key') {
+            if (api.mode === 'provider') {
+                const p = activeProvider()!;
+                process.stdout.write(
+                    yellow(`Using ${p.name} (${p.model ?? 'no model set'}) at ${new URL(p.base_url).host}: not Lumo. `) +
+                        dim("Messages go to that service as plain JSON; Lumo's quota, web search, images and jobs are off.\n")
+                );
+            } else if (api.mode === 'api-key') {
                 onApiKey = true;
                 process.stdout.write(yellow('Using an API key: turns are billed in API credits, not your plan.\n'));
             } else remaining = (await fetchLimits(api)) as StatusState['remaining'];
@@ -897,6 +951,12 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
         if (tty && opts.terminalTitle !== false) process.stdout.write(`\x1b]0;${text.replace(/[\x00-\x1f\x7f]/g, '')}\x07`);
     };
     setTitle(`lumo-cli · ${where}`);
+    if (opts.updateCheck !== false && tty) {
+        void installKind()
+            .then(updateNotice)
+            .then((notice) => notice && process.stdout.write(dim(`${notice}\n`)))
+            .catch(() => undefined);
+    }
     process.on('exit', () => setTitle(''));
     let clipboardBusy = false;
     process.stdin.on('keypress', (_s: string, key: { name?: string; ctrl?: boolean; meta?: boolean } | undefined) => {
@@ -1004,6 +1064,12 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
         }
         current = undefined;
         setTitle(`lumo-cli · ${where}`);
+    if (opts.updateCheck !== false && tty) {
+        void installKind()
+            .then(updateNotice)
+            .then((notice) => notice && process.stdout.write(dim(`${notice}\n`)))
+            .catch(() => undefined);
+    }
         if (opts.bell !== false && tty && Date.now() - started >= 10_000) process.stdout.write('\x07');
         // Messages typed too late for this turn become the next prompt.
         const late = agent.takeSteering();
@@ -1158,6 +1224,47 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
                     agent.setTerse(arg ? arg === 'on' : !agent.terse);
                     process.stdout.write(`terse: ${agent.terse ? 'on' : 'off'}\n`);
                     break;
+                case 'feedback': {
+                    const [vote, ...words] = rest;
+                    const positive = vote === 'up' || vote === '+';
+                    if (!positive && vote !== 'down' && vote !== '-') {
+                        process.stdout.write(`usage: /feedback up [comment] | /feedback down [${Object.keys(FEEDBACK_CATEGORIES).join('|')}] [comment]\n`);
+                        break;
+                    }
+                    const category = !positive && words[0] && words[0] in FEEDBACK_CATEGORIES ? (words.shift() as FeedbackCategory) : undefined;
+                    const last = agent.lastExchange();
+                    if (!last) {
+                        process.stdout.write('no answer to rate yet\n');
+                        break;
+                    }
+                    const share = /^y(es)?$/i.test(
+                        (await ask(`Send Proton your last prompt and Lumo's answer with the vote, to help them? ${dim('(otherwise only the vote and your comment)')} [y/N]: `)).trim()
+                    );
+                    try {
+                        await sendFeedback(await LumoApi.fromStoredSession(), {
+                            positive,
+                            ...(category ? { category } : {}),
+                            ...(words.length ? { comment: words.join(' ') } : {}),
+                            requestedModel: agent.model,
+                            ...(last.tools.length ? { toolsUsed: last.tools } : {}),
+                            ...(share ? { share: { prompt: last.prompt, answer: last.answer } } : {}),
+                        });
+                        process.stdout.write(`${green('Thanks')}: feedback sent${share ? ' with the prompt and the answer' : ''}.\n`);
+                    } catch (error) {
+                        process.stdout.write(red(`${(error as Error).message}\n`));
+                    }
+                    break;
+                }
+                case 'sign': {
+                    const on = arg ? arg === 'on' : !agent.sign;
+                    agent.setSign(on ? (opts.sign ?? DEFAULT_SIGNATURE) : undefined);
+                    process.stdout.write(
+                        on
+                            ? `sign: on, Lumo's commits end with "${agent.sign}" (for this session; "sign": true in settings.json to keep it)\n`
+                            : 'sign: off\n'
+                    );
+                    break;
+                }
                 case 'image': {
                     const path = resolvePath(opts.cwd, arg);
                     if (!arg || !IMAGE_TYPES.has(extname(path).toLowerCase())) {
@@ -1278,6 +1385,13 @@ async function main(): Promise<void> {
             continue: { type: 'boolean', short: 'c' },
             name: { type: 'string', short: 'n' },
             'no-save': { type: 'boolean' },
+            sign: { type: 'boolean' },
+            check: { type: 'boolean' },
+            notify: { type: 'boolean' },
+            provider: { type: 'string' },
+            days: { type: 'string' },
+            save: { type: 'boolean' },
+            'base-url': { type: 'string' },
             md: { type: 'boolean' },
             all: { type: 'boolean' },
             'output-format': { type: 'string', short: 'o' },
@@ -1326,6 +1440,74 @@ async function main(): Promise<void> {
     }
 
     const [first, ...rest] = positionals;
+    if (values.provider || values['base-url']) {
+        setActiveProvider(await resolveProvider({ ...(values.provider ? { provider: values.provider } : {}), ...(values['base-url'] ? { baseUrl: values['base-url'] } : {}), ...(values.model ? { model: values.model } : {}) }));
+    }
+    if (first === 'keys') {
+        const api = await LumoApi.fromStoredSession();
+        const sub = rest[0];
+        const when = (t: number) => (t ? new Date(t * 1000).toISOString().slice(0, 10) : '?');
+        if (sub === 'create') {
+            const days = values.days ? Number(values.days) : 90;
+            const { key, secret } = await createKey(api, rest.slice(1).join(' ') || defaultKeyName(), days);
+            if (values.save) {
+                await saveApiKey(secret);
+                process.stdout.write(
+                    `${green('Created')} ${bold(key.name)} (expires ${when(key.expires)}) and saved it for lumo-cli. ` +
+                        dim('Use it with --auth api-key; turns with it are billed in API credits.\n')
+                );
+            } else {
+                process.stdout.write(`${green('Created')} ${bold(key.name)} (expires ${when(key.expires)}). The key, shown only this once:\n\n${secret}\n\n`);
+            }
+            return;
+        }
+        if (sub === 'delete') {
+            const gone = await deleteKey(api, rest.slice(1).join(' '));
+            process.stdout.write(`deleted ${bold(gone.name)} (${gone.id})\n`);
+            return;
+        }
+        const list = await listKeys(api);
+        process.stdout.write(
+            list.length
+                ? `${list.map((k) => `${bold(k.name)}  ${dim(`created ${when(k.created)} · expires ${when(k.expires)} · ${k.id}`)}`).join('\n')}\n`
+                : 'no Lumo API keys (lumo-cli keys create [name] [--days N] [--save])\n'
+        );
+        return;
+    }
+    if (first === 'models') {
+        const other = activeProvider();
+        const list = other
+            ? await providerModels(other)
+            : (await fetchModels(await LumoApi.fromStoredSession())).map((m) => ({ id: m.id, context_window: m.max_context_length ?? m.context_window }));
+        process.stdout.write(
+            values.json
+                ? `${JSON.stringify(list, null, 2)}\n`
+                : `${list.map((m) => `${m.id}${m.context_window ? dim(`  ${Math.round(m.context_window / 1000)}k`) : ''}`).join('\n')}\n`
+        );
+        return;
+    }
+    if (first === 'providers') {
+        const sub = rest[0];
+        if (sub === 'set-key') {
+            const name = rest[1];
+            if (!name) fail('usage: lumo-cli providers set-key <name>   (the key is read from stdin or typed hidden)');
+            const key = (process.stdin.isTTY ? await readHidden(`API key for ${name}: `) : await new Response(process.stdin as unknown as ReadableStream).text()).trim();
+            if (!key) fail('no key given');
+            process.stdout.write(`saved the key for ${name} in ${await saveProviderKey(name, key)}\n`);
+            return;
+        }
+        if (sub === 'remove-key') {
+            await deleteProviderKey(rest[1] ?? '');
+            process.stdout.write(`forgot the key for ${rest[1] ?? ''}\n`);
+            return;
+        }
+        const custom = await customProviders();
+        const rows = [...Object.entries(PRESETS).filter(([n]) => !custom[n]), ...Object.entries(custom)].map(
+            ([n, c]) => `${bold(n.padEnd(12))} ${c.base_url}${c.model ? dim(`  model ${c.model}`) : ''}${c.api_key_env ? dim(`  key $${c.api_key_env}`) : ''}${custom[n] ? dim('  (providers.json)') : ''}`
+        );
+        process.stdout.write(`${rows.join('\n')}\n${dim(`Use one with --provider <name> -m <model>; add your own in ${providersFile()}.`)}\n`);
+        return;
+    }
     if ((first === 'login' || (first === 'auth' && rest[0] === 'login')) && values['with-api-key']) return cmdLoginApiKey();
     if (first === 'login') return cmdLogin(Boolean(values['no-browser']));
     if (first === 'logout') {
@@ -1346,8 +1528,136 @@ async function main(): Promise<void> {
         process.stdout.write(`${formatUsage(await fetchUsage(await LumoApi.fromStoredSession(), Number(rest[0]) || 7))}\n`);
         return;
     }
+    if (first === 'proton-plugins') {
+        const sub = rest[0];
+        const names = rest.slice(1);
+        if (sub === 'enable' || sub === 'disable') {
+            if (!names.length) fail(`usage: lumo-cli proton-plugins ${sub} <name...>|all`);
+            if (sub === 'enable') {
+                const on = await enableProtonPlugins(names);
+                process.stdout.write(`${green('Enabled')}: ${on.map((p) => `proton-${p.name}`).join(', ')} (${on.reduce((n, p) => n + p.skills.length, 0)} skills). Lumo picks a skill when a request matches; /skills lists them.\n`);
+            } else {
+                const off = await disableProtonPlugins(names);
+                process.stdout.write(off.length ? `disabled: ${off.map((n) => `proton-${n}`).join(', ')}\n` : 'nothing to disable\n');
+            }
+            return;
+        }
+        const on = new Set(await enabledProtonPlugins());
+        process.stdout.write(
+            `${PROTON_CATALOG.plugins
+                .map((p) => `${on.has(p.name) ? green('●') : dim('○')} ${bold(p.name.padEnd(19))} ${p.description} ${dim(`(${p.skills.map((s) => s.name).join(', ')})`)}`)
+                .join('\n')}\n${dim(`Proton's plugins from the Lumo apps (GPL-3.0). Enable: lumo-cli proton-plugins enable <name>|all`)}\n`
+        );
+        return;
+    }
+    if (first === 'schedule') {
+        const sub = rest[0];
+        if (sub === 'add') {
+            const cron = rest[1];
+            const prompt = rest.slice(2).join(' ').trim();
+            if (!cron || !prompt) fail('usage: lumo-cli schedule add "<minute hour day month weekday>" -p "<prompt>" [--name n] [--mode auto-edit|plan] [-m model] [--notify]');
+            const mode = (values.mode ?? 'auto-edit') as string;
+            if (mode !== 'auto-edit' && mode !== 'plan') fail('a schedule runs with nobody to approve: --mode auto-edit (reads and edits files in the folder) or plan (reads only)');
+            const { schedule, backend } = await addSchedule({
+                name: values.name ?? prompt.slice(0, 40),
+                cron,
+                prompt,
+                cwd: resolvePath(values.cwd ?? process.cwd()),
+                mode,
+                ...(values.model ? { model: values.model } : {}),
+                notify: Boolean(values.notify),
+            });
+            process.stdout.write(
+                `${green('Scheduled')} ${bold(schedule.name)} (${schedule.id}) at "${schedule.cron}" with ${backend === 'cron' ? 'crontab' : 'a systemd user timer'}, in ${schedule.cwd}, mode ${schedule.mode}.\n` +
+                    dim(`Each run uses your Lumo plan like a -p prompt. Commands, network access and actions that need a yes are refused. Log: lumo-cli schedule log ${schedule.id}\n`)
+            );
+            return;
+        }
+        if (sub === 'remove') {
+            process.stdout.write((await removeSchedule(rest[1] ?? '')) ? `removed "${rest[1]}"\n` : `no schedule "${rest[1]}"\n`);
+            return;
+        }
+        if (sub === 'run') {
+            process.exitCode = await runSchedule(rest[1] ?? '');
+            return;
+        }
+        if (sub === 'log') {
+            const s = (await loadSchedules()).find((x) => x.id === rest[1] || x.name === rest[1]);
+            if (!s) fail(`no schedule "${rest[1] ?? ''}"`);
+            process.stdout.write((await readFile(logFile(s.id), 'utf8').catch(() => 'no runs yet\n')).slice(-20_000));
+            return;
+        }
+        const list = await loadSchedules();
+        process.stdout.write(
+            list.length
+                ? `${list.map((s) => `${s.id}  ${bold(s.name)}  ${cyan(s.cron)}  ${dim(`${s.mode} · ${s.cwd}${s.notify ? ' · notify' : ''}`)}`).join('\n')}\n`
+                : 'no schedules (lumo-cli schedule add "0 9 * * 1-5" -p "<prompt>")\n'
+        );
+        return;
+    }
+    if (first === 'update') {
+        const kind = await installKind();
+        let latest: string;
+        try {
+            latest = await latestVersion(kind);
+        } catch (error) {
+            fail(`cannot check for updates: ${(error as Error).message}`);
+        }
+        if (compareVersions(latest, CLI_VERSION) <= 0) {
+            process.stdout.write(`lumo-cli ${CLI_VERSION} is the latest version.\n`);
+            return;
+        }
+        if (rest.includes('--check') || values.check) {
+            process.stdout.write(`lumo-cli ${latest} is available (you have ${CLI_VERSION}): ${updateCommand(kind)}\n`);
+            return;
+        }
+        if (kind === 'npm') {
+            process.stdout.write(`lumo-cli ${latest} is available (you have ${CLI_VERSION}). lumo-cli was installed with npm: update it with\n  ${updateCommand(kind)}\n`);
+            return;
+        }
+        await selfUpdate(latest, (line) => process.stdout.write(dim(`${line}\n`)));
+        process.stdout.write(`${green('Updated')} to lumo-cli ${latest}.\n`);
+        return;
+    }
     if (first === 'mcp') {
         const sub = rest[0];
+        if (sub === 'serve' && rest[1] === 'proton-mail') {
+            await serveProtonMail();
+            await new Promise<void>((resolve) => process.stdin.on('close', resolve));
+            return;
+        }
+        if (sub === 'add' && rest[1] === 'proton-mail' && !rest[2]) {
+            process.stdout.write(
+                `Proton Mail through Proton Mail Bridge: Bridge decrypts your mail on this computer and serves it on 127.0.0.1.\n` +
+                    dim(`Open Bridge, choose your account and copy the IMAP/SMTP settings it shows. The password is Bridge's, not your Proton password.\n`)
+            );
+            const rl = createInterface({ input: process.stdin, output: process.stdout });
+            const q = (text: string, def = '') => new Promise<string>((r) => rl.question(`${text}${def ? dim(` [${def}]`) : ''}: `, (a) => r(a.trim() || def)));
+            const username = await q('Bridge username');
+            const imapPort = await q('IMAP port', '1143');
+            const smtpPort = await q('SMTP port', '1025');
+            const sec = await q('Security (starttls or ssl)', 'starttls');
+            rl.close();
+            const password = (await readHidden('Bridge password: ')).trim();
+            if (!username || !password) fail('username and password are needed');
+            const kc = await systemKeychain();
+            let where = 'the system keychain';
+            try {
+                if (!kc) throw new Error('no keychain');
+                await kc.set(password, BRIDGE_KEYCHAIN_ACCOUNT);
+            } catch {
+                await writeFile(bridgePasswordFile(), JSON.stringify({ password }), { mode: 0o600 });
+                where = bridgePasswordFile();
+            }
+            const self = await selfCommand();
+            await addPersonalServer('proton-mail', {
+                command: self[0]!,
+                args: [...self.slice(1), 'mcp', 'serve', 'proton-mail'],
+                env: { BRIDGE_USERNAME: username, BRIDGE_IMAP_PORT: imapPort, BRIDGE_SMTP_PORT: smtpPort, BRIDGE_SECURITY: sec },
+            });
+            process.stdout.write(`${green('Added')} proton-mail to ${personalMcpFile()} (password in ${where}). Check it with: lumo-cli mcp tools proton-mail\n`);
+            return;
+        }
         if (sub === 'add') {
             const name = rest[1];
             if (!name) fail('usage: lumo-cli mcp add <name> <command> [args...]  |  mcp add <name> --url <url>');
@@ -1362,6 +1672,10 @@ async function main(): Promise<void> {
             const name = rest[1] ?? '';
             const removed = await removePersonalServer(name);
             if (removed) await forgetAuth(name);
+            if (removed && name === 'proton-mail') {
+                await (await systemKeychain())?.delete(BRIDGE_KEYCHAIN_ACCOUNT).catch(() => undefined);
+                await rm(bridgePasswordFile(), { force: true });
+            }
             process.stdout.write(removed ? `removed "${name}"\n` : `no server "${name}"\n`);
             return;
         }
@@ -1446,8 +1760,9 @@ async function main(): Promise<void> {
     }
     if (first === 'auth' && rest[0] === 'login') return cmdLogin(Boolean(values['no-browser']));
 
-    const model = (values.model ?? 'lumo-max') as ModelChoice;
-    if (!(MODELS as readonly string[]).includes(model)) fail(`unknown model "${model}" (${MODELS.join(', ')})`);
+    // With --provider, -m names the service's model (kept in the provider); Lumo's model choice stays unused.
+    const model = (activeProvider() ? 'lumo-max' : (values.model ?? 'lumo-max')) as ModelChoice;
+    if (!(MODELS as readonly string[]).includes(model)) fail(`unknown model "${model}" (${MODELS.join(', ')}; another service: --provider)`);
     let mode: PermissionMode = 'ask';
     if (values.mode) {
         const m = parseMode(values.mode);
@@ -1472,6 +1787,8 @@ async function main(): Promise<void> {
     };
     const settingsList = (await readSettings(cwd).catch(() => [])).slice().reverse(); // project before user
     const settingOff = (key: string) => settingsList.find(({ data }) => typeof data[key] === 'boolean')?.data[key] === false;
+    const signSetting = settingsList.find(({ data }) => data.sign !== undefined)?.data.sign;
+    const signature = values.sign || signSetting === true ? DEFAULT_SIGNATURE : typeof signSetting === 'string' && signSetting.trim() ? signSetting.trim() : undefined;
     const compactAtText = values['compact-at'] ?? fromSettings('compactAt');
     const compactAt = compactAtText ? parseCompactAt(compactAtText) : DEFAULT_COMPACT_AT;
     if (!compactAt) fail(`invalid --compact-at "${compactAtText}" (a share like 80% or tokens like 100k)`);
@@ -1488,6 +1805,8 @@ async function main(): Promise<void> {
 
     const opts: Options = {
         compactAt,
+        ...(signature ? { sign: signature } : {}),
+        updateCheck: !settingOff('updateCheck') && process.env.LUMO_CLI_NO_UPDATE_CHECK !== '1' && !process.env.CI,
         bell: !settingOff('bell') && process.env.LUMO_CLI_BELL !== '0',
         terminalTitle: !settingOff('terminalTitle'),
         ...(contextWindow ? { contextWindow } : {}),
