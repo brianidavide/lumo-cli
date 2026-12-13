@@ -1,6 +1,7 @@
 import { createArtifactTool } from './artifact.js';
 import { editFileTool, listDirTool, readFileTool, writeFileTool } from './files.js';
 import { readOutputTool } from './read-output.js';
+import { readSessionTool, rememberTool, searchSessionsTool } from './recall.js';
 import { globTool, grepTool } from './search.js';
 import { shellTool } from './shell.js';
 import type { LocalTool } from './types.js';
@@ -14,6 +15,9 @@ export const ALL_TOOLS: LocalTool[] = [
     grepTool,
     shellTool,
     readOutputTool,
+    searchSessionsTool,
+    readSessionTool,
+    rememberTool,
     createArtifactTool(),
 ];
 
