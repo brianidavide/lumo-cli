@@ -1,0 +1,91 @@
+CONFRONTO 1440×900: 53 differenze su 71 cose nello schermo · pixel diversi 6,11%
+  SPOSTATE 24 cose della stessa quantità, y +11 px: span «/\_/\» · span «( •ᴥ• )» · span «╰─────╯» …
+  SPOSTATE 20 cose della stessa quantità, y +59 px: div.stato · span «◆» · span «lumo-max» #2 …
+  MISURA div.finestra: 738×471 → 738×530
+  SPOSTATO h2 «An example of approving a file edit»: y 129→134.5 (+5,5)
+  SPOSTATO span «lumo-max»: y 175→210 (+35)
+  MISURA span «lumo-max»: 607×72 → 607×24
+  SPOSTATO span «/help commands · @file attach · ! shell · ⇧⇥ mod»: y 225→234 (+9)
+  MISURA span «/help commands · @file attach · ! shell · ⇧⇥ mod»: 567×20 → 607×24
+  MANCA div#seguito: era a 0,769, 1440×956.5
+  MANCA p «[direzione: sotto il primo schermo la pagina non»: era a 63.5,847, 1313.5×19.5
+  IN PIÙ section.tratto.tratto--terminale: a 0,828, 1440×464
+  si muove, non confrontato: span «_»
+CONFRONTO 390×844: 63 differenze su 32 cose nello schermo · pixel diversi 28,78%
+  SPOSTATE 8 cose della stessa quantità, y -271,5 px: span «lumo-max» · span «◆» · span «lumo-cli» #3 …
+  SPOSTATE 7 cose della stessa quantità, y -272 px: span «·» · span «ask» · span «·» #2 …
+  SPOSTATO h1 «Unofficial terminal agent for Proton Lumo»: y 104→80 (-24)
+  MISURA h1 «Unofficial terminal agent for Proton Lumo»: 350×112.5 → 350×100
+  CARATTERE h1 «Unofficial terminal agent for Proton Lumo»: Inter 650 36px → Inter 650 32px
+  SPOSTATO span «lumo-cli» #2: y 100→77 (-23)
+  MISURA span «lumo-cli» #2: 136.5×44 → 122.5×39
+  CARATTERE span «lumo-cli» #2: Inter 650 36px → Inter 650 32px
+  SPOSTATO span «|»: x 164.5→149.5 (-15), y 100→77 (-23)
+  MISURA span «|»: 11×44 → 10×39
+  CARATTERE span «|»: Inter 400 36px → Inter 400 32px
+  SPOSTATO p «lumo-cli is an independent project with no affil»: y 240.5→196 (-44,5)
+  MISURA p «lumo-cli is an independent project with no affil»: 350×142.5 → 350×96
+  CARATTERE p «lumo-cli is an independent project with no affil»: Inter 400 19px → Inter 400 16px
+  MANCA a «Install for Linux, macOS or Windows»: era a 20,415, 350×50
+  MANCA span «↓»: era a 331,428, 14×24
+  MANCA div.riga-comando: era a 20,477, 350×66
+  MANCA code «npm install -g @brianidavide/lumo-cli»: era a 37,489, 264×42
+  MANCA button.copia: era a 313,486, 48×48
+  MANCA svg.copia__icona: era a 329,502, 16×16
+  SPOSTATO div.finestra: y 591→308 (-283)
+  MISURA div.finestra: 350×416.5 → 350×488.5
+  SPOSTATO h2 «An example of approving a file edit»: y 600→322.5 (-277,5)
+  IN PIÙ button.menu__pulsante: a 227,14, 44×44
+  IN PIÙ p «+# Installation»: a 37,577, 316×21
+  IN PIÙ p «Allow ? [ ]es / [ ]o / [ ]lways for edit / [ ] a»: a 37,598, 316×66.5
+  IN PIÙ span «?»: a 37,600, 8×17
+  IN PIÙ span «edit README.md»: a 101,600, 112×17
+  IN PIÙ button «y»: a 245,598, 18×23
+  IN PIÙ button «n»: a 319,598, 18×23
+  IN PIÙ button «a»: a 61,620.5, 18×23
+  IN PIÙ button «f»: a 231,620.5, 18×23
+  IN PIÙ div.tasti: a 21,690.5, 348×61
+  IN PIÙ button «y» #2: a 33,699.5, 58.5×44
+  IN PIÙ button «n» #2: a 99.5,699.5, 58.5×44
+  IN PIÙ button «a» #2: a 166,699.5, 58.5×44
+  IN PIÙ button «f» #2: a 232,699.5, 58.5×44
+  IN PIÙ button «⇧⇥»: a 298.5,699.5, 58.5×44
+  IN PIÙ div.stato: a 21,751.5, 348×44
+  IN PIÙ span «◆» #2: a 37,761.5, 8×21
+  IN PIÙ span «lumo-max» #2: a 53,761.5, 64×21
+  IN PIÙ span «│»: a 125,761.5, 8×21
+  IN PIÙ span «ask» #2: a 146,761.5, 24×21
+  IN PIÙ span «│» #2: a 183,761.5, 8×21
+  IN PIÙ span «3%»: a 199,761.5, 74×21
+  IN PIÙ span «▰»: a 199,762.5, 10×17
+  IN PIÙ span «▱▱▱▱»: a 209,762.5, 40×17
+  IN PIÙ div.file: a 20,812.5, 350×47
+  IN PIÙ span «README.md»: a 37,825.5, 72×21
+  IN PIÙ span «# Setup»: a 125,825.5, 228×21
+  si muove, non confrontato: span «_»
+CONFRONTO 1024×768: 52 differenze su 70 cose nello schermo · pixel diversi 7,9%
+  SPOSTATE 24 cose della stessa quantità, y +11 px: span «/\_/\» · span «( •ᴥ• )» · span «╰─────╯» …
+  SPOSTATE 20 cose della stessa quantità, y +59 px: div.stato · span «◆» · span «lumo-max» #2 …
+  SPOSTATO code «npm install -g @brianidavide/lumo-cli»: y 631→620.5 (-10,5)
+  MISURA code «npm install -g @brianidavide/lumo-cli»: 283×21 → 283×42
+  MISURA div.finestra: 517×471 → 517×530
+  SPOSTATO h2 «An example of approving a file edit»: y 129→134.5 (+5,5)
+  SPOSTATO span «lumo-max»: y 175→210 (+35)
+  MISURA span «lumo-max»: 386×72 → 386×24
+  SPOSTATO span «/help commands · @file attach · ! shell · ⇧⇥ mod»: y 225→234 (+9)
+  MISURA span «/help commands · @file attach · ! shell · ⇧⇥ mod»: 567×20 → 386×24
+  si muove, non confrontato: span «_»
+CONFRONTO 1366×640: 46 differenze su 65 cose nello schermo · pixel diversi 7,25%
+  SPOSTATE 24 cose della stessa quantità, y +11 px: span «/\_/\» · span «( •ᴥ• )» · span «╰─────╯» …
+  SPOSTATE 13 cose della stessa quantità, y +59 px: div.stato · span «◆» · span «lumo-max» #2 …
+  MISURA div.finestra: 698.5×471 → 698.5×530
+  SPOSTATO h2 «An example of approving a file edit»: y 105→110.5 (+5,5)
+  SPOSTATO span «lumo-max»: y 151→186 (+35)
+  MISURA span «lumo-max»: 567.5×72 → 567.5×24
+  SPOSTATO span «/help commands · @file attach · ! shell · ⇧⇥ mod»: y 201→210 (+9)
+  MISURA span «/help commands · @file attach · ! shell · ⇧⇥ mod»: 567×20 → 567.5×24
+  MANCA div.file: era a 607,583, 698.5×47
+  MANCA span «README.md»: era a 624,596, 72×21
+  MANCA span «# Setup»: era a 712,596, 576.5×21
+  si muove, non confrontato: span «_»
+Il confronto con la scelta non regge a 4 misure (foto e differenze in /workspace/LUMO CLI/design/percorso/prove/confronta-scelta-1)

@@ -1,0 +1,75 @@
+CONFRONTO 1440×900: solo differenze ammesse su 71 cose nello schermo · pixel diversi 0,27%
+  ammessa SPOSTATO span «lumo-max»: y 175→199 (+24) · perché: il banner ha ora una riga per elemento (banner__linea) per finire con «…» come fit() di screen.ts: stesso testo, stesso posto a vista (giudizio, problema 3)
+  ammessa MISURA span «lumo-max»: 607×72 → 607×24 · perché: il banner ha ora una riga per elemento (banner__linea) per finire con «…» come fit() di screen.ts: stesso testo, stesso posto a vista (giudizio, problema 3)
+  ammessa SPOSTATO span «/help commands · @file attach · ! shell · ⇧⇥ mod»: y 225→223 (-2) · perché: stessa ragione: la riga dei comandi finisce con «…» invece di tagliarsi (giudizio, problema 3)
+  ammessa MISURA span «/help commands · @file attach · ! shell · ⇧⇥ mod»: 567×20 → 607×24 · perché: stessa ragione: la riga dei comandi finisce con «…» invece di tagliarsi (giudizio, problema 3)
+  ammessa MANCA div#seguito: era a 0,769, 1440×956.5 · perché: il segnaposto sotto il primo schermo è sostituito dalla pagina intera (incarico 09)
+  ammessa MANCA p «[direzione: sotto il primo schermo la pagina non»: era a 63.5,847, 1313.5×19.5 · perché: la nota di lavoro nel primo schermo è tolta (giudizio, minore 11)
+  ammessa IN PIÙ section.tratto.tratto--terminale: a 0,769, 1440×464 · perché: il primo tratto della pagina intera, l'installazione
+  si muove, non confrontato: span «_»
+CONFRONTO 390×844: 29 differenze su 32 cose nello schermo · pixel diversi 29,99%
+  CARATTERE span «lumo-cli» #2: Inter 650 36px → Inter 650 32px
+  CARATTERE span «|»: Inter 400 36px → Inter 400 32px
+  MANCA span «↓»: era a 331,428, 14×24
+  MANCA code «npm install -g @brianidavide/lumo-cli»: era a 37,489, 264×42
+  IN PIÙ p «+# Installation»: a 37,566, 316×21
+  IN PIÙ p «Allow ? [ ]es / [ ]o / [ ]lways for edit / [ ] a»: a 37,586.5, 316×66.5
+  IN PIÙ span «?»: a 37,588.5, 8×17
+  IN PIÙ span «edit README.md»: a 101,588.5, 112×17
+  IN PIÙ button «y»: a 245,586.5, 18×23
+  IN PIÙ button «n»: a 319,586.5, 18×23
+  IN PIÙ button «a»: a 61,609.5, 18×23
+  IN PIÙ button «f»: a 231,609.5, 18×23
+  IN PIÙ button «y» #2: a 33,688.5, 58.5×44
+  IN PIÙ button «n» #2: a 99.5,688.5, 58.5×44
+  IN PIÙ button «a» #2: a 166,688.5, 58.5×44
+  IN PIÙ button «f» #2: a 232,688.5, 58.5×44
+  IN PIÙ button «⇧⇥»: a 298.5,688.5, 58.5×44
+  IN PIÙ div.stato: a 21,740.5, 348×44
+  IN PIÙ span «◆» #2: a 37,750.5, 8×21
+  IN PIÙ span «lumo-max» #2: a 53,750.5, 64×21
+  IN PIÙ span «│»: a 125,750.5, 8×21
+  IN PIÙ span «ask» #2: a 146,750.5, 24×21
+  IN PIÙ span «│» #2: a 183,750.5, 8×21
+  IN PIÙ span «3%»: a 199,750.5, 74×21
+  IN PIÙ span «▰»: a 199,751.5, 10×17
+  IN PIÙ span «▱▱▱▱»: a 209,751.5, 40×17
+  IN PIÙ div.file: a 20,801, 350×47
+  IN PIÙ span «README.md»: a 37,814, 72×21
+  IN PIÙ span «# Setup»: a 125,814, 228×21
+  ammessa SPOSTATO h1 «Unofficial terminal agent for Proton Lumo»: y 104→80 (-24), con 4 differenze di ciò che ha dentro · perché: al telefono il titolo passa a 32 px perché la domanda stia nel primo schermo (decisione 7)
+  ammessa MISURA h1 «Unofficial terminal agent for Proton Lumo»: 350×112.5 → 350×100 · perché: al telefono il titolo passa a 32 px perché la domanda stia nel primo schermo (decisione 7)
+  ammessa CARATTERE h1 «Unofficial terminal agent for Proton Lumo»: Inter 650 36px → Inter 650 32px · perché: al telefono il titolo passa a 32 px perché la domanda stia nel primo schermo (decisione 7)
+  ammessa SPOSTATO p «lumo-cli is an independent project with no affil»: y 240.5→196 (-44,5) · perché: al telefono l'attacco a 16 px, stessa ragione (decisione 7)
+  ammessa MISURA p «lumo-cli is an independent project with no affil»: 350×142.5 → 350×96 · perché: al telefono l'attacco a 16 px, stessa ragione (decisione 7)
+  ammessa CARATTERE p «lumo-cli is an independent project with no affil»: Inter 400 19px → Inter 400 16px · perché: al telefono l'attacco a 16 px, stessa ragione (decisione 7)
+  ammessa MANCA a «Install for Linux, macOS or Windows»: era a 20,415, 350×50 · perché: al telefono il comando principale scende sotto la sessione, appena sotto il primo schermo (decisione 7: prima la domanda)
+  ammessa MANCA div.riga-comando: era a 20,477, 350×66 · perché: stessa ragione (decisione 7)
+  ammessa MANCA button.copia: era a 313,486, 48×48 · perché: stessa ragione (decisione 7)
+  ammessa MANCA svg.copia__icona: era a 329,502, 16×16 · perché: stessa ragione (decisione 7)
+  ammessa SPOSTATO div.finestra: y 591→308 (-283), con 14 differenze di ciò che ha dentro · perché: a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)
+  ammessa MISURA div.finestra: 350×416.5 → 350×477.5 · perché: a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)
+  ammessa SPOSTATO h2 «An example of approving a file edit»: y 600→317 (-283) · perché: al telefono la sessione sale sopra i comandi (decisione 7)
+  ammessa SPOSTATO span «lumo-max»: y 645.5→362.5 (-283) · perché: il banner ha ora una riga per elemento (banner__linea) per finire con «…» come fit() di screen.ts: stesso testo, stesso posto a vista (giudizio, problema 3)
+  ammessa IN PIÙ button.menu__pulsante: a 227,14, 44×44 · perché: il menu al telefono chiesto dal proprietario (decisione 7)
+  ammessa IN PIÙ div.tasti: a 21,679.5, 348×61 · perché: la riga dei tasti y, n, a, f, ⇧⇥ di 44 px al telefono (decisione 7)
+  si muove, non confrontato: span «_»
+CONFRONTO 1024×768: 7 differenze su 69 cose nello schermo · pixel diversi 4,53%
+  SPOSTATE 7 cose della stessa quantità, y +48 px: div.file · span «README.md» · span «# Setup» …
+  ammessa SPOSTATO code «npm install -g @brianidavide/lumo-cli»: y 631→620.5 (-10,5) · perché: il comando va a capo fra le parole invece di tagliarsi a 1024 (giudizio, problema 2)
+  ammessa MISURA code «npm install -g @brianidavide/lumo-cli»: 283×21 → 283×42 · perché: il comando va a capo fra le parole invece di tagliarsi a 1024 (giudizio, problema 2)
+  ammessa MISURA div.finestra: 517×471 → 517×519, con 11 differenze di ciò che ha dentro · perché: a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)
+  ammessa SPOSTATO span «lumo-max»: y 175→199 (+24) · perché: il banner ha ora una riga per elemento (banner__linea) per finire con «…» come fit() di screen.ts: stesso testo, stesso posto a vista (giudizio, problema 3)
+  ammessa MISURA span «lumo-max»: 386×72 → 386×24 · perché: il banner ha ora una riga per elemento (banner__linea) per finire con «…» come fit() di screen.ts: stesso testo, stesso posto a vista (giudizio, problema 3)
+  ammessa SPOSTATO span «/help commands · @file attach · ! shell · ⇧⇥ mod»: y 225→223 (-2) · perché: stessa ragione: la riga dei comandi finisce con «…» invece di tagliarsi (giudizio, problema 3)
+  ammessa MISURA span «/help commands · @file attach · ! shell · ⇧⇥ mod»: 567×20 → 386×24 · perché: stessa ragione: la riga dei comandi finisce con «…» invece di tagliarsi (giudizio, problema 3)
+  ammessa SPOSTATO div.stato: y 543→591 (+48) · perché: a 1024 lo schermo tiene due righe in più (--righe-schermo-medio): la risposta non sposta più il file di 20-31 px (giudizio, problema 1)
+  ammessa SPOSTATO span «lumo-max» #2: y 553→601 (+48) · perché: il banner ha ora una riga per elemento (banner__linea) per finire con «…» come fit() di screen.ts: stesso testo, stesso posto a vista (giudizio, problema 3)
+  si muove, non confrontato: span «_»
+CONFRONTO 1366×640: solo differenze ammesse su 66 cose nello schermo · pixel diversi 0%
+  ammessa SPOSTATO span «lumo-max»: y 151→175 (+24) · perché: il banner ha ora una riga per elemento (banner__linea) per finire con «…» come fit() di screen.ts: stesso testo, stesso posto a vista (giudizio, problema 3)
+  ammessa MISURA span «lumo-max»: 567.5×72 → 567.5×24 · perché: il banner ha ora una riga per elemento (banner__linea) per finire con «…» come fit() di screen.ts: stesso testo, stesso posto a vista (giudizio, problema 3)
+  ammessa SPOSTATO span «/help commands · @file attach · ! shell · ⇧⇥ mod»: y 201→199 (-2) · perché: stessa ragione: la riga dei comandi finisce con «…» invece di tagliarsi (giudizio, problema 3)
+  ammessa MISURA span «/help commands · @file attach · ! shell · ⇧⇥ mod»: 567×20 → 567.5×24 · perché: stessa ragione: la riga dei comandi finisce con «…» invece di tagliarsi (giudizio, problema 3)
+  si muove, non confrontato: span «_»
+Il confronto con la scelta non regge a 2 misure (foto e differenze in /workspace/LUMO CLI/design/percorso/prove/confronta-scelta-3)

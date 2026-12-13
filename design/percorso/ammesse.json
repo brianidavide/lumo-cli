@@ -1,0 +1,204 @@
+[
+ {
+  "chi": "lumo-max",
+  "che": [
+   "SPOSTATO",
+   "MISURA"
+  ],
+  "perche": "il banner ha ora una riga per elemento (banner__linea) per finire con «…» come fit() di screen.ts: stesso testo, stesso posto a vista (giudizio, problema 3)"
+ },
+ {
+  "chi": "/help commands",
+  "che": [
+   "SPOSTATO",
+   "MISURA"
+  ],
+  "perche": "stessa ragione: la riga dei comandi finisce con «…» invece di tagliarsi (giudizio, problema 3)"
+ },
+ {
+  "chi": "seguito",
+  "che": "MANCA",
+  "perche": "il segnaposto sotto il primo schermo è sostituito dalla pagina intera (incarico 09)"
+ },
+ {
+  "chi": "[direzione:",
+  "che": "MANCA",
+  "perche": "la nota di lavoro nel primo schermo è tolta (giudizio, minore 11)"
+ },
+ {
+  "chi": "tratto",
+  "che": "IN PIÙ",
+  "perche": "il primo tratto della pagina intera, l'installazione"
+ },
+ {
+  "chi": "div.stato",
+  "che": "SPOSTATO",
+  "perche": "a 1024 lo schermo tiene due righe in più (--righe-schermo-medio): la risposta non sposta più il file di 20-31 px (giudizio, problema 1)"
+ },
+ {
+  "chi": "div.finestra",
+  "che": [
+   "MISURA",
+   "SPOSTATO"
+  ],
+  "perche": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)"
+ },
+ {
+  "chi": "npm install",
+  "che": [
+   "SPOSTATO",
+   "MISURA"
+  ],
+  "perche": "il comando va a capo fra le parole invece di tagliarsi a 1024 (giudizio, problema 2)"
+ },
+ {
+  "chi": "Unofficial terminal agent",
+  "che": [
+   "SPOSTATO",
+   "MISURA",
+   "CARATTERE"
+  ],
+  "perche": "al telefono il titolo passa a 32 px perché la domanda stia nel primo schermo (decisione 7)"
+ },
+ {
+  "chi": "lumo-cli is an independent",
+  "che": [
+   "SPOSTATO",
+   "MISURA",
+   "CARATTERE"
+  ],
+  "perche": "al telefono l'attacco a 16 px, stessa ragione (decisione 7)"
+ },
+ {
+  "chi": "Install for Linux",
+  "che": "MANCA",
+  "perche": "al telefono il comando principale scende sotto la sessione, appena sotto il primo schermo (decisione 7: prima la domanda)"
+ },
+ {
+  "chi": "riga-comando",
+  "che": "MANCA",
+  "perche": "stessa ragione (decisione 7)"
+ },
+ {
+  "chi": "copia",
+  "che": "MANCA",
+  "perche": "stessa ragione (decisione 7)"
+ },
+ {
+  "chi": "menu__pulsante",
+  "che": "IN PIÙ",
+  "perche": "il menu al telefono chiesto dal proprietario (decisione 7)"
+ },
+ {
+  "chi": "tasti",
+  "che": "IN PIÙ",
+  "perche": "la riga dei tasti y, n, a, f, ⇧⇥ di 44 px al telefono (decisione 7)"
+ },
+ {
+  "chi": "An example of approving",
+  "che": "SPOSTATO",
+  "perche": "al telefono la sessione sale sopra i comandi (decisione 7)"
+ },
+ {
+  "chi": "div.file",
+  "che": [
+   "SPOSTATO",
+   "IN PIÙ"
+  ],
+  "perche": "a 1024 il file scende con le due righe in più (problema 1); al telefono entra nel primo schermo sotto la sessione (decisione 7)"
+ },
+ {
+  "chi": "README.md",
+  "che": [
+   "SPOSTATO",
+   "IN PIÙ"
+  ],
+  "perche": "il nome del file, segue il file"
+ },
+ {
+  "chi": "# Setup",
+  "che": [
+   "SPOSTATO",
+   "IN PIÙ"
+  ],
+  "perche": "la riga del file, segue il file"
+ },
+ {
+  "chi": "Allow",
+  "che": [
+   "IN PIÙ"
+  ],
+  "perche": "al telefono la domanda di permesso entra nel primo schermo (decisione 7)"
+ },
+ {
+  "chi": "Installation",
+  "che": [
+   "IN PIÙ"
+  ],
+  "perche": "riga del diff che entra nel primo schermo al telefono (decisione 7)"
+ },
+ {
+  "chi": "edit README.md",
+  "che": [
+   "IN PIÙ"
+  ],
+  "perche": "parte della domanda, decisione 7"
+ },
+ {
+  "chi": "button",
+  "che": [
+   "IN PIÙ"
+  ],
+  "perche": "i tasti della domanda e la riga dei tasti al telefono (decisione 7)"
+ },
+ {
+  "chi": "stato",
+  "che": [
+   "IN PIÙ",
+   "SPOSTATO"
+  ],
+  "perche": "la riga di stato entra nel primo schermo al telefono (decisione 7)"
+ },
+ {
+  "chi": "span",
+  "che": [
+   "IN PIÙ"
+  ],
+  "perche": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+ },
+ {
+  "chi": "p «",
+  "che": [
+   "IN PIÙ"
+  ],
+  "perche": "righe del terminale che entrano nel primo schermo al telefono (decisione 7)"
+ },
+ {
+  "chi": "lumo-cli",
+  "che": [
+   "CARATTERE"
+  ],
+  "perche": "al telefono il titolo a 32 px (decisione 7)"
+ },
+ {
+  "chi": "|",
+  "che": [
+   "CARATTERE"
+  ],
+  "perche": "al telefono il titolo a 32 px (decisione 7)"
+ },
+ {
+  "chi": "↓",
+  "che": [
+   "MANCA"
+  ],
+  "perche": "il comando principale scende sotto la sessione al telefono (decisione 7)"
+ },
+ {
+  "chi": "code",
+  "che": [
+   "MANCA"
+  ],
+  "perche": "il comando npm scende sotto la sessione al telefono (decisione 7)"
+ }
+]

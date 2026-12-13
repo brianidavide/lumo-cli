@@ -1,0 +1,243 @@
+{
+ "scelta": "http://127.0.0.1:44521/index.html",
+ "adesso": "http://127.0.0.1:33141/index.html",
+ "attesa": 7000,
+ "ridotto": false,
+ "tolleranza": 1,
+ "esiti": [
+  {
+   "misura": "1440x900",
+   "y": 0,
+   "cose": 71,
+   "differenze": [
+    {
+     "chi": "span «lumo-max»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 175→199 (+24)"
+    },
+    {
+     "chi": "span «lumo-max»",
+     "che": "MISURA",
+     "dettaglio": "607×72 → 607×24"
+    },
+    {
+     "chi": "span «/help commands · @file attach · ! shell · ⇧⇥ mod»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 225→223 (-2)"
+    },
+    {
+     "chi": "span «/help commands · @file attach · ! shell · ⇧⇥ mod»",
+     "che": "MISURA",
+     "dettaglio": "567×20 → 607×24"
+    },
+    {
+     "chi": "div#seguito",
+     "che": "MANCA",
+     "dettaglio": "era a 0,769, 1440×956.5"
+    },
+    {
+     "chi": "p «[direzione: sotto il primo schermo la pagina non»",
+     "che": "MANCA",
+     "dettaglio": "era a 63.5,847, 1313.5×19.5"
+    },
+    {
+     "chi": "section.tratto.tratto--terminale",
+     "che": "IN PIÙ",
+     "dettaglio": "a 0,769, 1440×464"
+    }
+   ],
+   "ammesse": [],
+   "stessa_cosa": [],
+   "in_movimento": [
+    "span «_»"
+   ],
+   "pixel_diversi_percento": 0.27,
+   "errori": []
+  },
+  {
+   "misura": "1024x768",
+   "y": 0,
+   "cose": 69,
+   "differenze": [
+    {
+     "chi": "code «npm install -g @brianidavide/lumo-cli»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 631→620.5 (-10,5)"
+    },
+    {
+     "chi": "code «npm install -g @brianidavide/lumo-cli»",
+     "che": "MISURA",
+     "dettaglio": "283×21 → 283×42"
+    },
+    {
+     "chi": "div.finestra",
+     "che": "MISURA",
+     "dettaglio": "517×471 → 517×519"
+    },
+    {
+     "chi": "span «lumo-max»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 175→199 (+24)"
+    },
+    {
+     "chi": "span «lumo-max»",
+     "che": "MISURA",
+     "dettaglio": "386×72 → 386×24"
+    },
+    {
+     "chi": "span «/help commands · @file attach · ! shell · ⇧⇥ mod»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 225→223 (-2)"
+    },
+    {
+     "chi": "span «/help commands · @file attach · ! shell · ⇧⇥ mod»",
+     "che": "MISURA",
+     "dettaglio": "567×20 → 386×24"
+    },
+    {
+     "chi": "div.stato",
+     "che": "SPOSTATO",
+     "dettaglio": "y 543→591 (+48)"
+    },
+    {
+     "chi": "span «◆»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 553→601 (+48)"
+    },
+    {
+     "chi": "span «lumo-max» #2",
+     "che": "SPOSTATO",
+     "dettaglio": "y 553→601 (+48)"
+    },
+    {
+     "chi": "span «│»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 553→601 (+48)"
+    },
+    {
+     "chi": "button.modo",
+     "che": "SPOSTATO",
+     "dettaglio": "y 552→600 (+48)"
+    },
+    {
+     "chi": "span «mode»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 555→603 (+48)"
+    },
+    {
+     "chi": "span «ask» #2",
+     "che": "SPOSTATO",
+     "dettaglio": "y 553→601 (+48)"
+    },
+    {
+     "chi": "span «(⇧⇥)»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 555→603 (+48)"
+    },
+    {
+     "chi": "span «│» #2",
+     "che": "SPOSTATO",
+     "dettaglio": "y 553→601 (+48)"
+    },
+    {
+     "chi": "span «3%»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 553→601 (+48)"
+    },
+    {
+     "chi": "span «▰»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 555→603 (+48)"
+    },
+    {
+     "chi": "span «▱▱▱▱»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 555→603 (+48)"
+    },
+    {
+     "chi": "span «▱▱▱▱▱»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 555→603 (+48)"
+    },
+    {
+     "chi": "div.file",
+     "che": "SPOSTATO",
+     "dettaglio": "y 607→655 (+48)"
+    },
+    {
+     "chi": "span «README.md»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 620→668 (+48)"
+    },
+    {
+     "chi": "span «# Setup»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 620→668 (+48)"
+    },
+    {
+     "chi": "p «Enter to apply the edit or to keep the original »",
+     "che": "SPOSTATO",
+     "dettaglio": "y 666→714 (+48)"
+    },
+    {
+     "chi": "code «y»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 666→714 (+48)"
+    },
+    {
+     "chi": "code «n»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 666→714 (+48)"
+    },
+    {
+     "chi": "code «/mode»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 685.5→733.5 (+48)"
+    }
+   ],
+   "ammesse": [],
+   "stessa_cosa": [],
+   "in_movimento": [
+    "span «_»"
+   ],
+   "pixel_diversi_percento": 4.53,
+   "errori": []
+  },
+  {
+   "misura": "1366x640",
+   "y": 0,
+   "cose": 66,
+   "differenze": [
+    {
+     "chi": "span «lumo-max»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 151→175 (+24)"
+    },
+    {
+     "chi": "span «lumo-max»",
+     "che": "MISURA",
+     "dettaglio": "567.5×72 → 567.5×24"
+    },
+    {
+     "chi": "span «/help commands · @file attach · ! shell · ⇧⇥ mod»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 201→199 (-2)"
+    },
+    {
+     "chi": "span «/help commands · @file attach · ! shell · ⇧⇥ mod»",
+     "che": "MISURA",
+     "dettaglio": "567×20 → 567.5×24"
+    }
+   ],
+   "ammesse": [],
+   "stessa_cosa": [],
+   "in_movimento": [
+    "span «_»"
+   ],
+   "pixel_diversi_percento": 0,
+   "errori": []
+  }
+ ],
+ "dichiarazioni_non_usate": [],
+ "misurato": "2026-12-13T11:09:30.808Z"
+}
