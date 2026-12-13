@@ -1,0 +1,22 @@
+# lumo-cli
+
+> lumo-cli is an unofficial terminal agent for developers who use Proton Lumo. It reads and edits local files, searches code and runs shell commands using the same quota as the Lumo web app. The project is independent and unaffiliated with Proton.
+
+The CLI runs on Linux, macOS and Windows. Each agent round uses one Lumo plan message. The CLI encrypts chat content for Lumo with a fresh key for each request. Local conversation files contain plain JSON. Client tool definitions travel outside the encrypted chat content.
+
+## Installation and use
+
+- [README](https://github.com/brianidavide/lumo-cli/blob/main/README.md): Installation, browser sign-in, permission modes, local storage, models and editor setup.
+- [GitHub releases](https://github.com/brianidavide/lumo-cli/releases): Release notes and standalone downloads.
+
+## Technical documentation
+
+- [Protocol notes](https://github.com/brianidavide/lumo-cli/blob/main/docs/protocollo-lumo.md): Sign-in, chat encryption, quota and image handling. In Italian.
+- [Model benchmark](https://github.com/brianidavide/lumo-cli/blob/main/docs/benchmark-modelli.md): Task scores, message counts, timings and sample sizes. In Italian.
+- [Roadmap](https://github.com/brianidavide/lumo-cli/blob/main/docs/ROADMAP.md): Dated milestones, planned work and known risks.
+
+## Project
+
+- [Source code](https://github.com/brianidavide/lumo-cli/tree/main/src): CLI, agent tools and protocol implementation.
+- [Contributing](https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md): How pull request titles determine releases.
+- [License](https://github.com/brianidavide/lumo-cli/blob/main/LICENSE): GNU General Public License, version 3. The package specifies GPL-3.0-only.

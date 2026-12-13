@@ -1,0 +1,60 @@
+{
+  "title": "lumo-cli | Unofficial terminal agent for Proton Lumo",
+  "description": "Use a Lumo plan to read and edit project files or run commands from the terminal. lumo-cli is an independent open-source project, unaffiliated with Proton.",
+  "og_title": "lumo-cli | Unofficial terminal agent for Proton Lumo",
+  "og_description": "Work on local files from the terminal using a Lumo plan. lumo-cli runs on Linux, macOS and Windows. The project is unaffiliated with Proton.",
+  "og_image_alt": "lumo-cli. Unofficial terminal agent for Proton Lumo.",
+  "twitter_title": "lumo-cli | Unofficial terminal agent for Proton Lumo",
+  "twitter_description": "Work on local files from the terminal using a Lumo plan. lumo-cli runs on Linux, macOS and Windows. The project is unaffiliated with Proton.",
+  "SoftwareApplication": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "lumo-cli",
+    "description": "An unofficial terminal agent for developers who use Proton Lumo. It reads and edits local files, searches code and runs shell commands using the same quota as the Lumo web app.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "softwareVersion": "0.4.0",
+    "license": "https://github.com/brianidavide/lumo-cli/blob/main/LICENSE",
+    "offers": {
+      "@type": "Offer",
+      "name": "lumo-cli software download",
+      "price": "0",
+      "priceCurrency": "USD",
+      "url": "https://github.com/brianidavide/lumo-cli/releases"
+    }
+  },
+  "faq": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does lumo-cli cost anything or require API credits?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The CLI is free and open source. It uses the same quota as the Lumo web app on your plan. You need no API credits."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Who handles my Proton password?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You sign in with Proton in a browser. Proton handles your password, two-factor authentication and passkeys. The CLI receives session tokens."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where does the CLI keep my sign-in tokens?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It uses macOS Keychain or Linux Secret Service when available. On Windows or without a keychain, the tokens go in ~/.config/lumo-cli/session.json by default. With a keychain, that file holds only a marker. Run lumo-cli status to check which store is in use."
+        }
+      }
+    ]
+  }
+}
