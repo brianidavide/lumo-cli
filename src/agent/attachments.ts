@@ -3,6 +3,7 @@
  * stream-json input. Images go to Lumo as images; text files and PDFs (as extracted text) go into the
  * message. Only paths that exist are taken: an e-mail address or a handle stays as written.
  */
+import { officeText, OFFICE_EXTENSIONS } from '../documents/read-office.js';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
@@ -64,6 +65,11 @@ export async function attachMentions(prompt: string, cwd: string): Promise<Attac
                 blocks.push(`${raw} (PDF, ${pages} pages, extracted text):\n\`\`\`\n${clip(body)}\n\`\`\``);
                 text = text.split(`@${ref}`).join(raw);
                 notes.push(`attached ${raw} (PDF, ${pages} pages, as text)`);
+            } else if (OFFICE_EXTENSIONS.has(ext)) {
+                const body = await officeText(await readFile(file), ext);
+                blocks.push(`${raw} (${ext.slice(1)}, extracted text):\n\`\`\`\n${clip(body)}\n\`\`\``);
+                text = text.split(`@${ref}`).join(raw);
+                notes.push(`attached ${raw} (as text)`);
             } else {
                 const body = await readFile(file, 'utf8');
                 if (body.includes('\u0000')) {

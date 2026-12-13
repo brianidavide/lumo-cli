@@ -47,6 +47,7 @@ export const CLAUDE_TOOL_NAMES: Record<string, string> = {
     use_skill: 'Skill',
     web_search: 'WebSearch',
     web_extract: 'WebFetch',
+    fetch_url: 'WebFetch',
 };
 
 export function claudeToolName(name: string): string {

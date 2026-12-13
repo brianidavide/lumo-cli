@@ -104,7 +104,11 @@ function readable(t: Turn): string | undefined {
 function words(text: string): string[] {
     const raw = text.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').match(/[\p{L}\p{N}_./-]+/gu) ?? [];
     // Paths and names keep their dots and slashes inside; sentence punctuation at the ends goes.
-    return raw.map((w) => w.replace(/^[./-]+|[./-]+$/g, '')).filter((w) => w.length >= 2);
+    // A path or file name also counts as its parts: "calc.py" is found by "calc".
+    return raw
+        .map((w) => w.replace(/^[./-]+|[./-]+$/g, ''))
+        .flatMap((w) => (/[./-]/.test(w) ? [w, ...w.split(/[./-]+/)] : [w]))
+        .filter((w) => w.length >= 2);
 }
 
 export interface SessionHit {
