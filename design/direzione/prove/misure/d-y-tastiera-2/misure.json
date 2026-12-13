@@ -1,0 +1,160 @@
+{
+ "video": "d-y-tastiera-2.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 56,
+ "durata": 2831,
+ "frequenza": "variabile",
+ "zona": {
+  "x": 636,
+  "y": 560,
+  "l": 740,
+  "a": 60
+ },
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 0,
+   "fine": 151,
+   "durata": 151,
+   "fotogrammi": 6,
+   "intervallo": 33,
+   "iniziato_prima": true,
+   "non_finito": false,
+   "quota_massima": 0.3437,
+   "quota_finale": 0.3437,
+   "transitorio": 0.0017,
+   "come": {
+    "salta": 0.868,
+    "sfuma": 0,
+    "altro": 0.132
+   },
+   "meta": 151,
+   "novanta": 151,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 67
+   },
+   "rettangolo": {
+    "x": 0.016194331983805668,
+    "y": 0.047619047619047616,
+    "l": 0.951417004048583,
+    "a": 0.9523809523809523
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 17,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 51,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 84,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 117,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 151,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "prove/misure/d-y-tastiera-2/tratto-1.jpg"
+  },
+  {
+   "inizio": 1566,
+   "fine": 1733,
+   "durata": 167,
+   "fotogrammi": 6,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0465,
+   "quota_finale": 0.0465,
+   "transitorio": 0,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 67,
+   "novanta": 167,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": null,
+   "celle": [
+    {
+     "ms": 1533,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 1566,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1600,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1633,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1666,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1700,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1733,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "prove/misure/d-y-tastiera-2/tratto-2.jpg"
+  },
+  {
+   "inizio": 2199,
+   "fine": 2199,
+   "durata": 0,
+   "fotogrammi": 1,
+   "intervallo": null,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0,
+   "quota_finale": 0,
+   "transitorio": 0,
+   "come": null,
+   "meta": 0,
+   "novanta": 0,
+   "passaggio": null,
+   "rettangolo": null,
+   "celle": [
+    {
+     "ms": 2166,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 2199,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "prove/misure/d-y-tastiera-2/tratto-3.jpg"
+  }
+ ]
+}
