@@ -4,7 +4,8 @@
  *
  *   node bench/run.mjs [--reps 2] [--jobs 3] [--only task,task] [--configs max,lite-think] [--out dir]
  *
- * --level facili runs the first, easier set (tasks-facili/), kept as a baseline.
+ * --level facili runs the first, easier set (tasks-facili/), kept as a baseline; --level design the
+ * design roles (tasks-design/), with screenshots that carry planted defects.
  *
  * Each run: a fresh folder with the task's files, `lumo-cli -p` in stream-json with the role's
  * instructions (swissknife's, where the role exists), then an automatic check. Results go to
@@ -18,6 +19,7 @@ import { fileURLToPath } from 'node:url';
 
 import { checks as hardChecks } from './checks.mjs';
 import { checks as easyChecks } from './checks-facili.mjs';
+import { checks as designChecks } from './checks-design.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const cli = resolve(here, '..', 'dist', 'cli', 'main.js');
@@ -39,6 +41,16 @@ const TASKS = {
     writer: { role: 'writer', refs: writerRefs },
     codice: { maxTurns: 20, reps: 1 },
     giudizio: {},
+    // Design roles (--level design): images with planted defects, read with read_file.
+    difetti: { role: 'design-visual' },
+    confronto: { role: 'design-judge' },
+    fedelta: { role: 'design-judge' },
+    componente: { role: 'design-build', maxTurns: 20 },
+};
+const LEVELS = {
+    facili: { root: 'tasks-facili', checks: easyChecks, tasks: ['ricerca', 'editor', 'writer', 'codice', 'giudizio'] },
+    difficili: { root: 'tasks', checks: hardChecks, tasks: ['ricerca', 'editor', 'writer', 'codice', 'giudizio'] },
+    design: { root: 'tasks-design', checks: designChecks, tasks: ['difetti', 'confronto', 'fedelta', 'componente'] },
 };
 
 function roleInstructions(role) {
@@ -54,11 +66,11 @@ function arg(name, fallback) {
 
 const reps = Number(arg('reps', '2'));
 const jobs = Number(arg('jobs', '3'));
-const only = arg('only', Object.keys(TASKS).join(',')).split(',');
-const configs = arg('configs', Object.keys(CONFIGS).join(',')).split(',');
 const level = arg('level', 'difficili');
-const taskRoot = level === 'facili' ? 'tasks-facili' : 'tasks';
-const checks = level === 'facili' ? easyChecks : hardChecks;
+const only = arg('only', LEVELS[level].tasks.join(',')).split(',');
+const configs = arg('configs', Object.keys(CONFIGS).join(',')).split(',');
+const taskRoot = LEVELS[level].root;
+const checks = LEVELS[level].checks;
 const out = resolve(arg('out', join(here, 'out', new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-'))));
 mkdirSync(out, { recursive: true });
 

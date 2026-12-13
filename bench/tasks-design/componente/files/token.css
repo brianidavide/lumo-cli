@@ -1,0 +1,14 @@
+:root {
+  --color-accent: #4f46e5;
+  --color-accent-hover: #4338ca;
+  --color-on-accent: #ffffff;
+  --color-focus: #f59e0b;
+  --color-disabled-bg: #e5e7eb;
+  --color-disabled-fg: #9ca3af;
+  --radius-md: 10px;
+  --space-2: 8px;
+  --space-4: 16px;
+  --font-weight-strong: 600;
+  --duration-fast: 120ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
