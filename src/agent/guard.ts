@@ -81,6 +81,8 @@ export function riskyCall(name: string, input: Record<string, unknown>, cwd: str
     switch (name) {
         case 'run_shell_command':
             return typeof input.command === 'string' ? riskyCommand(input.command) : undefined;
+        case 'mcp__proton-mail__send_email':
+            return 'sends an email';
         case 'fetch_url':
             return typeof input.url === 'string' && privateAddress(input.url) ? 'reaches a local or private network address' : undefined;
         case 'read_file':
