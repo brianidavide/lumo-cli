@@ -17,6 +17,8 @@ import { loadSkills, skillDirs, type Skill } from '../agent/skills.js';
 import { HookRunner, readSettings } from '../agent/hooks.js';
 import { systemKeychain } from '../auth/keychain.js';
 import { DEFAULT_SIGNATURE } from '../agent/sign.js';
+import { activeProvider, customProviders, deleteProviderKey, PRESETS, providerModels, providersFile, resolveProvider, saveProviderKey, setActiveProvider } from '../providers/index.js';
+import { providerCompletion } from '../providers/openai.js';
 import { disableProtonPlugins, enabledProtonPlugins, enableProtonPlugins, PROTON_CATALOG, protonPluginDirs } from '../proton-plugins/index.js';
 import { KEYCHAIN_ACCOUNT as BRIDGE_KEYCHAIN_ACCOUNT, passwordFile as bridgePasswordFile, serveProtonMail } from '../mail/proton-mail.js';
 import { addSchedule, loadSchedules, logFile, removeSchedule, runSchedule, selfCommand } from './schedule.js';
@@ -66,6 +68,8 @@ Usage:
                                     Proton's skill plugins from the Lumo apps (Writing, Engineering, Privacy…), off by default
   lumo-cli schedule add "<cron>" -p "<prompt>" [--name n] [--mode auto-edit|plan] [--notify]
                                     Run a prompt on a schedule (crontab or systemd timer); schedule list|run|log|remove <id>
+  lumo-cli providers [set-key|remove-key <name>]   Other OpenAI-compatible services (openai, anthropic, openrouter, ollama, lmstudio, yours)
+  lumo-cli models [--json]          Models of Lumo, or of the service given with --provider
   lumo-cli update [--check]         Update lumo-cli (or say the npm command); --check only looks
   lumo-cli mcp list                 MCP servers and their tools
   lumo-cli mcp add <name> <command> [args...]   Add a stdio MCP server (or: add <name> --url <url>)
@@ -80,6 +84,9 @@ Usage:
 Options:
       --api-key <key>       Use this Lumo API key for this run (also LUMO_API_KEY); billed in API credits
       --auth <plan|api-key> Which credential to use when both are saved (default: plan; also LUMO_CLI_AUTH)
+      --provider <name>     Another OpenAI-compatible service instead of Lumo (openai, anthropic, openrouter, ollama, lmstudio,
+                            or yours in providers.json); -m names its model. Plain JSON, no Lumo encryption or quota
+      --base-url <url>      An OpenAI-compatible endpoint by address (with --provider: overrides its address)
   -m, --model <name>        ${MODELS.join(' | ')} (default: lumo-max)
       --thinking            Enable reasoning (thinking) mode
       --mode <mode>         ask (default) | auto-edit | yolo | plan
@@ -324,6 +331,21 @@ async function cmdStatus(): Promise<void> {
 let windowsCache: Promise<Map<string, number>> | undefined;
 /** The models' context windows, fetched once per process (empty when the list cannot be read). */
 function windowsOnce(api: LumoApi): Promise<Map<string, number>> {
+    const other = activeProvider();
+    if (other) {
+        // Another service: its context window for every model name the renderer may ask about.
+        windowsCache ??= (async () => {
+            const known =
+                other.context_window ??
+                (await providerModels(other, AbortSignal.timeout(5000)).then(
+                    (list) => list.find((m) => m.id === other.model)?.context_window,
+                    () => undefined
+                )) ??
+                128_000;
+            return new Map([...MODELS, ...MODELS.map(servedModel)].map((m) => [m, known]));
+        })();
+        return windowsCache;
+    }
     windowsCache ??= contextWindows(api).catch(() => new Map<string, number>());
     return windowsCache;
 }
@@ -395,7 +417,9 @@ async function makeAgent(opts: Options, approve?: (req: ApprovalRequest) => Prom
     loadedSkills = skills;
     loadedAgents = agents;
     const windows = await windowsOnce(api);
+    const other = activeProvider();
     const agent: Agent = new Agent({
+        ...(other ? { completer: providerCompletion(other) } : {}),
         ...(opts.sign ? { sign: opts.sign } : {}),
         contextLimit: () => compactLimit(opts.compactAt, opts.contextWindow ?? windows.get(servedModel(agent.model))),
         ...(opts.maxTurns ? { maxRounds: opts.maxTurns } : {}),
@@ -859,7 +883,8 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
     let remaining: StatusState['remaining'];
     let onApiKey = false;
     const status = (): StatusState => ({
-        model: agent.model,
+        model: activeProvider()?.model ?? agent.model,
+        ...(activeProvider() ? { provider: activeProvider()!.name } : {}),
         served: servedModel(agent.model),
         thinking: agent.reasoning,
         mode: agent.mode,
@@ -894,7 +919,13 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
     // Quota for the status line, without waiting for it.
     LumoApi.fromStoredSession()
         .then(async (api) => {
-            if (api.mode === 'api-key') {
+            if (api.mode === 'provider') {
+                const p = activeProvider()!;
+                process.stdout.write(
+                    yellow(`Using ${p.name} (${p.model ?? 'no model set'}) at ${new URL(p.base_url).host}: not Lumo. `) +
+                        dim("Messages go to that service as plain JSON; Lumo's quota, web search, images and jobs are off.\n")
+                );
+            } else if (api.mode === 'api-key') {
                 onApiKey = true;
                 process.stdout.write(yellow('Using an API key: turns are billed in API credits, not your plan.\n'));
             } else remaining = (await fetchLimits(api)) as StatusState['remaining'];
@@ -1354,6 +1385,8 @@ async function main(): Promise<void> {
             sign: { type: 'boolean' },
             check: { type: 'boolean' },
             notify: { type: 'boolean' },
+            provider: { type: 'string' },
+            'base-url': { type: 'string' },
             md: { type: 'boolean' },
             all: { type: 'boolean' },
             'output-format': { type: 'string', short: 'o' },
@@ -1402,6 +1435,43 @@ async function main(): Promise<void> {
     }
 
     const [first, ...rest] = positionals;
+    if (values.provider || values['base-url']) {
+        setActiveProvider(await resolveProvider({ ...(values.provider ? { provider: values.provider } : {}), ...(values['base-url'] ? { baseUrl: values['base-url'] } : {}), ...(values.model ? { model: values.model } : {}) }));
+    }
+    if (first === 'models') {
+        const other = activeProvider();
+        const list = other
+            ? await providerModels(other)
+            : (await fetchModels(await LumoApi.fromStoredSession())).map((m) => ({ id: m.id, context_window: m.max_context_length ?? m.context_window }));
+        process.stdout.write(
+            values.json
+                ? `${JSON.stringify(list, null, 2)}\n`
+                : `${list.map((m) => `${m.id}${m.context_window ? dim(`  ${Math.round(m.context_window / 1000)}k`) : ''}`).join('\n')}\n`
+        );
+        return;
+    }
+    if (first === 'providers') {
+        const sub = rest[0];
+        if (sub === 'set-key') {
+            const name = rest[1];
+            if (!name) fail('usage: lumo-cli providers set-key <name>   (the key is read from stdin or typed hidden)');
+            const key = (process.stdin.isTTY ? await readHidden(`API key for ${name}: `) : await new Response(process.stdin as unknown as ReadableStream).text()).trim();
+            if (!key) fail('no key given');
+            process.stdout.write(`saved the key for ${name} in ${await saveProviderKey(name, key)}\n`);
+            return;
+        }
+        if (sub === 'remove-key') {
+            await deleteProviderKey(rest[1] ?? '');
+            process.stdout.write(`forgot the key for ${rest[1] ?? ''}\n`);
+            return;
+        }
+        const custom = await customProviders();
+        const rows = [...Object.entries(PRESETS).filter(([n]) => !custom[n]), ...Object.entries(custom)].map(
+            ([n, c]) => `${bold(n.padEnd(12))} ${c.base_url}${c.model ? dim(`  model ${c.model}`) : ''}${c.api_key_env ? dim(`  key $${c.api_key_env}`) : ''}${custom[n] ? dim('  (providers.json)') : ''}`
+        );
+        process.stdout.write(`${rows.join('\n')}\n${dim(`Use one with --provider <name> -m <model>; add your own in ${providersFile()}.`)}\n`);
+        return;
+    }
     if ((first === 'login' || (first === 'auth' && rest[0] === 'login')) && values['with-api-key']) return cmdLoginApiKey();
     if (first === 'login') return cmdLogin(Boolean(values['no-browser']));
     if (first === 'logout') {
@@ -1654,8 +1724,9 @@ async function main(): Promise<void> {
     }
     if (first === 'auth' && rest[0] === 'login') return cmdLogin(Boolean(values['no-browser']));
 
-    const model = (values.model ?? 'lumo-max') as ModelChoice;
-    if (!(MODELS as readonly string[]).includes(model)) fail(`unknown model "${model}" (${MODELS.join(', ')})`);
+    // With --provider, -m names the service's model (kept in the provider); Lumo's model choice stays unused.
+    const model = (activeProvider() ? 'lumo-max' : (values.model ?? 'lumo-max')) as ModelChoice;
+    if (!(MODELS as readonly string[]).includes(model)) fail(`unknown model "${model}" (${MODELS.join(', ')}; another service: --provider)`);
     let mode: PermissionMode = 'ask';
     if (values.mode) {
         const m = parseMode(values.mode);
