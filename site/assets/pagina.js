@@ -224,6 +224,7 @@
         await dormi(T.riga);
       }
     };
-    inVista(banco, riempi);
+    // la tabella può essere più larga del suo riquadro scorrevole (telefoni): si osserva il riquadro
+    inVista(banco.closest('.banco__tabella') || banco, riempi);
   }
 })();
