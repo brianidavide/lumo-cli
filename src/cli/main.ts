@@ -15,6 +15,7 @@ import { Agent, PERMISSION_MODES, parseMode, TOOL_IMAGES_PREFIX, type AgentEvent
 import { memoryFiles, remember } from '../agent/memory.js';
 import { loadSkills, skillDirs, type Skill } from '../agent/skills.js';
 import { HookRunner, readSettings } from '../agent/hooks.js';
+import { forgetAuth } from '../agent/mcp-oauth.js';
 import { PermissionRules, rulesFromSettings, saveAllowRule } from '../agent/rules.js';
 import { isTrusted, projectNeedsTrust, trustFolder } from '../agent/trust.js';
 import { compactLimit, DEFAULT_COMPACT_AT, KEEP_RECENT_TOKENS, CHARS_PER_TOKEN, parseCompactAt, parseTokens, usedTokens, type CompactAt } from '../agent/context.js';
@@ -23,7 +24,7 @@ import { ACP_MODES, eventToUpdates, mcpServersFromAcp, permissionRequest, prompt
 import { commandDirs, expandCommand, loadCommands, type SlashCommand } from '../agent/commands.js';
 import { agentDirs, DEFAULT_AGENT_MODELS, loadAgents, routeModel, type AgentDefinition, type AgentModelTable } from '../agent/subagents.js';
 import { discoverPlugins, pluginAgentsDir, pluginHooks, pluginMcpConfig, pluginSkillsDir, type Plugin } from '../agent/plugins.js';
-import { addPersonalServer, loadMcpConfigs, McpHub, parseMcpConfig, personalMcpFile, removePersonalServer, type McpServerConfig, type McpServerStatus } from '../agent/mcp.js';
+import { addPersonalServer, loadMcpConfigs, McpHub, mcpLogin, parseMcpConfig, personalMcpFile, personalServers, removePersonalServer, setPersonalServerDisabled, type McpServerConfig, type McpServerStatus } from '../agent/mcp.js';
 import { isEphemeral, latestSession, listSessions, loadSession as loadSavedSession, loadTurns, renameSession, saveTurns, searchSessions, sessionMarkdown, setEphemeral } from '../agent/sessions.js';
 import { interpretReply, type AskUser, type QuestionAnswer } from '../agent/tools/ask-user.js';
 import { shellTool } from '../agent/tools/shell.js';
@@ -56,6 +57,8 @@ Usage:
   lumo-cli mcp list                 MCP servers and their tools
   lumo-cli mcp add <name> <command> [args...]   Add a stdio MCP server (or: add <name> --url <url>)
   lumo-cli mcp remove <name>        Remove an MCP server
+  lumo-cli mcp login <name>         Sign in to a remote MCP server (OAuth in the browser); mcp logout <name> forgets it
+  lumo-cli mcp enable|disable <name>  Turn a server on or off;  mcp tools <name>: its tools
   lumo-cli auth status --json       Machine-readable sign-in check
   lumo-cli [options] [prompt]       Interactive session (prompt optional)
   lumo-cli -p "prompt" [options]    Run one prompt and exit
@@ -1262,12 +1265,54 @@ async function main(): Promise<void> {
             return;
         }
         if (sub === 'remove') {
-            process.stdout.write((await removePersonalServer(rest[1] ?? '')) ? `removed "${rest[1]}"\n` : `no server "${rest[1]}"\n`);
+            const name = rest[1] ?? '';
+            const removed = await removePersonalServer(name);
+            if (removed) await forgetAuth(name);
+            process.stdout.write(removed ? `removed "${name}"\n` : `no server "${name}"\n`);
             return;
         }
-        const configs = await loadMcpConfigs(values['mcp-config'] ?? [], values.cwd ?? process.cwd());
-        const hub = await McpHub.connect(configs, values.cwd ?? process.cwd());
-        process.stdout.write(`${formatMcpStatus(hub.status)}\n`);
+        if (sub === 'enable' || sub === 'disable') {
+            const name = rest[1] ?? '';
+            const ok = await setPersonalServerDisabled(name, sub === 'disable');
+            process.stdout.write(ok ? `${sub}d "${name}"\n` : `no server "${name}" in ${personalMcpFile()}\n`);
+            return;
+        }
+        const cwd = values.cwd ?? process.cwd();
+        const configs = await loadMcpConfigs(values['mcp-config'] ?? [], cwd);
+        if (sub === 'login') {
+            const name = rest[1] ?? '';
+            const config = configs[name];
+            if (!config) fail(`no MCP server "${name}" (lumo-cli mcp list)`);
+            const res = await mcpLogin(name, config, cwd, (url) => {
+                process.stdout.write(`\nOpen this link to sign in to ${name}:\n\n  ${url.href}\n\nWaiting (5 minutes at most)…\n`);
+                if (!values['no-browser']) openBrowser(url.href);
+            });
+            process.stdout.write(res.already ? `${name}: already signed in (${res.tools} tools).\n` : `${green('Signed in')} to ${name}: ${res.tools} tools.\n`);
+            return;
+        }
+        if (sub === 'logout') {
+            await forgetAuth(rest[1] ?? '');
+            process.stdout.write(`forgot the sign-in of "${rest[1] ?? ''}"\n`);
+            return;
+        }
+        if (sub === 'tools') {
+            const name = rest[1] ?? '';
+            if (!configs[name]) fail(`no MCP server "${name}"`);
+            const hub = await McpHub.connect({ [name]: configs[name]! }, cwd);
+            const st = hub.status[0]!;
+            process.stdout.write(
+                st.ok
+                    ? `${hub.tools.map((t) => `${bold(t.definition.function.name)}${t.readOnly ? dim(' (read-only)') : ''}\n  ${dim(t.definition.function.description.slice(0, 160))}`).join('\n')}\n`
+                    : `${red(st.error ?? 'failed')}\n`
+            );
+            await hub.close();
+            return;
+        }
+        const hub = await McpHub.connect(configs, cwd);
+        const disabled = (await personalServers()).filter((x) => x.disabled).map((x) => x.name);
+        process.stdout.write(`${formatMcpStatus(hub.status)}${disabled.length ? `\n${dim(`disabled: ${disabled.join(', ')}`)}` : ''}\n`);
+        const deferred = hub.tools.filter((t) => t.deferred).length;
+        if (deferred) process.stdout.write(dim(`${deferred} tools are looked up by Lumo when needed (search_tools), not all sent\n`));
         await hub.close();
         return;
     }

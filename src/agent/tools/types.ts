@@ -29,6 +29,8 @@ export interface LocalTool {
     exec?: boolean;
     /** Its results may carry text from outside (web pages, other systems): treat as untrusted. */
     external?: boolean;
+    /** Offered to Lumo only after it looks the tool up with search_tools (many MCP tools). */
+    deferred?: boolean;
     /**
      * For tools that change one file: the change the call would make, without making it
      * (approval preview and /undo). Undefined when the call would fail.
