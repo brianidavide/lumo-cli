@@ -142,3 +142,20 @@ Vedi `movimento.md`.
 **B**: B1 sì. B2 sì. B3 non fitta: sì. B4 sì. B5 inventiva: media-alta (ricerca per colore, testo d'esempio). B6 ritmo: in parte (scuro uniforme). B7 non piatta: in parte (monocromatica). B8 viva: sì (testo che si scrive). B9, B10 colori: attraenti grazie alle immagini; l'interfaccia è neutra. B11 ruoli dei colori: l'interfaccia non ha colori; il grigio `#767676` è il secondario. B12 professionale: sì. B13 attuale: sì. B14 curata: in parte (sovrapposizioni di didascalia e palette). B15 concetto: sì.
 **C**: C1 sì (indirizzo, barra). C2 sì. C3 stati: in parte (hover, focus iniziale; errore assente). C4 invoglia: sì. C5 novità: sì (colore come domanda). C6 convenzioni: sì (modale, hamburger, link). C7 criteri: funzionamento alto (ricerca, indirizzi), interattività alta, struttura essenziale, contenuto ricco, aspetto sobrio, innovazione alta, esperienza alta tranne senza JS.
 **D**: D1 nei primi cinque secondi: il dialogo compare con dissolvenza (350 ms di cambiamento nel tratto 1) e sullo sfondo una luce tenue (zona 513-930 x 180-717). D2 risponde a digitazione, invio, hover (scala + didascalia), clic. D3 scopo: orientare (barra che sale), collegare (risultato → elemento), mostrare l'uso (testo che si scrive). D4 rimozione: senza il testo che si scrive si perderebbe l'insegnamento dell'uso; senza la dissolvenza dei risultati solo morbidezza. D5 qualità: ingressi di 1,4-1,5 s con metà del cambiamento entro 300-450 ms (misure); uscita del dialogo 533 ms; al telefono About si apre in 1272 ms e si chiude in 416 ms. D6 sì: la barra che si scrive da sola. D7 sì: pillole, dissolvenze e Plain parlano la stessa lingua tenue. D8 entrata e uscita: al telefono l'uscita (416 ms) è un terzo dell'entrata (1272 ms); al computer il dialogo esce in 533 ms ma non ho misurato la sua entrata come gesto (c'è all'arrivo). D9 mouse e tastiera: la ricerca è identica; hover non ha equivalente da tastiera (non provato); il dito non provato.
+
+## 17. Unità U1-U12 di `categorie.md` §7 (computer e telefono)
+
+| Unità | Osservato |
+|---|---|
+| U1 primo schermo | Computer: dialogo «Welcome to our Archive…» con «Explore the Archive» (grigio su grigio); poi una barra «Show me…». Si capisce cosa fa (cerca in 2 000+ progetti) e che cosa fare (scrivere). Telefono: barra in basso con il testo d'esempio che si scrive; banner cookie su un terzo dello schermo (foto 012). |
+| U2 chi è | «Pentagram Archive», «pentagram.com» in testata; «AI-powered» dichiarato; nessun limite dichiarato. |
+| U3 navigazione | Barra, About, indirizzi per ricerca/colore/elemento, link al sito principale; Indietro non provato; ricarica su `/archive/results?q=` conserva la ricerca (provato con URL diretto). |
+| U4 percorso principale | Scrivere → Invio → risultati → elemento → palette/colore → nuovi risultati. Nessun invio di dati; nessun errore possibile. |
+| U5 parte densa | Pagina elemento: titolo, autore, categorie, anno; griglia di affini; nessun testo lungo (il lungo è in About). |
+| U6 comandi operativi | Barra (testo animato, ×, invio), hamburger, dock di tre cerchi, palette di cinque colori, «Open sharing options» (non aperto). Stati: riposo, hover (scala + didascalia), `aria-expanded`. |
+| U7 movimento che spiega | Il testo che si scrive da solo mostra come chiedere; nessun controllo per fermarlo (si ferma digitando); movimento ridotto non provato. |
+| U8 senza JS, testo grande, rete lenta | Senza JS: HTML vuoto (21 caratteri di testo): pagina inutilizzabile. Testo grande, rete lenta non provati. |
+| U9 parole | «Show me», «What will you discover?», «Explore the Archive», «Learn more about this project», «Loading…»; errori: nessuno (ogni frase ha risultati); piè: nessuno. |
+| U10 come dimostra | «2,000 projects / 50 years / 1972», collegamento alla pagina del progetto originale; nessuna fonte per l'indicizzazione AI. |
+| U11 lingue | Solo inglese, nessun hreflang. |
+| U12 sorgente | Titolo «Archive — Pentagram» / «Search results for '…' Archive - Pentagram»; meta description sì; og/canonical/JSON-LD no; robots.txt e sitemap sì, llms no. |

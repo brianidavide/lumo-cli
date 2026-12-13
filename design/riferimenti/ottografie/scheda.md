@@ -145,3 +145,20 @@ Vedi `movimento.md`.
 **B**: B1 sì. B2 sì. B3 sì (poco testo). B4 sì per la struttura; la composizione dei fotogrammi è libera. B5 sì. B6 sì (sparsità e scarti). B7 sì. B8 sì. B9, B10 attraenti e in accordo: sì (avorio + quasi nero; i colori vengono dalla fotografia). B11 ruoli dei colori: in parte (il colore è nelle foto, l'interfaccia è neutra). B12 sì. B13 attuale: sì. B14 curata nei dettagli: in parte (pillola sul testo in About). B15 concetto: sì.
 **C**: C1 sì (titolo + indirizzo). C2 prossima azione evidente: in parte (la foto è cliccabile solo se lo si scopre). C3 stati visibili: sì al mouse; non da tastiera. C4 invoglia: sì. C5 novità: sì (pillola mutevole + titolo ambiente). C6 convenzioni: in parte (URL, Indietro sì; scorrimento e Esc no). C7 criteri: struttura e navigazione alta (è la categoria vinta); contenuto selezionato; aspetto alto; funzionamento con difetti; innovazione media; esperienza alta per chi ha tempo.
 **D**: D1 nei primi cinque secondi: contatore, parola, inizio dell'introduzione fotografica (`foglio-01-arrivo.jpg`). D2 risponde a freccia, mouse (cerchio, pillola), clic. D3 scopo: orientare (titolo, pillola), collegare scene (apertura progetto), mostrare (foto). D4 rimozione: senza la pillola mutevole si perde il sistema di navigazione; senza lo scorrimento a 2,3 s si perde solo morbidezza; senza il contatore si perde solo scena. D5 qualità: tutti i gesti hanno code lunghe (metà del cambiamento entro 233 ms su 2269 visibili nello scorrimento; 383 ms su 999 nell'apertura); ciò che c'era viene coperto/spostato più che dissolto (56-72%). D6 sì: il titolo che viene coperto dalle foto. D7 sì: serif a contrasto, foto e movimento lento dicono la stessa cosa. D8 entrata 999 ms, uscita 1284 ms: l'uscita è più lunga dell'entrata (contrario alla convenzione di uscite più brevi), con metà cambiamento a 683 ms. D9 mouse e tastiera: frecce e mouse sì; Tab non arriva ai comandi; dito non provato; telefono verticale escluso.
+
+## 17. Unità U1-U12 di `categorie.md` §7 (computer e telefono)
+
+| Unità | Osservato |
+|---|---|
+| U1 primo schermo | Computer: dopo ~6 s d'introduzione, «Beauty (09)» in 180 px con tre foto e la riga «OTTO VAN DEN TOORN ↗ IS A BEAUTY & FASHION PHOTOGRAPHER FROM THE NETHERLANDS.»; l'azione si scopre al passaggio sulla foto. Telefono verticale: solo «(Please rotate your device)» (foto 015); orizzontale: come il computer (foto 016). |
+| U2 chi è | La riga in alto, il link ad About, clienti e due decenni di lavoro in About; limiti: nessuno. |
+| U3 navigazione | Pillola con categoria/selettore, URL per categoria e progetto, × per uscire, Indietro del browser sì, Esc no; arrivo diretto su qualsiasi URL ripete l'introduzione; ricarica non provata a metà scena. |
+| U4 percorso principale | Home → categoria → progetto → scena credits → ×. Nessun invio; contatti in About (email e telefono come testo). |
+| U5 parte densa | About (testo corpo grande, indirizzi, storia in sezioni «§1 Story»); crediti dei progetti in colonna; nessun codice, tabella. |
+| U6 comandi operativi | Pillola (stati: riposo, selettore, «View Project», progetto+×), cursore «+»; nessun copia/tab. Div senza ruolo, non da tastiera. |
+| U7 movimento che spiega un processo | Non applicabile: il movimento è di scena; controllo: freccia/mouse; interruzione non provata; movimento ridotto: nessuna variante (introduzione identica). |
+| U8 senza JS, testo grande, rete lenta | Senza JS: il testo c'è nell'HTML (47 600 caratteri, SSR Nuxt) ma non l'ho visto reso; testo grande/rete: non provati. |
+| U9 parole | Solo etichette e crediti («for. / model. / styling. / category.»), «View Project», «Skip», «Please rotate your device»; nessun errore/avvertenza oltre al blocco. |
+| U10 come dimostra | Clienti elencati («Nikkie, Esqualo, Talkies Magazine, Ibana, Rino & Pelle»), progetti con crediti; nessuna fonte esterna. |
+| U11 lingue | Solo inglese, nessun hreflang, nessun selettore. |
+| U12 sorgente | Titolo «Otto van den Toorn — Home»; og:*, twitter:card, canonical sì; JSON-LD no; robots/sitemap/llms rispondono 404 con la pagina del sito (`valori/u12-sorgente.json`). |
