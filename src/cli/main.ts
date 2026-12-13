@@ -3,7 +3,7 @@
  * lumo-cli — unofficial agentic terminal client for Proton Lumo, using your Lumo plan.
  */
 import { randomUUID } from 'node:crypto';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, rm, writeFile } from 'node:fs/promises';
 import { basename, extname, join, resolve as resolvePath } from 'node:path';
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
@@ -15,8 +15,10 @@ import { Agent, PERMISSION_MODES, parseMode, TOOL_IMAGES_PREFIX, type AgentEvent
 import { memoryFiles, remember } from '../agent/memory.js';
 import { loadSkills, skillDirs, type Skill } from '../agent/skills.js';
 import { HookRunner, readSettings } from '../agent/hooks.js';
+import { systemKeychain } from '../auth/keychain.js';
 import { DEFAULT_SIGNATURE } from '../agent/sign.js';
-import { addSchedule, loadSchedules, logFile, removeSchedule, runSchedule } from './schedule.js';
+import { KEYCHAIN_ACCOUNT as BRIDGE_KEYCHAIN_ACCOUNT, passwordFile as bridgePasswordFile, serveProtonMail } from '../mail/proton-mail.js';
+import { addSchedule, loadSchedules, logFile, removeSchedule, runSchedule, selfCommand } from './schedule.js';
 import { compareVersions, installKind, latestVersion, selfUpdate, updateCommand, updateNotice } from './update.js';
 import { FEEDBACK_CATEGORIES, sendFeedback, type FeedbackCategory } from '../lumo/feedback.js';
 import { clipboardImage, Pastes } from './clipboard.js';
@@ -65,6 +67,7 @@ Usage:
   lumo-cli mcp list                 MCP servers and their tools
   lumo-cli mcp add <name> <command> [args...]   Add a stdio MCP server (or: add <name> --url <url>)
   lumo-cli mcp remove <name>        Remove an MCP server
+  lumo-cli mcp add proton-mail      Read and send Proton Mail through Proton Mail Bridge (asks for Bridge's settings)
   lumo-cli mcp login <name>         Sign in to a remote MCP server (OAuth in the browser); mcp logout <name> forgets it
   lumo-cli mcp enable|disable <name>  Turn a server on or off;  mcp tools <name>: its tools
   lumo-cli auth status --json       Machine-readable sign-in check
@@ -1487,6 +1490,43 @@ async function main(): Promise<void> {
     }
     if (first === 'mcp') {
         const sub = rest[0];
+        if (sub === 'serve' && rest[1] === 'proton-mail') {
+            await serveProtonMail();
+            await new Promise<void>((resolve) => process.stdin.on('close', resolve));
+            return;
+        }
+        if (sub === 'add' && rest[1] === 'proton-mail' && !rest[2]) {
+            process.stdout.write(
+                `Proton Mail through Proton Mail Bridge: Bridge decrypts your mail on this computer and serves it on 127.0.0.1.\n` +
+                    dim(`Open Bridge, choose your account and copy the IMAP/SMTP settings it shows. The password is Bridge's, not your Proton password.\n`)
+            );
+            const rl = createInterface({ input: process.stdin, output: process.stdout });
+            const q = (text: string, def = '') => new Promise<string>((r) => rl.question(`${text}${def ? dim(` [${def}]`) : ''}: `, (a) => r(a.trim() || def)));
+            const username = await q('Bridge username');
+            const imapPort = await q('IMAP port', '1143');
+            const smtpPort = await q('SMTP port', '1025');
+            const sec = await q('Security (starttls or ssl)', 'starttls');
+            rl.close();
+            const password = (await readHidden('Bridge password: ')).trim();
+            if (!username || !password) fail('username and password are needed');
+            const kc = await systemKeychain();
+            let where = 'the system keychain';
+            try {
+                if (!kc) throw new Error('no keychain');
+                await kc.set(password, BRIDGE_KEYCHAIN_ACCOUNT);
+            } catch {
+                await writeFile(bridgePasswordFile(), JSON.stringify({ password }), { mode: 0o600 });
+                where = bridgePasswordFile();
+            }
+            const self = await selfCommand();
+            await addPersonalServer('proton-mail', {
+                command: self[0]!,
+                args: [...self.slice(1), 'mcp', 'serve', 'proton-mail'],
+                env: { BRIDGE_USERNAME: username, BRIDGE_IMAP_PORT: imapPort, BRIDGE_SMTP_PORT: smtpPort, BRIDGE_SECURITY: sec },
+            });
+            process.stdout.write(`${green('Added')} proton-mail to ${personalMcpFile()} (password in ${where}). Check it with: lumo-cli mcp tools proton-mail\n`);
+            return;
+        }
         if (sub === 'add') {
             const name = rest[1];
             if (!name) fail('usage: lumo-cli mcp add <name> <command> [args...]  |  mcp add <name> --url <url>');
@@ -1501,6 +1541,10 @@ async function main(): Promise<void> {
             const name = rest[1] ?? '';
             const removed = await removePersonalServer(name);
             if (removed) await forgetAuth(name);
+            if (removed && name === 'proton-mail') {
+                await (await systemKeychain())?.delete(BRIDGE_KEYCHAIN_ACCOUNT).catch(() => undefined);
+                await rm(bridgePasswordFile(), { force: true });
+            }
             process.stdout.write(removed ? `removed "${name}"\n` : `no server "${name}"\n`);
             return;
         }
