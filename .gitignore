@@ -5,3 +5,4 @@ ref/
 .env
 dist-bin/
 *.tgz
+.codex/
