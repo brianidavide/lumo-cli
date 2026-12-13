@@ -14,12 +14,21 @@ import { SSEClientTransport } from '@modelcontextprotocol/sdk/client/sse.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 
+import { UnauthorizedError } from '@modelcontextprotocol/sdk/client/auth.js';
+
 import { configDir, CLI_VERSION } from '../config.js';
+import { DEFAULT_REDIRECT_PORT, LumoOAuthProvider, NeedsLoginError, waitForCode, type OAuthOptions } from './mcp-oauth.js';
 import { truncate, type LocalTool } from './tools/types.js';
 
 interface Common {
     /** Results are not treated as outside content (no re-confirmation in yolo/auto-edit). */
     trusted?: boolean;
+    /** Only these tools of the server (by the server's names), when set. */
+    tools?: string[];
+    /** Leave out these tools. */
+    excludeTools?: string[];
+    /** true: the tools are offered to Lumo only after it looks them up (search_tools); false: always offered. */
+    defer?: boolean;
 }
 export interface StdioServerConfig extends Common {
     type?: 'stdio';
@@ -32,6 +41,8 @@ export interface RemoteServerConfig extends Common {
     type: 'http' | 'sse';
     url: string;
     headers?: Record<string, string>;
+    /** OAuth settings, when the defaults (dynamic registration, port 33418) do not fit the server. */
+    oauth?: OAuthOptions;
 }
 export type McpServerConfig = StdioServerConfig | RemoteServerConfig;
 
@@ -43,6 +54,8 @@ export interface McpServerStatus {
 }
 
 const CONNECT_TIMEOUT_MS = 30_000;
+/** Above this many characters of MCP tool definitions, tools are looked up instead of all sent. */
+export const DEFER_CHARS = Number(process.env.LUMO_CLI_MCP_DEFER_CHARS ?? 12_000);
 const CALL_TIMEOUT_MS = 5 * 60_000;
 
 export function personalMcpFile(): string {
@@ -80,9 +93,19 @@ export function parseMcpConfig(text: string, vars: Record<string, string> = {}):
         if (!raw || typeof raw !== 'object') continue;
         const c = raw as Record<string, unknown>;
         if (c.disabled === true) continue;
-        const trusted = c.trusted === true ? { trusted: true } : {};
+        const strings = (v: unknown) => (Array.isArray(v) ? v.map(String) : undefined);
+        const trusted = {
+            ...(c.trusted === true ? { trusted: true } : {}),
+            ...(strings(c.tools) ? { tools: strings(c.tools)! } : {}),
+            ...(strings(c.excludeTools) ? { excludeTools: strings(c.excludeTools)! } : {}),
+            ...(typeof c.defer === 'boolean' ? { defer: c.defer } : {}),
+        };
         if (typeof c.url === 'string' && c.type !== 'stdio') {
-            out[name] = expandConfig({ type: c.type === 'sse' ? 'sse' : 'http', url: c.url, ...(c.headers ? { headers: c.headers as Record<string, string> } : {}), ...trusted }, vars);
+            const oauth = c.oauth && typeof c.oauth === 'object' ? (c.oauth as OAuthOptions) : undefined;
+            out[name] = expandConfig(
+                { type: c.type === 'sse' ? 'sse' : 'http', url: c.url, ...(c.headers ? { headers: c.headers as Record<string, string> } : {}), ...(oauth ? { oauth } : {}), ...trusted },
+                vars
+            );
         } else if (typeof c.command === 'string') {
             out[name] = expandConfig(
                 {
@@ -179,29 +202,37 @@ export class McpHub {
         const hub = new McpHub();
         await Promise.all(Object.entries(configs).map(([name, c]) => hub.add(name, c, cwd)));
         hub.status.sort((a, b) => a.name.localeCompare(b.name));
+        hub.deferIfLarge();
         return hub;
+    }
+
+    /**
+     * Many MCP tools fill the context and, since tool definitions travel outside the encrypted turns,
+     * tell Proton which services are connected. Over DEFER_CHARS of definitions, the tools of servers
+     * that did not choose (`defer` unset) are offered only after Lumo looks them up (search_tools).
+     */
+    private deferIfLarge(): void {
+        const size = this.tools.reduce((n, t) => n + JSON.stringify(t.definition).length, 0);
+        if (size <= DEFER_CHARS) return;
+        for (const t of this.tools) if (t.deferred === undefined) t.deferred = true;
     }
 
     private async add(name: string, config: McpServerConfig, cwd: string): Promise<void> {
         const client = new Client({ name: 'lumo-cli', version: CLI_VERSION });
         try {
-            const transport =
-                'url' in config
-                    ? config.type === 'sse'
-                        ? new SSEClientTransport(new URL(config.url), { requestInit: { headers: config.headers ?? {} } })
-                        : new StreamableHTTPClientTransport(new URL(config.url), { requestInit: { headers: config.headers ?? {} } })
-                    : new StdioClientTransport({
-                          command: (config as StdioServerConfig).command,
-                          args: (config as StdioServerConfig).args ?? [],
-                          env: { ...(process.env as Record<string, string>), ...((config as StdioServerConfig).env ?? {}) },
-                          cwd: (config as StdioServerConfig).cwd ?? cwd,
-                          stderr: 'ignore',
-                      });
-            await withTimeout(client.connect(transport), CONNECT_TIMEOUT_MS, `connecting to ${name}`);
+            const transport = makeTransport(name, config, cwd);
+            try {
+                await withTimeout(client.connect(transport), CONNECT_TIMEOUT_MS, `connecting to ${name}`);
+            } catch (error) {
+                if (error instanceof UnauthorizedError || error instanceof NeedsLoginError) throw new NeedsLoginError(name);
+                throw error;
+            }
             const listed = await withTimeout(client.listTools(), CONNECT_TIMEOUT_MS, `listing tools of ${name}`);
             this.clients.push({ name, client });
             const names: string[] = [];
+            const keep = (tool: string) => (!config.tools || config.tools.includes(tool)) && !config.excludeTools?.includes(tool);
             for (const t of listed.tools) {
+                if (!keep(t.name)) continue;
                 const full = `mcp__${safeName(name)}__${safeName(t.name)}`.slice(0, 64);
                 names.push(t.name);
                 const readOnly = t.annotations?.readOnlyHint === true;
@@ -209,6 +240,7 @@ export class McpHub {
                     readOnly,
                     exec: !readOnly,
                     external: !config.trusted,
+                    ...(config.defer !== undefined ? { deferred: config.defer } : {}),
                     definition: {
                         type: 'function',
                         function: {
@@ -244,6 +276,71 @@ export class McpHub {
         await Promise.all(this.clients.map((c) => c.client.close().catch(() => undefined)));
         this.clients = [];
     }
+}
+
+function makeTransport(name: string, config: McpServerConfig, cwd: string, provider?: LumoOAuthProvider) {
+    if ('url' in config) {
+        const opts = { requestInit: { headers: config.headers ?? {} }, authProvider: provider ?? new LumoOAuthProvider(name, config.oauth) };
+        return config.type === 'sse' ? new SSEClientTransport(new URL(config.url), opts) : new StreamableHTTPClientTransport(new URL(config.url), opts);
+    }
+    const s = config as StdioServerConfig;
+    return new StdioClientTransport({
+        command: s.command,
+        args: s.args ?? [],
+        env: { ...(process.env as Record<string, string>), ...(s.env ?? {}) },
+        cwd: s.cwd ?? cwd,
+        stderr: 'ignore',
+    });
+}
+
+/**
+ * `lumo-cli mcp login <name>`: sign in to a remote server in the browser and keep the tokens.
+ * Returns the number of tools the server offers once signed in.
+ */
+export async function mcpLogin(name: string, config: McpServerConfig, cwd: string, show: (url: URL) => void | Promise<void>): Promise<{ tools: number; already: boolean }> {
+    if (!('url' in config)) throw new Error(`${name} is a local (stdio) server: it has no sign-in`);
+    const port = config.oauth?.redirectPort ?? DEFAULT_REDIRECT_PORT;
+    const waiting = waitForCode(port);
+    const provider = new LumoOAuthProvider(name, config.oauth, show);
+    const first = makeTransport(name, config, cwd, provider);
+    const client = new Client({ name: 'lumo-cli', version: CLI_VERSION });
+    try {
+        await withTimeout(client.connect(first), CONNECT_TIMEOUT_MS, `connecting to ${name}`);
+        waiting.close();
+        const listed = await client.listTools();
+        await client.close();
+        return { tools: listed.tools.length, already: true };
+    } catch (error) {
+        if (!(error instanceof UnauthorizedError)) {
+            waiting.close();
+            throw error;
+        }
+    }
+    const code = await waiting.code;
+    await (first as StreamableHTTPClientTransport | SSEClientTransport).finishAuth(code);
+    const again = new Client({ name: 'lumo-cli', version: CLI_VERSION });
+    await withTimeout(again.connect(makeTransport(name, config, cwd, provider)), CONNECT_TIMEOUT_MS, `connecting to ${name}`);
+    const listed = await again.listTools();
+    await again.close();
+    return { tools: listed.tools.length, already: false };
+}
+
+/** Turn a server in the personal config on or off (`lumo-cli mcp enable|disable`). */
+export async function setPersonalServerDisabled(name: string, disabled: boolean): Promise<boolean> {
+    const file = personalMcpFile();
+    const data = JSON.parse(await readFile(file, 'utf8').catch(() => '{"mcpServers":{}}')) as { mcpServers?: Record<string, Record<string, unknown>> };
+    const entry = data.mcpServers?.[name];
+    if (!entry) return false;
+    if (disabled) entry.disabled = true;
+    else delete entry.disabled;
+    await writeFile(file, `${JSON.stringify(data, null, 2)}\n`, { mode: 0o600 });
+    return true;
+}
+
+/** Every server of the personal file, disabled ones too, for `mcp list`. */
+export async function personalServers(): Promise<{ name: string; disabled: boolean; config: Record<string, unknown> }[]> {
+    const data = JSON.parse(await readFile(personalMcpFile(), 'utf8').catch(() => '{"mcpServers":{}}')) as { mcpServers?: Record<string, Record<string, unknown>> };
+    return Object.entries(data.mcpServers ?? {}).map(([name, config]) => ({ name, disabled: config.disabled === true, config }));
 }
 
 function withTimeout<T>(p: Promise<T>, ms: number, what: string): Promise<T> {

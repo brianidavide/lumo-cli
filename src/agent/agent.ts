@@ -90,6 +90,26 @@ class Semaphore {
 }
 export const TOOL_IMAGES_PREFIX = '[Images returned by';
 /** A tool output cleared by pruneToolOutputs. */
+export const SEARCH_TOOLS_DEFINITION = {
+    type: 'function' as const,
+    function: {
+        name: 'search_tools',
+        description:
+            'Many tools of connected services (MCP servers) are not listed, to save room. Search them by words (service, action); ' +
+            'an empty query lists them all. Then turn on the ones you need with enable_tools.',
+        parameters: { type: 'object', properties: { query: { type: 'string', description: 'Words, e.g. "github issue" or "slack message"' } }, required: [] },
+    },
+};
+
+export const ENABLE_TOOLS_DEFINITION = {
+    type: 'function' as const,
+    function: {
+        name: 'enable_tools',
+        description: 'Turn on tools found with search_tools, by their full names; they are offered from your next step.',
+        parameters: { type: 'object', properties: { names: { type: 'array', items: { type: 'string' } } }, required: ['names'] },
+    },
+};
+
 export const PRUNED_PREFIX = '[output cleared to save context:';
 const PRUNED_MIN = 400;
 
@@ -151,6 +171,8 @@ export class Agent {
     private hookStop: string | undefined;
     /** File contents before each change Lumo made, newest last, for /undo. */
     private readonly undoStack: { path: string; before: string | null }[] = [];
+    /** Deferred tools Lumo turned on with enable_tools in this session. */
+    private readonly enabledTools = new Set<string>();
 
     constructor(private opts: AgentOptions) {
         this.extraTools = [...skillTools(opts.skills ?? []), ...(opts.extraTools ?? [])];
@@ -219,9 +241,12 @@ export class Agent {
         if (this.opts.jsonSchema) return [];
         const filter = this.opts.toolFilter ?? (() => true);
         const all = [...ALL_TOOLS, ...this.extraTools].filter((t) => filter(t.definition.function.name));
-        const tools = this.opts.mode === 'plan' ? all.filter((t) => t.readOnly) : all;
+        const offered = all.filter((t) => !t.deferred || this.enabledTools.has(t.definition.function.name));
+        const tools = this.opts.mode === 'plan' ? offered.filter((t) => t.readOnly) : offered;
+        const hidden = all.length > offered.length;
         return [
             ...tools.map((t) => t.definition),
+            ...(hidden ? [SEARCH_TOOLS_DEFINITION, ENABLE_TOOLS_DEFINITION] : []),
             ...(this.opts.askUser ? [askUserToolDefinition] : []),
             ...(this.canDelegate() ? [delegateToolDefinition(this.opts.agents!)] : []),
         ];
@@ -531,7 +556,11 @@ export class Agent {
                 if (result.text.trim()) this.turns.push({ role: 'assistant', content: result.text });
 
                 const calls = result.toolCalls.filter(
-                    (c) => this.tool(c.name) || (c.name === ASK_USER_TOOL_NAME && this.opts.askUser) || (c.name === DELEGATE_TOOL_NAME && this.canDelegate())
+                    (c) =>
+                        this.tool(c.name) ||
+                        (c.name === ASK_USER_TOOL_NAME && this.opts.askUser) ||
+                        (c.name === DELEGATE_TOOL_NAME && this.canDelegate()) ||
+                        ((c.name === SEARCH_TOOLS_DEFINITION.function.name || c.name === ENABLE_TOOLS_DEFINITION.function.name) && this.deferredTools().length > 0)
                 );
                 if (calls.length === 0) {
                     finalText = result.text;
@@ -652,6 +681,8 @@ export class Agent {
             }
             return this.delegate(input, signal, tag);
         }
+        if (name === SEARCH_TOOLS_DEFINITION.function.name) return this.searchDeferred(input);
+        if (name === ENABLE_TOOLS_DEFINITION.function.name) return this.enableDeferred(input);
         const tool = this.tool(name);
         if (!tool) return { content: `Unknown tool ${name}`, isError: true };
         const hooks = this.opts.hooks;
@@ -736,6 +767,49 @@ export class Agent {
         } catch (error) {
             return { content: `Error: ${error instanceof Error ? error.message : String(error)}`, isError: true };
         }
+    }
+
+    private deferredTools(): LocalTool[] {
+        const filter = this.opts.toolFilter ?? (() => true);
+        return this.extraTools.filter((t) => t.deferred && filter(t.definition.function.name));
+    }
+
+    /** search_tools: the deferred tools whose name or description matches, with their parameters' names. */
+    private searchDeferred(input: Record<string, unknown>): ToolResult {
+        const query = String(input.query ?? '').toLowerCase();
+        const words = query.split(/\s+/).filter(Boolean);
+        const hits = this.deferredTools()
+            .map((t) => {
+                const f = t.definition.function;
+                const hay = `${f.name} ${f.description}`.toLowerCase();
+                return { f, score: words.length ? words.filter((w) => hay.includes(w)).length : 1 };
+            })
+            .filter((h) => h.score > 0)
+            .sort((a, b) => b.score - a.score)
+            .slice(0, 15);
+        if (!hits.length) return { content: `No tool matches "${query}". Try other words, or an empty query for the list.` };
+        return {
+            content:
+                hits
+                    .map(({ f }) => {
+                        const params = Object.keys((f.parameters as { properties?: Record<string, unknown> }).properties ?? {});
+                        return `${f.name}${this.enabledTools.has(f.name) ? ' (enabled)' : ''}: ${f.description.slice(0, 200)}${params.length ? ` [${params.join(', ')}]` : ''}`;
+                    })
+                    .join('\n') + '\n\nCall enable_tools with the names you need; they are offered from your next step.',
+        };
+    }
+
+    /** enable_tools: offer these deferred tools from the next request on. */
+    private enableDeferred(input: Record<string, unknown>): ToolResult {
+        const names = Array.isArray(input.names) ? input.names.map(String) : [];
+        const known = new Set(this.deferredTools().map((t) => t.definition.function.name));
+        const ok = names.filter((n) => known.has(n));
+        for (const n of ok) this.enabledTools.add(n);
+        const unknown = names.filter((n) => !known.has(n));
+        return {
+            content: `${ok.length ? `Enabled: ${ok.join(', ')}. Call them in your next step.` : 'Nothing enabled.'}${unknown.length ? ` Not found: ${unknown.join(', ')} (use search_tools).` : ''}`,
+            ...(ok.length ? {} : { isError: true }),
+        };
     }
 
     /** Run a sub-agent for a `delegate` call and return its final report. */

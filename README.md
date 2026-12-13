@@ -105,9 +105,14 @@ lumo-cli connects to MCP servers, local (stdio) or remote (HTTP, SSE), with the 
 ```sh
 lumo-cli mcp add browser node /path/to/server.js   # saved in ~/.config/lumo-cli/mcp.json
 lumo-cli mcp add docs --url https://example.com/mcp
-lumo-cli mcp list
+lumo-cli mcp login docs                            # sign in once in the browser (OAuth)
+lumo-cli mcp list                                  # mcp tools <name>, mcp enable|disable <name>, mcp logout <name>
 lumo-cli --mcp-config servers.json                 # or inline JSON; --strict-mcp-config ignores mcp.json
 ```
+
+**Sign-in.** Most hosted servers (GitHub, Slack, Linear, Notion…) ask for OAuth. `lumo-cli mcp login <name>` opens the browser, registers lumo-cli with the server if it allows it, and keeps the tokens in the system keychain (or `~/.config/lumo-cli/mcp-auth/`, readable only by you); they are refreshed by themselves. A session never opens the browser: a server that needs signing in shows `needs sign-in: lumo-cli mcp login <name>` in `mcp list`. The browser comes back to `http://127.0.0.1:33418/callback`; when the server wants a registered app, give it in the config: `"oauth": {"clientId": "…", "clientSecret": "…", "redirectPort": 33418, "scopes": ["…"]}`.
+
+**Many tools.** `"tools": [...]` and `"excludeTools": [...]` keep or drop tools of a server. Above about 12,000 characters of MCP tool definitions, the tools are not all sent: Lumo gets `search_tools` and `enable_tools`, looks up what it needs and turns it on, which saves context and tells Proton less about what you have connected. `"defer": false` keeps a server's tools always sent, `"defer": true` always looked up.
 
 Tools the server marks read-only run without asking; the others follow the command approval rules. MCP results count as outside content: in `yolo` and `auto-edit` the next actions are confirmed again. Mark a server you trust with `"trusted": true` to skip that. Tool definitions go to Proton outside the encrypted messages, as for every client tool: don't put secrets in them.
 
