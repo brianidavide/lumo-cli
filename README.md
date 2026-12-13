@@ -86,7 +86,7 @@ Interactive commands:
 | `/usage`, `/limits` | tokens used per model; messages left |
 | `!<command>` | run a command yourself; its output goes with your next message |
 
-Outside a session: `lumo-cli sessions`, `lumo-cli usage [days]`. In `usage`, `frontend (plan)` is what lumo-cli and the web app use; `api (API credits)` is Lumo Code and API keys.
+Outside a session: `lumo-cli sessions`, `lumo-cli sessions search <words> [--all]`, `lumo-cli export [id] [--json]` (Markdown by default), `lumo-cli usage [days]`. `-c` resumes the latest session saved in this folder, `-n <title>` names a new one, `--no-save` keeps nothing on disk. Lumo itself can look up earlier sessions (`search_sessions`, `read_session`: this folder's by default) when you refer to past work, and keep a note in `./LUMO.md` with `remember` (asked like any edit). In `usage`, `frontend (plan)` is what lumo-cli and the web app use; `api (API credits)` is Lumo Code and API keys.
 
 Images Lumo generates are saved in `./lumo-images/`. Documents, slide decks, web pages and scripts Lumo creates are saved in the working folder: documents as Markdown plus Word (and PDF on request), presentations as PowerPoint. No pandoc or LibreOffice needed.
 

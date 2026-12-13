@@ -3,7 +3,7 @@
  * lumo-cli — unofficial agentic terminal client for Proton Lumo, using your Lumo plan.
  */
 import { randomUUID } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { extname, join, resolve as resolvePath } from 'node:path';
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
@@ -24,7 +24,7 @@ import { commandDirs, expandCommand, loadCommands, type SlashCommand } from '../
 import { agentDirs, DEFAULT_AGENT_MODELS, loadAgents, routeModel, type AgentDefinition, type AgentModelTable } from '../agent/subagents.js';
 import { discoverPlugins, pluginAgentsDir, pluginHooks, pluginMcpConfig, pluginSkillsDir, type Plugin } from '../agent/plugins.js';
 import { addPersonalServer, loadMcpConfigs, McpHub, parseMcpConfig, personalMcpFile, removePersonalServer, type McpServerConfig, type McpServerStatus } from '../agent/mcp.js';
-import { listSessions, loadSession as loadSavedSession, loadTurns, renameSession, saveTurns } from '../agent/sessions.js';
+import { isEphemeral, latestSession, listSessions, loadSession as loadSavedSession, loadTurns, renameSession, saveTurns, searchSessions, sessionMarkdown, setEphemeral } from '../agent/sessions.js';
 import { interpretReply, type AskUser, type QuestionAnswer } from '../agent/tools/ask-user.js';
 import { shellTool } from '../agent/tools/shell.js';
 import { ALL_TOOLS } from '../agent/tools/index.js';
@@ -50,6 +50,8 @@ Usage:
   lumo-cli status                   Show session, remaining usage and models
   lumo-cli usage [days]             Token usage per model (default: last 7 days)
   lumo-cli sessions                 Saved sessions, most recent first
+  lumo-cli sessions search <words> [--all]   Search saved sessions (this folder; --all: every folder)
+  lumo-cli export [id] [--json]     A saved session as Markdown (or JSON); default: the latest here
   lumo-cli trust [dir]              Use the hooks and allow rules in this folder's .lumo/ settings
   lumo-cli mcp list                 MCP servers and their tools
   lumo-cli mcp add <name> <command> [args...]   Add a stdio MCP server (or: add <name> --url <url>)
@@ -89,6 +91,9 @@ Options:
       --acp                 Speak the Agent Client Protocol on stdio (Zed and other ACP editors)
       --session-id <id>     Use this session id (new session)
   -r, --resume <id>         Resume a saved session
+  -c, --continue            Resume the latest session saved in this folder
+  -n, --name <title>        Title for the session (no automatic title)
+      --no-save             Do not save this session on disk (and no automatic title)
   -o, --output-format <f>   text (default) | stream-json
       --input-format <f>    text (default) | stream-json (NDJSON turns on stdin)
   -v, --version             Print version
@@ -98,6 +103,7 @@ Interactive commands:
   /model <name>       switch model            /mode <m>          ask | auto-edit | yolo | plan (Shift+Tab cycles)
   /compact [focus]    summarize to save room  /rewind [n]        undo the last n exchanges
   /fork               continue in a copy      /sessions          saved sessions
+  /export [file]      save this session as Markdown
   /rename <title>     name this session       /remember <note>   add a note to ./LUMO.md
   /memory             show the notes files    /terse [on|off]    shortest answers
   /image <file>       attach an image          /usage, /limits    usage and remaining quota
@@ -123,6 +129,8 @@ interface Options {
     cwd: string;
     sessionId: string;
     resume: boolean;
+    /** Title for a new session (-n/--name). */
+    name?: string;
     outputFormat: 'text' | 'stream-json';
     inputFormat: 'text' | 'stream-json';
     clientType: ClientType;
@@ -537,7 +545,7 @@ async function runPrint(opts: Options, prompt: string): Promise<void> {
         else if (e.type === 'error') process.stderr.write(`${red(`✗ ${e.message}`)}\n`);
     }, ac.signal, attached.images.length ? attached.images : undefined);
     if (opts.jsonSchema) process.stdout.write(`${finalText.trim()}\n`);
-    await saveTurns(opts.sessionId, opts.cwd, agent.turns);
+    await saveTurns(opts.sessionId, opts.cwd, agent.turns, opts.name);
     process.exitCode = isError ? 1 : 0;
 }
 
@@ -845,7 +853,8 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
         }
     });
 
-    let titled = Boolean((await loadSavedSession(opts.sessionId))?.title);
+    let titled = Boolean(opts.name) || Boolean((await loadSavedSession(opts.sessionId))?.title);
+    let pendingName = opts.name;
     let titling: Promise<unknown> = Promise.resolve();
     let pendingContext = '';
     let pendingImages: TurnImage[] = [];
@@ -853,7 +862,10 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
     const syncWindow = () => (renderer.contextWindow = opts.contextWindow ?? windows.get(servedModel(agent.model)));
     syncWindow();
     let lastShare: number | undefined;
-    const save = () => saveTurns(opts.sessionId, opts.cwd, agent.turns);
+    const save = async () => {
+        await saveTurns(opts.sessionId, opts.cwd, agent.turns, pendingName);
+        pendingName = undefined;
+    };
     const turn = async (prompt: string) => {
         current = new AbortController();
         const limit = compactLimit(opts.compactAt, renderer.contextWindow);
@@ -1005,6 +1017,19 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
                     process.stdout.write(`forked: now in ${cyan(opts.sessionId)} ${dim(`(original kept: ${old})`)}\n`);
                     break;
                 }
+                case 'export': {
+                    await save();
+                    const saved = await loadSavedSession(opts.sessionId);
+                    const text = saved ? sessionMarkdown(saved) : '';
+                    if (!text) {
+                        process.stdout.write(isEphemeral() ? 'nothing to export with --no-save\n' : 'nothing to export yet\n');
+                        break;
+                    }
+                    const file = resolvePath(opts.cwd, arg || `lumo-session-${opts.sessionId.slice(0, 8)}.md`);
+                    await writeFile(file, text);
+                    process.stdout.write(`exported to ${file}\n`);
+                    break;
+                }
                 case 'sessions': {
                     const list = await listSessions(15);
                     process.stdout.write(list.length ? `${list.map(formatSession).join('\n')}\n${dim('resume with: lumo-cli -r <id>')}\n` : 'no saved sessions\n');
@@ -1133,7 +1158,7 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
     rl.close();
     // Let a title still on its way be saved (bounded wait).
     await Promise.race([titling, new Promise((r) => setTimeout(r, 10_000).unref())]);
-    process.stdout.write(dim(`\nSession saved. Resume with: lumo-cli -r ${opts.sessionId}\n`));
+    process.stdout.write(dim(isEphemeral() ? '\nSession not saved (--no-save).\n' : `\nSession saved. Resume with: lumo-cli -r ${opts.sessionId} (or -c in this folder)\n`));
 }
 
 async function main(): Promise<void> {
@@ -1153,6 +1178,11 @@ async function main(): Promise<void> {
             cwd: { type: 'string' },
             'session-id': { type: 'string' },
             resume: { type: 'string', short: 'r' },
+            continue: { type: 'boolean', short: 'c' },
+            name: { type: 'string', short: 'n' },
+            'no-save': { type: 'boolean' },
+            md: { type: 'boolean' },
+            all: { type: 'boolean' },
             'output-format': { type: 'string', short: 'o' },
             'input-format': { type: 'string' },
             'client-type': { type: 'string' },
@@ -1241,6 +1271,24 @@ async function main(): Promise<void> {
         await hub.close();
         return;
     }
+    if (first === 'sessions' && rest[0] === 'search') {
+        const query = rest.slice(1).join(' ');
+        if (!query) fail('usage: lumo-cli sessions search <words> [--all]  (--all: every folder)');
+        const hits = await searchSessions(query, { cwd: values.cwd ?? process.cwd(), allFolders: Boolean(values.all), limit: 15 });
+        process.stdout.write(
+            hits.length
+                ? `${hits.map((h) => `${h.id}  ${dim(h.updatedAt.slice(0, 16).replace('T', ' '))}  ${bold(h.title)}\n  ${dim(h.snippet)}`).join('\n')}\n${dim('resume with: lumo-cli -r <id>')}\n`
+                : `No session matches${values.all ? '' : ' in this folder (--all: every folder)'}.\n`
+        );
+        return;
+    }
+    if (first === 'export') {
+        const id = rest[0] ?? (await latestSession(values.cwd ?? process.cwd()))?.id;
+        const saved = id ? await loadSavedSession(id) : null;
+        if (!saved) fail(id ? `no saved session "${id}"` : 'no saved session in this folder; give an id (lumo-cli sessions)');
+        process.stdout.write(values.json ? `${JSON.stringify(saved, null, 2)}\n` : sessionMarkdown(saved));
+        return;
+    }
     if (first === 'sessions') {
         const list = await listSessions(30);
         process.stdout.write(list.length ? `${list.map(formatSession).join('\n')}\n` : 'No saved sessions.\n');
@@ -1291,6 +1339,13 @@ async function main(): Promise<void> {
     const contextWindow = windowText ? parseTokens(windowText) : undefined;
     if (windowText && !contextWindow) fail(`invalid --context-window "${windowText}" (tokens, like 128k)`);
 
+    if (values['no-save']) setEphemeral(true);
+    let continued: string | undefined;
+    if (values.continue) {
+        continued = (await latestSession(cwd))?.id;
+        if (!continued) fail(`no saved session in ${cwd} to continue`);
+    }
+
     const opts: Options = {
         compactAt,
         ...(contextWindow ? { contextWindow } : {}),
@@ -1300,8 +1355,9 @@ async function main(): Promise<void> {
         web: !values['no-web'],
         images: !values['no-images'],
         cwd,
-        sessionId: values.resume ?? values['session-id'] ?? randomUUID(),
-        resume: Boolean(values.resume),
+        sessionId: continued ?? values.resume ?? values['session-id'] ?? randomUUID(),
+        resume: Boolean(values.resume || continued),
+        ...(values.name ? { name: values.name } : {}),
         outputFormat,
         inputFormat,
         clientType: (values['client-type'] ?? 'frontend') as ClientType,
@@ -1309,7 +1365,7 @@ async function main(): Promise<void> {
         answerNow: Boolean(values['answer-now']),
         ...(aspect ? { aspect } : {}),
         ...(jsonSchema ? { jsonSchema } : {}),
-        titles: !values['no-title'],
+        titles: !values['no-title'] && !values['no-save'] && !values.name,
         skillDirs: values['skill-dir'] ?? [],
         mcpConfigs: values['mcp-config'] ?? [],
         strictMcp: Boolean(values['strict-mcp-config']),
