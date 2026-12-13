@@ -69,7 +69,7 @@ Due ripetizioni per configurazione; con `max` i passi che guardano immagini pass
 | lite + ragionamento | 1 · 1 | 1 · 1 | 1 · 1 | 0.92 · 1 |
 | max | 1 · 1 | 1 · 1 | 1 · 1 | 1 · 1 |
 
-- Nessuna differenza invenzione: zero difetti o differenze che non c'erano, in tutte le 18 prove con immagini. Le scelte e le motivazioni del confronto citano elementi visibili precisi.
+- Nessuna invenzione: zero difetti o differenze che non c'erano, in tutte le 18 prove con immagini. Le scelte e le motivazioni del confronto citano elementi visibili precisi.
 - Il solo errore visivo è di lite senza ragionamento (difetti #1: non ha visto contrasto e immagini deformate); con il ragionamento, 2 su 2.
 - Sul componente max è l'unico a 2 su 2; lite e lite+ragionamento mancano una volta un dettaglio (hover sul bottone disabilitato, transizione senza i token).
 - I compiti sono risultati facili per tutte le configurazioni: confermano la tabella, non bastano a distinguere configurazioni vicine. Difetti più sottili (spaziature di pochi pixel, gerarchie ambigue) servirebbero per un confronto più fine.
