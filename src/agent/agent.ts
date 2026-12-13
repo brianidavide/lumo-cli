@@ -9,6 +9,8 @@ import { join } from 'node:path';
 
 import type { LumoApi } from '../auth/api.js';
 import type { ClientType, ImageAspectRatio } from '../lumo/body.js';
+import { cleanExternal } from './hidden-text.js';
+import type { PermissionRules } from './rules.js';
 import { CHARS_PER_TOKEN, usedTokens } from './context.js';
 import { answerNow, newJob, runCompletion, type CompletionResult } from '../lumo/client.js';
 import type { ModelChoice, ServerToolName, StreamUsage, Turn, TurnImage } from '../lumo/types.js';
@@ -129,6 +131,8 @@ export interface AgentOptions {
     /** Asked when a call needs the user's confirmation. Without it such calls are denied. */
     approve?: (req: ApprovalRequest) => Promise<boolean>;
     maxRounds?: number;
+    /** Permission rules from settings.json (allow / ask / deny). */
+    rules?: PermissionRules;
     /** Tokens at which old tool output is cleared during a turn (free: no request). */
     contextLimit?: () => number | undefined;
 }
@@ -613,12 +617,15 @@ export class Agent {
         const tool = this.tool(name);
         if (!tool) return { action: 'deny', why: `Unknown tool ${name}` };
         const mode = this.opts.mode;
+        const rule = this.opts.rules?.match(name, input, this.opts.cwd);
+        if (rule?.action === 'deny') return { action: 'deny', why: `Denied by the permission rule "${rule.rule}". Do not try to get around it.` };
         if (mode === 'plan' && !tool.readOnly) {
             return { action: 'deny', why: 'Plan mode: this action is not allowed. Propose it in your plan instead.' };
         }
         const risky = riskyCall(name, input, this.opts.cwd);
         if (risky) return { action: 'ask', reason: risky };
-        if (tool.readOnly) return { action: 'allow' };
+        if (rule?.action === 'ask') return { action: 'ask' };
+        if (tool.readOnly || rule?.action === 'allow') return { action: 'allow' };
         if (this.tainted && (mode === 'yolo' || mode === 'auto-edit')) {
             return { action: 'ask', reason: 'the conversation contains content from outside (web or files outside the project)' };
         }
@@ -703,8 +710,16 @@ export class Agent {
             this.tainted = true;
         }
         try {
-            const result = await tool.run(input, { cwd: this.opts.cwd, ...(signal ? { signal } : {}) });
+            let result = await tool.run(input, { cwd: this.opts.cwd, ...(signal ? { signal } : {}) });
             if (change && !result.isError) this.undoStack.push({ path: change.path, before: change.before });
+            const outside = tool.external || (name === 'read_file' && typeof input.file_path === 'string' && isOutsideProject(this.opts.cwd, input.file_path));
+            if (outside) {
+                const cleaned = cleanExternal(result.content);
+                if (cleaned.note) {
+                    this.emitCurrent({ type: 'notice', message: `${tool.describe(input)}: ${cleaned.note}` });
+                    result = { ...result, content: cleaned.text };
+                }
+            }
             if (tool.external) this.tainted = true;
             if (hooks?.has('PostToolUse')) {
                 const o = await hooks.run(
