@@ -32,6 +32,8 @@ npm run build
 npm link        # puts `lumo-cli` on your PATH
 ```
 
+**Updates.** `lumo-cli update --check` says whether there is a newer version. `lumo-cli update` replaces the executable with the release for your system, downloaded from GitHub; installed with npm, it gives you the npm command instead. At the start of an interactive session lumo-cli looks for a new version at most once a day and only asks for its number (from npm or GitHub); `"updateCheck": false` in settings.json or `LUMO_CLI_NO_UPDATE_CHECK=1` turns that off.
+
 ## Use
 
 ```sh
@@ -84,6 +86,8 @@ Interactive commands:
 | `/sessions`, `/rename <title>` | saved sessions; name this one |
 | `/remember <note>`, `/memory` | notes Lumo reads every time: `./LUMO.md` (and `AGENTS.md`) for the project, `~/.config/lumo-cli/LUMO.md` for you |
 | `/terse [on\|off]` | shortest answers |
+| `/sign [on\|off]` | Lumo's commits end with `Co-authored-by: Lumo <lumo@proton.me>`, as in Lumo Code (off by default; `"sign": true` or your own trailer text in settings.json, or `--sign`). Added only to a plain `git commit` command, shown in the command before it runs |
+| `/feedback up\|down [style\|wrong\|instructions\|unsafe] [comment]` | rate the last answer for Proton, as the thumbs in the app; your prompt and Lumo's answer go with it only if you say yes when asked. Plan sign-in only |
 | `/image <file>` | attach an image to your next message |
 | `/usage`, `/limits` | tokens used per model; messages left |
 | `!<command>` | run a command yourself; its output goes with your next message |
