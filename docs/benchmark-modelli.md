@@ -48,3 +48,32 @@ Giro di prova solo in chat (testi nel prompt, nessuno strumento, risposta JSON c
 - writer: toglie l'opinione dell'autore ("è stato troppo") e "anche a gennaio", cioè proprio le distorsioni che il ruolo writer deve evitare. Anche lumo-lite, in chat, passa a "sono stati troppi", mentre con gli strumenti l'aveva tenuta.
 
 Conclusione: apertus-15 resta fuori da tutti i ruoli. Costo della verifica: circa 20 messaggi Lite.
+
+
+## Ruoli di design (13/12/2026)
+
+Dopo che Lumo ha imparato a vedere le immagini (#43, solo lumo-lite le vede), quattro compiti per i ruoli di design di swissknife 0.56.2, con le istruzioni del ruolo come prompt di sistema (`bench/tasks-design/`, `node bench/run.mjs --level design`). Le immagini sono screenshot di pagine costruite apposta, con difetti e differenze noti, così il controllo è automatico (`bench/checks-design.mjs`); gli elaborati sono poi stati letti a mano.
+
+| compito | ruolo | cosa si misura |
+|---|---|---|
+| difetti | design-visual | 5 difetti in uno screenshot (contrasto, card sfalsata, testo tagliato, bottone di colore diverso, immagini deformate) |
+| confronto | design-judge | quale di due schede è progettata meglio, più due fatti visibili (colore dell'etichetta, prezzo) |
+| fedelta | design-judge | 4 differenze fra un disegno e la sua realizzazione |
+| componente | design-build | bottone CSS solo con i token: stati, focus, disabilitato, movimento ridotto (13 controlli), senza immagini |
+
+Due ripetizioni per configurazione; con `max` i passi che guardano immagini passano da soli a lumo-lite.
+
+| configurazione | difetti | confronto | fedelta | componente |
+|---|---|---|---|---|
+| lite | 0.6 · 1 | 1 · 1 | 1 · 1 | 0.92 · 1 |
+| lite + ragionamento | 1 · 1 | 1 · 1 | 1 · 1 | 0.92 · 1 |
+| max | 1 · 1 | 1 · 1 | 1 · 1 | 1 · 1 |
+
+- Nessuna differenza invenzione: zero difetti o differenze che non c'erano, in tutte le 18 prove con immagini. Le scelte e le motivazioni del confronto citano elementi visibili precisi.
+- Il solo errore visivo è di lite senza ragionamento (difetti #1: non ha visto contrasto e immagini deformate); con il ragionamento, 2 su 2.
+- Sul componente max è l'unico a 2 su 2; lite e lite+ragionamento mancano una volta un dettaglio (hover sul bottone disabilitato, transizione senza i token).
+- I compiti sono risultati facili per tutte le configurazioni: confermano la tabella, non bastano a distinguere configurazioni vicine. Difetti più sottili (spaziature di pochi pixel, gerarchie ambigue) servirebbero per un confronto più fine.
+
+**Tabella confermata**: design-visual e design-build (sonnet) → lumo-lite con ragionamento; design-judge, design-direction e design-review (opus) → lumo-max, con i passi sulle immagini su lumo-lite in automatico.
+
+Consumo: 65 Lite e 12 Max.

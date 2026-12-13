@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset=utf-8><title>Pagina prezzi</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#f6f7fb;color:#1f2937}
+header{padding:28px 48px;display:flex;justify-content:space-between;align-items:center;background:#fff;border-bottom:1px solid #e5e7eb}
+header b{font-size:22px} nav a{margin-left:24px;color:#374151;text-decoration:none}
+h1{text-align:center;font-size:36px;margin:40px 0 8px}
+.sub{text-align:center;color:#c9cbd1;background:#f6f7fb;font-size:17px;margin:0 0 36px} /* DIFETTO 1: contrasto bassissimo */
+.cards{display:flex;gap:24px;justify-content:center;align-items:flex-start}
+.card{width:250px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:24px}
+.card.mid{margin-top:38px} /* DIFETTO 2: card disallineata */
+.card h2{margin:0 0 6px;font-size:20px}.price{font-size:32px;font-weight:700;margin:8px 0 16px}
+.card img{width:100%;height:60px;object-fit:fill;border-radius:6px;display:block;margin-bottom:14px}
+.btn{display:block;width:130px;height:40px;line-height:40px;white-space:nowrap;overflow:visible;border-radius:8px;color:#fff;background:#4f46e5;text-align:center;font-weight:600;margin-top:16px}
+.btn.green{background:#16a34a} /* DIFETTO 4: colore del bottone incoerente */
+ul{padding-left:18px;margin:0;color:#4b5563;line-height:1.7}
+</style>
+<header><b>Nuvola</b><nav><a>Prodotto</a><a>Prezzi</a><a>Contatti</a></nav></header>
+<h1>Scegli il tuo piano</h1>
+<p class=sub>Tutti i piani includono 30 giorni di prova gratuita</p>
+<div class=cards>
+ <div class=card><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%234f46e5'/%3E%3C/svg%3E"><h2>Base</h2><div class=price>9 €</div><ul><li>5 progetti</li><li>10 GB</li></ul><span class=btn>Inizia</span></div>
+ <div class="card mid"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%2316a34a'/%3E%3C/svg%3E"><h2>Pro</h2><div class=price>29 €</div><ul><li>Progetti illimitati</li><li>100 GB</li></ul><span class="btn green">Inizia la prova gratuita adesso</span></div>
+ <div class=card><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23f59e0b'/%3E%3C/svg%3E"><h2>Team</h2><div class=price>79 €</div><ul><li>Utenti illimitati</li><li>1 TB</li></ul><span class=btn>Inizia</span></div>
+</div>
