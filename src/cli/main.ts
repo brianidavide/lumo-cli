@@ -17,6 +17,7 @@ import { loadSkills, skillDirs, type Skill } from '../agent/skills.js';
 import { HookRunner, readSettings } from '../agent/hooks.js';
 import { systemKeychain } from '../auth/keychain.js';
 import { DEFAULT_SIGNATURE } from '../agent/sign.js';
+import { createKey, defaultKeyName, deleteKey, listKeys } from '../auth/keys.js';
 import { activeProvider, customProviders, deleteProviderKey, PRESETS, providerModels, providersFile, resolveProvider, saveProviderKey, setActiveProvider } from '../providers/index.js';
 import { providerCompletion } from '../providers/openai.js';
 import { disableProtonPlugins, enabledProtonPlugins, enableProtonPlugins, PROTON_CATALOG, protonPluginDirs } from '../proton-plugins/index.js';
@@ -68,6 +69,8 @@ Usage:
                                     Proton's skill plugins from the Lumo apps (Writing, Engineering, Privacy…), off by default
   lumo-cli schedule add "<cron>" -p "<prompt>" [--name n] [--mode auto-edit|plan] [--notify]
                                     Run a prompt on a schedule (crontab or systemd timer); schedule list|run|log|remove <id>
+  lumo-cli keys [create [name] [--days N] [--save] | delete <name|id>]
+                                    Your Lumo API keys (needs the plan sign-in); --save keeps the new key for lumo-cli without printing it
   lumo-cli providers [set-key|remove-key <name>]   Other OpenAI-compatible services (openai, anthropic, openrouter, ollama, lmstudio, yours)
   lumo-cli models [--json]          Models of Lumo, or of the service given with --provider
   lumo-cli update [--check]         Update lumo-cli (or say the npm command); --check only looks
@@ -1386,6 +1389,8 @@ async function main(): Promise<void> {
             check: { type: 'boolean' },
             notify: { type: 'boolean' },
             provider: { type: 'string' },
+            days: { type: 'string' },
+            save: { type: 'boolean' },
             'base-url': { type: 'string' },
             md: { type: 'boolean' },
             all: { type: 'boolean' },
@@ -1437,6 +1442,37 @@ async function main(): Promise<void> {
     const [first, ...rest] = positionals;
     if (values.provider || values['base-url']) {
         setActiveProvider(await resolveProvider({ ...(values.provider ? { provider: values.provider } : {}), ...(values['base-url'] ? { baseUrl: values['base-url'] } : {}), ...(values.model ? { model: values.model } : {}) }));
+    }
+    if (first === 'keys') {
+        const api = await LumoApi.fromStoredSession();
+        const sub = rest[0];
+        const when = (t: number) => (t ? new Date(t * 1000).toISOString().slice(0, 10) : '?');
+        if (sub === 'create') {
+            const days = values.days ? Number(values.days) : 90;
+            const { key, secret } = await createKey(api, rest.slice(1).join(' ') || defaultKeyName(), days);
+            if (values.save) {
+                await saveApiKey(secret);
+                process.stdout.write(
+                    `${green('Created')} ${bold(key.name)} (expires ${when(key.expires)}) and saved it for lumo-cli. ` +
+                        dim('Use it with --auth api-key; turns with it are billed in API credits.\n')
+                );
+            } else {
+                process.stdout.write(`${green('Created')} ${bold(key.name)} (expires ${when(key.expires)}). The key, shown only this once:\n\n${secret}\n\n`);
+            }
+            return;
+        }
+        if (sub === 'delete') {
+            const gone = await deleteKey(api, rest.slice(1).join(' '));
+            process.stdout.write(`deleted ${bold(gone.name)} (${gone.id})\n`);
+            return;
+        }
+        const list = await listKeys(api);
+        process.stdout.write(
+            list.length
+                ? `${list.map((k) => `${bold(k.name)}  ${dim(`created ${when(k.created)} · expires ${when(k.expires)} · ${k.id}`)}`).join('\n')}\n`
+                : 'no Lumo API keys (lumo-cli keys create [name] [--days N] [--save])\n'
+        );
+        return;
     }
     if (first === 'models') {
         const other = activeProvider();
