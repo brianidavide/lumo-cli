@@ -186,6 +186,19 @@ lumo-cli schedule list          # schedule run <id> runs one now; schedule log <
 
 The system runs them: crontab on Linux and macOS, a systemd user timer where there is no crontab (Windows is not supported yet). The time is the usual five cron fields (minute hour day month weekday) or `@hourly`, `@daily`, `@weekly`, `@monthly`. Each run is a `-p` prompt in the folder where you added it, on your plan, with nobody at the keyboard: in `--mode auto-edit` (the default) Lumo reads and changes files in that folder, in `--mode plan` it only reads; commands, network access and everything that needs a yes are refused. Runs are saved as sessions named `schedule: <name>` (resume one with `lumo-cli -r`) and appended to the log; `--notify` shows a desktop notification with the last line of the answer (`notify-send` on Linux).
 
+## Other services
+
+lumo-cli is made for Lumo, but like Lumo Code it can talk to any OpenAI-compatible service, with the same tools, permissions and sessions:
+
+```sh
+lumo-cli --provider ollama -m qwen3:8b                 # local, no key
+lumo-cli --provider openrouter -m deepseek/deepseek-chat   # key from $OPENROUTER_API_KEY or: lumo-cli providers set-key openrouter
+lumo-cli --base-url http://localhost:8080/v1 -m my-model
+lumo-cli models --provider ollama                       # the service's models
+```
+
+Presets: `openai`, `anthropic` (its OpenAI-compatible endpoint), `openrouter`, `ollama`, `lmstudio`. Your own go in `~/.config/lumo-cli/providers.json` with Lumo Code's fields: `{"mine": {"base_url": "…", "api_key_env": "MY_KEY", "model": "…", "context_window": 32768, "headers": {…}, "extra_body": {"temperature": 0}}}`. Keys come from `api_key_env`, the keychain (`lumo-cli providers set-key <name>`), or `api_key` in the file (not recommended). With another service the messages go to it as plain JSON, without Lumo's encryption; Lumo's quota, web search, image generation and resumable jobs are not there. The model has to support tool calling for lumo-cli's tools to work.
+
 ## Where the session is stored
 
 The Proton session (tokens, never the password) goes into the system keychain when there is one: macOS Keychain, or the Secret Service on Linux (GNOME Keyring, KWallet, KeePassXC) through `secret-tool`. Then `~/.config/lumo-cli/session.json` holds only a marker. Without a keychain, and on Windows for now, the session stays in that file with mode 0600. A saved API key is kept the same way, in `api-key.json`. `lumo-cli status` says where it is; `LUMO_CLI_SESSION_STORE=file` keeps the file.

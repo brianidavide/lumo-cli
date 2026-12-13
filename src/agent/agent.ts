@@ -129,6 +129,8 @@ export interface AgentOptions {
     appendSystemPrompt?: string;
     /** Ask for the shortest useful answers (`/terse`). */
     terse?: boolean;
+    /** Who answers: Lumo (default, runCompletion) or another OpenAI-compatible service (--provider). */
+    completer?: typeof runCompletion;
     /** Co-authored-by trailer added to the commits Lumo makes (/sign). */
     sign?: string;
     /** When Max is busy: `ask` just reports it, `auto` switches the answer to Lite at once. */
@@ -300,6 +302,10 @@ export class Agent {
         return command ? { ...input, command } : input;
     }
 
+    private get complete(): typeof runCompletion {
+        return this.opts.completer ?? runCompletion;
+    }
+
     /** The commit trailer for /sign, or undefined when off. */
     get sign(): string | undefined {
         return this.opts.sign;
@@ -376,7 +382,7 @@ export class Agent {
         const reply = this.turns.slice(prompt.index + 1).find((t) => t.role === 'assistant' && t.content.trim());
         const turns: Turn[] = [{ role: 'user', content: prompt.text.slice(0, 4000) }];
         if (reply) turns.push({ role: 'assistant', content: reply.content.slice(0, 4000) });
-        const result = await runCompletion(
+        const result = await this.complete(
             this.opts.api,
             turns,
             { model: 'lumo-lite', reasoning: false, serverTools: [], clientTools: [], clientType: this.clientType, target: 'title' },
@@ -468,7 +474,7 @@ export class Agent {
         this.turns = head;
         let result: CompletionResult;
         try {
-            result = await runCompletion(
+            result = await this.complete(
                 this.opts.api,
                 [...this.requestTurns(), { role: 'user', content: request }],
                 { model: this.opts.model, reasoning: false, serverTools: [], clientTools: [], clientType: this.clientType },
@@ -528,7 +534,7 @@ export class Agent {
             for (rounds = 1; rounds <= maxRounds; rounds++) {
                 if (signal?.aborted) break;
                 emit({ type: 'round_start', round: rounds });
-                const result: CompletionResult = await runCompletion(
+                const result: CompletionResult = await this.complete(
                     this.opts.api,
                     this.requestTurns(this.roundModel()),
                     {
