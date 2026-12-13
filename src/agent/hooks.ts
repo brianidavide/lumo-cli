@@ -89,14 +89,23 @@ function matches(matcher: string | undefined, tool: string | undefined): boolean
     }
 }
 
-/** ~/.config/lumo-cli/settings.json and <cwd>/.lumo/settings.json, parsed (broken files skipped). */
-export async function readSettings(cwd: string): Promise<{ file: string; data: Record<string, unknown> }[]> {
-    const out: { file: string; data: Record<string, unknown> }[] = [];
-    for (const file of [join(configDir(), 'settings.json'), join(cwd, '.lumo', 'settings.json')]) {
+/**
+ * ~/.config/lumo-cli/settings.json, then <cwd>/.lumo/settings.json and settings.local.json, parsed
+ * (broken files skipped). `project` marks the project's own files, which need trust for hooks and
+ * allow rules (trust.ts).
+ */
+export async function readSettings(cwd: string): Promise<{ file: string; data: Record<string, unknown>; project: boolean }[]> {
+    const out: { file: string; data: Record<string, unknown>; project: boolean }[] = [];
+    const files = [
+        { file: join(configDir(), 'settings.json'), project: false },
+        { file: join(cwd, '.lumo', 'settings.json'), project: true },
+        { file: join(cwd, '.lumo', 'settings.local.json'), project: true },
+    ];
+    for (const { file, project } of files) {
         const text = await readFile(file, 'utf8').catch(() => undefined);
         if (!text) continue;
         try {
-            out.push({ file, data: JSON.parse(text) as Record<string, unknown> });
+            out.push({ file, data: JSON.parse(text) as Record<string, unknown>, project });
         } catch {
             /* ignore a broken settings file */
         }
@@ -132,8 +141,9 @@ export class HookRunner {
     }
 
     /** Personal and project settings files. */
-    async loadSettings(): Promise<void> {
-        for (const { file, data } of await readSettings(this.opts.cwd)) this.add(data, file);
+    /** Hooks from the settings files; the project's own only when the folder is trusted. */
+    async loadSettings(projectTrusted = true): Promise<void> {
+        for (const { file, data, project } of await readSettings(this.opts.cwd)) if (!project || projectTrusted) this.add(data, file);
     }
 
     has(event: HookEvent): boolean {

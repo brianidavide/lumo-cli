@@ -15,6 +15,8 @@ import { Agent, PERMISSION_MODES, parseMode, TOOL_IMAGES_PREFIX, type AgentEvent
 import { memoryFiles, remember } from '../agent/memory.js';
 import { loadSkills, skillDirs, type Skill } from '../agent/skills.js';
 import { HookRunner, readSettings } from '../agent/hooks.js';
+import { PermissionRules, rulesFromSettings, saveAllowRule } from '../agent/rules.js';
+import { isTrusted, projectNeedsTrust, trustFolder } from '../agent/trust.js';
 import { compactLimit, DEFAULT_COMPACT_AT, KEEP_RECENT_TOKENS, CHARS_PER_TOKEN, parseCompactAt, parseTokens, usedTokens, type CompactAt } from '../agent/context.js';
 import { attachBlocks, attachMentions } from '../agent/attachments.js';
 import { ACP_MODES, eventToUpdates, mcpServersFromAcp, permissionRequest, promptFromBlocks, type SessionUpdate } from '../acp/translate.js';
@@ -48,6 +50,7 @@ Usage:
   lumo-cli status                   Show session, remaining usage and models
   lumo-cli usage [days]             Token usage per model (default: last 7 days)
   lumo-cli sessions                 Saved sessions, most recent first
+  lumo-cli trust [dir]              Use the hooks and allow rules in this folder's .lumo/ settings
   lumo-cli mcp list                 MCP servers and their tools
   lumo-cli mcp add <name> <command> [args...]   Add a stdio MCP server (or: add <name> --url <url>)
   lumo-cli mcp remove <name>        Remove an MCP server
@@ -290,10 +293,36 @@ function windowsOnce(api: LumoApi): Promise<Map<string, number>> {
     return windowsCache;
 }
 
-async function makeAgent(opts: Options, approve?: (req: ApprovalRequest) => Promise<boolean>, askUser?: AskUser): Promise<Agent> {
+/** The question asked once in a folder whose own .lumo settings have hooks or allow rules. */
+type ConfirmTrust = (need: { hooks: number; allow: number; files: string[] }) => Promise<boolean>;
+
+function trustQuestion(need: { hooks: number; allow: number; files: string[] }, cwd: string): string {
+    const what = [need.hooks ? `${need.hooks} hook(s) (commands lumo-cli runs)` : '', need.allow ? `${need.allow} allow rule(s) (actions run without asking)` : '']
+        .filter(Boolean)
+        .join(' and ');
+    return `${yellow('This folder has its own lumo-cli settings')} with ${what}:\n${need.files.map((f) => `  ${f}`).join('\n')}\nTrust ${cwd} and use them? [y/N] `;
+}
+
+async function makeAgent(opts: Options, approve?: (req: ApprovalRequest) => Promise<boolean>, askUser?: AskUser, confirmTrust?: ConfirmTrust): Promise<Agent> {
+    let trusted = await isTrusted(opts.cwd);
+    if (!trusted) {
+        const need = await projectNeedsTrust(opts.cwd);
+        if (need.hooks || need.allow) {
+            if (confirmTrust && (await confirmTrust(need))) {
+                await trustFolder(opts.cwd);
+                trusted = true;
+            } else {
+                process.stderr.write(
+                    dim(`lumo-cli: the hooks and allow rules in this folder's .lumo/ settings are off until you trust it (lumo-cli trust).\n`)
+                );
+            }
+        }
+    }
     const api = await LumoApi.fromStoredSession();
     const settings = await readSettings(opts.cwd);
-    const claudePlugins = opts.claudePlugins || settings.some((x) => x.data.claudePlugins === true);
+    const rules = rulesFromSettings(settings, trusted);
+    if (rules.invalid.length) process.stderr.write(yellow(`lumo-cli: permission rules not understood: ${rules.invalid.join(', ')}\n`));
+    const claudePlugins = opts.claudePlugins || settings.some((x) => (!x.project || trusted) && x.data.claudePlugins === true);
     const plugins = await discoverPlugins(opts.pluginDirs, opts.cwd, claudePlugins);
     const skills = [
         ...(await loadSkills(skillDirs(opts.cwd, opts.skillDirs))),
@@ -312,7 +341,7 @@ async function makeAgent(opts: Options, approve?: (req: ApprovalRequest) => Prom
         permissionMode: opts.mode === 'yolo' ? 'bypassPermissions' : opts.mode === 'auto-edit' ? 'acceptEdits' : opts.mode === 'plan' ? 'plan' : 'default',
     });
     if (!opts.noHooks) {
-        await hooks.loadSettings();
+        await hooks.loadSettings(trusted);
         for (const p of plugins) {
             const h = await pluginHooks(p);
             if (h) hooks.add(h, `plugin ${p.name}`, p.root);
@@ -336,6 +365,7 @@ async function makeAgent(opts: Options, approve?: (req: ApprovalRequest) => Prom
         ...(opts.maxTurns ? { maxRounds: opts.maxTurns } : {}),
         ...(agents.length ? { agents, agentModels } : {}),
         ...(hooks.count() ? { hooks } : {}),
+        ...(rules.count() ? { rules } : {}),
         skills,
         extraTools: mcpHub.tools,
         api,
@@ -483,7 +513,13 @@ async function runPrint(opts: Options, prompt: string): Promise<void> {
     const renderer = new TextRenderer();
     renderer.contextWindow = opts.contextWindow ?? (await windowsOnce(await LumoApi.fromStoredSession())).get(servedModel(opts.model));
     const tty = process.stdin.isTTY;
-    const agent = await makeAgent(opts, tty ? ttyApprover() : undefined, tty ? terminalAskUser(lineReader()) : undefined);
+    const reader = lineReader();
+    const agent = await makeAgent(
+        opts,
+        tty ? ttyApprover() : undefined,
+        tty ? terminalAskUser(reader) : undefined,
+        tty ? async (need) => /^y(es)?$/i.test((await reader(trustQuestion(need, opts.cwd))).trim()) : undefined
+    );
     const ac = new AbortController();
     process.once('SIGINT', () => ac.abort());
     let isError = false;
@@ -556,7 +592,7 @@ function printChange(req: ApprovalRequest): void {
 function approvalQuestion(req: ApprovalRequest, always: boolean): string {
     const why = req.reason ? ` ${red(`(${req.reason})`)}` : '';
     const choices = always
-        ? `[y]es / [n]o / [a]lways for ${req.name}${req.change ? ' / [f] always for this file' : ''}`
+        ? `[y]es / [n]o / [a]lways for ${req.name}${req.change ? ' / [f] always for this file' : ''} / [s]ave as a rule`
         : '[y/N]';
     return `${yellow('?')} Allow ${bold(req.summary)}${why} ? ${choices}: `;
 }
@@ -713,9 +749,13 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
     const spinner = new Spinner();
 
     const allowedFiles = new Set<string>();
+    /** Rules saved with [s] during this session (they are also in the project's settings.local.json). */
+    const alwaysRules = new PermissionRules();
+    let savedRules = 0;
     const agent = await makeAgent(opts, async (req) => {
         // "always" never covers calls that must be confirmed whatever the mode.
         if (!req.reason && alwaysAllowed.has(req.name)) return true;
+        if (!req.reason && alwaysRules.match(req.name, req.input, opts.cwd)?.action === 'allow') return true;
         if (!req.reason && req.change && allowedFiles.has(req.change.path)) return true;
         spinner.stop();
         printChange(req);
@@ -729,8 +769,23 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
             allowedFiles.add(req.change.path);
             return true;
         }
+        if (!req.reason && a === 's') {
+            const rule = PermissionRules.suggest(req.name, req.input, opts.cwd);
+            const file = await saveAllowRule(opts.cwd, rule);
+            alwaysRules.add('allow', [rule]);
+            savedRules++;
+            // The rule is the user's own: trust the folder for it, unless that would also switch on
+            // hooks or allow rules the project brought itself.
+            if (!(await isTrusted(opts.cwd))) {
+                const need = await projectNeedsTrust(opts.cwd);
+                if (need.hooks === 0 && need.allow <= savedRules) await trustFolder(opts.cwd);
+                else process.stdout.write(dim('(the folder is not trusted: the saved rule applies from the next session only after lumo-cli trust)\n'));
+            }
+            process.stdout.write(dim(`saved "${rule}" in ${file}\n`));
+            return true;
+        }
         return a === 'y' || a === 'yes';
-    }, terminalAskUser(ask));
+    }, terminalAskUser(ask), async (need) => /^y(es)?$/i.test((await ask(trustQuestion(need, opts.cwd))).trim()));
     const renderer = new TextRenderer();
     let lastUsage: StreamUsage | undefined;
     let remaining: StatusState['remaining'];
@@ -1153,6 +1208,13 @@ async function main(): Promise<void> {
         return;
     }
     if (first === 'status') return cmdStatus();
+    if (first === 'trust') {
+        const dir = resolvePath(rest[0] ?? values.cwd ?? process.cwd());
+        await trustFolder(dir);
+        const need = await projectNeedsTrust(dir);
+        process.stdout.write(`Trusted ${dir}${need.hooks || need.allow ? ` (${need.hooks} hook(s), ${need.allow} allow rule(s) now active)` : ''}.\n`);
+        return;
+    }
     if (first === 'usage') {
         process.stdout.write(`${formatUsage(await fetchUsage(await LumoApi.fromStoredSession(), Number(rest[0]) || 7))}\n`);
         return;

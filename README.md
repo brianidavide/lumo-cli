@@ -56,6 +56,18 @@ Permission modes:
 
 In an interactive session Shift+Tab cycles the modes. Whatever the mode, some actions are always confirmed: administrator commands, deleting outside the project, sending data over the network, `git push`, publishing packages, touching credentials or `.env` files, editing files outside the project. In `yolo` and `auto-edit`, once web results or files from outside the project enter the conversation, every action is confirmed again: text from the web could contain instructions meant to hijack Lumo. Without a terminal to ask (scripts, `-p` with no TTY, hosts), always-confirmed actions are refused.
 
+**Permission rules** keep your choices across sessions, in Claude Code's format, in `~/.config/lumo-cli/settings.json` or the project's `.lumo/settings.json` / `.lumo/settings.local.json`:
+
+```json
+{ "permissions": { "allow": ["Bash(npm test)", "Bash(git diff:*)", "Edit(src/**)"], "ask": ["Bash(git commit:*)"], "deny": ["Read(.env)", "mcp__slack__post"] } }
+```
+
+A rule is a tool name (`Bash`, `Read`, `Edit`, `Write`, `Glob`, `Grep`, `mcp__server`, `mcp__server__tool`, or lumo-cli's own names) with an optional pattern: the command for `Bash` (exact, `prefix:*`, or `*` wildcards), a path glob for `Read`/`Edit`/`Write` (relative to the project, `~/…`, `//absolute`). `deny` wins over `ask`, `ask` over `allow`; `ask` asks even in `yolo`; no rule skips the always-confirmed actions. At a prompt, `s` saves the rule for that call in `.lumo/settings.local.json`.
+
+**Project trust.** A cloned repository could bring its own hooks (commands lumo-cli runs) and `allow` rules. Those in a project's `.lumo/` files apply only once you trust the folder: lumo-cli asks the first time (`lumo-cli trust [dir]` does it beforehand; hosts that already asked the user can set `LUMO_CLI_TRUST_PROJECT=1`). Its `ask` and `deny` rules always apply. Trusted folders are listed in `~/.config/lumo-cli/trusted.json`.
+
+**Hidden text.** Content from outside (MCP servers, files outside the project) is cleaned of characters a person cannot see but a model reads: Unicode tag characters, zero-width characters, bidirectional controls. lumo-cli says how many it removed and what tag characters spelled. Files in the project are left as they are, so exact edits still work.
+
 These checks read the command, they are not a sandbox.
 
 Interactive commands:
@@ -107,9 +119,9 @@ Lumo sees images from `/image`, from `@image.png`, from `read_file` on an image 
 
 ## Hooks
 
-Hooks use Claude Code's format, so existing hooks work unchanged: in `~/.config/lumo-cli/settings.json` or `./.lumo/settings.json`, `{"hooks": {"<Event>": [{"matcher": "Edit|Write", "hooks": [{"type": "command", "command": "...", "timeout": 60}]}]}}`.
+Hooks use Claude Code's format, so existing hooks work unchanged: in `~/.config/lumo-cli/settings.json` or `./.lumo/settings.json` (a project's own hooks run once you trust the folder, see above), `{"hooks": {"<Event>": [{"matcher": "Edit|Write", "hooks": [{"type": "command", "command": "...", "timeout": 60}]}]}}`.
 
-Events: `SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PermissionRequest`, `PostToolUse`, `Stop`. The command gets the event as JSON on stdin and answers like in Claude Code: exit code 2 blocks, or JSON with `decision`, `hookSpecificOutput` (`additionalContext`, `permissionDecision`, `updatedInput`), `systemMessage`, `continue`. Tool names are Claude Code's (`Bash`, `Write`, `Edit`, `Read`, `Glob`, `Grep`, `LS`, MCP tools as `mcp__server__tool`). The environment has `CLAUDE_PROJECT_DIR`, `CLAUDE_PLUGIN_ROOT` for plugin hooks, and `LUMO_CLI=1` so a hook can tell it runs under lumo-cli.
+Events: `SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PermissionRequest`, `PostToolUse`, `PreCompact`, `Stop`. The command gets the event as JSON on stdin and answers like in Claude Code: exit code 2 blocks, or JSON with `decision`, `hookSpecificOutput` (`additionalContext`, `permissionDecision`, `updatedInput`), `systemMessage`, `continue`. Tool names are Claude Code's (`Bash`, `Write`, `Edit`, `Read`, `Glob`, `Grep`, `LS`, MCP tools as `mcp__server__tool`). The environment has `CLAUDE_PROJECT_DIR`, `CLAUDE_PLUGIN_ROOT` for plugin hooks, and `LUMO_CLI=1` so a hook can tell it runs under lumo-cli.
 
 A hook's "allow" skips the usual question but never the always-confirmed actions. `--no-hooks` turns hooks off.
 
