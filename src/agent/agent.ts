@@ -110,6 +110,8 @@ export const ENABLE_TOOLS_DEFINITION = {
     },
 };
 
+export const STEER_PREFIX = '[The user wrote this while you were working. Take it into account from your next step:]';
+
 export const PRUNED_PREFIX = '[output cleared to save context:';
 const PRUNED_MIN = 400;
 
@@ -171,6 +173,8 @@ export class Agent {
     private hookStop: string | undefined;
     /** File contents before each change Lumo made, newest last, for /undo. */
     private readonly undoStack: { path: string; before: string | null }[] = [];
+    /** Messages typed during a turn, for its next step. */
+    private steering: string[] = [];
     /** Deferred tools Lumo turned on with enable_tools in this session. */
     private readonly enabledTools = new Set<string>();
 
@@ -250,6 +254,18 @@ export class Agent {
             ...(this.opts.askUser ? [askUserToolDefinition] : []),
             ...(this.canDelegate() ? [delegateToolDefinition(this.opts.agents!)] : []),
         ];
+    }
+
+    /** A message for the turn in progress: Lumo reads it at its next step (after the current tools). */
+    steer(text: string): void {
+        this.steering.push(text);
+    }
+
+    /** Messages not read yet (the turn ended first): the caller sends them as the next prompt. */
+    takeSteering(): string[] {
+        const s = this.steering;
+        this.steering = [];
+        return s;
     }
 
     get terse(): boolean {
@@ -617,6 +633,12 @@ export class Agent {
                         content: `${TOOL_IMAGES_PREFIX} ${names}${roundImages.length > kept.length ? ` (last ${kept.length} of ${roundImages.length})` : ''}]`,
                         images: kept.map((i) => ({ id: randomUUID(), data: i.data })),
                     });
+                }
+                // Messages the user wrote while Lumo worked (steer): read from the next step of this turn.
+                if (this.steering.length) {
+                    const said = this.takeSteering();
+                    this.turns.push({ role: 'user', content: `${STEER_PREFIX}\n${said.join('\n\n')}` });
+                    emit({ type: 'notice', message: `Lumo reads your message${said.length > 1 ? 's' : ''} now` });
                 }
                 this.turns.push({ role: 'assistant', content: '' });
                 if (this.hookStop) {

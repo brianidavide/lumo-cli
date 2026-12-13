@@ -43,7 +43,9 @@ lumo-cli -p "add tests for utils.ts" --yolo   # one prompt, acts without asking
 lumo-cli -r <session-id>       # resume a session
 ```
 
-In a terminal the session opens with a banner, and a status line stays under the prompt while you type: the model (and the one that answers, with `auto`), thinking on or off, the permission mode, a bar with the share of the context in use, and the remaining Max and Lite messages. While Lumo works, a spinner shows what is running and for how long. Lines you type before the prompt appears are kept for the next prompt. `LUMO_CLI_PLAIN=1` or `NO_COLOR` give the plain look; `-p` and stream-json are unchanged. `/thinking` now switches reasoning on or off in the running session.
+In a terminal the session opens with a banner, and a status line stays under the prompt while you type: the model (and the one that answers, with `auto`), thinking on or off, the permission mode, a bar with the share of the context in use, and the remaining Max and Lite messages. While Lumo works, a spinner shows what is running and for how long. Lines you type before the prompt appears are kept for the next prompt.
+
+While Lumo works you can still write. **Enter** steers the reply in progress: Lumo reads your message at its next step (after the tool it is running), without starting over; if the reply ends first, the message is sent as the next prompt. **Alt+Enter** queues the message for after the reply instead. **Esc** or Ctrl+C stops the reply. **Ctrl+V** attaches an image from the clipboard (Linux with `wl-paste` or `xclip`, macOS, Windows and WSL); text is pasted with your terminal's paste as usual, and a paste of several lines or more than 800 characters shows as `[Pasted text #1 +40 lines]` and reaches Lumo whole, marked as pasted. The terminal tab title says when lumo-cli is working, and the bell rings when a reply that took more than 10 seconds ends: `"bell": false` and `"terminalTitle": false` in settings.json (or `LUMO_CLI_BELL=0`) turn them off. `LUMO_CLI_PLAIN=1` or `NO_COLOR` give the plain look; `-p` and stream-json are unchanged. `/thinking` now switches reasoning on or off in the running session.
 
 Permission modes:
 
