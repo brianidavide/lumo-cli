@@ -1,6 +1,6 @@
 {
   "name": "@brianidavide/lumo-cli",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Unofficial agentic terminal client for Proton Lumo that uses your Lumo subscription",
   "license": "GPL-3.0-only",
   "type": "module",
