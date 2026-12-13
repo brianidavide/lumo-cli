@@ -17,7 +17,7 @@ export const ACCOUNT_API = `${ACCOUNT_BASE}/api`;
 export const APP_VERSION_HEADER = process.env.LUMO_CLI_APPVERSION ?? 'web-lumo@5.0.0';
 export const CHILD_CLIENT_ID = process.env.LUMO_CLI_CHILD_CLIENT_ID ?? 'web-lumo';
 
-export const CLI_VERSION = '0.9.0';
+export const CLI_VERSION = '0.10.0';
 
 export function configDir(): string {
     const base = process.env.XDG_CONFIG_HOME ?? join(homedir(), '.config');
