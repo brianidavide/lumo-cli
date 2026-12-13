@@ -1,0 +1,14 @@
+# Decisioni del proprietario
+
+Valgono per tutti gli incarichi. Si aggiungono qui con la data e le sue parole; gli incarichi rimandano a questo file.
+
+## 2026-12-13
+
+1. **Il sito.** «Fai anche un sito carino su github pages già che ci sei va». Sito statico su GitHub Pages, nel repository pubblico brianidavide/lumo-cli.
+2. **Proposte accettate.** «ok per tutto». Marchio: il gattino disegnato per il banner del terminale (`src/cli/screen.ts`), un disegno originale e non la mascotte di Lumo; niente logo di Proton o di Lumo. Lingua di partenza: inglese, come il README. (Le preferenze di aspetto accettate quel giorno sono visione e stanno in `visione.json`, fuori dagli incarichi di ricerca, visita e confronto.)
+3. **Qualità e reperibilità.** «mi raccomando, fai anche una bella seo, geo, tutti gli ogtag etc. Voglio un lavoro fatto bene.» Il sito deve avere:
+   - **SEO**: titoli e descrizioni per pagina, intestazioni corrette, URL canonico, `hreflang` per ogni lingua, `sitemap.xml`, `robots.txt`, prestazioni e accessibilità;
+   - **GEO** (reperibilità da parte dei motori generativi): dati strutturati JSON-LD (`SoftwareApplication`, `FAQPage` dove ci sono domande vere), `llms.txt`, testo che dica in chiaro che cosa fa il prodotto e per chi;
+   - **Open Graph e Twitter Card** complete, con un'immagine 1200×630 per lingua.
+4. **Il testo.** «Il copy lascialo a codex da fargli fare con writer.» I testi visibili li scrive Codex con la skill `writer` di swissknife, non i ruoli di Claude. I ruoli di design lavorano con segnaposto marcati o con testi già scritti da Codex, e non riscrivono il copy.
+5. **Le lingue.** «Traduzione in tutte le lingue UE.» Le 24 lingue ufficiali dell'Unione europea: bg, cs, da, de, el, en, es, et, fi, fr, ga, hr, hu, it, lt, lv, mt, nl, pl, pt, ro, sk, sl, sv. L'impaginazione deve reggere testi più lunghi (de, fi, hu), gli alfabeti greco e cirillico (el, bg) e i segni diacritici di tutte.
