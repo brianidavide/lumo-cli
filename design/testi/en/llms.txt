@@ -1,22 +1,28 @@
 # lumo-cli
 
-> lumo-cli is an unofficial terminal agent for developers who use Proton Lumo. It reads and edits local files, searches code and runs shell commands using the same quota as the Lumo web app. The project is independent and unaffiliated with Proton.
+> lumo-cli is an unofficial terminal agent for developers who use Proton Lumo. It reads and edits local files, searches code and runs shell commands. Use a Lumo plan or an API key. The project is independent and unaffiliated with Proton.
 
-The CLI runs on Linux, macOS and Windows. Each agent round uses one Lumo plan message. The CLI encrypts chat content for Lumo with a fresh key for each request. Local conversation files contain plain JSON. Client tool definitions travel outside the encrypted chat content.
+The CLI runs on Linux, macOS and Windows. It encrypts chat content for each request. Client tool definitions travel outside the encrypted message body. By default the CLI saves conversations locally as plain JSON.
 
 ## Installation and use
 
-- [README](https://github.com/brianidavide/lumo-cli/blob/main/README.md): Installation, browser sign-in, permission modes, local storage, models and editor setup.
-- [GitHub releases](https://github.com/brianidavide/lumo-cli/releases): Release notes and standalone downloads.
+- [Installation and commands](https://github.com/brianidavide/lumo-cli/blob/next/README.md): The upcoming release, including permission rules, session export, MCP sign-in and updates.
+- [Published releases](https://github.com/brianidavide/lumo-cli/releases): Release notes and standalone downloads for Linux, macOS and Windows.
 
 ## Technical documentation
 
-- [Protocol notes](https://github.com/brianidavide/lumo-cli/blob/main/docs/protocollo-lumo.md): Sign-in, chat encryption, quota and image handling. In Italian.
-- [Model benchmark](https://github.com/brianidavide/lumo-cli/blob/main/docs/benchmark-modelli.md): Task scores, message counts, timings and sample sizes. In Italian.
-- [Roadmap](https://github.com/brianidavide/lumo-cli/blob/main/docs/ROADMAP.md): Dated milestones, planned work and known risks.
+- [Protocol notes](https://github.com/brianidavide/lumo-cli/blob/next/docs/protocollo-lumo.md): Sign-in, chat encryption, quota and image handling. In Italian.
+- [Model benchmark](https://github.com/brianidavide/lumo-cli/blob/next/docs/benchmark-modelli.md): Task scores, message counts, timings and sample sizes. In Italian.
+- [Roadmap](https://github.com/brianidavide/lumo-cli/blob/next/docs/ROADMAP.md): Dated milestones and known limits.
 
 ## Project
 
-- [Source code](https://github.com/brianidavide/lumo-cli/tree/main/src): CLI, agent tools and protocol implementation.
-- [Contributing](https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md): How pull request titles determine releases.
-- [License](https://github.com/brianidavide/lumo-cli/blob/main/LICENSE): GNU General Public License, version 3. The package specifies GPL-3.0-only.
+- [Source code](https://github.com/brianidavide/lumo-cli): Terminal agent and protocol implementation.
+- [Contributing guide](https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md): How to contribute.
+- [License](https://github.com/brianidavide/lumo-cli/blob/main/LICENSE): GNU General Public License, version 3 only.
+
+## Frequently asked questions
+
+- [Does lumo-cli cost anything or require API credits?](https://github.com/brianidavide/lumo-cli/blob/next/README.md#with-an-api-key): The CLI is free and open source. By default it shares the Lumo web app’s plan quota. Using a Lumo API key spends API credits.
+- [Who handles my Proton password?](https://github.com/brianidavide/lumo-cli/blob/next/README.md#how-it-works): You sign in with Proton in a browser. Proton handles your password, two-factor authentication and passkeys. The CLI receives session tokens.
+- [Where does the CLI keep my sign-in tokens?](https://github.com/brianidavide/lumo-cli/blob/next/README.md#where-the-session-is-stored): The CLI uses macOS Keychain or Linux Secret Service when available. On Windows or without a keychain, it saves tokens in ~/.config/lumo-cli/session.json. A saved API key uses the same store, with api-key.json for file storage. Run lumo-cli status to check the store.

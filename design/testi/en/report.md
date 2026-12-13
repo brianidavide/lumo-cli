@@ -1,65 +1,39 @@
-# English copy review for lumo-cli 0.4.0
+# English website copy review
+
+## Release scope
+
+The guide covers the forthcoming release from `next`. On 13 December 2026 GitHub marked v0.11.0 Latest and listed five standalone downloads. The tagged README lacks the signing and feedback commands documented on `next`. The installation section therefore identifies npm and archives as published builds and gives a source command for the edition described here. The footer links the corresponding command reference. The optional structured-data field `softwareVersion` awaits the release tag. [Published releases](https://github.com/brianidavide/lumo-cli/releases) · [Tagged README](https://github.com/brianidavide/lumo-cli/blob/v0.11.0/README.md) · [Guide command reference](https://github.com/brianidavide/lumo-cli/blob/next/README.md)
+
+The requested `gh release list -R brianidavide/lumo-cli` could not connect to the GitHub API from the sandbox. The release tag, archive names and README links were checked in an interactive browser. Product behavior was checked against the supplied read-only checkout. The edit demonstration is an example.
 
 ## Delivery checks
 
-The page has 40 nonempty blocks with unique identifiers. All nine in-page links resolve to section headings. The three visible questions and answers match the FAQPage entries exactly. The search title uses 52 of 60 characters and the description uses 155 of 155. The SoftwareApplication offer of zero applies to the CLI download. The benchmark table matches the source for all six configurations, including the message counts and times.
-
-| Visitor tasks | Where to look |
-| --- | --- |
-| T1, identity and audience | Hero and install link |
-| T2 and T5, data and permissions | Data and storage, permission modes, password and token FAQs |
-| T3, see an edit | Example edit with a one-line diff and approval prompt |
-| T4, install and start | npm, standalone and source installs, sign-in, status, first session |
-| T6 and T7, find a detail or return to it | Section links, named commands, Zed settings, stream JSON and versioned command reference |
-| T8 and T9, follow the project or read further | Releases, issues, contributing guide, license, protocol and benchmark links |
-| T10, compare measurements | Benchmark table, sample size, model allowances and status line |
-| T11, recognise the project before visiting | Search, social card, structured application description and llms.txt |
-| T12, identify the language | Page language and current language labels; footer identifies the language of the program |
+- The page has 62 nonempty blocks with unique identifiers. It retains all 40 existing identifiers and includes all 24 identifiers named in the two request tables, including the revised title and short navigation. All six in-page links resolve to section IDs.
+- The demo provides a label for each mode in the switch order. Its example reproduces the CLI’s ordinary edit prompt, including `s`. The hint describes the controls a visitor can try on the page.
+- All three FAQ questions and answers match word for word across the page, FAQPage and llms.txt. The search title uses 52 of 60 characters and the description uses 150 of 155. The zero-price offer applies to the CLI download. Both authentication options appear in the search and social descriptions.
+- All six benchmark rows match the first results table in the source, including individual scores, means, total messages and average times. The date, number of runs and coding limit accompany the table.
 
 ## Writer checks
 
-The saved site tone is `sobrio`. The writer's four source questions covered the archive names, the plan used for live checks, local storage and the version behind the examples. The brief records the answers. `brief_check.py` found all fields present and all listed local sources readable.
-
-The table reports the tool's counts from `controlli.py --lang en --tone sobrio`. The page check used a 1,200-word ceiling and compared the text with the owner's verbatim Italian quotations. The 250-word ceiling applies only to the index. The metadata check used its seven preview strings and the application description on separate lines. The FAQ was checked with the page.
+The saved site tone is `sobrio`. The writer’s source questions covered the release tag, billing, credential storage, platform archives and the approval prompt. The brief records the answers and source paths. `brief_check.py` found all fields present and local sources readable.
 
 | Text | Words counted | Sentences counted | Syntax | Concision | Prose | Vocabulary |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Page before review | 862 | 92 | 1 | 1 | 0 | 1 |
-| Final page | 877 | 91 | 0 | 0 | 0 | 1 |
-| Final preview and application text | 140 | 12 | 2 | 7 | 0 | 0 |
-| Final llms.txt | 126 | 16 | 0 | 0 | 0 | 0 |
+| Page before review | 1,175 | 140 | 0 | 0 | 0 | 1 |
+| Final page | 1,197 | 141 | 0 | 0 | 0 | 1 |
+| Search, social and application descriptions and titles | 148 | 14 | 0 | 7 | 0 | 0 |
+| Final llms.txt, including FAQ | 232 | 24 | 0 | 0 | 0 | 0 |
 
-The tool excludes fenced commands, inline code and table rows from its sentence counts. Its remaining vocabulary finding on the page is the Italian word “anche” in the owner's instructions. In the metadata, the two syntax findings concern “is unaffiliated”. The seven concision findings reflect shared wording across previews that readers encounter separately.
+Counts come from `controlli.py --lang en --tone sobrio`. The page check used a 1,200-word ceiling and the owner’s quoted instructions. The single vocabulary finding concerns “anche” in those Italian instructions. The metadata check used the seven preview strings and the application description on separate lines. Its seven repetition findings come from wording shared by separate previews. The index check used a 250-word ceiling. The tool excludes code, headings, table rows and blockquotes from its prose counts.
 
-## Editorial changes
+## Editorial review
 
-`applica.py` applied all eight proposed interventions and refused none. The excerpts identify the changes and their reasons.
-
-| Passage in draft | Change in final copy | Reason |
-| --- | --- | --- |
-| “If the link expires” | “If it times out” | The CLI has a ten-minute polling limit. The source gives no lifetime for the link. |
-| “contains one heading” | “contains only `# Setup`” | The hunk shows a file with one line. |
-| “edits to credentials or files outside the project” | “access to credentials or `.env` files, and edits or deletions outside the project” | The guard also recognises sensitive reads and certain deletion commands. |
-| “the CLI asks again” | “ask before further edits and commands” | Ordinary read-only tools remain available. |
-| “Tools run on your machine” | “File and shell tools run locally” | Web search and image generation run on the service. |
-| “verified these integrations” | “ran swissknife unchanged in live checks” | The roadmap identifies the configuration used in the Visionary-plan checks. |
-| “No API credits are required” | “You need no API credits” | Direct answer to the cost question. |
-| “Command reference for version 0.4.0” | “These examples use lumo-cli 0.4.0” | The version applies to the examples as well as the reference. |
-
-The download link beside the archive names opens their specific release. The footer links the release history. The final copy edit also shortened command introductions.
-
-## Evidence and publication
-
-The research check found npm version 0.4.0 and all five standalone archives on 13 December 2026. The command-line request for the release list could not connect. The browser check reached GitHub Releases and the public npm registry. [GitHub release](https://github.com/brianidavide/lumo-cli/releases/tag/v0.4.0) · [npm registry](https://registry.npmjs.org/@brianidavide%2Flumo-cli)
-
-The edit demonstration is an illustrative one-line file change. The diff and permission prompt follow the CLI implementation. No account session was run or recorded for this assignment.
-
-The English social-card alt text assumes the card carries the project name and the unofficial terminal-agent description. Compare the alt text with the finished card before publication.
+`applica.py` applied all 11 local interventions proposed by the editor and refused none. The changes distinguish the sign-in timeout from link expiry, name the alternative credential and its billing conditions, identify the edit approval keys and attribute text extraction to the local CLI. They also clarify the Max/Lite balances, context indicator, feedback command, benchmark caption and CLI language. Final wording makes the copy control usable for both commands and configuration, and restores PDF output on request. The final page retains 97% of the assembled draft’s content words according to `distorsione.py`.
 
 ## Claims without a source
 
 None.
 
-## Open questions for the owner
+## Open question for the owner
 
-None.
+Which tag will identify the release containing all the documented `next` features? Its publication would allow the footer to link to a versioned command reference and the application metadata to include `softwareVersion`.

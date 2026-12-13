@@ -1,18 +1,30 @@
 ## hero.title
 
-lumo-cli | Unofficial terminal agent for Proton Lumo
+lumo-cli, an unofficial terminal agent for Proton Lumo
 
 ## hero.lead
 
-lumo-cli is an independent project with no affiliation to Proton. Use your Lumo plan to read and edit project files, search code and run commands from your terminal.
+lumo-cli is independent and unaffiliated with Proton. Read and edit project files, search code and run commands with your Lumo plan or a Lumo API key. This guide covers the upcoming release on `next`.
 
 ## hero.install
 
 [Install for Linux, macOS or Windows](#installtitle)
 
+## a11y.skip
+
+Skip to content
+
+## nav.label
+
+Page sections
+
+## nav.menu
+
+Sections
+
 ## nav.sections
 
-[First session](#starttitle) · [Example edit](#exampletitle) · [Permissions](#permissionstitle) · [Data and storage](#datatitle) · [Integrations](#integrationstitle) · [Models and quota](#quotatitle) · [Benchmark](#benchmarktitle) · [FAQ](#faqtitle)
+[First session](#starttitle) · [Permissions](#permissionstitle) · [Data and storage](#datatitle) · [FAQ](#faqtitle)
 
 ## nav.language
 
@@ -22,13 +34,33 @@ Page language
 
 English
 
+## lang.unavailable
+
+Translation pending
+
+## copy.button
+
+Copy to clipboard
+
+## copy.done
+
+Copied to clipboard
+
+## copy.failed
+
+Copy failed. Select and copy the text manually.
+
 ## install.title
 
 Install lumo-cli
 
+## install.tabs
+
+npm · Archive · Source
+
 ## install.npm
 
-With Node.js 22 or later, install from npm.
+Install the published npm package with Node.js 22 or later.
 
 ```sh
 npm install -g @brianidavide/lumo-cli
@@ -36,17 +68,17 @@ npm install -g @brianidavide/lumo-cli
 
 ## install.binary
 
-To install without Node.js, download the archive for your computer. [Download lumo-cli 0.4.0](https://github.com/brianidavide/lumo-cli/releases/tag/v0.4.0)
+For a published release without Node.js, [download the archive for your system](https://github.com/brianidavide/lumo-cli/releases).
 
-| System | Archive for version 0.4.0 |
+| System | Archive ending |
 | --- | --- |
-| Linux x64 | `lumo-cli-0.4.0-linux-x64.tar.gz` |
-| Linux arm64 | `lumo-cli-0.4.0-linux-arm64.tar.gz` |
-| macOS, Apple silicon | `lumo-cli-0.4.0-macos-arm64.tar.gz` |
-| macOS, Intel | `lumo-cli-0.4.0-macos-x64.tar.gz` |
-| Windows x64 | `lumo-cli-0.4.0-windows-x64.zip` |
+| Linux x64 | `linux-x64.tar.gz` |
+| Linux arm64 | `linux-arm64.tar.gz` |
+| macOS, Apple silicon | `macos-arm64.tar.gz` |
+| macOS, Intel | `macos-x64.tar.gz` |
+| Windows x64 | `windows-x64.zip` |
 
-Unpack the archive. Put `lumo-cli` (or `lumo-cli.exe` on Windows) in a folder on your PATH. If macOS blocks the downloaded executable on first launch, run this from its folder.
+Unpack the archive. Put `lumo-cli` (`lumo-cli.exe` on Windows) on your PATH. If macOS blocks the first launch, run this from the executable’s folder.
 
 ```sh
 xattr -d com.apple.quarantine lumo-cli
@@ -54,10 +86,10 @@ xattr -d com.apple.quarantine lumo-cli
 
 ## install.source
 
-Building from source requires Node.js 22 or later.
+Build this edition from source with Node.js 22 or later.
 
 ```sh
-git clone https://github.com/brianidavide/lumo-cli.git
+git clone --branch next https://github.com/brianidavide/lumo-cli.git
 cd lumo-cli
 npm install
 npm run build
@@ -70,22 +102,26 @@ Sign in and start a project session
 
 ## start.login
 
-Start sign-in from a terminal in your project folder.
+Sign in from your project folder.
 
 ```sh
 lumo-cli login
 ```
 
-Follow the link in a browser on any device. Sign in with Proton, then return to the terminal. The CLI waits up to ten minutes. If it times out, run the login command again.
+Follow the link on any device. Return to the terminal after signing in. If the CLI times out after ten minutes, run the command again.
 
 ## start.run
 
-Check the available models and remaining messages, then start the interactive session.
+Check the models and, on a Lumo plan, the remaining messages. Then start a session.
 
 ```sh
 lumo-cli status
 lumo-cli
 ```
+
+During a reply, Enter sends a correction after the current tool finishes. If the reply has ended, the correction becomes the next prompt. Alt+Enter queues text for the next reply. Esc stops the current reply.
+
+Ctrl+V attaches a clipboard image (Linux needs `wl-paste` or `xclip`). Long pastes fold onscreen and reach Lumo in full. The terminal title indicates activity. By default, replies longer than ten seconds ring the bell.
 
 ## example.title
 
@@ -93,26 +129,47 @@ An example of approving a file edit
 
 ## example.edit
 
-Suppose `README.md` contains only `# Setup`. Enter this request in the default `ask` mode.
+Suppose `README.md` contains only `# Setup`. In `ask` mode, enter this request.
 
 ```text
 Change the README.md heading from “Setup” to “Installation”.
 ```
 
-Before writing, the CLI shows the proposed change and asks for permission.
+The CLI shows the change and asks for permission.
 
 ```text
   @@ -1,1 +1,1 @@
   -# Setup
   +# Installation
-? Allow edit README.md ? [y]es / [n]o / [a]lways for edit / [f] always for this file:
+? Allow edit README.md ? [y]es / [n]o / [a]lways for edit / [f] always for this file / [s]ave as a rule:
 ```
 
-Enter `y` to apply the edit or `n` to keep the original heading.
+## demo.hint
+
+Try y to apply the edit, n to decline, or switch modes to see when the CLI asks.
+
+## demo.keys
+
+Edit approval keys
+
+## demo.replay
+
+Replay edit
+
+## demo.mode
+
+| Current mode | Button label |
+| --- | --- |
+| ask | Switch from ask to auto-edit |
+| auto-edit | Switch from auto-edit to yolo |
+| yolo | Switch from yolo to plan |
+| plan | Switch from plan to ask |
 
 ## work.files
 
-Lumo can also search the web and save generated images in `./lumo-images/`. It saves documents in the working folder as Markdown and Word, with PDF on request, and slide decks as PowerPoint.
+Attach PDFs or Office files (DOCX, ODT, XLSX, ODS or RTF) with `@path`. The CLI extracts their text and can read several files together. It can apply multiple edits to one file in one call. Documents save as Markdown and Word, with PDF on request. Slides save as PowerPoint and generated images go in `./lumo-images/`.
+
+Lumo searches the web through Proton. Local `fetch_url` requests can reach localhost and require approval for private addresses.
 
 ## permissions.title
 
@@ -129,25 +186,57 @@ Press Shift+Tab or use `/mode` to switch modes during a session.
 | `yolo` | Runs ordinary tools without asking. |
 | `plan` | Reads and searches. |
 
+## permissions.try
+
+Choose a mode to try the same six tool calls again.
+
+## permissions.web
+
+Add web content to this session.
+
 ## permissions.guards
 
-When the CLI flags an action, it requires approval even in `yolo`. Examples include `git push`, uploads, package publishing, administrator commands, access to credentials or `.env` files, and edits or deletions outside the project. Without a way to ask, the CLI refuses flagged actions. These checks do not sandbox the shell.
+Even in `yolo`, flagged actions require approval. Examples include uploads, `git push`, administrator commands, access to credentials or `.env` files, and edits outside the project. Without a way to ask, the CLI refuses them. These checks do not sandbox the shell.
 
-After untrusted web content or an outside file enters the session, interactive `auto-edit` and `yolo` ask before further edits and commands.
+After untrusted outside content enters a session, `auto-edit` and `yolo` ask before further edits and commands. The CLI strips invisible controls from outside files and MCP results.
+
+## permissions.rules
+
+At an ordinary approval prompt, `s` saves an allow rule in `.lumo/settings.local.json` for later sessions. Claude Code permission rules give `deny` precedence over `ask`, and `ask` over `allow`. An allow rule cannot bypass a flagged action.
+
+## permissions.trust
+
+Run `lumo-cli trust` in the project folder to enable its hooks and allow rules. Its ask and deny rules apply even before that.
 
 ## data.title
 
 What goes to Lumo and what stays on disk
 
+## data.machine
+
+On this computer
+
+## data.lumo
+
+Sent to Lumo
+
 ## data.network
 
-File and shell tools run locally and return results to Lumo. For each chat request, the CLI encrypts the message content with a new AES-GCM key and encrypts that key for Lumo.
+File and shell tools run locally and return results to Lumo. For each chat request, the CLI encrypts message content with a fresh AES-GCM key and encrypts that key for Lumo.
 
-Client tool definitions, including MCP definitions, travel outside the encrypted message body. Keep secrets out of them. Configured hooks and MCP servers can contact other services. [Protocol notes (Italian)](https://github.com/brianidavide/lumo-cli/blob/main/docs/protocollo-lumo.md)
+Tool definitions, including MCP definitions, travel outside the encrypted content. Keep secrets out of them. Hooks and MCP servers can contact other services. [Protocol notes (Italian)](https://github.com/brianidavide/lumo-cli/blob/next/docs/protocollo-lumo.md)
 
 ## data.history
 
-The CLI saves conversation history in plain JSON at `~/.config/lumo-cli/sessions/<id>.json` by default. Local sessions do not sync with the Lumo web app. Use `lumo-cli sessions` to find an ID and `lumo-cli -r <session-id>` to resume.
+By default, the CLI saves conversations as plain JSON under `~/.config/lumo-cli/sessions/`. They do not sync with the web app. Start with `--no-save` to skip saving the conversation. Name a session with `-n` or `/rename`. Resume this folder’s latest with `-c`, or use `-r <session-id>`.
+
+```sh
+lumo-cli sessions search "installation"
+lumo-cli export
+lumo-cli export --json
+```
+
+Export defaults to Markdown. Lumo can search and read this folder’s earlier sessions. Its `remember` tool writes project notes to `./LUMO.md` under the usual edit permissions.
 
 ## integrations.title
 
@@ -155,7 +244,9 @@ Claude Code configurations and editor integrations
 
 ## integrations.claude
 
-lumo-cli reads Claude Code formats for hooks, MCP servers, sub-agents, slash commands and plugins. It also loads Agent Skills. Use `--claude-plugins` to load plugins enabled in Claude Code. The project ran swissknife unchanged in live checks on a Visionary plan, 12–13 December 2026. [Project roadmap](https://github.com/brianidavide/lumo-cli/blob/main/docs/ROADMAP.md)
+lumo-cli reads Claude Code formats for hooks, MCP servers, sub-agents, slash commands, permissions and plugins. It also loads Agent Skills. Use `--claude-plugins` for plugins enabled in Claude Code.
+
+Use `lumo-cli mcp list` to check servers and `lumo-cli mcp login <name>` for browser OAuth. When servers expose many tools, Lumo can find and enable them on demand.
 
 ## integrations.zed
 
@@ -177,29 +268,43 @@ Programs that use Claude Code’s newline-delimited JSON can start the CLI with 
 lumo-cli --input-format stream-json --output-format stream-json
 ```
 
-[Reasonance configuration recipe](https://github.com/brianidavide/lumo-cli/blob/main/integrations/reasonance/lumo.json)
+[Reasonance configuration recipe](https://github.com/brianidavide/lumo-cli/blob/next/integrations/reasonance/lumo.json)
 
 ## quota.title
 
-Models and plan usage
+Models, quota and API credits
 
 ## quota.models
 
-`lumo-max` is the default. Max and Lite have separate message allowances. `lumo-lite`, `apertus-15`, `lumo-preview` and `auto` use the Lite allowance. Preview availability can vary. Steps that inspect new images use Lite. Image generation has a separate allowance.
+`lumo-max` is the default. On a plan, the status line shows separate Max and Lite balances. `lumo-lite`, `apertus-15`, `lumo-preview` and `auto` use the Lite allowance. Preview availability can vary. Steps that inspect new images use Lite. Image generation has a separate allowance.
+
+## quota.apikey
+
+Your plan is the default. For API billing, save a key with `lumo-cli login --with-api-key`. If you have also signed in with your plan, run `lumo-cli --auth api-key` to spend API credits.
 
 ## quota.rounds
 
-Each agent round uses one plan message, including each sub-agent step. A single request can take several rounds. An automatic session title uses one Lite message. Start with `lumo-cli --no-title` to skip it.
+On a plan, each round uses one message, including each sub-agent step. Automatic titles cost one Lite message. Use `--no-title` to skip them. Enter `/limits` to check the plan balance.
 
-The status line shows remaining messages and the share of the context window in use. Enter `/limits` to check the message balance.
+The status line shows context usage. At 85% by default, the CLI clears old tool output at no message cost. If needed, it summarizes older exchanges for one message on the plan. During the session, `read_output` retrieves omitted parts of long results.
+
+## quota.try
+
+Replay request
 
 ## quota.limits
 
-Long automated sessions can use many messages. The project’s roadmap notes that Lumo treats usage far beyond normal patterns as excessive. Changes to the web service can interrupt the CLI. The CLI has no automatic updater. [Project roadmap](https://github.com/brianidavide/lumo-cli/blob/main/docs/ROADMAP.md)
+The project warns that use far beyond normal patterns may count as excessive. Service changes can interrupt the CLI. [Project roadmap](https://github.com/brianidavide/lumo-cli/blob/next/docs/ROADMAP.md)
+
+On a plan, rate the last reply with `/feedback up` or `/feedback down`. Proton receives the prompt and answer only with consent. Use `/sign on` to add Lumo as co-author on plain `git commit` commands.
 
 ## benchmark.title
 
 Model benchmark
+
+## benchmark.caption
+
+The benchmark compares scores, message counts and average times across six configurations and five tasks.
 
 ## benchmark.results
 
@@ -214,7 +319,7 @@ On 12 December 2026 the project scored five tasks with automatic checks from 0 t
 | Preview | 1.00 | 0.90 | 1.00 | 1.00 | 1.00 | 0.98 | 31 | 22 s |
 | Apertus | 0.44 | 0.00 | 0.75 | 0.00 | 0.00 | 0.24 | 20 | 27 s |
 
-[Benchmark tasks, results and limitations (Italian)](https://github.com/brianidavide/lumo-cli/blob/main/docs/benchmark-modelli.md)
+[Benchmark tasks, results and limitations (Italian)](https://github.com/brianidavide/lumo-cli/blob/next/docs/benchmark-modelli.md)
 
 ## faq.title
 
@@ -226,7 +331,7 @@ Does lumo-cli cost anything or require API credits?
 
 ## faq.cost.answer
 
-The CLI is free and open source. It uses the same quota as the Lumo web app on your plan. You need no API credits.
+The CLI is free and open source. By default it shares the Lumo web app’s plan quota. Using a Lumo API key spends API credits.
 
 ## faq.password.question
 
@@ -242,10 +347,14 @@ Where does the CLI keep my sign-in tokens?
 
 ## faq.tokens.answer
 
-It uses macOS Keychain or Linux Secret Service when available. On Windows or without a keychain, the tokens go in ~/.config/lumo-cli/session.json by default. With a keychain, that file holds only a marker. Run lumo-cli status to check which store is in use.
+The CLI uses macOS Keychain or Linux Secret Service when available. On Windows or without a keychain, it saves tokens in ~/.config/lumo-cli/session.json. A saved API key uses the same store, with api-key.json for file storage. Run lumo-cli status to check the store.
+
+## footer.install
+
+[Install lumo-cli for your system.](#installtitle)
 
 ## footer.project
 
-These examples use lumo-cli 0.4.0. The CLI’s commands, prompts and help are in English.
+Run `lumo-cli --version` for the installed version or `lumo-cli update --check` for newer releases. `lumo-cli update` replaces the standalone executable or prints the npm command. CLI commands, messages and help are in English.
 
-[Source code](https://github.com/brianidavide/lumo-cli) · [Command reference](https://github.com/brianidavide/lumo-cli/blob/v0.4.0/README.md) · [Releases](https://github.com/brianidavide/lumo-cli/releases) · [Report an issue](https://github.com/brianidavide/lumo-cli/issues) · [Contributing guide](https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md) · [GPL-3.0-only license](https://github.com/brianidavide/lumo-cli/blob/main/LICENSE)
+[Source code](https://github.com/brianidavide/lumo-cli) · [Command reference for this guide](https://github.com/brianidavide/lumo-cli/blob/next/README.md) · [Releases](https://github.com/brianidavide/lumo-cli/releases) · [Report an issue](https://github.com/brianidavide/lumo-cli/issues) · [Contributing guide](https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md) · [GPL-3.0-only license](https://github.com/brianidavide/lumo-cli/blob/main/LICENSE)
