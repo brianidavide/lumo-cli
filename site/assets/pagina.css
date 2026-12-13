@@ -1,0 +1,184 @@
+/* La pagina intera sotto il primo schermo (incarico 09). Impaginazione dei tratti; valori solo dai token. */
+
+/* ---------- un tratto: fra l'uno e l'altro cambia la scena (fondo della pagina o fondo del terminale), non una fascia vuota ---------- */
+.tratto { padding: var(--spazio-10) 0; }
+.tratto--terminale { background: var(--colore-terminale); color: var(--colore-terminale-testo); border-top: var(--linea) solid var(--colore-terminale-riga); border-bottom: var(--linea) solid var(--colore-terminale-riga); }
+.tratto--superficie { background: var(--colore-superficie); }
+.tratto--superficie .riga-comando, .tratto--superficie .file { background: var(--colore-fondo); }
+.tratto--superficie .tabella-banco th, .tratto--superficie .tabella-banco td { border-bottom-color: var(--colore-bordo); }
+.tratto__dentro { max-width: var(--larghezza-pagina); margin: 0 auto; padding: 0 var(--margine-pagina); }
+.tratto__titolo { margin: 0 0 var(--spazio-6); font-size: var(--testo-tratto); line-height: var(--interlinea-titolo); letter-spacing: var(--spaziatura-titolo); font-weight: var(--peso-titolo); text-wrap: balance; max-width: var(--larghezza-lettura); overflow-wrap: break-word; }
+:where(.tratto) p { max-width: var(--larghezza-lettura); color: var(--colore-testo-secondario); margin: 0 0 var(--spazio-4); }
+:where(.tratto--terminale) p { color: var(--colore-terminale-testo); }
+.tratto .riga, .tratto .pacco__riga { margin: 0; max-width: none; }
+.tratto .riga-comando { justify-content: space-between; }
+.tratto code { font-family: var(--font-terminale); font-size: var(--testo-piccolo); overflow-wrap: anywhere; }
+.tratto a { color: var(--colore-accento-chiaro); text-underline-offset: var(--spazio-1); }
+.tratto a:hover { color: var(--colore-testo); }
+.tratto a:active { color: var(--colore-accento); }
+
+/* il titolo di un tratto entra quando entra in vista, ma solo il titolo: ogni scena ha poi il suo movimento */
+.js .tratto[data-visto="false"] .tratto__titolo { opacity: 0; transform: translateY(var(--spazio-3)); }
+.js .tratto[data-visto="true"] .tratto__titolo { transition: opacity var(--durata-lunga) var(--curva-entrata), transform var(--durata-lunga) var(--curva-entrata); }
+
+/* ---------- 1. installazione ---------- */
+.installa { display: grid; gap: var(--spazio-6); }
+.installa, .avvio, .permessi, .viaggio, .integra, .quota, .domande, .piede__dentro { grid-template-columns: minmax(0, 1fr); } /* una colonna che non si allarga a ciò che non va a capo: la scheda «Source» faceva scorrere la pagina di lato fino a 402 px */
+.archivi { border-collapse: collapse; font-size: var(--testo-piccolo); margin: 0 0 var(--spazio-5); max-width: var(--larghezza-lettura); width: 100%; }
+.archivi th, .archivi td { text-align: left; padding: var(--spazio-2) var(--spazio-4) var(--spazio-2) 0; border-bottom: var(--linea) solid var(--colore-terminale-riga); vertical-align: top; }
+.archivi th { color: var(--colore-terminale-debole); font-weight: var(--peso-normale); }
+.archivi td code { overflow-wrap: anywhere; }
+
+/* ---------- 2. prima sessione: i passi scorrono, il terminale resta e stampa il passo in vista ---------- */
+.avvio { display: grid; gap: var(--spazio-7); }
+.passo { padding: var(--spazio-5) 0; border-top: var(--linea) solid var(--colore-bordo); }
+.passo .riga-comando, .passo .blocco-comandi { margin-bottom: var(--spazio-4); max-width: var(--larghezza-lettura); }
+.schermo--avvio { min-height: calc(15 * var(--interlinea-terminale) * 1em); }
+.js .schermo--avvio .riga[data-stampata="false"] { visibility: hidden; }
+.finestra--appesa { position: sticky; top: var(--spazio-6); }
+
+/* ---------- 3. permessi ---------- */
+.permessi { display: grid; gap: var(--spazio-7); }
+.modi { margin: var(--spazio-5) 0 var(--spazio-5); display: grid; gap: var(--spazio-3); max-width: var(--larghezza-lettura); }
+.modi > div { padding-left: var(--spazio-4); border-left: var(--linea-fuoco) solid var(--colore-terminale-riga); transition: border-color var(--durata-media) var(--curva-uscita); }
+.modi > div[data-scelto="true"] { border-left-color: var(--colore-accento-chiaro); }
+.modi dt { font-family: var(--font-terminale); font-size: var(--testo-piccolo); }
+.modi dd { margin: 0; color: var(--colore-terminale-debole); }
+.modi > div[data-scelto="true"] dd { color: var(--colore-terminale-testo); }
+.permessi__prova .finestra { font-size: var(--testo-terminale-stretto); }
+.permessi__prova .finestra__barra { flex-wrap: wrap; row-gap: var(--spazio-2); } /* il titolo non si stringe a due righe accanto ai quattro tasti: sotto i 30rem i tasti vanno sotto di lui */
+.permessi__web { padding: 0 var(--spazio-4) var(--spazio-3); }
+.permessi__limite { color: var(--colore-terminale-testo); font-weight: var(--peso-forte); }
+
+/* ---------- 4. dati: la richiesta attraversa la strada fra le due colonne ---------- */
+.viaggio { display: grid; gap: var(--spazio-6); }
+.viaggio .blocco-comandi { margin-bottom: var(--spazio-4); max-width: var(--larghezza-lettura); } /* il comando e il paragrafo che lo segue non si toccano */
+.viaggio__dove { font-size: var(--testo-cifra); color: var(--colore-testo); margin-bottom: var(--spazio-4); }
+.viaggio__dove code { font-size: inherit; }
+.viaggio__lato--qui .viaggio__dove code { color: var(--colore-accento-chiaro); }
+.viaggio__strada { position: relative; display: grid; align-content: center; gap: var(--spazio-3); padding: var(--spazio-5) 0; border-top: var(--linea) dashed var(--colore-bordo); border-bottom: var(--linea) dashed var(--colore-bordo); overflow: hidden; }
+.pacco { font-family: var(--font-terminale); font-size: var(--testo-piccolo); display: grid; gap: var(--spazio-2); }
+.pacco__riga { margin: 0; max-width: none; padding: var(--spazio-2) var(--spazio-3); border-radius: var(--raggio-tasto); border: var(--linea) solid var(--colore-bordo); background: var(--colore-terminale); overflow-wrap: anywhere; }
+.pacco__riga--cifrata { color: var(--colore-aggiunta); }
+.pacco__riga--chiara { color: var(--colore-domanda); border-style: dashed; }
+.pacco__chiave { color: var(--colore-testo-debole); }
+.js .viaggio[data-fase="via"] .pacco { animation: viaggio var(--durata-viaggio) var(--curva-uscita) both; }
+@keyframes viaggio { from { transform: translateX(-35%); opacity: 0; } 20% { opacity: 1; } }
+.viaggio__strada::after { content: "→"; position: absolute; right: var(--spazio-2); top: var(--spazio-1); color: var(--colore-testo-debole); font-family: var(--font-terminale); }
+.ripeti--viaggio { justify-self: end; }
+
+/* ---------- 5. integrazioni ---------- */
+.integra { display: grid; gap: var(--spazio-7); }
+.integra .riga-comando { margin-bottom: var(--spazio-4); max-width: var(--larghezza-lettura); }
+.integra .file--codice { margin-bottom: var(--spazio-4); }
+.file--codice { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "nome copia" "codice codice"; align-items: start; row-gap: var(--spazio-2); }
+.file--codice .file__nome { grid-area: nome; }
+.file__copia { grid-area: copia; }
+.file__codice { grid-area: codice; margin: 0; font: inherit; line-height: var(--interlinea-terminale); white-space: pre-wrap; overflow-wrap: anywhere; }
+.zed__riga { display: block; }
+.zed__riga--nuova { color: var(--colore-aggiunta); }
+.zed__riga--nuova::before { content: "+"; color: var(--colore-aggiunta); margin-left: calc(-1 * var(--spazio-4)); display: inline-block; width: var(--spazio-4); }
+.file__codice { padding-left: var(--spazio-4); }
+.js [data-zed][data-visto="false"] .zed__riga--nuova { opacity: 0; transform: translateY(100%); }
+.js [data-zed] .zed__riga--nuova { transition: opacity var(--durata-lunga) var(--curva-entrata), transform var(--durata-lunga) var(--curva-entrata); transition-delay: calc(var(--n, 0) * var(--pausa-riga)); }
+
+/* ---------- 6. modelli e quota ---------- */
+.quota { display: grid; gap: var(--spazio-6); }
+.quota__scena { font-family: var(--font-terminale); font-size: var(--testo-cifra); border: var(--linea) solid var(--colore-terminale-riga); border-radius: var(--raggio-finestra); padding: var(--spazio-5); display: grid; gap: var(--spazio-5);  grid-template-columns: minmax(0, 1fr); }
+.quota__modelli { display: flex; flex-wrap: wrap; gap: var(--spazio-2); font-size: var(--testo-piccolo); }
+.quota__modelli .modo { min-height: var(--tasto-dito); padding: 0 var(--spazio-3); }
+.quota__giri { font-size: var(--testo-terminale-stretto); line-height: var(--interlinea-terminale); min-height: calc(4 * var(--interlinea-terminale) * 1em); }
+.js .quota__giri [data-giro][data-stampata="false"] { visibility: hidden; }
+.stato--grande { padding: var(--spazio-3) 0 0; border-top: var(--linea) solid var(--colore-terminale-riga); }
+.quota__conti { display: inline-block; max-width: 100%; white-space: normal; } /* «max 817 · lite 748» va a capo tutto insieme, non con il punto da solo a inizio riga */
+.quota__conto { display: inline-block; }
+.quota__conto [data-n] { display: inline-block; }
+.quota__conto[data-scende="true"] [data-n] { animation: scende var(--durata-media) var(--curva-entrata); color: var(--colore-accento-chiaro); }
+@keyframes scende { from { transform: translateY(calc(-1 * var(--spazio-2))); opacity: 0; } }
+.quota__conto[data-attivo="true"] { color: var(--colore-terminale-testo); }
+.quota__conto[data-attivo="false"] { color: var(--colore-terminale-debole); }
+.stato--grande .ripeti { margin-left: auto; }
+
+/* ---------- 7. benchmark ---------- */
+.banco__tabella { overflow-x: auto; max-width: 100%; margin-bottom: var(--spazio-5); }
+.tabella-banco { border-collapse: collapse; font-size: var(--testo-piccolo); min-width: 100%; font-variant-numeric: tabular-nums; }
+.tabella-banco th, .tabella-banco td { padding: var(--spazio-3) var(--spazio-4) var(--spazio-3) 0; text-align: right; border-bottom: var(--linea) solid var(--colore-bordo); white-space: nowrap; }
+.tabella-banco thead th { color: var(--colore-testo-debole); font-weight: var(--peso-normale); vertical-align: bottom; white-space: normal; }
+.tabella-banco th[scope="row"], .tabella-banco thead th:first-child { text-align: left; font-weight: var(--peso-normale); }
+.tabella-banco th[scope="row"] { color: var(--colore-testo); }
+.tabella-banco td { color: var(--colore-testo-secondario); font-family: var(--font-terminale); }
+/* al telefono la media con le barre sta subito dopo il nome della configurazione (decisione 2 del 13/12/2026, §8): la tabella diventa una griglia sola
+   (le righe e i gruppi spariscono come scatole, i ruoli nella pagina tengono la tabella per i lettori di schermo) e «Mean score» passa in seconda colonna */
+@media (max-width: 39.99rem) {
+  .tabella-banco { display: grid; grid-template-columns: repeat(9, max-content); width: max-content; min-width: 100%; }
+  .tabella-banco thead, .tabella-banco tbody, .tabella-banco tr { display: contents; }
+  .tabella-banco th, .tabella-banco td { grid-row: var(--r); }
+  .tabella-banco [data-col="media"] { grid-column: 2; }
+}
+.barra-cella { display: inline-block; margin-right: var(--spazio-2); color: var(--colore-accento-chiaro); letter-spacing: 0; }
+.barra-cella__vuota { color: var(--colore-terminale-riga); }
+.tabella-banco td[data-barra] { color: var(--colore-testo); }
+
+/* ---------- 8. domande ---------- */
+.domande { display: grid; gap: var(--spazio-6); }
+.domanda { border-bottom: var(--linea) solid var(--colore-bordo); }
+.domanda summary { list-style: none; cursor: pointer; display: flex; gap: var(--spazio-3); align-items: baseline; min-height: var(--tasto-dito); padding: var(--spazio-4) 0; font-family: var(--font-terminale); font-size: var(--testo-corpo); color: var(--colore-testo); transition: color var(--durata-breve) var(--curva-uscita); }
+.domanda summary::-webkit-details-marker { display: none; }
+.domanda summary:hover { color: var(--colore-accento-chiaro); }
+.domanda summary::after { content: "_"; margin-left: auto; color: var(--colore-accento-chiaro); opacity: 0; }
+.domanda[open] summary::after { opacity: 1; animation: lampeggio var(--lampeggio) var(--curva-terminale) infinite; }
+.domanda::details-content { block-size: 0; overflow: clip; transition: block-size var(--durata-media) var(--curva-uscita), content-visibility var(--durata-media) allow-discrete; }
+.domanda[open]::details-content { block-size: auto; transition-duration: var(--durata-lunga); transition-timing-function: var(--curva-entrata); }
+.domanda { interpolate-size: allow-keywords; }
+.domanda__risposta { padding: 0 0 var(--spazio-5) var(--spazio-5); }
+.domanda__risposta p { margin: 0; }
+
+/* ---------- 9. piede ---------- */
+.piede { border-top: var(--linea) solid var(--colore-bordo); padding: var(--spazio-10) 0 var(--spazio-7); }
+.piede__dentro { max-width: var(--larghezza-pagina); margin: 0 auto; padding: 0 var(--margine-pagina); display: grid; gap: var(--spazio-7); }
+.piede__invito { margin: 0 0 var(--spazio-5); overflow-wrap: break-word; font-size: var(--testo-tratto); line-height: var(--interlinea-titolo); letter-spacing: var(--spaziatura-titolo); font-weight: var(--peso-titolo); }
+.piede__invito a { color: inherit; text-decoration-thickness: var(--linea-fuoco); text-decoration-color: var(--colore-accento-chiaro); text-underline-offset: var(--spazio-2); transition: color var(--durata-breve) var(--curva-uscita); }
+.piede__invito a:hover { color: var(--colore-accento-chiaro); }
+.piede__progetto { display: flex; flex-wrap: wrap; gap: var(--spazio-3) var(--spazio-5); align-items: center; color: var(--colore-testo-secondario); font-size: var(--testo-piccolo); }
+.piede__progetto p { margin: 0; max-width: var(--larghezza-lettura); }
+.piede__gatto { white-space: pre; font-family: var(--font-terminale); font-size: var(--testo-minimo); line-height: 1.15; }
+.piede__collegamenti { list-style: none; margin: 0; padding: var(--spazio-5) 0 0; border-top: var(--linea) solid var(--colore-bordo); display: flex; flex-wrap: wrap; gap: var(--spazio-2) var(--spazio-5); font-size: var(--testo-piccolo); }
+.piede__collegamenti a { color: var(--colore-testo-secondario); text-underline-offset: var(--spazio-1); display: inline-flex; align-items: center; min-height: var(--tasto-dito); }
+.piede__collegamenti a:hover { color: var(--colore-testo); }
+.piede__collegamenti a:active { color: var(--colore-accento-chiaro); }
+
+/* ---------- misure ---------- */
+@media (min-width: 64rem) {
+  .installa { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; }
+  .avvio { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+  .avvio__terminale { position: sticky; top: var(--spazio-6); align-self: start; }
+  .finestra--appesa { position: static; }
+  .permessi { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+  .permessi__guardie { grid-column: 1 / -1; columns: 2; column-gap: var(--spazio-7); }
+  .permessi__guardie p { break-inside: avoid; }
+  .viaggio { grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr); align-items: start; }
+  .integra { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: start; }
+  .quota { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; }
+  .quota .tratto__titolo { grid-column: 1 / -1; }
+  .domande { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; }
+  .piede__dentro { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; }
+  .piede__collegamenti { grid-column: 1 / -1; }
+}
+@media (max-width: 63.99rem) {
+  .finestra--appesa { position: static; }
+}
+@media (max-width: 39.99rem) {
+  .tratto { padding: var(--spazio-8) 0; }
+  .chiamata { grid-template-columns: minmax(0, 1fr); }
+  .chiamata__esito { padding-left: var(--spazio-4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .tratto[data-visto="false"] .tratto__titolo { opacity: 1; transform: none; }
+  .js [data-zed][data-visto="false"] .zed__riga--nuova { opacity: 1; transform: none; }
+  .domanda::details-content { transition-duration: 0s; }
+  .js .schede__pannello:not([hidden]) { animation: none; }
+  .js .viaggio[data-fase="via"] .pacco, .quota__conto[data-scende="true"] [data-n], .chiamata[data-segnata="true"] .chiamata__esito { animation: none; }
+  .domanda[open] summary::after { animation: none; }
+  .modi > div, .domanda summary { transition-duration: 0s; }
+  .js .tratto[data-visto="true"] .tratto__titolo, .js [data-zed] .zed__riga--nuova { transition-duration: 0s; transition-delay: 0s; }
+}

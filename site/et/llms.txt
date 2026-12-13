@@ -1,0 +1,28 @@
+# lumo-cli
+
+> lumo-cli on mitteametlik terminaliagent arendajatele, kes kasutavad Proton Lumot. See loeb ja muudab kohalikke faile, otsib koodist ja täidab shellikäske. Kasuta Lumo paketti või Lumo API-võtit. Projekt on sõltumatu ega ole Protoniga seotud.
+
+Käsureaprogramm töötab Linuxis, macOS-is ja Windowsis. See krüptib iga Lumole saadetava päringu sõnumisisu. Kliendi tööriistade kirjeldused saadetakse väljaspool krüptitud sõnumikeha. Kui valid teise teenusepakkuja, saab ta andmed tavalise JSON-ina ilma Lumo krüptimiseta. Vaikimisi salvestab käsureaprogramm vestlused kohalikus arvutis krüptimata JSON-ina.
+
+## Paigaldamine ja kasutamine
+
+- [Paigaldamine ja käsud](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md): versiooni v0.12.0 juhised ajastatud tööde, Proton Mail Bridge’i, Protoni pistikprogrammide, teenusepakkujate ja Lumo API-võtmete kasutamiseks.
+- [Väljalasked](https://github.com/brianidavide/lumo-cli/releases): väljalaskemärkmed ja eraldiseisvad programmid Linuxile, macOS-ile ja Windowsile.
+
+## Tehniline dokumentatsioon
+
+- [Protokolli kirjeldus](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md): sisselogimine, vestluse krüptimine, kvoot ja piltide töötlemine. Itaalia keeles.
+- [Mudelite võrdlustest](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md): ülesannete hinded, sõnumite arv, ajakulu ja valimite suurused. Itaalia keeles.
+- [Tegevuskava](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md): kuupäevadega vahe-eesmärgid ja teadaolevad piirangud.
+
+## Projekt
+
+- [Lähtekood](https://github.com/brianidavide/lumo-cli): terminaliagent ja protokolli teostus.
+- [Kaastööjuhend](https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md): kuidas projektis kaasa lüüa.
+- [Litsents](https://github.com/brianidavide/lumo-cli/blob/main/LICENSE): GNU General Public License, ainult versioon 3.
+
+## Korduma kippuvad küsimused
+
+- [Kas lumo-cli on tasuline või vajab API-krediiti?](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#with-an-api-key): Käsureaprogramm on tasuta ja avatud lähtekoodiga. Vaikimisi kasutab see Lumo veebirakendusega sama paketikvooti. Lumo API-võtmega kulub API-krediiti.
+- [Kes töötleb minu Protoni parooli?](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#how-it-works): Logid brauseris oma Protoni kontole sisse. Parooli, kaheastmelise autentimise ja pääsuvõtmetega tegeleb Proton. Käsureaprogramm saab seansitõendid.
+- [Kus hoiab käsureaprogramm minu sisselogimistõendeid?](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#where-the-session-is-stored): Võimaluse korral kasutab käsureaprogramm teenust macOS Keychain või Linux Secret Service. Windowsis või võtmehoidla puudumisel salvestab programm tõendid faili ~/.config/lumo-cli/session.json. Salvestatud Lumo API-võtit hoitakse samas hoidlas, faili salvestamisel on kasutusel api-key.json. Hoidlat saad kontrollida käsuga lumo-cli status.

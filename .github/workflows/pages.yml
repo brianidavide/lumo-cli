@@ -1,0 +1,42 @@
+name: pages
+
+# The website (24 languages) built into site/ by design/percorso/lavoro/site-build.mjs, published on GitHub Pages at
+# https://brianidavide.github.io/lumo-cli/. Runs on a push to main that changes site/, or by hand. Needs
+# Settings > Pages > Source set to "GitHub Actions" in the repository.
+on:
+  push:
+    branches: [main]
+    paths: ['site/**']
+  workflow_dispatch:
+
+# The minimum for Pages: read the code, publish the page, prove the identity of the deployment.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; a started one is finished, not cancelled.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Static checks of what is about to go out: links, hreflang, sitemap, structured data, the 404 page.
+      - name: Check the site
+        run: node design/percorso/lavoro/controlla-sito.mjs site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

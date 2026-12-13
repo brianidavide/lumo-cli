@@ -1,0 +1,28 @@
+# lumo-cli
+
+> A lumo-cli nem hivatalos terminálügynök a Proton Lumo szolgáltatást használó fejlesztők számára. Helyi fájlokat olvas és szerkeszt, keres a kódban és parancsokat futtat a parancsértelmezőben. Lumo-csomaggal vagy Lumo API-kulccsal használható. A projekt független, nem áll kapcsolatban a Proton céggel.
+
+A program Linux, macOS és Windows alatt fut. Minden Lumo-kérésben titkosítja az üzenetek tartalmát. A kliens eszközdefiníciói a titkosított üzenettörzsön kívül jutnak el a szolgáltatáshoz. Ha másik szolgáltatót választ, az JSON formátumban kapja meg az adatokat, a Lumo titkosítása nélkül. A program alapértelmezés szerint helyben, titkosítatlan JSON formátumban menti a beszélgetéseket.
+
+## Telepítés és használat
+
+- [Telepítés és parancsok](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md): a v0.12.0 útmutatója az ütemezéshez, a Proton Mail Bridge, a Proton-bővítmények, a szolgáltatók és a Lumo API-kulcsok használatához.
+- [Kiadások](https://github.com/brianidavide/lumo-cli/releases): kiadási megjegyzések és letölthető, önállóan futtatható programok Linux, macOS és Windows rendszerre.
+
+## Műszaki dokumentáció
+
+- [A protokoll leírása](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md): bejelentkezés, a csevegés titkosítása, keretek és képkezelés. Olasz nyelven.
+- [Modellek összehasonlítása](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md): feladatonkénti pontszámok, üzenetszámok, futási idők és mintanagyságok. Olasz nyelven.
+- [Ütemterv](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md): a projekt mérföldkövei dátummal és az ismert korlátok.
+
+## Projekt
+
+- [Forráskód](https://github.com/brianidavide/lumo-cli): a terminálügynök és a protokoll megvalósítása.
+- [Útmutató közreműködőknek](https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md): hogyan kapcsolódhat be a munkába.
+- [Licenc](https://github.com/brianidavide/lumo-cli/blob/main/LICENSE): GNU General Public License, kizárólag a 3. verzió.
+
+## Gyakori kérdések
+
+- [Fizetni kell a lumo-cli használatáért, vagy szükség van API-kreditekre?](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#with-an-api-key): A program ingyenes és nyílt forráskódú. Alapértelmezés szerint ugyanazt a csomagkeretet használja, mint a Lumo webalkalmazás. A Lumo API-kulcs használata API-krediteket fogyaszt.
+- [Ki kezeli a Proton-jelszavamat?](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#how-it-works): A böngészőben a Proton szolgáltatásán keresztül jelentkezik be. A jelszót, a kétfaktoros hitelesítést és a hozzáférési kulcsokat a Proton kezeli. A program munkamenet-tokeneket kap.
+- [Hol tárolja a program a bejelentkezési tokenjeimet?](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#where-the-session-is-stored): A program a macOS Keychain vagy a Linux Secret Service szolgáltatást használja, ha az elérhető. Windows alatt vagy kulcstár hiányában a ~/.config/lumo-cli/session.json fájlba menti a tokeneket. A mentett Lumo API-kulcs ugyanabba a tárolóba kerül, fájlalapú tárolásnál az api-key.json fájlba. A lumo-cli status parancs mutatja meg, melyik tárolót használja a program.

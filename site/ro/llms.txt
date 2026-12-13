@@ -1,0 +1,28 @@
+# lumo-cli
+
+> lumo-cli este un agent neoficial pentru dezvoltatorii care folosesc Proton Lumo în terminal. Citește și editează fișiere locale, caută în cod și rulează comenzi shell. Folosește un plan Lumo sau o cheie API Lumo. Proiectul este independent, fără afiliere la Proton.
+
+CLI-ul rulează pe Linux, macOS și Windows. Criptează conținutul mesajelor din fiecare cerere către Lumo. Definițiile instrumentelor clientului se transmit în afara corpului criptat al mesajului. Dacă alegi alt furnizor, acesta primește datele în format JSON, fără criptarea oferită de Lumo. Implicit, CLI-ul salvează conversațiile local în format JSON necriptat.
+
+## Instalare și utilizare
+
+- [Instalare și comenzi](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md): instrucțiuni pentru v0.12.0 privind sarcinile programate, Proton Mail Bridge, pluginurile Proton, furnizorii și cheile API Lumo.
+- [Versiuni publicate](https://github.com/brianidavide/lumo-cli/releases): note de versiune și pachete independente pentru Linux, macOS și Windows.
+
+## Documentație tehnică
+
+- [Note despre protocol](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md): autentificare, criptarea conversațiilor, cote și gestionarea imaginilor. În italiană.
+- [Evaluarea modelelor](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md): scoruri pe sarcini, număr de mesaje, durate și dimensiunile eșantioanelor. În italiană.
+- [Plan de dezvoltare](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md): etape cu date și limitări cunoscute.
+
+## Proiect
+
+- [Cod sursă](https://github.com/brianidavide/lumo-cli): agentul pentru terminal și implementarea protocolului.
+- [Ghid pentru contribuții](https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md): cum poți contribui.
+- [Licență](https://github.com/brianidavide/lumo-cli/blob/main/LICENSE): GNU General Public License, exclusiv versiunea 3.
+
+## Întrebări frecvente
+
+- [lumo-cli costă bani sau necesită credite API?](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#with-an-api-key): CLI-ul este gratuit și are codul sursă deschis. Implicit, folosește aceeași cotă din plan ca aplicația web Lumo. Dacă folosești o cheie API Lumo, consumi credite API.
+- [Cine gestionează parola mea Proton?](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#how-it-works): Te autentifici la Proton în browser. Proton gestionează parola, autentificarea cu doi factori și cheile de acces. CLI-ul primește tokenurile de sesiune.
+- [Unde păstrează CLI-ul tokenurile mele de autentificare?](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#where-the-session-is-stored): CLI-ul folosește macOS Keychain sau Linux Secret Service când sunt disponibile. Pe Windows sau în lipsa unui manager de chei, salvează tokenurile în ~/.config/lumo-cli/session.json. Cheile API Lumo salvate folosesc același sistem de stocare, iar pentru stocarea în fișier se folosește api-key.json. Rulează lumo-cli status pentru a verifica unde sunt păstrate.

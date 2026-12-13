@@ -1,0 +1,28 @@
+# lumo-cli
+
+> Το lumo-cli είναι ανεπίσημος πράκτορας τερματικού για προγραμματιστές που χρησιμοποιούν το Proton Lumo. Διαβάζει και επεξεργάζεται τοπικά αρχεία, αναζητά κώδικα και εκτελεί εντολές κελύφους. Χρησιμοποιήστε πρόγραμμα του Lumo ή κλειδί API του Lumo. Το έργο είναι ανεξάρτητο και δεν συνδέεται με την Proton.
+
+Το CLI εκτελείται σε Linux, macOS και Windows. Κρυπτογραφεί το περιεχόμενο των μηνυμάτων σε κάθε αίτημα προς το Lumo. Οι ορισμοί των εργαλείων του πελάτη μεταδίδονται έξω από το κρυπτογραφημένο σώμα του μηνύματος. Αν επιλέξετε άλλον πάροχο, εκείνος λαμβάνει απλό JSON χωρίς την κρυπτογράφηση του Lumo. Από προεπιλογή το CLI αποθηκεύει τις συνομιλίες τοπικά ως απλό JSON.
+
+## Εγκατάσταση και χρήση
+
+- [Εγκατάσταση και εντολές](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md): οδηγίες της έκδοσης v0.12.0 για προγραμματισμένες εργασίες, Proton Mail Bridge, πρόσθετα της Proton, παρόχους και κλειδιά API του Lumo.
+- [Δημοσιευμένες εκδόσεις](https://github.com/brianidavide/lumo-cli/releases): σημειώσεις έκδοσης και αυτοτελή εκτελέσιμα για Linux, macOS και Windows.
+
+## Τεχνική τεκμηρίωση
+
+- [Σημειώσεις για το πρωτόκολλο](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md): σύνδεση, κρυπτογράφηση συνομιλίας, όρια χρήσης και διαχείριση εικόνων. Στα ιταλικά.
+- [Συγκριτική δοκιμή μοντέλων](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md): βαθμολογίες εργασιών, αριθμός μηνυμάτων, χρόνοι και μεγέθη δειγμάτων. Στα ιταλικά.
+- [Σχέδιο ανάπτυξης](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md): ορόσημα με ημερομηνίες και γνωστοί περιορισμοί.
+
+## Έργο
+
+- [Πηγαίος κώδικας](https://github.com/brianidavide/lumo-cli): πράκτορας τερματικού και υλοποίηση του πρωτοκόλλου.
+- [Οδηγός συνεισφοράς](https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md): πώς να συνεισφέρετε.
+- [Άδεια](https://github.com/brianidavide/lumo-cli/blob/main/LICENSE): GNU General Public License, μόνο έκδοση 3.
+
+## Συχνές ερωτήσεις
+
+- [Έχει κόστος το lumo-cli ή απαιτεί πιστωτικές μονάδες API;](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#with-an-api-key): Το CLI είναι δωρεάν και έχει ανοικτό κώδικα. Από προεπιλογή, μοιράζεται το όριο χρήσης του προγράμματος με την εφαρμογή ιστού του Lumo. Η χρήση κλειδιού API του Lumo καταναλώνει πιστωτικές μονάδες API.
+- [Ποιος διαχειρίζεται τον κωδικό πρόσβασής μου στην Proton;](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#how-it-works): Συνδέεστε στην Proton από το πρόγραμμα περιήγησης. Η Proton διαχειρίζεται τον κωδικό πρόσβασής σας, τον έλεγχο ταυτότητας δύο παραγόντων και τα κλειδιά πρόσβασης (passkeys). Το CLI λαμβάνει διακριτικά συνεδρίας.
+- [Πού αποθηκεύει το CLI τα διακριτικά σύνδεσής μου;](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#where-the-session-is-stored): Το CLI χρησιμοποιεί το macOS Keychain ή το Linux Secret Service όταν είναι διαθέσιμα. Στα Windows ή αν δεν υπάρχει κλειδοθήκη, αποθηκεύει τα διακριτικά στο ~/.config/lumo-cli/session.json. Το κλειδί API του Lumo αποθηκεύεται με τον ίδιο τρόπο. Όταν το CLI χρησιμοποιεί αρχείο, το κλειδί αποθηκεύεται στο api-key.json. Εκτελέστε lumo-cli status για να δείτε πού αποθηκεύονται.
