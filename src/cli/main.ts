@@ -15,6 +15,9 @@ import { Agent, PERMISSION_MODES, parseMode, TOOL_IMAGES_PREFIX, type AgentEvent
 import { memoryFiles, remember } from '../agent/memory.js';
 import { loadSkills, skillDirs, type Skill } from '../agent/skills.js';
 import { HookRunner, readSettings } from '../agent/hooks.js';
+import { DEFAULT_SIGNATURE } from '../agent/sign.js';
+import { compareVersions, installKind, latestVersion, selfUpdate, updateCommand, updateNotice } from './update.js';
+import { FEEDBACK_CATEGORIES, sendFeedback, type FeedbackCategory } from '../lumo/feedback.js';
 import { clipboardImage, Pastes } from './clipboard.js';
 import { forgetAuth } from '../agent/mcp-oauth.js';
 import { PermissionRules, rulesFromSettings, saveAllowRule } from '../agent/rules.js';
@@ -55,6 +58,7 @@ Usage:
   lumo-cli sessions search <words> [--all]   Search saved sessions (this folder; --all: every folder)
   lumo-cli export [id] [--json]     A saved session as Markdown (or JSON); default: the latest here
   lumo-cli trust [dir]              Use the hooks and allow rules in this folder's .lumo/ settings
+  lumo-cli update [--check]         Update lumo-cli (or say the npm command); --check only looks
   lumo-cli mcp list                 MCP servers and their tools
   lumo-cli mcp add <name> <command> [args...]   Add a stdio MCP server (or: add <name> --url <url>)
   lumo-cli mcp remove <name>        Remove an MCP server
@@ -110,6 +114,8 @@ Interactive commands:
   /export [file]      save this session as Markdown
   /rename <title>     name this session       /remember <note>   add a note to ./LUMO.md
   /memory             show the notes files    /terse [on|off]    shortest answers
+  /feedback up|down [style|wrong|instructions|unsafe] [comment]   rate the last answer (asks before sending it)
+  /sign [on|off]      end Lumo's commits with Co-authored-by: Lumo (off by default)
   /image <file>       attach an image          /usage, /limits    usage and remaining quota
   !<command>          run a shell command yourself; its output goes with your next message
   /undo               undo Lumo's last file change
@@ -121,6 +127,10 @@ Interactive commands:
 `;
 
 interface Options {
+    /** Look for a new version once a day at the start of an interactive session. */
+    updateCheck?: boolean;
+    /** Co-authored-by trailer for Lumo's commits (--sign, settings "sign", /sign). */
+    sign?: string;
     /** Ring the terminal bell when a long turn ends (settings "bell", LUMO_CLI_BELL=0). */
     bell?: boolean;
     /** Show what lumo-cli does in the terminal tab title (settings "terminalTitle"). */
@@ -377,6 +387,7 @@ async function makeAgent(opts: Options, approve?: (req: ApprovalRequest) => Prom
     loadedAgents = agents;
     const windows = await windowsOnce(api);
     const agent: Agent = new Agent({
+        ...(opts.sign ? { sign: opts.sign } : {}),
         contextLimit: () => compactLimit(opts.compactAt, opts.contextWindow ?? windows.get(servedModel(agent.model))),
         ...(opts.maxTurns ? { maxRounds: opts.maxTurns } : {}),
         ...(agents.length ? { agents, agentModels } : {}),
@@ -897,6 +908,12 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
         if (tty && opts.terminalTitle !== false) process.stdout.write(`\x1b]0;${text.replace(/[\x00-\x1f\x7f]/g, '')}\x07`);
     };
     setTitle(`lumo-cli · ${where}`);
+    if (opts.updateCheck !== false && tty) {
+        void installKind()
+            .then(updateNotice)
+            .then((notice) => notice && process.stdout.write(dim(`${notice}\n`)))
+            .catch(() => undefined);
+    }
     process.on('exit', () => setTitle(''));
     let clipboardBusy = false;
     process.stdin.on('keypress', (_s: string, key: { name?: string; ctrl?: boolean; meta?: boolean } | undefined) => {
@@ -1004,6 +1021,12 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
         }
         current = undefined;
         setTitle(`lumo-cli · ${where}`);
+    if (opts.updateCheck !== false && tty) {
+        void installKind()
+            .then(updateNotice)
+            .then((notice) => notice && process.stdout.write(dim(`${notice}\n`)))
+            .catch(() => undefined);
+    }
         if (opts.bell !== false && tty && Date.now() - started >= 10_000) process.stdout.write('\x07');
         // Messages typed too late for this turn become the next prompt.
         const late = agent.takeSteering();
@@ -1158,6 +1181,47 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
                     agent.setTerse(arg ? arg === 'on' : !agent.terse);
                     process.stdout.write(`terse: ${agent.terse ? 'on' : 'off'}\n`);
                     break;
+                case 'feedback': {
+                    const [vote, ...words] = rest;
+                    const positive = vote === 'up' || vote === '+';
+                    if (!positive && vote !== 'down' && vote !== '-') {
+                        process.stdout.write(`usage: /feedback up [comment] | /feedback down [${Object.keys(FEEDBACK_CATEGORIES).join('|')}] [comment]\n`);
+                        break;
+                    }
+                    const category = !positive && words[0] && words[0] in FEEDBACK_CATEGORIES ? (words.shift() as FeedbackCategory) : undefined;
+                    const last = agent.lastExchange();
+                    if (!last) {
+                        process.stdout.write('no answer to rate yet\n');
+                        break;
+                    }
+                    const share = /^y(es)?$/i.test(
+                        (await ask(`Send Proton your last prompt and Lumo's answer with the vote, to help them? ${dim('(otherwise only the vote and your comment)')} [y/N]: `)).trim()
+                    );
+                    try {
+                        await sendFeedback(await LumoApi.fromStoredSession(), {
+                            positive,
+                            ...(category ? { category } : {}),
+                            ...(words.length ? { comment: words.join(' ') } : {}),
+                            requestedModel: agent.model,
+                            ...(last.tools.length ? { toolsUsed: last.tools } : {}),
+                            ...(share ? { share: { prompt: last.prompt, answer: last.answer } } : {}),
+                        });
+                        process.stdout.write(`${green('Thanks')}: feedback sent${share ? ' with the prompt and the answer' : ''}.\n`);
+                    } catch (error) {
+                        process.stdout.write(red(`${(error as Error).message}\n`));
+                    }
+                    break;
+                }
+                case 'sign': {
+                    const on = arg ? arg === 'on' : !agent.sign;
+                    agent.setSign(on ? (opts.sign ?? DEFAULT_SIGNATURE) : undefined);
+                    process.stdout.write(
+                        on
+                            ? `sign: on, Lumo's commits end with "${agent.sign}" (for this session; "sign": true in settings.json to keep it)\n`
+                            : 'sign: off\n'
+                    );
+                    break;
+                }
                 case 'image': {
                     const path = resolvePath(opts.cwd, arg);
                     if (!arg || !IMAGE_TYPES.has(extname(path).toLowerCase())) {
@@ -1278,6 +1342,8 @@ async function main(): Promise<void> {
             continue: { type: 'boolean', short: 'c' },
             name: { type: 'string', short: 'n' },
             'no-save': { type: 'boolean' },
+            sign: { type: 'boolean' },
+            check: { type: 'boolean' },
             md: { type: 'boolean' },
             all: { type: 'boolean' },
             'output-format': { type: 'string', short: 'o' },
@@ -1344,6 +1410,30 @@ async function main(): Promise<void> {
     }
     if (first === 'usage') {
         process.stdout.write(`${formatUsage(await fetchUsage(await LumoApi.fromStoredSession(), Number(rest[0]) || 7))}\n`);
+        return;
+    }
+    if (first === 'update') {
+        const kind = await installKind();
+        let latest: string;
+        try {
+            latest = await latestVersion(kind);
+        } catch (error) {
+            fail(`cannot check for updates: ${(error as Error).message}`);
+        }
+        if (compareVersions(latest, CLI_VERSION) <= 0) {
+            process.stdout.write(`lumo-cli ${CLI_VERSION} is the latest version.\n`);
+            return;
+        }
+        if (rest.includes('--check') || values.check) {
+            process.stdout.write(`lumo-cli ${latest} is available (you have ${CLI_VERSION}): ${updateCommand(kind)}\n`);
+            return;
+        }
+        if (kind === 'npm') {
+            process.stdout.write(`lumo-cli ${latest} is available (you have ${CLI_VERSION}). lumo-cli was installed with npm: update it with\n  ${updateCommand(kind)}\n`);
+            return;
+        }
+        await selfUpdate(latest, (line) => process.stdout.write(dim(`${line}\n`)));
+        process.stdout.write(`${green('Updated')} to lumo-cli ${latest}.\n`);
         return;
     }
     if (first === 'mcp') {
@@ -1472,6 +1562,8 @@ async function main(): Promise<void> {
     };
     const settingsList = (await readSettings(cwd).catch(() => [])).slice().reverse(); // project before user
     const settingOff = (key: string) => settingsList.find(({ data }) => typeof data[key] === 'boolean')?.data[key] === false;
+    const signSetting = settingsList.find(({ data }) => data.sign !== undefined)?.data.sign;
+    const signature = values.sign || signSetting === true ? DEFAULT_SIGNATURE : typeof signSetting === 'string' && signSetting.trim() ? signSetting.trim() : undefined;
     const compactAtText = values['compact-at'] ?? fromSettings('compactAt');
     const compactAt = compactAtText ? parseCompactAt(compactAtText) : DEFAULT_COMPACT_AT;
     if (!compactAt) fail(`invalid --compact-at "${compactAtText}" (a share like 80% or tokens like 100k)`);
@@ -1488,6 +1580,8 @@ async function main(): Promise<void> {
 
     const opts: Options = {
         compactAt,
+        ...(signature ? { sign: signature } : {}),
+        updateCheck: !settingOff('updateCheck') && process.env.LUMO_CLI_NO_UPDATE_CHECK !== '1' && !process.env.CI,
         bell: !settingOff('bell') && process.env.LUMO_CLI_BELL !== '0',
         terminalTitle: !settingOff('terminalTitle'),
         ...(contextWindow ? { contextWindow } : {}),

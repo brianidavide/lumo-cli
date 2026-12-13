@@ -3,6 +3,7 @@
  * machine, feed the results back, and repeat until Lumo answers without tool calls.
  * Turn bookkeeping mirrors Proton's client (`appendClientToolResults` in lumo-api-client).
  */
+import { withTrailer } from './sign.js';
 import { randomUUID } from 'node:crypto';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -128,6 +129,8 @@ export interface AgentOptions {
     appendSystemPrompt?: string;
     /** Ask for the shortest useful answers (`/terse`). */
     terse?: boolean;
+    /** Co-authored-by trailer added to the commits Lumo makes (/sign). */
+    sign?: string;
     /** When Max is busy: `ask` just reports it, `auto` switches the answer to Lite at once. */
     answerNow?: 'off' | 'auto';
     imageAspectRatio?: ImageAspectRatio;
@@ -266,6 +269,44 @@ export class Agent {
         const s = this.steering;
         this.steering = [];
         return s;
+    }
+
+    /** The last prompt, Lumo's answer to it and the tools it used (for /feedback). */
+    lastExchange(): { prompt: string; answer: string; tools: string[] } | undefined {
+        let i = this.turns.length - 1;
+        while (i >= 0 && !(this.turns[i]!.role === 'assistant' && this.turns[i]!.content.trim())) i--;
+        if (i < 0) return undefined;
+        const answer = this.turns[i]!.content;
+        const tools = new Set<string>();
+        let j = i - 1;
+        for (; j >= 0; j--) {
+            const t = this.turns[j]!;
+            if (t.role === 'tool_call') {
+                try {
+                    tools.add(String((JSON.parse(t.content) as { name?: string }).name));
+                } catch {
+                    /* ignore */
+                }
+            }
+            if (t.role === 'user' && !t.content.startsWith('[')) break;
+        }
+        return j >= 0 ? { prompt: this.turns[j]!.content, answer, tools: [...tools] } : undefined;
+    }
+
+    /** With /sign on, a plain `git commit` gets the trailer (shown and approved as it will run). */
+    private signed(name: string, input: Record<string, unknown>): Record<string, unknown> {
+        if (name !== 'run_shell_command' || !this.opts.sign || typeof input.command !== 'string') return input;
+        const command = withTrailer(input.command, this.opts.sign);
+        return command ? { ...input, command } : input;
+    }
+
+    /** The commit trailer for /sign, or undefined when off. */
+    get sign(): string | undefined {
+        return this.opts.sign;
+    }
+
+    setSign(signature: string | undefined): void {
+        this.opts.sign = signature;
     }
 
     get terse(): boolean {
@@ -603,7 +644,7 @@ export class Agent {
                     const slots = new Semaphore(MAX_PARALLEL_DELEGATES);
                     const seen = new Map<string, number>();
                     for (const call of delegates) {
-                        const input = safeParseObject(call.arguments);
+                        const input = this.signed(call.name, safeParseObject(call.arguments));
                         const type = typeof input.subagent_type === 'string' && input.subagent_type.trim() ? input.subagent_type.trim() : 'general-purpose';
                         const n = (seen.get(type) ?? 0) + 1;
                         seen.set(type, n);
@@ -612,7 +653,7 @@ export class Agent {
                     }
                 }
                 for (const call of calls) {
-                    const input = safeParseObject(call.arguments);
+                    const input = this.signed(call.name, safeParseObject(call.arguments));
                     const started = early.get(call.id);
                     if (!started) emit({ type: 'tool_use', id: call.id, name: call.name, input, local: true });
                     const outcome = await (started ?? this.execute(call.name, input, signal));
