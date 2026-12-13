@@ -177,6 +177,16 @@ LUMO_API_KEY=... lumo-cli -p "..."       # or for one run: --api-key <key>
 
 An explicit key (`--api-key`, `LUMO_API_KEY`) always wins; a saved key is used when you are not signed in with your plan, or with `--auth api-key` (`LUMO_CLI_AUTH=api-key`). Requests then go to `lumo-api.proton.me/v1` as `client_type: api`. The status line shows *API credits* instead of the plan quota. Plan-only features are off with a key: the remaining-quota check, `usage`, resuming a dropped answer and *answer now*. `lumo-cli status` says which one is in use; `lumo-cli logout` forgets both. The key is not checked when saved (the only check would cost a request); a wrong key is reported on first use.
 
+
+Make and manage keys from the terminal (with the plan sign-in), as the web app's API keys panel does:
+
+```sh
+lumo-cli keys                                  # your keys, with expiry
+lumo-cli keys create "laptop" --days 90 --save # a new key, saved for lumo-cli without printing it
+lumo-cli keys create "ci"                      # prints the key once, for another program
+lumo-cli keys delete laptop
+```
+
 ## Schedules
 
 ```sh
