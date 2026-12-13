@@ -64,7 +64,7 @@ Interactive commands:
 | --- | --- |
 | `/model lumo-max\|lumo-lite\|auto` | switch model |
 | `/mode ask\|auto-edit\|yolo\|plan` | switch mode (or Shift+Tab) |
-| `/compact [focus]` | Lumo summarizes the conversation so far, to save room (one message). After each reply the context share is shown; above 75% Lumo suggests it, above 90% it happens before your next message |
+| `/compact [focus]` | Lumo summarizes the conversation so far, to save room (one message). The context share is in the status line. At 85% (`--compact-at 80%` or `100k`, or `compactAt` in settings.json) lumo-cli first clears old tool output, which costs nothing (also during a long turn); only if that is not enough it summarizes the older part and keeps the last exchanges as they are. `PreCompact` hooks run first. `--context-window` sets the window when the models list does not say it |
 | `/rewind [n]` | undo the last n exchanges |
 | `/fork` | continue in a copy of this session; the original is kept |
 | `/sessions`, `/rename <title>` | saved sessions; name this one |
@@ -77,6 +77,8 @@ Interactive commands:
 Outside a session: `lumo-cli sessions`, `lumo-cli usage [days]`. In `usage`, `frontend (plan)` is what lumo-cli and the web app use; `api (API credits)` is Lumo Code and API keys.
 
 Images Lumo generates are saved in `./lumo-images/`. Documents, slide decks, web pages and scripts Lumo creates are saved in the working folder: documents as Markdown plus Word (and PDF on request), presentations as PowerPoint. No pandoc or LibreOffice needed.
+
+Long tool output (a big file, a long build log, an MCP answer) reaches Lumo cut in the middle, but stays whole on this machine for the session: Lumo reads the omitted part with `read_output`, in pages or with a regular expression, instead of running the command again.
 
 ## Skills
 

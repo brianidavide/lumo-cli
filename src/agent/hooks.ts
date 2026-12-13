@@ -15,7 +15,7 @@ import { join } from 'node:path';
 
 import { configDir } from '../config.js';
 
-export const HOOK_EVENTS = ['SessionStart', 'UserPromptSubmit', 'PreToolUse', 'PermissionRequest', 'PostToolUse', 'Stop'] as const;
+export const HOOK_EVENTS = ['SessionStart', 'UserPromptSubmit', 'PreToolUse', 'PermissionRequest', 'PostToolUse', 'PreCompact', 'Stop'] as const;
 export type HookEvent = (typeof HOOK_EVENTS)[number];
 
 interface HookCommand {

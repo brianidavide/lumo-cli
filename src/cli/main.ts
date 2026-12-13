@@ -15,6 +15,7 @@ import { Agent, PERMISSION_MODES, parseMode, TOOL_IMAGES_PREFIX, type AgentEvent
 import { memoryFiles, remember } from '../agent/memory.js';
 import { loadSkills, skillDirs, type Skill } from '../agent/skills.js';
 import { HookRunner, readSettings } from '../agent/hooks.js';
+import { compactLimit, DEFAULT_COMPACT_AT, KEEP_RECENT_TOKENS, CHARS_PER_TOKEN, parseCompactAt, parseTokens, usedTokens, type CompactAt } from '../agent/context.js';
 import { attachBlocks, attachMentions } from '../agent/attachments.js';
 import { ACP_MODES, eventToUpdates, mcpServersFromAcp, permissionRequest, promptFromBlocks, type SessionUpdate } from '../acp/translate.js';
 import { commandDirs, expandCommand, loadCommands, type SlashCommand } from '../agent/commands.js';
@@ -36,7 +37,7 @@ import { MODELS, type ModelChoice, type StreamUsage, type TurnImage } from '../l
 import { fetchUsage, formatUsage } from '../lumo/usage.js';
 import { ndjsonWriter, StreamJsonEmitter } from '../output/stream-json.js';
 import { unifiedDiff } from '../output/diff.js';
-import { bold, COMPACT_AUTO, contextShare, cyan, dim, green, red, TextRenderer, yellow } from '../output/text.js';
+import { bold, contextShare, cyan, dim, green, red, TextRenderer, yellow } from '../output/text.js';
 
 const HELP = `lumo-cli ${CLI_VERSION} — unofficial terminal agent for Proton Lumo (uses your Lumo plan; an API key optionally)
 
@@ -78,6 +79,9 @@ Options:
       --no-hooks            Ignore hooks in ~/.config/lumo-cli/settings.json and .lumo/settings.json
       --plugin-dir <dir>    Load a Claude Code plugin from this folder (repeatable)
       --claude-plugins      Also load the plugins installed and enabled in Claude Code
+      --compact-at <80%|100k>   Make room in the context at this share or size (default 85%): first old tool
+                            output is cleared, then the older part is summarized (also compactAt in settings.json)
+      --context-window <n>  Context window in tokens, when the models list does not say it (contextWindow)
       --max-turns <n>       At most n Lumo messages per prompt (default 60)
       --acp                 Speak the Agent Client Protocol on stdio (Zed and other ACP editors)
       --session-id <id>     Use this session id (new session)
@@ -104,6 +108,10 @@ Interactive commands:
 `;
 
 interface Options {
+    /** When to make room in the context (--compact-at, settings compactAt). */
+    compactAt: CompactAt;
+    /** Overrides the context window of the models list (--context-window, settings contextWindow). */
+    contextWindow?: number;
     model: ModelChoice;
     thinking: boolean;
     mode: PermissionMode;
@@ -275,6 +283,13 @@ async function cmdStatus(): Promise<void> {
     }
 }
 
+let windowsCache: Promise<Map<string, number>> | undefined;
+/** The models' context windows, fetched once per process (empty when the list cannot be read). */
+function windowsOnce(api: LumoApi): Promise<Map<string, number>> {
+    windowsCache ??= contextWindows(api).catch(() => new Map<string, number>());
+    return windowsCache;
+}
+
 async function makeAgent(opts: Options, approve?: (req: ApprovalRequest) => Promise<boolean>, askUser?: AskUser): Promise<Agent> {
     const api = await LumoApi.fromStoredSession();
     const settings = await readSettings(opts.cwd);
@@ -315,7 +330,9 @@ async function makeAgent(opts: Options, approve?: (req: ApprovalRequest) => Prom
     loadedPlugins = plugins;
     loadedSkills = skills;
     loadedAgents = agents;
-    const agent = new Agent({
+    const windows = await windowsOnce(api);
+    const agent: Agent = new Agent({
+        contextLimit: () => compactLimit(opts.compactAt, opts.contextWindow ?? windows.get(servedModel(agent.model))),
         ...(opts.maxTurns ? { maxRounds: opts.maxTurns } : {}),
         ...(agents.length ? { agents, agentModels } : {}),
         ...(hooks.count() ? { hooks } : {}),
@@ -464,7 +481,7 @@ async function runAcp(base: Options): Promise<void> {
 /** One-shot `-p` with text output. */
 async function runPrint(opts: Options, prompt: string): Promise<void> {
     const renderer = new TextRenderer();
-    renderer.contextWindow = (await contextWindows(await LumoApi.fromStoredSession())).get(servedModel(opts.model));
+    renderer.contextWindow = opts.contextWindow ?? (await windowsOnce(await LumoApi.fromStoredSession())).get(servedModel(opts.model));
     const tty = process.stdin.isTTY;
     const agent = await makeAgent(opts, tty ? ttyApprover() : undefined, tty ? terminalAskUser(lineReader()) : undefined);
     const ac = new AbortController();
@@ -560,8 +577,8 @@ function ttyApprover(): (req: ApprovalRequest) => Promise<boolean> {
 async function runStreamJson(opts: Options, firstPrompt: string | undefined): Promise<void> {
     const write = ndjsonWriter();
     const agent = await makeAgent(opts);
-    const windows = await contextWindows(await LumoApi.fromStoredSession());
-    const emitter = new StreamJsonEmitter(write, opts.sessionId, windows.get(servedModel(opts.model)));
+    const windows = await windowsOnce(await LumoApi.fromStoredSession());
+    const emitter = new StreamJsonEmitter(write, opts.sessionId, opts.contextWindow ?? windows.get(servedModel(opts.model)));
     emitter.init({
         model: opts.model,
         cwd: opts.cwd,
@@ -777,20 +794,29 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
     let titling: Promise<unknown> = Promise.resolve();
     let pendingContext = '';
     let pendingImages: TurnImage[] = [];
-    const windows = await contextWindows(await LumoApi.fromStoredSession());
-    const syncWindow = () => (renderer.contextWindow = windows.get(servedModel(agent.model)));
+    const windows = await windowsOnce(await LumoApi.fromStoredSession());
+    const syncWindow = () => (renderer.contextWindow = opts.contextWindow ?? windows.get(servedModel(agent.model)));
     syncWindow();
     let lastShare: number | undefined;
     const save = () => saveTurns(opts.sessionId, opts.cwd, agent.turns);
     const turn = async (prompt: string) => {
         current = new AbortController();
-        if (lastShare !== undefined && lastShare >= COMPACT_AUTO) {
-            process.stdout.write(dim(`context ${Math.round(lastShare * 100)}% full: summarizing the conversation first (one message)…\n`));
-            try {
-                await agent.compact('', current.signal);
+        const limit = compactLimit(opts.compactAt, renderer.contextWindow);
+        const used = usedTokens(lastUsage);
+        if (limit && used && used >= limit) {
+            // First the free step: clear old tool output. Summarize only if that is not enough.
+            const freed = Math.round(agent.pruneToolOutputs() / CHARS_PER_TOKEN);
+            if (used - freed < limit * 0.8) {
+                process.stdout.write(dim(`context ${Math.round((used / (renderer.contextWindow ?? used)) * 100)}% full: cleared old tool output (about ${Math.round(freed / 1000)}k tokens)\n`));
                 await save();
-            } catch (error) {
-                process.stdout.write(red(`compact failed: ${(error as Error).message}\n`));
+            } else {
+                process.stdout.write(dim(`context ${Math.round((used / (renderer.contextWindow ?? used)) * 100)}% full: summarizing the older part of the conversation (one message)…\n`));
+                try {
+                    await agent.compact('', current.signal, { trigger: 'auto', keepRecentChars: KEEP_RECENT_TOKENS * CHARS_PER_TOKEN });
+                    await save();
+                } catch (error) {
+                    process.stdout.write(red(`compact failed: ${(error as Error).message}\n`));
+                }
             }
             lastShare = undefined;
             lastUsage = undefined;
@@ -897,7 +923,7 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
                     try {
                         const before = agent.turns.length;
                         current = new AbortController();
-                        const summary = await agent.compact(arg, current.signal);
+                        const summary = await agent.compact(arg, current.signal, { trigger: 'manual' });
                         lastShare = undefined;
                         lastUsage = undefined;
                         await save();
@@ -1078,6 +1104,8 @@ async function main(): Promise<void> {
             'api-key': { type: 'string' },
             auth: { type: 'string' },
             'with-api-key': { type: 'boolean' },
+            'compact-at': { type: 'string' },
+            'context-window': { type: 'string' },
             'append-system-prompt': { type: 'string' },
             'answer-now': { type: 'boolean' },
             aspect: { type: 'string' },
@@ -1188,13 +1216,28 @@ async function main(): Promise<void> {
     if (!['text', 'stream-json'].includes(outputFormat)) fail(`unknown output format "${outputFormat}"`);
     if (!['text', 'stream-json'].includes(inputFormat)) fail(`unknown input format "${inputFormat}"`);
 
+    const cwd = values.cwd ?? process.cwd();
+    const fromSettings = (key: string): string | undefined => {
+        for (const { data } of settingsList) if (typeof data[key] === 'string' || typeof data[key] === 'number') return String(data[key]);
+        return undefined;
+    };
+    const settingsList = (await readSettings(cwd).catch(() => [])).slice().reverse(); // project before user
+    const compactAtText = values['compact-at'] ?? fromSettings('compactAt');
+    const compactAt = compactAtText ? parseCompactAt(compactAtText) : DEFAULT_COMPACT_AT;
+    if (!compactAt) fail(`invalid --compact-at "${compactAtText}" (a share like 80% or tokens like 100k)`);
+    const windowText = values['context-window'] ?? fromSettings('contextWindow');
+    const contextWindow = windowText ? parseTokens(windowText) : undefined;
+    if (windowText && !contextWindow) fail(`invalid --context-window "${windowText}" (tokens, like 128k)`);
+
     const opts: Options = {
+        compactAt,
+        ...(contextWindow ? { contextWindow } : {}),
         model,
         thinking: Boolean(values.thinking),
         mode,
         web: !values['no-web'],
         images: !values['no-images'],
-        cwd: values.cwd ?? process.cwd(),
+        cwd,
         sessionId: values.resume ?? values['session-id'] ?? randomUUID(),
         resume: Boolean(values.resume),
         outputFormat,
