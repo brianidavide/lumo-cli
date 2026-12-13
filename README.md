@@ -173,6 +173,15 @@ LUMO_API_KEY=... lumo-cli -p "..."       # or for one run: --api-key <key>
 
 An explicit key (`--api-key`, `LUMO_API_KEY`) always wins; a saved key is used when you are not signed in with your plan, or with `--auth api-key` (`LUMO_CLI_AUTH=api-key`). Requests then go to `lumo-api.proton.me/v1` as `client_type: api`. The status line shows *API credits* instead of the plan quota. Plan-only features are off with a key: the remaining-quota check, `usage`, resuming a dropped answer and *answer now*. `lumo-cli status` says which one is in use; `lumo-cli logout` forgets both. The key is not checked when saved (the only check would cost a request); a wrong key is reported on first use.
 
+## Schedules
+
+```sh
+lumo-cli schedule add "0 9 * * 1-5" -p "Read the open TODOs and update TODO.md" --name todo --notify
+lumo-cli schedule list          # schedule run <id> runs one now; schedule log <id>; schedule remove <id>
+```
+
+The system runs them: crontab on Linux and macOS, a systemd user timer where there is no crontab (Windows is not supported yet). The time is the usual five cron fields (minute hour day month weekday) or `@hourly`, `@daily`, `@weekly`, `@monthly`. Each run is a `-p` prompt in the folder where you added it, on your plan, with nobody at the keyboard: in `--mode auto-edit` (the default) Lumo reads and changes files in that folder, in `--mode plan` it only reads; commands, network access and everything that needs a yes are refused. Runs are saved as sessions named `schedule: <name>` (resume one with `lumo-cli -r`) and appended to the log; `--notify` shows a desktop notification with the last line of the answer (`notify-send` on Linux).
+
 ## Where the session is stored
 
 The Proton session (tokens, never the password) goes into the system keychain when there is one: macOS Keychain, or the Secret Service on Linux (GNOME Keyring, KWallet, KeePassXC) through `secret-tool`. Then `~/.config/lumo-cli/session.json` holds only a marker. Without a keychain, and on Windows for now, the session stays in that file with mode 0600. A saved API key is kept the same way, in `api-key.json`. `lumo-cli status` says where it is; `LUMO_CLI_SESSION_STORE=file` keeps the file.

@@ -16,6 +16,7 @@ import { memoryFiles, remember } from '../agent/memory.js';
 import { loadSkills, skillDirs, type Skill } from '../agent/skills.js';
 import { HookRunner, readSettings } from '../agent/hooks.js';
 import { DEFAULT_SIGNATURE } from '../agent/sign.js';
+import { addSchedule, loadSchedules, logFile, removeSchedule, runSchedule } from './schedule.js';
 import { compareVersions, installKind, latestVersion, selfUpdate, updateCommand, updateNotice } from './update.js';
 import { FEEDBACK_CATEGORIES, sendFeedback, type FeedbackCategory } from '../lumo/feedback.js';
 import { clipboardImage, Pastes } from './clipboard.js';
@@ -58,6 +59,8 @@ Usage:
   lumo-cli sessions search <words> [--all]   Search saved sessions (this folder; --all: every folder)
   lumo-cli export [id] [--json]     A saved session as Markdown (or JSON); default: the latest here
   lumo-cli trust [dir]              Use the hooks and allow rules in this folder's .lumo/ settings
+  lumo-cli schedule add "<cron>" -p "<prompt>" [--name n] [--mode auto-edit|plan] [--notify]
+                                    Run a prompt on a schedule (crontab or systemd timer); schedule list|run|log|remove <id>
   lumo-cli update [--check]         Update lumo-cli (or say the npm command); --check only looks
   lumo-cli mcp list                 MCP servers and their tools
   lumo-cli mcp add <name> <command> [args...]   Add a stdio MCP server (or: add <name> --url <url>)
@@ -1344,6 +1347,7 @@ async function main(): Promise<void> {
             'no-save': { type: 'boolean' },
             sign: { type: 'boolean' },
             check: { type: 'boolean' },
+            notify: { type: 'boolean' },
             md: { type: 'boolean' },
             all: { type: 'boolean' },
             'output-format': { type: 'string', short: 'o' },
@@ -1410,6 +1414,51 @@ async function main(): Promise<void> {
     }
     if (first === 'usage') {
         process.stdout.write(`${formatUsage(await fetchUsage(await LumoApi.fromStoredSession(), Number(rest[0]) || 7))}\n`);
+        return;
+    }
+    if (first === 'schedule') {
+        const sub = rest[0];
+        if (sub === 'add') {
+            const cron = rest[1];
+            const prompt = rest.slice(2).join(' ').trim();
+            if (!cron || !prompt) fail('usage: lumo-cli schedule add "<minute hour day month weekday>" -p "<prompt>" [--name n] [--mode auto-edit|plan] [-m model] [--notify]');
+            const mode = (values.mode ?? 'auto-edit') as string;
+            if (mode !== 'auto-edit' && mode !== 'plan') fail('a schedule runs with nobody to approve: --mode auto-edit (reads and edits files in the folder) or plan (reads only)');
+            const { schedule, backend } = await addSchedule({
+                name: values.name ?? prompt.slice(0, 40),
+                cron,
+                prompt,
+                cwd: resolvePath(values.cwd ?? process.cwd()),
+                mode,
+                ...(values.model ? { model: values.model } : {}),
+                notify: Boolean(values.notify),
+            });
+            process.stdout.write(
+                `${green('Scheduled')} ${bold(schedule.name)} (${schedule.id}) at "${schedule.cron}" with ${backend === 'cron' ? 'crontab' : 'a systemd user timer'}, in ${schedule.cwd}, mode ${schedule.mode}.\n` +
+                    dim(`Each run uses your Lumo plan like a -p prompt. Commands, network access and actions that need a yes are refused. Log: lumo-cli schedule log ${schedule.id}\n`)
+            );
+            return;
+        }
+        if (sub === 'remove') {
+            process.stdout.write((await removeSchedule(rest[1] ?? '')) ? `removed "${rest[1]}"\n` : `no schedule "${rest[1]}"\n`);
+            return;
+        }
+        if (sub === 'run') {
+            process.exitCode = await runSchedule(rest[1] ?? '');
+            return;
+        }
+        if (sub === 'log') {
+            const s = (await loadSchedules()).find((x) => x.id === rest[1] || x.name === rest[1]);
+            if (!s) fail(`no schedule "${rest[1] ?? ''}"`);
+            process.stdout.write((await readFile(logFile(s.id), 'utf8').catch(() => 'no runs yet\n')).slice(-20_000));
+            return;
+        }
+        const list = await loadSchedules();
+        process.stdout.write(
+            list.length
+                ? `${list.map((s) => `${s.id}  ${bold(s.name)}  ${cyan(s.cron)}  ${dim(`${s.mode} · ${s.cwd}${s.notify ? ' · notify' : ''}`)}`).join('\n')}\n`
+                : 'no schedules (lumo-cli schedule add "0 9 * * 1-5" -p "<prompt>")\n'
+        );
         return;
     }
     if (first === 'update') {
