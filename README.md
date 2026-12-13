@@ -163,6 +163,8 @@ lumo-cli loads Claude Code plugins: their skills (`<plugin>:<skill>`), sub-agent
 
 `/plugins` lists them. Their `commands/` are loaded as `/<plugin>:<name>`.
 
+**Proton's plugins.** The 15 plugins of the Lumo apps' Discover page (Writing, Research, Data, Productivity, Presentations, Privacy and security, Learning, Engineering, Design, Small business, Product management, Sales, Marketing, Finance, People and HR: 68 skills) come with lumo-cli, off. `lumo-cli proton-plugins` lists them; `lumo-cli proton-plugins enable privacy engineering` (or `all`) turns them on, `disable` off. They load as `proton-<name>:<skill>`, and Lumo picks one when a request matches. They are Proton's text, GPL-3.0 like lumo-cli, taken unchanged from the WebClients repository (`scripts/proton-plugins.mjs` regenerates them).
+
 ## With an API key
 
 Your plan is the default and needs no key. To use a Lumo API key instead (billed in API credits, not your plan's quota):

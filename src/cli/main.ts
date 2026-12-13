@@ -17,6 +17,7 @@ import { loadSkills, skillDirs, type Skill } from '../agent/skills.js';
 import { HookRunner, readSettings } from '../agent/hooks.js';
 import { systemKeychain } from '../auth/keychain.js';
 import { DEFAULT_SIGNATURE } from '../agent/sign.js';
+import { disableProtonPlugins, enabledProtonPlugins, enableProtonPlugins, PROTON_CATALOG, protonPluginDirs } from '../proton-plugins/index.js';
 import { KEYCHAIN_ACCOUNT as BRIDGE_KEYCHAIN_ACCOUNT, passwordFile as bridgePasswordFile, serveProtonMail } from '../mail/proton-mail.js';
 import { addSchedule, loadSchedules, logFile, removeSchedule, runSchedule, selfCommand } from './schedule.js';
 import { compareVersions, installKind, latestVersion, selfUpdate, updateCommand, updateNotice } from './update.js';
@@ -61,6 +62,8 @@ Usage:
   lumo-cli sessions search <words> [--all]   Search saved sessions (this folder; --all: every folder)
   lumo-cli export [id] [--json]     A saved session as Markdown (or JSON); default: the latest here
   lumo-cli trust [dir]              Use the hooks and allow rules in this folder's .lumo/ settings
+  lumo-cli proton-plugins [list|enable|disable] <name>|all
+                                    Proton's skill plugins from the Lumo apps (Writing, Engineering, Privacy…), off by default
   lumo-cli schedule add "<cron>" -p "<prompt>" [--name n] [--mode auto-edit|plan] [--notify]
                                     Run a prompt on a schedule (crontab or systemd timer); schedule list|run|log|remove <id>
   lumo-cli update [--check]         Update lumo-cli (or say the npm command); --check only looks
@@ -355,7 +358,7 @@ async function makeAgent(opts: Options, approve?: (req: ApprovalRequest) => Prom
     const rules = rulesFromSettings(settings, trusted);
     if (rules.invalid.length) process.stderr.write(yellow(`lumo-cli: permission rules not understood: ${rules.invalid.join(', ')}\n`));
     const claudePlugins = opts.claudePlugins || settings.some((x) => (!x.project || trusted) && x.data.claudePlugins === true);
-    const plugins = await discoverPlugins(opts.pluginDirs, opts.cwd, claudePlugins);
+    const plugins = await discoverPlugins([...opts.pluginDirs, ...(await protonPluginDirs().catch(() => []))], opts.cwd, claudePlugins);
     const skills = [
         ...(await loadSkills(skillDirs(opts.cwd, opts.skillDirs))),
         ...(await Promise.all(plugins.map((p) => loadSkills([pluginSkillsDir(p)], p.name)))).flat(),
@@ -1417,6 +1420,28 @@ async function main(): Promise<void> {
     }
     if (first === 'usage') {
         process.stdout.write(`${formatUsage(await fetchUsage(await LumoApi.fromStoredSession(), Number(rest[0]) || 7))}\n`);
+        return;
+    }
+    if (first === 'proton-plugins') {
+        const sub = rest[0];
+        const names = rest.slice(1);
+        if (sub === 'enable' || sub === 'disable') {
+            if (!names.length) fail(`usage: lumo-cli proton-plugins ${sub} <name...>|all`);
+            if (sub === 'enable') {
+                const on = await enableProtonPlugins(names);
+                process.stdout.write(`${green('Enabled')}: ${on.map((p) => `proton-${p.name}`).join(', ')} (${on.reduce((n, p) => n + p.skills.length, 0)} skills). Lumo picks a skill when a request matches; /skills lists them.\n`);
+            } else {
+                const off = await disableProtonPlugins(names);
+                process.stdout.write(off.length ? `disabled: ${off.map((n) => `proton-${n}`).join(', ')}\n` : 'nothing to disable\n');
+            }
+            return;
+        }
+        const on = new Set(await enabledProtonPlugins());
+        process.stdout.write(
+            `${PROTON_CATALOG.plugins
+                .map((p) => `${on.has(p.name) ? green('●') : dim('○')} ${bold(p.name.padEnd(19))} ${p.description} ${dim(`(${p.skills.map((s) => s.name).join(', ')})`)}`)
+                .join('\n')}\n${dim(`Proton's plugins from the Lumo apps (GPL-3.0). Enable: lumo-cli proton-plugins enable <name>|all`)}\n`
+        );
         return;
     }
     if (first === 'schedule') {
