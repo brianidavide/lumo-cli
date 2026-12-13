@@ -1,15 +1,16 @@
 {
   "title": "lumo-cli | Unofficial terminal agent for Proton Lumo",
-  "description": "Use Proton Lumo to edit files and run commands from your terminal. This unofficial CLI uses your Lumo plan by default or an API key billed in credits.",
+  "description": "Use Proton Lumo to edit files and run commands from your terminal. This unofficial CLI uses your Lumo plan by default or a Lumo API key billed in credits.",
   "og_title": "lumo-cli | Unofficial terminal agent for Proton Lumo",
-  "og_description": "Read and edit local files with Proton Lumo on Linux, macOS or Windows. This independent CLI uses your Lumo plan by default or an API key billed in credits.",
+  "og_description": "Read and edit local files with Proton Lumo on Linux, macOS or Windows. This independent CLI uses your Lumo plan by default or a Lumo API key billed in credits.",
   "og_image_alt": "lumo-cli. Unofficial terminal agent for Proton Lumo.",
   "twitter_title": "lumo-cli | Unofficial terminal agent for Proton Lumo",
-  "twitter_description": "Read and edit local files with Proton Lumo on Linux, macOS or Windows. This independent CLI uses your Lumo plan by default or an API key billed in credits.",
+  "twitter_description": "Read and edit local files with Proton Lumo on Linux, macOS or Windows. This independent CLI uses your Lumo plan by default or a Lumo API key billed in credits.",
   "SoftwareApplication": {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "lumo-cli",
+    "softwareVersion": "0.12.0",
     "description": "An unofficial terminal agent for developers who use Proton Lumo. It reads and edits files, searches code and runs shell commands. Use your Lumo plan or a Lumo API key.",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": [
@@ -51,7 +52,7 @@
         "name": "Where does the CLI keep my sign-in tokens?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The CLI uses macOS Keychain or Linux Secret Service when available. On Windows or without a keychain, it saves tokens in ~/.config/lumo-cli/session.json. A saved API key uses the same store, with api-key.json for file storage. Run lumo-cli status to check the store."
+          "text": "The CLI uses macOS Keychain or Linux Secret Service when available. On Windows or without a keychain, it saves tokens in ~/.config/lumo-cli/session.json. A saved Lumo API key uses the same store, with api-key.json for file storage. Run lumo-cli status to check the store."
         }
       }
     ]
