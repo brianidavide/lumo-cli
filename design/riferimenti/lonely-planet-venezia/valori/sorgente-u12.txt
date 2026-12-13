@@ -1,0 +1,31 @@
+# U12 letto con curl il 2026-12-13
+== robots.txt
+200 text/plain; charset=utf-8
+== sitemap.xml
+404 text/html
+== llms.txt
+404 text/html
+
+-- robots (primi 15 righe)
+User-agent: *
+Disallow: /404
+Disallow: /500
+Disallow: /gateway/
+Disallow: /thorntree/*
+Disallow: /members/*
+Disallow: /assets/
+Disallow: /*?create_review=true*
+Disallow: */v/vid/*?tag
+Disallow: /*/articles/category/*
+Disallow: *?type
+Disallow: *?sort
+Disallow: *?subtype
+Disallow: *?neighborhoods
+Disallow: */pa-act/
+-- head
+<link rel="canonical" href="https://www.lonelyplanet.com/articles/venice-overtourism">
+      1 "@type":"Article"
+      3 "@type":"ImageObject"
+      2 "@type":"Organization"
+      1 "@type":"Person"
+      1 "@type":"WebPage"

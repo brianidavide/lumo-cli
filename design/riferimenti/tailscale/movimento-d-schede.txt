@@ -1,0 +1,8 @@
+d-schede-prodotto.mp4: 1440×900, 13 fotogrammi in 5,59 s (un fotogramma quando lo schermo cambia); zona 64,480 1300×420
+Tratto 1: da 0,28 s a 0,43 s, 150 ms visibili (5 fotogrammi, uno ogni 34 ms)
+  quanto cambia: fino al 27% della zona, alla fine il 26%; nel rettangolo 73,489 1096×402
+  come cambia ciò che c'era: salta di colpo 38%, sfuma 52%, coperto o spostato da altro 11%; ogni punto passa da prima a dopo in 83 ms (mediana; nove decimi entro 117 ms)
+  cambia e torna com'era: il 5%
+  ritmo: metà del cambiamento entro 83 ms, nove decimi entro 116 ms
+  striscia: movimento-d-schede/tratto-1.jpg (prima, 0,28 s, 0,32 s, 0,37 s, 0,40 s, posato)
+Misure: movimento-d-schede/misure.json

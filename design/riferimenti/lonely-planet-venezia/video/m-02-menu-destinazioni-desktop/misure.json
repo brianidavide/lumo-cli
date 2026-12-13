@@ -1,0 +1,116 @@
+{
+ "video": "02-menu-destinazioni-desktop.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 16,
+ "durata": 9157,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 460,
+   "fine": 594,
+   "durata": 134,
+   "fotogrammi": 5,
+   "intervallo": 34,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.8402,
+   "quota_finale": 0.8402,
+   "transitorio": 0.0061,
+   "come": {
+    "salta": 0.995,
+    "sfuma": 0.003,
+    "altro": 0.002
+   },
+   "meta": 0,
+   "novanta": 0,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.014583333333333334,
+    "y": 0.08,
+    "l": 0.9729166666666667,
+    "a": 0.9133333333333333
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 460,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 494,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 527,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 560,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 594,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "video/m-02-menu-destinazioni-desktop/tratto-1.jpg"
+  },
+  {
+   "inizio": 1477,
+   "fine": 1554,
+   "durata": 77,
+   "fotogrammi": 2,
+   "intervallo": 77,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0516,
+   "quota_finale": 0.0516,
+   "transitorio": 0,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 77,
+   "novanta": 77,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.7770833333333333,
+    "y": 0.11333333333333333,
+    "l": 0.20625,
+    "a": 0.25
+   },
+   "celle": [
+    {
+     "ms": 627,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 1477,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1554,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "video/m-02-menu-destinazioni-desktop/tratto-2.jpg"
+  }
+ ]
+}

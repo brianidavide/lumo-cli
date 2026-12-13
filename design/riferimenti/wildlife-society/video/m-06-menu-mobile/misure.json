@@ -1,0 +1,300 @@
+{
+ "video": "06-menu-mobile.mp4",
+ "larghezza": 390,
+ "altezza": 844,
+ "fotogrammi": 34,
+ "durata": 12489,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 474,
+   "fine": 774,
+   "durata": 300,
+   "fotogrammi": 10,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.5325,
+   "quota_finale": 0.5296,
+   "transitorio": 0.0144,
+   "come": {
+    "salta": 0.618,
+    "sfuma": 0.303,
+    "altro": 0.079
+   },
+   "meta": 133,
+   "novanta": 233,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 200
+   },
+   "rettangolo": {
+    "x": 0.008333333333333333,
+    "y": 0.004816955684007707,
+    "l": 0.9833333333333333,
+    "a": 0.5568400770712909
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 474,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 541,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 607,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 641,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 707,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 774,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/wildlife-society/video/m-06-menu-mobile/tratto-1.jpg"
+  },
+  {
+   "inizio": 1996,
+   "fine": 1996,
+   "durata": 0,
+   "fotogrammi": 1,
+   "intervallo": null,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0077,
+   "quota_finale": 0.0077,
+   "transitorio": 0,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 0,
+   "novanta": 0,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.09791666666666667,
+    "y": 0.022157996146435453,
+    "l": 0.8125,
+    "a": 0.5298651252408478
+   },
+   "celle": [
+    {
+     "ms": 774,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 1996,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/wildlife-society/video/m-06-menu-mobile/tratto-2.jpg"
+  },
+  {
+   "inizio": 2997,
+   "fine": 2997,
+   "durata": 0,
+   "fotogrammi": 1,
+   "intervallo": null,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0016,
+   "quota_finale": 0.0016,
+   "transitorio": 0,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 0,
+   "novanta": 0,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.11875,
+    "y": 0.03371868978805395,
+    "l": 0.7854166666666667,
+    "a": 0.5077071290944123
+   },
+   "celle": [
+    {
+     "ms": 1996,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 2997,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/wildlife-society/video/m-06-menu-mobile/tratto-3.jpg"
+  },
+  {
+   "inizio": 3907,
+   "fine": 3957,
+   "durata": 50,
+   "fotogrammi": 2,
+   "intervallo": 50,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0295,
+   "quota_finale": 0.0074,
+   "transitorio": 0.0253,
+   "come": {
+    "salta": 0.8,
+    "sfuma": 0,
+    "altro": 0.2
+   },
+   "meta": 0,
+   "novanta": 50,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 50
+   },
+   "rettangolo": {
+    "x": 0.07708333333333334,
+    "y": 0.1348747591522158,
+    "l": 0.8229166666666666,
+    "a": 0.8140655105973025
+   },
+   "celle": [
+    {
+     "ms": 2997,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 3907,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3957,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/wildlife-society/video/m-06-menu-mobile/tratto-4.jpg"
+  },
+  {
+   "inizio": 5999,
+   "fine": 5999,
+   "durata": 0,
+   "fotogrammi": 1,
+   "intervallo": null,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0009,
+   "quota_finale": 0.0009,
+   "transitorio": 0,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 0,
+   "novanta": 0,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.10833333333333334,
+    "y": 0.4556840077071291,
+    "l": 0.25833333333333336,
+    "a": 0.10211946050096339
+   },
+   "celle": [
+    {
+     "ms": 4997,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 5999,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/wildlife-society/video/m-06-menu-mobile/tratto-5.jpg"
+  },
+  {
+   "inizio": 9540,
+   "fine": 9908,
+   "durata": 368,
+   "fotogrammi": 11,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.5284,
+   "quota_finale": 0.5265,
+   "transitorio": 0.008,
+   "come": {
+    "salta": 0.768,
+    "sfuma": 0.181,
+    "altro": 0.051
+   },
+   "meta": 100,
+   "novanta": 133,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 200
+   },
+   "rettangolo": {
+    "x": 0.008333333333333333,
+    "y": 0.004816955684007707,
+    "l": 0.9833333333333333,
+    "a": 0.5568400770712909
+   },
+   "celle": [
+    {
+     "ms": 9003,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 9540,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 9607,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 9673,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 9740,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 9806,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 9908,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/wildlife-society/video/m-06-menu-mobile/tratto-6.jpg"
+  }
+ ]
+}

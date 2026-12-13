@@ -1,0 +1,136 @@
+{
+ "video": "01-arrivo-desktop.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 69,
+ "durata": 5925,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 634,
+   "fine": 984,
+   "durata": 350,
+   "fotogrammi": 7,
+   "intervallo": 66,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.1787,
+   "quota_finale": 0.0019,
+   "transitorio": 0.1768,
+   "come": {
+    "salta": 0.996,
+    "sfuma": 0,
+    "altro": 0.004
+   },
+   "meta": 0,
+   "novanta": 284,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.35625,
+    "y": 0.2,
+    "l": 0.28958333333333336,
+    "a": 0.5966666666666667
+   },
+   "celle": [
+    {
+     "ms": 418,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 634,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 701,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 751,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 868,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 918,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 984,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/pentagram-archive/video/m-01/tratto-1.jpg"
+  },
+  {
+   "inizio": 1317,
+   "fine": 2088,
+   "durata": 771,
+   "fotogrammi": 12,
+   "intervallo": 70,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0019,
+   "quota_finale": 0.0019,
+   "transitorio": 0.0065,
+   "come": {
+    "salta": 0.561,
+    "sfuma": 0.152,
+    "altro": 0.286
+   },
+   "meta": 354,
+   "novanta": 632,
+   "passaggio": {
+    "mediana": 70,
+    "novanta": 278
+   },
+   "rettangolo": {
+    "x": 0.016666666666666666,
+    "y": 0,
+    "l": 0.9666666666666667,
+    "a": 0.056666666666666664
+   },
+   "celle": [
+    {
+     "ms": 1251,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 1317,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1459,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1600,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1810,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1949,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2088,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/pentagram-archive/video/m-01/tratto-2.jpg"
+  }
+ ]
+}

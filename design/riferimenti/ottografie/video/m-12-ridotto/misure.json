@@ -1,0 +1,320 @@
+{
+ "video": "12-arrivo-movimento-ridotto.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 356,
+ "durata": 13223,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 0,
+   "fine": 406,
+   "durata": 406,
+   "fotogrammi": 14,
+   "intervallo": 33,
+   "iniziato_prima": true,
+   "non_finito": false,
+   "quota_massima": 0.0117,
+   "quota_finale": 0.0116,
+   "transitorio": 0.0086,
+   "come": {
+    "salta": 0.535,
+    "sfuma": 0.25,
+    "altro": 0.215
+   },
+   "meta": 140,
+   "novanta": 273,
+   "passaggio": {
+    "mediana": 34,
+    "novanta": 233
+   },
+   "rettangolo": {
+    "x": 0.14166666666666666,
+    "y": 0.43666666666666665,
+    "l": 0.74375,
+    "a": 0.18333333333333332
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 73,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 140,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 240,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 307,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 406,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/ottografie/video/m-12-ridotto/tratto-1.jpg"
+  },
+  {
+   "inizio": 673,
+   "fine": 673,
+   "durata": 0,
+   "fotogrammi": 1,
+   "intervallo": null,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0095,
+   "quota_finale": 0.0095,
+   "transitorio": 0,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 0,
+   "novanta": 0,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.10625,
+    "y": 0.43333333333333335,
+    "l": 0.78125,
+    "a": 0.14666666666666667
+   },
+   "celle": [
+    {
+     "ms": 540,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 673,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/ottografie/video/m-12-ridotto/tratto-2.jpg"
+  },
+  {
+   "inizio": 1140,
+   "fine": 2790,
+   "durata": 1650,
+   "fotogrammi": 49,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0096,
+   "quota_finale": 0.0087,
+   "transitorio": 0.0234,
+   "come": {
+    "salta": 0.025,
+    "sfuma": 0.578,
+    "altro": 0.397
+   },
+   "meta": 1215,
+   "novanta": 1450,
+   "passaggio": {
+    "mediana": 899,
+    "novanta": 1134
+   },
+   "rettangolo": {
+    "x": 0.11458333333333333,
+    "y": 0.38,
+    "l": 0.76875,
+    "a": 0.24
+   },
+   "celle": [
+    {
+     "ms": 773,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 1140,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1523,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1822,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2155,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2455,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2790,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/ottografie/video/m-12-ridotto/tratto-3.jpg"
+  },
+  {
+   "inizio": 3090,
+   "fine": 8280,
+   "durata": 5190,
+   "fotogrammi": 147,
+   "intervallo": 34,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.9995,
+   "quota_finale": 0.9926,
+   "transitorio": 0.0074,
+   "come": {
+    "salta": 0,
+    "sfuma": 0.675,
+    "altro": 0.325
+   },
+   "meta": 3728,
+   "novanta": 4761,
+   "passaggio": {
+    "mediana": 2904,
+    "novanta": 3371
+   },
+   "rettangolo": {
+    "x": 0.008333333333333333,
+    "y": 0.01,
+    "l": 0.9833333333333333,
+    "a": 0.98
+   },
+   "celle": [
+    {
+     "ms": 3056,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 3090,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 4055,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5106,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 6289,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 7258,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 8280,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/ottografie/video/m-12-ridotto/tratto-4.jpg"
+  },
+  {
+   "inizio": 8822,
+   "fine": 9056,
+   "durata": 234,
+   "fotogrammi": 8,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0046,
+   "quota_finale": 0.0046,
+   "transitorio": 0.0001,
+   "come": {
+    "salta": 0.891,
+    "sfuma": 0.105,
+    "altro": 0.004
+   },
+   "meta": 0,
+   "novanta": 200,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 234
+   },
+   "rettangolo": {
+    "x": 0.3875,
+    "y": 0.023333333333333334,
+    "l": 0.21875,
+    "a": 0.03333333333333333
+   },
+   "celle": [
+    {
+     "ms": 8280,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 8822,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 8856,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 8922,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 8956,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 9022,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 9056,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/ottografie/video/m-12-ridotto/tratto-5.jpg"
+  },
+  {
+   "inizio": 11473,
+   "fine": 11473,
+   "durata": 0,
+   "fotogrammi": 1,
+   "intervallo": null,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0,
+   "quota_finale": 0,
+   "transitorio": 0,
+   "come": null,
+   "meta": 0,
+   "novanta": 0,
+   "passaggio": null,
+   "rettangolo": null,
+   "celle": [
+    {
+     "ms": 11439,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 11473,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/ottografie/video/m-12-ridotto/tratto-6.jpg"
+  }
+ ]
+}

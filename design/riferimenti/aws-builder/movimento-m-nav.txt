@@ -1,0 +1,22 @@
+m-nav-laterale-apri-chiudi.mp4: 390×844, 29 fotogrammi in 6,81 s (un fotogramma quando lo schermo cambia)
+Tratto 1: da 0,52 s a 1,03 s, 516 ms visibili (12 fotogrammi, uno ogni 33 ms)
+  quanto cambia: fino al 52% dello schermo, alla fine il 41%; nel rettangolo 24,133 364×707
+  come cambia ciò che c'era: salta di colpo 58%, sfuma 5%, coperto o spostato da altro 37%; ogni punto passa da prima a dopo in 33 ms (mediana; nove decimi entro 100 ms)
+  cambia e torna com'era: il 16%
+  ritmo: metà del cambiamento entro 33 ms, nove decimi entro 66 ms
+  striscia: movimento-m-nav/tratto-1.jpg (prima, 0,52 s, 0,58 s, 0,65 s, 0,75 s, 0,81 s, posato)
+Tratto 2: da 4,20 s a 4,57 s, 374 ms visibili (11 fotogrammi, uno ogni 33 ms)
+  quanto cambia: fino al 38% dello schermo, alla fine il 37%; nel rettangolo 24,129 364×710
+  come cambia ciò che c'era: salta di colpo 30%, sfuma 27%, coperto o spostato da altro 42%; ogni punto passa da prima a dopo in 100 ms (mediana; nove decimi entro 240 ms)
+  cambia e torna com'era: il 25%
+  ritmo: metà del cambiamento entro 234 ms, nove decimi entro 300 ms
+  striscia: movimento-m-nav/tratto-2.jpg (prima, 4,20 s, 4,26 s, 4,33 s, 4,40 s, 4,46 s, posato)
+Tratto 3: da 6,00 s a 6,00 s, un fotogramma solo: un cambio istantaneo
+  quanto cambia: fino al 0% dello schermo, alla fine il 0%; nel rettangolo 21,321 265×521
+  come cambia ciò che c'era: salta di colpo 100%, sfuma 0%, coperto o spostato da altro 0%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 0 ms)
+  striscia: movimento-m-nav/tratto-3.jpg (prima, posato)
+Tratto 4: da 6,81 s a 6,81 s, un fotogramma solo: un cambio istantaneo
+  quanto cambia: fino al 1% dello schermo, alla fine il 1%; nel rettangolo 30,384 331×459
+  come cambia ciò che c'era: salta di colpo 100%, sfuma 0%, coperto o spostato da altro 0%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 0 ms)
+  striscia: movimento-m-nav/tratto-4.jpg (prima, posato)
+Misure: movimento-m-nav/misure.json

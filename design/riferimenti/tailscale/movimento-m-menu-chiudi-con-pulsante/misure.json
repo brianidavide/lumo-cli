@@ -1,0 +1,120 @@
+{
+ "video": "m-menu-chiudi-con-pulsante.mp4",
+ "larghezza": 390,
+ "altezza": 844,
+ "fotogrammi": 15,
+ "durata": 3234,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 526,
+   "fine": 864,
+   "durata": 338,
+   "fotogrammi": 10,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.7829,
+   "quota_finale": 0.5047,
+   "transitorio": 0.2955,
+   "come": {
+    "salta": 0.073,
+    "sfuma": 0.756,
+    "altro": 0.171
+   },
+   "meta": 67,
+   "novanta": 167,
+   "passaggio": {
+    "mediana": 67,
+    "novanta": 134
+   },
+   "rettangolo": {
+    "x": 0.008333333333333333,
+    "y": 0.2071290944123314,
+    "l": 0.9833333333333333,
+    "a": 0.7851637764932563
+   },
+   "celle": [
+    {
+     "ms": 493,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 526,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 593,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 660,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 693,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 760,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 864,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "movimento-m-menu-chiudi-con-pulsante/tratto-1.jpg"
+  },
+  {
+   "inizio": 2996,
+   "fine": 3234,
+   "durata": 238,
+   "fotogrammi": 2,
+   "intervallo": 238,
+   "iniziato_prima": false,
+   "non_finito": true,
+   "quota_massima": 0.0086,
+   "quota_finale": 0.0086,
+   "transitorio": 0.0004,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 238,
+   "novanta": 238,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.06875,
+    "y": 0.2418111753371869,
+    "l": 0.7208333333333333,
+    "a": 0.2880539499036609
+   },
+   "celle": [
+    {
+     "ms": 1996,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 2996,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3234,
+     "ruolo": "movimento"
+    }
+   ],
+   "striscia": "movimento-m-menu-chiudi-con-pulsante/tratto-2.jpg"
+  }
+ ]
+}

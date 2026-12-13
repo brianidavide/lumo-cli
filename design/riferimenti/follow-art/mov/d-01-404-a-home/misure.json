@@ -1,0 +1,120 @@
+{
+ "video": "d-01-404-a-home.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 139,
+ "durata": 6566,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 786,
+   "fine": 820,
+   "durata": 34,
+   "fotogrammi": 2,
+   "intervallo": 34,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0089,
+   "quota_finale": 0.0089,
+   "transitorio": 0,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 34,
+   "novanta": 34,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 34
+   },
+   "rettangolo": {
+    "x": 0.014583333333333334,
+    "y": 0.15,
+    "l": 0.475,
+    "a": 0.43333333333333335
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 786,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 820,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "mov/d-01-404-a-home/tratto-1.jpg"
+  },
+  {
+   "inizio": 1136,
+   "fine": 6566,
+   "durata": 5430,
+   "fotogrammi": 136,
+   "intervallo": 34,
+   "iniziato_prima": false,
+   "non_finito": true,
+   "quota_massima": 0.3608,
+   "quota_finale": 0.3603,
+   "transitorio": 0.0009,
+   "come": {
+    "salta": 0.984,
+    "sfuma": 0.011,
+    "altro": 0.005
+   },
+   "meta": 0,
+   "novanta": 900,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.01875,
+    "y": 0.09333333333333334,
+    "l": 0.9625,
+    "a": 0.8766666666666667
+   },
+   "celle": [
+    {
+     "ms": 820,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 1136,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2485,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3518,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 4485,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5518,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 6566,
+     "ruolo": "movimento"
+    }
+   ],
+   "striscia": "mov/d-01-404-a-home/tratto-2.jpg"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "video": "d-03-pricing-mensile.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 50,
+ "durata": 3750,
+ "frequenza": "variabile",
+ "zona": {
+  "x": 140,
+  "y": 700,
+  "l": 600,
+  "a": 200
+ },
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 453,
+   "fine": 453,
+   "durata": 0,
+   "fotogrammi": 1,
+   "intervallo": null,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0463,
+   "quota_finale": 0.0463,
+   "transitorio": 0,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 0,
+   "novanta": 0,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.03482587064676617,
+    "y": 0.44776119402985076,
+    "l": 0.31343283582089554,
+    "a": 0.14925373134328357
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 453,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "mov/d-03-pricing/tratto-1.jpg"
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "video": "01-arrivo-desktop.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 66,
+ "durata": 8609,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 708,
+   "fine": 924,
+   "durata": 216,
+   "fotogrammi": 4,
+   "intervallo": 66,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.853,
+   "quota_finale": 0.1561,
+   "transitorio": 0.7699,
+   "come": {
+    "salta": 0.496,
+    "sfuma": 0.001,
+    "altro": 0.503
+   },
+   "meta": 216,
+   "novanta": 216,
+   "passaggio": {
+    "mediana": 216,
+    "novanta": 216
+   },
+   "rettangolo": {
+    "x": 0.008333333333333333,
+    "y": 0.006666666666666667,
+    "l": 0.9708333333333333,
+    "a": 0.9333333333333333
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 708,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 774,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 858,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 924,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/wildlife-society/video/m-01-arrivo/tratto-1.jpg"
+  },
+  {
+   "inizio": 1274,
+   "fine": 2773,
+   "durata": 1499,
+   "fotogrammi": 46,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.1596,
+   "quota_finale": 0.1596,
+   "transitorio": 0.0173,
+   "come": {
+    "salta": 0.414,
+    "sfuma": 0.512,
+    "altro": 0.074
+   },
+   "meta": 500,
+   "novanta": 933,
+   "passaggio": {
+    "mediana": 300,
+    "novanta": 532
+   },
+   "rettangolo": {
+    "x": 0.020833333333333332,
+    "y": 0.22333333333333333,
+    "l": 0.9229166666666667,
+    "a": 0.73
+   },
+   "celle": [
+    {
+     "ms": 1241,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 1274,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1574,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1874,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2173,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2473,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2773,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/wildlife-society/video/m-01-arrivo/tratto-2.jpg"
+  }
+ ]
+}

@@ -1,0 +1,355 @@
+{
+ "id": "05-chronically-online",
+ "nome": "Chronically Online Magazine (Manychat)",
+ "url": "https://com.manychat.com/",
+ "categoria": "4 Best Writing (Editorial)",
+ "anno": 2026,
+ "premio": "Webby Winner",
+ "visita": "2026-12-13, Chrome MCP, posto lumo-visita-2",
+ "osservazioni": [
+  {
+   "caratteristica": "apertura del pannello di menu",
+   "ambito": "computer 1440x900, clic",
+   "stato": "presente",
+   "valore": {
+    "durata_visibile_ms": 974,
+    "meta_ms": 249,
+    "nove_decimi_ms": 483,
+    "altezza_chiusa_px": 45,
+    "altezza_aperta_px": 842,
+    "larghezza_px": 360
+   },
+   "non_misurati": [
+    "curva"
+   ],
+   "descrizione": "la pillola della testata cresce fino a un pannello bianco con la descrizione del sito, l'ultimo numero e l'iscrizione",
+   "evidenze": [
+    "foto/005-desktop-menu-aperto.png",
+    "video/02-menu-desktop.mp4",
+    "video/m-02-menu-desktop/misure.json"
+   ]
+  },
+  {
+   "caratteristica": "chiusura del pannello di menu",
+   "ambito": "computer 1440x900, clic",
+   "stato": "presente",
+   "valore": {
+    "durata_visibile_ms": 366,
+    "meta_ms": 300,
+    "nove_decimi_ms": 300
+   },
+   "non_misurati": [
+    "curva"
+   ],
+   "descrizione": "il pannello si accorcia fino alla pillola; Esc non lo chiude, solo il clic sull'icona; precisione limitata a fotogrammi da 150 ms",
+   "evidenze": [
+    "video/03-menu-chiusura-desktop.mp4",
+    "video/m-03-menu-chiusura-desktop/misure.json"
+   ]
+  },
+  {
+   "caratteristica": "apertura del pannello di menu",
+   "ambito": "telefono 390x844",
+   "stato": "presente",
+   "valore": {
+    "durata_visibile_ms": 750,
+    "meta_ms": 283,
+    "nove_decimi_ms": 566,
+    "larghezza_px": 374,
+    "altezza_px": 828
+   },
+   "non_misurati": [
+    "curva"
+   ],
+   "descrizione": "pannello quasi a tutto schermo con margine di 8 px; il corpo della pagina si blocca finché è aperto",
+   "evidenze": [
+    "foto/015-telefono-menu-aperto.png",
+    "video/07-menu-telefono.mp4",
+    "video/m-07-menu-tel/misure.json"
+   ]
+  },
+  {
+   "caratteristica": "chiusura del pannello di menu",
+   "ambito": "telefono 390x844",
+   "stato": "presente",
+   "valore": {
+    "durata_visibile_ms": 552,
+    "meta_ms": 133,
+    "nove_decimi_ms": 283
+   },
+   "non_misurati": [
+    "curva"
+   ],
+   "descrizione": "chiude con il clic sull'icona e riporta lo scorrimento alla posizione di prima",
+   "evidenze": [
+    "video/07-menu-telefono.mp4",
+    "video/m-07-menu-tel/misure.json"
+   ]
+  },
+  {
+   "caratteristica": "passaggio del mouse sulla card",
+   "ambito": "computer 1440x900",
+   "stato": "presente",
+   "valore": {
+    "durata_visibile_ms": 333,
+    "meta_ms": 100,
+    "scala_immagine": 1.04,
+    "transizione_card_ms": 350,
+    "curva_card": "cubic-bezier(0.23,1,0.32,1)",
+    "transizione_immagine_ms": 400
+   },
+   "non_misurati": [
+    "uscita"
+   ],
+   "descrizione": "compare un pannello grigio scuro attorno alla card, la copertina cresce e perde parte dell'arrotondamento",
+   "evidenze": [
+    "foto/007-desktop-hover-card.png",
+    "video/04-hover-card-desktop.mp4",
+    "video/m-04-hover/misure.json"
+   ]
+  },
+  {
+   "caratteristica": "titolo del primo schermo composto per carattere",
+   "ambito": "computer 1440x900, arrivo",
+   "stato": "presente",
+   "valore": {
+    "durata_visibile_ms": 816,
+    "meta_ms": 383,
+    "nove_decimi_ms": 649
+   },
+   "non_misurati": [
+    "curva"
+   ],
+   "descrizione": "i caratteri del titolo compaiono in sequenza da sinistra, poi l'autore; il video parte prima del caricamento",
+   "evidenze": [
+    "video/01-arrivo-desktop.mp4",
+    "video/m01-arrivo/misure.json"
+   ]
+  },
+  {
+   "caratteristica": "titolo del primo schermo con movimento ridotto",
+   "ambito": "computer 1440x900, prefers-reduced-motion",
+   "stato": "presente",
+   "valore": {
+    "durata_visibile_ms": 866,
+    "meta_ms": 367
+   },
+   "descrizione": "l'effetto di arrivo non cambia con la preferenza",
+   "evidenze": [
+    "video/08-arrivo-movimento-ridotto.mp4",
+    "video/m-08-ridotto/misure.json"
+   ]
+  },
+  {
+   "caratteristica": "movimento continuo decorativo",
+   "ambito": "piè di pagina, computer",
+   "stato": "presente",
+   "valore": {
+    "bolle": 13,
+    "durate_ms": [
+     7800,
+     10400
+    ],
+    "curva": "ease-in-out",
+    "con_movimento_ridotto": "ferme"
+   },
+   "descrizione": "ritratti tondi che galleggiano di continuo; si fermano con la preferenza di movimento ridotto",
+   "evidenze": [
+    "foto/009-desktop-footer.png",
+    "video/05-footer-bolle-desktop.mp4",
+    "valori/desktop-menu-aperto.json"
+   ]
+  },
+  {
+   "caratteristica": "indicatore di avanzamento della lettura",
+   "ambito": "pagina articolo, computer",
+   "stato": "presente",
+   "valore": {
+    "altezza_px": 9,
+    "larghezza_px": 339,
+    "forma": "ondulata"
+   },
+   "descrizione": "una linea ondulata sotto la pillola cresce con la lettura",
+   "evidenze": [
+    "foto/011-desktop-articolo-testo.png",
+    "foto/012-desktop-articolo-meta.png"
+   ]
+  },
+  {
+   "caratteristica": "indicatore di avanzamento della lettura",
+   "ambito": "home, computer",
+   "stato": "assente",
+   "descrizione": "nessun indicatore nella home in tre posizioni di scorrimento",
+   "evidenze": [
+    "foto/003-desktop-scroll-900.png",
+    "foto/008-desktop-citazione-intermezzo.png",
+    "foto/009-desktop-footer.png"
+   ]
+  },
+  {
+   "caratteristica": "testo di lettura lunga",
+   "ambito": "articolo, computer",
+   "stato": "presente",
+   "valore": {
+    "larghezza_colonna_px": 360,
+    "corpo_px": 13.5,
+    "interlinea_px": 22.5,
+    "famiglia": "Rooftop",
+    "parole": 3327
+   },
+   "descrizione": "colonna stretta con titoli di sezione centrati in un monospazio",
+   "evidenze": [
+    "foto/011-desktop-articolo-testo.png",
+    "valori/desktop-articolo-testo.json"
+   ]
+  },
+  {
+   "caratteristica": "testo di lettura lunga",
+   "ambito": "articolo, telefono",
+   "stato": "presente",
+   "valore": {
+    "corpo_px": 15,
+    "famiglia": "Rooftop"
+   },
+   "descrizione": "colonna a tutta larghezza con margine di 16 px",
+   "evidenze": [
+    "foto/016-telefono-articolo-testo.png",
+    "valori/telefono-articolo-testo.json"
+   ]
+  },
+  {
+   "caratteristica": "colore di sezione che tinge la testata",
+   "ambito": "pagina articolo",
+   "stato": "presente",
+   "valore": {
+    "colore": "#7b34ce",
+    "quota_fondo": 0.016,
+    "quota_bordi": 0.306
+   },
+   "descrizione": "ogni articolo ha un colore proprio che tinge pillola, titolo, bordi e griglia",
+   "evidenze": [
+    "foto/010-desktop-articolo-apertura.png",
+    "valori/desktop-articolo-testo.json"
+   ]
+  },
+  {
+   "caratteristica": "colore dell'azione",
+   "ambito": "iscrizione, computer",
+   "stato": "presente",
+   "valore": {
+    "colore": "#ff4b00",
+    "quota_fondo_menu": 0.019
+   },
+   "descrizione": "arancione solo su iscrizione a Substack (pulsante, campo, icona)",
+   "evidenze": [
+    "foto/005-desktop-menu-aperto.png",
+    "foto/009-desktop-footer.png",
+    "valori/desktop-menu-aperto.json"
+   ]
+  },
+  {
+   "caratteristica": "dichiarazione di chi c'è dietro",
+   "ambito": "primo schermo, computer",
+   "stato": "assente",
+   "descrizione": "il primo schermo non dice cosa sia il sito né di chi sia; la dichiarazione sta nel menu e nel piè di pagina",
+   "evidenze": [
+    "foto/001-desktop-arrivo.png",
+    "foto/005-desktop-menu-aperto.png",
+    "foto/009-desktop-footer.png"
+   ]
+  },
+  {
+   "caratteristica": "dichiarazione di chi c'è dietro",
+   "ambito": "menu e piè di pagina",
+   "stato": "presente",
+   "descrizione": "un paragrafo: progetto nato fra i creator di Manychat, con link all'azienda e copyright",
+   "evidenze": [
+    "foto/005-desktop-menu-aperto.png",
+    "foto/009-desktop-footer.png"
+   ],
+   "valore": {
+    "paragrafi": 1,
+    "link_all_azienda": true,
+    "copyright": true
+   }
+  },
+  {
+   "caratteristica": "chiusura del pannello con Esc",
+   "ambito": "menu, computer",
+   "stato": "assente",
+   "descrizione": "dopo Esc l'altezza del pannello resta 842 px",
+   "evidenze": [
+    "foto/006-desktop-stato-dopo-click-chiudi-fallito.png"
+   ]
+  },
+  {
+   "caratteristica": "contorno di fuoco da tastiera",
+   "ambito": "computer, primo schermo",
+   "stato": "presente",
+   "valore": {
+    "contorno": "auto 1px",
+    "colore": "#101010",
+    "offset_px": 1
+   },
+   "descrizione": "scuro su fondo nero, quasi invisibile; Tab arriva prima a collegamenti nascosti PREV e NEXT",
+   "evidenze": [
+    "valori/desktop-primo-schermo.json"
+   ]
+  },
+  {
+   "caratteristica": "lingue",
+   "ambito": "intero sito",
+   "stato": "assente",
+   "descrizione": "lang=en, nessun hreflang, nessun selettore visto nel menu né nel piè di pagina",
+   "evidenze": [
+    "foto/005-desktop-menu-aperto.png",
+    "foto/009-desktop-footer.png"
+   ]
+  },
+  {
+   "caratteristica": "dati per l'anteprima del link",
+   "ambito": "sorgente della home",
+   "stato": "presente",
+   "valore": {
+    "og_title": true,
+    "og_description": true,
+    "og_image": true,
+    "twitter_card": "summary_large_image",
+    "canonical": true,
+    "json_ld": false,
+    "hreflang": false,
+    "sitemap": true,
+    "llms_txt": false
+   },
+   "descrizione": "letto con curl il 13/12/2026; llms.txt risponde con la pagina Not Found",
+   "evidenze": [
+    "valori/sorgente-u12.txt"
+   ]
+  },
+  {
+   "caratteristica": "scorrimento in un contenitore interno",
+   "ambito": "pagina articolo, computer",
+   "stato": "presente",
+   "valore": {
+    "scrollHeight_documento_px": 900,
+    "scrollHeight_contenitore_px": 18297
+   },
+   "descrizione": "il documento non scorre, scorre un contenitore; la finestra non scorre con PageDown subito",
+   "evidenze": [
+    "foto/011-desktop-articolo-testo.png"
+   ]
+  },
+  {
+   "caratteristica": "uscita dal passaggio sulla card",
+   "ambito": "computer",
+   "stato": "non_osservato",
+   "motivo": "gesto registrato solo in entrata"
+  },
+  {
+   "caratteristica": "scorrimento della pagina senza JavaScript",
+   "ambito": "computer",
+   "stato": "non_osservato",
+   "motivo": "Chrome MCP non spegne JavaScript; letto solo il sorgente HTML"
+  }
+ ]
+}

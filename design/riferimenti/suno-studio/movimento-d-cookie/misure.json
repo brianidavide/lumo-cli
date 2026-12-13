@@ -1,0 +1,125 @@
+{
+ "video": "d-cookie-rifiuta.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 33,
+ "durata": 2953,
+ "frequenza": "variabile",
+ "zona": {
+  "x": 0,
+  "y": 770,
+  "l": 1440,
+  "a": 130
+ },
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 0,
+   "fine": 125,
+   "durata": 125,
+   "fotogrammi": 3,
+   "intervallo": 121,
+   "iniziato_prima": true,
+   "non_finito": false,
+   "quota_massima": 0.0029,
+   "quota_finale": 0.0029,
+   "transitorio": 0.0001,
+   "come": {
+    "salta": 0.919,
+    "sfuma": 0,
+    "altro": 0.081
+   },
+   "meta": 125,
+   "novanta": 125,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 121
+   },
+   "rettangolo": {
+    "x": 0.5958333333333333,
+    "y": 0,
+    "l": 0.03958333333333333,
+    "a": 0.06818181818181818
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 4,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 125,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "movimento-d-cookie/tratto-1.jpg"
+  },
+  {
+   "inizio": 401,
+   "fine": 2953,
+   "durata": 2552,
+   "fotogrammi": 29,
+   "intervallo": 100,
+   "iniziato_prima": false,
+   "non_finito": true,
+   "quota_massima": 0.7768,
+   "quota_finale": 0.7768,
+   "transitorio": 0.0536,
+   "come": {
+    "salta": 0.138,
+    "sfuma": 0.195,
+    "altro": 0.666
+   },
+   "meta": 933,
+   "novanta": 2549,
+   "passaggio": {
+    "mediana": 1983,
+    "novanta": 2083
+   },
+   "rettangolo": {
+    "x": 0.08541666666666667,
+    "y": 0,
+    "l": 0.8208333333333333,
+    "a": 1
+   },
+   "celle": [
+    {
+     "ms": 293,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 401,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1051,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1634,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2134,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2517,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2953,
+     "ruolo": "movimento"
+    }
+   ],
+   "striscia": "movimento-d-cookie/tratto-2.jpg"
+  }
+ ]
+}

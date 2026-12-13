@@ -1,0 +1,132 @@
+{
+ "video": "01-arrivo-desktop.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 113,
+ "durata": 4000,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 0,
+   "fine": 517,
+   "durata": 517,
+   "fotogrammi": 15,
+   "intervallo": 33,
+   "iniziato_prima": true,
+   "non_finito": false,
+   "quota_massima": 0.0274,
+   "quota_finale": 0.0274,
+   "transitorio": 0.014,
+   "come": {
+    "salta": 0.951,
+    "sfuma": 0.032,
+    "altro": 0.017
+   },
+   "meta": 167,
+   "novanta": 517,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.035416666666666666,
+    "y": 0.02666666666666667,
+    "l": 0.9458333333333333,
+    "a": 0.96
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 67,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 167,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 267,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 367,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 517,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "video/m01-arrivo/tratto-1.jpg"
+  },
+  {
+   "inizio": 783,
+   "fine": 4000,
+   "durata": 3217,
+   "fotogrammi": 98,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": true,
+   "quota_massima": 0.0317,
+   "quota_finale": 0.0265,
+   "transitorio": 0.0331,
+   "come": {
+    "salta": 0.803,
+    "sfuma": 0.146,
+    "altro": 0.051
+   },
+   "meta": 1608,
+   "novanta": 2885,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 1955
+   },
+   "rettangolo": {
+    "x": 0.0375,
+    "y": 0.006666666666666667,
+    "l": 0.9416666666666667,
+    "a": 0.9866666666666667
+   },
+   "celle": [
+    {
+     "ms": 517,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 783,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1449,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2120,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2755,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3408,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 4000,
+     "ruolo": "movimento"
+    }
+   ],
+   "striscia": "video/m01-arrivo/tratto-2.jpg"
+  }
+ ]
+}

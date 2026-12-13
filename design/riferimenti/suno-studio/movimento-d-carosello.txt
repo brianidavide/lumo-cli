@@ -1,0 +1,8 @@
+d-carosello-avanti.mp4: 1440×900, 144 fotogrammi in 6,19 s (un fotogramma quando lo schermo cambia); zona 100,260 1220×420
+Tratto 1: da 0,50 s a 0,97 s, 466 ms visibili (13 fotogrammi, uno ogni 34 ms)
+  quanto cambia: fino al 70% della zona, alla fine il 62%; nel rettangolo 121,278 1181×375
+  come cambia ciò che c'era: salta di colpo 1%, sfuma 7%, coperto o spostato da altro 92%; ogni punto passa da prima a dopo in 333 ms (mediana; nove decimi entro 433 ms)
+  cambia e torna com'era: il 19%
+  ritmo: metà del cambiamento entro 200 ms, nove decimi entro 366 ms
+  striscia: movimento-d-carosello/tratto-1.jpg (prima, 0,50 s, 0,58 s, 0,70 s, 0,80 s, 0,90 s, posato)
+Misure: movimento-d-carosello/misure.json

@@ -1,0 +1,76 @@
+{
+ "video": "d-01-clic-discover.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 239,
+ "durata": 9967,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 817,
+   "fine": 9967,
+   "durata": 9150,
+   "fotogrammi": 222,
+   "intervallo": 34,
+   "iniziato_prima": false,
+   "non_finito": true,
+   "quota_massima": 0.8642,
+   "quota_finale": 0.8635,
+   "transitorio": 0.0512,
+   "come": {
+    "salta": 0.76,
+    "sfuma": 0.166,
+    "altro": 0.074
+   },
+   "meta": 3532,
+   "novanta": 7916,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 7566
+   },
+   "rettangolo": {
+    "x": 0.025,
+    "y": 0.03,
+    "l": 0.95,
+    "a": 0.94
+   },
+   "celle": [
+    {
+     "ms": 750,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 817,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2767,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 4566,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 6133,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 7983,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 9967,
+     "ruolo": "movimento"
+    }
+   ],
+   "striscia": "mov/d-01-discover/tratto-1.jpg"
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "video": "04-pannello-chiusura-esc-desktop.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 526,
+ "durata": 29687,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 22521,
+   "fine": 23387,
+   "durata": 866,
+   "fotogrammi": 21,
+   "intervallo": 50,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.4973,
+   "quota_finale": 0.4607,
+   "transitorio": 0.0594,
+   "come": {
+    "salta": 0.936,
+    "sfuma": 0.042,
+    "altro": 0.022
+   },
+   "meta": 100,
+   "novanta": 317,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.052083333333333336,
+    "y": 0.04,
+    "l": 0.8958333333333334,
+    "a": 0.96
+   },
+   "celle": [
+    {
+     "ms": 22471,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 22521,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 22721,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 22888,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 23054,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 23221,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 23387,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/jesko-jets/video/m-04-pannello-chiusura/tratto-1.jpg"
+  }
+ ]
+}

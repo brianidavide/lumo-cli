@@ -1,0 +1,76 @@
+{
+ "video": "04-menu-chiusura-esc-desktop.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 18,
+ "durata": 9700,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 8148,
+   "fine": 8448,
+   "durata": 300,
+   "fotogrammi": 8,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.6884,
+   "quota_finale": 0.6884,
+   "transitorio": 0.0096,
+   "come": {
+    "salta": 0.841,
+    "sfuma": 0.111,
+    "altro": 0.048
+   },
+   "meta": 100,
+   "novanta": 233,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 67
+   },
+   "rettangolo": {
+    "x": 0.008333333333333333,
+    "y": 0.006666666666666667,
+    "l": 0.9833333333333333,
+    "a": 0.8266666666666667
+   },
+   "celle": [
+    {
+     "ms": 7996,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 8148,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 8215,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 8281,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 8314,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 8414,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 8448,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/wildlife-society/video/m-04-chiusura/tratto-1.jpg"
+  }
+ ]
+}

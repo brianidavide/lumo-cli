@@ -1,0 +1,11 @@
+{"riferimenti":[{"id":"bruno-simon","url":"https://bruno-simon.com/","categoria":"6 Technical Achievement","anno":2026,"premio":"Webby Winner e People's Voice",
+"osservazioni":[
+{"caratteristica":"primo schermo","ambito":"computer 1440x900","stato":"non_osservato","motivo":"nessun contesto WebGL né WebGPU in questo Chrome: canvas vuoto","evidenze":["foto/d-01-arrivo.png","foto/d-02-dopo6s.png"]},
+{"caratteristica":"primo schermo","ambito":"telefono 390x844","stato":"non_osservato","motivo":"idem","evidenze":["foto/t-01-arrivo-senza-webgl.png"]},
+{"caratteristica":"pagina senza WebGL","ambito":"computer e telefono","stato":"presente","valore":{"contenuto_visibile":"nessuno","messaggio_di_errore":"nessuno","testo_nel_dom":"nascosto"},"descrizione":"senza WebGL né WebGPU la pagina resta con un fondo sfumato scuro vuoto, senza alternativa","evidenze":["foto/d-02-dopo6s.png","fonte/body-ridotto.html"]},
+{"caratteristica":"carattere dei titoli dichiarato","ambito":"CSS interfaccia HTML","stato":"presente","valore":{"famiglia":"Amatic SC","peso":700},"descrizione":"letto dal CSS e dalla foto di condivisione, non misurato nella pagina resa","evidenze":["fonte/index.css","foto/fonte-indiretta/share-image.png"]},
+{"caratteristica":"carattere del testo dichiarato","ambito":"CSS interfaccia HTML","stato":"presente","valore":{"famiglia":"Nunito","pesi":[400,700,900]},"evidenze":["fonte/index.css"]},
+{"caratteristica":"curve con superamento nelle transizioni dell'interfaccia","ambito":"CSS interfaccia HTML","stato":"presente","valore":{"curve":["cubic-bezier(0.4, 1.6, 0.65, 1)","cubic-bezier(0.42, 0, 0.47, -0.55)","cubic-bezier(0.49, 2.2, 0.53, 0.75)","cubic-bezier(0.65, -1, 0.45, 1)"],"durate_s":[0.6,0.45,0.3]},"non_misurati":["durata visibile","bersagli effettivi"],"descrizione":"lettura del CSS: 0,6 s con la prima curva, 0,45 s con la seconda, 0,3 s con la quarta; per la terza curva nessuna durata abbinata nel testo letto","evidenze":["fonte/index.css"]},
+{"caratteristica":"lingue","ambito":"sorgente","stato":"presente","valore":{"lang":"en","hreflang":"nessuno"},"evidenze":["ricerca/vincitori-B.md"]},
+{"caratteristica":"immagine di condivisione","ambito":"sorgente","stato":"presente","valore":{"larghezza":1200,"altezza":630,"formato":"png"},"evidenze":["foto/fonte-indiretta/share-image.png"]}
+]}]}

@@ -1,0 +1,108 @@
+uid=8_0 RootWebArea "FAQ | Everything About Your FOLLOW.ART Card" url="https://follow.art/faq"
+  uid=8_1 main
+    uid=8_2 link "FOLLOW. ART" url="https://follow.art/"
+    uid=8_4 "Your creative practice, centralized"
+    uid=8_5 link "About" url="https://follow.art/about"
+    uid=8_7 link "Our Product" url="https://follow.art/our-product"
+    uid=8_9 link "Community Board" url="https://follow.art/community-board"
+    uid=8_11 link "Pricing" url="https://follow.art/pricing"
+    uid=8_13 link "FAQ" url="https://follow.art/faq"
+    uid=8_15 link "Login" url="https://follow.art/signin"
+    uid=8_17 link "Join" url="https://follow.art/signup"
+    uid=8_19 heading "FAQ" level="1"
+    uid=8_20 "Need to talk through something specific? Reach out anytime at "
+    uid=8_21 link "help@follow.art" url="mailto:help@follow.art"
+    uid=8_23 heading "About FOLLOW.ART" level="2"
+    uid=8_24 button "What is FOLLOW.ART?" expandable
+    uid=8_25 button "How is the FOLLOW.ART Card different from a website or social media?" expandable
+    uid=8_26 button "Is FOLLOW.ART a marketplace?" expandable
+    uid=8_27 button "Does FOLLOW.ART use algorithms to rank members?" expandable
+    uid=8_28 heading "Getting started" level="2"
+    uid=8_29 button "How do I get started on FOLLOW.ART?" expandable
+    uid=8_30 button "Who can join FOLLOW.ART?" expandable
+    uid=8_31 button "Which role should I choose?" expandable
+    uid=8_32 button "Do I need to be 18 to join FOLLOW.ART?" expandable
+    uid=8_33 button "How do I set up my FOLLOW.ART Card?" expandable
+    uid=8_34 heading "The FOLLOW.ART Card" level="2"
+    uid=8_35 button "What is the FOLLOW.ART Card?" expandable
+    uid=8_36 button "Why should I use a FOLLOW.ART Card?" expandable
+    uid=8_37 button "What should I put in my Card?" expandable
+    uid=8_38 button "Is the FOLLOW.ART Card free?" expandable
+    uid=8_39 button "Where can people find my Card?" expandable
+    uid=8_40 button "Can I sell art through my FOLLOW.ART Card?" expandable
+    uid=8_41 heading "Using your Card" level="2"
+    uid=8_42 button "How do I share my FOLLOW.ART Card?" expandable
+    uid=8_43 button "What is the Wallet pass?" expandable
+    uid=8_44 button "What does a visitor see when they scan my QR code?" expandable
+    uid=8_45 button "Where should I put the QR code?" expandable
+    uid=8_46 button "How do I use my Card to get support?" expandable
+    uid=8_47 button "What should I do before an event?" expandable
+    uid=8_48 button "What should I do after an event?" expandable
+    uid=8_49 button "I organize projects. How should I use my Card?" expandable
+    uid=8_50 button "How often should I update my Card?" expandable
+    uid=8_51 heading "Connectory" level="2"
+    uid=8_52 button "What is the Connectory?" expandable
+    uid=8_53 button "How do I appear in the Connectory?" expandable
+    uid=8_54 button "How does the Connectory help me?" expandable
+    uid=8_55 button "How do I reach out to other members?" expandable
+    uid=8_56 button "How do curators and organisers use the Connectory?" expandable
+    uid=8_57 heading "Support My Practice" level="2"
+    uid=8_58 button "What is Support My Practice?" expandable
+    uid=8_59 button "How does Support My Practice work?" expandable
+    uid=8_60 button "Does FOLLOW.ART take a commission on contributions?" expandable
+    uid=8_61 button "What are Stripe’s fees?" expandable
+    uid=8_62 button "Who is Support My Practice for?" expandable
+    uid=8_63 button "What can I do with a supporter’s email address?" expandable
+    uid=8_64 button "How do I get the most out of Support My Practice?" expandable
+    uid=8_65 heading "Referral program and Gift Card" level="2"
+    uid=8_66 button "Does FOLLOW.ART have a referral program?" expandable
+    uid=8_67 button "What is a FOLLOW.ART Gift Card?" expandable
+    uid=8_68 button "Why give one?" expandable
+    uid=8_69 button "Who can give one, and where do I buy it?" expandable
+    uid=8_70 heading "Collaborations and partnerships" level="2"
+    uid=8_71 button "Can I invite FOLLOW.ART to speak, run a workshop or join an event?" expandable
+    uid=8_72 button "Can a workplace host a cultural event with FOLLOW.ART?" expandable
+    uid=8_73 button "Can my organisation host an event or sponsor a programme?" expandable
+    uid=8_74 button "Can we suggest another kind of collaboration?" expandable
+    uid=8_75 heading "Community standards, guidance and beta features" level="2"
+    uid=8_76 button "What are the community standards?" expandable
+    uid=8_77 button "Does FOLLOW.ART offer guidance?" expandable
+    uid=8_78 button "How do I stay updated?" expandable
+    uid=8_79 button "What are beta features?" expandable
+    uid=8_80 heading "Account, content and rights" level="2"
+    uid=8_81 button "Can I change my username later?" expandable
+    uid=8_82 button "What happens if my account is inactive?" expandable
+    uid=8_83 button "What if someone uses a name similar to mine?" expandable
+    uid=8_84 button "Who owns the content I upload?" expandable
+    uid=8_85 button "Can FOLLOW.ART feature my work?" expandable
+    uid=8_86 button "How do I protect my work?" expandable
+    uid=8_87 heading "Subscriptions and pricing" level="2"
+    uid=8_88 button "Where can I find pricing?" expandable
+    uid=8_89 button "How much does PRO cost?" expandable
+    uid=8_90 button "What does PRO include?" expandable
+    uid=8_91 button "Can I cancel anytime?" expandable
+    uid=8_92 button "Do you offer discounts or promo codes?" expandable
+    uid=8_93 heading "Trust, security and company information" level="2"
+    uid=8_94 button "How does FOLLOW.ART handle my data?" expandable
+    uid=8_95 button "What laws govern FOLLOW.ART?" expandable
+    uid=8_96 button "How will I know about changes to the Terms?" expandable
+    uid=8_97 button "Where is FOLLOW.ART based?" expandable
+    uid=8_98 button "Who is behind FOLLOW.ART?" expandable
+    uid=8_99 button "Still have questions?" expandable
+    uid=8_100 link "Brand Kit" url="https://drive.google.com/file/d/1TRkafTTsg9FOyLTzmTkNSRsd5lD0kx3X/view?usp=sharing"
+    uid=8_102 link "Give a Gift Card" url="https://follow.art/gift-card"
+    uid=8_104 link "Terms & Conditions" url="https://follow.art/terms-and-conditions"
+    uid=8_106 link "Privacy Policy" url="https://follow.art/privacy-policy"
+    uid=8_108 link "Cookie Policy" url="https://follow.art/cookies-policy"
+    uid=8_110 "2026 © FOLLOW. ART"
+    uid=8_111 link "help@follow.art" url="mailto:help@follow.art"
+    uid=8_113 link "Follow us on Instagram" url="https://www.instagram.com/followart.world?igsh=aDVyb205bGVleDZr"
+    uid=8_114 link "Follow us on Linkedin" url="https://lv.linkedin.com/company/followart-world"
+    uid=8_115 link "Follow us on Youtube" url="https://www.youtube.com/@FOLLOWART"
+    uid=8_116 link "Follow us on Substack" url="https://followart.substack.com/"
+    uid=8_117 link "Follow us on Facebook" url="https://www.facebook.com/followart.world/"
+    uid=8_118 link "Digital product development by Vide Infra" description="Award-winning digital product design agency" url="https://videinfra.com/"
+  uid=8_120 "This website uses"
+  uid=8_121 link "cookies" url="https://follow.art/cookies-policy"
+  uid=8_123 button "Deny"
+  uid=8_124 button "Accept"
