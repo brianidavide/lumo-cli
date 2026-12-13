@@ -8,7 +8,7 @@
   --colore-bordo: #2e2d2d;            /* base: tailscale, pentagram-archive */
   --colore-testo: #f5f0eb;            /* base: testo di suno-studio (0.88), jesko-jets, ottografie */
   --colore-testo-secondario: #a3a3a3; /* base: suno-studio, follow-art */
-  --colore-testo-debole: #8a8785;     /* scelta: variante più chiara di #706e6d (base: tailscale, pentagram) per stare sopra 4.5:1 sul fondo; per chi legge le note piccole */
+  --colore-testo-debole: #8d8a88;     /* scelta: variante più chiara di #706e6d (base: tailscale, pentagram) per stare sopra 4.5:1 anche sulla superficie (4,63:1; 5,2:1 sul fondo); decisione del 13/12/2026, §8.5: l'accessibilità prima della fedeltà di un gradino */
 
   /* ---- Colori: il prodotto e l'accento (visione del proprietario) ---- */
   --colore-accento: #8b5cf6;          /* visione: il viola del terminale di lumo-cli (PURPLE in screen.ts) */
@@ -18,7 +18,7 @@
   /* ---- Colori: il terminale com'è (schermata reale di una sessione, campionata) ---- */
   --colore-terminale: #0e0e11;        /* scelta: il fondo della schermata reale di lumo-cli; il prodotto si mostra con il suo aspetto */
   --colore-terminale-testo: #e4e4e7;  /* scelta: il testo della schermata reale */
-  --colore-terminale-debole: #79797c; /* scelta: il testo attenuato (dim) della schermata reale */
+  --colore-terminale-debole: #7a7a7d; /* scelta: il testo attenuato (dim) della schermata reale, un gradino più chiaro per stare a 4,5:1 sul fondo del terminale; decisione del 13/12/2026, §8.5 */
   --colore-terminale-riga: #343437;   /* scelta: le righe orizzontali (rule) della schermata reale */
   --colore-strumento: #22d3ee;        /* scelta: il ciano delle chiamate agli strumenti (text.ts, cyan) nella schermata reale */
   --colore-aggiunta: #4ade80;         /* scelta: il verde delle righe aggiunte del diff (main.ts printChange) nella schermata reale */

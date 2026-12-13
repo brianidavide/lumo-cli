@@ -52,24 +52,6 @@
   "perche": "il comando va a capo fra le parole invece di tagliarsi a 1024 (giudizio, problema 2)"
  },
  {
-  "chi": "Unofficial terminal agent",
-  "che": [
-   "SPOSTATO",
-   "MISURA",
-   "CARATTERE"
-  ],
-  "perche": "al telefono il titolo passa a 32 px perché la domanda stia nel primo schermo (decisione 7)"
- },
- {
-  "chi": "lumo-cli is an independent",
-  "che": [
-   "SPOSTATO",
-   "MISURA",
-   "CARATTERE"
-  ],
-  "perche": "al telefono l'attacco a 16 px, stessa ragione (decisione 7)"
- },
- {
   "chi": "Install for Linux",
   "che": "MANCA",
   "perche": "al telefono il comando principale scende sotto la sessione, appena sotto il primo schermo (decisione 7: prima la domanda)"
@@ -124,20 +106,6 @@
   "perche": "la riga del file, segue il file"
  },
  {
-  "chi": "Allow",
-  "che": [
-   "IN PIÙ"
-  ],
-  "perche": "al telefono la domanda di permesso entra nel primo schermo (decisione 7)"
- },
- {
-  "chi": "Installation",
-  "che": [
-   "IN PIÙ"
-  ],
-  "perche": "riga del diff che entra nel primo schermo al telefono (decisione 7)"
- },
- {
   "chi": "button",
   "che": [
    "IN PIÙ"
@@ -166,13 +134,6 @@
   "perche": "al telefono il titolo a 32 px (decisione 7)"
  },
  {
-  "chi": "|",
-  "che": [
-   "CARATTERE"
-  ],
-  "perche": "al telefono il titolo a 32 px (decisione 7)"
- },
- {
   "chi": "↓",
   "che": [
    "MANCA"
@@ -187,23 +148,163 @@
   "perche": "il comando npm scende sotto la sessione al telefono (decisione 7)"
  },
  {
-  "chi": "Enter to apply",
-  "che": "SPOSTATO",
-  "perche": "a 1024 la sessione tiene due righe in più (--righe-schermo-medio, giudizio problema 1) e la nota che la segue scende di 48 px con lei (dichiarata ora per nome: l'incarico 09 la lasciava senza)"
+  "chi": "span «v0.4.0»",
+  "che": "MANCA",
+  "perche": "il sito racconta la release v0.12.0: la versione nel marchio e nel banner è v0.12.0 (incarico 13)"
  },
  {
-  "chi": "code «y»",
-  "che": "SPOSTATO",
-  "perche": "a 1024 la sessione tiene due righe in più (--righe-schermo-medio, giudizio problema 1) e la nota che la segue scende di 48 px con lei (dichiarata ora per nome: l'incarico 09 la lasciava senza)"
+  "chi": "h1 «Unofficial terminal agent",
+  "che": "MANCA",
+  "perche": "titolo nuovo, testi di Codex per v0.12.0 (incarico 12): «lumo-cli, an unofficial terminal agent for Proton Lumo» (hero.title, senza «|»: richieste-testi.md)"
  },
  {
-  "chi": "code «n»",
-  "che": "SPOSTATO",
-  "perche": "a 1024 la sessione tiene due righe in più (--righe-schermo-medio, giudizio problema 1) e la nota che la segue scende di 48 px con lei (dichiarata ora per nome: l'incarico 09 la lasciava senza)"
+  "chi": "h1 «, an unofficial",
+  "che": "IN PIÙ",
+  "perche": "titolo nuovo, testi di Codex per v0.12.0 (incarico 12) (hero.title); «lumo-cli» resta in violetto nel suo span"
  },
  {
-  "chi": "code «/mode»",
+  "chi": "span «|»",
+  "che": "MANCA",
+  "perche": "il titolo nuovo non ha la barra «|»: era la forma del <title>, Codex ha dato una forma per l'h1 (richieste-testi.md, hero.title)"
+ },
+ {
+  "chi": "span «lumo-cli» #2",
+  "che": [
+   "SPOSTATO",
+   "MISURA"
+  ],
+  "perche": "è il nome «lumo-cli» nel titolo: il titolo nuovo va a capo in un altro punto (hero.title, testi di Codex per v0.12.0 (incarico 12))"
+ },
+ {
+  "chi": "p «lumo-cli is an independent project",
+  "che": "MANCA",
+  "perche": "attacco nuovo, testi di Codex per v0.12.0 (incarico 12) (hero.lead)"
+ },
+ {
+  "chi": "p «is independent and unaffiliated",
+  "che": "IN PIÙ",
+  "perche": "attacco nuovo, testi di Codex per v0.12.0 (incarico 12) (hero.lead): una riga in più (28,5 px) a 1440 e 1024"
+ },
+ {
+  "chi": "span «lumo-cli» #3",
+  "che": [
+   "SPOSTATO",
+   "MISURA",
+   "COLORE"
+  ],
+  "perche": "è la parola «lumo-cli» dell'attacco nuovo (hero.lead), tenuta unita da .intero (incarico 11); il conteggio per nome le dà il posto del «lumo-cli» del banner, che non cambia"
+ },
+ {
+  "chi": "p «Enter to apply the edit",
+  "che": "MANCA",
+  "perche": "la nota sotto la sessione è quella nuova di Codex (demo.hint), testi di Codex per v0.12.0 (incarico 12)"
+ },
+ {
+  "chi": "p «Try y to apply",
+  "che": "IN PIÙ",
+  "perche": "nota sotto la sessione nuova, testi di Codex per v0.12.0 (incarico 12) (demo.hint)"
+ },
+ {
+  "chi": "a «Install for Linux",
   "che": "SPOSTATO",
-  "perche": "a 1024 la sessione tiene due righe in più (--righe-schermo-medio, giudizio problema 1) e la nota che la segue scende di 48 px con lei (dichiarata ora per nome: l'incarico 09 la lasciava senza)"
+  "perche": "l'attacco nuovo è di una riga più lungo: il pulsante scende di 28,5 px (hero.lead)"
+ },
+ {
+  "chi": "span «↓»",
+  "che": "SPOSTATO",
+  "perche": "segue il pulsante di installazione (+28,5 px, hero.lead)"
+ },
+ {
+  "chi": "div.riga-comando",
+  "che": "SPOSTATO",
+  "perche": "segue l'attacco più lungo di una riga (+28,5 px, hero.lead)"
+ },
+ {
+  "chi": "button.copia",
+  "che": "SPOSTATO",
+  "perche": "segue il comando (+28,5 px, hero.lead)"
+ },
+ {
+  "chi": "svg.copia__icona",
+  "che": "SPOSTATO",
+  "perche": "segue il tasto di copia (+28,5 px, hero.lead)"
+ },
+ {
+  "chi": "h2 «Install»",
+  "che": "IN PIÙ",
+  "perche": "con l'attacco di una riga più lungo il titolo del primo tratto entra di pochi pixel in fondo allo schermo a 1440×900 (+28,5 px, hero.lead); il tratto è già dichiarato"
+ },
+ {
+  "chi": "h2 «An example",
+  "che": "COLORE",
+  "perche": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+ },
+ {
+  "chi": "span «·»",
+  "che": "COLORE",
+  "perche": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+ },
+ {
+  "chi": "span «~/project»",
+  "che": "COLORE",
+  "perche": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+ },
+ {
+  "chi": "span «/help commands",
+  "che": "COLORE",
+  "perche": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+ },
+ {
+  "chi": "span «│»",
+  "che": "COLORE",
+  "perche": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+ },
+ {
+  "chi": "span «mode»",
+  "che": "COLORE",
+  "perche": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+ },
+ {
+  "chi": "span «(⇧⇥)»",
+  "che": "COLORE",
+  "perche": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+ },
+ {
+  "chi": "span «▱▱▱▱",
+  "che": "COLORE",
+  "perche": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+ },
+ {
+  "chi": "span «Page language»",
+  "che": "COLORE",
+  "perche": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-testo-debole #8a8785 → #8d8a88 (4,5:1 sulla superficie)"
+ },
+ {
+  "chi": "span «README.md»",
+  "che": "COLORE",
+  "perche": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-testo-debole #8a8785 → #8d8a88 (4,5:1 sulla superficie)"
+ },
+ {
+  "chi": "p «1 # Setup»",
+  "che": "COLORE",
+  "perche": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+ },
+ {
+  "chi": "p «Allow",
+  "che": [
+   "MISURA",
+   "IN PIÙ"
+  ],
+  "perche": "la domanda di permesso è quella del programma 0.12.0, con «[s]ave as a rule» (example.edit, testi di Codex per v0.12.0 (incarico 12)): è più lunga e va a capo in un altro punto; al telefono, con il titolo nuovo di tre righe (hero.title), la sessione sta più in alto e la domanda e il diff entrano nel primo schermo"
+ },
+ {
+  "chi": "p «+# Installation»",
+  "che": "IN PIÙ",
+  "perche": "al telefono la sessione sta più in alto (titolo nuovo di tre righe, hero.title): una riga del diff in più dentro il primo schermo a scena finita"
+ },
+ {
+  "chi": "span «_»",
+  "che": "SPOSTATO",
+  "perche": "il cursore segue la fine della domanda, più lunga («[s]ave as a rule»: example.edit)"
  }
 ]

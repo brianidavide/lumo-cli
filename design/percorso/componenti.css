@@ -80,7 +80,7 @@ a { color: inherit; }
   margin: 0;
   font-size: var(--testo-titolo); line-height: var(--interlinea-titolo);
   letter-spacing: var(--spaziatura-titolo); font-weight: var(--peso-titolo);
-  hyphens: auto; overflow-wrap: break-word; text-wrap: balance;
+  overflow-wrap: break-word; text-wrap: balance; /* niente sillabazione automatica nei titoli (decisione 7 del 13/12/2026, §8): a 820 px spezzava «termi-nal» */
 }
 .titolo__nome { color: var(--colore-accento-chiaro); }
 .titolo__sep { color: var(--colore-testo-debole); font-weight: var(--peso-normale); }
@@ -324,14 +324,20 @@ a { color: inherit; }
   .js .testata__sezioni li + li { border-top: var(--linea) solid var(--colore-bordo); }
 }
 
-/* ---------- la riga dei tasti al telefono: y, n, a, f e ⇧⇥ grandi per il dito ---------- */
+/* ---------- la riga dei tasti al telefono: y, n, a, f, s e ⇧⇥ grandi per il dito ---------- */
 .tasti { display: none; }
 @media (max-width: 39.99rem) {
   .js .tasti {
-    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--spazio-2);
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--spazio-1);
     padding: var(--spazio-2) var(--spazio-3);
     border-top: var(--linea) solid var(--colore-terminale-riga);
   }
+}
+@media (max-width: 21.99rem) {
+  .js .tasti { padding-inline: var(--spazio-2); } /* a 344 px (Fold chiuso) sei tasti da 44 px ci stanno in una riga con 4 px di margine in meno per lato */
+}
+@media (max-width: 21.24rem) {
+  .js .tasti { grid-template-columns: repeat(3, minmax(0, 1fr)); } /* sotto i 340 px non ci stanno: due righe da tre */
 }
 .tasti__tasto {
   min-height: var(--tasto-dito);
@@ -398,14 +404,20 @@ html:not(.js) .schede__pannelli { display: block; }
 /* ---------- segnaposto di testo che manca (richieste-testi.md) ---------- */
 .segnaposto { font-family: var(--font-terminale); font-size: var(--testo-minimo); color: var(--colore-domanda); border: var(--linea) dashed var(--colore-domanda); border-radius: var(--raggio-tasto); padding: var(--spazio-2) var(--spazio-3); }
 
-/* ---------- primo schermo al telefono: la sessione sale sopra i comandi, la domanda sta nel primo schermo (decisione 7) ---------- */
-@media (max-width: 39.99rem) {
-  .eroe { gap: var(--spazio-4); padding-top: var(--spazio-2); padding-bottom: var(--spazio-7); }
+/* ---------- primo schermo sotto i 64rem: la sessione sale sopra i comandi, la domanda sta nel primo schermo (decisione 7 di prima, §8.1 di adesso) ---------- */
+@media (max-width: 63.99rem) {
+  .eroe { gap: var(--spazio-4); }
   .eroe__testo { display: contents; }
-  .titolo { order: 1; font-size: var(--testo-titolo-telefono); }
-  .guida { order: 2; margin-top: 0; font-size: var(--testo-corpo); }
+  .titolo { order: 1; }
+  .guida { order: 2; margin-top: 0; }
   .sessione { order: 3; }
   .azioni { order: 4; margin-top: 0; display: flex; }
+}
+@media (max-width: 39.99rem) {
+  .eroe { padding-top: var(--spazio-2); padding-bottom: var(--spazio-7); }
+  .titolo { font-size: var(--testo-titolo-telefono); }
+  .guida { font-size: var(--testo-corpo); }
+  .sessione .file { margin-top: var(--spazio-3); } /* 4 px in meno: a 390×844 il file sta nel primo schermo (decisione 1 del 13/12/2026, §8) */
 }
 
 
@@ -437,6 +449,7 @@ html:not(.js) .lingua__nota { flex: 1 0 100%; width: auto; min-width: 0; border-
 
 /* ---------- parole che non vanno a capo nel mezzo (una data, una sigla con il trattino) ---------- */
 .intero { display: inline-block; max-width: 100%; } /* si tiene unito finché ci sta, e va a capo dentro di sé solo se la riga è più stretta di lui (testo al 200%) */
+a .intero { display: inline; white-space: nowrap; } /* dentro un collegamento la parola resta in linea (il sottolineato non passa dentro un inline-block e si interrompeva) e non va a capo nel mezzo */
 
 /* ---------- riduci movimento (completamento): ciò che si spostava, ruotava o cresceva cambia di colpo; i colori e le informazioni restano ---------- */
 @media (prefers-reduced-motion: reduce) {

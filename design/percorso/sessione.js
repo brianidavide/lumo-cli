@@ -1,4 +1,4 @@
-// La sessione del primo schermo: una ricostruzione fedele all'uscita di lumo-cli 0.4.0 (screen.ts, text.ts, main.ts,
+// La sessione del primo schermo: una ricostruzione fedele all'uscita di lumo-cli 0.12.0 (screen.ts, text.ts, main.ts,
 // agent.ts), dichiarata come esempio dal suo titolo. Nessuna risposta di Lumo è inventata: si mostrano solo le righe che
 // il programma stampa da sé (strumenti, diff, domanda, esito). Senza script resta la scena ferma scritta nell'HTML.
 (() => {
@@ -16,6 +16,8 @@
     lingua.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lingua.dataset.aperto === 'true') { apri(false); pulsante.focus(); } });
     document.addEventListener('click', (e) => { if (!lingua.contains(e.target)) apri(false); });
     lingua.addEventListener('focusout', (e) => { if (!lingua.contains(e.relatedTarget)) apri(false); });
+    // il cambio di lingua tiene la destinazione: la sezione che si sta leggendo ha lo stesso indirizzo (#permissionstitle…) in ogni lingua
+    lingua.querySelectorAll('a[href]:not([aria-current])').forEach((a) => a.addEventListener('click', () => { if (location.hash) a.hash = location.hash; }));
   }
 
   const s = document.querySelector('[data-sessione]');
@@ -59,7 +61,14 @@
   let giro = 0;
   let attesa = null; // la domanda aperta
 
-  const PROMPT = 'Change the README.md heading from “Setup” to “Installation”.';
+  // La scena sta scritta nell'HTML, dai blocchi di testo della pagina (example.edit): la richiesta, le righe del programma e la domanda
+  // si leggono da lì, così in ogni lingua la scena e il testo sono lo stesso testo. Le etichette della modalità vengono da demo.mode.
+  const SCENA = [...righe.children].map((p) => ({ classe: [...p.classList].filter((c) => c.startsWith('t-')).join(' '), testo: p.textContent, html: p.innerHTML }));
+  const PROMPT = righe.querySelector('[data-prompt]').textContent;
+  const NOME = (SCENA[3].testo.match(/^●\s*(.+)$/) || [])[1] || 'edit README.md'; // «edit README.md»
+  const FILE = NOME.split(/\s+/).slice(1).join(' ');
+  const ETICHETTE = JSON.parse(s.dataset.etichetteModo || '{}');
+  const etichetta = (m) => ETICHETTE[m] || `mode ${m}`;
   const FRAMES = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏']; // screen.ts, Spinner
 
   // La scena non va avanti in una scheda in secondo piano (i timer rallentano a uno al secondo e la scena arriverebbe a metà
@@ -118,11 +127,10 @@
   }
 
   function domanda(n) {
-    const p = riga('', '<span class="t-domanda">?</span> Allow <span class="t-forte">edit README.md</span> ? '
-      + '[<button class="tasto" type="button" data-r="y">y</button>]es / [<button class="tasto" type="button" data-r="n">n</button>]o / '
-      + '[<button class="tasto" type="button" data-r="a">a</button>]lways for edit / [<button class="tasto" type="button" data-r="f">f</button>] always for this file: '
-      + '<span data-eco></span><span class="cursore" aria-hidden="true">_</span>');
-    voce.textContent = 'Allow edit README.md ? y, n, a, f';
+    // la riga scritta nell'HTML, con ogni [lettera] fatta pulsante: il testo del programma resta intero
+    const html = SCENA[7].html.replace(/<span class="cursore"[^>]*>_<\/span>\s*$/, '').replace(/\[([ynafs])\]/g, '[<button class="tasto" type="button" data-r="$1">$1</button>]');
+    const p = riga('', `${html}<span data-eco></span><span class="cursore" aria-hidden="true">_</span>`);
+    voce.textContent = `Allow ${NOME} ? ${[...p.querySelectorAll('.tasto')].map((b) => b.dataset.r).join(', ')}`;
     attesa = (r) => rispondi(n, p, r);
     veloce = false; rigaDomanda = p; sincronizza();
     accendiTasti(true);
@@ -138,7 +146,11 @@
     p.querySelectorAll('.tasto').forEach((b) => { b.disabled = true; if (b.dataset.r === r) b.setAttribute('aria-pressed', 'true'); });
     accendiTasti(false); tasti.forEach((b) => { if (b.dataset.r === r) b.setAttribute('aria-pressed', 'true'); });
     if (r === 'n') { riga('t-rimozione', '  The user denied this action.'); voce.textContent = 'The user denied this action.'; } // agent.ts
-    else { riga('t-debole', '  Edited README.md (1 replacement)'); cambiaFile(true); voce.textContent = 'Edited README.md (1 replacement)'; } // files.ts
+    else {
+      // main.ts: «s» salva la regola e dice dove (riga attenuata), poi l'azione si esegue come con «y»
+      if (r === 's') riga('t-debole', `saved "Edit(${FILE})" in ~/project/.lumo/settings.local.json`);
+      riga('t-debole', `  Edited ${FILE} (1 replacement)`); cambiaFile(true); voce.textContent = `Edited ${FILE} (1 replacement)`; // files.ts
+    }
     await dormi(tempi.riga);
     if (n === giro) { nuovoPrompt(); if (daTasto) ripeti.focus({ preventScroll: true }); } // il fuoco non cade nel vuoto (giudizio, problema 10)
   }
@@ -159,20 +171,21 @@
     }
     if (!(await scrivi(n))) return;
     if (!(await pensa(n, 'thinking', tempi.pensiero))) return;
-    if (!(await stampa(n, [['t-strumento', '● read README.md'], ['t-debole', '  1\t# Setup']]))) return;
+    const voci = (...i) => i.map((k) => [SCENA[k].classe, SCENA[k].testo]);
+    if (!(await stampa(n, voci(1, 2)))) return;
     if (!(await pensa(n, 'thinking', tempi.pensiero * 0.7))) return;
-    if (!(await stampa(n, [['t-strumento', '● edit README.md']]))) return;
+    if (!(await stampa(n, voci(3)))) return;
     if (modoOra === 'ask') {
       // main.ts printChange e approvalQuestion: il diff, poi la domanda
-      if (!(await stampa(n, [['t-strumento', '  @@ -1,1 +1,1 @@'], ['t-rimozione', '  -# Setup'], ['t-aggiunta', '  +# Installation']]))) return;
+      if (!(await stampa(n, voci(4, 5, 6)))) return;
       domanda(n);
     } else if (modoOra === 'plan') {
       riga('t-rimozione', '  Plan mode: this action is not allowed. Propose it in your plan instead.'); // agent.ts decide()
       voce.textContent = 'Plan mode: this action is not allowed.';
       await dormi(tempi.riga); if (n === giro) nuovoPrompt();
     } else {
-      riga('t-debole', '  Edited README.md (1 replacement)'); cambiaFile(true); // auto-edit e yolo: nessuna domanda per una modifica ordinaria
-      voce.textContent = 'Edited README.md (1 replacement)';
+      riga('t-debole', `  Edited ${FILE} (1 replacement)`); cambiaFile(true); // auto-edit e yolo: nessuna domanda per una modifica ordinaria
+      voce.textContent = `Edited ${FILE} (1 replacement)`;
       await dormi(tempi.riga); if (n === giro) nuovoPrompt();
     }
   }
@@ -180,8 +193,8 @@
   modo.addEventListener('click', () => {
     modoOra = MODI[(MODI.indexOf(modoOra) + 1) % MODI.length];
     modo.querySelector('.modo__nome').textContent = modoOra;
-    modo.setAttribute('aria-label', `mode ${modoOra}, press to switch`);
-    if (tastoModo) tastoModo.setAttribute('aria-label', `mode ${modoOra}, press to switch`);
+    modo.setAttribute('aria-label', `mode ${modoOra} (⇧⇥): ${etichetta(modoOra)}`); // il nome contiene il testo che si vede («mode ask (⇧⇥)»), poi dice che cosa fa il comando (demo.mode)
+    if (tastoModo) tastoModo.setAttribute('aria-label', etichetta(modoOra));
     s.querySelectorAll('[data-modo-banner]').forEach((e) => { e.textContent = modoOra; });
     modo.dataset.cambiato = 'false'; void modo.offsetWidth; modo.dataset.cambiato = 'true';
     gioca();
@@ -196,7 +209,7 @@
     if (!attesa || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
     const k = e.key.toLowerCase();
-    if (['y', 'n', 'a', 'f'].includes(k)) { e.preventDefault(); attesa(k); }
+    if (['y', 'n', 'a', 'f', 's'].includes(k)) { e.preventDefault(); attesa(k); }
   });
 
   // per il catalogo: gli stessi movimenti, ripetibili

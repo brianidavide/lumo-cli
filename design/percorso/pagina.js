@@ -1,5 +1,5 @@
 // La pagina sotto il primo schermo (incarico 09). Ogni scena parte quando entra in vista e si può rifare.
-// Le righe del terminale sono quelle che lumo-cli 0.4.0 stampa (main.ts, agent.ts, guard.ts, files.ts): esempi dichiarati.
+// Le righe del terminale sono quelle che lumo-cli 0.12.0 stampa (main.ts, agent.ts, guard.ts, files.ts): esempi dichiarati.
 // Senza script: tutto il contenuto è nell'HTML, fermo e leggibile.
 (() => {
   const css = getComputedStyle(document.documentElement);
@@ -71,6 +71,8 @@
     const verso = (n) => { if (n > meta) { meta = n; avanza(); } };
     const passi = [...document.querySelectorAll('[data-passo-avvio]')];
     if (matchMedia('(min-width: 64rem)').matches && 'IntersectionObserver' in window) {
+      // la prima riga si stampa all'ingresso del tratto (decisione 3): finché il primo passo non arriva nella fascia di mezzo il terminale non è una finestra vuota
+      inVista(avvio.closest('[data-tratto]'), () => verso(1), 0.1);
       const o = new IntersectionObserver((voci) => { for (const v of voci) if (v.isIntersecting) verso(fine[v.target.dataset.passoAvvio]); }, { rootMargin: '-35% 0px -45% 0px' });
       passi.forEach((p) => o.observe(p));
       // il fuoco che entra in un passo lo rivela: la tastiera non passa dalla fascia di mezzo dello schermo

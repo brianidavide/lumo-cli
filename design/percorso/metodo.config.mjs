@@ -20,9 +20,9 @@ export default {
     css: ['componenti.css', 'pagina.css', 'catalogo.css'],
     html: ['index.html', 'catalogo.html', 'prova-de.html'],
     script: ['copia.js', 'sessione.js', 'pagina.js', 'catalogo.js'],
-    perElemento: ['--i', '--l', '--a', '--scala', '--n', '--riserva'],
+    perElemento: ['--i', '--l', '--a', '--scala', '--n', '--riserva', '--r'], // --r: la riga della tabella del benchmark (lavoro/pagina.mjs), perché al telefono «Mean score» passi in seconda colonna
     vincoli: {},
-    soglie: ['19rem', '18.99rem', '40rem', '64rem', '63.99rem', '39.99rem', '47.99rem', '29.99rem', '30rem', '39.99rem'],
+    soglie: ['19rem', '18.99rem', '40rem', '64rem', '63.99rem', '39.99rem', '47.99rem', '29.99rem', '30rem', '39.99rem', '21.99rem', '21.24rem'], // 21.99rem e 21.24rem: la riga dei sei tasti al telefono (padding più stretto, poi due righe da tre)
   },
   lingua: 'en',
   attesa: 700,

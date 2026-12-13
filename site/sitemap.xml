@@ -1,0 +1,699 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://brianidavide.github.io/lumo-cli/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianidavide.github.io/lumo-cli/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://brianidavide.github.io/lumo-cli/bg/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://brianidavide.github.io/lumo-cli/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://brianidavide.github.io/lumo-cli/da/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brianidavide.github.io/lumo-cli/de/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://brianidavide.github.io/lumo-cli/el/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://brianidavide.github.io/lumo-cli/es/"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://brianidavide.github.io/lumo-cli/et/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://brianidavide.github.io/lumo-cli/fi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://brianidavide.github.io/lumo-cli/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ga" href="https://brianidavide.github.io/lumo-cli/ga/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://brianidavide.github.io/lumo-cli/hr/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://brianidavide.github.io/lumo-cli/hu/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://brianidavide.github.io/lumo-cli/it/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://brianidavide.github.io/lumo-cli/lt/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://brianidavide.github.io/lumo-cli/lv/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://brianidavide.github.io/lumo-cli/mt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://brianidavide.github.io/lumo-cli/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://brianidavide.github.io/lumo-cli/pl/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://brianidavide.github.io/lumo-cli/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://brianidavide.github.io/lumo-cli/ro/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://brianidavide.github.io/lumo-cli/sk/"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://brianidavide.github.io/lumo-cli/sl/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://brianidavide.github.io/lumo-cli/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianidavide.github.io/lumo-cli/"/>
+  </url>
+  <url>
+    <loc>https://brianidavide.github.io/lumo-cli/bg/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianidavide.github.io/lumo-cli/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://brianidavide.github.io/lumo-cli/bg/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://brianidavide.github.io/lumo-cli/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://brianidavide.github.io/lumo-cli/da/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brianidavide.github.io/lumo-cli/de/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://brianidavide.github.io/lumo-cli/el/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://brianidavide.github.io/lumo-cli/es/"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://brianidavide.github.io/lumo-cli/et/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://brianidavide.github.io/lumo-cli/fi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://brianidavide.github.io/lumo-cli/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ga" href="https://brianidavide.github.io/lumo-cli/ga/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://brianidavide.github.io/lumo-cli/hr/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://brianidavide.github.io/lumo-cli/hu/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://brianidavide.github.io/lumo-cli/it/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://brianidavide.github.io/lumo-cli/lt/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://brianidavide.github.io/lumo-cli/lv/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://brianidavide.github.io/lumo-cli/mt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://brianidavide.github.io/lumo-cli/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://brianidavide.github.io/lumo-cli/pl/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://brianidavide.github.io/lumo-cli/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://brianidavide.github.io/lumo-cli/ro/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://brianidavide.github.io/lumo-cli/sk/"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://brianidavide.github.io/lumo-cli/sl/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://brianidavide.github.io/lumo-cli/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianidavide.github.io/lumo-cli/"/>
+  </url>
+  <url>
+    <loc>https://brianidavide.github.io/lumo-cli/cs/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianidavide.github.io/lumo-cli/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://brianidavide.github.io/lumo-cli/bg/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://brianidavide.github.io/lumo-cli/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://brianidavide.github.io/lumo-cli/da/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brianidavide.github.io/lumo-cli/de/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://brianidavide.github.io/lumo-cli/el/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://brianidavide.github.io/lumo-cli/es/"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://brianidavide.github.io/lumo-cli/et/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://brianidavide.github.io/lumo-cli/fi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://brianidavide.github.io/lumo-cli/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ga" href="https://brianidavide.github.io/lumo-cli/ga/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://brianidavide.github.io/lumo-cli/hr/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://brianidavide.github.io/lumo-cli/hu/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://brianidavide.github.io/lumo-cli/it/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://brianidavide.github.io/lumo-cli/lt/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://brianidavide.github.io/lumo-cli/lv/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://brianidavide.github.io/lumo-cli/mt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://brianidavide.github.io/lumo-cli/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://brianidavide.github.io/lumo-cli/pl/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://brianidavide.github.io/lumo-cli/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://brianidavide.github.io/lumo-cli/ro/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://brianidavide.github.io/lumo-cli/sk/"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://brianidavide.github.io/lumo-cli/sl/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://brianidavide.github.io/lumo-cli/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianidavide.github.io/lumo-cli/"/>
+  </url>
+  <url>
+    <loc>https://brianidavide.github.io/lumo-cli/da/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianidavide.github.io/lumo-cli/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://brianidavide.github.io/lumo-cli/bg/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://brianidavide.github.io/lumo-cli/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://brianidavide.github.io/lumo-cli/da/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brianidavide.github.io/lumo-cli/de/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://brianidavide.github.io/lumo-cli/el/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://brianidavide.github.io/lumo-cli/es/"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://brianidavide.github.io/lumo-cli/et/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://brianidavide.github.io/lumo-cli/fi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://brianidavide.github.io/lumo-cli/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ga" href="https://brianidavide.github.io/lumo-cli/ga/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://brianidavide.github.io/lumo-cli/hr/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://brianidavide.github.io/lumo-cli/hu/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://brianidavide.github.io/lumo-cli/it/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://brianidavide.github.io/lumo-cli/lt/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://brianidavide.github.io/lumo-cli/lv/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://brianidavide.github.io/lumo-cli/mt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://brianidavide.github.io/lumo-cli/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://brianidavide.github.io/lumo-cli/pl/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://brianidavide.github.io/lumo-cli/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://brianidavide.github.io/lumo-cli/ro/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://brianidavide.github.io/lumo-cli/sk/"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://brianidavide.github.io/lumo-cli/sl/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://brianidavide.github.io/lumo-cli/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianidavide.github.io/lumo-cli/"/>
+  </url>
+  <url>
+    <loc>https://brianidavide.github.io/lumo-cli/de/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianidavide.github.io/lumo-cli/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://brianidavide.github.io/lumo-cli/bg/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://brianidavide.github.io/lumo-cli/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://brianidavide.github.io/lumo-cli/da/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brianidavide.github.io/lumo-cli/de/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://brianidavide.github.io/lumo-cli/el/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://brianidavide.github.io/lumo-cli/es/"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://brianidavide.github.io/lumo-cli/et/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://brianidavide.github.io/lumo-cli/fi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://brianidavide.github.io/lumo-cli/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ga" href="https://brianidavide.github.io/lumo-cli/ga/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://brianidavide.github.io/lumo-cli/hr/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://brianidavide.github.io/lumo-cli/hu/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://brianidavide.github.io/lumo-cli/it/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://brianidavide.github.io/lumo-cli/lt/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://brianidavide.github.io/lumo-cli/lv/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://brianidavide.github.io/lumo-cli/mt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://brianidavide.github.io/lumo-cli/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://brianidavide.github.io/lumo-cli/pl/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://brianidavide.github.io/lumo-cli/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://brianidavide.github.io/lumo-cli/ro/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://brianidavide.github.io/lumo-cli/sk/"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://brianidavide.github.io/lumo-cli/sl/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://brianidavide.github.io/lumo-cli/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianidavide.github.io/lumo-cli/"/>
+  </url>
+  <url>
+    <loc>https://brianidavide.github.io/lumo-cli/el/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianidavide.github.io/lumo-cli/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://brianidavide.github.io/lumo-cli/bg/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://brianidavide.github.io/lumo-cli/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://brianidavide.github.io/lumo-cli/da/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brianidavide.github.io/lumo-cli/de/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://brianidavide.github.io/lumo-cli/el/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://brianidavide.github.io/lumo-cli/es/"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://brianidavide.github.io/lumo-cli/et/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://brianidavide.github.io/lumo-cli/fi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://brianidavide.github.io/lumo-cli/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ga" href="https://brianidavide.github.io/lumo-cli/ga/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://brianidavide.github.io/lumo-cli/hr/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://brianidavide.github.io/lumo-cli/hu/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://brianidavide.github.io/lumo-cli/it/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://brianidavide.github.io/lumo-cli/lt/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://brianidavide.github.io/lumo-cli/lv/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://brianidavide.github.io/lumo-cli/mt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://brianidavide.github.io/lumo-cli/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://brianidavide.github.io/lumo-cli/pl/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://brianidavide.github.io/lumo-cli/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://brianidavide.github.io/lumo-cli/ro/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://brianidavide.github.io/lumo-cli/sk/"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://brianidavide.github.io/lumo-cli/sl/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://brianidavide.github.io/lumo-cli/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianidavide.github.io/lumo-cli/"/>
+  </url>
+  <url>
+    <loc>https://brianidavide.github.io/lumo-cli/es/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianidavide.github.io/lumo-cli/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://brianidavide.github.io/lumo-cli/bg/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://brianidavide.github.io/lumo-cli/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://brianidavide.github.io/lumo-cli/da/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brianidavide.github.io/lumo-cli/de/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://brianidavide.github.io/lumo-cli/el/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://brianidavide.github.io/lumo-cli/es/"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://brianidavide.github.io/lumo-cli/et/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://brianidavide.github.io/lumo-cli/fi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://brianidavide.github.io/lumo-cli/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ga" href="https://brianidavide.github.io/lumo-cli/ga/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://brianidavide.github.io/lumo-cli/hr/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://brianidavide.github.io/lumo-cli/hu/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://brianidavide.github.io/lumo-cli/it/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://brianidavide.github.io/lumo-cli/lt/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://brianidavide.github.io/lumo-cli/lv/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://brianidavide.github.io/lumo-cli/mt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://brianidavide.github.io/lumo-cli/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://brianidavide.github.io/lumo-cli/pl/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://brianidavide.github.io/lumo-cli/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://brianidavide.github.io/lumo-cli/ro/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://brianidavide.github.io/lumo-cli/sk/"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://brianidavide.github.io/lumo-cli/sl/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://brianidavide.github.io/lumo-cli/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianidavide.github.io/lumo-cli/"/>
+  </url>
+  <url>
+    <loc>https://brianidavide.github.io/lumo-cli/et/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianidavide.github.io/lumo-cli/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://brianidavide.github.io/lumo-cli/bg/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://brianidavide.github.io/lumo-cli/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://brianidavide.github.io/lumo-cli/da/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brianidavide.github.io/lumo-cli/de/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://brianidavide.github.io/lumo-cli/el/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://brianidavide.github.io/lumo-cli/es/"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://brianidavide.github.io/lumo-cli/et/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://brianidavide.github.io/lumo-cli/fi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://brianidavide.github.io/lumo-cli/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ga" href="https://brianidavide.github.io/lumo-cli/ga/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://brianidavide.github.io/lumo-cli/hr/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://brianidavide.github.io/lumo-cli/hu/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://brianidavide.github.io/lumo-cli/it/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://brianidavide.github.io/lumo-cli/lt/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://brianidavide.github.io/lumo-cli/lv/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://brianidavide.github.io/lumo-cli/mt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://brianidavide.github.io/lumo-cli/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://brianidavide.github.io/lumo-cli/pl/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://brianidavide.github.io/lumo-cli/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://brianidavide.github.io/lumo-cli/ro/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://brianidavide.github.io/lumo-cli/sk/"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://brianidavide.github.io/lumo-cli/sl/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://brianidavide.github.io/lumo-cli/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianidavide.github.io/lumo-cli/"/>
+  </url>
+  <url>
+    <loc>https://brianidavide.github.io/lumo-cli/fi/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianidavide.github.io/lumo-cli/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://brianidavide.github.io/lumo-cli/bg/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://brianidavide.github.io/lumo-cli/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://brianidavide.github.io/lumo-cli/da/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brianidavide.github.io/lumo-cli/de/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://brianidavide.github.io/lumo-cli/el/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://brianidavide.github.io/lumo-cli/es/"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://brianidavide.github.io/lumo-cli/et/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://brianidavide.github.io/lumo-cli/fi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://brianidavide.github.io/lumo-cli/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ga" href="https://brianidavide.github.io/lumo-cli/ga/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://brianidavide.github.io/lumo-cli/hr/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://brianidavide.github.io/lumo-cli/hu/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://brianidavide.github.io/lumo-cli/it/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://brianidavide.github.io/lumo-cli/lt/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://brianidavide.github.io/lumo-cli/lv/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://brianidavide.github.io/lumo-cli/mt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://brianidavide.github.io/lumo-cli/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://brianidavide.github.io/lumo-cli/pl/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://brianidavide.github.io/lumo-cli/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://brianidavide.github.io/lumo-cli/ro/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://brianidavide.github.io/lumo-cli/sk/"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://brianidavide.github.io/lumo-cli/sl/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://brianidavide.github.io/lumo-cli/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianidavide.github.io/lumo-cli/"/>
+  </url>
+  <url>
+    <loc>https://brianidavide.github.io/lumo-cli/fr/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianidavide.github.io/lumo-cli/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://brianidavide.github.io/lumo-cli/bg/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://brianidavide.github.io/lumo-cli/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://brianidavide.github.io/lumo-cli/da/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brianidavide.github.io/lumo-cli/de/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://brianidavide.github.io/lumo-cli/el/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://brianidavide.github.io/lumo-cli/es/"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://brianidavide.github.io/lumo-cli/et/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://brianidavide.github.io/lumo-cli/fi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://brianidavide.github.io/lumo-cli/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ga" href="https://brianidavide.github.io/lumo-cli/ga/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://brianidavide.github.io/lumo-cli/hr/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://brianidavide.github.io/lumo-cli/hu/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://brianidavide.github.io/lumo-cli/it/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://brianidavide.github.io/lumo-cli/lt/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://brianidavide.github.io/lumo-cli/lv/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://brianidavide.github.io/lumo-cli/mt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://brianidavide.github.io/lumo-cli/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://brianidavide.github.io/lumo-cli/pl/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://brianidavide.github.io/lumo-cli/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://brianidavide.github.io/lumo-cli/ro/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://brianidavide.github.io/lumo-cli/sk/"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://brianidavide.github.io/lumo-cli/sl/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://brianidavide.github.io/lumo-cli/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianidavide.github.io/lumo-cli/"/>
+  </url>
+  <url>
+    <loc>https://brianidavide.github.io/lumo-cli/ga/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianidavide.github.io/lumo-cli/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://brianidavide.github.io/lumo-cli/bg/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://brianidavide.github.io/lumo-cli/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://brianidavide.github.io/lumo-cli/da/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brianidavide.github.io/lumo-cli/de/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://brianidavide.github.io/lumo-cli/el/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://brianidavide.github.io/lumo-cli/es/"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://brianidavide.github.io/lumo-cli/et/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://brianidavide.github.io/lumo-cli/fi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://brianidavide.github.io/lumo-cli/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ga" href="https://brianidavide.github.io/lumo-cli/ga/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://brianidavide.github.io/lumo-cli/hr/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://brianidavide.github.io/lumo-cli/hu/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://brianidavide.github.io/lumo-cli/it/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://brianidavide.github.io/lumo-cli/lt/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://brianidavide.github.io/lumo-cli/lv/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://brianidavide.github.io/lumo-cli/mt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://brianidavide.github.io/lumo-cli/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://brianidavide.github.io/lumo-cli/pl/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://brianidavide.github.io/lumo-cli/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://brianidavide.github.io/lumo-cli/ro/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://brianidavide.github.io/lumo-cli/sk/"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://brianidavide.github.io/lumo-cli/sl/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://brianidavide.github.io/lumo-cli/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianidavide.github.io/lumo-cli/"/>
+  </url>
+  <url>
+    <loc>https://brianidavide.github.io/lumo-cli/hr/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianidavide.github.io/lumo-cli/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://brianidavide.github.io/lumo-cli/bg/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://brianidavide.github.io/lumo-cli/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://brianidavide.github.io/lumo-cli/da/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brianidavide.github.io/lumo-cli/de/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://brianidavide.github.io/lumo-cli/el/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://brianidavide.github.io/lumo-cli/es/"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://brianidavide.github.io/lumo-cli/et/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://brianidavide.github.io/lumo-cli/fi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://brianidavide.github.io/lumo-cli/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ga" href="https://brianidavide.github.io/lumo-cli/ga/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://brianidavide.github.io/lumo-cli/hr/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://brianidavide.github.io/lumo-cli/hu/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://brianidavide.github.io/lumo-cli/it/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://brianidavide.github.io/lumo-cli/lt/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://brianidavide.github.io/lumo-cli/lv/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://brianidavide.github.io/lumo-cli/mt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://brianidavide.github.io/lumo-cli/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://brianidavide.github.io/lumo-cli/pl/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://brianidavide.github.io/lumo-cli/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://brianidavide.github.io/lumo-cli/ro/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://brianidavide.github.io/lumo-cli/sk/"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://brianidavide.github.io/lumo-cli/sl/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://brianidavide.github.io/lumo-cli/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianidavide.github.io/lumo-cli/"/>
+  </url>
+  <url>
+    <loc>https://brianidavide.github.io/lumo-cli/hu/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianidavide.github.io/lumo-cli/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://brianidavide.github.io/lumo-cli/bg/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://brianidavide.github.io/lumo-cli/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://brianidavide.github.io/lumo-cli/da/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brianidavide.github.io/lumo-cli/de/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://brianidavide.github.io/lumo-cli/el/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://brianidavide.github.io/lumo-cli/es/"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://brianidavide.github.io/lumo-cli/et/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://brianidavide.github.io/lumo-cli/fi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://brianidavide.github.io/lumo-cli/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ga" href="https://brianidavide.github.io/lumo-cli/ga/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://brianidavide.github.io/lumo-cli/hr/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://brianidavide.github.io/lumo-cli/hu/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://brianidavide.github.io/lumo-cli/it/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://brianidavide.github.io/lumo-cli/lt/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://brianidavide.github.io/lumo-cli/lv/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://brianidavide.github.io/lumo-cli/mt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://brianidavide.github.io/lumo-cli/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://brianidavide.github.io/lumo-cli/pl/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://brianidavide.github.io/lumo-cli/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://brianidavide.github.io/lumo-cli/ro/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://brianidavide.github.io/lumo-cli/sk/"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://brianidavide.github.io/lumo-cli/sl/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://brianidavide.github.io/lumo-cli/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianidavide.github.io/lumo-cli/"/>
+  </url>
+  <url>
+    <loc>https://brianidavide.github.io/lumo-cli/it/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianidavide.github.io/lumo-cli/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://brianidavide.github.io/lumo-cli/bg/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://brianidavide.github.io/lumo-cli/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://brianidavide.github.io/lumo-cli/da/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brianidavide.github.io/lumo-cli/de/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://brianidavide.github.io/lumo-cli/el/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://brianidavide.github.io/lumo-cli/es/"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://brianidavide.github.io/lumo-cli/et/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://brianidavide.github.io/lumo-cli/fi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://brianidavide.github.io/lumo-cli/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ga" href="https://brianidavide.github.io/lumo-cli/ga/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://brianidavide.github.io/lumo-cli/hr/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://brianidavide.github.io/lumo-cli/hu/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://brianidavide.github.io/lumo-cli/it/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://brianidavide.github.io/lumo-cli/lt/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://brianidavide.github.io/lumo-cli/lv/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://brianidavide.github.io/lumo-cli/mt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://brianidavide.github.io/lumo-cli/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://brianidavide.github.io/lumo-cli/pl/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://brianidavide.github.io/lumo-cli/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://brianidavide.github.io/lumo-cli/ro/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://brianidavide.github.io/lumo-cli/sk/"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://brianidavide.github.io/lumo-cli/sl/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://brianidavide.github.io/lumo-cli/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianidavide.github.io/lumo-cli/"/>
+  </url>
+  <url>
+    <loc>https://brianidavide.github.io/lumo-cli/lt/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianidavide.github.io/lumo-cli/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://brianidavide.github.io/lumo-cli/bg/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://brianidavide.github.io/lumo-cli/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://brianidavide.github.io/lumo-cli/da/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brianidavide.github.io/lumo-cli/de/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://brianidavide.github.io/lumo-cli/el/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://brianidavide.github.io/lumo-cli/es/"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://brianidavide.github.io/lumo-cli/et/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://brianidavide.github.io/lumo-cli/fi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://brianidavide.github.io/lumo-cli/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ga" href="https://brianidavide.github.io/lumo-cli/ga/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://brianidavide.github.io/lumo-cli/hr/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://brianidavide.github.io/lumo-cli/hu/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://brianidavide.github.io/lumo-cli/it/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://brianidavide.github.io/lumo-cli/lt/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://brianidavide.github.io/lumo-cli/lv/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://brianidavide.github.io/lumo-cli/mt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://brianidavide.github.io/lumo-cli/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://brianidavide.github.io/lumo-cli/pl/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://brianidavide.github.io/lumo-cli/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://brianidavide.github.io/lumo-cli/ro/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://brianidavide.github.io/lumo-cli/sk/"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://brianidavide.github.io/lumo-cli/sl/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://brianidavide.github.io/lumo-cli/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianidavide.github.io/lumo-cli/"/>
+  </url>
+  <url>
+    <loc>https://brianidavide.github.io/lumo-cli/lv/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianidavide.github.io/lumo-cli/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://brianidavide.github.io/lumo-cli/bg/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://brianidavide.github.io/lumo-cli/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://brianidavide.github.io/lumo-cli/da/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brianidavide.github.io/lumo-cli/de/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://brianidavide.github.io/lumo-cli/el/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://brianidavide.github.io/lumo-cli/es/"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://brianidavide.github.io/lumo-cli/et/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://brianidavide.github.io/lumo-cli/fi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://brianidavide.github.io/lumo-cli/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ga" href="https://brianidavide.github.io/lumo-cli/ga/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://brianidavide.github.io/lumo-cli/hr/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://brianidavide.github.io/lumo-cli/hu/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://brianidavide.github.io/lumo-cli/it/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://brianidavide.github.io/lumo-cli/lt/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://brianidavide.github.io/lumo-cli/lv/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://brianidavide.github.io/lumo-cli/mt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://brianidavide.github.io/lumo-cli/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://brianidavide.github.io/lumo-cli/pl/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://brianidavide.github.io/lumo-cli/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://brianidavide.github.io/lumo-cli/ro/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://brianidavide.github.io/lumo-cli/sk/"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://brianidavide.github.io/lumo-cli/sl/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://brianidavide.github.io/lumo-cli/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianidavide.github.io/lumo-cli/"/>
+  </url>
+  <url>
+    <loc>https://brianidavide.github.io/lumo-cli/mt/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianidavide.github.io/lumo-cli/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://brianidavide.github.io/lumo-cli/bg/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://brianidavide.github.io/lumo-cli/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://brianidavide.github.io/lumo-cli/da/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brianidavide.github.io/lumo-cli/de/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://brianidavide.github.io/lumo-cli/el/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://brianidavide.github.io/lumo-cli/es/"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://brianidavide.github.io/lumo-cli/et/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://brianidavide.github.io/lumo-cli/fi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://brianidavide.github.io/lumo-cli/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ga" href="https://brianidavide.github.io/lumo-cli/ga/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://brianidavide.github.io/lumo-cli/hr/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://brianidavide.github.io/lumo-cli/hu/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://brianidavide.github.io/lumo-cli/it/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://brianidavide.github.io/lumo-cli/lt/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://brianidavide.github.io/lumo-cli/lv/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://brianidavide.github.io/lumo-cli/mt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://brianidavide.github.io/lumo-cli/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://brianidavide.github.io/lumo-cli/pl/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://brianidavide.github.io/lumo-cli/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://brianidavide.github.io/lumo-cli/ro/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://brianidavide.github.io/lumo-cli/sk/"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://brianidavide.github.io/lumo-cli/sl/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://brianidavide.github.io/lumo-cli/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianidavide.github.io/lumo-cli/"/>
+  </url>
+  <url>
+    <loc>https://brianidavide.github.io/lumo-cli/nl/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianidavide.github.io/lumo-cli/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://brianidavide.github.io/lumo-cli/bg/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://brianidavide.github.io/lumo-cli/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://brianidavide.github.io/lumo-cli/da/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brianidavide.github.io/lumo-cli/de/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://brianidavide.github.io/lumo-cli/el/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://brianidavide.github.io/lumo-cli/es/"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://brianidavide.github.io/lumo-cli/et/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://brianidavide.github.io/lumo-cli/fi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://brianidavide.github.io/lumo-cli/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ga" href="https://brianidavide.github.io/lumo-cli/ga/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://brianidavide.github.io/lumo-cli/hr/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://brianidavide.github.io/lumo-cli/hu/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://brianidavide.github.io/lumo-cli/it/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://brianidavide.github.io/lumo-cli/lt/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://brianidavide.github.io/lumo-cli/lv/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://brianidavide.github.io/lumo-cli/mt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://brianidavide.github.io/lumo-cli/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://brianidavide.github.io/lumo-cli/pl/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://brianidavide.github.io/lumo-cli/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://brianidavide.github.io/lumo-cli/ro/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://brianidavide.github.io/lumo-cli/sk/"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://brianidavide.github.io/lumo-cli/sl/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://brianidavide.github.io/lumo-cli/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianidavide.github.io/lumo-cli/"/>
+  </url>
+  <url>
+    <loc>https://brianidavide.github.io/lumo-cli/pl/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianidavide.github.io/lumo-cli/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://brianidavide.github.io/lumo-cli/bg/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://brianidavide.github.io/lumo-cli/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://brianidavide.github.io/lumo-cli/da/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brianidavide.github.io/lumo-cli/de/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://brianidavide.github.io/lumo-cli/el/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://brianidavide.github.io/lumo-cli/es/"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://brianidavide.github.io/lumo-cli/et/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://brianidavide.github.io/lumo-cli/fi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://brianidavide.github.io/lumo-cli/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ga" href="https://brianidavide.github.io/lumo-cli/ga/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://brianidavide.github.io/lumo-cli/hr/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://brianidavide.github.io/lumo-cli/hu/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://brianidavide.github.io/lumo-cli/it/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://brianidavide.github.io/lumo-cli/lt/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://brianidavide.github.io/lumo-cli/lv/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://brianidavide.github.io/lumo-cli/mt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://brianidavide.github.io/lumo-cli/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://brianidavide.github.io/lumo-cli/pl/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://brianidavide.github.io/lumo-cli/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://brianidavide.github.io/lumo-cli/ro/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://brianidavide.github.io/lumo-cli/sk/"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://brianidavide.github.io/lumo-cli/sl/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://brianidavide.github.io/lumo-cli/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianidavide.github.io/lumo-cli/"/>
+  </url>
+  <url>
+    <loc>https://brianidavide.github.io/lumo-cli/pt/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianidavide.github.io/lumo-cli/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://brianidavide.github.io/lumo-cli/bg/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://brianidavide.github.io/lumo-cli/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://brianidavide.github.io/lumo-cli/da/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brianidavide.github.io/lumo-cli/de/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://brianidavide.github.io/lumo-cli/el/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://brianidavide.github.io/lumo-cli/es/"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://brianidavide.github.io/lumo-cli/et/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://brianidavide.github.io/lumo-cli/fi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://brianidavide.github.io/lumo-cli/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ga" href="https://brianidavide.github.io/lumo-cli/ga/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://brianidavide.github.io/lumo-cli/hr/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://brianidavide.github.io/lumo-cli/hu/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://brianidavide.github.io/lumo-cli/it/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://brianidavide.github.io/lumo-cli/lt/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://brianidavide.github.io/lumo-cli/lv/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://brianidavide.github.io/lumo-cli/mt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://brianidavide.github.io/lumo-cli/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://brianidavide.github.io/lumo-cli/pl/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://brianidavide.github.io/lumo-cli/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://brianidavide.github.io/lumo-cli/ro/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://brianidavide.github.io/lumo-cli/sk/"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://brianidavide.github.io/lumo-cli/sl/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://brianidavide.github.io/lumo-cli/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianidavide.github.io/lumo-cli/"/>
+  </url>
+  <url>
+    <loc>https://brianidavide.github.io/lumo-cli/ro/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianidavide.github.io/lumo-cli/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://brianidavide.github.io/lumo-cli/bg/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://brianidavide.github.io/lumo-cli/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://brianidavide.github.io/lumo-cli/da/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brianidavide.github.io/lumo-cli/de/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://brianidavide.github.io/lumo-cli/el/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://brianidavide.github.io/lumo-cli/es/"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://brianidavide.github.io/lumo-cli/et/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://brianidavide.github.io/lumo-cli/fi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://brianidavide.github.io/lumo-cli/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ga" href="https://brianidavide.github.io/lumo-cli/ga/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://brianidavide.github.io/lumo-cli/hr/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://brianidavide.github.io/lumo-cli/hu/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://brianidavide.github.io/lumo-cli/it/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://brianidavide.github.io/lumo-cli/lt/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://brianidavide.github.io/lumo-cli/lv/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://brianidavide.github.io/lumo-cli/mt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://brianidavide.github.io/lumo-cli/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://brianidavide.github.io/lumo-cli/pl/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://brianidavide.github.io/lumo-cli/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://brianidavide.github.io/lumo-cli/ro/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://brianidavide.github.io/lumo-cli/sk/"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://brianidavide.github.io/lumo-cli/sl/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://brianidavide.github.io/lumo-cli/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianidavide.github.io/lumo-cli/"/>
+  </url>
+  <url>
+    <loc>https://brianidavide.github.io/lumo-cli/sk/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianidavide.github.io/lumo-cli/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://brianidavide.github.io/lumo-cli/bg/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://brianidavide.github.io/lumo-cli/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://brianidavide.github.io/lumo-cli/da/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brianidavide.github.io/lumo-cli/de/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://brianidavide.github.io/lumo-cli/el/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://brianidavide.github.io/lumo-cli/es/"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://brianidavide.github.io/lumo-cli/et/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://brianidavide.github.io/lumo-cli/fi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://brianidavide.github.io/lumo-cli/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ga" href="https://brianidavide.github.io/lumo-cli/ga/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://brianidavide.github.io/lumo-cli/hr/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://brianidavide.github.io/lumo-cli/hu/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://brianidavide.github.io/lumo-cli/it/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://brianidavide.github.io/lumo-cli/lt/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://brianidavide.github.io/lumo-cli/lv/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://brianidavide.github.io/lumo-cli/mt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://brianidavide.github.io/lumo-cli/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://brianidavide.github.io/lumo-cli/pl/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://brianidavide.github.io/lumo-cli/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://brianidavide.github.io/lumo-cli/ro/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://brianidavide.github.io/lumo-cli/sk/"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://brianidavide.github.io/lumo-cli/sl/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://brianidavide.github.io/lumo-cli/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianidavide.github.io/lumo-cli/"/>
+  </url>
+  <url>
+    <loc>https://brianidavide.github.io/lumo-cli/sl/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianidavide.github.io/lumo-cli/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://brianidavide.github.io/lumo-cli/bg/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://brianidavide.github.io/lumo-cli/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://brianidavide.github.io/lumo-cli/da/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brianidavide.github.io/lumo-cli/de/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://brianidavide.github.io/lumo-cli/el/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://brianidavide.github.io/lumo-cli/es/"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://brianidavide.github.io/lumo-cli/et/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://brianidavide.github.io/lumo-cli/fi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://brianidavide.github.io/lumo-cli/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ga" href="https://brianidavide.github.io/lumo-cli/ga/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://brianidavide.github.io/lumo-cli/hr/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://brianidavide.github.io/lumo-cli/hu/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://brianidavide.github.io/lumo-cli/it/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://brianidavide.github.io/lumo-cli/lt/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://brianidavide.github.io/lumo-cli/lv/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://brianidavide.github.io/lumo-cli/mt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://brianidavide.github.io/lumo-cli/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://brianidavide.github.io/lumo-cli/pl/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://brianidavide.github.io/lumo-cli/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://brianidavide.github.io/lumo-cli/ro/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://brianidavide.github.io/lumo-cli/sk/"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://brianidavide.github.io/lumo-cli/sl/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://brianidavide.github.io/lumo-cli/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianidavide.github.io/lumo-cli/"/>
+  </url>
+  <url>
+    <loc>https://brianidavide.github.io/lumo-cli/sv/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianidavide.github.io/lumo-cli/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://brianidavide.github.io/lumo-cli/bg/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://brianidavide.github.io/lumo-cli/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://brianidavide.github.io/lumo-cli/da/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brianidavide.github.io/lumo-cli/de/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://brianidavide.github.io/lumo-cli/el/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://brianidavide.github.io/lumo-cli/es/"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://brianidavide.github.io/lumo-cli/et/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://brianidavide.github.io/lumo-cli/fi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://brianidavide.github.io/lumo-cli/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ga" href="https://brianidavide.github.io/lumo-cli/ga/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://brianidavide.github.io/lumo-cli/hr/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://brianidavide.github.io/lumo-cli/hu/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://brianidavide.github.io/lumo-cli/it/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://brianidavide.github.io/lumo-cli/lt/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://brianidavide.github.io/lumo-cli/lv/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://brianidavide.github.io/lumo-cli/mt/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://brianidavide.github.io/lumo-cli/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://brianidavide.github.io/lumo-cli/pl/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://brianidavide.github.io/lumo-cli/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://brianidavide.github.io/lumo-cli/ro/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://brianidavide.github.io/lumo-cli/sk/"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://brianidavide.github.io/lumo-cli/sl/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://brianidavide.github.io/lumo-cli/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianidavide.github.io/lumo-cli/"/>
+  </url>
+</urlset>

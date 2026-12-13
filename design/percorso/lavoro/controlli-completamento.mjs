@@ -59,7 +59,7 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
       const nascosti = testi.filter((x) => !x.visibile).map((x) => x.t);
       const cosa = [];
       // 1. titoli e testi chiave visibili
-      for (const t of ['Install lumo-cli', 'Sign in and start a project session', 'Choose what Lumo can change', 'What goes to Lumo and what stays on disk', 'Models and plan usage', 'Model benchmark', 'Frequently asked questions']) if (!testi.some((x) => x.visibile && x.t.includes(t))) cosa.push(`titolo assente «${t}»`);
+      for (const t of ['Install lumo-cli', 'Sign in and start a project session', 'Choose what Lumo can change', 'What goes to Lumo and what stays on disk', 'Models, quota and API credits', 'Model benchmark', 'Frequently asked questions']) if (!testi.some((x) => x.visibile && x.t.includes(t)) && ![...document.querySelectorAll('h1, h2')].some((h) => h.textContent.replace(/\s+/g, ' ').includes(t))) cosa.push(`titolo assente «${t}»`); // un titolo può avere dentro una parola tenuta unita (.intero): conta il testo dell'intero titolo
       for (const t of ['npm install -g @brianidavide/lumo-cli', 'lumo-cli login', 'xattr -d com.apple.quarantine lumo-cli', 'Reads files. Asks before edits and shell commands.', 'Runs ordinary tools without asking.', 'Max with reasoning', 'Source code']) if (!testi.some((x) => x.visibile && x.t.includes(t))) cosa.push(`testo non visibile «${t}»`);
       // 2. la tabella dei permessi ha un esito per ogni chiamata
       const vuoti = [...document.querySelectorAll('.chiamata')].filter((c) => !c.querySelector('.chiamata__esito').textContent.trim()).length;
@@ -222,32 +222,33 @@ await prova('tastiera, y e n rispondono da ovunque; la risposta data con un tast
 
 // ================= telefono: i tasti non si trovano due volte =================
 for (const [w, h, atteso] of [[390, 844, 'telefono'], [1440, 900, 'computer']]) {
-  await prova(`lettori di schermo, ${atteso}: y, n, a, f e la modalità compaiono una volta sola`, async () => {
+  await prova(`lettori di schermo, ${atteso}: y, n, a, f, s e la modalità compaiono una volta sola`, async () => {
     const p = await nuova({w, h, tocco: w < 900, ridotto: true}); await attesa(p, 400);
     const albero = await p.locator('body').ariaSnapshot();
     const conta = (r) => (albero.match(r) || []).length;
     const cosa = [];
-    for (const k of ['y', 'n', 'a', 'f']) { const n = conta(new RegExp(`- button "${k}"`, 'g')); if (n !== 1) cosa.push(`il tasto ${k} compare ${n} volte`); }
-    const m = conta(/button "mode ask, press to switch"/g); if (m !== 1) cosa.push(`la modalità compare ${m} volte`);
+    for (const k of ['y', 'n', 'a', 'f', 's']) { const n = conta(new RegExp(`- button "${k}"`, 'g')); if (n !== 1) cosa.push(`il tasto ${k} compare ${n} volte`); }
+    const m = conta(/button "(mode ask \(⇧⇥\): )?Switch from ask to auto-edit"/g); if (m !== 1) cosa.push(`la modalità compare ${m} volte`);
     await p.ctx.close(); return cosa.length ? {ok: false, dettaglio: cosa.join('; ')} : true;
   });
 }
 
 // ================= copia: riuscita e non riuscita =================
-await prova('copia riuscita: spunta, nome «Copied», torna com\'era dopo 2,5 s', async () => {
+await prova('copia riuscita: spunta, nome «Copied to clipboard» (copy.done), torna com\'era dopo 2,5 s', async () => {
   const p = await nuova({}); const cosa = [];
   if (motore !== 'chromium') { // gli altri motori non lasciano dare il permesso degli appunti: si prova che la risposta sia una delle due, intera
     await p.click('#p-npm .copia'); await attesa(p, 300);
     const s = await p.evaluate(() => { const b = document.querySelector('#p-npm .copia'); return [b.dataset.copiato, b.dataset.errore, !!document.querySelector('.copia__esito')]; });
     await p.ctx.close(); return (s[0] === 'true' && !s[1] && !s[2]) || (s[1] === 'true' && s[2]) ? true : {ok: false, dettaglio: 'né copiato né errore con avviso: ' + s};
   }
+  const nome0 = await p.evaluate(() => document.querySelector('#p-npm .copia').getAttribute('aria-label')); const fatta = await p.evaluate(() => document.body.dataset.copiaFatta);
   await p.click('#p-npm .copia'); await attesa(p, 200);
   const a = await p.evaluate(() => { const b = document.querySelector('#p-npm .copia'); return [b.dataset.copiato, b.getAttribute('aria-label')]; });
-  if (a[0] !== 'true' || a[1] !== 'Copied') cosa.push('subito: ' + a);
+  if (a[0] !== 'true' || a[1] !== fatta || !fatta) cosa.push('subito: ' + a);
   const testo = await p.evaluate(() => navigator.clipboard.readText()); if (testo !== 'npm install -g @brianidavide/lumo-cli') cosa.push('appunti: ' + testo);
   await attesa(p, 2700);
   const d = await p.evaluate(() => { const b = document.querySelector('#p-npm .copia'); return [b.dataset.copiato, b.getAttribute('aria-label')]; });
-  if (d[0] || d[1] !== 'Copy') cosa.push('dopo 2,9 s: ' + d);
+  if (d[0] || d[1] !== nome0) cosa.push('dopo 2,9 s: ' + d);
   await p.ctx.close(); return cosa.length ? {ok: false, dettaglio: cosa.join('; ')} : true;
 });
 for (const [w, h] of [[1440, 900], [390, 844]]) {
@@ -257,6 +258,7 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
         Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: () => Promise.reject(new DOMException('denied', 'NotAllowedError'))}});
         document.addEventListener('DOMContentLoaded', () => { document.execCommand = () => false; });
       }}); const cosa = [];
+      await attesa(p, 2200); // l'arrivo della sessione (la riga di stato entra a ~1,3 s e sposta di 1-2 px ciò che sta sotto) è finito: il gesto si guarda a pagina ferma; WebKit sotto carico ripeteva il clic scorrendo (Playwright: «non stabile»)
       await p.evaluate((d) => document.querySelector(d).scrollIntoView({block: 'center'}), dove); await attesa(p, 200);
       await p.click(dove); await attesa(p, 400);
       const r = await p.evaluate((d) => {
@@ -428,6 +430,109 @@ await prova('console pulita: nessun errore della pagina all\'arrivo e dopo i ges
   const e = [...p.errori]; await p.ctx.close();
   return e.length ? {ok: false, dettaglio: e.slice(0, 2).join(' | ')} : true;
 });
+
+// ================= incarico 13: le dieci decisioni del 13/12/2026 (decisioni-proprietario.md §8) e il tasto s =================
+const domandaAttesa = (p) => p.waitForSelector('[data-sessione] .riga .tasto:not([disabled])', {state: 'attached', timeout: 15000});
+for (const [w, h] of [[390, 844], [768, 1024], [750, 832], [951, 669], [1440, 900]]) {
+  await prova(`decisione 1, ${w}×${h}: la domanda di permesso sta nel primo schermo${w === 390 ? ' e il file sotto la sessione pure' : ''}`, async () => {
+    const p = await nuova({w, h, ridotto: true, tocco: w < 900}); await domandaAttesa(p); await attesa(p, 400);
+    const r = await p.evaluate(() => { const d = document.querySelector('[data-sessione] .riga .tasto').getBoundingClientRect(), f = document.querySelector('[data-sessione] .file').getBoundingClientRect(); return {domanda: Math.round(d.bottom), file: Math.round(f.bottom), h: innerHeight}; });
+    await p.ctx.close(); const cosa = [];
+    if (r.domanda > r.h) cosa.push(`la domanda finisce a ${r.domanda} px su ${r.h}`);
+    if (w === 390 && r.file > r.h) cosa.push(`il file finisce a ${r.file} px su ${r.h}`);
+    return cosa.length ? {ok: false, dettaglio: cosa.join('; ')} : true;
+  });
+}
+for (const w of [640, 768, 1000]) {
+  await prova(`decisione 1, ${w}: fra 40 e 64rem la sessione sta sopra i comandi (titolo, attacco, sessione, comandi)`, async () => {
+    const p = await nuova({w, h: 1100, ridotto: true}); await attesa(p, 300);
+    const y = await p.evaluate(() => ['.titolo', '.guida', '[data-sessione]', '.azioni'].map((s) => Math.round(document.querySelector(s).getBoundingClientRect().top)));
+    await p.ctx.close(); return y.every((v, i) => i === 0 || v > y[i - 1]) ? true : {ok: false, dettaglio: 'le posizioni dall\'alto: ' + y};
+  });
+}
+await prova('decisione 2, 390: «Mean score» con le barre sta subito dopo il nome della configurazione, nello schermo, e la tabella resta una tabella', async () => {
+  const p = await nuova({w: 390, h: 844, ridotto: true, tocco: true}); await attesa(p, 500); const cosa = [];
+  const r = await p.evaluate(() => { const c = document.querySelector('.tabella-banco tbody tr th[scope="row"]').getBoundingClientRect(), m = document.querySelector('.tabella-banco tbody tr td[data-col="media"]').getBoundingClientRect(), n = document.querySelector('.tabella-banco tbody tr td').getBoundingClientRect(); return {cfgDestra: Math.round(c.right), mediaSin: Math.round(m.left), mediaDes: Math.round(m.right), primaTd: Math.round(n.left), w: innerWidth}; });
+  if (r.mediaDes > r.w) cosa.push(`la media finisce a ${r.mediaDes} px su ${r.w}`);
+  if (r.mediaSin < r.cfgDestra - 1 || r.mediaSin > r.cfgDestra + 80) cosa.push(`la media comincia a ${r.mediaSin}, il nome finisce a ${r.cfgDestra}`);
+  const albero = await p.locator('.banco__tabella').ariaSnapshot();
+  if (!/table/.test(albero) || (albero.match(/row /g) || []).length < 7 || !/columnheader "Mean score"/.test(albero)) cosa.push('l\'albero dell\'accessibilità non ha più la tabella con le sue righe');
+  await p.ctx.close(); return cosa.length ? {ok: false, dettaglio: cosa.join('; ')} : true;
+});
+await prova('decisione 2: al computer l\'ordine delle colonne non cambia (Mean score dopo Judgment)', async () => {
+  const p = await nuova({w: 1440, h: 900, ridotto: true}); await attesa(p, 400);
+  const t = await p.evaluate(() => [...document.querySelectorAll('.tabella-banco thead th')].map((x) => x.textContent.trim()));
+  await p.ctx.close(); return t.indexOf('Mean score') === 6 ? true : {ok: false, dettaglio: t.join(' | ')};
+});
+await prova('decisione 3: all\'ingresso del tratto «Sign in and start» il terminale ha già la prima riga, prima che il primo passo arrivi nella fascia di mezzo', async () => {
+  const p = await nuova({w: 1440, h: 900}); await attesa(p, 600);
+  await p.evaluate(() => { const s = document.querySelector('#starttitle').closest('section'); scrollTo(0, scrollY + s.getBoundingClientRect().top - 640); });
+  await attesa(p, 1500);
+  const r = await p.evaluate(() => { const l = [...document.querySelectorAll('[data-avvio-schermo] .riga')], g = document.querySelector('[data-passo-avvio="login"]').getBoundingClientRect(); return {stampate: l.filter((x) => x.dataset.stampata === 'true').length, passoY: Math.round(g.top), h: innerHeight}; });
+  await p.ctx.close();
+  return r.passoY > r.h * 0.55 && r.stampate >= 1 ? true : {ok: false, dettaglio: `righe stampate ${r.stampate}, il passo è a ${r.passoY} px su ${r.h}`};
+});
+await prova('decisione 5: i due grigi attenuati stanno a 4,5:1 o più sul loro fondo (#7a7a7d sul terminale, #8d8a88 sulla superficie)', async () => {
+  const p = await nuova({w: 1440, h: 900, ridotto: true});
+  const r = await p.evaluate(() => { const css = getComputedStyle(document.documentElement); const v = (n) => css.getPropertyValue(n).trim();
+    const lum = (hex) => { const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+    const cr = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+    return {terminale: cr(v('--colore-terminale-debole'), v('--colore-terminale')), superficie: cr(v('--colore-testo-debole'), v('--colore-superficie')), t: v('--colore-terminale-debole'), s: v('--colore-testo-debole')}; });
+  await p.ctx.close();
+  return r.terminale >= 4.5 && r.superficie >= 4.5 ? true : {ok: false, dettaglio: `terminale ${r.t} ${r.terminale.toFixed(2)}:1, superficie ${r.s} ${r.superficie.toFixed(2)}:1`};
+});
+for (const [w, h] of [[820, 1180], [1440, 900], [390, 844]]) {
+  await prova(`decisione 7, ${w}: i titoli non si sillabano da soli`, async () => {
+    const p = await nuova({w, h, ridotto: true}); await attesa(p, 300);
+    const r = await p.evaluate(() => [...document.querySelectorAll('.titolo, .tratto__titolo, .piede__invito')].map((e) => getComputedStyle(e).hyphens).filter((x) => x === 'auto').length);
+    await p.ctx.close(); return r === 0 ? true : {ok: false, dettaglio: `${r} titoli con hyphens: auto`};
+  });
+}
+await prova('il tasto s: salva la regola come il programma (riga «saved …»), poi applica la modifica; la riga dei tasti e i lettori di schermo lo conoscono', async () => {
+  const p = await nuova({w: 1440, h: 900, ridotto: true}); await domandaAttesa(p); const cosa = [];
+  const lettere = await p.$$eval('[data-sessione] .riga .tasto', (b) => b.map((x) => x.dataset.r).join(''));
+  if (lettere !== 'ynafs') cosa.push('le lettere della domanda: ' + lettere);
+  await p.keyboard.press('s'); await attesa(p, 600);
+  const r = await p.evaluate(() => ({righe: [...document.querySelectorAll('[data-sessione] [data-righe] .riga')].map((x) => x.textContent), file: document.querySelector('[data-file]').dataset.cambiato}));
+  if (!r.righe.some((x) => /^saved "Edit\(README\.md\)" in .*settings\.local\.json$/.test(x))) cosa.push('manca la riga «saved …»');
+  if (!r.righe.some((x) => /Edited README\.md \(1 replacement\)/.test(x)) || r.file !== 'true') cosa.push('la modifica non è stata applicata');
+  const tasti = await p.$$eval('[data-tasti] [data-r]', (b) => b.map((x) => x.dataset.r).join(''));
+  if (tasti !== 'ynafs') cosa.push('la riga dei tasti del telefono: ' + tasti);
+  await p.ctx.close(); return cosa.length ? {ok: false, dettaglio: cosa.join('; ')} : true;
+});
+for (const [w, h] of [[390, 844], [360, 740], [344, 882], [320, 568]]) {
+  await prova(`riga dei sei tasti a ${w}: ognuno da dito (44 px) e dentro lo schermo${w === 320 ? ', in due righe da tre' : ''}`, async () => {
+    const p = await nuova({w, h, ridotto: true, tocco: true}); await attesa(p, 400);
+    const t = await p.$$eval('[data-tasti] .tasti__tasto', (b) => b.map((x) => { const r = x.getBoundingClientRect(); return [Math.round(r.width * 10) / 10, Math.round(r.height), Math.round(r.right), Math.round(r.top)]; }));
+    await p.ctx.close(); const cosa = [];
+    if (t.length !== 6) cosa.push(`sono ${t.length}`);
+    if (t.some((x) => x[0] < 43.9 || x[1] < 44)) cosa.push('misure: ' + t.map((x) => `${x[0]}×${x[1]}`).join(' '));
+    if (t.some((x) => x[2] > w)) cosa.push('uno esce dallo schermo');
+    const righe = new Set(t.map((x) => x[3])).size; if (w === 320 ? righe !== 2 : righe !== 1) cosa.push(`${righe} righe`);
+    return cosa.length ? {ok: false, dettaglio: cosa.join('; ')} : true;
+  });
+}
+
+// ================= accessibilità (Lighthouse, 13/12/2026): trovata guardando, ora è un controllo =================
+for (const [w, h] of [[1440, 900], [390, 844], [820, 1180]]) {
+  await prova(`accessibilità ${w}: niente di focalizzabile dentro un elemento aria-hidden; il nome di ogni comando contiene il testo che si vede`, async () => {
+    const p = await nuova({w, h, ridotto: true, tocco: w < 900}); await attesa(p, 700);
+    const r = await p.evaluate(() => {
+      const norm = (t) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+      const visibile = (e) => e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
+      const focalizzabile = (e) => !e.disabled && e.tabIndex >= 0 && visibile(e);
+      const dentro = [...document.querySelectorAll('[aria-hidden="true"]')].flatMap((c) => [...c.querySelectorAll('a[href], button, input, select, textarea, [tabindex]')].filter(focalizzabile).map((e) => `${e.tagName.toLowerCase()}.${String(e.className).split(' ')[0]}`));
+      const nomi = [...document.querySelectorAll('a[aria-label], button[aria-label]')].filter((e) => visibile(e) && !e.closest('[aria-hidden="true"]')).flatMap((e) => {
+        const c = e.cloneNode(true); c.querySelectorAll('[aria-hidden="true"], .solo-lettori').forEach((x) => x.remove());
+        const t = norm(c.textContent); return t && !norm(e.getAttribute('aria-label')).includes(t) ? [`«${t}» non è nel nome «${e.getAttribute('aria-label')}»`] : [];
+      });
+      return {dentro, nomi};
+    });
+    await p.ctx.close();
+    const cosa = [...(r.dentro.length ? [`focalizzabile dentro aria-hidden: ${r.dentro.join(', ')}`] : []), ...r.nomi];
+    return cosa.length ? {ok: false, dettaglio: cosa.join('; ')} : true;
+  });
+}
 
 await browser.close(); server.close();
 const no = esiti.filter((e) => !e.ok);

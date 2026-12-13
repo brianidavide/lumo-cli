@@ -1,3 +1,118 @@
+# Progresso · incarico 13 (le dieci decisioni, 24 lingue, SEO/GEO/OG, GitHub Pages; ruolo design-build)
+
+- **Fatto**: le cinque decisioni che toccano la pagina (§8: 1, 2, 3, 5, 7; le altre cinque non cambiano niente), la pagina costruita dai testi in 24 lingue
+  (`site/`), SEO, GEO, Open Graph e Twitter, 404, `pages.yml`, `blocchi-nuovi.md`, catalogo aggiornato, prove nei tre motori sugli stessi file.
+- **In corso**: niente (le prove del giro 3 sui file finali: `prove/lingue-seo/corse/finale-3/`).
+- **Prossimo passo**: il proprietario guarda i video dei movimenti nuovi (sotto); il coordinatore fa commit e push di `site/` e del workflow; poi
+  Settings → Pages → Source: **GitHub Actions** (una volta, io non posso).
+- **Ultimo comando**: `node lavoro/site-build.mjs` (24 lingue scritte, 73 file), `node lavoro/controlla-sito.mjs` (1330 controlli, 0 no).
+- **Problemi aperti**: «Scelte per il proprietario» e «Per il coordinatore», sotto.
+
+## Come rifare la build (documentato in `lavoro/SITO.md`)
+
+```
+export PLAYWRIGHT=/workspace/test-playwright/node_modules/playwright/index.mjs
+node design/percorso/lavoro/site-build.mjs               # site/ dai testi di design/testi/<lingua>/ (una lingua si pubblica solo se completa e della forma dell'inglese)
+node design/percorso/lavoro/controlla-sito.mjs           # controlli statici; prova-pages.mjs <motore> li prova in un browser sotto /lumo-cli/
+node design/percorso/lavoro/site-build.mjs --percorso    # l'inglese per le prove e il catalogo (percorso/index.html); poi lavoro/genera-prova-de.mjs
+```
+
+## Le dieci decisioni (decisioni-proprietario.md §8)
+
+| N. | Che cosa ho fatto | Dove | Come si vede |
+|---|---|---|---|
+| 1 | fra 40 e 64rem la sessione sta sopra i comandi come sotto i 40rem; a 390×844 il file sotto la sessione guadagna 4 px (`.sessione .file` margine `--spazio-3` sotto i 40rem) | `componenti.css` | controllo «decisione 1»: la domanda è nel primo schermo a 390×844, 768×1024, 750×832, 951×669, 1440×900 e il file a 390×844 (844 su 844); la copia di prima: file a 848, domanda a 847 e 910 |
+| 2 | al telefono «Mean score» con le barre è la seconda colonna (tabella come griglia, righe con `--r`, ruoli ARIA espliciti); al computer l'ordine è lo stesso | `pagina.css`, `lavoro/pagina.mjs` | controllo «decisione 2»: la media finisce dentro i 390 px e l'albero dell'accessibilità ha ancora la tabella |
+| 3 | la prima riga del terminale si stampa all'ingresso del tratto (`inVista(tratto, verso(1), 0.1)`) | `pagina.js` | prima 0 righe, dopo 1 riga con il passo ancora fuori dalla fascia di mezzo (`chrome/avvio-terminale-prima|dopo.mp4`, misure in `misure/`) |
+| 5 | `--colore-terminale-debole` #7a7a7d, `--colore-testo-debole` #8d8a88 | `tokens.css` | contrasto reso: 7 letture su 10393 sotto il minimo, tutte prese a metà di un'entrata (prima 1417 a 4,44-4,47:1); `controlla-valori`: 18 colori, 0 senza fonte |
+| 7 | niente `hyphens: auto` nei titoli (`.titolo`, `.tratto__titolo`, `.piede__invito`) | `componenti.css`, `pagina.css` | controllo «decisione 7»: nessun titolo con `hyphens: auto` a 390, 820, 1440 (prima 10) |
+| 4, 6, 8, 9, 10 | nessuna modifica (altezza fissa dei permessi, niente segno «esce dal sito», scene più alte degli schermi piccoli accettate, movimenti di menu e permessi invariati, terminale come tappa di Tab) | — | — |
+
+`confronta-scelta.mjs` contro `../direzione` sui file finali: **uscita 0** a 1440×900, 1024×768, 1366×640, 390×844 (stato finale con le animazioni, con movimento ridotto e a scena finita: `04-confronta-scelta/finale-2`, `finale-ridotto-2`, `finale-vivo-2`); le nuove differenze dichiarate in `ammesse.json` sono 24 (testi di Codex per v0.12.0, versione v0.12.0, i due colori, il tasto `s`) e le 9 vecchie non più usate sono tolte.
+
+## La pagina multilingue
+
+- **Fonte unica**: `lavoro/pagina.mjs` (era `index.html`: stesse classi e attributi) + `lavoro/md.mjs` (legge i blocchi di `site.md`) + `lavoro/site-build.mjs`. `percorso/index.html` e `prova-de.html` sono ora **generati**: non si modificano a mano.
+- **Una lingua si pubblica solo se la sua cartella è completa**: `site.md`, `seo.json`, `llms.txt`; tutti gli identificatori dell'inglese, stessa forma (paragrafi, recinzioni, tabelle), recinzioni di codice identiche (eccezione: la richiesta di esempio), stessi indirizzi, stessi numeri del benchmark; `seo.json` con tutti i campi e le stesse domande. Altrimenti non si pubblica e il rapporto (`build/rapporto.json`) dice perché. Provata su sette copie guaste (`testi-guasti/`: tutte rifiutate, `nl` intatta pubblicata).
+- **Oggi**: le 24 lingue sono pubblicate, 0 avvisi (`build/rapporto.json`). `controlla-lingue.mjs` della skill: 0 errori, 0 avvisi su 23 lingue (`controlla-lingue-2.txt`; la controprova su un dizionario guasto vede il link cambiato e il blocco mancante).
+- **Testo che era nell'HTML o in JS** → blocchi: `nav.all`, `data.replay`, `notfound.title|text|home` (`design/testi/blocchi-nuovi.md`; le traduzioni di Codex li hanno tutti). Etichette di modalità, copia, tasti, titoli, tabelle e la scena del primo schermo (richiesta, diff, domanda) vengono dai blocchi; ciò che il programma stampa resta in inglese, con `lang="en"` sulle pagine non inglesi dove non porta etichette tradotte.
+- **Posto dei tre blocchi nuovi di v0.12.0** (`testi/en/report.md`): `work.schedules` nel passo «lavoro» della prima sessione (dopo `work.files`); `data.providers` nella colonna «Sent to Lumo» dei dati, dopo `data.network`; `integrations.mail` nella colonna di sinistra delle integrazioni dopo `integrations.claude`, e `integrations.hosts` va a destra sotto il file di Zed (l'ordine dei blocchi di Codex resta quello della pagina: claude, mail | zed, hosts).
+- **Il tasto `s`** (la domanda di 0.12.0 ha «[s]ave as a rule»): lettera della domanda, tasto del telefono (sei tasti da 44 px; sotto i 340 px due righe da tre), risposta come il programma (`saved "Edit(README.md)" in …`, poi la modifica). Controllo «il tasto s».
+- **Il cambio di lingua tiene la sezione** (`#permissionstitle` in ogni lingua): provato in tutti e tre i motori sotto `/lumo-cli/`.
+- **Parole che non vanno a capo nel mezzo**: `.intero` per le parole con il trattino, le date e `lumo-cli`; il numero e il suo segno o la sua unità («85 %», «9 h») con uno spazio non separabile.
+- **Alfabeti**: `alfabeti-qa.mjs` su 24 pagine: ogni lettera (greco, cirillico, diacritici di tutte le lingue) è disegnata da un carattere servito dalla pagina (Inter ha latino, latino esteso, greco, cirillico; JetBrains Mono per il terminale). I sottoinsiemi greco e cirillico (38 KB) arrivano in ogni pagina perché l'elenco delle lingue scrive «български» e «Ελληνικά».
+
+## SEO, GEO, Open Graph (da `seo.json`; `lavoro/site-build.mjs`)
+
+`<title>`, descrizione, `robots`, `canonical`, `hreflang` per ogni lingua pubblicata più `x-default`, Open Graph (titolo, descrizione, url, `og:locale` e alternative, immagine 1200×630 con testo alternativo), Twitter Card `summary_large_image`, JSON-LD `SoftwareApplication` (`softwareVersion` 0.12.0, `url`, `inLanguage`, `image`, `downloadUrl`, offerta a prezzo 0) e `FAQPage` (le stesse domande e risposte della pagina: controllato), `sitemap.xml` con le alternative, `robots.txt`, `llms.txt` in `/` e in ogni `<lingua>/`, `404.html`, `.nojekyll`, `favicon.svg` (il gattino) e `apple-touch-icon.png`. Immagine unica in inglese, fatta dalla pagina vera con il banner del terminale (`assets/og.png`, `--og` la rifà). Lighthouse (Chrome MCP, `chrome/lighthouse-*`): **de mobile 100/100/100/100** (accessibilità, pratiche, SEO, navigazione per agenti) dopo aver corretto i tre difetti che aveva trovato (pulsante ↻ dentro `aria-hidden`, nome del marchio e del tasto `web_search` senza il testo visibile; ora c'è un controllo che li vede sulla copia di prima).
+
+## Prove (sugli stessi file; impronte in `impronte-2-congelati.txt` e `impronte-3-finali.txt`)
+
+Corse: `corse/finale-1` (file di prima della correzione, tenuta come traccia), `finale-2` (pagina del percorso e 24 lingue, `site-2`), `finale-3` (sui file finali, per dipendenza dopo l'ultima correzione).
+
+| Prova | Chromium | Firefox | WebKit |
+|---|---|---|---|
+| Controlli del completamento (`lavoro/controlli-completamento.mjs`, giro 3 sui file finali) | 73 su 73 | 70 su 70 | 70 su 70 |
+| …di cui nuovi: le dieci decisioni, il tasto `s`, la riga dei sei tasti, accessibilità (aria-hidden con comandi dentro, nome che contiene il testo visibile) | 15+1+4+3 | idem | idem |
+| Controprova dei nuovi controlli sulla copia di prima (`00-partenza/copia`) | 12 su 15 non passano (gli altri 3 sono controlli che valgono anche prima: ordine al computer, domanda a 768 e 1440), 1 su 1 (`s`), 4 su 4 (sei tasti), 3 su 3 (accessibilità) | — | — |
+| Menu e lingue sopra la pagina, la pagina torna com'era (`sopra-qa`) | 102 ok, 0 NO | 102 ok, 0 NO | 102 ok, 0 NO |
+| Pagine sotto `/lumo-cli/`: 24 lingue aperte, console pulita, fogli e caratteri, sessione, cambio lingua con la sezione, 404 a tre profondità, sitemap, robots, llms (`prova-pages.mjs`, file finali) | 251 su 251 | 251 su 251 | 251 su 251 |
+| Stesso impianto del sito già provato dopo l'ultima correzione (rettangolo di ogni elemento e altezza, 5 pagine × 6 larghezze) | 0 diversi su 30 | 0 su 30 | 0 su 30 |
+| Controlli statici del sito (`controlla-sito.mjs`) e la loro controprova su 15 copie guaste | 1330 su 1330; 15 difetti su 15 visti | — | — |
+| Accessibilità delle 24 lingue × 3 larghezze (`controlla-accessibilita.mjs`) | 72 su 72 | — | — |
+| Alfabeti (greco, cirillico, diacritici di 24 lingue) | nessuna lettera in un carattere non servito dalla pagina | — | — |
+| `controlla-lingue.mjs` sulle 23 lingue | 0 errori, 0 avvisi | — | — |
+| Esame impaginazione, testo 100%, 36 larghezze (soglie + dispositivi + schermi bassi) × 16 pagine/stati, pagina inglese (giro 2) | 361 | 358 | 507 (150 «TASTI SOPRA»: artefatto) |
+| Esame, testo del browser 125/150/200% × 360, 820, 1440 | 513 | 496 | — |
+| Esame, zoom 125/150/200% | 453 | 455 | 497 |
+| Esame, testo del sistema (Chrome 146+) | 443 | — | — |
+| `dispositivi-qa.mjs`: 15 dispositivi × 16 pagine/stati | 176 su 236 casi | 172 | 228 |
+| **Esame delle 24 lingue**: 72 pagine/stati × 36 larghezze (giro 2) | 1353 | 1355 | 5680 (4320 «TASTI SOPRA») |
+| Contrasto reso (minimi 4,5 e 3) | 7 su 10393 testi (letture a metà di un'entrata); prima 1417 | — | — |
+| Pulsanti finti / transizioni cancellate | nessun conflitto / 32 casi puliti | — | — |
+| Il catalogo si apre (390, 820, 1440 e la copia simulata) | 4 su 4 | 4 su 4 (una volta su quattro l'apertura a 390 supera i 30 s alla prima prova dopo le corse lunghe: 3 ripetizioni 4 su 4) | 4 su 4 (ammesso solo il messaggio WebKit del ResizeObserver nelle cornici, vedi sotto) |
+| `controlla-sorgenti.mjs` / `controlla-valori.mjs` | in ordine / 18 colori e 2 caratteri, 0 senza fonte | — | — |
+| `confronta-scelta.mjs` contro `../direzione` | uscita 0 a 1440×900, 1024×768, 1366×640, 390×844; stato finale con le animazioni, con movimento ridotto e a scena finita; pixel diversi 4,54% / 13,93% / 1,94% / 29,17%, tutti da differenze dichiarate | — | — |
+
+**Che cosa sono le segnalazioni che restano** (giro 2, `corse/finale-2/*.log`):
+- *Pagina inglese*: le intestazioni «Mean time» e «Total messages» a due righe (STRETTO, come prima, ma 266 contro 514), la sessione o la tabella dei permessi più alte degli schermi piccoli (FUORI VISTA, decisione 8), e «SPEZZATA»/«UNA PAROLA PER RIGA» solo nella pagina di prova di lunghezza (`tedesco-lungo`, composti inventati lunghi quanto due parole, senza sillabazione per la decisione 7). A 125% su 360 px restano le due intestazioni.
+- *24 lingue* (Chromium 1353 = 1323 intestazioni della tabella a due righe in 22 lingue + 24 elenco delle lingue 29 px sotto lo schermo a 1280×481 + 4 «terminálügynöke» spezzata in ungherese a 1024 + 2 titolo polacco a una parola per riga a 1024): nessun testo coperto o tagliato, nessuna scheda o scena fuori dallo schermo in più rispetto all'inglese. Firefox: gli stessi + 2 «9 h» a capo nel mezzo in francese (corretti: 0 nel sito costruito dopo, provato in `mirate/`).
+- *La prima corsa* (`finale-1`, file di prima delle correzioni) aveva in più 266 «A CAPO NEL MEZZO» (97 «85 %» a capo fra numero e segno in da, fr, lt, sk, sl; 57+23+27 «lumo-cli» spezzato al trattino; le parole con l'articolo del maltese) e 42 «SOPRA» dell'etichetta maltese: corretti (`.intero` anche per «lumo-cli» e dentro i collegamenti, spazio non separabile fra numero e segno o unità, `metodo.lingue.config.mjs`), e controllati nel giro 2.
+- *WebKit «TASTI SOPRA»*: l'artefatto già noto dello strumento con i collegamenti in colonne CSS (rettangolo di misura nulla a −203 px), qui l'elenco delle 24 lingue.
+
+## Movimenti toccati (movimento-visibile.mjs; video in `chrome/`, misure in `misure/`; Chrome MCP, posto `lumo-direzione`, 1440×900 mouse e tastiera, 390×844 tocco emulato)
+
+| Movimento | Prima | Adesso | Nota |
+|---|---|---|---|
+| Terminale «Sign in and start»: la prima riga all'ingresso del tratto | 0 righe dopo l'ingresso; la finestra vuota finché il passo non arriva nella fascia di mezzo | 1 riga (`$ lumo-cli login`) a ~0,5 s dall'ingresso del tratto (0,2 s di `--ritardo-vista`), a scatto in un fotogramma | `avvio-terminale-prima|dopo.mp4`; solo al computer, sotto i 64rem il terminale stampa tutto all'ingresso come prima |
+| Risposta `s` | non c'era | come `y`, con una riga attenuata in più (`saved "Edit(README.md)" in …`) | `sessione-tasto-s-1440.png`, `-390.png`; un tocco emulato arriva come mouse |
+| Cambio di lingua | — | tiene la sezione | provato nei tre motori (`pages/`) |
+
+Un movimento nuovo si chiude solo dopo che il proprietario l'ha visto a velocità vera: i due video sono pronti. Gli altri movimenti (menu, permessi, lingue, schede) non sono cambiati: stesse regole CSS.
+
+## Scelte per il proprietario (difetti minori, con la foto)
+
+1. **Tasto `s`: sposta il file di 20 px al computer** (65 px a 390): il programma stampa una riga in più e lo schermo della sessione (16 righe) non ne ha. Per tenerla ferma servirebbe una riga in più (`--righe-schermo` 17), che spinge il file fuori dal primo schermo a 1366×640 (630 → 654 su 640). Con y, n, a, f nessuno spostamento al computer (come prima).
+2. **Titolo spezzato a metà parola senza sillabazione** (conseguenza della decisione 7): in ungherese a 1024 «terminálügynök/e» con la «e» sola in una riga (`foto/hu-1024-titolo-spezzato.png`); in polacco a 1024 una parola per riga. La via che rispetta la decisione: Codex mette un trattino morbido (U+00AD) nelle parole lunghe dei titoli (`hyphens: manual` lo onora; lo spezzare automatico no). Sono 4+2 casi in 24 lingue × 36 larghezze.
+3. **Barra della finestra più alta con un titolo lungo al telefono** (de, fi): «Beispiel für die Freigabe einer Dateiänderung» e il tasto ↻ non stanno in una riga a 390 px e la barra diventa di due righe (+20 px) (`foto/fi-390-barra-finestra-alta.png`).
+4. **Il file della sessione e il primo schermo, con i testi nuovi più lunghi**: a 360×740 il file finisce a 877 px (prima 848), a 344×882 (Fold chiuso) a 958 (prima 872: il titolo e l'attacco di v0.12.0 hanno una riga in più e la riga dei tasti ha il sesto tasto); la domanda resta nel primo schermo. A 390×844 il file sta nel primo schermo (844).
+5. **Elenco delle lingue aperto a 1280×481**: 29 px sotto lo schermo, in tutte e 24 le pagine. Le quattro colonne partono sotto i 480 px di altezza (30rem): fra 481 e ~520 le 24 voci in due colonne non ci stanno. Alzare la soglia a 32rem le terrebbe in quattro colonne (è composizione).
+6. **Pagina 404 solo in inglese** (una sola per tutto il sito: GitHub Pages non conosce la lingua di chi arriva), con l'elenco delle lingue; e **nessun cambio di lingua automatico** dal browser (sito statico; `x-default` è l'inglese).
+
+## Per il coordinatore
+
+- **Prima di pubblicare**: Settings → Pages → Source: «GitHub Actions». `pages.yml` parte su push a `main` con cambi in `site/**` o a mano, lancia `controlla-sito.mjs` e si ferma se qualcosa non torna.
+- **Server rimasti accesi** (non posso fermarli senza `kill`): `lavoro/servi-pages.mjs` su 127.0.0.1:8741 (`site/` sotto `/lumo-cli/`), due server statici su 8742 (percorso) e 8743 (copia di prima). Si chiudono con la sessione.
+- **WebKit**: «TASTI SOPRA» (4320 nell'esame delle lingue, 150 in quello dell'inglese) è l'artefatto già noto dello strumento con i collegamenti in colonne CSS; non è un difetto della pagina. Il messaggio «ResizeObserver loop completed with undelivered notifications» arriva solo dalle cornici dei dispositivi del catalogo con WebKit e movimento ridotto: la pagina caricata da sola alle quindici misure non lo emette, e non viene da `pagina.js` (provato con un richiamo rimandato a un timer: lo dice lo stesso); il controllo del catalogo lo ammette per WebKit, dichiarato nel codice.
+- **WebKit, «copia non riuscita»**: sotto carico Playwright ripeteva il clic scorrendo la pagina (la riga di stato della sessione entra a ~1,3 s e sposta di 1,7 px ciò che sta sotto; non è CLS: 0,0001-0,0004 misurato). Il controllo ora aspetta la fine dell'arrivo: 3 volte su 3 in WebKit, e in Chromium e Firefox.
+- **`site/` è un prodotto della build**: non si modifica a mano; se una lingua esce dall'elenco la sua cartella resta (la build non cancella).
+- **Strumento**: il filtro `limiti` di `esame-impaginazione.mjs` nomina un elemento con il testo proprio: una parola con il trattino in uno span a parte (`.intero`) non compare nel nome; `metodo.lingue.config.mjs` lo aggira dichiarando il pezzo prima della parola («Lingwa»). `alfabeti-qa.mjs` dice «ogni lettera la disegna un carattere del sistema» per dire il contrario di ciò che controlla (nessuna lettera in un carattere che non sia servito dalla pagina).
+- **Spazio**: `prove/lingue-seo/` pesa 2,2 GB (foto dei giri). Esiti validi: `corse/finale-2`, `finale-3`, `finale-4` con `qa-2`, `qa-lingue-2`; `finale-1` (con `qa` e `qa-lingue`) è la traccia del giro prima delle correzioni e si può togliere. Non ho cancellato niente.
+- **Regola da proporre** (`regole_proposte`): una pagina con un elemento che appare mentre la sessione arriva sposta di 1-2 px ciò che sta sotto: le prove di un gesto aspettano la fine dell'arrivo (fonte: `references/prove.md`, «Una misura confronta cose dello stesso momento»). Non rinumera niente.
+- Non ho eseguito `controlla-direzione.mjs` né `confronta-riferimenti.mjs --controlla`: non ho toccato direzione né osservazioni.
+
+---
+
 # Progresso · incarico 11 (completamento della pagina intera, ruolo design-build)
 
 - **Fatto**: stati, errori, ripieghi e larghezze della pagina intera, senza cambiare colori, caratteri, composizione, curve e durate; catalogo cresciuto;

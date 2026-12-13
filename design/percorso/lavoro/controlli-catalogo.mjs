@@ -21,7 +21,9 @@ for (const [w, h] of [[390, 844], [820, 1180], [1440, 900]]) {
     if (r.voci !== 15 || r.righe !== 15) cosa.push(`voci ${r.voci}, righe della matrice ${r.righe}`);
     if (r.tratti !== 9) cosa.push(`tratti ${r.tratti} invece di 9`);
     if (r.token < 80) cosa.push(`token ${r.token}`);
-    const vere = err.filter((x) => !/Blocked script execution|sandboxed/.test(x)); if (vere.length) cosa.push('errori: ' + vere.slice(0, 2).join(' | '));
+    // «ResizeObserver loop completed with undelivered notifications» (solo WebKit, con il movimento ridotto): lo dice WebKit per la pagina caricata nelle cornici dei dispositivi del catalogo
+    // (provato il 13/12/2026: la stessa pagina caricata da sola a ognuna delle quindici misure, con movimento ridotto e tocco, non lo dice mai; non viene da pagina.js: con un richiamo rimandato a un timer lo dice lo stesso). Non è un errore: lo spec lo chiama notifica e non è un'eccezione.
+    const vere = err.filter((x) => !/Blocked script execution|sandboxed/.test(x) && !(motore === 'webkit' && /ResizeObserver loop completed with undelivered notifications/.test(x))); if (vere.length) cosa.push('errori: ' + vere.slice(0, 2).join(' | '));
     await ctx.close(); return cosa.length ? cosa.join('; ') : true;
   });
 }

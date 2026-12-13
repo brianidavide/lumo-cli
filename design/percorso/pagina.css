@@ -7,7 +7,7 @@
 .tratto--superficie .riga-comando, .tratto--superficie .file { background: var(--colore-fondo); }
 .tratto--superficie .tabella-banco th, .tratto--superficie .tabella-banco td { border-bottom-color: var(--colore-bordo); }
 .tratto__dentro { max-width: var(--larghezza-pagina); margin: 0 auto; padding: 0 var(--margine-pagina); }
-.tratto__titolo { margin: 0 0 var(--spazio-6); font-size: var(--testo-tratto); line-height: var(--interlinea-titolo); letter-spacing: var(--spaziatura-titolo); font-weight: var(--peso-titolo); text-wrap: balance; max-width: var(--larghezza-lettura); hyphens: auto; overflow-wrap: break-word; }
+.tratto__titolo { margin: 0 0 var(--spazio-6); font-size: var(--testo-tratto); line-height: var(--interlinea-titolo); letter-spacing: var(--spaziatura-titolo); font-weight: var(--peso-titolo); text-wrap: balance; max-width: var(--larghezza-lettura); overflow-wrap: break-word; }
 :where(.tratto) p { max-width: var(--larghezza-lettura); color: var(--colore-testo-secondario); margin: 0 0 var(--spazio-4); }
 :where(.tratto--terminale) p { color: var(--colore-terminale-testo); }
 .tratto .riga, .tratto .pacco__riga { margin: 0; max-width: none; }
@@ -39,7 +39,7 @@
 
 /* ---------- 3. permessi ---------- */
 .permessi { display: grid; gap: var(--spazio-7); }
-.modi { margin: var(--spazio-5) 0 0; display: grid; gap: var(--spazio-3); max-width: var(--larghezza-lettura); }
+.modi { margin: var(--spazio-5) 0 var(--spazio-5); display: grid; gap: var(--spazio-3); max-width: var(--larghezza-lettura); }
 .modi > div { padding-left: var(--spazio-4); border-left: var(--linea-fuoco) solid var(--colore-terminale-riga); transition: border-color var(--durata-media) var(--curva-uscita); }
 .modi > div[data-scelto="true"] { border-left-color: var(--colore-accento-chiaro); }
 .modi dt { font-family: var(--font-terminale); font-size: var(--testo-piccolo); }
@@ -52,6 +52,7 @@
 
 /* ---------- 4. dati: la richiesta attraversa la strada fra le due colonne ---------- */
 .viaggio { display: grid; gap: var(--spazio-6); }
+.viaggio .blocco-comandi { margin-bottom: var(--spazio-4); max-width: var(--larghezza-lettura); } /* il comando e il paragrafo che lo segue non si toccano */
 .viaggio__dove { font-size: var(--testo-cifra); color: var(--colore-testo); margin-bottom: var(--spazio-4); }
 .viaggio__dove code { font-size: inherit; }
 .viaggio__lato--qui .viaggio__dove code { color: var(--colore-accento-chiaro); }
@@ -69,6 +70,7 @@
 /* ---------- 5. integrazioni ---------- */
 .integra { display: grid; gap: var(--spazio-7); }
 .integra .riga-comando { margin-bottom: var(--spazio-4); max-width: var(--larghezza-lettura); }
+.integra .file--codice { margin-bottom: var(--spazio-4); }
 .file--codice { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "nome copia" "codice codice"; align-items: start; row-gap: var(--spazio-2); }
 .file--codice .file__nome { grid-area: nome; }
 .file__copia { grid-area: copia; }
@@ -105,6 +107,14 @@
 .tabella-banco th[scope="row"], .tabella-banco thead th:first-child { text-align: left; font-weight: var(--peso-normale); }
 .tabella-banco th[scope="row"] { color: var(--colore-testo); }
 .tabella-banco td { color: var(--colore-testo-secondario); font-family: var(--font-terminale); }
+/* al telefono la media con le barre sta subito dopo il nome della configurazione (decisione 2 del 13/12/2026, §8): la tabella diventa una griglia sola
+   (le righe e i gruppi spariscono come scatole, i ruoli nella pagina tengono la tabella per i lettori di schermo) e «Mean score» passa in seconda colonna */
+@media (max-width: 39.99rem) {
+  .tabella-banco { display: grid; grid-template-columns: repeat(9, max-content); width: max-content; min-width: 100%; }
+  .tabella-banco thead, .tabella-banco tbody, .tabella-banco tr { display: contents; }
+  .tabella-banco th, .tabella-banco td { grid-row: var(--r); }
+  .tabella-banco [data-col="media"] { grid-column: 2; }
+}
 .barra-cella { display: inline-block; margin-right: var(--spazio-2); color: var(--colore-accento-chiaro); letter-spacing: 0; }
 .barra-cella__vuota { color: var(--colore-terminale-riga); }
 .tabella-banco td[data-barra] { color: var(--colore-testo); }
@@ -126,7 +136,9 @@
 /* ---------- 9. piede ---------- */
 .piede { border-top: var(--linea) solid var(--colore-bordo); padding: var(--spazio-10) 0 var(--spazio-7); }
 .piede__dentro { max-width: var(--larghezza-pagina); margin: 0 auto; padding: 0 var(--margine-pagina); display: grid; gap: var(--spazio-7); }
-.piede__invito { margin: 0 0 var(--spazio-5); hyphens: auto; overflow-wrap: break-word; font-size: var(--testo-tratto); line-height: var(--interlinea-titolo); letter-spacing: var(--spaziatura-titolo); font-weight: var(--peso-titolo); }
+.piede__invito { margin: 0 0 var(--spazio-5); overflow-wrap: break-word; font-size: var(--testo-tratto); line-height: var(--interlinea-titolo); letter-spacing: var(--spaziatura-titolo); font-weight: var(--peso-titolo); }
+.piede__invito a { color: inherit; text-decoration-thickness: var(--linea-fuoco); text-decoration-color: var(--colore-accento-chiaro); text-underline-offset: var(--spazio-2); transition: color var(--durata-breve) var(--curva-uscita); }
+.piede__invito a:hover { color: var(--colore-accento-chiaro); }
 .piede__progetto { display: flex; flex-wrap: wrap; gap: var(--spazio-3) var(--spazio-5); align-items: center; color: var(--colore-testo-secondario); font-size: var(--testo-piccolo); }
 .piede__progetto p { margin: 0; max-width: var(--larghezza-lettura); }
 .piede__gatto { white-space: pre; font-family: var(--font-terminale); font-size: var(--testo-minimo); line-height: 1.15; }

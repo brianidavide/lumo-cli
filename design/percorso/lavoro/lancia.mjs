@@ -6,7 +6,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 const aqui = dirname(fileURLToPath(import.meta.url));
 const SKILL = '/home/dev/.claude/plugins/cache/swissknife/swissknife/0.56.2/skills/design-system-generator/scripts';
 const {servi} = await import(pathToFileURL(`${SKILL}/lib/servi.mjs`).href);
-const radice = resolve(aqui, '..');
+const radice = process.env.METODO_RADICE ? resolve(process.env.METODO_RADICE) : resolve(aqui, '..'); // METODO_RADICE: provare un'altra cartella (il sito costruito) con gli stessi strumenti
 const s = await servi(radice, {fresco: true});
 process.env.METODO_BASE = `http://127.0.0.1:${s.address().port}/`;
 const [strumento, ...resto] = process.argv.slice(2);
