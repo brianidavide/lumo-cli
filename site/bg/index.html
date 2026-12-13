@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="bg" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="text-scale" content="scale">
+<title>lumo-cli | Неофициален терминален агент за Proton Lumo</title>
+<meta name="description" content="С Proton Lumo редактирате файлове и изпълнявате команди в терминала. Неофициалният lumo-cli използва плана ви по подразбиране или API ключ с кредити.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://brianidavide.github.io/lumo-cli/bg/">
+<link rel="alternate" hreflang="en" href="https://brianidavide.github.io/lumo-cli/">
+<link rel="alternate" hreflang="bg" href="https://brianidavide.github.io/lumo-cli/bg/">
+<link rel="alternate" hreflang="cs" href="https://brianidavide.github.io/lumo-cli/cs/">
+<link rel="alternate" hreflang="da" href="https://brianidavide.github.io/lumo-cli/da/">
+<link rel="alternate" hreflang="de" href="https://brianidavide.github.io/lumo-cli/de/">
+<link rel="alternate" hreflang="el" href="https://brianidavide.github.io/lumo-cli/el/">
+<link rel="alternate" hreflang="es" href="https://brianidavide.github.io/lumo-cli/es/">
+<link rel="alternate" hreflang="et" href="https://brianidavide.github.io/lumo-cli/et/">
+<link rel="alternate" hreflang="fi" href="https://brianidavide.github.io/lumo-cli/fi/">
+<link rel="alternate" hreflang="fr" href="https://brianidavide.github.io/lumo-cli/fr/">
+<link rel="alternate" hreflang="ga" href="https://brianidavide.github.io/lumo-cli/ga/">
+<link rel="alternate" hreflang="hr" href="https://brianidavide.github.io/lumo-cli/hr/">
+<link rel="alternate" hreflang="hu" href="https://brianidavide.github.io/lumo-cli/hu/">
+<link rel="alternate" hreflang="it" href="https://brianidavide.github.io/lumo-cli/it/">
+<link rel="alternate" hreflang="lt" href="https://brianidavide.github.io/lumo-cli/lt/">
+<link rel="alternate" hreflang="lv" href="https://brianidavide.github.io/lumo-cli/lv/">
+<link rel="alternate" hreflang="mt" href="https://brianidavide.github.io/lumo-cli/mt/">
+<link rel="alternate" hreflang="nl" href="https://brianidavide.github.io/lumo-cli/nl/">
+<link rel="alternate" hreflang="pl" href="https://brianidavide.github.io/lumo-cli/pl/">
+<link rel="alternate" hreflang="pt" href="https://brianidavide.github.io/lumo-cli/pt/">
+<link rel="alternate" hreflang="ro" href="https://brianidavide.github.io/lumo-cli/ro/">
+<link rel="alternate" hreflang="sk" href="https://brianidavide.github.io/lumo-cli/sk/">
+<link rel="alternate" hreflang="sl" href="https://brianidavide.github.io/lumo-cli/sl/">
+<link rel="alternate" hreflang="sv" href="https://brianidavide.github.io/lumo-cli/sv/">
+<link rel="alternate" hreflang="x-default" href="https://brianidavide.github.io/lumo-cli/">
+<meta name="theme-color" content="#181716">
+<link rel="icon" href="../assets/favicon.svg?v=eedca622" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=6499a731">
+<link rel="preload" href="../assets/font/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/font/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="lumo-cli">
+<meta property="og:title" content="lumo-cli | Неофициален терминален агент за Proton Lumo">
+<meta property="og:description" content="Четете и редактирайте локални файлове с Proton Lumo в Linux, macOS или Windows. Независимият CLI ползва плана ви по подразбиране или API ключ с кредити.">
+<meta property="og:url" content="https://brianidavide.github.io/lumo-cli/bg/">
+<meta property="og:locale" content="bg_BG">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="da_DK">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="el_GR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="et_EE">
+<meta property="og:locale:alternate" content="fi_FI">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="ga_IE">
+<meta property="og:locale:alternate" content="hr_HR">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="lt_LT">
+<meta property="og:locale:alternate" content="lv_LV">
+<meta property="og:locale:alternate" content="mt_MT">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_PT">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sl_SI">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:image" content="https://brianidavide.github.io/lumo-cli/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="lumo-cli. Неофициален терминален агент за Proton Lumo.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="lumo-cli | Неофициален терминален агент за Proton Lumo">
+<meta name="twitter:description" content="Четете и редактирайте локални файлове с Proton Lumo в Linux, macOS или Windows. Независимият CLI ползва плана ви по подразбиране или API ключ с кредити.">
+<meta name="twitter:image" content="https://brianidavide.github.io/lumo-cli/assets/og.png">
+<meta name="twitter:image:alt" content="lumo-cli. Неофициален терминален агент за Proton Lumo.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.12.0","description":"Неофициален терминален агент за разработчици с Proton Lumo. Чете и променя файлове, търси код и изпълнява команди на обвивката с план или API ключ.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"Изтегляне на lumo-cli","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/bg/","inLanguage":"bg","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Платен ли е lumo-cli или са необходими API кредити?","acceptedAnswer":{"@type":"Answer","text":"Програмата е безплатна и с отворен код. По подразбиране тя използва същата квота по плана като уеб приложението на Lumo. При използване на API ключ за Lumo се изразходват API кредити."}},{"@type":"Question","name":"Кой обработва паролата ми за Proton?","acceptedAnswer":{"@type":"Answer","text":"Влизате в Proton през браузър. Proton обработва паролата, двуфакторното удостоверяване и ключовете ви за достъп. Програмата получава токени за сесията."}},{"@type":"Question","name":"Къде се съхраняват токените ми за вход?","acceptedAnswer":{"@type":"Answer","text":"Програмата използва macOS Keychain или Linux Secret Service, когато са налични. При Windows или без хранилище за ключове записва токените в ~/.config/lumo-cli/session.json. За записан API ключ за Lumo се използва същото хранилище, а при запис във файл — api-key.json. С lumo-cli status можете да проверите кое хранилище се използва."}}],"url":"https://brianidavide.github.io/lumo-cli/bg/","inLanguage":"bg"}</script>
+<link rel="stylesheet" href="../assets/fonts.css?v=2b8a0a0f">
+<link rel="stylesheet" href="../assets/tokens.css?v=a325ab0b">
+<link rel="stylesheet" href="../assets/componenti.css?v=0019e607">
+<link rel="stylesheet" href="../assets/pagina.css?v=38f6021a">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-copia-fatta="Копирано в клипборда" data-copia-fallita="Копирането не успя. Изберете текста и го копирайте ръчно.">
+<a class="salta" href="#principale">Към съдържанието</a>
+
+<header class="testata entra" style="--i:0">
+  <a class="marchio" href="./" aria-label="lumo-cli v0.12.0">
+    <span class="marchio__gatto" aria-hidden="true"> /\_/\
+( •ᴥ• )</span>
+    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.12.0</span></span>
+  </a>
+  <div class="testata__voci">
+    <nav class="menu" aria-label="Раздели на страницата" data-aperto="false">
+      <button class="menu__pulsante" type="button" aria-expanded="false" aria-controls="sezioni" aria-label="Раздели"><span class="menu__icona" aria-hidden="true"><span></span><span></span></span></button>
+      <ul class="testata__sezioni" id="sezioni">
+        <li class="testata__voce--menu"><a href="#installtitle">Инсталиране на lumo-cli</a></li>
+        <li><a href="#starttitle">Първа сесия</a></li>
+        <li class="testata__voce--menu"><a href="#exampletitle">Примерна промяна</a></li>
+        <li><a href="#permissionstitle">Разрешения</a></li>
+        <li><a href="#datatitle">Данни и съхранение</a></li>
+        <li class="testata__voce--menu"><a href="#integrationstitle">Интеграции</a></li>
+        <li class="testata__voce--menu"><a href="#quotatitle">Модели и квоти</a></li>
+        <li class="testata__voce--menu"><a href="#benchmarktitle">Сравнителен тест</a></li>
+        <li><a href="#faqtitle">Често задавани въпроси</a></li>
+      </ul>
+    </nav>
+    <div class="lingua" data-aperto="false">
+      <button class="lingua__pulsante" type="button" aria-expanded="false" aria-controls="lingue">
+        <span class="lingua__etichetta">Език на страницата</span>
+        <span>Български</span>
+        <span class="lingua__freccia" aria-hidden="true">▾</span>
+      </button>
+      <ul class="lingua__elenco" id="lingue">
+        <li><a lang="bg" href="./" aria-current="true">български</a></li>
+        <li><a lang="cs" hreflang="cs" href="../cs/">čeština</a></li>
+        <li><a lang="da" hreflang="da" href="../da/">dansk</a></li>
+        <li><a lang="de" hreflang="de" href="../de/">Deutsch</a></li>
+        <li><a lang="el" hreflang="el" href="../el/">Ελληνικά</a></li>
+        <li><a lang="en" hreflang="en" href="../">English</a></li>
+        <li><a lang="es" hreflang="es" href="../es/">español</a></li>
+        <li><a lang="et" hreflang="et" href="../et/">eesti</a></li>
+        <li><a lang="fi" hreflang="fi" href="../fi/">suomi</a></li>
+        <li><a lang="fr" hreflang="fr" href="../fr/">français</a></li>
+        <li><a lang="ga" hreflang="ga" href="../ga/">Gaeilge</a></li>
+        <li><a lang="hr" hreflang="hr" href="../hr/">hrvatski</a></li>
+        <li><a lang="hu" hreflang="hu" href="../hu/">magyar</a></li>
+        <li><a lang="it" hreflang="it" href="../it/">italiano</a></li>
+        <li><a lang="lt" hreflang="lt" href="../lt/">lietuvių</a></li>
+        <li><a lang="lv" hreflang="lv" href="../lv/">latviešu</a></li>
+        <li><a lang="mt" hreflang="mt" href="../mt/">Malti</a></li>
+        <li><a lang="nl" hreflang="nl" href="../nl/">Nederlands</a></li>
+        <li><a lang="pl" hreflang="pl" href="../pl/">polski</a></li>
+        <li><a lang="pt" hreflang="pt" href="../pt/">português</a></li>
+        <li><a lang="ro" hreflang="ro" href="../ro/">română</a></li>
+        <li><a lang="sk" hreflang="sk" href="../sk/">slovenčina</a></li>
+        <li><a lang="sl" hreflang="sl" href="../sl/">slovenščina</a></li>
+        <li><a lang="sv" hreflang="sv" href="../sv/">svenska</a></li>
+        <li class="lingua__nota">Очаква се превод</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main id="principale">
+<section class="eroe" aria-labelledby="titolo">
+  <div class="eroe__testo">
+    <h1 class="titolo entra" id="titolo" style="--i:1"><span class="titolo__nome">lumo-cli</span>, неофициален терминален агент за Proton Lumo</h1>
+    <p class="guida entra" style="--i:2"><span class="intero">lumo-cli</span> е независим проект без връзка с Proton. С вашия план за Lumo или с API ключ за Lumo можете да четете и редактирате файлове в проекта, да търсите в кода и да изпълнявате команди. Ръководството е за v0.12.0.</p>
+    <div class="azioni entra" style="--i:3">
+      <a class="comando" href="#installtitle">Инсталиране за Linux, macOS или Windows <span class="comando__freccia" aria-hidden="true">↓</span></a>
+      <div class="riga-comando"><code class="riga-comando__testo" id="cmd-npm">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm" aria-label="Копиране в клипборда"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+    </div>
+  </div>
+
+  <div class="sessione entra" style="--i:2" data-sessione data-etichette-modo="{&quot;ask&quot;:&quot;От ask към auto-edit&quot;,&quot;auto-edit&quot;:&quot;От auto-edit към yolo&quot;,&quot;yolo&quot;:&quot;От yolo към plan&quot;,&quot;plan&quot;:&quot;От plan към ask&quot;}">
+    <div class="finestra">
+      <div class="finestra__barra">
+        <h2 class="finestra__titolo" id="exampletitle">Пример за одобряване на промяна във файл</h2>
+        <button class="ripeti" type="button" aria-label="Повторно изпълнение на промяната" hidden>↻</button>
+      </div>
+      <div class="schermo" aria-live="polite" aria-describedby="esempio-descrizione" lang="en">
+        <div class="banner riga" data-passo>
+          <span class="banner__largo banner__gatto"><span class="t-violetto">  /\_/\  </span>
+<span class="t-viola"> ( •ᴥ• ) </span>
+<span class="t-viola"> ╰─────╯ </span></span>
+          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.12.0</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
+          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.12.0</span>
+lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span>
+        </div>
+        <div data-righe>
+          <p class="riga"><span class="t-violetto">›</span> <span data-prompt>Change the README.md heading from “Setup” to “Installation”.</span></p>
+          <p class="riga t-strumento">● read README.md</p>
+          <p class="riga t-debole">  1	# Setup</p>
+          <p class="riga t-strumento">● edit README.md</p>
+          <p class="riga t-strumento">  @@ -1,1 +1,1 @@</p>
+          <p class="riga t-rimozione">  -# Setup</p>
+          <p class="riga t-aggiunta">  +# Installation</p>
+          <p class="riga"><span class="t-domanda">?</span> Allow <span class="t-forte">edit README.md</span> ? [y]es / [n]o / [a]lways for edit / [f] always for this file / [s]ave as a rule: <span class="cursore" aria-hidden="true">_</span></p>
+        </div>
+      </div>
+      <div class="tasti" role="group" aria-label="Клавиши за одобряване на промени" data-tasti>
+        <button class="tasti__tasto" type="button" data-r="y" disabled>y</button>
+        <button class="tasti__tasto" type="button" data-r="n" disabled>n</button>
+        <button class="tasti__tasto" type="button" data-r="a" disabled>a</button>
+        <button class="tasti__tasto" type="button" data-r="f" disabled>f</button>
+        <button class="tasti__tasto" type="button" data-r="s" disabled>s</button>
+        <button class="tasti__tasto tasti__tasto--modo" type="button" data-tasto-modo aria-label="От ask към auto-edit" disabled>⇧⇥</button>
+      </div>
+      <div class="stato">
+        <span class="t-viola">◆</span> <span class="t-forte">lumo-max</span>
+        <span class="stato__sep">│</span>
+        <button class="modo" type="button" data-modo disabled aria-label="mode ask (⇧⇥): От ask към auto-edit"><span class="t-debole stato__lungo">mode </span><span class="modo__nome">ask</span><span class="t-debole stato__lungo"> (⇧⇥)</span></button>
+        <span class="stato__sep">│</span>
+        <span><span class="t-violetto">▰</span><span class="t-debole">▱▱▱▱<span class="stato__lungo">▱▱▱▱▱</span></span> 3%<span class="t-debole stato__quota-lunga"> of 256k</span></span>
+        <span class="stato__sep stato__sep--quota">│</span>
+        <span class="t-debole stato__quota-lunga">max 820 · lite 748</span>
+      </div>
+    </div>
+    <div class="file" data-file aria-live="polite">
+      <span class="file__nome">README.md</span>
+      <span class="file__righe"><span class="file__riga file__riga--prima"># Setup</span><span class="file__riga file__riga--dopo" aria-hidden="true"># Installation</span></span>
+    </div>
+    <p class="sessione__nota">Натиснете y, за да приложите промяната, или n, за да я отхвърлите. Сменете режима, за да видите кога програмата иска разрешение.</p>
+    <p class="solo-lettori" id="esempio-descrizione">Да приемем, че README.md съдържа само # Setup. В режим ask въведете следната заявка. Програмата показва промяната и иска разрешение.</p>
+  </div>
+</section>
+
+<!-- 1. Installazione: il terminale si allarga a tutta la pagina -->
+<section class="tratto tratto--terminale" aria-labelledby="installtitle" data-tratto>
+  <div class="tratto__dentro installa">
+    <div class="tratto__testa">
+      <h2 class="tratto__titolo" id="installtitle">Инсталиране на <span class="intero">lumo-cli</span></h2>
+    </div>
+    <div class="schede" data-schede>
+      <div class="schede__elenco" role="tablist" aria-label="Инсталиране на lumo-cli">
+        <button class="schede__scheda" type="button" role="tab" id="s-npm" aria-controls="p-npm" aria-selected="true">npm</button>
+        <button class="schede__scheda" type="button" role="tab" id="s-arch" aria-controls="p-arch" aria-selected="false" tabindex="-1">Архив</button>
+        <button class="schede__scheda" type="button" role="tab" id="s-src" aria-controls="p-src" aria-selected="false" tabindex="-1">Изходен код</button>
+      </div>
+      <div class="schede__pannelli">
+        <div class="schede__pannello" role="tabpanel" id="p-npm" aria-labelledby="s-npm" tabindex="0">
+          <p>Инсталирайте публикувания пакет от npm с Node.js 22 или <span class="intero">по-нова</span> версия.</p>
+          <div class="riga-comando riga-comando--largo"><code class="riga-comando__testo" id="cmd-npm-2">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm-2" aria-label="Копиране в клипборда"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+        </div>
+        <div class="schede__pannello" role="tabpanel" id="p-arch" aria-labelledby="s-arch" tabindex="0">
+          <p>За инсталиране без Node.js <a href="https://github.com/brianidavide/lumo-cli/releases/tag/v0.12.0">изтеглете архива на v0.12.0 за вашата система</a>.</p>
+          <table class="archivi">
+            <thead><tr><th scope="col">Система</th><th scope="col">Окончание на името на архива</th></tr></thead>
+            <tbody>
+              <tr><td>Linux x64</td><td><code>linux-x64.tar.gz</code></td></tr>
+              <tr><td>Linux arm64</td><td><code>linux-arm64.tar.gz</code></td></tr>
+              <tr><td>macOS, Apple silicon</td><td><code>macos-arm64.tar.gz</code></td></tr>
+              <tr><td>macOS, Intel</td><td><code>macos-x64.tar.gz</code></td></tr>
+              <tr><td>Windows x64</td><td><code>windows-x64.zip</code></td></tr>
+            </tbody>
+          </table>
+          <p>Разархивирайте файла. Поставете <code>lumo-cli</code> (при Windows — <code>lumo-cli.exe</code>) в директория от PATH. Ако macOS блокира първото стартиране, изпълнете следната команда от папката с изпълнимия файл.</p>
+          <div class="riga-comando riga-comando--largo"><code class="riga-comando__testo" id="cmd-xattr">xattr -d com.apple.quarantine lumo-cli</code><button class="copia" type="button" data-copia="cmd-xattr" aria-label="Копиране в клипборда"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+        </div>
+        <div class="schede__pannello" role="tabpanel" id="p-src" aria-labelledby="s-src" tabindex="0">
+          <p>Компилирайте тази версия от изходния код с Node.js 22 или <span class="intero">по-нова</span> версия.</p>
+          <div class="blocco-comandi"><pre><code id="cmd-src">git clone --branch v0.12.0 https://github.com/brianidavide/lumo-cli.git
+cd lumo-cli
+npm install
+npm run build
+npm link</code></pre><button class="copia" type="button" data-copia="cmd-src" aria-label="Копиране в клипборда"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Prima sessione: i passi a sinistra, il terminale che li stampa a destra -->
+<section class="tratto" aria-labelledby="starttitle" data-tratto>
+  <div class="tratto__dentro avvio">
+    <div class="avvio__passi">
+      <h2 class="tratto__titolo" id="starttitle">Вход и започване на сесия за проект</h2>
+      <div class="passo" data-passo-avvio="login">
+        <p>Влезте в акаунта си от папката на проекта.</p>
+        <div class="riga-comando"><code class="riga-comando__testo" id="cmd-login">lumo-cli login</code><button class="copia" type="button" data-copia="cmd-login" aria-label="Копиране в клипборда"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+        <p>Отворете връзката на устройство по ваш избор. След като влезете, се върнете в терминала. Ако след десет минути времето за изчакване изтече, изпълнете командата отново.</p>
+      </div>
+      <div class="passo" data-passo-avvio="status">
+        <p>Проверете моделите, а ако използвате план за Lumo — и броя оставащи съобщения. След това започнете сесия.</p>
+        <div class="blocco-comandi"><pre><code id="cmd-run">lumo-cli status
+lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" aria-label="Копиране в клипборда"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+        <p>Докато Lumo отговаря, с Enter изпращате корекция, след като текущият инструмент приключи. Ако отговорът е завършен, корекцията става следващата заявка. Alt+Enter добавя текст в опашката за следващия отговор. Esc спира текущия отговор.</p>
+        <p>С Ctrl+V прикачвате изображение от клипборда (при Linux е нужен <code>wl-paste</code> или <code>xclip</code>). Дългият поставен текст се показва в сгънат вид, но Lumo го получава целия. Заглавието на терминала показва текущата активност. По подразбиране терминалът издава звуков сигнал при отговор, отнел повече от десет секунди.</p>
+      </div>
+      <div class="passo" data-passo-avvio="lavoro">
+        <p>Прикачете PDF файлове или офис документи (DOCX, ODT, XLSX, ODS или RTF) с <code>@path</code>. Програмата извлича текста им и може да чете няколко файла заедно. С едно извикване може да направи няколко промени в един файл. Документите се записват във формат Markdown и Word, а при поискване и като PDF. Презентациите се записват във формат PowerPoint, а генерираните изображения — в <code>./lumo-images/</code>.</p>
+        <p>Lumo търси в интернет чрез Proton. Локалните заявки с <code>fetch_url</code> имат достъп до localhost. За заявки до частни адреси се изисква одобрение.</p>
+        <p>При Linux или macOS изпълнете следната команда от папката на проекта, за да заявите обновяване на TODO.md в 9 ч. сутринта от понеделник до петък.</p>
+        <div class="riga-comando"><code class="riga-comando__testo" id="cmd-schedule">lumo-cli schedule add &quot;0 9 * * 1-5&quot; -p &quot;Read the open TODOs and update TODO.md&quot; --name todo</code><button class="copia" type="button" data-copia="cmd-schedule" aria-label="Копиране в клипборда"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+        <p>Тези задачи използват вашия план за Lumo. Стартират се чрез crontab, а при Linux като резервен вариант служи потребителски таймер на systemd. Режимът по подразбиране <code>auto-edit</code> разрешава промени в проекта. Използвайте <code>--mode plan</code> за работа само с четене. При изпълнение без надзор програмата отказва команди на обвивката, мрежови действия на инструменти и всичко, което изисква одобрение.</p>
+      </div>
+    </div>
+    <div class="avvio__terminale">
+      <div class="finestra finestra--appesa" data-avvio>
+        <div class="finestra__barra"><span class="finestra__titolo">~/project</span></div>
+        <div class="schermo schermo--avvio" data-avvio-schermo lang="en">
+          <p class="riga"><span class="t-debole">$</span> lumo-cli login</p>
+          <p class="riga">Signing in to Proton for Lumo.</p>
+          <p class="riga riga--vuota"></p>
+          <p class="riga">Open this link to sign in (any browser, any device):</p>
+          <p class="riga riga--vuota"></p>
+          <p class="riga">  <span class="t-strumento">https://account.proton.me/…</span></p>
+          <p class="riga riga--vuota"></p>
+          <p class="riga">Waiting for you to finish signing in…</p>
+          <p class="riga riga--vuota"></p>
+          <p class="riga">Signed in. Session saved.</p>
+          <p class="riga"><span class="t-debole">$</span> lumo-cli status</p>
+          <p class="riga">Session: <span class="t-debole">…</span> · stored in <span class="t-debole">…</span></p>
+          <p class="riga"><span class="t-debole">$</span> lumo-cli</p>
+          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.12.0</span></p>
+          <p class="riga">lumo-max <span class="t-debole">·</span> ask <span class="t-debole">·</span> <span class="t-debole">~/project</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Permessi: le stesse sei chiamate, rifatte in ogni modalità -->
+<section class="tratto tratto--terminale" aria-labelledby="permissionstitle" data-tratto>
+  <div class="tratto__dentro permessi">
+    <div class="permessi__testo">
+      <h2 class="tratto__titolo" id="permissionstitle">Изберете какво може да променя Lumo</h2>
+      <p>Натиснете Shift+Tab или използвайте <code>/mode</code>, за да смените режима по време на сесия.</p>
+      <dl class="modi" data-modi-testo>
+        <div data-per="ask"><dt><code>ask</code> (по подразбиране)</dt><dd>Чете файлове. Иска разрешение преди промени и команди на обвивката.</dd></div>
+        <div data-per="auto-edit"><dt><code>auto-edit</code></dt><dd>Прави обичайни промени. Иска разрешение преди команди на обвивката.</dd></div>
+        <div data-per="yolo"><dt><code>yolo</code></dt><dd>Използва обичайните инструменти без потвърждение.</dd></div>
+        <div data-per="plan"><dt><code>plan</code></dt><dd>Чете и търси.</dd></div>
+      </dl>
+      <p>Изберете режим, за да повторите същите шест извиквания на инструменти.</p>
+    </div>
+    <div class="permessi__prova">
+      <div class="finestra" data-permessi>
+        <div class="finestra__barra">
+          <span class="finestra__titolo" id="permessi-tit">Локални инструменти</span>
+          <div class="scelta-modo" role="radiogroup" aria-labelledby="permessi-tit">
+            <button class="modo" type="button" role="radio" aria-checked="true" data-imposta="ask"><span class="modo__nome">ask</span></button>
+            <button class="modo" type="button" role="radio" aria-checked="false" tabindex="-1" data-imposta="auto-edit"><span class="modo__nome">auto-edit</span></button>
+            <button class="modo" type="button" role="radio" aria-checked="false" tabindex="-1" data-imposta="yolo"><span class="modo__nome">yolo</span></button>
+            <button class="modo" type="button" role="radio" aria-checked="false" tabindex="-1" data-imposta="plan"><span class="modo__nome">plan</span></button>
+          </div>
+        </div>
+        <ol class="chiamate" data-chiamate aria-live="polite" lang="en">
+          <li class="chiamata" data-strumento="read" data-sola-lettura><span class="chiamata__nome">read README.md</span><span class="chiamata__esito" data-esito data-tipo="allow">● read README.md</span></li>
+          <li class="chiamata" data-strumento="edit"><span class="chiamata__nome">edit README.md</span><span class="chiamata__esito" data-esito data-tipo="ask"><span class="t-domanda">?</span> Allow <span class="t-forte">edit README.md</span> ? [y]es / [n]o</span></li>
+          <li class="chiamata" data-strumento="shell" data-esegue><span class="chiamata__nome">$ npm test</span><span class="chiamata__esito" data-esito data-tipo="ask"><span class="t-domanda">?</span> Allow <span class="t-forte">$ npm test</span> ? [y]es / [n]o</span></li>
+          <li class="chiamata" data-strumento="shell" data-esegue data-rischio="publishes to a remote repository"><span class="chiamata__nome">$ git push</span><span class="chiamata__esito" data-esito data-tipo="ask"><span class="t-domanda">?</span> Allow <span class="t-forte">$ git push</span> <span class="chiamata__perche">(publishes to a remote repository)</span> ? [y]es / [n]o</span></li>
+          <li class="chiamata" data-strumento="read" data-sola-lettura data-rischio="reads a file that may hold secrets"><span class="chiamata__nome">read .env</span><span class="chiamata__esito" data-esito data-tipo="ask"><span class="t-domanda">?</span> Allow <span class="t-forte">read .env</span> <span class="chiamata__perche">(reads a file that may hold secrets)</span> ? [y]es / [n]o</span></li>
+          <li class="chiamata" data-strumento="edit" data-rischio="changes a file outside the project"><span class="chiamata__nome">edit ../notes.md</span><span class="chiamata__esito" data-esito data-tipo="ask"><span class="t-domanda">?</span> Allow <span class="t-forte">edit ../notes.md</span> <span class="chiamata__perche">(changes a file outside the project)</span> ? [y]es / [n]o</span></li>
+        </ol>
+        <div class="permessi__web">
+          <button class="web" type="button" aria-pressed="false" aria-describedby="web-descrizione" data-web><span class="t-strumento"><span aria-hidden="true">● </span>web_search</span></button>
+          <span class="solo-lettori" id="web-descrizione">Добавете уеб съдържание към тази сесия.</span>
+        </div>
+      </div>
+    </div>
+    <div class="permessi__guardie">
+      <p>Дори в <code>yolo</code> действията, отбелязани като рискови, изискват одобрение. Сред тях са качване на файлове, <code>git push</code>, администраторски команди, достъп до данни за вход или файлове <code>.env</code> и промени извън проекта. Ако не може да поиска одобрение, програмата отказва действието. <strong class="permessi__limite">Тези проверки не изолират командната обвивка.</strong></p>
+      <p>След като в сесията постъпи външно съдържание от недоверен източник, режимите <code>auto-edit</code> и <code>yolo</code> изискват потвърждение преди следващите промени и команди. Програмата премахва невидимите управляващи знаци от външните файлове и резултатите от MCP.</p>
+      <p>При обикновено запитване за разрешение с <code>s</code> записвате в <code>.lumo/settings.local.json</code> правило за разрешаване, което важи и за следващи сесии. При правилата на Claude Code <code>deny</code> има предимство пред <code>ask</code>, а <code>ask</code> — пред <code>allow</code>. Правило за разрешаване не отменя проверката за рискови действия.</p>
+      <p>Изпълнете <code>lumo-cli trust</code> в папката на проекта, за да активирате неговите куки и правила за разрешаване. Правилата му ask и deny важат и преди това.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Dati: che cosa resta sul disco, che cosa parte e come -->
+<section class="tratto" aria-labelledby="datatitle" data-tratto>
+  <div class="tratto__dentro dati">
+    <h2 class="tratto__titolo" id="datatitle">Какво се изпраща на Lumo и какво остава на диска</h2>
+    <div class="viaggio" data-viaggio>
+      <div class="viaggio__lato viaggio__lato--qui">
+        <p class="viaggio__dove">На този компютър <code>~/project</code></p>
+        <p>По подразбиране програмата записва разговорите като нешифрован JSON в <code>~/.config/lumo-cli/sessions/</code>. Те не се синхронизират с уеб приложението. Стартирайте с <code>--no-save</code>, за да пропуснете записа. Задайте име на сесията с <code>-n</code> или <code>/rename</code>. Възобновете последната сесия от тази папка с <code>-c</code> или използвайте <code>-r &lt;session-id&gt;</code>.</p>
+        <div class="blocco-comandi"><pre><code id="cmd-history">lumo-cli sessions search &quot;installation&quot;
+lumo-cli export
+lumo-cli export --json</code></pre><button class="copia" type="button" data-copia="cmd-history" aria-label="Копиране в клипборда"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+        <p>Форматът за експортиране по подразбиране е Markdown. Lumo може да търси в предишни сесии от тази папка и да ги чете. Инструментът <code>remember</code> записва бележки по проекта в <code>./LUMO.md</code> със същите разрешения като при други промени.</p>
+      </div>
+      <div class="viaggio__strada">
+        <div class="pacco" data-pacco aria-hidden="true" lang="en">
+          <p class="pacco__riga pacco__riga--cifrata"><span class="pacco__chiave">AES-GCM</span> <span data-cifra>Change the README.md heading from “Setup” to “Installation”.</span></p>
+          <p class="pacco__riga pacco__riga--chiara"><span class="pacco__chiave">tools</span> read_file, edit, run_shell_command, mcp__…</p>
+        </div>
+        <button class="ripeti ripeti--viaggio" type="button" aria-label="Повторение на шифроването" data-ripeti-viaggio>↻</button>
+      </div>
+      <div class="viaggio__lato viaggio__lato--la">
+        <p class="viaggio__dove">Изпраща се на Lumo <code>lumo.proton.me</code></p>
+        <p>В сесия с Lumo инструментите за файлове и за командната обвивка се изпълняват локално и връщат резултати на Lumo. При всяка заявка в чата програмата шифрова съдържанието на съобщението с нов ключ <span class="intero">AES-GCM</span> и шифрова самия ключ за Lumo.</p>
+        <p>Дефинициите на инструментите, включително тези за MCP, се изпращат извън шифрованото съдържание. Не включвайте в тях поверителни данни. Куките и MCP сървърите могат да се свързват с други услуги. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md">Бележки за протокола (на италиански)</a></p>
+        <p>С <code>--provider</code> избраната услуга, съвместима с OpenAI, получава съобщенията и резултатите от инструментите във формат JSON без шифроването на съобщенията от Lumo. Например със следните команди можете да видите моделите на Ollama и да започнете сесия.</p>
+        <div class="blocco-comandi"><pre><code id="cmd-providers">lumo-cli models --provider ollama
+lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="button" data-copia="cmd-providers" aria-label="Копиране в клипборда"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+        <p>Добавете услугите по ваш избор в <code>~/.config/lumo-cli/providers.json</code>. За локалните инструменти е необходим модел, който може да извиква инструменти. При друг доставчик квотите на Lumo, търсенето в интернет, генерирането на изображения и възобновяването на задачи не са достъпни.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Integrazioni: il file di Zed riceve la voce di Lumo come un diff -->
+<section class="tratto tratto--superficie" aria-labelledby="integrationstitle" data-tratto>
+  <div class="tratto__dentro integra">
+    <div class="integra__testo">
+      <h2 class="tratto__titolo" id="integrationstitle">Интеграции с Claude Code, Proton Mail и редактори</h2>
+      <p><span class="intero">lumo-cli</span> чете форматите на Claude Code за куки, MCP сървъри, подагенти, команди с наклонена черта, разрешения и приставки. Зарежда и Agent Skills. Използвайте <code>--claude-plugins</code> за приставките, активирани в Claude Code.</p>
+        <p>Включените 15 приставки на Proton съдържат 68 умения от приложенията на Lumo. Първоначално всички приставки са изключени. Изведете списъка с <code>lumo-cli proton-plugins</code> или активирайте една от тях с <code>lumo-cli proton-plugins enable engineering</code>.</p>
+        <p>Използвайте <code>lumo-cli mcp list</code> за проверка на сървърите и <code>lumo-cli mcp login &lt;name&gt;</code> за вход чрез OAuth в браузър. Когато сървърите предоставят много инструменти, Lumo може да ги намира и активира при нужда.</p>
+      <p>Изпълнете <code>lumo-cli mcp add proton-mail</code>. При запитване въведете потребителското име и паролата от Proton Mail Bridge. Bridge дешифрира пощата на този компютър. Lumo може да показва списък със съобщения, да търси в тях и да ги чете. Програмата третира пощата като външно съдържание. Изпращането винаги изисква одобрение, дори в <code>yolo</code>.</p>
+    </div>
+    <div class="integra__zed">
+      <p>Zed и други редактори с Agent Client Protocol (ACP) изпълняват <code>lumo-cli --acp</code> чрез стандартния вход и изход. Влезте еднократно през терминала и добавете записа за Lumo във файла <code>settings.json</code> на Zed.</p>
+      <div class="file file--codice" data-zed>
+        <span class="file__nome">settings.json</span>
+        <pre class="file__codice"><code><span class="zed__riga">{</span><span class="zed__riga zed__riga--nuova">  &quot;agent_servers&quot;: {</span><span class="zed__riga zed__riga--nuova">    &quot;Lumo&quot;: { &quot;command&quot;: &quot;lumo-cli&quot;, &quot;args&quot;: [&quot;--acp&quot;] }</span><span class="zed__riga zed__riga--nuova">  }</span><span class="zed__riga">}</span></code></pre>
+        <button class="copia file__copia" type="button" data-copia-testo="{
+  &quot;agent_servers&quot;: {
+    &quot;Lumo&quot;: { &quot;command&quot;: &quot;lumo-cli&quot;, &quot;args&quot;: [&quot;--acp&quot;] }
+  }
+}" aria-label="Копиране в клипборда"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button>
+      </div>
+      <p>Програмите, които използват формата на Claude Code с отделен JSON запис на всеки ред, могат да стартират <span class="intero">lumo-cli</span> с тези опции.</p>
+      <div class="riga-comando"><code class="riga-comando__testo" id="cmd-stream">lumo-cli --input-format stream-json --output-format stream-json</code><button class="copia" type="button" data-copia="cmd-stream" aria-label="Копиране в клипборда"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.12.0/integrations/reasonance/lumo.json">Примерна конфигурация за Reasonance</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Modelli e quota: la riga di stato in grande, un giro un messaggio -->
+<section class="tratto tratto--terminale" aria-labelledby="quotatitle" data-tratto>
+  <div class="tratto__dentro quota">
+    <h2 class="tratto__titolo" id="quotatitle">Модели, квоти и API кредити</h2>
+    <div class="quota__scena" data-quota>
+      <div class="quota__modelli" role="radiogroup" aria-label="Модели, квоти и API кредити">
+        <button class="modo" type="button" role="radio" aria-checked="true" data-modello="lumo-max" data-conto="max"><span class="modo__nome">lumo-max</span></button>
+        <button class="modo" type="button" role="radio" aria-checked="false" tabindex="-1" data-modello="lumo-lite" data-conto="lite"><span class="modo__nome">lumo-lite</span></button>
+        <button class="modo" type="button" role="radio" aria-checked="false" tabindex="-1" data-modello="apertus-15" data-conto="lite"><span class="modo__nome">apertus-15</span></button>
+        <button class="modo" type="button" role="radio" aria-checked="false" tabindex="-1" data-modello="lumo-preview" data-conto="lite"><span class="modo__nome">lumo-preview</span></button>
+        <button class="modo" type="button" role="radio" aria-checked="false" tabindex="-1" data-modello="auto" data-conto="lite"><span class="modo__nome">auto</span></button>
+      </div>
+      <div class="quota__giri" data-giri aria-hidden="true" lang="en">
+        <p class="riga"><span class="t-violetto">›</span> Change the README.md heading from “Setup” to “Installation”.</p>
+        <p class="riga t-strumento" data-giro>● read README.md</p>
+        <p class="riga t-strumento" data-giro>● edit README.md</p>
+        <p class="riga t-debole" data-giro>  Edited README.md (1 replacement)</p>
+      </div>
+      <div class="stato stato--grande" data-quota-stato>
+        <span class="t-viola">◆</span> <span class="t-forte" data-quota-modello>lumo-max</span>
+        <span class="stato__sep">│</span>
+        <span class="t-debole">mode </span>ask
+        <span class="stato__sep">│</span>
+        <span class="quota__conti"><span class="quota__conto" data-conto-max>max <span data-n>820</span></span><span class="t-debole"> · </span><span class="quota__conto" data-conto-lite>lite <span data-n>748</span></span></span>
+        <button class="ripeti" type="button" aria-label="Повторение на заявката" data-ripeti-quota>↻</button>
+      </div>
+    </div>
+    <div class="quota__testo">
+      <p>Моделът по подразбиране е <code>lumo-max</code>. Ако използвате план, редът за състоянието показва отделно оставащите съобщения за Max и Lite. <code>lumo-lite</code>, <code>apertus-15</code>, <code>lumo-preview</code> и <code>auto</code> използват квотата за Lite. Наличността на Preview може да се променя. Стъпките за преглед на нови изображения използват Lite. Генерирането на изображения има отделна квота.</p>
+      <p>При вход с план <code>lumo-cli keys</code> извежда ключовете и датите, на които изтичат. <code>lumo-cli keys create &quot;laptop&quot;</code> показва новия ключ само веднъж, а <code>lumo-cli keys delete laptop</code> го премахва. За да преминете от плана по подразбиране към API кредити, запишете ключ с <code>lumo-cli login --with-api-key</code> и го изберете с <code>lumo-cli --auth api-key</code>.</p>
+      <p>Ако използвате план, всеки цикъл изразходва едно съобщение. Това важи и за всяка стъпка на подагент. Автоматичното заглавие струва едно съобщение от Lite. С <code>--no-title</code> можете да пропуснете създаването му. Въведете <code>/limits</code>, за да проверите оставащата квота на плана.</p>
+        <p>Редът за състоянието показва запълването на контекста. По подразбиране при 85% програмата изчиства старите резултати от инструментите, без да изразходва съобщение. При нужда обобщава <span class="intero">по-стари</span> реплики срещу едно съобщение от плана. По време на сесията <code>read_output</code> извлича пропуснатите части от дълги резултати.</p>
+      <p>Проектът предупреждава, че използването, което значително надхвърля обичайното, може да се сметне за прекомерно. Промени в услугата могат да прекъснат работата на програмата. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md">План за развитие на проекта</a></p>
+        <p>Ако използвате план, оценете последния отговор с <code>/feedback up</code> или <code>/feedback down</code>. Proton получава заявката и отговора само с ваше съгласие. Използвайте <code>/sign on</code>, за да добавяте Lumo като съавтор при обикновени команди <code>git commit</code>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Benchmark: la tabella vera, con le barre del terminale -->
+<section class="tratto tratto--superficie" aria-labelledby="benchmarktitle" data-tratto>
+  <div class="tratto__dentro banco">
+    <h2 class="tratto__titolo" id="benchmarktitle">Сравнителен тест на моделите</h2>
+    <p class="banco__guida">На <span class="intero">12 декември 2026</span> г. проектът оцени пет задачи с автоматични проверки по скала от 0 до 1. При всяка конфигурация задачата за програмиране беше изпълнена веднъж с ограничение от 20 съобщения, а останалите задачи — по два пъти. Малката извадка ограничава сравненията.</p>
+    <div class="banco__tabella" tabindex="0" role="region" aria-labelledby="benchmarktitle">
+      <table class="tabella-banco" role="table" data-banco>
+        <caption class="solo-lettori">Тестът сравнява оценки, брой съобщения и средно време при шест конфигурации и пет задачи.</caption>
+        <thead role="rowgroup"><tr role="row" style="--r:1"><th scope="col" role="columnheader">Конфигурация</th><th scope="col" role="columnheader">Проучване</th><th scope="col" role="columnheader">Редактиране</th><th scope="col" role="columnheader">Писане</th><th scope="col" role="columnheader">Програмиране</th><th scope="col" role="columnheader">Преценка</th><th scope="col" role="columnheader" data-col="media">Средна оценка</th><th scope="col" role="columnheader">Общо съобщения</th><th scope="col" role="columnheader">Средно време</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row" style="--r:2"><th scope="row" role="rowheader">Max</th><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell" data-col="media" data-barra="1">1.00</td><td role="cell">34</td><td role="cell" data-tempo="52">52 s</td></tr>
+          <tr role="row" style="--r:3"><th scope="row" role="rowheader">Max с разсъждение</th><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell" data-col="media" data-barra="1">1.00</td><td role="cell">35</td><td role="cell" data-tempo="84">84 s</td></tr>
+          <tr role="row" style="--r:4"><th scope="row" role="rowheader">Lite</th><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">0.80</td><td role="cell" data-col="media" data-barra="0.96">0.96</td><td role="cell">40</td><td role="cell" data-tempo="27">27 s</td></tr>
+          <tr role="row" style="--r:5"><th scope="row" role="rowheader">Lite с разсъждение</th><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell" data-col="media" data-barra="1">1.00</td><td role="cell">33</td><td role="cell" data-tempo="35">35 s</td></tr>
+          <tr role="row" style="--r:6"><th scope="row" role="rowheader">Preview</th><td role="cell">1.00</td><td role="cell">0.90</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell" data-col="media" data-barra="0.98">0.98</td><td role="cell">31</td><td role="cell" data-tempo="22">22 s</td></tr>
+          <tr role="row" style="--r:7"><th scope="row" role="rowheader">Apertus</th><td role="cell">0.44</td><td role="cell">0.00</td><td role="cell">0.75</td><td role="cell">0.00</td><td role="cell">0.00</td><td role="cell" data-col="media" data-barra="0.24">0.24</td><td role="cell">20</td><td role="cell" data-tempo="27">27 s</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md">Задачи, резултати и ограничения на теста (на италиански)</a></p>
+  </div>
+</section>
+
+<!-- 8. Domande: le domande come richieste del programma -->
+<section class="tratto" aria-labelledby="faqtitle" data-tratto>
+  <div class="tratto__dentro domande">
+    <h2 class="tratto__titolo" id="faqtitle">Често задавани въпроси</h2>
+    <div class="domande__elenco">
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Платен ли е <span class="intero">lumo-cli</span> или са необходими API кредити?</span></summary>
+        <div class="domanda__risposta"><p>Програмата е безплатна и с отворен код. По подразбиране тя използва същата квота по плана като уеб приложението на Lumo. При използване на API ключ за Lumo се изразходват API кредити.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Кой обработва паролата ми за Proton?</span></summary>
+        <div class="domanda__risposta"><p>Влизате в Proton през браузър. Proton обработва паролата, двуфакторното удостоверяване и ключовете ви за достъп. Програмата получава токени за сесията.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Къде се съхраняват токените ми за вход?</span></summary>
+        <div class="domanda__risposta"><p>Програмата използва macOS Keychain или Linux Secret Service, когато са налични. При Windows или без хранилище за ключове записва токените в ~/.config/<span class="intero">lumo-cli</span>/session.json. За записан API ключ за Lumo се използва същото хранилище, а при запис във файл — <span class="intero">api-key</span>.json. С <span class="intero">lumo-cli</span> status можете да проверите кое хранилище се използва.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- 9. Piede: il comando ancora una volta, poi i collegamenti -->
+<footer class="piede">
+  <div class="piede__dentro">
+    <div class="piede__chiusa">
+      <p class="piede__invito"><a href="#installtitle">Инсталирайте <span class="intero">lumo-cli</span> за вашата система.</a></p>
+      <div class="riga-comando riga-comando--largo"><code class="riga-comando__testo" id="cmd-npm-3">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm-3" aria-label="Копиране в клипборда"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+    </div>
+    <div class="piede__progetto">
+      <span class="piede__gatto t-violetto" aria-hidden="true">  /\_/\
+ ( •ᴥ• )
+ ╰─────╯</span>
+      <p>Изпълнете <code>lumo-cli --version</code>, за да видите инсталираната версия, или <code>lumo-cli update --check</code>, за да проверите за нови издания. <code>lumo-cli update</code> заменя самостоятелния изпълним файл или извежда командата за npm. Командите, съобщенията и помощта на програмата са на английски.</p>
+    </div>
+    <ul class="piede__collegamenti">
+      <li><a href="https://github.com/brianidavide/lumo-cli">Изходен код</a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md">Справочник за командите във v0.12.0</a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/releases">Издания</a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/issues">Съобщаване за проблем</a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md">Ръководство за сътрудници</a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/LICENSE">Лиценз GPL-3.0-only</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="../assets/copia.js?v=eb755751" defer></script>
+<script src="../assets/sessione.js?v=e7a80ae9" defer></script>
+<script src="../assets/pagina.js?v=956aa69a" defer></script>
+</body>
+</html>
