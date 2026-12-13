@@ -111,9 +111,13 @@ lumo-cli --mcp-config servers.json                 # or inline JSON; --strict-mc
 
 Tools the server marks read-only run without asking; the others follow the command approval rules. MCP results count as outside content: in `yolo` and `auto-edit` the next actions are confirmed again. Mark a server you trust with `"trusted": true` to skip that. Tool definitions go to Proton outside the encrypted messages, as for every client tool: don't put secrets in them.
 
+## Local tools in short
+
+Besides reading, writing and searching files and running commands: `edit` takes several changes to one file in one call (all or none) and, when the exact text is not there, matches ignoring indentation and keeps the file's own; `fetch_url` downloads a page from this machine, so it reaches `localhost` and your local network, which Lumo's own web tools (run by Proton) cannot: it asks like a command, its result counts as outside content, and a local or private address is always confirmed; `read_output` reads the full text of an output that was cut.
+
 ## Images
 
-`@path` in a prompt attaches a file (quote paths with spaces: `@"my file.txt"`): text files go into the message, PDFs as their extracted text, images as images; `read_file` also reads PDFs. In stream-json input, `image` and `document` (PDF) content blocks are accepted, as Claude Code does.
+`@path` in a prompt attaches a file (quote paths with spaces: `@"my file.txt"`): text files go into the message, PDFs and office documents (`.docx`, `.odt`, `.xlsx`, `.ods`, `.rtf`) as their extracted text (spreadsheets as one CSV block per sheet), images as images; `read_file` reads the same formats, and several files in one call. The old binary `.doc`/`.xls` are not read. In stream-json input, `image` and `document` (PDF) content blocks are accepted, as Claude Code does.
 
 Lumo sees images from `/image`, from `@image.png`, from `read_file` on an image file, and from tools that return images (such as MCP screenshots). Only `lumo-lite` can see them (verified live: `lumo-max` says it cannot, or makes up their content), so a step that has to look at new images runs on `lumo-lite` with a notice, and the next steps go back to your model.
 

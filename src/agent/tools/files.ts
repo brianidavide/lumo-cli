@@ -1,6 +1,7 @@
 import { mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { dirname, isAbsolute, relative, resolve, extname } from 'node:path';
 
+import { officeText, OFFICE_EXTENSIONS } from '../../documents/read-office.js';
 import { pdfText } from '../attachments.js';
 import { num, str, truncate, type LocalTool, type ToolContext } from './types.js';
 
@@ -16,6 +17,15 @@ function show(ctx: ToolContext, p: string): string {
 const IMAGE_TYPES: Record<string, string> = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp' };
 export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
+/** The text of a file: PDFs and office documents extracted, other files as UTF-8. */
+async function textOf(file: string): Promise<string> {
+    const ext = extname(file).toLowerCase();
+    if (ext === '.pdf') return (await pdfText(await readFile(file))).text;
+    if (OFFICE_EXTENSIONS.has(ext)) return officeText(await readFile(file), ext);
+    if (ext === '.doc' || ext === '.xls' || ext === '.ppt') throw new Error(`${ext} is the old binary format: save it as ${ext}x to read it`);
+    return readFile(file, 'utf8');
+}
+
 export const readFileTool: LocalTool = {
     readOnly: true,
     definition: {
@@ -24,20 +34,37 @@ export const readFileTool: LocalTool = {
             name: 'read_file',
             description:
                 'Read a file from the local machine. Text files come back as numbered lines (use offset/limit for large ' +
-                'files); PDFs as their extracted text; images (png, jpg, gif, webp) are shown to you so you can look at them.',
+                'files); PDFs and office documents (docx, odt, xlsx, ods, rtf) as their extracted text; images (png, jpg, gif, ' +
+                'webp) are shown to you so you can look at them. To read several text files at once, give file_paths instead.',
             parameters: {
                 type: 'object',
                 properties: {
                     file_path: { type: 'string', description: 'Path of the file, absolute or relative to the working directory' },
+                    file_paths: { type: 'array', items: { type: 'string' }, description: 'Several files to read in one call (text, PDF, office; at most 10)' },
                     offset: { type: 'number', description: 'First line to read, 1-based (optional)' },
                     limit: { type: 'number', description: 'Maximum number of lines to read (optional, default 2000)' },
                 },
-                required: ['file_path'],
+                required: [],
             },
         },
     },
-    describe: (a) => `read ${String(a.file_path)}`,
+    describe: (a) => (Array.isArray(a.file_paths) ? `read ${a.file_paths.map(String).join(', ')}` : `read ${String(a.file_path)}`),
     async run(args, ctx) {
+        if (Array.isArray(args.file_paths) && args.file_paths.length) {
+            const paths = args.file_paths.map(String).slice(0, 10);
+            const parts: string[] = [];
+            for (const p of paths) {
+                try {
+                    const text = await textOf(resolvePath(ctx, p));
+                    const lines = text.split('\n');
+                    const width = String(Math.min(lines.length, 2000)).length;
+                    parts.push(`==> ${p} <==\n${lines.slice(0, 2000).map((l, i) => `${String(i + 1).padStart(width)}\t${l}`).join('\n')}${lines.length > 2000 ? `\n[file has ${lines.length} lines; read it alone with offset]` : ''}`);
+                } catch (error) {
+                    parts.push(`==> ${p} <==\nError: ${(error as Error).message}`);
+                }
+            }
+            return { content: truncate(parts.join('\n\n')) };
+        }
         const file = resolvePath(ctx, str(args, 'file_path'));
         const mime = IMAGE_TYPES[extname(file).toLowerCase()];
         if (mime) {
@@ -45,7 +72,7 @@ export const readFileTool: LocalTool = {
             if (bytes.length > MAX_IMAGE_BYTES) return { content: `${file} is an image of ${bytes.length} bytes: too large to show (max ${MAX_IMAGE_BYTES}).`, isError: true };
             return { content: `[image ${file}, ${bytes.length} bytes: attached for you to look at]`, images: [{ data: bytes.toString('base64'), mimeType: mime }] };
         }
-        const text = extname(file).toLowerCase() === '.pdf' ? (await pdfText(await readFile(file))).text : await readFile(file, 'utf8');
+        const text = await textOf(file);
         const lines = text.split('\n');
         const offset = Math.max(1, num(args, 'offset') ?? 1);
         const limit = num(args, 'limit') ?? 2000;
@@ -91,6 +118,70 @@ export const writeFileTool: LocalTool = {
     },
 };
 
+interface Replacement {
+    old_string: string;
+    new_string: string;
+    replace_all?: boolean;
+}
+
+/**
+ * Apply one replacement to `text`. An exact match comes first; if there is none, a match that ignores
+ * each line's leading whitespace (the usual slip when code is retyped), as long as it is unique.
+ */
+export function applyReplacement(text: string, r: Replacement): { text: string; count: number; loose?: boolean } | { error: string } {
+    if (!r.old_string) return { error: 'old_string must not be empty' };
+    const count = text.split(r.old_string).length - 1;
+    if (count > 1 && !r.replace_all) return { error: `old_string occurs ${count} times; add context to make it unique or set replace_all` };
+    if (count >= 1) {
+        const next = r.replace_all ? text.split(r.old_string).join(r.new_string) : text.replace(r.old_string, () => r.new_string);
+        return { text: next, count: r.replace_all ? count : 1 };
+    }
+    const want = r.old_string.split('\n').map((l) => l.trim());
+    while (want.length && want[want.length - 1] === '') want.pop();
+    if (!want.length) return { error: 'old_string not found' };
+    const lines = text.split('\n');
+    const hits: number[] = [];
+    for (let i = 0; i + want.length <= lines.length; i++) {
+        if (want.every((w, j) => lines[i + j]!.trim() === w)) hits.push(i);
+    }
+    if (hits.length === 0) return { error: 'old_string not found' };
+    if (hits.length > 1) return { error: `old_string matches ${hits.length} places when indentation is ignored; add context` };
+    const at = hits[0]!;
+    // Keep the file's indentation: shift the new lines by the difference on the first line.
+    const fileIndent = /^\s*/.exec(lines[at]!)![0];
+    const givenIndent = /^\s*/.exec(r.old_string.split('\n')[0]!)![0];
+    const replaced = r.new_string.split('\n').map((l) => (l.startsWith(givenIndent) ? fileIndent + l.slice(givenIndent.length) : l));
+    return { text: [...lines.slice(0, at), ...replaced, ...lines.slice(at + want.length)].join('\n'), count: 1, loose: true };
+}
+
+function replacements(args: Record<string, unknown>): Replacement[] | string {
+    if (Array.isArray(args.edits) && args.edits.length) {
+        const list: Replacement[] = [];
+        for (const [i, e] of (args.edits as Record<string, unknown>[]).entries()) {
+            if (typeof e?.old_string !== 'string' || typeof e?.new_string !== 'string') return `edits[${i}] needs old_string and new_string`;
+            list.push({ old_string: e.old_string, new_string: e.new_string, replace_all: e.replace_all === true });
+        }
+        return list;
+    }
+    if (typeof args.old_string !== 'string' || typeof args.new_string !== 'string') return 'give old_string and new_string, or edits';
+    return [{ old_string: args.old_string, new_string: args.new_string, replace_all: args.replace_all === true }];
+}
+
+/** All replacements in order on one text; all or nothing. */
+function applyAll(text: string, list: Replacement[]): { text: string; count: number; loose: number } | { error: string } {
+    let cur = text;
+    let count = 0;
+    let loose = 0;
+    for (const [i, r] of list.entries()) {
+        const res = applyReplacement(cur, r);
+        if ('error' in res) return { error: list.length > 1 ? `edits[${i}]: ${res.error}. No change was made.` : res.error };
+        cur = res.text;
+        count += res.count;
+        if (res.loose) loose++;
+    }
+    return { text: cur, count, loose };
+}
+
 export const editFileTool: LocalTool = {
     readOnly: false,
     definition: {
@@ -99,7 +190,8 @@ export const editFileTool: LocalTool = {
             name: 'edit',
             description:
                 'Replace an exact piece of text in an existing file. old_string must match exactly (including indentation) ' +
-                'and be unique in the file unless replace_all is true. Read the file first.',
+                'and be unique in the file unless replace_all is true. Read the file first. For several changes to the same ' +
+                'file give edits: [{old_string, new_string, replace_all?}, ...], applied in order, all or none.',
             parameters: {
                 type: 'object',
                 properties: {
@@ -107,43 +199,41 @@ export const editFileTool: LocalTool = {
                     old_string: { type: 'string', description: 'Exact text to replace' },
                     new_string: { type: 'string', description: 'Replacement text' },
                     replace_all: { type: 'boolean', description: 'Replace every occurrence (default false)' },
+                    edits: {
+                        type: 'array',
+                        description: 'Several replacements in this file, in order (instead of old_string/new_string)',
+                        items: {
+                            type: 'object',
+                            properties: { old_string: { type: 'string' }, new_string: { type: 'string' }, replace_all: { type: 'boolean' } },
+                            required: ['old_string', 'new_string'],
+                        },
+                    },
                 },
-                required: ['file_path', 'old_string', 'new_string'],
+                required: ['file_path'],
             },
         },
     },
-    describe: (a) => `edit ${String(a.file_path)}`,
+    describe: (a) => `edit ${String(a.file_path)}${Array.isArray(a.edits) ? ` (${a.edits.length} changes)` : ''}`,
     async plan(args, ctx) {
-        if (typeof args.file_path !== 'string' || typeof args.old_string !== 'string' || typeof args.new_string !== 'string') return undefined;
-        if (!args.old_string) return undefined;
+        if (typeof args.file_path !== 'string') return undefined;
+        const list = replacements(args);
+        if (typeof list === 'string') return undefined;
         const file = resolvePath(ctx, args.file_path);
         const text = await readFile(file, 'utf8').catch(() => null);
         if (text === null) return undefined;
-        const count = text.split(args.old_string).length - 1;
-        const all = args.replace_all === true;
-        if (count === 0 || (count > 1 && !all)) return undefined;
-        const newS = args.new_string;
-        const after = all ? text.split(args.old_string).join(newS) : text.replace(args.old_string, () => newS);
-        return { path: file, before: text, after };
+        const res = applyAll(text, list);
+        return 'error' in res ? undefined : { path: file, before: text, after: res.text };
     },
     async run(args, ctx) {
         const file = resolvePath(ctx, str(args, 'file_path'));
-        const oldS = str(args, 'old_string');
-        const newS = str(args, 'new_string');
-        const all = args.replace_all === true;
+        const list = replacements(args);
+        if (typeof list === 'string') return { content: list, isError: true };
         const text = await readFile(file, 'utf8');
-        if (!oldS) return { content: 'old_string must not be empty', isError: true };
-        const count = text.split(oldS).length - 1;
-        if (count === 0) return { content: `old_string not found in ${show(ctx, file)}`, isError: true };
-        if (count > 1 && !all) {
-            return {
-                content: `old_string occurs ${count} times in ${show(ctx, file)}; add context to make it unique or set replace_all`,
-                isError: true,
-            };
-        }
-        const next = all ? text.split(oldS).join(newS) : text.replace(oldS, () => newS);
-        await writeFile(file, next, 'utf8');
-        return { content: `Edited ${show(ctx, file)} (${all ? count : 1} replacement${count > 1 && all ? 's' : ''})` };
+        const res = applyAll(text, list);
+        if ('error' in res) return { content: `${res.error} (${show(ctx, file)})`, isError: true };
+        await writeFile(file, res.text, 'utf8');
+        const loose = res.loose ? `; ${res.loose} matched ignoring indentation, kept the file's indentation` : '';
+        return { content: `Edited ${show(ctx, file)} (${res.count} replacement${res.count === 1 ? '' : 's'}${loose})` };
     },
 };
 

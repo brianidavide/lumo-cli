@@ -49,12 +49,40 @@ export function isOutsideProject(cwd: string, path: string): boolean {
     return !inside(cwd, abs) && !inside(tmpdir(), abs) && !inside('/tmp', abs);
 }
 
+/** localhost, private ranges, link-local (cloud metadata), .local names. */
+export function privateAddress(url: string): boolean {
+    let host: string;
+    try {
+        host = new URL(url).hostname.toLowerCase().replace(/^\[|\]$/g, '');
+    } catch {
+        return false;
+    }
+    return (
+        host === 'localhost' ||
+        host.endsWith('.localhost') ||
+        host.endsWith('.local') ||
+        host.endsWith('.internal') ||
+        /^127\./.test(host) ||
+        /^10\./.test(host) ||
+        /^192\.168\./.test(host) ||
+        /^172\.(1[6-9]|2\d|3[01])\./.test(host) ||
+        /^169\.254\./.test(host) ||
+        /^0\./.test(host) ||
+        host === '::1' ||
+        /^f[cd][0-9a-f]{2}:/.test(host) ||
+        /^fe80:/.test(host) ||
+        !host.includes('.')
+    );
+}
+
 /** Reason a tool call must be confirmed whatever the mode, or undefined. */
 export function riskyCall(name: string, input: Record<string, unknown>, cwd: string): string | undefined {
     const path = typeof input.file_path === 'string' ? input.file_path : typeof input.path === 'string' ? input.path : undefined;
     switch (name) {
         case 'run_shell_command':
             return typeof input.command === 'string' ? riskyCommand(input.command) : undefined;
+        case 'fetch_url':
+            return typeof input.url === 'string' && privateAddress(input.url) ? 'reaches a local or private network address' : undefined;
         case 'read_file':
             if (path && SECRET_FILE.test(resolve(cwd, path.replace(/^~(?=\/)/, homedir())))) return 'reads a file that may hold secrets';
             return undefined;

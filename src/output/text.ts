@@ -26,7 +26,7 @@ function toolLabel(name: string, input: unknown): string {
         case 'run_shell_command':
             return `$ ${oneLine(i.command, 200)}`;
         case 'read_file':
-            return `read ${String(i.file_path ?? '')}`;
+            return `read ${Array.isArray(i.file_paths) ? i.file_paths.map(String).join(', ') : String(i.file_path ?? '')}`;
         case 'write_file':
             return `write ${String(i.file_path ?? '')}`;
         case 'edit':

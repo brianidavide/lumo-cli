@@ -39,6 +39,8 @@ describe('session search and export', () => {
         expect(hits[0]!.snippet).toContain('pg_dump');
         expect((await searchSessions('pg_dump', { cwd, allFolders: true })).map((h) => h.id).sort()).toEqual(['s-old', 's-other']);
         expect(await searchSessions('nascosto', { cwd })).toEqual([]); // tool output is not searched
+        expect((await searchSessions('backup', { cwd })).map((h) => h.id)).toEqual(['s-old']); // "backup.sh" counts as "backup"
+        expect((await searchSessions('utils', { cwd })).map((h) => h.id)).toEqual(['s-new']); // "utils.ts" counts as "utils"
         expect(await searchSessions('', { cwd })).toEqual([]);
     });
 
