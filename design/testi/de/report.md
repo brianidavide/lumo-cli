@@ -1,0 +1,36 @@
+# Prüfung der deutschen Übersetzung für lumo-cli v0.12.0
+
+## Prüfergebnisse
+
+Die Seite enthält die 65 Blöcke der englischen Fassung und anschließend die 5 Blöcke aus `blocchi-nuovi.md`. Alle 70 Kennungen sind eindeutig und jeder Block enthält Text.
+
+| Prüfgegenstand | Ergebnis |
+| --- | --- |
+| Code und Beispiele | 12 Codeblöcke und 73 Codefragmente im Fließtext stimmen mit dem Original überein. |
+| Links | 26 Linkziele auf der Seite, davon 15 seitenintern, und 11 im Index entsprechen der Vorlage. |
+| Menü | Das vollständige Menü enthält 9 Links. Die 4 Links aus der kurzen Navigation tragen dort dieselbe Beschriftung. |
+| Häufige Fragen | Alle 3 Fragen und Antworten sind auf der Seite, in FAQPage und im Index wortgleich. |
+| Metadaten | 41 Schlüssel einschließlich aller Vorkommen in verschachtelten Objekten. Struktur, Datentypen, Version, Preis, Währung und URLs stimmen überein. |
+| Titel und Beschreibung | 55 und 151 Zeichen für die Suche, 55 und 154 für Open Graph und Twitter. Die Beschreibung in SoftwareApplication umfasst 153 Zeichen. |
+| Modellvergleich | In allen 6 Zeilen stimmen Punktzahlen, Nachrichtenanzahl und Laufzeiten mit der Vorlage überein. |
+
+Die sprachlichen Prüfroutinen von `controlli.py` unterstützen Englisch und Italienisch. Die deutsche Fassung wurde auf Ausdruck, Anrede und Übereinstimmung mit der Vorlage durchgelesen. Für die Zählung kamen die Routinen zur Textextraktion und Segmentierung zum Einsatz. Sie lassen Überschriften, Tabellen, Code und Blockzitate aus. Bei den Metadaten umfasst die Zählung Titel, Beschreibungen, Alternativtext und die Bezeichnung des Downloads.
+
+| Text | Wörter | Segmente |
+| --- | ---: | ---: |
+| Seite | 1.609 | 168 |
+| Metadaten | 126 | 18 |
+| Index | 267 | 25 |
+
+## Anrede und Fachbegriffe
+
+Die Anleitung spricht den Leser mit „du“ an. Schaltflächen tragen kurze Beschriftungen im Infinitiv. „Tarif“ bezeichnet den Lumo-Plan, „Kontingent“ die darin verfügbaren Nachrichten und „API-Credits“ die Abrechnung mit einem API-Schlüssel. „Freigabe“ bezeichnet die Bestätigung einer Aktion. „Anmeldetoken“ und „Passkeys“ bleiben unterscheidbar. Befehle, Tasten und Terminalausgaben behalten ihre ursprüngliche Schreibweise. Der Hinweis im Fußbereich nennt Englisch als Sprache der Befehle, Meldungen und Hilfetexte.
+
+## Freiere Formulierungen
+
+- „Auf einem Gerät deiner Wahl“ gibt *on any device* beim Anmeldelink wieder. „Ein Signalton“ beschreibt die hörbare Rückmeldung des Terminals.
+- „Änderung erneut abspielen“ und „Verschlüsselung erneut abspielen“ benennen die jeweilige Aktion der beiden Beispiele.
+- Das JSON-Format mit einem Datensatz pro Zeile beschreibt *newline-delimited JSON*. „Geplante Aufgaben“ gibt die zeitgesteuerten Ausführungen im Projektordner wieder.
+- Die Kurzbeschreibungen kennzeichnen den Tarif mit „(Standard)“, damit auch die alternative Nutzung eines API-Schlüssels und der Credits im verfügbaren Platz erkennbar ist.
+
+Die Übersetzung enthält keine zusätzlichen Produktaussagen. Zum englischen Text sind keine Fragen offen.

@@ -1,0 +1,407 @@
+## hero.title
+
+lumo-cli – neoficialus terminalo agentas darbui su Proton Lumo
+
+## hero.lead
+
+lumo-cli yra nepriklausomas projektas, nesusijęs su Proton. Turėdami Lumo planą arba Lumo API raktą galite skaityti ir redaguoti projekto failus, ieškoti kode ir vykdyti komandas. Šis vadovas skirtas v0.12.0 versijai.
+
+## hero.install
+
+[Diegimas „Linux“, „macOS“ arba „Windows“ sistemoje](#installtitle)
+
+## a11y.skip
+
+Pereiti prie turinio
+
+## nav.label
+
+Puslapio skyriai
+
+## nav.menu
+
+Skyriai
+
+## nav.sections
+
+[Pirmasis seansas](#starttitle) · [Leidimai](#permissionstitle) · [Duomenys ir saugojimas](#datatitle) · [DUK](#faqtitle)
+
+## nav.language
+
+Puslapio kalba
+
+## nav.current
+
+Lietuvių
+
+## lang.unavailable
+
+Vertimas dar nepaskelbtas
+
+## copy.button
+
+Kopijuoti į iškarpinę
+
+## copy.done
+
+Nukopijuota į iškarpinę
+
+## copy.failed
+
+Nukopijuoti nepavyko. Pažymėkite tekstą ir nukopijuokite jį patys.
+
+## install.title
+
+lumo-cli diegimas
+
+## install.tabs
+
+npm · Archyvas · Pirminis kodas
+
+## install.npm
+
+Įdiekite paskelbtą npm paketą naudodami Node.js 22 arba naujesnę versiją.
+
+```sh
+npm install -g @brianidavide/lumo-cli
+```
+
+## install.binary
+
+Norėdami įdiegti be Node.js, [atsisiųskite savo sistemai skirtą v0.12.0 archyvą](https://github.com/brianidavide/lumo-cli/releases/tag/v0.12.0).
+
+| Sistema | Archyvo pavadinimo pabaiga |
+| --- | --- |
+| Linux x64 | `linux-x64.tar.gz` |
+| Linux arm64 | `linux-arm64.tar.gz` |
+| macOS, Apple silicon | `macos-arm64.tar.gz` |
+| macOS, Intel | `macos-x64.tar.gz` |
+| Windows x64 | `windows-x64.zip` |
+
+Išpakuokite archyvą. Įkelkite `lumo-cli` („Windows“ sistemoje – `lumo-cli.exe`) į vieną iš PATH nurodytų aplankų. Jei „macOS“ neleidžia pirmą kartą paleisti programos, vykdomojo failo aplanke įvykdykite šią komandą.
+
+```sh
+xattr -d com.apple.quarantine lumo-cli
+```
+
+## install.source
+
+Šiai versijai sukompiliuoti iš pirminio kodo naudokite Node.js 22 arba naujesnę versiją.
+
+```sh
+git clone --branch v0.12.0 https://github.com/brianidavide/lumo-cli.git
+cd lumo-cli
+npm install
+npm run build
+npm link
+```
+
+## start.title
+
+Prisijungimas ir projekto seanso pradžia
+
+## start.login
+
+Prisijunkite iš projekto aplanko.
+
+```sh
+lumo-cli login
+```
+
+Atverkite nuorodą bet kuriame įrenginyje. Prisijungę grįžkite į terminalą. Jei po dešimties minučių baigiasi CLI skirtas laukimo laikas, pakartokite komandą.
+
+## start.run
+
+Patikrinkite, kokie modeliai prieinami. Jei naudojate Lumo planą, patikrinkite ir likusį žinučių skaičių. Tada pradėkite seansą.
+
+```sh
+lumo-cli status
+lumo-cli
+```
+
+Jei rengiant atsakymą paspausite Enter, pataisa bus išsiųsta, kai įrankis baigs darbą. Jei atsakymas jau baigtas, pataisa tampa kita užklausa. Alt+Enter įrašo tekstą į eilę kitam atsakymui. Esc sustabdo rengiamą atsakymą.
+
+Paspaudus Ctrl+V pridedamas paveikslas iš iškarpinės („Linux“ sistemoje reikia `wl-paste` arba `xclip`). Ilgą įklijuotą tekstą terminalas rodo suskleistą, o Lumo gauna jį visą. Iš terminalo lango antraštės matyti, kada vyksta darbas. Pagal numatytąsias nuostatas, jei atsakymo rengimas trunka ilgiau nei dešimt sekundžių, suskamba signalas.
+
+## example.title
+
+Kaip patvirtinti failo pakeitimą
+
+## example.edit
+
+Tarkime, faile `README.md` yra tik eilutė `# Setup`. Pasirinkę režimą `ask` įveskite šią užklausą.
+
+```text
+Change the README.md heading from “Setup” to “Installation”.
+```
+
+CLI parodo pakeitimą ir prašo leidimo.
+
+```text
+  @@ -1,1 +1,1 @@
+  -# Setup
+  +# Installation
+? Allow edit README.md ? [y]es / [n]o / [a]lways for edit / [f] always for this file / [s]ave as a rule:
+```
+
+## demo.hint
+
+Paspauskite y, kad pritaikytumėte pakeitimą, arba n, kad jį atmestumėte. Perjungę režimą pamatysite, kada CLI prašo leidimo.
+
+## demo.keys
+
+Pakeitimo patvirtinimo klavišai
+
+## demo.replay
+
+Pakartoti pakeitimą
+
+## demo.mode
+
+| Dabartinis režimas | Mygtuko pavadinimas |
+| --- | --- |
+| ask | Perjungti iš ask į auto-edit |
+| auto-edit | Perjungti iš auto-edit į yolo |
+| yolo | Perjungti iš yolo į plan |
+| plan | Perjungti iš plan į ask |
+
+## work.files
+
+Su `@path` pridėkite PDF arba biuro dokumentus (DOCX, ODT, XLSX, ODS ar RTF). CLI iš jų ištraukia tekstą ir gali skaityti kelis failus iš karto. Vienu įrankio iškvietimu galima atlikti kelis pakeitimus tame pačiame faile. Dokumentai įrašomi Markdown ir Word formatais, o paprašius – ir PDF formatu. Skaidrės įrašomos PowerPoint formatu, o sugeneruoti paveikslai – į aplanką `./lumo-images/`.
+
+Lumo ieško internete per Proton. Vietinės `fetch_url` užklausos gali pasiekti localhost. Norint kreiptis į privačius adresus, reikia patvirtinimo.
+
+## work.schedules
+
+„Linux“ arba „macOS“ sistemoje projekto aplanke įvykdykite šią komandą, kad darbo dienomis 9 val. ryto būtų siunčiama užklausa atnaujinti TODO.md.
+
+```sh
+lumo-cli schedule add "0 9 * * 1-5" -p "Read the open TODOs and update TODO.md" --name todo
+```
+
+Užduotys vykdomos naudojant jūsų Lumo planą. Jas paleidžia crontab. „Linux“ sistemoje atsarginis variantas yra systemd naudotojo laikmatis. Numatytasis režimas `auto-edit` leidžia redaguoti projekto failus. Jei reikia tik skaityti, naudokite `--mode plan`. Be naudotojo priežiūros CLI atsisako vykdyti apvalkalo komandas, įrankių veiksmus tinkle ir visus veiksmus, kuriems reikia patvirtinimo.
+
+## permissions.title
+
+Pasirinkite, ką Lumo gali keisti
+
+## permissions.modes
+
+Norėdami seanso metu perjungti režimą, paspauskite Shift+Tab arba naudokite `/mode`.
+
+| Režimas | Vietiniai įrankiai |
+| --- | --- |
+| `ask` (numatytasis) | Skaito failus. Prieš juos keisdama ar vykdydama apvalkalo komandas, CLI prašo leidimo. |
+| `auto-edit` | Atlieka įprastus pakeitimus. Prieš vykdydama apvalkalo komandas, CLI prašo leidimo. |
+| `yolo` | Naudoja įprastus įrankius neprašydama leidimo. |
+| `plan` | Skaito ir ieško. |
+
+## permissions.try
+
+Pasirinkite režimą ir dar kartą išbandykite tuos pačius šešis įrankių iškvietimus.
+
+## permissions.web
+
+Pridėti į šį seansą turinio iš interneto.
+
+## permissions.guards
+
+Net ir pasirinkus `yolo`, pažymėtus veiksmus reikia patvirtinti. Tarp jų – duomenų įkėlimas, `git push`, administratoriaus komandos, prieiga prie prisijungimo duomenų ar `.env` failų ir failų keitimas už projekto ribų. Jei CLI negali paprašyti leidimo, ji atsisako vykdyti šiuos veiksmus. Šios patikros neizoliuoja apvalkalo.
+
+Kai į seansą patenka nepatikimo išorinio turinio, režimais `auto-edit` ir `yolo` CLI prašo leidimo prieš tolesnius pakeitimus ir komandas. Iš išorinių failų ir MCP rezultatų CLI pašalina nematomus valdymo ženklus.
+
+## permissions.rules
+
+Gavę įprastą patvirtinimo užklausą, paspauskite `s`, kad faile `.lumo/settings.local.json` išsaugotumėte leidžiančią taisyklę vėlesniems seansams. Claude Code leidimų taisyklėse `deny` turi pirmenybę prieš `ask`, o `ask` – prieš `allow`. Net esant leidžiančiai taisyklei, pažymėtą veiksmą reikia patvirtinti.
+
+## permissions.trust
+
+Projekto aplanke įvykdykite `lumo-cli trust`, kad įjungtumėte jo įvykių apdorojimo procedūras ir leidžiančias taisykles. Projekto ask ir deny taisyklės galioja ir iki tol.
+
+## data.title
+
+Ką gauna Lumo ir kas lieka diske
+
+## data.machine
+
+Šiame kompiuteryje
+
+## data.lumo
+
+Siunčiama į Lumo
+
+## data.network
+
+Per Lumo seansą failų ir apvalkalo įrankiai veikia vietoje ir siunčia rezultatus į Lumo. Kiekvienai Lumo pokalbio užklausai CLI užšifruoja žinučių turinį nauju AES-GCM raktu ir užšifruoja patį raktą Lumo paslaugai.
+
+Įrankių aprašai, įskaitant MCP aprašus, nepatenka į šifruojamą užklausos turinį. Nerašykite į juos slaptų duomenų. Įvykių apdorojimo procedūros ir MCP serveriai gali susisiekti su kitomis paslaugomis. [Protokolo aprašas (italų kalba)](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md)
+
+## data.providers
+
+Pasirinkus `--provider`, nurodyta su OpenAI suderinama paslauga gauna žinutes ir įrankių rezultatus JSON formatu be Lumo žinučių šifravimo. Pavyzdžiui, peržiūrėkite Ollama modelių sąrašą ir pradėkite seansą.
+
+```sh
+lumo-cli models --provider ollama
+lumo-cli --provider ollama -m qwen3:8b
+```
+
+Savo paslaugas nurodykite faile `~/.config/lumo-cli/providers.json`. Vietiniams įrankiams reikia modelio, palaikančio įrankių iškvietimą. Pasirinkus kitą teikėją, neveikia Lumo kvotos, paieška internete, paveikslų generavimas ir galimybė tęsti nutrūkusias užduotis.
+
+## data.history
+
+Pagal numatytąsias nuostatas CLI pokalbius įrašo nešifruotu JSON formatu aplanke `~/.config/lumo-cli/sessions/`. Su žiniatinklio programa jie nesinchronizuojami. Jei nenorite įrašyti pokalbio, pradėkite seansą su `--no-save`. Seansą pavadinkite naudodami `-n` arba `/rename`. Su `-c` tęskite paskutinį šio aplanko seansą arba naudokite `-r <session-id>`.
+
+```sh
+lumo-cli sessions search "installation"
+lumo-cli export
+lumo-cli export --json
+```
+
+Numatytasis eksporto formatas yra Markdown. Lumo gali ieškoti ankstesniuose šio aplanko seansuose ir juos skaityti. Įrankis `remember` įrašo projekto pastabas į `./LUMO.md` pagal įprastus redagavimo leidimus.
+
+## integrations.title
+
+Integracija su Claude Code, Proton Mail ir redaktoriais
+
+## integrations.claude
+
+lumo-cli skaito Claude Code formatų įvykių apdorojimo procedūras, MCP serverių aprašus, pagalbinių agentų, pasvirojo brūkšnio komandų, leidimų ir papildinių nustatymus. Ji taip pat įkelia Agent Skills. Claude Code įjungtiems papildiniams įkelti naudokite `--claude-plugins`.
+
+Kartu pateikiamuose 15 Proton papildinių yra 68 gebėjimai iš Lumo programų. Iš pradžių visi papildiniai išjungti. Jų sąrašą parodys `lumo-cli proton-plugins`. Papildinį galima įjungti komanda `lumo-cli proton-plugins enable engineering`.
+
+Serveriams patikrinti naudokite `lumo-cli mcp list`, o norėdami prisijungti naršyklėje per OAuth – `lumo-cli mcp login <name>`. Jei serveriai siūlo daug įrankių, Lumo gali prireikus juos rasti ir įjungti.
+
+## integrations.mail
+
+Įvykdykite `lumo-cli mcp add proton-mail`. Kai bus paprašyta, įveskite Proton Mail Bridge pateiktą naudotojo vardą ir slaptažodį. Bridge iššifruoja paštą šiame kompiuteryje. Lumo gali pateikti laiškų sąrašą, juose ieškoti ir juos skaityti. CLI laiškus laiko išoriniu turiniu. Laiško siuntimą visada reikia patvirtinti, net ir režimu `yolo`.
+
+## integrations.zed
+
+Zed ir kiti Agent Client Protocol (ACP) palaikantys redaktoriai paleidžia `lumo-cli --acp` ir bendrauja per standartinę įvestį ir išvestį. Vieną kartą prisijunkite terminale, tada pridėkite Lumo įrašą į Zed failą `settings.json`.
+
+```json
+{
+  "agent_servers": {
+    "Lumo": { "command": "lumo-cli", "args": ["--acp"] }
+  }
+}
+```
+
+## integrations.hosts
+
+Programos, naudojančios Claude Code JSON formatą, kuriame įrašai atskiriami naujomis eilutėmis, gali paleisti CLI su šiomis parinktimis.
+
+```sh
+lumo-cli --input-format stream-json --output-format stream-json
+```
+
+[Reasonance konfigūracijos pavyzdys](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/integrations/reasonance/lumo.json)
+
+## quota.title
+
+Modeliai, kvota ir API kreditai
+
+## quota.models
+
+Numatytasis modelis yra `lumo-max`. Naudojant planą, būsenos eilutėje atskirai rodomi Max ir Lite žinučių likučiai. Modeliai `lumo-lite`, `apertus-15`, `lumo-preview` ir `auto` naudoja Lite kvotą. Preview prieinamumas gali keistis. Naujiems paveikslams nagrinėti naudojamas Lite. Paveikslams generuoti skirta atskira kvota.
+
+## quota.apikey
+
+Prisijungus su planu, `lumo-cli keys` parodo raktus ir jų galiojimo pabaigos datas. Komanda `lumo-cli keys create "laptop"` vieną kartą parodo naują raktą, o `lumo-cli keys delete laptop` jį pašalina. Norėdami vietoj numatytojo plano naudoti API kreditus, įrašykite raktą su `lumo-cli login --with-api-key` ir pasirinkite jį naudodami `lumo-cli --auth api-key`.
+
+## quota.rounds
+
+Kiekvienas vykdymo ciklas sunaudoja vieną plano žinutę. Tai galioja ir kiekvienam pagalbinio agento žingsniui. Automatinei antraštei sukurti reikia vienos Lite žinutės. Naudokite `--no-title`, jei antraštės nereikia. Įvedę `/limits` patikrinsite, kiek plane liko žinučių.
+
+Būsenos eilutė rodo, kokia konteksto dalis užimta. Pasiekusi numatytąją 85 % ribą, CLI pašalina senus įrankių rezultatus nenaudodama žinučių. Prireikus ji apibendrina ankstesnį pokalbį už vieną plano žinutę. Seanso metu su `read_output` galima gauti praleistas ilgų rezultatų dalis.
+
+## quota.try
+
+Pakartoti užklausą
+
+## quota.limits
+
+Projekto autoriai įspėja, kad įprastą mastą gerokai viršijantis naudojimas gali būti laikomas pertekliniu. Paslaugos pakeitimai gali sutrikdyti CLI darbą. [Projekto planas](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md)
+
+Jei naudojate planą, paskutinį atsakymą įvertinkite su `/feedback up` arba `/feedback down`. Proton gauna užklausą ir atsakymą tik jums sutikus. Naudokite `/sign on`, kad paprastose `git commit` komandose Lumo būtų nurodytas kaip bendraautoris.
+
+## benchmark.title
+
+Modelių palyginimas
+
+## benchmark.caption
+
+Lyginami šešių konfigūracijų įverčiai, žinučių skaičius ir vidutinė penkių užduočių vykdymo trukmė.
+
+## benchmark.results
+
+2026 m. gruodžio 12 d. projekto autoriai automatinėmis patikromis įvertino penkias užduotis nuo 0 iki 1. Kiekviena konfigūracija programavimo užduotį atliko vieną kartą su 20 žinučių riba, o kiekvieną kitą užduotį – po du kartus. Nedidelė imtis riboja rezultatų palyginamumą.
+
+| Konfigūracija | Tyrimas | Redagavimas | Rašymas | Programavimas | Vertinimas | Vidutinis įvertis | Iš viso žinučių | Vidutinė trukmė |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Max | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 34 | 52 s |
+| Max su samprotavimu | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 35 | 84 s |
+| Lite | 1.00 | 1.00 | 1.00 | 1.00 | 0.80 | 0.96 | 40 | 27 s |
+| Lite su samprotavimu | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 33 | 35 s |
+| Preview | 1.00 | 0.90 | 1.00 | 1.00 | 1.00 | 0.98 | 31 | 22 s |
+| Apertus | 0.44 | 0.00 | 0.75 | 0.00 | 0.00 | 0.24 | 20 | 27 s |
+
+[Užduotys, rezultatai ir palyginimo ribos (italų kalba)](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md)
+
+## faq.title
+
+Dažniausiai užduodami klausimai
+
+## faq.cost.question
+
+Ar lumo-cli yra mokama, ar jai reikia API kreditų?
+
+## faq.cost.answer
+
+CLI yra nemokama atvirojo kodo programa. Pagal numatytąsias nuostatas CLI ir Lumo žiniatinklio programa naudoja tą pačią plano kvotą. Naudojant Lumo API raktą išskaičiuojami API kreditai.
+
+## faq.password.question
+
+Kas tvarko mano Proton slaptažodį?
+
+## faq.password.answer
+
+Prie Proton prisijungiate naršyklėje. Proton tvarko jūsų slaptažodį, dviejų veiksnių tapatumo patvirtinimą ir prieigos raktus. CLI gauna seanso atpažinimo ženklus.
+
+## faq.tokens.question
+
+Kur CLI saugo mano prisijungimo atpažinimo ženklus?
+
+## faq.tokens.answer
+
+Jei prieinama macOS Keychain arba Linux Secret Service saugykla, CLI ją naudoja. „Windows“ sistemoje arba kai raktinės nėra, CLI įrašo atpažinimo ženklus į ~/.config/lumo-cli/session.json. Įrašytam Lumo API raktui naudojama ta pati saugykla, o saugant faile naudojamas api-key.json. Norėdami patikrinti, kuri saugykla naudojama, įvykdykite lumo-cli status.
+
+## footer.install
+
+[Įdiekite lumo-cli savo sistemoje.](#installtitle)
+
+## footer.project
+
+Įvykdykite `lumo-cli --version`, kad sužinotumėte įdiegtą versiją, arba `lumo-cli update --check`, kad patikrintumėte, ar yra naujesnė. Komanda `lumo-cli update` pakeičia atskirai įdiegtą vykdomąjį failą arba parodo npm komandą. CLI komandos, pranešimai ir žinynas pateikiami anglų kalba.
+
+[Pirminis kodas](https://github.com/brianidavide/lumo-cli) · [v0.12.0 komandų žinynas](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md) · [Laidos](https://github.com/brianidavide/lumo-cli/releases) · [Pranešti apie problemą](https://github.com/brianidavide/lumo-cli/issues) · [Kaip prisidėti](https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md) · [GPL-3.0-only licencija](https://github.com/brianidavide/lumo-cli/blob/main/LICENSE)
+
+## nav.all
+
+[Įdiegti lumo-cli](#installtitle) · [Pirmasis seansas](#starttitle) · [Pakeitimo pavyzdys](#exampletitle) · [Leidimai](#permissionstitle) · [Duomenys ir saugojimas](#datatitle) · [Integracija](#integrationstitle) · [Modeliai ir kvota](#quotatitle) · [Modelių palyginimas](#benchmarktitle) · [DUK](#faqtitle)
+
+## data.replay
+
+Pakartoti šifravimą
+
+## notfound.title
+
+Puslapio rasti nepavyko
+
+## notfound.text
+
+Tokio adreso lumo-cli svetainėje nėra. Grįžkite į pradžios puslapį arba pasirinkite kalbą.
+
+## notfound.home
+
+Į pradžios puslapį

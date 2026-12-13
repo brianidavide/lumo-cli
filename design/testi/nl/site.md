@@ -1,0 +1,407 @@
+## hero.title
+
+lumo-cli, een onofficiële terminalagent voor Proton Lumo
+
+## hero.lead
+
+lumo-cli is onafhankelijk en heeft geen banden met Proton. Lees en bewerk projectbestanden, doorzoek code en voer opdrachten uit met je Lumo-abonnement of een API-sleutel voor Lumo. Deze gids gaat over v0.12.0.
+
+## hero.install
+
+[Installeren op Linux, macOS of Windows](#installtitle)
+
+## a11y.skip
+
+Naar de inhoud
+
+## nav.label
+
+Onderdelen van deze pagina
+
+## nav.menu
+
+Onderdelen
+
+## nav.sections
+
+[Eerste sessie](#starttitle) · [Machtigingen](#permissionstitle) · [Gegevens en opslag](#datatitle) · [FAQ](#faqtitle)
+
+## nav.language
+
+Taal van de pagina
+
+## nav.current
+
+Nederlands
+
+## lang.unavailable
+
+Vertaling volgt
+
+## copy.button
+
+Kopiëren naar klembord
+
+## copy.done
+
+Gekopieerd naar klembord
+
+## copy.failed
+
+Kopiëren is mislukt. Selecteer de tekst en kopieer deze handmatig.
+
+## install.title
+
+lumo-cli installeren
+
+## install.tabs
+
+npm · Archief · Broncode
+
+## install.npm
+
+Installeer het gepubliceerde npm-pakket met Node.js 22 of hoger.
+
+```sh
+npm install -g @brianidavide/lumo-cli
+```
+
+## install.binary
+
+Wil je zonder Node.js installeren, [download dan het v0.12.0-archief voor je systeem](https://github.com/brianidavide/lumo-cli/releases/tag/v0.12.0).
+
+| Systeem | Einde van de bestandsnaam |
+| --- | --- |
+| Linux x64 | `linux-x64.tar.gz` |
+| Linux arm64 | `linux-arm64.tar.gz` |
+| macOS, Apple silicon | `macos-arm64.tar.gz` |
+| macOS, Intel | `macos-x64.tar.gz` |
+| Windows x64 | `windows-x64.zip` |
+
+Pak het archief uit. Plaats `lumo-cli` (op Windows `lumo-cli.exe`) in een map in je PATH. Als macOS het programma bij de eerste start blokkeert, voer dan deze opdracht uit in de map met het uitvoerbare bestand.
+
+```sh
+xattr -d com.apple.quarantine lumo-cli
+```
+
+## install.source
+
+Bouw deze versie vanuit de broncode met Node.js 22 of hoger.
+
+```sh
+git clone --branch v0.12.0 https://github.com/brianidavide/lumo-cli.git
+cd lumo-cli
+npm install
+npm run build
+npm link
+```
+
+## start.title
+
+Aanmelden en een projectsessie starten
+
+## start.login
+
+Meld je aan vanuit je projectmap.
+
+```sh
+lumo-cli login
+```
+
+Open de link op een apparaat naar keuze. Ga na het aanmelden terug naar de terminal. Is de wachttijd van tien minuten verstreken, voer de opdracht dan opnieuw uit.
+
+## start.run
+
+Bekijk de modellen en, als je een Lumo-abonnement gebruikt, hoeveel berichten je nog hebt. Start daarna een sessie.
+
+```sh
+lumo-cli status
+lumo-cli
+```
+
+Druk tijdens een antwoord op Enter om een correctie te versturen zodra het actieve hulpmiddel klaar is. Is het antwoord al klaar, dan wordt de correctie je volgende verzoek. Met Alt+Enter zet je tekst klaar voor het volgende antwoord. Met Esc stop je het huidige antwoord.
+
+Met Ctrl+V voeg je een afbeelding van het klembord toe (op Linux is `wl-paste` of `xclip` nodig). Lange geplakte tekst verschijnt ingeklapt op het scherm en gaat volledig naar Lumo. De titel van de terminal geeft aan of er activiteit is. Standaard klinkt een signaal bij antwoorden die langer dan tien seconden duren.
+
+## example.title
+
+Voorbeeld van het goedkeuren van een bestandswijziging
+
+## example.edit
+
+Stel dat `README.md` alleen `# Setup` bevat. Voer in de modus `ask` dit verzoek in.
+
+```text
+Change the README.md heading from “Setup” to “Installation”.
+```
+
+De CLI toont de wijziging en vraagt om toestemming.
+
+```text
+  @@ -1,1 +1,1 @@
+  -# Setup
+  +# Installation
+? Allow edit README.md ? [y]es / [n]o / [a]lways for edit / [f] always for this file / [s]ave as a rule:
+```
+
+## demo.hint
+
+Probeer y om de wijziging toe te passen of n om die te weigeren. Wissel van modus om te zien wanneer de CLI toestemming vraagt.
+
+## demo.keys
+
+Toetsen voor wijzigingsverzoeken
+
+## demo.replay
+
+Wijziging opnieuw afspelen
+
+## demo.mode
+
+| Huidige modus | Knoptekst |
+| --- | --- |
+| ask | Van ask naar auto-edit schakelen |
+| auto-edit | Van auto-edit naar yolo schakelen |
+| yolo | Van yolo naar plan schakelen |
+| plan | Van plan naar ask schakelen |
+
+## work.files
+
+Voeg met `@path` pdf's of Office-bestanden toe (DOCX, ODT, XLSX, ODS of RTF). De CLI haalt de tekst eruit en kan meerdere bestanden tegelijk lezen. Ook kan de CLI in één aanroep meerdere wijzigingen in één bestand aanbrengen. Documenten worden opgeslagen als Markdown en Word, en op verzoek als pdf. Dia’s worden opgeslagen als PowerPoint en gegenereerde afbeeldingen komen in `./lumo-images/` terecht.
+
+Lumo doorzoekt het web via Proton. Lokale verzoeken met `fetch_url` kunnen localhost bereiken. Voor privéadressen is toestemming nodig.
+
+## work.schedules
+
+Voer op Linux of macOS deze opdracht uit in de projectmap om van maandag tot en met vrijdag om 9 uur ’s ochtends TODO.md te laten bijwerken.
+
+```sh
+lumo-cli schedule add "0 9 * * 1-5" -p "Read the open TODOs and update TODO.md" --name todo
+```
+
+De geplande taken gebruiken je Lumo-abonnement. Crontab start ze. Op Linux dient een systemd-gebruikerstimer als terugvaloptie. In de standaardmodus `auto-edit` zijn projectwijzigingen toegestaan. Gebruik `--mode plan` om alleen te lezen. Taken zonder toezicht weigeren shellopdrachten, netwerkacties van hulpmiddelen en alles wat goedkeuring vereist.
+
+## permissions.title
+
+Kies wat Lumo mag wijzigen
+
+## permissions.modes
+
+Druk op Shift+Tab of gebruik `/mode` om tijdens een sessie van modus te wisselen.
+
+| Modus | Lokale hulpmiddelen |
+| --- | --- |
+| `ask` (standaard) | Leest bestanden. Vraagt toestemming voor wijzigingen en shellopdrachten. |
+| `auto-edit` | Voert gewone wijzigingen uit. Vraagt toestemming voor shellopdrachten. |
+| `yolo` | Gebruikt gewone hulpmiddelen zonder toestemming te vragen. |
+| `plan` | Leest en zoekt. |
+
+## permissions.try
+
+Kies een modus om dezelfde zes aanroepen van hulpmiddelen opnieuw te proberen.
+
+## permissions.web
+
+Webinhoud aan deze sessie toevoegen.
+
+## permissions.guards
+
+Ook in `yolo` vereisen gemarkeerde acties goedkeuring. Dat geldt bijvoorbeeld voor uploads, `git push`, beheerdersopdrachten, toegang tot inloggegevens of `.env`-bestanden en wijzigingen buiten het project. Kan de CLI geen toestemming vragen, dan weigert die zulke acties. Deze controles plaatsen de shell niet in een sandbox.
+
+Zodra een sessie niet-vertrouwde externe inhoud bevat, vragen `auto-edit` en `yolo` toestemming voor verdere wijzigingen en opdrachten. De CLI verwijdert onzichtbare stuurtekens uit externe bestanden en MCP-resultaten.
+
+## permissions.rules
+
+Met `s` sla je bij een gewoon toestemmingsverzoek een allow-regel voor latere sessies op in `.lumo/settings.local.json`. Bij machtigingsregels van Claude Code gaat `deny` vóór `ask` en `ask` vóór `allow`. Een allow-regel heft de verplichte goedkeuring voor een gemarkeerde actie niet op.
+
+## permissions.trust
+
+Voer `lumo-cli trust` uit in de projectmap om de hooks en allow-regels van het project in te schakelen. De regels voor ask en deny gelden al vóór die stap.
+
+## data.title
+
+Wat naar Lumo gaat en wat op de schijf blijft
+
+## data.machine
+
+Op deze computer
+
+## data.lumo
+
+Naar Lumo
+
+## data.network
+
+In een Lumo-sessie draaien de bestands- en shellhulpmiddelen lokaal en sturen ze hun resultaten terug naar Lumo. Voor elk chatverzoek aan Lumo versleutelt de CLI de berichtinhoud met een nieuwe AES-GCM-sleutel en versleutelt die sleutel voor Lumo.
+
+De definities van hulpmiddelen, ook die van MCP, gaan buiten de versleutelde inhoud om naar Lumo. Zet er geen geheimen in. Hooks en MCP-servers kunnen contact maken met andere diensten. [Protocolnotities (Italiaans)](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md)
+
+## data.providers
+
+Met `--provider` ontvangt de gekozen OpenAI-compatibele dienst berichten en resultaten van hulpmiddelen als JSON, zonder de berichtversleuteling van Lumo. Zo kun je bijvoorbeeld de modellen van Ollama opvragen en een sessie starten.
+
+```sh
+lumo-cli models --provider ollama
+lumo-cli --provider ollama -m qwen3:8b
+```
+
+Zet eigen diensten in `~/.config/lumo-cli/providers.json`. Voor lokale hulpmiddelen heb je een model nodig dat hulpmiddelen kan aanroepen. Bij een andere aanbieder zijn de quota van Lumo, zoeken op het web, het genereren van afbeeldingen en het hervatten van taken niet beschikbaar.
+
+## data.history
+
+Standaard slaat de CLI gesprekken als onversleutelde JSON op in `~/.config/lumo-cli/sessions/`. De gesprekken worden niet met de webapp gesynchroniseerd. Start met `--no-save` om het gesprek niet op te slaan. Geef een sessie een naam met `-n` of `/rename`. Hervat de laatste sessie van deze projectmap met `-c` of gebruik `-r <session-id>`.
+
+```sh
+lumo-cli sessions search "installation"
+lumo-cli export
+lumo-cli export --json
+```
+
+Het standaardformaat voor export is Markdown. Lumo kan eerdere sessies van deze projectmap doorzoeken en lezen. Het hulpmiddel `remember` schrijft projectnotities naar `./LUMO.md`. Hiervoor gelden de gebruikelijke bewerkingsrechten.
+
+## integrations.title
+
+Koppelingen met Claude Code, Proton Mail en editors
+
+## integrations.claude
+
+lumo-cli leest de Claude Code-formaten voor hooks, MCP-servers, subagenten, slashopdrachten, machtigingen en plugins. Het laadt ook Agent Skills. Gebruik `--claude-plugins` voor de plugins die in Claude Code zijn ingeschakeld.
+
+De 15 meegeleverde Proton-plugins bevatten 68 skills uit de Lumo-apps. Alle plugins staan aanvankelijk uit. Bekijk de lijst met `lumo-cli proton-plugins` of schakel er een in met `lumo-cli proton-plugins enable engineering`.
+
+Controleer de servers met `lumo-cli mcp list` en gebruik `lumo-cli mcp login <name>` voor OAuth in de browser. Als servers veel hulpmiddelen aanbieden, kan Lumo de benodigde hulpmiddelen opzoeken en inschakelen.
+
+## integrations.mail
+
+Voer `lumo-cli mcp add proton-mail` uit. Vul de gebruikersnaam en het wachtwoord van Proton Mail Bridge in wanneer daarom wordt gevraagd. Bridge ontsleutelt de e-mail op deze computer. Lumo kan berichten opvragen, doorzoeken en lezen. De CLI behandelt e-mail als externe inhoud. Voor verzenden is altijd toestemming nodig, ook in `yolo`.
+
+## integrations.zed
+
+Zed en andere editors die het Agent Client Protocol (ACP) gebruiken, voeren `lumo-cli --acp` uit via de standaardinvoer en -uitvoer. Meld je één keer aan in een terminal en voeg daarna de vermelding voor Lumo toe aan `settings.json` van Zed.
+
+```json
+{
+  "agent_servers": {
+    "Lumo": { "command": "lumo-cli", "args": ["--acp"] }
+  }
+}
+```
+
+## integrations.hosts
+
+Programma’s die het JSON-formaat van Claude Code met één record per regel gebruiken, kunnen de CLI met deze opties starten.
+
+```sh
+lumo-cli --input-format stream-json --output-format stream-json
+```
+
+[Voorbeeldconfiguratie voor Reasonance](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/integrations/reasonance/lumo.json)
+
+## quota.title
+
+Modellen, quota en API-tegoed
+
+## quota.models
+
+`lumo-max` is het standaardmodel. Bij een abonnement toont de statusregel aparte saldi voor Max en Lite. `lumo-lite`, `apertus-15`, `lumo-preview` en `auto` gebruiken het Lite-quotum. De beschikbaarheid van Preview kan variëren. Stappen die nieuwe afbeeldingen bekijken, gebruiken Lite. Voor het genereren van afbeeldingen geldt een apart quotum.
+
+## quota.apikey
+
+Als je met je abonnement bent aangemeld, toont `lumo-cli keys` de sleutels en hun vervaldatums. Met `lumo-cli keys create "laptop"` verschijnt een nieuwe sleutel eenmalig in beeld en met `lumo-cli keys delete laptop` verwijder je die. Wil je van het standaardabonnement overstappen op API-tegoed, sla dan een sleutel op met `lumo-cli login --with-api-key` en selecteer die met `lumo-cli --auth api-key`.
+
+## quota.rounds
+
+Bij een abonnement kost elke ronde één bericht, ook elke stap van een subagent. Een automatische titel kost één Lite-bericht. Met `--no-title` sla je automatische titels over. Voer `/limits` in om het aantal resterende berichten van je abonnement te bekijken.
+
+De statusregel toont hoeveel context in gebruik is. Standaard wist de CLI bij 85% de oude uitvoer van hulpmiddelen. Dit kost geen berichten. Zo nodig vat de CLI eerdere gespreksdelen samen voor één bericht van je abonnement. Tijdens de sessie haalt `read_output` de weggelaten delen van lange resultaten op.
+
+## quota.try
+
+Verzoek herhalen
+
+## quota.limits
+
+Het project waarschuwt dat gebruik ver boven het normale patroon als buitensporig kan gelden. Wijzigingen aan de dienst kunnen de werking van de CLI onderbreken. [Projectplanning](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md)
+
+Als je een abonnement gebruikt, kun je het laatste antwoord beoordelen met `/feedback up` of `/feedback down`. Proton ontvangt het verzoek en het antwoord alleen met toestemming. Gebruik `/sign on` om Lumo als medeauteur toe te voegen bij gewone `git commit`-opdrachten.
+
+## benchmark.title
+
+Modelbenchmark
+
+## benchmark.caption
+
+De benchmark vergelijkt scores, aantallen berichten en gemiddelde tijden voor zes configuraties en vijf taken.
+
+## benchmark.results
+
+Op 12 december 2026 beoordeelde het project vijf taken met automatische controles op een schaal van 0 tot 1. Elke configuratie voerde de programmeertaak één keer uit met een limiet van 20 berichten en elke andere taak twee keer. De kleine steekproef beperkt de vergelijking.
+
+| Configuratie | Onderzoek | Redactie | Schrijven | Programmeren | Oordeelsvorming | Gemiddelde score | Totaal berichten | Gemiddelde tijd |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Max | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 34 | 52 s |
+| Max met redenering | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 35 | 84 s |
+| Lite | 1.00 | 1.00 | 1.00 | 1.00 | 0.80 | 0.96 | 40 | 27 s |
+| Lite met redenering | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 33 | 35 s |
+| Preview | 1.00 | 0.90 | 1.00 | 1.00 | 1.00 | 0.98 | 31 | 22 s |
+| Apertus | 0.44 | 0.00 | 0.75 | 0.00 | 0.00 | 0.24 | 20 | 27 s |
+
+[Benchmarktaken, resultaten en beperkingen (Italiaans)](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md)
+
+## faq.title
+
+Veelgestelde vragen
+
+## faq.cost.question
+
+Kost lumo-cli geld of heb ik API-tegoed nodig?
+
+## faq.cost.answer
+
+De CLI is gratis en opensource. Standaard deelt de CLI het quotum van je abonnement met de Lumo-webapp. Gebruik je een API-sleutel voor Lumo, dan verbruik je API-tegoed.
+
+## faq.password.question
+
+Wie beheert mijn Proton-wachtwoord?
+
+## faq.password.answer
+
+Je meldt je in een browser aan bij Proton. Proton regelt je wachtwoord, tweefactorauthenticatie en passkeys. De CLI ontvangt sessietokens.
+
+## faq.tokens.question
+
+Waar bewaart de CLI mijn aanmeldtokens?
+
+## faq.tokens.answer
+
+De CLI gebruikt macOS Keychain of Linux Secret Service als die beschikbaar zijn. Op Windows of zonder sleutelbos bewaart de CLI tokens in ~/.config/lumo-cli/session.json. Een opgeslagen API-sleutel voor Lumo gebruikt dezelfde opslag. Bij bestandsopslag staat de sleutel in api-key.json. Voer lumo-cli status uit om te zien welke opslag in gebruik is.
+
+## footer.install
+
+[Installeer lumo-cli voor je systeem.](#installtitle)
+
+## footer.project
+
+Voer `lumo-cli --version` uit om de geïnstalleerde versie te zien of `lumo-cli update --check` om te kijken of er een nieuwere versie is. Met `lumo-cli update` vervangt de CLI het zelfstandige uitvoerbare bestand of toont de CLI de npm-opdracht. De opdrachten, meldingen en hulptekst van de CLI zijn in het Engels.
+
+[Broncode](https://github.com/brianidavide/lumo-cli) · [Opdrachtenoverzicht voor v0.12.0](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md) · [Releases](https://github.com/brianidavide/lumo-cli/releases) · [Probleem melden](https://github.com/brianidavide/lumo-cli/issues) · [Bijdragen aan het project](https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md) · [GPL-3.0-only-licentie](https://github.com/brianidavide/lumo-cli/blob/main/LICENSE)
+
+## nav.all
+
+[lumo-cli installeren](#installtitle) · [Eerste sessie](#starttitle) · [Voorbeeldwijziging](#exampletitle) · [Machtigingen](#permissionstitle) · [Gegevens en opslag](#datatitle) · [Koppelingen](#integrationstitle) · [Modellen en quota](#quotatitle) · [Benchmark](#benchmarktitle) · [FAQ](#faqtitle)
+
+## data.replay
+
+Versleuteling opnieuw afspelen
+
+## notfound.title
+
+Pagina niet gevonden
+
+## notfound.text
+
+Dit adres bestaat niet op de website van lumo-cli. Ga terug naar de startpagina of kies een taal.
+
+## notfound.home
+
+Naar de startpagina

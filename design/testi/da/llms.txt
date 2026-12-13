@@ -1,0 +1,28 @@
+# lumo-cli
+
+> lumo-cli er en uofficiel terminalagent til udviklere, der bruger Proton Lumo. Den læser og redigerer lokale filer, søger i kode og kører shellkommandoer. Brug et Lumo-abonnement eller en API-nøgle til Lumo. Projektet er uafhængigt og har ingen tilknytning til Proton.
+
+CLI'en kører på Linux, macOS og Windows. Den krypterer beskedindholdet i hvert kald til Lumo. Klientens værktøjsdefinitioner sendes uden for det krypterede beskedindhold. Vælger du en anden udbyder, modtager den almindelig JSON uden Lumos kryptering. Som standard gemmer CLI'en samtaler lokalt som ukrypteret JSON.
+
+## Installation og brug
+
+- [Installation og kommandoer](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md): Vejledning til v0.12.0 om planlagte kørsler, Proton Mail Bridge, Protons plugins, udbydere og API-nøgler til Lumo.
+- [Udgivelser](https://github.com/brianidavide/lumo-cli/releases): Udgivelsesnoter og selvstændige programmer til download til Linux, macOS og Windows.
+
+## Teknisk dokumentation
+
+- [Protokolnoter](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md): Login, chatkryptering, kvoter og billedhåndtering. På italiensk.
+- [Sammenligning af modeller](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md): Point pr. opgave, antal beskeder, tidsmålinger og antal kørsler. På italiensk.
+- [Køreplan](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md): Milepæle med datoer og kendte begrænsninger.
+
+## Projektet
+
+- [Kildekode](https://github.com/brianidavide/lumo-cli): Terminalagenten og implementeringen af protokollen.
+- [Vejledning til bidragydere](https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md): Sådan bidrager du til projektet.
+- [Licens](https://github.com/brianidavide/lumo-cli/blob/main/LICENSE): GNU General Public License, kun version 3.
+
+## Ofte stillede spørgsmål
+
+- [Koster lumo-cli noget, eller kræver det API-kreditter?](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#with-an-api-key): CLI'en er gratis og har åben kildekode. Som standard deler den abonnementets kvote med Lumos webapp. Hvis du bruger en API-nøgle til Lumo, bruger du API-kreditter.
+- [Hvem håndterer min adgangskode til Proton?](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#how-it-works): Du logger ind hos Proton i en browser. Proton håndterer din adgangskode, din tofaktorgodkendelse og dine adgangsnøgler. CLI'en modtager sessionstokens.
+- [Hvor gemmer CLI'en mine logintokens?](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#where-the-session-is-stored): CLI'en bruger macOS Keychain eller Linux Secret Service, når de er tilgængelige. På Windows eller uden en nøglering gemmer den tokens i ~/.config/lumo-cli/session.json. En gemt API-nøgle til Lumo opbevares på samme måde, med api-key.json ved lagring i en fil. Kør lumo-cli status for at se, hvor oplysningerne gemmes.

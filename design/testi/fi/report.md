@@ -1,0 +1,18 @@
+# Suomenkielisen käännöksen tarkistus
+
+Käännöksen lähteinä olivat version v0.12.0 englanninkieliset `site.md`, `seo.json` ja `llms.txt` sekä tiedoston `blocchi-nuovi.md` viisi lisätekstiä. Writerin `controlli.py` tukee vain englantia ja italiaa. Tarkistin suomen kielen ja sävyn lukemalla tekstit rinnakkain alkutekstin kanssa.
+
+| Rakenteellinen tarkistus | Tulos |
+| --- | --- |
+| Sivun lohkot ja niiden järjestys | 65 alkuperäistä ja 5 lisälohkoa, yhteensä 70 |
+| Koodi ja taulukot | 12 muuttumatonta koodilohkoa, 73 rivinsisäistä koodimerkintää ja 4 taulukkoa. Vertailun kaikkien 6 rivin lukuarvot vastaavat lähdettä. |
+| Linkkien kohteet | Kaikki 26 sivun linkkiä ja 11 hakemiston linkkiä vastaavat lähdettä. Valikoiden 4 yhteistä linkkiä ovat samannimiset. |
+| Usein kysytyt kysymykset | Kaikki 3 kysymystä ja vastausta ovat sanasta sanaan samat sivulla, FAQPage-tiedoissa ja hakemistossa. |
+| JSON | Jäsennys onnistui. Avainrakenne, ohjelman versio, hinta, valuutta ja tekniset kentät vastaavat lähdettä. |
+| Otsikot ja kuvaukset | Hakuotsikko 52 ja kuvaus 151 merkkiä. Open Graph- ja Twitter-otsikot 52, kuvaukset 153. SoftwareApplication-kuvaus 152. |
+
+Ohjeissa käytän suoraa yksikön toisen persoonan käskymuotoa, esimerkiksi ”Valitse” ja ”Tarkista”. Selostavissa kohdissa tekijänä on Lumo tai komentorivityökalu. ”Lumo-tilaus” ja ”API-krediitit” erottavat kaksi laskutustapaa toisistaan. Ohjelman komennot ja päätteessä näkyvä esimerkki säilyvät englanninkielisinä.
+
+Ilmaus ”Long pastes fold onscreen” on suomeksi ”Pitkä liitetty teksti näkyy näytössä lyhennettynä”. Saman virkkeen loppu kertoo, että Lumo saa koko tekstin. Ilmaus ”ring the bell” on ”pääte antaa äänimerkin”.
+
+Lähteiden ulkopuolisia tuoteväitteitä tai avoimia kysymyksiä ei ole.

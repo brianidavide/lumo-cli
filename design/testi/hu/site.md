@@ -1,0 +1,407 @@
+## hero.title
+
+lumo-cli, a Proton Lumo nem hivatalos terminálügynöke
+
+## hero.lead
+
+A lumo-cli független projekt, nem áll kapcsolatban a Proton céggel. Lumo-csomaggal vagy Lumo API-kulccsal projektfájlokat olvashat és szerkeszthet, kereshet a kódban és parancsokat futtathat. Ez az útmutató a v0.12.0 kiadáshoz készült.
+
+## hero.install
+
+[Telepítés Linux, macOS vagy Windows rendszerre](#installtitle)
+
+## a11y.skip
+
+Ugrás a tartalomra
+
+## nav.label
+
+Az oldal szakaszai
+
+## nav.menu
+
+Szakaszok
+
+## nav.sections
+
+[Első munkamenet](#starttitle) · [Jogosultságok](#permissionstitle) · [Adatok és tárolás](#datatitle) · [GYIK](#faqtitle)
+
+## nav.language
+
+Az oldal nyelve
+
+## nav.current
+
+Magyar
+
+## lang.unavailable
+
+A fordítás még nem érhető el
+
+## copy.button
+
+Másolás a vágólapra
+
+## copy.done
+
+A szöveg a vágólapra került
+
+## copy.failed
+
+A másolás nem sikerült. Jelölje ki és másolja ki a szöveget kézzel.
+
+## install.title
+
+A lumo-cli telepítése
+
+## install.tabs
+
+npm · Archívum · Forráskód
+
+## install.npm
+
+A közzétett npm-csomag telepítéséhez használja a Node.js 22-es vagy újabb verzióját.
+
+```sh
+npm install -g @brianidavide/lumo-cli
+```
+
+## install.binary
+
+Ha Node.js nélkül szeretné telepíteni a programot, [töltse le a rendszerének megfelelő v0.12.0 archívumot](https://github.com/brianidavide/lumo-cli/releases/tag/v0.12.0).
+
+| Rendszer | Az archívum nevének végződése |
+| --- | --- |
+| Linux x64 | `linux-x64.tar.gz` |
+| Linux arm64 | `linux-arm64.tar.gz` |
+| macOS, Apple silicon | `macos-arm64.tar.gz` |
+| macOS, Intel | `macos-x64.tar.gz` |
+| Windows x64 | `windows-x64.zip` |
+
+Csomagolja ki az archívumot. Helyezze a `lumo-cli` fájlt (Windows alatt a `lumo-cli.exe` fájlt) a PATH egyik könyvtárába. Ha a macOS letiltja az első indítást, futtassa az alábbi parancsot a végrehajtható fájl könyvtárából.
+
+```sh
+xattr -d com.apple.quarantine lumo-cli
+```
+
+## install.source
+
+Ezt a kiadást a Node.js 22-es vagy újabb verziójával fordíthatja le forrásból.
+
+```sh
+git clone --branch v0.12.0 https://github.com/brianidavide/lumo-cli.git
+cd lumo-cli
+npm install
+npm run build
+npm link
+```
+
+## start.title
+
+Bejelentkezés és munkamenet indítása a projektben
+
+## start.login
+
+A projekt könyvtárából jelentkezzen be.
+
+```sh
+lumo-cli login
+```
+
+Nyissa meg a hivatkozást egy tetszőleges eszközön. Bejelentkezés után térjen vissza a terminálba. Ha tíz perc után lejár a várakozási idő, futtassa újra a parancsot.
+
+## start.run
+
+Ellenőrizze a modelleket és Lumo-csomag használatakor a még elérhető üzenetek számát. Ezután indítson munkamenetet.
+
+```sh
+lumo-cli status
+lumo-cli
+```
+
+Válaszadás közben az Enter billentyűvel küldhet pontosítást, amelyet Lumo az éppen futó eszköz befejeződése után kap meg. Ha a válasz már elkészült, a pontosítás lesz a következő kérés. Az Alt+Enter a következő válaszhoz állítja sorba a szöveget. Az Esc megszakítja az aktuális választ.
+
+A Ctrl+V képet csatol a vágólapról (Linux alatt ehhez `wl-paste` vagy `xclip` szükséges). A hosszú beillesztett szöveg a képernyőn összecsukva látszik, de Lumo a teljes szöveget megkapja. A terminál címe jelzi a tevékenységet. Alapértelmezés szerint a tíz másodpercnél tovább tartó válaszokat hangjelzés kíséri.
+
+## example.title
+
+Példa fájlmódosítás jóváhagyására
+
+## example.edit
+
+Tegyük fel, hogy a `README.md` fájlban csak ennyi áll: `# Setup`. Írja be a következő kérést `ask` módban.
+
+```text
+Change the README.md heading from “Setup” to “Installation”.
+```
+
+A program megmutatja a változtatást és engedélyt kér.
+
+```text
+  @@ -1,1 +1,1 @@
+  -# Setup
+  +# Installation
+? Allow edit README.md ? [y]es / [n]o / [a]lways for edit / [f] always for this file / [s]ave as a rule:
+```
+
+## demo.hint
+
+Az y billentyűvel elfogadhatja a módosítást, az n billentyűvel elutasíthatja. Váltson módot, ha ki szeretné próbálni, mikor kér engedélyt a program.
+
+## demo.keys
+
+Módosítás jóváhagyásának billentyűi
+
+## demo.replay
+
+Módosítás visszajátszása
+
+## demo.mode
+
+| Aktuális mód | Gombfelirat |
+| --- | --- |
+| ask | Váltás ask módról auto-edit módra |
+| auto-edit | Váltás auto-edit módról yolo módra |
+| yolo | Váltás yolo módról plan módra |
+| plan | Váltás plan módról ask módra |
+
+## work.files
+
+A `@path` jelöléssel PDF- vagy irodai fájlokat (DOCX, ODT, XLSX, ODS vagy RTF) csatolhat. A program kinyeri belőlük a szöveget, és több fájlt is képes együtt olvasni. Egyetlen eszközhívással több módosítást is végezhet ugyanabban a fájlban. A dokumentumokat Markdown és Word formátumban menti, kérésre PDF-ben is. A diákat PowerPoint formátumban menti, a létrehozott képeket pedig a `./lumo-images/` könyvtárba helyezi.
+
+Lumo a Proton szolgáltatásán keresztül keres a weben. A helyi `fetch_url` kérések elérhetik a localhost címet. Privát címek eléréséhez jóváhagyás szükséges.
+
+## work.schedules
+
+Linux vagy macOS alatt futtassa a következő parancsot a projekt könyvtárából, ha hétfőtől péntekig reggel 9 órára szeretné ütemezni a TODO.md frissítésére vonatkozó kérést.
+
+```sh
+lumo-cli schedule add "0 9 * * 1-5" -p "Read the open TODOs and update TODO.md" --name todo
+```
+
+A futtatások a Lumo-csomag keretét használják. A feladatokat a crontab indítja el, Linux alatt tartalék megoldásként egy systemd felhasználói időzítő. Az alapértelmezett `auto-edit` mód engedélyezi a projekt módosítását. Ha csak olvasni szeretne, használja a `--mode plan` kapcsolót. Felügyelet nélküli futtatáskor a program elutasítja a parancsértelmezőben futtatandó parancsokat, az eszközök hálózati műveleteit és minden jóváhagyást igénylő műveletet.
+
+## permissions.title
+
+Mit módosíthat Lumo?
+
+## permissions.modes
+
+Munkamenet közben a Shift+Tab billentyűkombinációval vagy a `/mode` paranccsal válthat módot.
+
+| Mód | Helyi eszközök |
+| --- | --- |
+| `ask` (alapértelmezett) | Fájlokat olvas. Szerkesztés és héjparancsok futtatása előtt engedélyt kér. |
+| `auto-edit` | Elvégzi a szokásos módosításokat. A héjparancsok futtatásához engedélyt kér. |
+| `yolo` | Kérdezés nélkül futtatja a szokásos eszközöket. |
+| `plan` | Olvas és keres. |
+
+## permissions.try
+
+Válasszon módot, és próbálja ki újra ugyanazt a hat eszközhívást.
+
+## permissions.web
+
+Webes tartalom hozzáadása a munkamenethez.
+
+## permissions.guards
+
+A megjelölt műveletek még `yolo` módban is jóváhagyást igényelnek. Ilyen például a feltöltés, a `git push`, a rendszergazdai parancsok futtatása, a hitelesítő adatok vagy a `.env` fájlok elérése és a projekten kívüli szerkesztés. Ha nem tud engedélyt kérni, a program elutasítja ezeket. Ezek az ellenőrzések nem szigetelik el a parancsértelmezőt.
+
+Ha a munkamenetbe nem megbízható külső tartalom kerül, `auto-edit` és `yolo` módban a program engedélyt kér a további módosítások és parancsok előtt. A külső fájlokból és az MCP-eredményekből eltávolítja a láthatatlan vezérlőkaraktereket.
+
+## permissions.rules
+
+Szokásos engedélykéréskor az `s` billentyűvel engedélyező szabályt menthet a `.lumo/settings.local.json` fájlba a későbbi munkamenetekhez. A Claude Code jogosultsági szabályai közül a `deny` megelőzi az `ask` szabályt, az `ask` pedig az `allow` szabályt. Az engedélyező szabály a megjelölt műveleteknél nem váltja ki a jóváhagyást.
+
+## permissions.trust
+
+Futtassa a `lumo-cli trust` parancsot a projekt könyvtárában a projekt hookjainak és allow szabályainak bekapcsolásához. Az ask és deny szabályok már ezt megelőzően is érvényesek.
+
+## data.title
+
+Mi jut el a Lumo szolgáltatáshoz, és mi marad a lemezen?
+
+## data.machine
+
+Ezen a számítógépen
+
+## data.lumo
+
+A Lumo szolgáltatásnak elküldve
+
+## data.network
+
+A Lumo-munkamenetben a fájlkezelő és a parancsértelmezőt használó eszközök helyben futnak, az eredményt visszaküldik a Lumo szolgáltatásnak. A program minden egyes csevegési kérésnél új AES-GCM-kulccsal titkosítja az üzenetek tartalmát, majd a kulcsot is titkosítja a Lumo számára.
+
+Az eszközök definícióit a program a titkosított tartalmon kívül küldi el. Ez az MCP-definíciókra is vonatkozik. Ne helyezzen el bennük titkos adatokat. A hookok és az MCP-szerverek más szolgáltatásokhoz is kapcsolódhatnak. [A protokoll leírása (olaszul)](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md)
+
+## data.providers
+
+A `--provider` kapcsolóval kiválasztott OpenAI-kompatibilis szolgáltatás JSON formátumban kapja meg az üzeneteket és az eszközök eredményeit, a Lumo üzenettitkosítása nélkül. A példában az első parancs az Ollama modelljeit listázza, a második munkamenetet indít.
+
+```sh
+lumo-cli models --provider ollama
+lumo-cli --provider ollama -m qwen3:8b
+```
+
+Az egyéni szolgáltatásokat a `~/.config/lumo-cli/providers.json` fájlban adhatja meg. A helyi eszközökhöz eszközhívásra képes modell szükséges. Másik szolgáltatónál nem érhető el a Lumo-keret, a webes keresés, a képgenerálás és a megszakadt feladatok folytatása.
+
+## data.history
+
+Alapértelmezés szerint a program a `~/.config/lumo-cli/sessions/` könyvtárba menti a beszélgetéseket titkosítatlan JSON formátumban. Nem szinkronizálja őket a webalkalmazással. Ha nem szeretné menteni a beszélgetést, indítsa a programot a `--no-save` kapcsolóval. A munkamenetnek a `-n` kapcsolóval vagy a `/rename` paranccsal adhat nevet. A `-c` az adott könyvtár legutóbbi munkamenetét folytatja, a `-r <session-id>` pedig az azonosítóval megadott munkamenetet.
+
+```sh
+lumo-cli sessions search "installation"
+lumo-cli export
+lumo-cli export --json
+```
+
+Az exportálás alapértelmezett formátuma a Markdown. Lumo kereshet a könyvtár korábbi munkameneteiben, és elolvashatja őket. A `remember` eszköz a szokásos szerkesztési jogosultságokkal ír projektjegyzeteket a `./LUMO.md` fájlba.
+
+## integrations.title
+
+Integráció a Claude Code-dal, a Proton Maillel és a kódszerkesztőkkel
+
+## integrations.claude
+
+A lumo-cli olvassa a Claude Code formátumait a hookokhoz, az MCP-szerverekhez, az alügynökökhöz, a perjellel kezdődő parancsokhoz, a jogosultságokhoz és a bővítményekhez. Betölti az Agent Skills készségeket is. A Claude Code-ban engedélyezett bővítményekhez használja a `--claude-plugins` kapcsolót.
+
+A mellékelt 15 Proton-bővítmény a Lumo alkalmazásaiból származó 68 készséget tartalmaz. Kezdetben minden bővítmény ki van kapcsolva. A `lumo-cli proton-plugins` kilistázza őket, a `lumo-cli proton-plugins enable engineering` pedig bekapcsolja az egyiket.
+
+A szervereket a `lumo-cli mcp list` paranccsal ellenőrizheti. A böngészős OAuth-hitelesítéshez használja a `lumo-cli mcp login <name>` parancsot. Ha a szerverek sok eszközt kínálnak, Lumo szükség szerint megkeresheti és bekapcsolhatja őket.
+
+## integrations.mail
+
+Futtassa a `lumo-cli mcp add proton-mail` parancsot. Amikor a program kéri, adja meg a Proton Mail Bridge által biztosított felhasználónevet és jelszót. A Bridge ezen a számítógépen fejti vissza a leveleket. Lumo listázhatja és olvashatja az üzeneteket, valamint kereshet bennük. A program a leveleket külső tartalomként kezeli. A küldéshez mindig jóváhagyás szükséges, még `yolo` módban is.
+
+## integrations.zed
+
+A Zed és az Agent Client Protocol (ACP) szabványt használó többi szerkesztő a `lumo-cli --acp` parancsot futtatja, és a szabványos bemeneten és kimeneten kommunikál. Jelentkezzen be egyszer egy terminálban, majd vegye fel a Lumo bejegyzését a Zed `settings.json` fájljába.
+
+```json
+{
+  "agent_servers": {
+    "Lumo": { "command": "lumo-cli", "args": ["--acp"] }
+  }
+}
+```
+
+## integrations.hosts
+
+Azok a programok, amelyek a Claude Code soronként egy JSON-objektumot tartalmazó formátumát használják, a következő kapcsolókkal indíthatják el a lumo-cli programot.
+
+```sh
+lumo-cli --input-format stream-json --output-format stream-json
+```
+
+[Beállítási példa a Reasonance-hez](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/integrations/reasonance/lumo.json)
+
+## quota.title
+
+Modellek, keretek és API-kreditek
+
+## quota.models
+
+Az alapértelmezett modell a `lumo-max`. Lumo-csomag használatakor az állapotsor külön mutatja a Max és a Lite fennmaradó keretét. A `lumo-lite`, az `apertus-15`, a `lumo-preview` és az `auto` a Lite keretét használja. A Preview elérhetősége változhat. Az új képek vizsgálatát végző lépések a Lite modellt használják. A képgenerálásra külön keret vonatkozik.
+
+## quota.apikey
+
+Ha a Lumo-csomagjával jelentkezett be, a `lumo-cli keys` kilistázza a kulcsokat és a lejárati dátumukat. A `lumo-cli keys create "laptop"` egyszer jeleníti meg az új kulcsot, a `lumo-cli keys delete laptop` pedig törli. Ha az alapértelmezett csomag helyett API-krediteket szeretne használni, mentse a kulcsot a `lumo-cli login --with-api-key` paranccsal, és válassza ki a `lumo-cli --auth api-key` paranccsal.
+
+## quota.rounds
+
+A csomag keretéből minden forduló egy üzenetet használ fel. Ez az alügynökök minden egyes lépésére is vonatkozik. Az automatikus címadás egy Lite-üzenetbe kerül. A `--no-title` kapcsolóval kihagyhatja a címadást. A `/limits` paranccsal ellenőrizheti, mennyi maradt a keretből.
+
+Az állapotsor mutatja a kontextus kihasználtságát. Alapbeállítás mellett 85%-nál a program törli a régi eszközkimeneteket, ez nem fogyaszt üzenetet. Szükség esetén a csomag egy üzenetéért összefoglalja a korábbi üzenetváltásokat. A munkamenet alatt a `read_output` eszközzel lekérhetők a hosszú eredmények kihagyott részei.
+
+## quota.try
+
+Kérés ismétlése
+
+## quota.limits
+
+A projekt figyelmeztet, hogy a szokásos mértéket messze meghaladó használat túlzottnak minősülhet. A szolgáltatás változásai megszakíthatják a program működését. [A projekt ütemterve](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md)
+
+Lumo-csomaggal a `/feedback up` vagy a `/feedback down` paranccsal értékelheti az utolsó választ. A Proton csak az Ön hozzájárulásával kapja meg a kérést és a választ. A `/sign on` paranccsal a szokásos `git commit` parancsoknál társszerzőként tüntetheti fel a Lumo nevet.
+
+## benchmark.title
+
+Modellek összehasonlítása
+
+## benchmark.caption
+
+A mérés hat konfiguráció pontszámát, üzenetszámát és átlagos idejét hasonlítja össze öt feladaton.
+
+## benchmark.results
+
+2026. december 12-én a projekt öt feladat eredményét értékelte automatikus ellenőrzésekkel, 0-tól 1-ig terjedő skálán. Minden konfiguráció egyszer futtatta a programozási feladatot, legfeljebb 20 üzenettel. A többi feladatot egyenként kétszer futtatta. A kis minta korlátozza az összehasonlítást.
+
+| Konfiguráció | Kutatás | Szerkesztés | Szövegírás | Programozás | Ítélőképesség | Átlagpontszám | Összes üzenet | Átlagidő |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Max | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 34 | 52 s |
+| Max következtetéssel | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 35 | 84 s |
+| Lite | 1.00 | 1.00 | 1.00 | 1.00 | 0.80 | 0.96 | 40 | 27 s |
+| Lite következtetéssel | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 33 | 35 s |
+| Preview | 1.00 | 0.90 | 1.00 | 1.00 | 1.00 | 0.98 | 31 | 22 s |
+| Apertus | 0.44 | 0.00 | 0.75 | 0.00 | 0.00 | 0.24 | 20 | 27 s |
+
+[A mérés feladatai, eredményei és korlátai (olaszul)](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md)
+
+## faq.title
+
+Gyakori kérdések
+
+## faq.cost.question
+
+Fizetni kell a lumo-cli használatáért, vagy szükség van API-kreditekre?
+
+## faq.cost.answer
+
+A program ingyenes és nyílt forráskódú. Alapértelmezés szerint ugyanazt a csomagkeretet használja, mint a Lumo webalkalmazás. A Lumo API-kulcs használata API-krediteket fogyaszt.
+
+## faq.password.question
+
+Ki kezeli a Proton-jelszavamat?
+
+## faq.password.answer
+
+A böngészőben a Proton szolgáltatásán keresztül jelentkezik be. A jelszót, a kétfaktoros hitelesítést és a hozzáférési kulcsokat a Proton kezeli. A program munkamenet-tokeneket kap.
+
+## faq.tokens.question
+
+Hol tárolja a program a bejelentkezési tokenjeimet?
+
+## faq.tokens.answer
+
+A program a macOS Keychain vagy a Linux Secret Service szolgáltatást használja, ha az elérhető. Windows alatt vagy kulcstár hiányában a ~/.config/lumo-cli/session.json fájlba menti a tokeneket. A mentett Lumo API-kulcs ugyanabba a tárolóba kerül, fájlalapú tárolásnál az api-key.json fájlba. A lumo-cli status parancs mutatja meg, melyik tárolót használja a program.
+
+## footer.install
+
+[A lumo-cli telepítése az Ön rendszerére.](#installtitle)
+
+## footer.project
+
+A `lumo-cli --version` megmutatja a telepített verziót, a `lumo-cli update --check` pedig ellenőrzi, van-e újabb kiadás. A `lumo-cli update` lecseréli az önállóan futtatható fájlt, vagy kiírja az npm-parancsot. A program parancsai, üzenetei és súgója angol nyelvűek.
+
+[Forráskód](https://github.com/brianidavide/lumo-cli) · [A v0.12.0 parancsai](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md) · [Kiadások](https://github.com/brianidavide/lumo-cli/releases) · [Hibajelentés](https://github.com/brianidavide/lumo-cli/issues) · [Útmutató közreműködőknek](https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md) · [GPL-3.0-only licenc](https://github.com/brianidavide/lumo-cli/blob/main/LICENSE)
+
+## nav.all
+
+[lumo-cli telepítése](#installtitle) · [Első munkamenet](#starttitle) · [Szerkesztési példa](#exampletitle) · [Jogosultságok](#permissionstitle) · [Adatok és tárolás](#datatitle) · [Integrációk](#integrationstitle) · [Modellek és keretek](#quotatitle) · [Összehasonlítás](#benchmarktitle) · [GYIK](#faqtitle)
+
+## data.replay
+
+Titkosítás megismétlése
+
+## notfound.title
+
+Az oldal nem található
+
+## notfound.text
+
+A lumo-cli webhelyén nincs ilyen cím. Térjen vissza a kezdőlapra, vagy válasszon nyelvet.
+
+## notfound.home
+
+Vissza a kezdőlapra

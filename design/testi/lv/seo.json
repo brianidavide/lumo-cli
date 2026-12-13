@@ -1,0 +1,60 @@
+{
+  "title": "lumo-cli | Neoficiāls termināļa aģents darbam ar Proton Lumo",
+  "description": "Ar Proton Lumo rediģējiet failus un izpildiet komandas terminālī. Neoficiālā CLI pēc noklusējuma izmanto Lumo plānu. Ar Lumo API atslēgu tērē API kredītus.",
+  "og_title": "lumo-cli | Neoficiāls termināļa aģents darbam ar Proton Lumo",
+  "og_description": "Ar Proton Lumo lasiet un labojiet vietējos failus (Linux, macOS, Windows). Neatkarīgā CLI pēc noklusējuma lieto Lumo plānu, ar API atslēgu – kredītus.",
+  "og_image_alt": "lumo-cli. Neoficiāls termināļa aģents darbam ar Proton Lumo.",
+  "twitter_title": "lumo-cli | Neoficiāls termināļa aģents darbam ar Proton Lumo",
+  "twitter_description": "Ar Proton Lumo lasiet un labojiet vietējos failus (Linux, macOS, Windows). Neatkarīgā CLI pēc noklusējuma lieto Lumo plānu, ar API atslēgu – kredītus.",
+  "SoftwareApplication": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "lumo-cli",
+    "softwareVersion": "0.12.0",
+    "description": "Neoficiāls Proton Lumo termināļa aģents programmētājiem. Ar Lumo plānu vai Lumo API atslēgu lasa un labo failus, meklē kodā un izpilda čaulas komandas.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "https://github.com/brianidavide/lumo-cli/blob/main/LICENSE",
+    "offers": {
+      "@type": "Offer",
+      "name": "lumo-cli programmas lejupielāde",
+      "price": "0",
+      "priceCurrency": "USD",
+      "url": "https://github.com/brianidavide/lumo-cli/releases"
+    }
+  },
+  "faq": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Vai lumo-cli ir par maksu vai tam vajadzīgi API kredīti?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "CLI ir bezmaksas atvērtā pirmkoda programma. Pēc noklusējuma CLI un Lumo tīmekļa lietotnei ir kopīga plāna kvota. Izmantojot Lumo API atslēgu, tiek tērēti API kredīti."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Kas apstrādā manu Proton paroli?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Jūs pierakstāties Proton kontā pārlūkā. Par paroli, divfaktoru autentifikāciju un piekļuves atslēgām atbild Proton. CLI saņem sesijas marķierus."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Kur CLI glabā manus pierakstīšanās marķierus?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ja pieejams macOS Keychain vai Linux Secret Service, CLI izmanto šo krātuvi. Windows vidē vai tad, ja atslēgu saišķis nav pieejams, CLI marķierus saglabā failā ~/.config/lumo-cli/session.json. Saglabātajai Lumo API atslēgai izmanto to pašu krātuvi, bet, glabājot failā, izmanto api-key.json. Lai pārbaudītu, kuru krātuvi CLI izmanto, izpildiet lumo-cli status."
+        }
+      }
+    ]
+  }
+}

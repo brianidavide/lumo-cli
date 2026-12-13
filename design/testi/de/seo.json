@@ -1,0 +1,60 @@
+{
+  "title": "lumo-cli | Inoffizieller Terminal-Agent für Proton Lumo",
+  "description": "Mit Proton Lumo im Terminal Dateien ändern und Befehle ausführen. Inoffizielle CLI mit Lumo-Tarif (Standard). Mit API-Schlüssel verbrauchst du Credits.",
+  "og_title": "lumo-cli | Inoffizieller Terminal-Agent für Proton Lumo",
+  "og_description": "Lokale Dateien mit Proton Lumo auf Linux, macOS oder Windows lesen und ändern. Unabhängige CLI mit Tarif (Standard). Der API-Schlüssel verbraucht Credits.",
+  "og_image_alt": "lumo-cli. Inoffizieller Terminal-Agent für Proton Lumo.",
+  "twitter_title": "lumo-cli | Inoffizieller Terminal-Agent für Proton Lumo",
+  "twitter_description": "Lokale Dateien mit Proton Lumo auf Linux, macOS oder Windows lesen und ändern. Unabhängige CLI mit Tarif (Standard). Der API-Schlüssel verbraucht Credits.",
+  "SoftwareApplication": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "lumo-cli",
+    "softwareVersion": "0.12.0",
+    "description": "Inoffizieller Terminal-Agent für Entwickler mit Proton Lumo. Dateien lesen und ändern, Code durchsuchen, Shell-Befehle ausführen. Mit Tarif oder API-Key.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "https://github.com/brianidavide/lumo-cli/blob/main/LICENSE",
+    "offers": {
+      "@type": "Offer",
+      "name": "Softwaredownload für lumo-cli",
+      "price": "0",
+      "priceCurrency": "USD",
+      "url": "https://github.com/brianidavide/lumo-cli/releases"
+    }
+  },
+  "faq": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Kostet lumo-cli etwas oder brauche ich API-Credits?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Die CLI ist kostenlos und quelloffen. Standardmäßig teilt sie sich das Kontingent deines Tarifs mit der Web-App von Lumo. Wenn du einen Lumo-API-Schlüssel verwendest, verbrauchst du API-Credits."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Wer verarbeitet mein Proton-Passwort?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Du meldest dich im Browser bei Proton an. Proton verwaltet dein Passwort, die Zwei-Faktor-Authentifizierung und die Passkeys. Die CLI erhält Sitzungstoken."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Wo speichert die CLI meine Anmeldetoken?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Die CLI verwendet macOS Keychain oder Linux Secret Service, sofern verfügbar. Unter Windows oder ohne Schlüsselbund speichert sie Token in ~/.config/lumo-cli/session.json. Für einen gespeicherten Lumo-API-Schlüssel verwendet sie denselben Speicher, bei Ablage in einer Datei heißt diese api-key.json. Mit lumo-cli status prüfst du, welchen Speicher die CLI verwendet."
+        }
+      }
+    ]
+  }
+}

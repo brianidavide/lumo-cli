@@ -1,0 +1,60 @@
+{
+  "title": "lumo-cli | Agente de terminal não oficial para o Proton Lumo",
+  "description": "Edita ficheiros e executa comandos no terminal com Proton Lumo. A CLI não oficial usa o plano Lumo por predefinição ou uma chave API que consome créditos.",
+  "og_title": "lumo-cli | Agente de terminal não oficial para o Proton Lumo",
+  "og_description": "Com o Proton Lumo, lê e edita ficheiros locais em Linux, macOS ou Windows. A CLI independente usa o plano por defeito ou uma chave API que gasta créditos.",
+  "og_image_alt": "lumo-cli. Agente de terminal não oficial para o Proton Lumo.",
+  "twitter_title": "lumo-cli | Agente de terminal não oficial para o Proton Lumo",
+  "twitter_description": "Com o Proton Lumo, lê e edita ficheiros locais em Linux, macOS ou Windows. A CLI independente usa o plano por defeito ou uma chave API que gasta créditos.",
+  "SoftwareApplication": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "lumo-cli",
+    "softwareVersion": "0.12.0",
+    "description": "Agente de terminal não oficial para programar com o Proton Lumo. Lê e edita ficheiros, pesquisa código e executa comandos da shell com plano ou chave API.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "https://github.com/brianidavide/lumo-cli/blob/main/LICENSE",
+    "offers": {
+      "@type": "Offer",
+      "name": "Transferência do software lumo-cli",
+      "price": "0",
+      "priceCurrency": "USD",
+      "url": "https://github.com/brianidavide/lumo-cli/releases"
+    }
+  },
+  "faq": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "O lumo-cli é pago ou exige créditos de API?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A CLI é gratuita e de código aberto. Por predefinição, partilha a quota do plano com a aplicação Web do Lumo. Usar uma chave da API do Lumo consome créditos de API."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quem gere a minha palavra-passe da Proton?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Inicias sessão na Proton através de um navegador. A Proton gere a tua palavra-passe, a autenticação de dois fatores e as chaves de acesso. A CLI recebe tokens de sessão."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Onde guarda a CLI os meus tokens de autenticação?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A CLI usa o macOS Keychain ou o Linux Secret Service quando disponíveis. Em Windows ou na ausência de um porta-chaves, guarda os tokens em ~/.config/lumo-cli/session.json. Uma chave da API do Lumo fica guardada da mesma forma. Se for guardada em ficheiro, fica em api-key.json. Executa lumo-cli status para verificar o armazenamento utilizado."
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,407 @@
+## hero.title
+
+lumo-cli, neslužbeni terminalski agent za Proton Lumo
+
+## hero.lead
+
+lumo-cli je neovisan projekt i nije povezan s tvrtkom Proton. Uz paket Lumo ili ključ za Lumo API možete čitati i uređivati projektne datoteke, pretraživati kôd i izvršavati naredbe. Ovaj vodič opisuje inačicu v0.12.0.
+
+## hero.install
+
+[Instalacija za Linux, macOS ili Windows](#installtitle)
+
+## a11y.skip
+
+Prijeđi na sadržaj
+
+## nav.label
+
+Odjeljci stranice
+
+## nav.menu
+
+Odjeljci
+
+## nav.sections
+
+[Prva sesija](#starttitle) · [Dopuštenja](#permissionstitle) · [Podaci i pohrana](#datatitle) · [Česta pitanja](#faqtitle)
+
+## nav.language
+
+Jezik stranice
+
+## nav.current
+
+Hrvatski
+
+## lang.unavailable
+
+Prijevod još nije dostupan
+
+## copy.button
+
+Kopiraj u međuspremnik
+
+## copy.done
+
+Kopirano u međuspremnik
+
+## copy.failed
+
+Kopiranje nije uspjelo. Označite tekst i kopirajte ga ručno.
+
+## install.title
+
+Instalacija alata lumo-cli
+
+## install.tabs
+
+npm · Arhiva · Izvorni kôd
+
+## install.npm
+
+Instalirajte objavljeni paket npm uz Node.js 22 ili noviji.
+
+```sh
+npm install -g @brianidavide/lumo-cli
+```
+
+## install.binary
+
+Za instalaciju bez okruženja Node.js [preuzmite arhivu v0.12.0 za svoj sustav](https://github.com/brianidavide/lumo-cli/releases/tag/v0.12.0).
+
+| Sustav | Završetak naziva arhive |
+| --- | --- |
+| Linux x64 | `linux-x64.tar.gz` |
+| Linux arm64 | `linux-arm64.tar.gz` |
+| macOS, Apple silicon | `macos-arm64.tar.gz` |
+| macOS, Intel | `macos-x64.tar.gz` |
+| Windows x64 | `windows-x64.zip` |
+
+Raspakirajte arhivu. Stavite `lumo-cli` (`lumo-cli.exe` na sustavu Windows) u mapu navedenu u varijabli PATH. Ako macOS blokira prvo pokretanje, u mapi s izvršnom datotekom pokrenite sljedeću naredbu.
+
+```sh
+xattr -d com.apple.quarantine lumo-cli
+```
+
+## install.source
+
+Izgradite ovo izdanje iz izvornog koda uz Node.js 22 ili noviji.
+
+```sh
+git clone --branch v0.12.0 https://github.com/brianidavide/lumo-cli.git
+cd lumo-cli
+npm install
+npm run build
+npm link
+```
+
+## start.title
+
+Prijava i pokretanje sesije u projektu
+
+## start.login
+
+Prijavite se iz mape projekta.
+
+```sh
+lumo-cli login
+```
+
+Otvorite poveznicu na bilo kojem uređaju. Nakon prijave vratite se u terminal. Ako nakon deset minuta istekne vrijeme za prijavu, ponovno pokrenite naredbu.
+
+## start.run
+
+Provjerite modele i, ako koristite paket Lumo, broj preostalih poruka. Zatim pokrenite sesiju.
+
+```sh
+lumo-cli status
+lumo-cli
+```
+
+Pritisnete li Enter tijekom odgovora, ispravak se šalje čim trenutačni alat završi s radom. Ako je odgovor već dovršen, ispravak postaje sljedeći upit. Alt+Enter stavlja tekst u red čekanja za sljedeći odgovor. Esc prekida trenutačni odgovor.
+
+Kombinacijom Ctrl+V prilažete sliku iz međuspremnika (na Linuxu je potreban `wl-paste` ili `xclip`). Dugi zalijepljeni tekst na zaslonu se prikazuje skraćeno, a Lumo ga prima u cijelosti. Naslov terminala prikazuje aktivnost. Prema zadanim postavkama oglašava se zvučni signal za odgovore koji traju dulje od deset sekundi.
+
+## example.title
+
+Primjer odobravanja izmjene datoteke
+
+## example.edit
+
+Pretpostavimo da `README.md` sadrži samo `# Setup`. U načinu rada `ask` unesite sljedeći zahtjev.
+
+```text
+Change the README.md heading from “Setup” to “Installation”.
+```
+
+CLI prikazuje izmjenu i traži dopuštenje.
+
+```text
+  @@ -1,1 +1,1 @@
+  -# Setup
+  +# Installation
+? Allow edit README.md ? [y]es / [n]o / [a]lways for edit / [f] always for this file / [s]ave as a rule:
+```
+
+## demo.hint
+
+Pritisnite y da prihvatite izmjenu, n da je odbijete ili promijenite način rada da vidite kada CLI traži dopuštenje.
+
+## demo.keys
+
+Tipke za odobravanje izmjene
+
+## demo.replay
+
+Ponovi prikaz izmjene
+
+## demo.mode
+
+| Trenutačni način rada | Oznaka gumba |
+| --- | --- |
+| ask | Prijeđi s ask na auto-edit |
+| auto-edit | Prijeđi s auto-edit na yolo |
+| yolo | Prijeđi s yolo na plan |
+| plan | Prijeđi s plan na ask |
+
+## work.files
+
+Zapisom `@path` priložite PDF ili uredske datoteke (DOCX, ODT, XLSX, ODS ili RTF). CLI izdvaja njihov tekst i može čitati više datoteka odjednom. U jednom pozivu može primijeniti više izmjena na istu datoteku. Dokumente sprema u formatima Markdown i Word, a na zahtjev i kao PDF. Slajdove sprema u formatu PowerPoint, a generirane slike u `./lumo-images/`.
+
+Lumo pretražuje web putem usluge Proton. Lokalni zahtjevi `fetch_url` mogu pristupiti adresi localhost, a za privatne adrese traže odobrenje.
+
+## work.schedules
+
+Na Linuxu ili macOS-u pokrenite sljedeću naredbu iz mape projekta. Njome zakazujete zahtjev za ažuriranje datoteke TODO.md svakoga radnog dana u 9 sati.
+
+```sh
+lumo-cli schedule add "0 9 * * 1-5" -p "Read the open TODOs and update TODO.md" --name todo
+```
+
+Zakazani zadaci koriste vaš paket Lumo. Pokreće ih crontab, a na Linuxu kao zamjena može poslužiti korisnički mjerač vremena sustava systemd. Zadani način rada `auto-edit` dopušta izmjene u projektu. Za rad samo za čitanje upotrijebite `--mode plan`. Pri radu bez nadzora CLI odbija naredbe ljuske, mrežne radnje alata i sve što zahtijeva odobrenje.
+
+## permissions.title
+
+Odaberite što Lumo smije mijenjati
+
+## permissions.modes
+
+Tijekom sesije promijenite način rada kombinacijom Shift+Tab ili naredbom `/mode`.
+
+| Način rada | Lokalni alati |
+| --- | --- |
+| `ask` (zadano) | Čita datoteke. Traži dopuštenje prije izmjena i naredbi ljuske. |
+| `auto-edit` | Obavlja uobičajene izmjene. Traži dopuštenje prije naredbi ljuske. |
+| `yolo` | Pokreće uobičajene alate bez traženja dopuštenja. |
+| `plan` | Čita i pretražuje. |
+
+## permissions.try
+
+Odaberite način rada i ponovno isprobajte istih šest poziva alata.
+
+## permissions.web
+
+Dodaj web-sadržaj u ovu sesiju.
+
+## permissions.guards
+
+I u načinu rada `yolo` za označene radnje potrebno je odobrenje. Primjeri su prijenos podataka na poslužitelj, `git push`, administratorske naredbe, pristup vjerodajnicama ili datotekama `.env` te izmjene izvan projekta. Ako CLI ne može zatražiti odobrenje, odbija takve radnje. Te provjere ne izoliraju ljusku.
+
+Kad u sesiju uđe nepouzdan vanjski sadržaj, načini rada `auto-edit` i `yolo` traže odobrenje prije daljnjih izmjena i naredbi. CLI uklanja nevidljive kontrolne znakove iz vanjskih datoteka i rezultata MCP-a.
+
+## permissions.rules
+
+Pri uobičajenom upitu za odobrenje tipkom `s` u `.lumo/settings.local.json` spremate pravilo koje dopušta radnju u budućim sesijama. U pravilima dopuštenja za Claude Code `deny` ima prednost pred `ask`, a `ask` pred `allow`. Čak i ako pravilo dopušta označenu radnju, za nju je potrebno odobrenje.
+
+## permissions.trust
+
+Pokrenite `lumo-cli trust` u mapi projekta da omogućite njegove okidače i pravila koja dopuštaju radnje. Pravila projekta koja traže odobrenje ili zabranjuju radnju vrijede i prije toga.
+
+## data.title
+
+Što prima Lumo, a što ostaje na disku
+
+## data.machine
+
+Na ovom računalu
+
+## data.lumo
+
+Poslano usluzi Lumo
+
+## data.network
+
+U sesiji Lumo alati za rad s datotekama i ljuskom izvršavaju se lokalno i vraćaju rezultate usluzi Lumo. Za svaki zahtjev u razgovoru s uslugom Lumo CLI šifrira sadržaj poruke novim ključem AES-GCM, a zatim taj ključ šifrira za Lumo.
+
+Definicije alata, uključujući definicije MCP-a, prenose se izvan šifriranog sadržaja. U njih ne unosite tajne podatke. Okidači i poslužitelji MCP-a mogu se povezati s drugim uslugama. [Bilješke o protokolu (na talijanskom)](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md)
+
+## data.providers
+
+Uz `--provider` odabrana usluga kompatibilna s OpenAI-jem prima poruke i rezultate alata kao JSON bez šifriranja poruka koje primjenjuje Lumo. U sljedećem se primjeru ispisuje popis modela Ollama i pokreće sesija.
+
+```sh
+lumo-cli models --provider ollama
+lumo-cli --provider ollama -m qwen3:8b
+```
+
+Prilagođene usluge upišite u `~/.config/lumo-cli/providers.json`. Lokalni alati zahtijevaju model koji podržava pozivanje alata. S drugim pružateljem nisu dostupne kvote za Lumo, pretraživanje weba, generiranje slika ni zadaci koji se mogu nastaviti.
+
+## data.history
+
+CLI prema zadanim postavkama sprema razgovore kao nešifrirani JSON u `~/.config/lumo-cli/sessions/`. Oni se ne sinkroniziraju s web-aplikacijom. Za razgovor bez spremanja pokrenite sesiju s `--no-save`. Dodijelite naziv sesiji s `-n` ili `/rename`. Posljednju sesiju u ovoj mapi nastavite s `-c` ili upotrijebite `-r <session-id>`.
+
+```sh
+lumo-cli sessions search "installation"
+lumo-cli export
+lumo-cli export --json
+```
+
+Zadani format izvoza je Markdown. Lumo može pretraživati i čitati prijašnje sesije iz ove mape. Njegov alat `remember` zapisuje bilješke o projektu u `./LUMO.md` uz uobičajena dopuštenja za uređivanje.
+
+## integrations.title
+
+Integracije s alatima Claude Code i Proton Mail te s uređivačima
+
+## integrations.claude
+
+lumo-cli čita formate koje Claude Code koristi za okidače, poslužitelje MCP-a, podagente, naredbe s kosom crtom, dopuštenja i dodatke. Učitava i Agent Skills. Za dodatke omogućene u alatu Claude Code upotrijebite `--claude-plugins`.
+
+U 15 priloženih dodataka za Proton nalazi se 68 vještina iz aplikacija Lumo. Svi su dodaci u početku isključeni. Popis možete vidjeti naredbom `lumo-cli proton-plugins`, a pojedinačni dodatak omogućiti naredbom poput `lumo-cli proton-plugins enable engineering`.
+
+Provjerite poslužitelje naredbom `lumo-cli mcp list`, a za prijavu putem OAuth-a u pregledniku upotrijebite `lumo-cli mcp login <name>`. Kad poslužitelji nude mnogo alata, Lumo ih može pronaći i omogućiti po potrebi.
+
+## integrations.mail
+
+Pokrenite `lumo-cli mcp add proton-mail`. Kad vas CLI upita, unesite korisničko ime i lozinku iz aplikacije Proton Mail Bridge. Bridge dešifrira poštu na ovom računalu. Lumo može prikazati popis poruka, pretraživati ih i čitati. CLI s poštom postupa kao s vanjskim sadržajem. Slanje uvijek zahtijeva odobrenje, čak i u načinu rada `yolo`.
+
+## integrations.zed
+
+Zed i drugi uređivači koji podržavaju Agent Client Protocol (ACP) pokreću `lumo-cli --acp` putem standardnog ulaza i izlaza. Prijavite se jednom u terminalu pa dodajte unos za Lumo u datoteku `settings.json` uređivača Zed.
+
+```json
+{
+  "agent_servers": {
+    "Lumo": { "command": "lumo-cli", "args": ["--acp"] }
+  }
+}
+```
+
+## integrations.hosts
+
+Programi koji koriste format alata Claude Code s jednom vrijednošću JSON po retku mogu pokrenuti CLI ovim opcijama.
+
+```sh
+lumo-cli --input-format stream-json --output-format stream-json
+```
+
+[Primjer konfiguracije za Reasonance](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/integrations/reasonance/lumo.json)
+
+## quota.title
+
+Modeli, kvote i krediti za API
+
+## quota.models
+
+`lumo-max` je zadani model. Ako koristite paket, redak stanja zasebno prikazuje preostale kvote za Max i Lite. Modeli `lumo-lite`, `apertus-15` i `lumo-preview` te opcija `auto` troše kvotu za Lite. Dostupnost modela Preview može se mijenjati. Koraci u kojima se pregledavaju nove slike koriste Lite. Za generiranje slika postoji zasebna kvota.
+
+## quota.apikey
+
+Kad se prijavite putem paketa, `lumo-cli keys` ispisuje ključeve i datume isteka. `lumo-cli keys create "laptop"` ispisuje novi ključ samo jednom, a `lumo-cli keys delete laptop` ga uklanja. Za prelazak sa zadanog paketa na kredite za API spremite ključ naredbom `lumo-cli login --with-api-key` i odaberite ga naredbom `lumo-cli --auth api-key`.
+
+## quota.rounds
+
+U paketu svaki krug troši jednu poruku, uključujući svaki korak podagenta. Automatski naslov troši jednu poruku iz kvote za Lite. Automatske naslove isključite opcijom `--no-title`. Naredbom `/limits` provjerite preostalu kvotu paketa.
+
+Redak stanja prikazuje zauzeće konteksta. Kad zauzeće dosegne zadani prag od 85 %, CLI uklanja stare ispise alata bez trošenja poruka. Po potrebi sažima starije dijelove razgovora, što troši jednu poruku iz paketa. Tijekom sesije alatom `read_output` možete dohvatiti izostavljene dijelove dugih rezultata.
+
+## quota.try
+
+Ponovi zahtjev
+
+## quota.limits
+
+Projekt upozorava da se uporaba koja znatno premašuje uobičajenu razinu može smatrati prekomjernom. Promjene usluge mogu prekinuti rad CLI-ja. [Plan razvoja projekta](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md)
+
+Ako koristite paket, ocijenite posljednji odgovor naredbom `/feedback up` ili `/feedback down`. Proton prima upit i odgovor samo uz vaš pristanak. Naredbom `/sign on` dodajete Lumo kao suautora pri uobičajenim naredbama `git commit`.
+
+## benchmark.title
+
+Usporedno testiranje modela
+
+## benchmark.caption
+
+Test uspoređuje ocjene, broj poruka i prosječno vrijeme za šest konfiguracija i pet zadataka.
+
+## benchmark.results
+
+Projekt je 12. prosinca 2026. automatskim provjerama ocijenio pet zadataka na ljestvici od 0 do 1. Za svaku je konfiguraciju programski zadatak izveden jednom, uz ograničenje od 20 poruka, a svaki od ostalih zadataka dvaput. Malen uzorak ograničava usporedbe.
+
+| Konfiguracija | Istraživanje | Uređivanje | Pisanje | Programiranje | Prosudba | Prosječna ocjena | Ukupno poruka | Prosječno vrijeme |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Max | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 34 | 52 s |
+| Max sa zaključivanjem | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 35 | 84 s |
+| Lite | 1.00 | 1.00 | 1.00 | 1.00 | 0.80 | 0.96 | 40 | 27 s |
+| Lite sa zaključivanjem | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 33 | 35 s |
+| Preview | 1.00 | 0.90 | 1.00 | 1.00 | 1.00 | 0.98 | 31 | 22 s |
+| Apertus | 0.44 | 0.00 | 0.75 | 0.00 | 0.00 | 0.24 | 20 | 27 s |
+
+[Zadaci, rezultati i ograničenja testa (na talijanskom)](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md)
+
+## faq.title
+
+Česta pitanja
+
+## faq.cost.question
+
+Plaća li se lumo-cli i trebaju li mi krediti za API?
+
+## faq.cost.answer
+
+CLI je besplatan i otvorenog koda. Prema zadanim postavkama dijeli kvotu paketa s web-aplikacijom Lumo. Uporabom ključa za Lumo API troše se krediti za API.
+
+## faq.password.question
+
+Tko obrađuje moju lozinku za Proton?
+
+## faq.password.answer
+
+Na Proton se prijavljujete u pregledniku. Proton upravlja vašom lozinkom, dvofaktorskom autentifikacijom i pristupnim ključevima. CLI prima tokene sesije.
+
+## faq.tokens.question
+
+Gdje CLI čuva moje tokene za prijavu?
+
+## faq.tokens.answer
+
+CLI koristi macOS Keychain ili Linux Secret Service ako je odgovarajuća usluga dostupna. Na sustavu Windows ili bez spremišta ključeva sprema tokene u ~/.config/lumo-cli/session.json. Spremljeni ključ za Lumo API koristi isto spremište, a pri pohrani u datoteku koristi api-key.json. Naredbom lumo-cli status provjerite koje se spremište koristi.
+
+## footer.install
+
+[Instalirajte lumo-cli za svoj sustav.](#installtitle)
+
+## footer.project
+
+Naredbom `lumo-cli --version` provjerite instaliranu inačicu, a naredbom `lumo-cli update --check` ima li novijih izdanja. `lumo-cli update` zamjenjuje samostalnu izvršnu datoteku ili ispisuje naredbu npm. Naredbe, poruke i pomoć za CLI na engleskom su jeziku.
+
+[Izvorni kôd](https://github.com/brianidavide/lumo-cli) · [Pregled naredbi za v0.12.0](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md) · [Izdanja](https://github.com/brianidavide/lumo-cli/releases) · [Prijava problema](https://github.com/brianidavide/lumo-cli/issues) · [Upute za doprinos projektu](https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md) · [Licencija GPL-3.0-only](https://github.com/brianidavide/lumo-cli/blob/main/LICENSE)
+
+## nav.all
+
+[Instalacija alata lumo-cli](#installtitle) · [Prva sesija](#starttitle) · [Primjer izmjene](#exampletitle) · [Dopuštenja](#permissionstitle) · [Podaci i pohrana](#datatitle) · [Integracije](#integrationstitle) · [Modeli i kvote](#quotatitle) · [Usporedno testiranje](#benchmarktitle) · [Česta pitanja](#faqtitle)
+
+## data.replay
+
+Ponovi šifriranje
+
+## notfound.title
+
+Stranica nije pronađena
+
+## notfound.text
+
+Ova adresa ne postoji na mrežnom mjestu projekta lumo-cli. Vratite se na početnu stranicu ili odaberite jezik.
+
+## notfound.home
+
+Na početnu stranicu

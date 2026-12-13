@@ -1,0 +1,28 @@
+# lumo-cli
+
+> lumo-cli je neoficiální agent pro vývojáře, kteří používají Proton Lumo v terminálu. Čte a upravuje místní soubory, prohledává kód a spouští příkazy shellu. Můžete použít tarif Lumo nebo klíč k API Lumo. Projekt je nezávislý a není spojen se společností Proton.
+
+CLI běží v Linuxu, macOS a Windows. V každém požadavku na Lumo šifruje obsah zpráv. Definice nástrojů klienta se přenášejí mimo zašifrované tělo zprávy. Pokud zvolíte jiného poskytovatele, dostane běžný JSON bez šifrování používaného v Lumo. Ve výchozím nastavení ukládá CLI konverzace místně jako nešifrovaný JSON.
+
+## Instalace a použití
+
+- [Instalace a příkazy](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md): Návod k verzi v0.12.0 pro plánování úloh, Proton Mail Bridge, pluginy Proton, poskytovatele a klíče k API Lumo.
+- [Vydané verze](https://github.com/brianidavide/lumo-cli/releases): Poznámky k vydáním a samostatné programy ke stažení pro Linux, macOS a Windows.
+
+## Technická dokumentace
+
+- [Poznámky k protokolu](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md): Přihlášení, šifrování chatu, kvóty a práce s obrázky. Italsky.
+- [Srovnávací test modelů](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md): Výsledky úloh, počty zpráv, naměřené časy a velikost vzorku. Italsky.
+- [Plán vývoje](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md): Milníky s termíny a známá omezení.
+
+## Projekt
+
+- [Zdrojový kód](https://github.com/brianidavide/lumo-cli): Agent pro terminál a implementace protokolu.
+- [Příručka pro přispěvatele](https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md): Jak přispět k projektu.
+- [Licence](https://github.com/brianidavide/lumo-cli/blob/main/LICENSE): GNU General Public License, pouze verze 3.
+
+## Časté dotazy
+
+- [Platí se za lumo-cli nebo potřebuji kredity API?](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#with-an-api-key): CLI je zdarma a má otevřený zdrojový kód. Ve výchozím nastavení čerpá ze stejné kvóty jako webová aplikace Lumo v rámci vašeho tarifu. Při použití klíče k API Lumo se odečítají kredity API.
+- [Kdo zpracovává moje heslo k účtu Proton?](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#how-it-works): K účtu Proton se přihlašujete v prohlížeči. Heslo, dvoufaktorové ověření i přístupové klíče zpracovává Proton. CLI obdrží tokeny relace.
+- [Kam CLI ukládá moje přihlašovací tokeny?](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#where-the-session-is-stored): Pokud je k dispozici macOS Keychain nebo Linux Secret Service, CLI použije toto úložiště. Ve Windows nebo bez klíčenky ukládá tokeny do ~/.config/lumo-cli/session.json. Klíč k API Lumo ukládá CLI do stejného úložiště. Pokud používá soubory, klíč zapíše do api-key.json. Použité úložiště zjistíte příkazem lumo-cli status.

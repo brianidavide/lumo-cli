@@ -1,0 +1,24 @@
+# Traduction française du site lumo-cli · v0.12.0
+
+## Vérifications
+
+La page reprend les 65 blocs dans l’ordre du texte anglais, puis les cinq blocs du menu, de la démonstration du chiffrement et de la page 404, soit 70 blocs. La comparaison a porté sur les 12 blocs de code, le code en ligne, les six lignes de résultats chiffrés et les destinations des 26 liens de la page et des 11 liens de `llms.txt`. Les trois questions fréquentes et leurs réponses sont identiques, caractère par caractère, dans la page, les données `FAQPage` et l’index.
+
+| Champ | Caractères, espaces compris | Limite |
+| --- | ---: | ---: |
+| Titre pour la recherche, Open Graph et Twitter | 58 | 60 |
+| Description pour la recherche | 154 | 155 |
+| Description pour Open Graph et Twitter | 149 | 155 |
+| Description de SoftwareApplication | 155 | 155 |
+
+Le JSON conserve les clés de l’original, la version 0.12.0 et le prix du téléchargement de 0 USD. Le script `controlli.py` accepte l’italien et l’anglais. La syntaxe, les répétitions, le registre et le vocabulaire français ont fait l’objet d’une relecture manuelle.
+
+Un décompte distinct donne 2 147 mots pour la page, 147 pour les métadonnées et 363 pour l’index avec les questions fréquentes. Ce décompte inclut les nombres, les tableaux et le code en ligne. Il exclut les identifiants de bloc, les destinations des liens et les blocs de code. Les formes avec apostrophe ou trait d’union comptent pour un mot. Les métadonnées comprennent les sept textes de recherche et d’aperçu, la description de l’application et le nom de l’offre.
+
+## Registre et terminologie
+
+Les consignes emploient le vouvoiement et les libellés, l’infinitif. « Forfait » désigne le plan Lumo, « quota » la limite d’usage et « crédits API » les crédits consommés avec une clé. « Clés d’accès » traduit *passkeys*, « jetons de session » désigne les données reçues par la CLI et « trousseau » le stockage des identifiants. Les noms techniques macOS Keychain et Linux Secret Service gardent leur graphie d’origine. « Appel d’outil » et « compétence » désignent respectivement une opération de l’agent et une skill. Les noms de services, de modèles, de modes et de touches, les commandes et les sorties du terminal conservent leur graphie. Le pied de page précise que les commandes, les messages et l’aide de la CLI sont en anglais.
+
+« Du lundi au vendredi » précise les jours de la tâche planifiée. « Un objet par ligne » décrit le format JSON de Claude Code. « Bac à sable » traduit le terme *sandbox* dans le passage sur les limites des contrôles du shell. « Évaluation comparative » désigne le benchmark et « avec raisonnement » les deux configurations correspondantes. Les boutons de démonstration emploient « rejouer » pour la modification et « relancer » pour la requête.
+
+Aucune affirmation ajoutée. Aucune question en suspens.

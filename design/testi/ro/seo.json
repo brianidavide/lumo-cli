@@ -1,0 +1,60 @@
+{
+  "title": "lumo-cli | Agent neoficial pentru Proton Lumo în terminal",
+  "description": "Editează fișiere și rulează comenzi cu Proton Lumo în terminal. CLI-ul neoficial folosește implicit planul tău Lumo sau, cu o cheie API, credite API.",
+  "og_title": "lumo-cli | Agent neoficial pentru Proton Lumo în terminal",
+  "og_description": "Citește și editează fișiere locale cu Lumo pe Linux, macOS sau Windows. CLI independent, cu planul Lumo implicit sau o cheie API care consumă credite.",
+  "og_image_alt": "lumo-cli. Agent neoficial pentru Proton Lumo în terminal.",
+  "twitter_title": "lumo-cli | Agent neoficial pentru Proton Lumo în terminal",
+  "twitter_description": "Citește și editează fișiere locale cu Lumo pe Linux, macOS sau Windows. CLI independent, cu planul Lumo implicit sau o cheie API care consumă credite.",
+  "SoftwareApplication": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "lumo-cli",
+    "softwareVersion": "0.12.0",
+    "description": "Agent neoficial pentru dezvoltatori. Citește și editează fișiere, caută în cod și rulează comenzi shell în terminal cu un plan Proton Lumo sau o cheie API.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "https://github.com/brianidavide/lumo-cli/blob/main/LICENSE",
+    "offers": {
+      "@type": "Offer",
+      "name": "Descărcare lumo-cli",
+      "price": "0",
+      "priceCurrency": "USD",
+      "url": "https://github.com/brianidavide/lumo-cli/releases"
+    }
+  },
+  "faq": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "lumo-cli costă bani sau necesită credite API?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "CLI-ul este gratuit și are codul sursă deschis. Implicit, folosește aceeași cotă din plan ca aplicația web Lumo. Dacă folosești o cheie API Lumo, consumi credite API."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Cine gestionează parola mea Proton?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Te autentifici la Proton în browser. Proton gestionează parola, autentificarea cu doi factori și cheile de acces. CLI-ul primește tokenurile de sesiune."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Unde păstrează CLI-ul tokenurile mele de autentificare?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "CLI-ul folosește macOS Keychain sau Linux Secret Service când sunt disponibile. Pe Windows sau în lipsa unui manager de chei, salvează tokenurile în ~/.config/lumo-cli/session.json. Cheile API Lumo salvate folosesc același sistem de stocare, iar pentru stocarea în fișier se folosește api-key.json. Rulează lumo-cli status pentru a verifica unde sunt păstrate."
+        }
+      }
+    ]
+  }
+}

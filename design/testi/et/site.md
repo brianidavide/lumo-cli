@@ -1,0 +1,407 @@
+## hero.title
+
+lumo-cli, Proton Lumo mitteametlik terminaliagent
+
+## hero.lead
+
+lumo-cli on sõltumatu projekt, mis ei ole Protoniga seotud. Lumo paketi või Lumo API-võtmega saad lugeda ja muuta projektifaile, otsida koodist ja käivitada käske. Juhend käsitleb versiooni v0.12.0.
+
+## hero.install
+
+[Paigalda Linuxile, macOS-ile või Windowsile](#installtitle)
+
+## a11y.skip
+
+Liigu sisu juurde
+
+## nav.label
+
+Lehe jaotised
+
+## nav.menu
+
+Jaotised
+
+## nav.sections
+
+[Esimene seanss](#starttitle) · [Õigused](#permissionstitle) · [Andmed ja salvestamine](#datatitle) · [KKK](#faqtitle)
+
+## nav.language
+
+Lehe keel
+
+## nav.current
+
+Eesti
+
+## lang.unavailable
+
+Tõlge on ootel
+
+## copy.button
+
+Kopeeri lõikelauale
+
+## copy.done
+
+Lõikelauale kopeeritud
+
+## copy.failed
+
+Kopeerimine ebaõnnestus. Vali tekst ja kopeeri see käsitsi.
+
+## install.title
+
+Paigalda lumo-cli
+
+## install.tabs
+
+npm · Arhiiv · Lähtekood
+
+## install.npm
+
+Paigalda avaldatud npm-pakett Node.js-i versiooniga 22 või uuemaga.
+
+```sh
+npm install -g @brianidavide/lumo-cli
+```
+
+## install.binary
+
+Ilma Node.js-ita paigaldamiseks [laadi alla oma süsteemile sobiv versiooni v0.12.0 arhiiv](https://github.com/brianidavide/lumo-cli/releases/tag/v0.12.0).
+
+| Süsteem | Arhiivi failinime lõpp |
+| --- | --- |
+| Linux x64 | `linux-x64.tar.gz` |
+| Linux arm64 | `linux-arm64.tar.gz` |
+| macOS, Apple silicon | `macos-arm64.tar.gz` |
+| macOS, Intel | `macos-x64.tar.gz` |
+| Windows x64 | `windows-x64.zip` |
+
+Paki arhiiv lahti. Pane `lumo-cli` (Windowsis `lumo-cli.exe`) kataloogi, mis kuulub otsinguteesse PATH. Kui macOS takistab esimest käivitust, käivita järgmine käsk täitmisfaili kataloogis.
+
+```sh
+xattr -d com.apple.quarantine lumo-cli
+```
+
+## install.source
+
+Selle versiooni ehitamiseks lähtekoodist kasuta Node.js-i versiooni 22 või uuemat.
+
+```sh
+git clone --branch v0.12.0 https://github.com/brianidavide/lumo-cli.git
+cd lumo-cli
+npm install
+npm run build
+npm link
+```
+
+## start.title
+
+Logi sisse ja alusta projektis seanssi
+
+## start.login
+
+Logi sisse projekti kataloogist.
+
+```sh
+lumo-cli login
+```
+
+Ava link endale sobivas seadmes. Pärast sisselogimist naase terminali. Kui käsureaprogrammi kümneminutiline ooteaeg saab täis, käivita käsk uuesti.
+
+## start.run
+
+Vaata, millised mudelid on saadaval. Kui kasutad Lumo paketti, vaata ka allesjäänud sõnumite arvu. Seejärel alusta seanssi.
+
+```sh
+lumo-cli status
+lumo-cli
+```
+
+Kui vajutad vastamise ajal klahvi Enter, saadetakse parandus siis, kui parasjagu kasutatav tööriist on töö lõpetanud. Kui vastus on juba valmis, saab parandusest järgmine sisend. Alt+Enter paneb teksti järgmise vastuse jaoks järjekorda. Esc peatab poolelioleva vastuse.
+
+Ctrl+V lisab pildi lõikelaualt (Linuxis on vaja programmi `wl-paste` või `xclip`). Pikk kleebitud tekst kuvatakse ekraanil lühendatult, kuid jõuab Lumosse tervikuna. Terminali tiitliribalt näed, kas töö käib. Vaikimisi annab terminal helisignaali, kui vastamine kestab üle kümne sekundi.
+
+## example.title
+
+Näide failimuudatuse kinnitamisest
+
+## example.edit
+
+Oletame, et failis `README.md` on ainult `# Setup`. Sisesta režiimis `ask` järgmine päring.
+
+```text
+Change the README.md heading from “Setup” to “Installation”.
+```
+
+Käsureaprogramm näitab muudatust ja küsib luba.
+
+```text
+  @@ -1,1 +1,1 @@
+  -# Setup
+  +# Installation
+? Allow edit README.md ? [y]es / [n]o / [a]lways for edit / [f] always for this file / [s]ave as a rule:
+```
+
+## demo.hint
+
+Vajuta muudatuse tegemiseks y või sellest loobumiseks n. Vaheta režiimi, et näha, millal käsureaprogramm luba küsib.
+
+## demo.keys
+
+Muudatuse kinnitamise klahvid
+
+## demo.replay
+
+Korda muudatust
+
+## demo.mode
+
+| Praegune režiim | Nupu tekst |
+| --- | --- |
+| ask | Lülitu režiimilt ask režiimile auto-edit |
+| auto-edit | Lülitu režiimilt auto-edit režiimile yolo |
+| yolo | Lülitu režiimilt yolo režiimile plan |
+| plan | Lülitu režiimilt plan režiimile ask |
+
+## work.files
+
+Lisa PDF- või Office'i fail (DOCX, ODT, XLSX, ODS või RTF) kujul `@path`. Käsureaprogramm eraldab failidest teksti ja saab lugeda mitut faili korraga. Ühe tööriistakutsega saab teha samas failis mitu muudatust. Dokumendid salvestatakse Markdowni ja Wordi vormingus, soovi korral ka PDF-ina. Slaidid salvestatakse PowerPointi vormingus ja loodud pildid kataloogi `./lumo-images/`.
+
+Lumo otsib veebist Protoni kaudu. Kohalikud `fetch_url`-päringud võivad pöörduda localhosti poole. Privaatvõrgu aadresside kasutamiseks on vaja luba.
+
+## work.schedules
+
+Kui soovid tööpäeviti kell 9 hommikul saata päringu faili TODO.md uuendamiseks, käivita Linuxis või macOS-is projekti kataloogis järgmine käsk.
+
+```sh
+lumo-cli schedule add "0 9 * * 1-5" -p "Read the open TODOs and update TODO.md" --name todo
+```
+
+Ajastatud käivitused kasutavad sinu Lumo paketti. Neid käivitab crontab, Linuxis on varuvariandiks systemd kasutajataimer. Vaikimisi lubab režiim `auto-edit` projektis muudatusi teha. Ainult lugemiseks kasuta valikut `--mode plan`. Järelevalveta käivitamisel keeldub programm täitmast shellikäske, kasutamast võrgutööriistu ja tegemast toiminguid, mis nõuavad luba.
+
+## permissions.title
+
+Vali, mida Lumo võib muuta
+
+## permissions.modes
+
+Seansi ajal saad režiimi vahetada klahvidega Shift+Tab või käsuga `/mode`.
+
+| Režiim | Kohalikud tööriistad |
+| --- | --- |
+| `ask` (vaikimisi) | Loeb faile. Küsib luba enne muudatusi ja shellikäskude täitmist. |
+| `auto-edit` | Teeb tavalisi muudatusi. Küsib luba enne shellikäskude täitmist. |
+| `yolo` | Kasutab tavalisi tööriistu luba küsimata. |
+| `plan` | Loeb ja otsib. |
+
+## permissions.try
+
+Vali režiim, et proovida uuesti sama kuut tööriistakutset.
+
+## permissions.web
+
+Lisa seansile veebisisu.
+
+## permissions.guards
+
+Märgistatud toimingud nõuavad luba ka režiimis `yolo`. Nende hulka kuuluvad üleslaadimine, `git push`, administraatoriõigusi vajavad käsud, juurdepääs autentimisandmetele või `.env`-failidele ja muudatused väljaspool projekti. Kui luba küsida ei saa, keeldub käsureaprogramm toimingust. Need kontrollid ei loo shelli jaoks isoleeritud keskkonda.
+
+Kui seanssi jõuab ebausaldusväärne sisu väljastpoolt, küsivad `auto-edit` ja `yolo` järgmiste muudatuste ja käskude jaoks luba. Käsureaprogramm eemaldab välistest failidest ja MCP tulemustest nähtamatud juhtmärgid.
+
+## permissions.rules
+
+Tavalisel loa küsimisel salvesta klahviga `s` lubav reegel faili `.lumo/settings.local.json` ka järgmiste seansside jaoks. Claude Code’i õigusreeglites on `deny` ülimuslik reegli `ask` suhtes ja `ask` reegli `allow` suhtes. Märgistatud toimingu jaoks tuleb luba küsida ka lubava reegli korral.
+
+## permissions.trust
+
+Projekti haakide ja lubavate reeglite aktiveerimiseks käivita projekti kataloogis `lumo-cli trust`. Luba küsivad ja keelavad reeglid kehtivad juba enne seda.
+
+## data.title
+
+Millised andmed jõuavad Lumosse ja millised jäävad kettale
+
+## data.machine
+
+Selles arvutis
+
+## data.lumo
+
+Lumosse saadetud
+
+## data.network
+
+Lumo seansis töötavad faili- ja shellitööriistad kohalikus arvutis ning saadavad tulemused Lumosse. Iga vestluspäringu jaoks krüptib käsureaprogramm sõnumi sisu uue AES-GCM-võtmega ja krüptib võtme Lumo jaoks.
+
+Tööriistade kirjeldused, sealhulgas MCP kirjeldused, saadetakse väljaspool krüptitud sisu. Ära lisa neisse salajasi andmeid. Haagid ja MCP-serverid võivad ühendust võtta teiste teenustega. [Protokolli kirjeldus (itaalia keeles)](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md)
+
+## data.providers
+
+Valikuga `--provider` saadetakse sõnumid ja tööriistade tulemused valitud OpenAI-ga ühilduvale teenusele JSON-vormingus ilma Lumo sõnumikrüptimiseta. Järgmised käsud kuvavad näiteks Ollama mudelite loendi ja alustavad seanssi.
+
+```sh
+lumo-cli models --provider ollama
+lumo-cli --provider ollama -m qwen3:8b
+```
+
+Muud teenused kirjelda failis `~/.config/lumo-cli/providers.json`. Kohalikud tööriistad vajavad mudelit, mis toetab tööriistakutseid. Teise teenusepakkujaga ei saa kasutada Lumo kvoote, veebiotsingut, pildiloomet ega katkestatud tööde jätkamist.
+
+## data.history
+
+Vaikimisi salvestab käsureaprogramm vestlused krüptimata JSON-ina kataloogi `~/.config/lumo-cli/sessions/`. Neid ei sünkroonita veebirakendusega. Kui soovid jätta vestluse salvestamata, käivita programm valikuga `--no-save`. Seansile saad nime anda valikuga `-n` või käsuga `/rename`. Selle kataloogi uusima seansi jätkamiseks kasuta valikut `-c`, kindla seansi jaoks valikut `-r <session-id>`.
+
+```sh
+lumo-cli sessions search "installation"
+lumo-cli export
+lumo-cli export --json
+```
+
+Vaikimisi eksporditakse vestlus Markdowni vormingus. Lumo saab selle kataloogi varasemaid seansse otsida ja lugeda. Tööriist `remember` kirjutab projekti märkmed faili `./LUMO.md` tavapäraste muutmisõiguste alusel.
+
+## integrations.title
+
+Claude Code’i, Proton Maili ja redaktorite integratsioonid
+
+## integrations.claude
+
+lumo-cli loeb Claude Code’i vormingus haake, MCP-serverite kirjeldusi, alamagente, kaldkriipsukäske, õigusreegleid ja pistikprogramme. Samuti laadib see Agent Skills-vormingus oskusi. Claude Code’is aktiveeritud pistikprogrammide kasutamiseks lisa valik `--claude-plugins`.
+
+Kaasasolevas 15 Protoni pistikprogrammis on 68 Lumo rakendustest pärit oskust. Alguses on kõik pistikprogrammid välja lülitatud. Nimekirja näed käsuga `lumo-cli proton-plugins`. Ühe pistikprogrammi saad sisse lülitada näiteks käsuga `lumo-cli proton-plugins enable engineering`.
+
+Serverite kontrollimiseks kasuta käsku `lumo-cli mcp list` ja brauseris OAuthiga autentimiseks käsku `lumo-cli mcp login <name>`. Kui serverid pakuvad palju tööriistu, saab Lumo neid vajaduse korral otsida ja sisse lülitada.
+
+## integrations.mail
+
+Käivita `lumo-cli mcp add proton-mail`. Kui programm küsib kasutajanime ja parooli, sisesta Proton Mail Bridge’ist saadud andmed. Bridge dekrüptib kirjad selles arvutis. Lumo saab kirju loetleda, otsida ja lugeda. Käsureaprogramm käsitleb kirju välise sisuna. Saatmiseks on alati vaja luba, ka režiimis `yolo`.
+
+## integrations.zed
+
+Zed ja teised Agent Client Protocoli (ACP) toetavad redaktorid käivitavad käsu `lumo-cli --acp` ning kasutavad standardsisendit ja -väljundit. Logi üks kord terminalis sisse ja lisa seejärel Lumo kirje Zedi faili `settings.json`.
+
+```json
+{
+  "agent_servers": {
+    "Lumo": { "command": "lumo-cli", "args": ["--acp"] }
+  }
+}
+```
+
+## integrations.hosts
+
+Claude Code’i reavahetustega eraldatud JSON-vormingut kasutavad programmid saavad käsureaprogrammi käivitada järgmiste valikutega.
+
+```sh
+lumo-cli --input-format stream-json --output-format stream-json
+```
+
+[Reasonance’i seadistuse näide](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/integrations/reasonance/lumo.json)
+
+## quota.title
+
+Mudelid, kvoot ja API-krediit
+
+## quota.models
+
+Vaikemudel on `lumo-max`. Lumo paketiga näed olekureal eraldi Maxi ja Lite’i järelejäänud sõnumite arvu. Mudelid `lumo-lite`, `apertus-15`, `lumo-preview` ja `auto` kasutavad Lite’i kvooti. Preview ei pruugi alati saadaval olla. Uusi pilte analüüsivad sammud kasutavad Lite’i. Piltide loomiseks on eraldi kvoot.
+
+## quota.apikey
+
+Kui oled sisse loginud paketiga, näitab `lumo-cli keys` võtmeid ja nende aegumiskuupäevi. Käsk `lumo-cli keys create "laptop"` kuvab uue võtme ühe korra ja `lumo-cli keys delete laptop` kustutab selle. Vaikimisi kasutatavalt paketilt API-krediidile üleminekuks salvesta võti käsuga `lumo-cli login --with-api-key` ja vali see käsuga `lumo-cli --auth api-key`.
+
+## quota.rounds
+
+Paketiga kulub igale voorule üks sõnum, ka alamagendi igale sammule. Automaatsele pealkirjale kulub üks Lite’i sõnum. Pealkirjast loobumiseks kasuta valikut `--no-title`. Paketi jääki näed käsuga `/limits`.
+
+Olekurealt näed, kui suur osa kontekstist on kasutusel. Vaikimisi kustutab käsureaprogramm 85% täitumisel tööriistade vana väljundi. Selleks sõnumeid ei kulu. Vajaduse korral teeb programm varasemast vestlusest kokkuvõtte, milleks kulub paketist üks sõnum. Pikkade tulemuste väljajäetud osi saab seansi ajal lugeda tööriistaga `read_output`.
+
+## quota.try
+
+Korda päringut
+
+## quota.limits
+
+Projekt hoiatab, et tavapärasest oluliselt suuremat kasutust võidakse pidada ülemääraseks. Muudatused teenuses võivad käsureaprogrammi töö katkestada. [Projekti tegevuskava](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md)
+
+Paketiga saad viimast vastust hinnata käsuga `/feedback up` või `/feedback down`. Proton saab päringu ja vastuse ainult sinu nõusolekul. Käsk `/sign on` lisab Lumo tavaliste `git commit`-käskude puhul kaasautoriks.
+
+## benchmark.title
+
+Mudelite võrdlustest
+
+## benchmark.caption
+
+Võrdlustestis kõrvutatakse kuue seadistuse tulemusi, sõnumite arvu ja keskmist ajakulu viie ülesande täitmisel.
+
+## benchmark.results
+
+12. detsembril 2026 hinnati projektis viie ülesande tulemusi automaatkontrollidega skaalal 0–1. Iga seadistusega täideti programmeerimisülesanne üks kord, ülempiiriga 20 sõnumit. Ülejäänud ülesandeid täideti igaüht kaks korda. Väike valim piirab tulemuste võrreldavust.
+
+| Seadistus | Uurimine | Toimetamine | Kirjutamine | Programmeerimine | Otsustamine | Keskmine hinne | Sõnumeid kokku | Keskmine aeg |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Max | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 34 | 52 s |
+| Max arutlusega | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 35 | 84 s |
+| Lite | 1.00 | 1.00 | 1.00 | 1.00 | 0.80 | 0.96 | 40 | 27 s |
+| Lite arutlusega | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 33 | 35 s |
+| Preview | 1.00 | 0.90 | 1.00 | 1.00 | 1.00 | 0.98 | 31 | 22 s |
+| Apertus | 0.44 | 0.00 | 0.75 | 0.00 | 0.00 | 0.24 | 20 | 27 s |
+
+[Võrdlustesti ülesanded, tulemused ja piirangud (itaalia keeles)](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md)
+
+## faq.title
+
+Korduma kippuvad küsimused
+
+## faq.cost.question
+
+Kas lumo-cli on tasuline või vajab API-krediiti?
+
+## faq.cost.answer
+
+Käsureaprogramm on tasuta ja avatud lähtekoodiga. Vaikimisi kasutab see Lumo veebirakendusega sama paketikvooti. Lumo API-võtmega kulub API-krediiti.
+
+## faq.password.question
+
+Kes töötleb minu Protoni parooli?
+
+## faq.password.answer
+
+Logid brauseris oma Protoni kontole sisse. Parooli, kaheastmelise autentimise ja pääsuvõtmetega tegeleb Proton. Käsureaprogramm saab seansitõendid.
+
+## faq.tokens.question
+
+Kus hoiab käsureaprogramm minu sisselogimistõendeid?
+
+## faq.tokens.answer
+
+Võimaluse korral kasutab käsureaprogramm teenust macOS Keychain või Linux Secret Service. Windowsis või võtmehoidla puudumisel salvestab programm tõendid faili ~/.config/lumo-cli/session.json. Salvestatud Lumo API-võtit hoitakse samas hoidlas, faili salvestamisel on kasutusel api-key.json. Hoidlat saad kontrollida käsuga lumo-cli status.
+
+## footer.install
+
+[Paigalda lumo-cli oma süsteemile.](#installtitle)
+
+## footer.project
+
+Paigaldatud versiooni näed käsuga `lumo-cli --version` ja uuemaid väljalaskeid saad otsida käsuga `lumo-cli update --check`. Käsk `lumo-cli update` asendab eraldiseisva täitmisfaili või kuvab npm-i käsu. Käsureaprogrammi käsud, teated ja abitekstid on inglise keeles.
+
+[Lähtekood](https://github.com/brianidavide/lumo-cli) · [Versiooni v0.12.0 käsud](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md) · [Väljalasked](https://github.com/brianidavide/lumo-cli/releases) · [Teata veast](https://github.com/brianidavide/lumo-cli/issues) · [Kaastööjuhend](https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md) · [Litsents GPL-3.0-only](https://github.com/brianidavide/lumo-cli/blob/main/LICENSE)
+
+## nav.all
+
+[Paigalda lumo-cli](#installtitle) · [Esimene seanss](#starttitle) · [Muudatuse näide](#exampletitle) · [Õigused](#permissionstitle) · [Andmed ja salvestamine](#datatitle) · [Integratsioonid](#integrationstitle) · [Mudelid ja kvoot](#quotatitle) · [Võrdlustest](#benchmarktitle) · [KKK](#faqtitle)
+
+## data.replay
+
+Korda krüptimist
+
+## notfound.title
+
+Lehte ei leitud
+
+## notfound.text
+
+Sellist aadressi lumo-cli veebisaidil pole. Mine avalehele või vali keel.
+
+## notfound.home
+
+Mine avalehele

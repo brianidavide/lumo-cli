@@ -1,0 +1,407 @@
+## hero.title
+
+lumo-cli, en uofficiel terminalagent til Proton Lumo
+
+## hero.lead
+
+lumo-cli er et uafhængigt projekt uden tilknytning til Proton. Læs og rediger projektfiler, søg i kode og kør kommandoer med dit Lumo-abonnement eller en API-nøgle til Lumo. Vejledningen gælder v0.12.0.
+
+## hero.install
+
+[Installer til Linux, macOS eller Windows](#installtitle)
+
+## a11y.skip
+
+Gå til indhold
+
+## nav.label
+
+Sidens afsnit
+
+## nav.menu
+
+Afsnit
+
+## nav.sections
+
+[Første session](#starttitle) · [Tilladelser](#permissionstitle) · [Data og lagring](#datatitle) · [Spørgsmål og svar](#faqtitle)
+
+## nav.language
+
+Sidens sprog
+
+## nav.current
+
+Dansk
+
+## lang.unavailable
+
+Afventer oversættelse
+
+## copy.button
+
+Kopiér til udklipsholderen
+
+## copy.done
+
+Kopieret til udklipsholderen
+
+## copy.failed
+
+Kopieringen mislykkedes. Markér teksten, og kopiér den manuelt.
+
+## install.title
+
+Installer lumo-cli
+
+## install.tabs
+
+npm · Arkiv · Kildekode
+
+## install.npm
+
+Installer den udgivne npm-pakke med Node.js 22 eller nyere.
+
+```sh
+npm install -g @brianidavide/lumo-cli
+```
+
+## install.binary
+
+Hvis du vil installere uden Node.js, kan du [hente arkivet med v0.12.0 til dit system](https://github.com/brianidavide/lumo-cli/releases/tag/v0.12.0).
+
+| System | Arkivnavnets endelse |
+| --- | --- |
+| Linux x64 | `linux-x64.tar.gz` |
+| Linux arm64 | `linux-arm64.tar.gz` |
+| macOS, Apple silicon | `macos-arm64.tar.gz` |
+| macOS, Intel | `macos-x64.tar.gz` |
+| Windows x64 | `windows-x64.zip` |
+
+Pak arkivet ud. Læg `lumo-cli` (`lumo-cli.exe` på Windows) i en mappe i din PATH. Hvis macOS blokerer første gang, du starter programmet, skal du køre følgende i mappen med den eksekverbare fil.
+
+```sh
+xattr -d com.apple.quarantine lumo-cli
+```
+
+## install.source
+
+Byg denne version fra kildekoden med Node.js 22 eller nyere.
+
+```sh
+git clone --branch v0.12.0 https://github.com/brianidavide/lumo-cli.git
+cd lumo-cli
+npm install
+npm run build
+npm link
+```
+
+## start.title
+
+Log ind, og start en session i projektet
+
+## start.login
+
+Log ind fra din projektmappe.
+
+```sh
+lumo-cli login
+```
+
+Åbn linket på en valgfri enhed. Vend tilbage til terminalen, når du er logget ind. Hvis tidsfristen på ti minutter udløber, skal du køre kommandoen igen.
+
+## start.run
+
+Se de tilgængelige modeller. Hvis du bruger et Lumo-abonnement, kan du også se, hvor mange beskeder du har tilbage. Start derefter en session.
+
+```sh
+lumo-cli status
+lumo-cli
+```
+
+Mens Lumo svarer, kan du trykke på Enter for at sende en rettelse, når det aktive værktøj er færdigt. Hvis svaret er afsluttet, bliver rettelsen din næste instruktion. Alt+Enter sætter tekst i kø til næste svar. Esc afbryder det igangværende svar.
+
+Ctrl+V vedhæfter et billede fra udklipsholderen (Linux kræver `wl-paste` eller `xclip`). Når du indsætter en lang tekst, vises den sammenfoldet, men Lumo modtager hele teksten. Terminalens titel viser, når der er aktivitet. Terminalen giver som standard lyd, hvis et svar tager mere end ti sekunder.
+
+## example.title
+
+Eksempel på godkendelse af en filændring
+
+## example.edit
+
+Antag, at `README.md` kun indeholder `# Setup`. Skriv følgende i tilstanden `ask`.
+
+```text
+Change the README.md heading from “Setup” to “Installation”.
+```
+
+CLI'en viser ændringen og beder om tilladelse.
+
+```text
+  @@ -1,1 +1,1 @@
+  -# Setup
+  +# Installation
+? Allow edit README.md ? [y]es / [n]o / [a]lways for edit / [f] always for this file / [s]ave as a rule:
+```
+
+## demo.hint
+
+Tryk på y for at godkende ændringen eller n for at afvise den. Skift tilstand for at se, hvornår CLI'en spørger.
+
+## demo.keys
+
+Taster til godkendelse af filændringer
+
+## demo.replay
+
+Afspil ændringen igen
+
+## demo.mode
+
+| Aktuel tilstand | Knaptekst |
+| --- | --- |
+| ask | Skift fra ask til auto-edit |
+| auto-edit | Skift fra auto-edit til yolo |
+| yolo | Skift fra yolo til plan |
+| plan | Skift fra plan til ask |
+
+## work.files
+
+Vedhæft PDF- eller Office-filer (DOCX, ODT, XLSX, ODS eller RTF) med `@path`. CLI'en udtrækker teksten og kan læse flere filer på én gang. Den kan foretage flere ændringer i en fil med ét kald. Dokumenter gemmes i Markdown- og Word-format og efter anmodning som PDF. Præsentationer gemmes i PowerPoint-format og genererede billeder i `./lumo-images/`.
+
+Lumo søger på nettet via Proton. Lokale kald til `fetch_url` kan nå localhost og kræver godkendelse ved adgang til private adresser.
+
+## work.schedules
+
+Kør følgende fra projektmappen på Linux eller macOS for at bede Lumo om at opdatere TODO.md klokken 9 på hverdage.
+
+```sh
+lumo-cli schedule add "0 9 * * 1-5" -p "Read the open TODOs and update TODO.md" --name todo
+```
+
+Kørslerne bruger dit Lumo-abonnement. Crontab starter dem, med en systemd-brugertimer som reserve på Linux. Standardtilstanden `auto-edit` tillader ændringer i projektet. Brug `--mode plan`, hvis opgaven kun kræver læseadgang. Uovervågede kørsler afviser shellkommandoer, netværkshandlinger via værktøjer og alt, der kræver godkendelse.
+
+## permissions.title
+
+Vælg, hvad Lumo må ændre
+
+## permissions.modes
+
+Tryk på Shift+Tab, eller brug `/mode` for at skifte tilstand under en session.
+
+| Tilstand | Lokale værktøjer |
+| --- | --- |
+| `ask` (standard) | Læser filer. Spørger før ændringer og shellkommandoer. |
+| `auto-edit` | Foretager almindelige ændringer. Spørger før shellkommandoer. |
+| `yolo` | Kører almindelige værktøjer uden at spørge. |
+| `plan` | Læser og søger. |
+
+## permissions.try
+
+Vælg en tilstand for at prøve de samme seks værktøjskald igen.
+
+## permissions.web
+
+Føj webindhold til denne session.
+
+## permissions.guards
+
+Handlinger, der er markeret til godkendelse, kræver tilladelse selv i `yolo`. Det gælder blandt andet upload, `git push`, administratorkommandoer, adgang til loginoplysninger eller `.env`-filer og ændringer uden for projektet. Hvis CLI'en ikke kan spørge, afviser den handlingen. Disse kontroller isolerer ikke shellen.
+
+Når en session har modtaget eksternt indhold fra en kilde, der ikke er tillid til, spørger `auto-edit` og `yolo` før yderligere ændringer og kommandoer. CLI'en fjerner usynlige kontroltegn fra eksterne filer og MCP-resultater.
+
+## permissions.rules
+
+Når CLI'en beder om en almindelig godkendelse, gemmer `s` en tilladelsesregel i `.lumo/settings.local.json` til senere sessioner. I Claude Codes tilladelsesregler går `deny` forud for `ask`, og `ask` går forud for `allow`. En tilladelsesregel fritager ikke en markeret handling for godkendelse.
+
+## permissions.trust
+
+Kør `lumo-cli trust` i projektmappen for at aktivere projektets hooks og regler for tilladelse. Projektets regler om at spørge og afvise gælder allerede inden da.
+
+## data.title
+
+Hvad sendes til Lumo, og hvad bliver på disken?
+
+## data.machine
+
+På denne computer
+
+## data.lumo
+
+Sendes til Lumo
+
+## data.network
+
+I en Lumo-session kører fil- og shellværktøjer lokalt og sender resultaterne til Lumo. For hver chattanmodning til Lumo krypterer CLI'en beskedindholdet med en ny AES-GCM-nøgle og krypterer derefter nøglen til Lumo.
+
+Værktøjsdefinitioner, herunder MCP-definitioner, sendes uden for det krypterede indhold. Undlad at skrive hemmeligheder i dem. Hooks og MCP-servere kan kontakte andre tjenester. [Protokolnoter (på italiensk)](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md)
+
+## data.providers
+
+Med `--provider` modtager den valgte OpenAI-kompatible tjeneste beskeder og værktøjsresultater som JSON uden Lumos beskedkryptering. Du kan for eksempel få vist Ollamas modeller og starte en session.
+
+```sh
+lumo-cli models --provider ollama
+lumo-cli --provider ollama -m qwen3:8b
+```
+
+Tilføj egne tjenester i `~/.config/lumo-cli/providers.json`. Lokale værktøjer kræver en model, der understøtter værktøjskald. Hos en anden udbyder har du ikke adgang til Lumos kvoter, websøgning, billedgenerering eller jobs, der kan genoptages.
+
+## data.history
+
+Som standard gemmer CLI'en samtaler som ukrypteret JSON i `~/.config/lumo-cli/sessions/`. De synkroniseres ikke med webappen. Start med `--no-save` for at undlade at gemme samtalen. Giv en session et navn med `-n` eller `/rename`. Genoptag mappens seneste session med `-c`, eller brug `-r <session-id>`.
+
+```sh
+lumo-cli sessions search "installation"
+lumo-cli export
+lumo-cli export --json
+```
+
+Standardformatet ved eksport er Markdown. Lumo kan søge i og læse tidligere sessioner fra denne mappe. Værktøjet `remember` skriver projektnoter i `./LUMO.md` med de almindelige redigeringstilladelser.
+
+## integrations.title
+
+Claude Code, Proton Mail og integration med kodeeditorer
+
+## integrations.claude
+
+lumo-cli læser Claude Codes formater for hooks, MCP-servere, underagenter, skråstregskommandoer, tilladelser og plugins. Det indlæser også Agent Skills. Brug `--claude-plugins` til de plugins, der er aktiveret i Claude Code.
+
+De 15 medfølgende plugins fra Proton indeholder 68 færdigheder fra Lumo-appene. Alle plugins er deaktiveret fra start. Se listen med `lumo-cli proton-plugins`, eller aktivér et plugin med `lumo-cli proton-plugins enable engineering`.
+
+Brug `lumo-cli mcp list` til at kontrollere serverne og `lumo-cli mcp login <name>` til OAuth-login i browseren. Når serverne stiller mange værktøjer til rådighed, kan Lumo finde og aktivere dem efter behov.
+
+## integrations.mail
+
+Kør `lumo-cli mcp add proton-mail`. Angiv brugernavnet og adgangskoden fra Proton Mail Bridge, når du bliver bedt om det. Bridge dekrypterer e-mail på denne computer. Lumo kan vise en liste over beskeder, søge i dem og læse dem. CLI'en behandler e-mail som eksternt indhold. Afsendelse kræver altid godkendelse, også i `yolo`.
+
+## integrations.zed
+
+Zed og andre editorer med Agent Client Protocol (ACP) kører `lumo-cli --acp` via standardinput og -output. Log ind én gang i en terminal, og tilføj så Lumo-posten i Zeds `settings.json`.
+
+```json
+{
+  "agent_servers": {
+    "Lumo": { "command": "lumo-cli", "args": ["--acp"] }
+  }
+}
+```
+
+## integrations.hosts
+
+Programmer, der bruger Claude Codes JSON-format med én post pr. linje, kan starte CLI'en med disse flag.
+
+```sh
+lumo-cli --input-format stream-json --output-format stream-json
+```
+
+[Konfigurationseksempel til Reasonance](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/integrations/reasonance/lumo.json)
+
+## quota.title
+
+Modeller, kvoter og API-kreditter
+
+## quota.models
+
+`lumo-max` er standardmodellen. Hvis du bruger et abonnement, viser statuslinjen separate saldi for Max og Lite. `lumo-lite`, `apertus-15`, `lumo-preview` og `auto` bruger Lite-kvoten. Adgangen til Preview kan variere. Trin, der undersøger nye billeder, bruger Lite. Billedgenerering har sin egen kvote.
+
+## quota.apikey
+
+Når du er logget ind med et abonnement, viser `lumo-cli keys` dine nøgler og deres udløbsdatoer. `lumo-cli keys create "laptop"` viser en ny nøgle én gang, og `lumo-cli keys delete laptop` sletter den. Abonnementet bruges som standard. For at skifte til API-kreditter skal du gemme en nøgle med `lumo-cli login --with-api-key` og vælge den med `lumo-cli --auth api-key`.
+
+## quota.rounds
+
+Med et abonnement bruger hver runde én besked. Det gælder også hvert trin, en underagent udfører. En automatisk titel koster én Lite-besked. Spring automatiske titler over med `--no-title`. Skriv `/limits` for at se, hvor mange beskeder du har tilbage.
+
+Statuslinjen viser, hvor meget af konteksten der er i brug. Som standard rydder CLI'en ældre værktøjsresultater ved 85 % uden at bruge beskeder. Om nødvendigt sammenfatter den tidligere dele af samtalen til en pris af én besked på abonnementet. Under sessionen kan `read_output` hente udeladte dele af lange resultater.
+
+## quota.try
+
+Afspil anmodningen igen
+
+## quota.limits
+
+Projektet advarer om, at brug langt ud over det normale kan blive anset for overdreven. Ændringer i tjenesten kan få CLI'en til at holde op med at virke. [Projektets køreplan](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md)
+
+Med et abonnement kan du bedømme det seneste svar med `/feedback up` eller `/feedback down`. Proton modtager kun din forespørgsel og svaret med dit samtykke. Brug `/sign on` for at tilføje Lumo som medforfatter ved almindelige `git commit`-kommandoer.
+
+## benchmark.title
+
+Sammenligning af modeller
+
+## benchmark.caption
+
+Testen sammenligner point, antal beskeder og gennemsnitstider for seks konfigurationer og fem opgaver.
+
+## benchmark.results
+
+Den 12. december 2026 bedømte projektet fem opgaver på en skala fra 0 til 1 med automatiske kontroller. Hver konfiguration kørte programmeringsopgaven én gang med en grænse på 20 beskeder og hver af de andre opgaver to gange. Det lille datagrundlag begrænser sammenligningen.
+
+| Konfiguration | Informationssøgning | Redigering | Skrivning | Programmering | Dømmekraft | Gennemsnitspoint | Beskeder i alt | Gennemsnitstid |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Max | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 34 | 52 s |
+| Max med ræsonnering | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 35 | 84 s |
+| Lite | 1.00 | 1.00 | 1.00 | 1.00 | 0.80 | 0.96 | 40 | 27 s |
+| Lite med ræsonnering | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 33 | 35 s |
+| Preview | 1.00 | 0.90 | 1.00 | 1.00 | 1.00 | 0.98 | 31 | 22 s |
+| Apertus | 0.44 | 0.00 | 0.75 | 0.00 | 0.00 | 0.24 | 20 | 27 s |
+
+[Opgaver, resultater og begrænsninger (på italiensk)](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md)
+
+## faq.title
+
+Ofte stillede spørgsmål
+
+## faq.cost.question
+
+Koster lumo-cli noget, eller kræver det API-kreditter?
+
+## faq.cost.answer
+
+CLI'en er gratis og har åben kildekode. Som standard deler den abonnementets kvote med Lumos webapp. Hvis du bruger en API-nøgle til Lumo, bruger du API-kreditter.
+
+## faq.password.question
+
+Hvem håndterer min adgangskode til Proton?
+
+## faq.password.answer
+
+Du logger ind hos Proton i en browser. Proton håndterer din adgangskode, din tofaktorgodkendelse og dine adgangsnøgler. CLI'en modtager sessionstokens.
+
+## faq.tokens.question
+
+Hvor gemmer CLI'en mine logintokens?
+
+## faq.tokens.answer
+
+CLI'en bruger macOS Keychain eller Linux Secret Service, når de er tilgængelige. På Windows eller uden en nøglering gemmer den tokens i ~/.config/lumo-cli/session.json. En gemt API-nøgle til Lumo opbevares på samme måde, med api-key.json ved lagring i en fil. Kør lumo-cli status for at se, hvor oplysningerne gemmes.
+
+## footer.install
+
+[Installer lumo-cli til dit system.](#installtitle)
+
+## footer.project
+
+Kør `lumo-cli --version` for at se den installerede version eller `lumo-cli update --check` for at søge efter nyere versioner. `lumo-cli update` erstatter den selvstændige eksekverbare fil eller viser npm-kommandoen. Kommandoer, beskeder og hjælpetekster i CLI'en er på engelsk.
+
+[Kildekode](https://github.com/brianidavide/lumo-cli) · [Kommandooversigt for v0.12.0](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md) · [Udgivelser](https://github.com/brianidavide/lumo-cli/releases) · [Rapportér et problem](https://github.com/brianidavide/lumo-cli/issues) · [Vejledning til bidragydere](https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md) · [Licens GPL-3.0-only](https://github.com/brianidavide/lumo-cli/blob/main/LICENSE)
+
+## nav.all
+
+[Installer lumo-cli](#installtitle) · [Første session](#starttitle) · [Eksempel på filændring](#exampletitle) · [Tilladelser](#permissionstitle) · [Data og lagring](#datatitle) · [Integrationer](#integrationstitle) · [Modeller og kvoter](#quotatitle) · [Modelsammenligning](#benchmarktitle) · [Spørgsmål og svar](#faqtitle)
+
+## data.replay
+
+Vis krypteringen igen
+
+## notfound.title
+
+Siden blev ikke fundet
+
+## notfound.text
+
+Adressen findes ikke på webstedet for lumo-cli. Gå til startsiden, eller vælg et sprog.
+
+## notfound.home
+
+Gå til startsiden

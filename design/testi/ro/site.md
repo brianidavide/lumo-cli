@@ -1,0 +1,407 @@
+## hero.title
+
+lumo-cli, un agent neoficial pentru Proton Lumo în terminal
+
+## hero.lead
+
+lumo-cli este un proiect independent, fără afiliere la Proton. Cu planul tău Lumo sau cu o cheie API Lumo poți citi și edita fișierele proiectului, căuta în cod și rula comenzi. Ghidul descrie versiunea v0.12.0.
+
+## hero.install
+
+[Instalează pe Linux, macOS sau Windows](#installtitle)
+
+## a11y.skip
+
+Sari la conținut
+
+## nav.label
+
+Secțiunile paginii
+
+## nav.menu
+
+Secțiuni
+
+## nav.sections
+
+[Prima sesiune](#starttitle) · [Permisiuni](#permissionstitle) · [Date și stocare](#datatitle) · [Întrebări frecvente](#faqtitle)
+
+## nav.language
+
+Limba paginii
+
+## nav.current
+
+Română
+
+## lang.unavailable
+
+Traducere în așteptare
+
+## copy.button
+
+Copiază în clipboard
+
+## copy.done
+
+Text copiat în clipboard
+
+## copy.failed
+
+Copierea a eșuat. Selectează și copiază textul manual.
+
+## install.title
+
+Instalează lumo-cli
+
+## install.tabs
+
+npm · Arhivă · Cod sursă
+
+## install.npm
+
+Instalează pachetul publicat pe npm folosind Node.js 22 sau o versiune ulterioară.
+
+```sh
+npm install -g @brianidavide/lumo-cli
+```
+
+## install.binary
+
+Pentru instalare fără Node.js, [descarcă arhiva v0.12.0 pentru sistemul tău](https://github.com/brianidavide/lumo-cli/releases/tag/v0.12.0).
+
+| Sistem | Sufixul numelui arhivei |
+| --- | --- |
+| Linux x64 | `linux-x64.tar.gz` |
+| Linux arm64 | `linux-arm64.tar.gz` |
+| macOS, Apple silicon | `macos-arm64.tar.gz` |
+| macOS, Intel | `macos-x64.tar.gz` |
+| Windows x64 | `windows-x64.zip` |
+
+Dezarhivează fișierele. Pune `lumo-cli` (`lumo-cli.exe` pe Windows) într-un director din PATH. Dacă macOS blochează prima pornire, rulează comanda de mai jos din directorul executabilului.
+
+```sh
+xattr -d com.apple.quarantine lumo-cli
+```
+
+## install.source
+
+Compilează această versiune din codul sursă cu Node.js 22 sau o versiune ulterioară.
+
+```sh
+git clone --branch v0.12.0 https://github.com/brianidavide/lumo-cli.git
+cd lumo-cli
+npm install
+npm run build
+npm link
+```
+
+## start.title
+
+Autentifică-te și începe o sesiune în proiect
+
+## start.login
+
+Autentifică-te din directorul proiectului.
+
+```sh
+lumo-cli login
+```
+
+Deschide linkul pe orice dispozitiv. După autentificare, revino în terminal. Dacă după zece minute expiră timpul de așteptare, rulează din nou comanda.
+
+## start.run
+
+Verifică modelele și, dacă folosești un plan Lumo, numărul de mesaje rămase. Apoi începe o sesiune.
+
+```sh
+lumo-cli status
+lumo-cli
+```
+
+În timp ce Lumo răspunde, poți apăsa Enter pentru a trimite o corectură imediat ce instrumentul curent își termină execuția. Dacă răspunsul s-a încheiat, corectura devine următoarea cerere. Alt+Enter pune textul în așteptare pentru următorul răspuns. Esc oprește răspunsul în curs.
+
+Ctrl+V atașează o imagine din clipboard (pe Linux ai nevoie de `wl-paste` sau `xclip`). Când lipești un text lung, terminalul îl afișează restrâns, iar Lumo îl primește integral. Titlul terminalului indică activitatea. Implicit, terminalul emite un semnal sonor dacă răspunsul durează mai mult de zece secunde.
+
+## example.title
+
+Cum aprobi modificarea unui fișier
+
+## example.edit
+
+Să presupunem că `README.md` conține doar `# Setup`. În modul `ask`, introdu cererea de mai jos.
+
+```text
+Change the README.md heading from “Setup” to “Installation”.
+```
+
+Interfața în linie de comandă (CLI) afișează modificarea și îți cere aprobarea.
+
+```text
+  @@ -1,1 +1,1 @@
+  -# Setup
+  +# Installation
+? Allow edit README.md ? [y]es / [n]o / [a]lways for edit / [f] always for this file / [s]ave as a rule:
+```
+
+## demo.hint
+
+Apasă y pentru a aplica modificarea sau n pentru a o refuza. Schimbă modul pentru a vedea când îți cere CLI-ul aprobarea.
+
+## demo.keys
+
+Taste pentru aprobarea modificării
+
+## demo.replay
+
+Reia modificarea
+
+## demo.mode
+
+| Mod curent | Textul butonului |
+| --- | --- |
+| ask | Treci de la ask la auto-edit |
+| auto-edit | Treci de la auto-edit la yolo |
+| yolo | Treci de la yolo la plan |
+| plan | Treci de la plan la ask |
+
+## work.files
+
+Atașează fișiere PDF sau Office (DOCX, ODT, XLSX, ODS sau RTF) cu `@path`. CLI-ul extrage textul și poate citi mai multe fișiere împreună. Poate modifica un fișier în mai multe locuri cu un singur apel. Salvează documentele în formatele Markdown și Word, iar la cerere și în PDF. Salvează prezentările în format PowerPoint și imaginile generate în `./lumo-images/`.
+
+Lumo caută pe web prin Proton. Cererile locale `fetch_url` pot accesa localhost și necesită aprobare pentru adresele private.
+
+## work.schedules
+
+Pe Linux sau macOS, rulează comanda din directorul proiectului pentru a cere actualizarea fișierului TODO.md la ora 9 în fiecare zi de luni până vineri.
+
+```sh
+lumo-cli schedule add "0 9 * * 1-5" -p "Read the open TODOs and update TODO.md" --name todo
+```
+
+Execuțiile folosesc planul tău Lumo. Le pornește crontab sau, ca soluție de rezervă pe Linux, un temporizator systemd de utilizator. Modul implicit `auto-edit` permite modificări în proiect. Folosește `--mode plan` pentru acces doar în citire. Execuțiile nesupravegheate refuză comenzile shell, operațiile de rețea ale instrumentelor și orice acțiune care necesită aprobare.
+
+## permissions.title
+
+Alege ce poate modifica Lumo
+
+## permissions.modes
+
+Apasă Shift+Tab sau folosește `/mode` pentru a schimba modul în timpul sesiunii.
+
+| Mod | Instrumente locale |
+| --- | --- |
+| `ask` (implicit) | Citește fișiere. Cere aprobare înainte de modificări și comenzi shell. |
+| `auto-edit` | Face modificările obișnuite. Cere aprobare înainte de comenzile shell. |
+| `yolo` | Rulează instrumentele obișnuite fără să ceară aprobare. |
+| `plan` | Citește și caută. |
+
+## permissions.try
+
+Alege un mod pentru a încerca din nou aceleași șase apeluri de instrumente.
+
+## permissions.web
+
+Adaugă conținut web în această sesiune.
+
+## permissions.guards
+
+Chiar și în modul `yolo`, acțiunile semnalate necesită aprobare. Printre ele se numără încărcările de date, `git push`, comenzile cu drepturi de administrator, accesarea datelor de autentificare sau a fișierelor `.env` și modificările din afara proiectului. Când nu poate cere aprobare, CLI-ul refuză aceste acțiuni. Verificările nu izolează shell-ul.
+
+După ce în sesiune intră conținut extern care nu este de încredere, modurile `auto-edit` și `yolo` cer aprobare înainte de alte modificări sau comenzi. CLI-ul elimină caracterele de control invizibile din fișierele externe și din rezultatele MCP.
+
+## permissions.rules
+
+Când ți se cere o aprobare obișnuită, tasta `s` salvează în `.lumo/settings.local.json` o regulă care permite acțiunea și în sesiunile viitoare. În regulile de permisiuni Claude Code, `deny` are prioritate față de `ask`, iar `ask` față de `allow`. O regulă care permite o acțiune nu poate elimina cerința de aprobare dacă acțiunea a fost semnalată.
+
+## permissions.trust
+
+Rulează `lumo-cli trust` în directorul proiectului pentru a-i activa hook-urile și regulile care permit acțiuni. Regulile care cer aprobare sau interzic acțiuni se aplică și înainte de acest pas.
+
+## data.title
+
+Ce ajunge la Lumo și ce rămâne pe disc
+
+## data.machine
+
+Pe acest calculator
+
+## data.lumo
+
+Date trimise către Lumo
+
+## data.network
+
+Într-o sesiune Lumo, instrumentele pentru fișiere și shell rulează local și trimit rezultatele către Lumo. Pentru fiecare cerere din conversație, CLI-ul criptează conținutul mesajelor cu o nouă cheie AES-GCM, apoi criptează cheia pentru Lumo.
+
+Definițiile instrumentelor, inclusiv cele MCP, se transmit în afara conținutului criptat. Nu include secrete în ele. Hook-urile și serverele MCP pot contacta alte servicii. [Note despre protocol (în italiană)](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md)
+
+## data.providers
+
+Cu `--provider`, serviciul compatibil cu OpenAI pe care îl alegi primește mesajele și rezultatele instrumentelor în format JSON, fără criptarea mesajelor oferită de Lumo. De exemplu, poți afișa modelele Ollama și începe o sesiune.
+
+```sh
+lumo-cli models --provider ollama
+lumo-cli --provider ollama -m qwen3:8b
+```
+
+Configurează serviciile personalizate în `~/.config/lumo-cli/providers.json`. Instrumentele locale necesită un model care poate apela instrumente. Cu alt furnizor nu ai acces la cotele Lumo, la căutarea pe web, la generarea de imagini sau la sarcinile pe care le poți relua.
+
+## data.history
+
+Implicit, CLI-ul salvează conversațiile în format JSON necriptat în `~/.config/lumo-cli/sessions/`. Nu le sincronizează cu aplicația web. Pornește cu `--no-save` dacă nu vrei să salvezi conversația. Dă un nume sesiunii cu `-n` sau `/rename`. Reia ultima sesiune a proiectului din acest director cu `-c` sau folosește `-r <session-id>`.
+
+```sh
+lumo-cli sessions search "installation"
+lumo-cli export
+lumo-cli export --json
+```
+
+Formatul implicit de export este Markdown. Lumo poate căuta în sesiunile anterioare asociate acestui director și le poate citi. Instrumentul `remember` scrie notele proiectului în `./LUMO.md`, cu permisiunile obișnuite de editare.
+
+## integrations.title
+
+Integrare cu Claude Code, Proton Mail și editoare
+
+## integrations.claude
+
+lumo-cli citește formatele Claude Code pentru hook-uri, servere MCP, subagenți, comenzi cu bară oblică, permisiuni și pluginuri. Încarcă și Agent Skills. Folosește `--claude-plugins` pentru pluginurile activate în Claude Code.
+
+Cele 15 pluginuri Proton incluse conțin 68 de abilități din aplicațiile Lumo. Inițial, toate pluginurile sunt dezactivate. Vezi lista cu `lumo-cli proton-plugins` sau activează unul cu `lumo-cli proton-plugins enable engineering`.
+
+Folosește `lumo-cli mcp list` pentru a verifica serverele și `lumo-cli mcp login <name>` pentru autentificare OAuth în browser. Când serverele pun la dispoziție multe instrumente, Lumo le poate găsi și activa la cerere.
+
+## integrations.mail
+
+Rulează `lumo-cli mcp add proton-mail`. Când ți se cere, introdu numele de utilizator și parola din Proton Mail Bridge. Bridge decriptează e-mailurile pe acest calculator. Lumo poate afișa lista mesajelor, poate căuta în ele și le poate citi. CLI-ul tratează e-mailurile drept conținut extern. Trimiterea necesită întotdeauna aprobare, chiar și în `yolo`.
+
+## integrations.zed
+
+Zed și alte editoare compatibile cu Agent Client Protocol (ACP) rulează `lumo-cli --acp` prin intrarea și ieșirea standard. Autentifică-te o dată în terminal, apoi adaugă intrarea pentru Lumo în fișierul `settings.json` al editorului Zed.
+
+```json
+{
+  "agent_servers": {
+    "Lumo": { "command": "lumo-cli", "args": ["--acp"] }
+  }
+}
+```
+
+## integrations.hosts
+
+Programele care folosesc formatul JSON al Claude Code, cu câte un obiect pe linie, pot porni CLI-ul cu aceste opțiuni.
+
+```sh
+lumo-cli --input-format stream-json --output-format stream-json
+```
+
+[Exemplu de configurare pentru Reasonance](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/integrations/reasonance/lumo.json)
+
+## quota.title
+
+Modele, cote și credite API
+
+## quota.models
+
+Modelul implicit este `lumo-max`. Dacă folosești un plan, linia de stare afișează separat soldurile Max și Lite. Modelele `lumo-lite`, `apertus-15`, `lumo-preview` și opțiunea `auto` consumă din cota Lite. Disponibilitatea modelului Preview poate varia. Lumo folosește modelul Lite la pașii în care analizează imagini noi. Generarea de imagini are o cotă separată.
+
+## quota.apikey
+
+Când te autentifici prin planul Lumo, `lumo-cli keys` afișează cheile și datele de expirare. Comanda `lumo-cli keys create "laptop"` afișează noua cheie o singură dată, iar `lumo-cli keys delete laptop` o șterge. Pentru a trece de la planul folosit implicit la credite API, salvează o cheie cu `lumo-cli login --with-api-key` și selecteaz-o cu `lumo-cli --auth api-key`.
+
+## quota.rounds
+
+Pe un plan Lumo, fiecare rundă consumă un mesaj, inclusiv fiecare pas al unui subagent. Generarea automată a unui titlu costă un mesaj Lite. Folosește `--no-title` pentru a omite titlurile automate. Introdu `/limits` pentru a vedea soldul planului.
+
+Linia de stare arată cât din context este ocupat. La pragul implicit de 85%, CLI-ul elimină rezultatele vechi ale instrumentelor fără să consume mesaje. Dacă este necesar, rezumă schimburile anterioare, folosind un mesaj din plan. În timpul sesiunii, `read_output` recuperează părțile omise din rezultatele lungi.
+
+## quota.try
+
+Reia cererea
+
+## quota.limits
+
+Proiectul avertizează că o utilizare mult peste nivelul obișnuit poate fi considerată excesivă. Modificările serviciului pot întrerupe funcționarea CLI-ului. [Planul de dezvoltare al proiectului](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md)
+
+Dacă folosești un plan, poți evalua ultimul răspuns cu `/feedback up` sau `/feedback down`. Proton primește cererea și răspunsul numai cu acordul tău. Folosește `/sign on` pentru a adăuga Lumo drept coautor la comenzile `git commit` simple.
+
+## benchmark.title
+
+Evaluarea modelelor
+
+## benchmark.caption
+
+Testul compară scorurile, numărul de mesaje și timpii medii pentru șase configurații și cinci sarcini.
+
+## benchmark.results
+
+Pe 12 decembrie 2026, proiectul a evaluat automat cinci sarcini, pe o scară de la 0 la 1. Fiecare configurație a rulat sarcina de programare o dată, cu o limită de 20 de mesaje, și celelalte sarcini de câte două ori. Numărul mic de teste limitează comparațiile.
+
+| Configurație | Cercetare | Editare | Redactare | Programare | Judecată | Scor mediu | Total mesaje | Timp mediu |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Max | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 34 | 52 s |
+| Max cu raționament | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 35 | 84 s |
+| Lite | 1.00 | 1.00 | 1.00 | 1.00 | 0.80 | 0.96 | 40 | 27 s |
+| Lite cu raționament | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 33 | 35 s |
+| Preview | 1.00 | 0.90 | 1.00 | 1.00 | 1.00 | 0.98 | 31 | 22 s |
+| Apertus | 0.44 | 0.00 | 0.75 | 0.00 | 0.00 | 0.24 | 20 | 27 s |
+
+[Sarcini, rezultate și limitele evaluării (în italiană)](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md)
+
+## faq.title
+
+Întrebări frecvente
+
+## faq.cost.question
+
+lumo-cli costă bani sau necesită credite API?
+
+## faq.cost.answer
+
+CLI-ul este gratuit și are codul sursă deschis. Implicit, folosește aceeași cotă din plan ca aplicația web Lumo. Dacă folosești o cheie API Lumo, consumi credite API.
+
+## faq.password.question
+
+Cine gestionează parola mea Proton?
+
+## faq.password.answer
+
+Te autentifici la Proton în browser. Proton gestionează parola, autentificarea cu doi factori și cheile de acces. CLI-ul primește tokenurile de sesiune.
+
+## faq.tokens.question
+
+Unde păstrează CLI-ul tokenurile mele de autentificare?
+
+## faq.tokens.answer
+
+CLI-ul folosește macOS Keychain sau Linux Secret Service când sunt disponibile. Pe Windows sau în lipsa unui manager de chei, salvează tokenurile în ~/.config/lumo-cli/session.json. Cheile API Lumo salvate folosesc același sistem de stocare, iar pentru stocarea în fișier se folosește api-key.json. Rulează lumo-cli status pentru a verifica unde sunt păstrate.
+
+## footer.install
+
+[Instalează lumo-cli pentru sistemul tău.](#installtitle)
+
+## footer.project
+
+Rulează `lumo-cli --version` pentru a vedea versiunea instalată sau `lumo-cli update --check` pentru a căuta versiuni mai noi. Comanda `lumo-cli update` înlocuiește executabilul independent sau afișează comanda npm. Comenzile, mesajele și ajutorul din CLI sunt în limba engleză.
+
+[Cod sursă](https://github.com/brianidavide/lumo-cli) · [Ghidul comenzilor pentru v0.12.0](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md) · [Versiuni publicate](https://github.com/brianidavide/lumo-cli/releases) · [Raportează o problemă](https://github.com/brianidavide/lumo-cli/issues) · [Ghid pentru contribuții](https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md) · [Licența GPL-3.0-only](https://github.com/brianidavide/lumo-cli/blob/main/LICENSE)
+
+## nav.all
+
+[Instalează lumo-cli](#installtitle) · [Prima sesiune](#starttitle) · [Exemplu de modificare](#exampletitle) · [Permisiuni](#permissionstitle) · [Date și stocare](#datatitle) · [Integrări](#integrationstitle) · [Modele și cote](#quotatitle) · [Evaluare](#benchmarktitle) · [Întrebări frecvente](#faqtitle)
+
+## data.replay
+
+Reia criptarea
+
+## notfound.title
+
+Pagina nu a fost găsită
+
+## notfound.text
+
+Această adresă nu există pe site-ul lumo-cli. Revino la pagina de start sau alege o limbă.
+
+## notfound.home
+
+Pagina de start

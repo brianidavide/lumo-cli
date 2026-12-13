@@ -1,0 +1,60 @@
+{
+  "title": "lumo-cli | Epävirallinen pääteagentti Proton Lumolle",
+  "description": "Muokkaa tiedostoja ja aja komentoja päätteessä Proton Lumolla. Epävirallinen CLI käyttää oletuksena Lumo-tilausta. API-avaimella kuluu API-krediittejä.",
+  "og_title": "lumo-cli | Epävirallinen pääteagentti Proton Lumolle",
+  "og_description": "Lue ja muokkaa paikallisia tiedostoja Proton Lumolla (Linux, macOS, Windows). Itsenäinen CLI käyttää oletuksena Lumo-tilausta, API-avaimella krediittejä.",
+  "og_image_alt": "lumo-cli. Epävirallinen pääteagentti Proton Lumolle.",
+  "twitter_title": "lumo-cli | Epävirallinen pääteagentti Proton Lumolle",
+  "twitter_description": "Lue ja muokkaa paikallisia tiedostoja Proton Lumolla (Linux, macOS, Windows). Itsenäinen CLI käyttää oletuksena Lumo-tilausta, API-avaimella krediittejä.",
+  "SoftwareApplication": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "lumo-cli",
+    "softwareVersion": "0.12.0",
+    "description": "Epävirallinen Proton Lumo -pääteagentti kehittäjille. Lue ja muokkaa tiedostoja, hae koodista ja aja shell-komentoja Lumo-tilauksella tai API-avaimella.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "https://github.com/brianidavide/lumo-cli/blob/main/LICENSE",
+    "offers": {
+      "@type": "Offer",
+      "name": "lumo-cli-ohjelman lataus",
+      "price": "0",
+      "priceCurrency": "USD",
+      "url": "https://github.com/brianidavide/lumo-cli/releases"
+    }
+  },
+  "faq": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Maksaako lumo-cli tai tarvitaanko siihen API-krediittejä?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Komentorivityökalu on ilmainen ja sen lähdekoodi on avoin. Se käyttää oletusarvoisesti samaa tilauskiintiötä kuin Lumon verkkosovellus. Lumon API-avaimen käyttö kuluttaa API-krediittejä."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Kuka käsittelee Proton-salasanani?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Kirjaudut Proton-tilillesi selaimessa. Proton käsittelee salasanasi, kaksivaiheisen tunnistautumisen ja pääsyavaimet. Komentorivityökalu saa istuntotunnisteet."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Missä komentorivityökalu säilyttää kirjautumistunnisteeni?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Komentorivityökalu käyttää macOS Keychain- tai Linux Secret Service -säilöä, jos sellainen on saatavilla. Windowsissa tai ilman avainnippua se tallentaa tunnisteet tiedostoon ~/.config/lumo-cli/session.json. Lumon API-avain tallentuu samaan säilöön. Tiedostoon tallennettaessa sen nimi on api-key.json. Tarkista käytössä oleva säilö komennolla lumo-cli status."
+        }
+      }
+    ]
+  }
+}

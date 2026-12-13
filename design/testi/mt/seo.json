@@ -1,0 +1,60 @@
+{
+  "title": "lumo-cli | Proton Lumo fit-terminal b’aġent mhux uffiċjali",
+  "description": "Editja fajls u ħaddem kmandi fit-terminal bi Proton Lumo. Is-CLI mhux uffiċjali tuża l-pjan Lumo b’mod prestabbilit jew ċavetta API bi ħlas fi krediti.",
+  "og_title": "lumo-cli | Proton Lumo fit-terminal b’aġent mhux uffiċjali",
+  "og_description": "Aqra u editja fajls lokali bi Proton Lumo fuq Linux, macOS jew Windows. Is-CLI indipendenti tuża l-pjan Lumo b’mod prestabbilit jew ċavetta API bi krediti.",
+  "og_image_alt": "lumo-cli. Aġent tat-terminal mhux uffiċjali għal Proton Lumo.",
+  "twitter_title": "lumo-cli | Proton Lumo fit-terminal b’aġent mhux uffiċjali",
+  "twitter_description": "Aqra u editja fajls lokali bi Proton Lumo fuq Linux, macOS jew Windows. Is-CLI indipendenti tuża l-pjan Lumo b’mod prestabbilit jew ċavetta API bi krediti.",
+  "SoftwareApplication": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "lumo-cli",
+    "softwareVersion": "0.12.0",
+    "description": "Aġent tat-terminal mhux uffiċjali għal żviluppaturi bi Proton Lumo. Aqra u editja fajls, fittex fil-kodiċi u ħaddem kmandi shell bi pjan jew ċavetta API.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "https://github.com/brianidavide/lumo-cli/blob/main/LICENSE",
+    "offers": {
+      "@type": "Offer",
+      "name": "Tniżżil tal-programm lumo-cli",
+      "price": "0",
+      "priceCurrency": "USD",
+      "url": "https://github.com/brianidavide/lumo-cli/releases"
+    }
+  },
+  "faq": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "lumo-cli għandu xi spiża jew jeħtieġ krediti tal-API?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Is-CLI hija bla ħlas u l-kodiċi sors tagħha huwa miftuħ. B’mod prestabbilit, taqsam il-kwota tal-pjan mal-applikazzjoni tal-web ta’ Lumo. L-użu ta’ ċavetta tal-API ta’ Lumo jikkonsma krediti tal-API."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Min jieħu ħsieb il-password tiegħi ta’ Proton?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tidħol fil-kont ta’ Proton permezz ta’ brawżer. Proton jieħu ħsieb il-password, l-awtentikazzjoni b’żewġ fatturi u l-passkeys tiegħek. Is-CLI tirċievi t-tokens tas-sessjoni."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Fejn jinħażnu t-tokens tad-dħul tiegħi meta nuża s-CLI?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Is-CLI tuża macOS Keychain jew Linux Secret Service meta jkunu disponibbli. Fuq Windows jew meta ma jkunx hemm keychain, taħżen it-tokens f’~/.config/lumo-cli/session.json. Ċavetta tal-API ta’ Lumo tinħażen bl-istess mod. Għall-ħżin f’fajl jintuża api-key.json. Ħaddem lumo-cli status biex tara fejn jinħażnu l-kredenzjali."
+        }
+      }
+    ]
+  }
+}
