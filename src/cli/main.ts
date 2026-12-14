@@ -903,6 +903,9 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
     if (frame.enabled) {
         renderer.spinner = spinner;
         renderer.statusLine = true;
+        // Keep the status line (model · mode · context · quota) pinned under the working indicator
+        // through the whole turn, not only while the prompt is on screen.
+        spinner.status = status;
     }
     const promptText = () => (frame.enabled ? `${violet('›')} ` : `${dim(agent.mode)} ${cyan('›')} `);
 

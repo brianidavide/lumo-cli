@@ -227,8 +227,11 @@ export class PromptFrame {
 const FRAMES = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
 
 /**
- * "Working" indicator on its own line while Lumo is busy and nothing is being printed: a spinner,
- * what is running and for how long. Any output clears it first (wrap the writes with `clear`).
+ * "Working" indicator while Lumo is busy and nothing is being printed: a spinner, what is running
+ * and for how long. When a `status` provider is given, the persistent status line (model · mode ·
+ * context · quota — the same one shown under the prompt) is pinned on the row below it, so it stays
+ * visible through a whole turn, not only while the prompt is on screen. Any output clears the block
+ * first (wrap the writes with `clear`); the footer is redrawn on the next idle tick.
  */
 export class Spinner {
     private timer: NodeJS.Timeout | undefined;
@@ -238,10 +241,18 @@ export class Spinner {
     private label = 'thinking';
     private since = 0;
 
-    constructor(private readonly out: NodeJS.WriteStream = process.stdout) {}
+    constructor(
+        private readonly out: NodeJS.WriteStream = process.stdout,
+        /** When set, a status line is pinned on the row below the working indicator. */
+        public status?: () => StatusState
+    ) {}
 
     get enabled(): boolean {
         return Boolean(this.out.isTTY) && process.env.TERM !== 'dumb' && !process.env.LUMO_CLI_PLAIN;
+    }
+
+    private get cols(): number {
+        return (this.out.columns || 80) - 1;
     }
 
     start(label = 'thinking'): void {
@@ -265,15 +276,25 @@ export class Spinner {
         this.frame = (this.frame + 1) % FRAMES.length;
         const secs = (n: number) => `${Math.floor((Date.now() - n) / 1000)}s`;
         const step = this.label !== 'thinking' && Date.now() - this.since > 2000 ? ` ${secs(this.since)}` : '';
-        const line = `${violet(FRAMES[this.frame]!)} ${dim(`${this.label}${step} · ${secs(this.started)} · Ctrl+C to stop`)}`;
-        this.out.write(`\r${ESC}2K${fit(line, (this.out.columns || 80) - 1)}`);
+        const working = `${violet(FRAMES[this.frame]!)} ${dim(`${this.label}${step} · ${secs(this.started)} · Ctrl+C to stop`)}`;
+        const cols = this.cols;
+        // The working line is the anchor (the current empty output row). With a status provider, pin
+        // the status line on the row just below it, then return the cursor to the anchor's start so the
+        // next tick or `clear` begins from a known place. Only the first draw adds a row at the very
+        // bottom of the screen (a one-time scroll to make room), exactly as the prompt frame does.
+        if (this.status) {
+            const line = statusLine(this.status(), this.out.columns || 80);
+            this.out.write(`\r${ESC}2K${fit(working, cols)}\r\n${ESC}2K${line}${ESC}1A\r`);
+        } else {
+            this.out.write(`\r${ESC}2K${fit(working, cols)}`);
+        }
         this.shown = true;
     }
 
-    /** Remove the spinner line before other output. */
+    /** Remove the spinner block before other output, leaving the cursor at the anchor's start. */
     clear(): void {
         if (!this.shown) return;
-        this.out.write(`\r${ESC}2K`);
+        this.out.write(this.status ? `\r${ESC}2K\n${ESC}2K${ESC}1A\r` : `\r${ESC}2K`);
         this.shown = false;
     }
 
