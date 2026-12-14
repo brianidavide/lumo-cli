@@ -1,11 +1,11 @@
 import { execFileSync } from 'node:child_process';
-import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { addMarketplace, addPlugin, gitUrl, installedPlugins, listMarketplaces, readState, removeMarketplace, removePlugin, setPluginEnabled, updatePlugins } from '../src/agent/plugin-store.js';
+import { addMarketplace, addPlugin, autoUpdatePlugins, gitUrl, installedPlugins, listMarketplaces, readState, removeMarketplace, removePlugin, setPluginEnabled, updatePlugins } from '../src/agent/plugin-store.js';
 import { discoverPlugins, olderVersion, pluginAgentModels, pluginAgentsDir, pluginSkillsDir, readPlugin } from '../src/agent/plugins.js';
 import { loadAgents, routeModel } from '../src/agent/subagents.js';
 import { tempConfigHome } from './helpers/mock-lumo.js';
@@ -175,5 +175,26 @@ describe('examples/plugin-esempio', () => {
         } finally {
             await hub.close();
         }
+    });
+});
+
+describe('automatic update', () => {
+    it('updates the clones once a day, says which plugins changed, and never stops on a repository it cannot reach', async () => {
+        const r = await repo('auto', { '.claude-plugin/plugin.json': JSON.stringify({ name: 'auto', version: '1.0.0' }) });
+        const { entry } = await addPlugin(`file://${r}`, base);
+        const day0 = Date.now();
+        // Nothing new upstream: checked, nothing changed.
+        expect(await autoUpdatePlugins(day0)).toEqual({ updated: [], failed: [] });
+        await files(r, { '.claude-plugin/plugin.json': JSON.stringify({ name: 'auto', version: '2.0.0' }) });
+        git(r, 'commit', '-qam', 'two');
+        // Within the day: no check at all.
+        expect(await autoUpdatePlugins(day0 + 3600_000)).toBeUndefined();
+        // The day after: updated.
+        expect(await autoUpdatePlugins(day0 + 25 * 3600_000)).toEqual({ updated: ['auto'], failed: [] });
+        expect((await readPlugin(entry.dir, 't'))!.version).toBe('2.0.0');
+        // The source is gone: reported, not fatal, and the installed copy stays.
+        await rm(r, { recursive: true, force: true });
+        expect(await autoUpdatePlugins(day0 + 50 * 3600_000)).toEqual({ updated: [], failed: ['auto'] });
+        expect((await readPlugin(entry.dir, 't'))!.version).toBe('2.0.0');
     });
 });

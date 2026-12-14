@@ -109,10 +109,16 @@ async function clone(url: string, ref: string | undefined, kind: 'repos' | 'mark
     return dest;
 }
 
-async function pull(g: GitSource): Promise<void> {
+/** Fetch and move to the source's latest commit; true when it changed. */
+async function pull(g: GitSource, opts: { timeout?: number; quiet?: boolean } = {}): Promise<boolean> {
+    // Unattended (automatic update): git must never stop to ask for a password or a host key.
+    const env = opts.quiet ? { ...process.env, GIT_TERMINAL_PROMPT: '0', GIT_SSH_COMMAND: process.env.GIT_SSH_COMMAND ?? 'ssh -o BatchMode=yes' } : process.env;
     try {
-        await run('git', ['-C', g.repo, 'fetch', '--quiet', '--depth', '1', 'origin', g.ref ?? 'HEAD'], { timeout: 300_000 });
-        await run('git', ['-C', g.repo, 'reset', '--quiet', '--hard', 'FETCH_HEAD']);
+        const head = async () => (await run('git', ['-C', g.repo, 'rev-parse', 'HEAD'], { env })).stdout.trim();
+        const before = await head();
+        await run('git', ['-C', g.repo, 'fetch', '--quiet', '--depth', '1', 'origin', g.ref ?? 'HEAD'], { timeout: opts.timeout ?? 300_000, env });
+        await run('git', ['-C', g.repo, 'reset', '--quiet', '--hard', 'FETCH_HEAD'], { env });
+        return (await head()) !== before;
     } catch (e) {
         throw new Error(`git update of ${g.url} failed: ${((e as { stderr?: string }).stderr ?? (e as Error).message).trim()}`);
     }
@@ -291,6 +297,48 @@ export async function listMarketplaces(): Promise<{ name: string; source: string
         });
     }
     return out;
+}
+
+const DAY = 24 * 3600_000;
+const stampFile = () => join(configDir(), 'plugins-update.json');
+
+/**
+ * The automatic update: at most once a day (at the start of an interactive session, before the
+ * plugins are loaded, so a session never mixes old and new files), every git clone of an installed
+ * plugin or marketplace moves to its latest commit. No prompt for credentials, a short timeout per
+ * repository; what fails is tried again the next day. Returns the plugins that changed and the errors.
+ */
+export async function autoUpdatePlugins(now = Date.now()): Promise<{ updated: string[]; failed: string[] } | undefined> {
+    const stamp = await readJson<{ checkedAt?: number }>(stampFile());
+    if (stamp?.checkedAt && now - stamp.checkedAt < DAY) return undefined;
+    const state = await readState();
+    // Each clone once, with the plugins that live in it.
+    const clones = new Map<string, { git: GitSource; plugins: string[] }>();
+    const add = (g: GitSource, plugin?: string) => {
+        const c = clones.get(g.repo) ?? { git: g, plugins: [] };
+        if (plugin) c.plugins.push(plugin);
+        clones.set(g.repo, c);
+    };
+    for (const m of Object.values(state.marketplaces)) if (m.git) add(m.git);
+    for (const [name, e] of Object.entries(state.plugins)) {
+        if (!e.enabled) continue;
+        if (e.git) add(e.git, name);
+        else if (e.marketplace && state.marketplaces[e.marketplace]?.git) add(state.marketplaces[e.marketplace]!.git!, name);
+    }
+    const updated: string[] = [];
+    const failed: string[] = [];
+    await Promise.all(
+        [...clones.values()].map(async (c) => {
+            try {
+                if (await pull(c.git, { timeout: 15_000, quiet: true })) updated.push(...c.plugins);
+            } catch {
+                failed.push(c.plugins.length ? c.plugins.join(', ') : c.git.url);
+            }
+        })
+    );
+    await mkdir(configDir(), { recursive: true, mode: 0o700 });
+    await writeFile(stampFile(), `${JSON.stringify({ checkedAt: now })}\n`);
+    return { updated: [...new Set(updated)].sort(), failed };
 }
 
 /** The enabled installed plugins, as loaded at the start of a session. */
