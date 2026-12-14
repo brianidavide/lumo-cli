@@ -1,0 +1,6 @@
+{
+  "name": "esempio",
+  "version": "1.0.0",
+  "description": "Example plugin for lumo-cli and Claude Code: a skill, a sub-agent, a command, a hook and an MCP server.",
+  "license": "GPL-3.0-or-later"
+}

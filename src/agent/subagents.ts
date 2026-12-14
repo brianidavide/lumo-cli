@@ -100,6 +100,9 @@ export async function loadAgents(dirs: string[], prefix = ''): Promise<AgentDefi
 
 /** Model and reasoning for a sub-agent: explicit Lumo model, then the table, then the parent's. */
 export function routeModel(def: AgentDefinition | undefined, table: AgentModelTable, parent: { model: ModelChoice; reasoning: boolean }) {
+    // A row for this agent by name (a plugin's .lumo-plugin agentModels, or the user's) comes first.
+    const own = def ? table[def.name] : undefined;
+    if (own) return { model: own.model ?? parent.model, reasoning: own.reasoning ?? parent.reasoning, via: `agentModels["${def!.name}"]` };
     const wanted = def?.model?.toLowerCase();
     if (wanted && (MODELS as readonly string[]).includes(wanted)) return { model: wanted as ModelChoice, reasoning: parent.reasoning, via: 'agent file' };
     const row = wanted && wanted !== 'inherit' ? table[wanted] : undefined;

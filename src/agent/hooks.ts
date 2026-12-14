@@ -187,7 +187,7 @@ interface CommandResult {
 }
 
 function runCommand(h: HookCommand, stdin: string, cwd: string, pluginRoot?: string): Promise<CommandResult> {
-    const command = pluginRoot ? h.command.replaceAll('${CLAUDE_PLUGIN_ROOT}', pluginRoot) : h.command;
+    const command = pluginRoot ? h.command.replaceAll('${CLAUDE_PLUGIN_ROOT}', pluginRoot).replaceAll('${LUMO_PLUGIN_ROOT}', pluginRoot) : h.command;
     return new Promise((resolve) => {
         const shell = process.platform === 'win32' ? 'powershell.exe' : 'bash';
         const args = process.platform === 'win32' ? ['-NoProfile', '-Command', command] : ['-c', command];
@@ -197,7 +197,7 @@ function runCommand(h: HookCommand, stdin: string, cwd: string, pluginRoot?: str
                 ...process.env,
                 CLAUDE_PROJECT_DIR: cwd,
                 LUMO_CLI: '1',
-                ...(pluginRoot ? { CLAUDE_PLUGIN_ROOT: pluginRoot } : {}),
+                ...(pluginRoot ? { CLAUDE_PLUGIN_ROOT: pluginRoot, LUMO_PLUGIN_ROOT: pluginRoot } : {}),
             },
             stdio: ['pipe', 'pipe', 'pipe'],
         });
