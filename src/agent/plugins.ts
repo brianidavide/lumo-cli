@@ -88,6 +88,32 @@ export async function discoverPlugins(dirs: string[], cwd: string, includeClaude
     return found.filter((p) => (seen.has(p.name) ? false : (seen.add(p.name), true)));
 }
 
+/**
+ * For the system prompt: Claude Code plugins installed on this machine but not loaded in this session
+ * (without --claude-plugins), so Lumo can say how to switch them on instead of only "I can't". '' when none.
+ */
+export async function dormantPluginsNote(loaded: Plugin[], includeClaude: boolean): Promise<string> {
+    if (includeClaude) return '';
+    const names = new Set(loaded.map((p) => p.name));
+    const off = (await claudeCodePlugins().catch(() => [])).filter((p) => !names.has(p.name));
+    if (!off.length) return '';
+    const described = await Promise.all(
+        off.map(async (p) => {
+            const data = await readJson<{ mcpServers?: Record<string, unknown> }>(join(p.root, '.mcp.json'));
+            const servers = Object.keys(data?.mcpServers ?? data ?? {});
+            const bits = [p.description?.slice(0, 160), servers.length ? `MCP servers: ${servers.join(', ')}` : undefined].filter(Boolean);
+            return bits.length ? `${p.name} (${bits.join('; ')})` : p.name;
+        })
+    );
+    const list = described.join('; ');
+    return (
+        `Installed in Claude Code on this machine but NOT loaded in this session: ${list}. ` +
+        'Their skills, sub-agents and MCP servers (a browser, for example) become available when lumo-cli is restarted with ' +
+        '`--claude-plugins`, or always with "claudePlugins": true in ~/.config/lumo-cli/settings.json. ' +
+        'If the user asks for one of them, tell them exactly this.'
+    );
+}
+
 export const pluginSkillsDir = (p: Plugin) => join(p.root, 'skills');
 export const pluginAgentsDir = (p: Plugin) => join(p.root, 'agents');
 

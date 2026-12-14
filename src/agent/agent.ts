@@ -129,6 +129,8 @@ export interface AgentOptions {
     clientType: ClientType;
     /** Extra instructions from the host (`--append-system-prompt`). */
     appendSystemPrompt?: string;
+    /** What lumo-cli knows about its own setup that Lumo should be able to tell (plugins installed but off). */
+    setupNote?: string;
     /** Ask for the shortest useful answers (`/terse`). */
     terse?: boolean;
     /** Who answers: Lumo (default, runCompletion) or another OpenAI-compatible service (--provider). */
@@ -352,6 +354,7 @@ export class Agent {
         if (this.sessionContext) parts.push(this.sessionContext);
         const catalogue = skillCatalogue(this.opts.skills ?? []);
         if (catalogue) parts.push(catalogue);
+        if (this.opts.setupNote) parts.push(this.opts.setupNote);
         const memory = memoryPrompt(this.opts.cwd);
         if (memory) parts.push(memory);
         if (this.opts.appendSystemPrompt) parts.push(this.opts.appendSystemPrompt);
