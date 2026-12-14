@@ -163,6 +163,9 @@ export async function addPlugin(source: string, cwd: string): Promise<{ name: st
         entry = { source, dir: loc.dir, ...(loc.git ? { git: loc.git } : {}), marketplace: at[2]!, enabled: true };
     } else if (await isDir(local)) {
         entry = { source: local, dir: local, enabled: true };
+    } else if (at && !gitUrl(source)) {
+        const known = Object.keys(state.marketplaces);
+        throw new Error(`no marketplace "${at[2]}" (${known.length ? `added: ${known.join(', ')}` : 'add it with lumo-cli plugin marketplace add <owner/repo | folder>'})`);
     } else if (gitUrl(splitRef(source)[0])) {
         const [s, ref] = splitRef(source);
         const url = gitUrl(s)!;
@@ -229,7 +232,10 @@ export async function updatePlugins(names: string[]): Promise<string[]> {
     for (const n of picked) {
         const e = state.plugins[n];
         if (!e) throw new Error(`no installed plugin "${n}" (lumo-cli plugin list)`);
-        if (e.marketplace && state.marketplaces[e.marketplace]?.git) markets.add(e.marketplace);
+        if (e.marketplace && state.marketplaces[e.marketplace]?.git) {
+            markets.add(e.marketplace);
+            if (!e.git) done.push(n); // it lives in the marketplace's clone
+        }
         if (e.git) {
             await pull(e.git);
             done.push(n);
