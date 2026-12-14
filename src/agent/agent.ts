@@ -720,14 +720,16 @@ export class Agent {
         if (mode === 'plan' && !tool.readOnly) {
             return { action: 'deny', why: 'Plan mode: this action is not allowed. Propose it in your plan instead.' };
         }
+        // yolo is the user's explicit choice to act without being asked: the built-in checks and the
+        // outside-content check give way; only the user's own deny/ask rules (and hooks) still apply.
+        if (mode === 'yolo') return rule?.action === 'ask' ? { action: 'ask' } : { action: 'allow' };
         const risky = riskyCall(name, input, this.opts.cwd);
         if (risky) return { action: 'ask', reason: risky };
         if (rule?.action === 'ask') return { action: 'ask' };
         if (tool.readOnly || rule?.action === 'allow') return { action: 'allow' };
-        if (this.tainted && (mode === 'yolo' || mode === 'auto-edit')) {
+        if (this.tainted && mode === 'auto-edit') {
             return { action: 'ask', reason: 'the conversation contains content from outside (web or files outside the project)' };
         }
-        if (mode === 'yolo') return { action: 'allow' };
         if (mode === 'auto-edit' && !tool.exec) return { action: 'allow' };
         return { action: 'ask' };
     }
@@ -784,6 +786,7 @@ export class Agent {
             if (o.permission === 'allow' && !risky) decision = { action: 'allow' };
         }
         const change = tool.plan ? await tool.plan(input, { cwd: this.opts.cwd }).catch(() => undefined) : undefined;
+        if (risky && decision.action === 'allow' && this.opts.mode === 'yolo') this.emitCurrent({ type: 'notice', message: `yolo: not asked (${risky})` });
         if (decision.action === 'ask') {
             if (!this.opts.approve) {
                 // No one to ask (scripts, hosts). In an autonomous mode chosen by the host, calls that
