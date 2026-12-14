@@ -92,6 +92,12 @@ describe('lumo-cli plugin', () => {
         expect(entry.marketplace).toBe('mk');
         expect((await listMarketplaces())[0]!.plugins).toEqual([{ name: 'uno', description: 'Primo.', installed: true }, { name: 'due', installed: false }]);
         await expect(addPlugin('tre@mk', base)).rejects.toThrow(/no plugin "tre"/);
+        // Updating it updates the marketplace's clone, where it lives.
+        await files(m, { 'uno/skills/nuova/SKILL.md': '---\nname: nuova\ndescription: n.\n---\nn\n' });
+        git(m, 'add', '-A');
+        git(m, 'commit', '-qm', 'nuova');
+        expect(await updatePlugins(['uno'])).toEqual(['uno']);
+        expect(await readFile(join(entry.dir, 'skills', 'nuova', 'SKILL.md'), 'utf8')).toContain('nuova');
         await removeMarketplace('mk');
         expect((await readState()).plugins).toEqual({});
 
@@ -105,6 +111,7 @@ describe('lumo-cli plugin', () => {
 
     it('refuses what is neither a folder, a repository nor name@marketplace', async () => {
         await expect(addPlugin('niente', base)).rejects.toThrow(/not a folder/);
+        await expect(addPlugin('kit@altrove', base)).rejects.toThrow(/no marketplace "altrove".*marketplace add/);
     });
 });
 
