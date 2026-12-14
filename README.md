@@ -84,7 +84,8 @@ Interactive commands:
 | `/rewind [n]` | undo the last n exchanges |
 | `/fork` | continue in a copy of this session; the original is kept |
 | `/sessions`, `/rename <title>` | saved sessions; name this one |
-| `/remember <note>`, `/memory` | notes Lumo reads every time: `./LUMO.md` (and `AGENTS.md`) for the project, `~/.config/lumo-cli/LUMO.md` for you |
+| `/remember <note>`, `/memory` | notes Lumo reads every time: `LUMO.md` (or `CLAUDE.md`) and `AGENTS.md` in every folder from the repository's root down, `~/.config/lumo-cli/LUMO.md` for you; and Lumo's own private memory of the project (below) |
+| `/init` | Lumo looks at the project and writes a first `LUMO.md` |
 | `/terse [on\|off]` | shortest answers |
 | `/sign [on\|off]` | Lumo's commits end with `Co-authored-by: Lumo <lumo@proton.me>`, as in Lumo Code (off by default; `"sign": true` or your own trailer text in settings.json, or `--sign`). Added only to a plain `git commit` command, shown in the command before it runs |
 | `/feedback up\|down [style\|wrong\|instructions\|unsafe] [comment]` | rate the last answer for Proton, as the thumbs in the app; your prompt and Lumo's answer go with it only if you say yes when asked. Plan sign-in only |
@@ -138,7 +139,7 @@ Lumo sees images from `/image`, from `@image.png`, from `read_file` on an image 
 
 Hooks use Claude Code's format, so existing hooks work unchanged: in `~/.config/lumo-cli/settings.json` or `./.lumo/settings.json` (a project's own hooks run once you trust the folder, see above), `{"hooks": {"<Event>": [{"matcher": "Edit|Write", "hooks": [{"type": "command", "command": "...", "timeout": 60}]}]}}`.
 
-Events: `SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PermissionRequest`, `PostToolUse`, `PreCompact`, `Stop`. The command gets the event as JSON on stdin and answers like in Claude Code: exit code 2 blocks, or JSON with `decision`, `hookSpecificOutput` (`additionalContext`, `permissionDecision`, `updatedInput`), `systemMessage`, `continue`. Tool names are Claude Code's (`Bash`, `Write`, `Edit`, `Read`, `Glob`, `Grep`, `LS`, MCP tools as `mcp__server__tool`). The environment has `CLAUDE_PROJECT_DIR`, `CLAUDE_PLUGIN_ROOT` for plugin hooks, and `LUMO_CLI=1` so a hook can tell it runs under lumo-cli.
+Events: `SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PermissionRequest`, `PostToolUse`, `PreCompact`, `Stop`. The command gets the event as JSON on stdin and answers like in Claude Code: exit code 2 blocks, or JSON with `decision`, `hookSpecificOutput` (`additionalContext`, `permissionDecision`, `updatedInput`), `systemMessage`, `continue`. Tool names are Claude Code's (`Bash`, `Write`, `Edit`, `Read`, `Glob`, `Grep`, `LS`, MCP tools as `mcp__server__tool`). The environment has `CLAUDE_PROJECT_DIR`, `CLAUDE_PLUGIN_ROOT` (and `LUMO_PLUGIN_ROOT`) for plugin hooks, and `LUMO_CLI=1` so a hook can tell it runs under lumo-cli.
 
 A hook's "allow" skips the usual question but never the always-confirmed actions. `--no-hooks` turns hooks off.
 
@@ -154,7 +155,21 @@ Several delegations in the same reply run in parallel (at most 3 at once; their 
 
 Commands use Claude Code's format: `<name>.md` in `./.lumo/commands/` or `~/.config/lumo-cli/commands/` (a subfolder adds a namespace: `git/commit.md` is `/git:commit`), with frontmatter `description`, `argument-hint`, `allowed-tools`. The body becomes the prompt: `$ARGUMENTS` and `$1`…`$9` take the arguments, `@path` puts in a file's content, and `` !`command` `` the output of a shell command (only when `allowed-tools` lists `Bash`). Run one as `/<name> args`, in the REPL or with `-p`; `/commands` lists them.
 
-## Claude Code plugins
+## Memory
+
+Lumo keeps its own memory of each project, outside the repository: `~/.config/lumo-cli/projects/<project>/memory/`, one Markdown file per fact (who you are and how you like to work, corrections, decisions of the project, where to find things) and `MEMORY.md` as the index. It saves and corrects facts by itself with its `remember` and `forget` tools, and it gets them at the start of every session in that project. `/memory` shows them; they are plain files, so you can edit or delete them.
+
+Notes meant for everyone who uses the repository go in `LUMO.md` (`/remember`, `/init`, or by asking Lumo to put a note "in the project").
+
+## Plugins
+
+```sh
+lumo-cli plugin add owner/repo        # or a folder, a git URL, name@marketplace
+lumo-cli plugin marketplace add owner/repo
+lumo-cli plugin list | update | enable | disable | remove <name>
+```
+
+A lumo-cli plugin has the same format as a Claude Code plugin, so one plugin works in both. It can add a `.lumo-plugin/plugin.json` for lumo-cli's own settings (Lumo model of each sub-agent, minimum lumo-cli version). How to write one: [docs/plugin.md](docs/plugin.md); a complete example: [examples/plugin-esempio](examples/plugin-esempio).
 
 lumo-cli loads Claude Code plugins: their skills (`<plugin>:<skill>`), sub-agents (`<plugin>:<agent>`), hooks (`hooks/hooks.json`, with `CLAUDE_PLUGIN_ROOT`) and MCP servers (`.mcp.json`, tools named `mcp__plugin_<plugin>_<server>__<tool>`, as in Claude Code).
 

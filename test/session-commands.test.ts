@@ -127,7 +127,7 @@ describe('making room', () => {
 
 describe('memory and terse', () => {
     it('puts LUMO.md notes and terse into the system prompt', async () => {
-        expect(memoryPrompt(cwd)).toBe('');
+        expect(memoryPrompt(cwd)).not.toContain('Notes the user asked');
         const path = await remember(cwd, 'usa pnpm, non npm');
         await remember(cwd, 'rispondi in italiano');
         expect(await readFile(path, 'utf8')).toBe('# Notes for Lumo\n\n- usa pnpm, non npm\n- rispondi in italiano\n');

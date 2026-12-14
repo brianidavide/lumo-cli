@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { HookRunner } from '../src/agent/hooks.js';
 import { McpHub, parseMcpConfig } from '../src/agent/mcp.js';
-import { claudeCodePlugins, discoverPlugins, pluginAgentsDir, pluginHooks, pluginMcpConfig, pluginSkillsDir } from '../src/agent/plugins.js';
+import { claudeCodePlugins, discoverPlugins, dormantPluginsNote, pluginAgentsDir, pluginHooks, pluginMcpConfig, pluginSkillsDir } from '../src/agent/plugins.js';
 import { loadSkills } from '../src/agent/skills.js';
 import { loadAgents } from '../src/agent/subagents.js';
 import { tempConfigHome } from './helpers/mock-lumo.js';
@@ -84,5 +84,18 @@ describe('Claude Code plugins', () => {
         await mkdir(join(other, '.claude-plugin'), { recursive: true });
         await writeFile(join(other, '.claude-plugin', 'plugin.json'), JSON.stringify({ name: 'kit' }));
         expect((await discoverPlugins([other], base, true)).map((p) => p.root)).toEqual([other]);
+    });
+    it('tells Lumo which Claude Code plugins are installed but not loaded, and how to load them', async () => {
+        const home = join(base, 'claude');
+        process.env.CLAUDE_CONFIG_DIR = home;
+        await mkdir(join(home, 'plugins'), { recursive: true });
+        await writeFile(join(home, 'plugins', 'installed_plugins.json'), JSON.stringify({ version: 2, plugins: { 'kit@m': [{ installPath: plug }] } }));
+        const note = await dormantPluginsNote([], false);
+        expect(note).toContain('kit');
+        expect(note).toContain('--claude-plugins');
+        expect(note).toContain('MCP servers: echo');
+        // Loaded (with --claude-plugins, or the same plugin from --plugin-dir): nothing to say.
+        expect(await dormantPluginsNote([], true)).toBe('');
+        expect(await dormantPluginsNote(await claudeCodePlugins(), false)).toBe('');
     });
 });

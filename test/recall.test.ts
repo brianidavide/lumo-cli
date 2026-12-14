@@ -1,11 +1,13 @@
-import { mkdtemp, readFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { latestSession, listSessions, loadSession, saveTurns, searchSessions, sessionMarkdown, setEphemeral, SUMMARY_PREFIX } from '../src/agent/sessions.js';
-import { readSessionTool, rememberTool, searchSessionsTool } from '../src/agent/tools/recall.js';
+import { memoryDir, memoryFacts, memoryFiles, memoryPrompt } from '../src/agent/memory.js';
+import { forgetTool, readSessionTool, rememberTool, searchSessionsTool } from '../src/agent/tools/recall.js';
 import { tempConfigHome } from './helpers/mock-lumo.js';
 
 let cwd: string;
@@ -77,9 +79,43 @@ describe('recall tools', () => {
         expect((await searchSessionsTool.run({ query: 'zzzz' }, ctx())).content).toBe('No earlier session matches.');
     });
 
-    it('remember appends to LUMO.md and is not read-only', async () => {
+    it('remember appends to LUMO.md when asked for the project, and is not read-only', async () => {
         expect(rememberTool.readOnly).toBe(false);
-        await rememberTool.run({ note: 'usa  pnpm\n non npm' }, ctx());
+        await rememberTool.run({ note: 'usa  pnpm\n non npm', where: 'project' }, ctx());
         expect(await readFile(join(cwd, 'LUMO.md'), 'utf8')).toBe('# Notes for Lumo\n\n- usa pnpm non npm\n');
+    });
+
+    it('remember keeps private facts by name, forget removes them, and both reach the prompt', async () => {
+        const r = await rememberTool.run({ name: 'Usa pnpm', note: 'Il progetto usa pnpm.\n**Why:** lockfile pnpm.', description: 'gestore pacchetti', type: 'project' }, ctx());
+        expect(r.content).toContain(memoryDir(cwd));
+        expect(existsSync(join(cwd, 'LUMO.md'))).toBe(false);
+        await rememberTool.run({ name: 'chi-e', note: "L'utente è un designer.", type: 'user' }, ctx());
+        await rememberTool.run({ name: 'usa-pnpm', note: 'Il progetto usa npm, non pnpm.', type: 'project' }, ctx());
+        expect(memoryFacts(cwd).map((f) => [f.name, f.type, f.body])).toEqual([
+            ['chi-e', 'user', "L'utente è un designer."],
+            ['usa-pnpm', 'project', 'Il progetto usa npm, non pnpm.'],
+        ]);
+        expect(await readFile(join(memoryDir(cwd), 'MEMORY.md'), 'utf8')).toContain('- [usa-pnpm](usa-pnpm.md)');
+        expect(memoryPrompt(cwd)).toContain('- [user] chi-e: L\'utente è un designer.');
+        expect((await forgetTool.run({ name: 'chi-e' }, ctx())).isError).toBeFalsy();
+        expect((await forgetTool.run({ name: 'chi-e' }, ctx())).isError).toBe(true);
+        expect(memoryPrompt(cwd)).not.toContain('designer');
+    });
+
+    it('reads notes from the repository root down, CLAUDE.md when there is no LUMO.md, and the same text once', async () => {
+        await mkdir(join(cwd, '.git'));
+        await mkdir(join(cwd, 'app', 'web'), { recursive: true });
+        await writeFile(join(cwd, 'CLAUDE.md'), 'radice: usa pnpm');
+        await writeFile(join(cwd, 'AGENTS.md'), 'radice: usa pnpm');
+        await writeFile(join(cwd, 'app', 'LUMO.md'), 'app: lumo');
+        await writeFile(join(cwd, 'app', 'CLAUDE.md'), 'app: claude, ignorato');
+        const here = join(cwd, 'app', 'web');
+        expect(memoryFiles(here).map((f) => f.path)).toEqual([join(cwd, 'CLAUDE.md'), join(cwd, 'AGENTS.md'), join(cwd, 'app', 'LUMO.md')]);
+        const prompt = memoryPrompt(here);
+        expect(prompt.match(/radice: usa pnpm/g)).toHaveLength(1);
+        expect(prompt).toContain('app: lumo');
+        expect(prompt).not.toContain('ignorato');
+        // One private memory per repository, wherever in it lumo-cli starts.
+        expect(memoryDir(here)).toBe(memoryDir(cwd));
     });
 });

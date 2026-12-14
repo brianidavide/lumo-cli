@@ -453,4 +453,30 @@ const h: Scenario = {
     ],
 };
 
-export const SCENARIOS: Record<string, Scenario> = { 'a-pensiero': a, 'b-ask': b, 'c-yolo': c, 'd-subagente': d, 'f-print': f, 'g-update': g, 'h-tabelle': h };
+// ---- p. a paste in the middle of a long line (bracketed paste, as Konsole sends it) ------------
+
+const p: Scenario = {
+    title: 'Incolla a metà di una riga lunga che va a capo: niente ^[[200~, la riga non si duplica',
+    args: (cwd) => ['--mode', 'ask', '--no-title', '--no-save', '--no-web', '--no-images', '--no-browser', '--cwd', cwd],
+    files: { 'src/config.ts': CONFIG_TS },
+    rounds: () => [[FIRST_ROUND_DELAY, ...say('Ricevuto: il link è https://example.org/lumo-cli/ e va bene.\n', 6, 9), { sse: delta({}, { finish_reason: 'stop' }) }, usage(900, 40)]],
+    steps: () => [
+        { wait: 'lumo-cli' },
+        { sleep: 500 },
+        { send: 'Sei in grado di aprire e gestire il browser per andare sul forum, io ti faccio il log-in e tu fai un nuovo post per raccontare che esiste ' },
+        { sleep: 300 },
+        { send: '\x1b[200~https://example.org/lumo-cli/\x1b[201~' },
+        { sleep: 300 },
+        { send: ' che ne dici?' },
+        { sleep: 400 },
+        { snap: 'prima-di-invio' },
+        { send: '\r' },
+        { wait: 'va\\s+bene', timeout: 30 },
+        { sleep: 600 },
+        { snap: 'fine' },
+        { type: '/exit' },
+        { exit: 8 },
+    ],
+};
+
+export const SCENARIOS: Record<string, Scenario> = { 'a-pensiero': a, 'b-ask': b, 'c-yolo': c, 'd-subagente': d, 'f-print': f, 'g-update': g, 'h-tabelle': h, 'p-incolla': p };
