@@ -7,7 +7,7 @@ import { readFile, rm, writeFile } from 'node:fs/promises';
 import { basename, extname, join, resolve as resolvePath } from 'node:path';
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
-import { banner, PromptFrame, Spinner, violet, type StatusState } from './screen.js';
+import { banner, PromptFrame, violet, type StatusState } from './screen.js';
 import { homedir } from 'node:os';
 import { parseArgs } from 'node:util';
 
@@ -843,7 +843,6 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
     const ask = (q: string) => readLine(q, true);
     const nextPrompt = (q: string) => readLine(q, false);
     const alwaysAllowed = new Set<string>();
-    const spinner = new Spinner();
 
     const allowedFiles = new Set<string>();
     /** Rules saved with [s] during this session (they are also in the project's settings.local.json). */
@@ -854,10 +853,10 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
         if (!req.reason && alwaysAllowed.has(req.name)) return true;
         if (!req.reason && alwaysRules.match(req.name, req.input, opts.cwd)?.action === 'allow') return true;
         if (!req.reason && req.change && allowedFiles.has(req.change.path)) return true;
-        spinner.stop();
+        frame.suspend();
         printApproval(req);
         const a = (await ask(approvalQuestion(req, !req.reason, approvalLook()))).trim().toLowerCase();
-        spinner.start('working');
+        frame.resume();
         if (!req.reason && (a === 'a' || a === 'always')) {
             alwaysAllowed.add(req.name);
             return true;
@@ -883,7 +882,40 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
         }
         return a === 'y' || a === 'yes';
     }, terminalAskUser(ask), async (need) => /^y(es)?$/i.test((await ask(trustQuestion(need, opts.cwd))).trim()));
-    const renderer = new TextRenderer();
+    // While a turn runs, the model's output is printed above the live input line (so you can type your
+    // next message as the reply streams); whole lines are buffered and handed to the frame one at a time.
+    let outBuf = '';
+    const liveWrite = (s: string) => {
+        if (!frame.enabled || !frame.working) {
+            process.stdout.write(s);
+            return;
+        }
+        outBuf += s;
+        let i;
+        while ((i = outBuf.indexOf('\n')) >= 0) {
+            frame.printAbove(outBuf.slice(0, i + 1));
+            outBuf = outBuf.slice(i + 1);
+        }
+    };
+    const flushLive = () => {
+        if (!outBuf) return;
+        const residual = outBuf;
+        outBuf = '';
+        // Above the live input while it is up; otherwise (the turn is being torn down) as plain output.
+        if (frame.live) frame.printAbove(residual);
+        else process.stdout.write(residual.endsWith('\n') ? residual : `${residual}\n`);
+    };
+    const liveSink = {
+        write: (s: unknown) => (liveWrite(String(s)), true),
+        get columns() {
+            return process.stdout.columns;
+        },
+        get rows() {
+            return process.stdout.rows;
+        },
+        isTTY: process.stdout.isTTY,
+    } as unknown as NodeJS.WritableStream;
+    const renderer = new TextRenderer(liveSink);
     renderer.separateFromPrompt = true;
     let lastUsage: StreamUsage | undefined;
     let remaining: StatusState['remaining'];
@@ -901,13 +933,14 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
     });
     const frame = new PromptFrame(rl, status);
     if (frame.enabled) {
-        renderer.spinner = spinner;
+        // The footer (status line + working indicator) is drawn by the frame, below the live input; the
+        // renderer only forwards the current tool label to it through this shim.
+        renderer.spinner = { set: (l: string) => frame.setActivity(l), clear: () => undefined, idle: true };
         renderer.statusLine = true;
-        // Keep the status line (model · mode · context · quota) pinned under the working indicator
-        // through the whole turn, not only while the prompt is on screen.
-        spinner.status = status;
     }
     const promptText = () => (frame.enabled ? `${violet('›')} ` : `${dim(agent.mode)} ${cyan('›')} `);
+    /** A one-off note: above the live input during a turn, or inline otherwise. */
+    const note = (s: string) => (frame.enabled && frame.working ? frame.printAbove(s) : void process.stdout.write(s));
 
     // Shift+Tab cycles the permission mode, as in Lumo Code and Claude Code.
     process.stdin.on('keypress', (_s: string, key: { name?: string; shift?: boolean } | undefined) => {
@@ -943,11 +976,9 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
         .catch(() => undefined);
 
     let current: AbortController | undefined;
-    const stop = () => {
-        current?.abort();
-        spinner.stop();
-        process.stdout.write(dim('\n[stopped]\n'));
-    };
+    // Abort the reply; the "[stopped]" marker is printed by the turn once streaming has actually ended
+    // (below), so it lands after the last streamed line instead of in the middle of it.
+    const stop = () => current?.abort();
     rl.on('SIGINT', () => {
         if (current) stop();
         else rl.close();
@@ -978,7 +1009,7 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
             replaceLine('');
             if (current && !waiting) {
                 typedAhead.push(text);
-                process.stdout.write(dim(`\n↳ queued for after this reply: ${text.slice(0, 60)}\n`));
+                note(dim(`↳ queued for after this reply: ${text.slice(0, 60)}\n`));
             } else rl.write('\r');
             return;
         }
@@ -1039,14 +1070,19 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
         const images = [...pendingImages, ...attached.images];
         pendingContext = '';
         pendingImages = [];
-        spinner.start();
+        // Keep an editable input line at the bottom through the turn: output streams above it, the
+        // status line and working indicator sit below, and what you type is queued or steers the reply.
+        frame.show();
+        rl.setPrompt(promptText());
+        rl.prompt();
+        frame.startActivity('thinking');
         const started = Date.now();
         setTitle(`◇ lumo-cli · ${where}: working`);
         steerLine = (l) => {
             if (!l.trim()) return true;
             if (l.trim().startsWith('/') || l.trim().startsWith('!')) return false; // commands wait for the prompt
             agent.steer(pastes.expand(l));
-            process.stdout.write(dim(`↳ Lumo will read this at its next step (Alt+Enter queues it instead)\n`));
+            note(dim(`↳ Lumo will read this at its next step (Alt+Enter queues it instead)\n`));
             return true;
         };
         try {
@@ -1057,7 +1093,7 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
                         lastShare = contextShare(e.usage, renderer.contextWindow);
                         if (e.usage) lastUsage = e.usage;
                         if (e.usage?.remaining_limits && !onApiKey) remaining = { ...remaining, ...e.usage.remaining_limits };
-                        spinner.stop();
+                        frame.stopActivity();
                     }
                     renderer.handle(e);
                 },
@@ -1065,7 +1101,16 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
                 images
             );
         } finally {
-            spinner.stop();
+            if (current?.signal.aborted) {
+                // Stop interrupts mid-line: take down the live input and footer first, then print what
+                // had already arrived and the marker, so nothing is left straddling the input row.
+                frame.finishTurn();
+                flushLive();
+                process.stdout.write(dim('[stopped]\n'));
+            } else {
+                flushLive();
+                frame.finishTurn();
+            }
             steerLine = undefined;
         }
         current = undefined;

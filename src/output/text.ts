@@ -1,7 +1,7 @@
 /** Human-readable terminal rendering of agent events. */
 import type { AgentEvent } from '../agent/agent.js';
 import type { StreamUsage } from '../lumo/types.js';
-import { fit, type Spinner } from '../cli/screen.js';
+import { fit, type WorkingIndicator } from '../cli/screen.js';
 import { commandBlock, oneLine, toolLabel } from './toolline.js';
 import { styleInline, Wrapper } from './wrap.js';
 
@@ -70,7 +70,7 @@ export class TextRenderer {
     contextWindow: number | undefined;
 
     /** Set by the interactive session: a working indicator, and whether the status line shows quota and context. */
-    spinner: Spinner | undefined;
+    spinner: WorkingIndicator | undefined;
     statusLine = false;
     /** Set by the interactive session: the typed line is on the screen above, so the first block of a turn starts after a blank line. */
     separateFromPrompt = false;

@@ -23,6 +23,13 @@ export interface StatusState {
     session?: string;
 }
 
+/** What the text renderer needs of a working indicator: set its label, clear it, know if idle. */
+export interface WorkingIndicator {
+    set(label: string): void;
+    clear(): void;
+    idle: boolean;
+}
+
 const ESC = '\x1b[';
 const colorOn = () => Boolean(process.stdout.isTTY) && !process.env.NO_COLOR;
 const truecolor = () => /truecolor|24bit/i.test(process.env.COLORTERM ?? '');
@@ -140,14 +147,27 @@ function yellowish(text: string, color: boolean): string {
 /** A dim rule the width of the terminal. */
 export const rule = (cols: number, color = colorOn()) => dim('─'.repeat(Math.max(1, cols - 1)), color);
 
+const FRAMES = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
+
 /**
  * Draws a rule and the status line below the readline prompt and keeps them there while the user
  * types: readline clears everything under the input on each redraw, so the frame is drawn again right
  * after it. Only cursor-relative moves are used, so scrolling at the bottom of the screen is harmless.
+ *
+ * While Lumo answers, the same frame stays live: the input line is kept editable at the bottom, the
+ * model's output is printed *above* it with `printAbove`, and a "working" indicator is shown as the
+ * last footer line. So you can type your next message (it is queued) while the reply streams in.
  */
 export class PromptFrame {
     private active = false;
     private pending = false;
+    // "Working" state, shown as the bottom footer line while a turn runs.
+    private busy = false;
+    private label = 'thinking';
+    private started = 0;
+    private since = 0;
+    private frame = 0;
+    private timer: NodeJS.Timeout | undefined;
 
     constructor(
         private readonly rl: Interface,
@@ -199,13 +219,23 @@ export class PromptFrame {
         this.out.write(`${ESC}J`);
     }
 
+    private immediate: NodeJS.Immediate | undefined;
+
     schedule(): void {
         if (!this.active || this.pending) return;
         this.pending = true;
-        setImmediate(() => {
+        this.immediate = setImmediate(() => {
             this.pending = false;
+            this.immediate = undefined;
             this.draw();
         });
+    }
+
+    /** Drop a footer redraw that is queued for the next tick (printAbove draws it itself, in order). */
+    private cancelScheduled(): void {
+        if (this.immediate) clearImmediate(this.immediate);
+        this.immediate = undefined;
+        this.pending = false;
     }
 
     draw(): void {
@@ -216,15 +246,121 @@ export class PromptFrame {
         const width = displayWidth(rl.getPrompt() + rl.line);
         const end = Math.floor(width / cols);
         const down = Math.max(0, end - cur.rows);
+        // The footer under the input: a rule, the status line, and (while a turn runs) a working line.
+        const footer = [rule(cols), statusLine(this.status(), cols)];
+        if (this.busy) footer.push(this.workingLine(cols));
         // Clear what is left after the end of the input (a frame drawn before the line wrapped).
         let s = `${down ? `${ESC}${down}B` : ''}${ESC}${(width % cols) + 1}G${ESC}K`;
-        s += `\r\n${ESC}2K${rule(cols)}\r\n${ESC}2K${statusLine(this.status(), cols)}${ESC}J`;
-        s += `${ESC}${down + 2}A${ESC}${cur.cols + 1}G`;
+        for (const line of footer) s += `\r\n${ESC}2K${line}`;
+        s += `${ESC}J${ESC}${down + footer.length}A${ESC}${cur.cols + 1}G`;
         this.out.write(s);
     }
-}
 
-const FRAMES = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
+    private workingLine(cols: number): string {
+        const secs = (n: number) => `${Math.floor((Date.now() - n) / 1000)}s`;
+        const step = this.label !== 'thinking' && Date.now() - this.since > 2000 ? ` ${secs(this.since)}` : '';
+        const text = `${this.label}${step} · ${secs(this.started)} · type to queue a message · Ctrl+C to stop`;
+        return `${violet(FRAMES[this.frame]!)} ${dim(fit(text, cols - 3))}`;
+    }
+
+    /** True while a turn is running (the working line is shown and the input queues messages). */
+    get working(): boolean {
+        return this.busy;
+    }
+
+    /** True while the live input and footer are on screen (between show/startActivity and finishTurn). */
+    get live(): boolean {
+        return this.active;
+    }
+
+    private arm(): void {
+        if (this.enabled) this.timer ??= setInterval(() => ((this.frame = (this.frame + 1) % FRAMES.length), this.schedule()), 100);
+    }
+
+    /** Begin the "working" footer line and animate it; call when a turn starts. */
+    startActivity(label = 'thinking'): void {
+        this.busy = true;
+        this.started = Date.now();
+        this.setActivity(label);
+        this.arm();
+        this.schedule();
+    }
+
+    /** Update what the working line says, e.g. "running npm test". */
+    setActivity(label: string): void {
+        this.label = label;
+        this.since = Date.now();
+    }
+
+    /** Stop the working line (the turn ended). */
+    stopActivity(): void {
+        this.busy = false;
+        if (this.timer) clearInterval(this.timer);
+        this.timer = undefined;
+        this.schedule();
+    }
+
+    private suspendDepth = 0;
+
+    /** Erase the live input and footer so a question can be asked on clean lines. Nestable. */
+    suspend(): void {
+        if (this.suspendDepth++ > 0) return;
+        if (this.timer) clearInterval(this.timer);
+        this.timer = undefined;
+        if (this.enabled && this.active) {
+            const pos = (this.rl as Interface).getCursorPos();
+            this.out.write(`${pos.rows ? `${ESC}${pos.rows}A` : ''}\r${ESC}0J`);
+        }
+        this.active = false;
+    }
+
+    /** Bring the live input and footer back after a question. */
+    resume(): void {
+        if (this.suspendDepth === 0 || --this.suspendDepth > 0) return;
+        if (!this.enabled) return;
+        this.active = true;
+        if (this.busy) this.arm();
+        const r = this.rl as Interface & { prompt(preserveCursor?: boolean): void; prevRows?: number };
+        r.prevRows = 0;
+        r.prompt(true);
+        this.schedule();
+    }
+
+    /** End the turn: stop the working line and erase the live input and footer (the typed-but-unsent
+     *  line stays in readline's buffer, so the next prompt shows it again). */
+    finishTurn(): void {
+        this.stopActivity();
+        if (this.enabled && this.active) {
+            const pos = (this.rl as Interface).getCursorPos();
+            this.out.write(`${pos.rows ? `${ESC}${pos.rows}A` : ''}\r${ESC}0J`);
+        }
+        this.active = false;
+    }
+
+    /**
+     * Print model output above the live input line, then redraw the input and the footer beneath it,
+     * so the reply streams into the history while the prompt you are typing stays put at the bottom.
+     */
+    printAbove(text: string): void {
+        const r = this.rl as Interface & { line: string; prevRows?: number; prompt(preserveCursor?: boolean): void };
+        if (!this.enabled || !this.active) {
+            this.out.write(text);
+            return;
+        }
+        // A footer redraw queued for the next tick would run after this and repaint a stale input over
+        // the output; do the redraw here instead, in order.
+        this.cancelScheduled();
+        const pos = r.getCursorPos();
+        const body = text.endsWith('\n') ? text : `${text}\n`;
+        // Up to the input's first row, clear the input and footer, drop the output there (it scrolls up
+        // into the history), then let readline redraw the input where the output ended and draw the
+        // footer under it. prevRows = 0 keeps readline's own redraw from moving up over the new output.
+        this.out.write(`${pos.rows ? `${ESC}${pos.rows}A` : ''}\r${ESC}0J${body}`);
+        r.prevRows = 0;
+        r.prompt(true);
+        this.draw();
+    }
+}
 
 /**
  * "Working" indicator while Lumo is busy and nothing is being printed: a spinner, what is running
