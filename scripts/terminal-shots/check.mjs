@@ -26,6 +26,11 @@ const RED = [1, 9];
 const YELLOW = [3, 11];
 const CYAN = [6, 14];
 
+/** Display width: CJK and wide emoji count two. */
+const dw = (text) => [...text].reduce((w, ch) => w + (/[ᄀ-ᅟ⺀-꓏가-힣豈-﫿＀-｠]|\p{Extended_Pictographic}/u.test(ch) ? 2 : 1), 0);
+/** The display columns where the column bars stand on a line. */
+const barsOf = (line) => [...line].reduce((acc, ch, i) => (ch === '│' ? [...acc, dw(line.slice(0, i))] : acc), []);
+
 for (const file of readdirSync(dir).filter((f) => f.endsWith('-tutto.txt')).sort()) {
     const m = /^(.+)-(\d+)-tutto\.txt$/.exec(file);
     const [, scenario, colsText] = m;
@@ -59,6 +64,8 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('-tutto.txt')).sort
     for (const l of lines) if (/^\? Allow /.test(l) && /(for [a-z]+ in |curl |xargs|wc -l)/.test(l)) fail(file, `the question repeats the command: ${l.slice(0, 80)}…`);
     // Nothing is erased: the last prompt is under the answer, with its rule.
     if (scenario !== 'f-print' && scenario !== 'g-update' && !/─{10,}\n› \/exit/.test(text)) fail(file, 'the rule above the last prompt is gone (output erased by the prompt)');
+    // Tables are drawn: no separator row (|---|) is shown.
+    for (const l of lines) if (/^\s*\|[\s:|-]*-{2,}[\s:|-]*$/.test(l)) fail(file, `a table separator row is shown: ${l}`);
     // No JSON of a tool's arguments on a tool line.
     for (const l of lines) if (/^(●|◆|  ↳) /.test(l) && /\{"[a-z_]+":/.test(l)) fail(file, `a tool line shows raw JSON: ${l.slice(0, 80)}`);
 
@@ -71,6 +78,10 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('-tutto.txt')).sort
         const p = lineIndex(/^› Controlla la configurazione/);
         if (t < 2 || p < 0 || p >= t - 1 || lines[t - 1] !== '' || lines[t - 2] === '') fail(file, 'no blank line between the typed prompt and "✻ thinking"');
         // 1: the text after the closing ``` is text again, not painted as code.
+        // The table is drawn: header, rule, no marks.
+        if (lineIndex(/^Host +│ +Stato +│ +Problema principale$/) < 0) fail(file, 'the table is not drawn (no "Host │ Stato │ Problema principale" header)');
+        if (lineIndex(/^─+┼─+┼─+$/) < 0) fail(file, 'the table has no rule under its header');
+        if (has('`www.example.test`') || lines.some((l) => /^\| /.test(l))) fail(file, 'the table still shows its Markdown');
         const last = paint(/Se vuoi, preparo le modifiche/, 'the sentence after the code block');
         if (last && last.fg.some((f) => CYAN.includes(f))) fail(file, 'the text after the code block is still painted as code');
     }
@@ -102,6 +113,8 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('-tutto.txt')).sort
         if (y && !y.fg.some((f) => YELLOW.includes(f))) fail(file, 'the yolo notice is not yellow');
         if (count('non risponde (porta 9 chiusa) | – | – |"') !== 1) fail(file, 'the end of the command that ran should be shown once, under the cut tool line');
         if (lineIndex(/^ {4,}&& |^ {4,}\|\| echo/) < 0) fail(file, 'the command that ran is not shown line by line');
+        // The table in the answer is drawn.
+        if (lineIndex(/^# +│ +Host +│ +Origine$/) < 0) fail(file, 'the table of the answer is not drawn');
         // 3: a tool with no special line shows what it was asked, not JSON.
         need('● search_sessions timeout', 'a tool without its own line');
     }
@@ -114,6 +127,37 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('-tutto.txt')).sort
         // 10: the report is drawn, not shown with its Markdown marks.
         need('Relazione', 'the sub-agent report');
         if (/\*\*Relazione\*\*|`timeoutMs`/.test(text)) fail(file, 'the sub-agent report still shows its Markdown marks');
+    }
+    if (scenario === 'h-tabelle') {
+        if (/`|\*\*/.test(text)) fail(file, 'Markdown marks (** or backticks) are still shown');
+        // 1: a table drawn with alignments and a wide (CJK) cell, columns aligned by visible width.
+        const head = lineIndex(/^Host +│ +Stato +│ +Problema principale$/);
+        if (head < 0) fail(file, 'table 1 is not drawn');
+        else {
+            const cjk = lines.find((l) => l.startsWith('日本語.example.test'));
+            if (!cjk || JSON.stringify(barsOf(cjk)) !== JSON.stringify(barsOf(lines[head]))) fail(file, 'the CJK row is not aligned with the header');
+            if (!/^─+┼─+┼─+$/.test(lines[head + 1] ?? '')) fail(file, 'table 1 has no rule under its header');
+        }
+        // 2: a table wider than the line: cells wrap between words, columns stay aligned, nothing is wider than the screen.
+        const wide = lineIndex(/^Controllo +│ +Esito +│ +Dettaglio/);
+        if (wide < 0) fail(file, 'table 2 is not drawn as a grid');
+        else {
+            const rows = lines.slice(wide, wide + 14).filter((l) => l.includes('│'));
+            for (const r of rows) {
+                if (dw(r) > cols - 1) fail(file, `a table line is wider than the screen (${dw(r)}): ${r.slice(0, 50)}`);
+                if (barsOf(r).length > 3) fail(file, 'a table line has more column bars than the table has columns');
+            }
+        }
+        need('Strict-Transport-Security', 'a long word of a cell is whole');
+        // 3: many columns: cards at 80, a grid at 120.
+        if (cols <= 100) {
+            if (lineIndex(/^• Intestazioni$/) < 0 || lineIndex(/^ {2}Sviluppo: Presenti$/) < 0) fail(file, 'table 3 should be cards at this width');
+        } else if (lineIndex(/^Controllo +│ +Sviluppo +│ +Collaudo +│ +Produzione/) < 0) fail(file, 'table 3 should be a grid at this width');
+        // A line that starts with | and is not a table stays as written; the text after it wraps as usual.
+        need('| non | è una tabella', 'a line that is not a table');
+        need('poi testo normale', 'the text after it');
+        // A table at the very end with no line break after it.
+        if (lineIndex(/^Fine +│ +Valore$/) < 0 || lineIndex(/^ultima +│ +riga$/) < 0) fail(file, 'the last table (no final line break) is not drawn');
     }
     if (scenario === 'f-print') {
         need('? Allow this command? [y/N]: y', 'the question of -p, on one line');

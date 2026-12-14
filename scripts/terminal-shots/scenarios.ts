@@ -392,4 +392,65 @@ const g: Scenario = {
     ],
 };
 
-export const SCENARIOS: Record<string, Scenario> = { 'a-pensiero': a, 'b-ask': b, 'c-yolo': c, 'd-subagente': d, 'f-print': f, 'g-update': g };
+// ---- h. Markdown tables drawn ---------------------------------------------------------------------
+
+const H_ANSWER = `Ecco il riepilogo, in tre tabelle.
+
+**1. Stato per host**
+
+| Host | Stato | Problema principale |
+|:--|:-:|--:|
+| \`www.example.test\` | 200 | Manca **HSTS**; CSP con \`default-src *\` |
+| \`api.example.test\` | 200 | CORS aperto a ogni origine |
+| \`old.example.test\` | 301 | Doppio reindirizzamento |
+| 日本語.example.test | 404 | Pagina non trovata |
+
+**2. Controlli e azioni**
+
+| Controllo | Esito | Dettaglio | Azione consigliata |
+|---|---|---|---|
+| Intestazioni di sicurezza | **Da sistemare** | Manca \`Strict-Transport-Security\` sull'host principale e \`Content-Security-Policy\` è troppo permissiva | Aggiungere l'intestazione con \`max-age\` di un anno e restringere \`default-src\` |
+| Reindirizzamenti | Parziale | Da \`http://\` si passa da due salti prima di arrivare a \`https://\` | Un solo salto con codice \`301\` |
+| Cache degli asset | Da sistemare | I file in \`/static\` hanno \`Cache-Control: no-cache\` | Usare \`max-age=31536000, immutable\` per i file con hash |
+
+**3. Matrice per ambiente**
+
+| Controllo | Sviluppo | Collaudo | Produzione | Responsabile | Frequenza | Strumento | Note |
+|---|---|---|---|---|---|---|---|
+| Intestazioni | Presenti | Parziali | Mancanti | Sicurezza | Settimanale | curl | HSTS assente |
+| Cache | Disattivata | Attiva | Attiva | Infrastruttura | Mensile | Lighthouse | Da verificare |
+
+Una riga che sembra una tabella ma non lo è:
+| non | è una tabella
+poi testo normale, che torna a capo come sempre quando è abbastanza lungo da non stare in una riga sola.
+
+E una tabella in fondo, senza a capo finale:
+
+| Fine | Valore |
+|---|---|
+| ultima | riga |`;
+
+const h: Scenario = {
+    title: 'Tabelle Markdown disegnate: allineamenti, markdown nelle celle, celle che vanno a capo, schede quando non stanno, tabella finale senza a capo',
+    args: (cwd) => ['--mode', 'ask', '--no-title', '--no-save', '--no-web', '--no-images', '--no-browser', '--cwd', cwd],
+    files: { 'src/config.ts': CONFIG_TS },
+    rounds: () => [[FIRST_ROUND_DELAY, ...say(H_ANSWER, 6, 9), { sse: delta({}, { finish_reason: 'stop' }) }, usage(3100, 820)]],
+    steps: () => [
+        { wait: 'lumo-cli' },
+        { sleep: 500 },
+        { type: 'Mostrami le tabelle di riepilogo dei controlli.' },
+        { wait: 'Matrice\\s+per\\s+ambiente', timeout: 30 },
+        { sleep: 500 },
+        { snap: 'tabella-in-arrivo' },
+        { wait: 'poi\\s+testo\\s+normale', timeout: 30 },
+        { sleep: 400 },
+        { snap: 'schermata' },
+        { wait: 'ultima\\s*│', timeout: 30 },
+        { sleep: 600 },
+        { snap: 'fine' },
+        { type: '/exit' },
+        { exit: 8 },
+    ],
+};
+
+export const SCENARIOS: Record<string, Scenario> = { 'a-pensiero': a, 'b-ask': b, 'c-yolo': c, 'd-subagente': d, 'f-print': f, 'g-update': g, 'h-tabelle': h };
