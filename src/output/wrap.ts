@@ -191,3 +191,49 @@ export class Wrapper {
         this.space = this.noSpace = false;
     }
 }
+
+/**
+ * Plain text broken into lines of at most `width` columns, between words (spaces inside a line are kept
+ * as they are; a word wider than a line is cut where the line ends, as a terminal would). Line breaks in
+ * the text stay, and so does the indentation of each line, also on its continuation lines, so a script
+ * keeps its shape. For showing a whole command that does not fit on one line.
+ */
+export function wrapText(text: string, width: number): string[] {
+    const limit = Math.max(8, width);
+    const out: string[] = [];
+    for (const source of text.replace(/\r/g, '').replace(/\t/g, '    ').split('\n')) {
+        const indent = ' '.repeat(Math.min(/^ */.exec(source)![0].length, Math.floor(limit / 2)));
+        let line = indent;
+        let used = indent.length;
+        let filled = false;
+        const flush = () => {
+            out.push(line.trimEnd());
+            line = indent;
+            used = indent.length;
+            filled = false;
+        };
+        for (const token of source.trimStart().split(/( +)/)) {
+            if (!token) continue;
+            const w = displayWidth(token);
+            if (token.startsWith(' ')) {
+                if (!filled) continue;
+                if (used + w <= limit) {
+                    line += token;
+                    used += w;
+                } else flush();
+                continue;
+            }
+            // Start a new line for a word that fits on one, so it is not split.
+            if (filled && used + w > limit && w <= limit - indent.length) flush();
+            for (const ch of token) {
+                const cw = displayWidth(ch);
+                if (used + cw > limit) flush();
+                line += ch;
+                used += cw;
+                filled = true;
+            }
+        }
+        if (filled || !source.trim()) flush();
+    }
+    return out;
+}

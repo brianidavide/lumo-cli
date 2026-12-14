@@ -13,13 +13,14 @@ export const yellow = c('33');
 export const red = c('31');
 export const green = c('32');
 
-function oneLine(v: unknown, max = 160): string {
+export function oneLine(v: unknown, max = 160): string {
     const s = typeof v === 'string' ? v : JSON.stringify(v);
     const flat = (s ?? '').replace(/\s+/g, ' ').trim();
     return flat.length > max ? `${flat.slice(0, max - 1)}…` : flat;
 }
 
-function toolLabel(name: string, input: unknown): string {
+/** What the tool line says about a call (after the bullet): the command, the file, ... */
+export function toolLabel(name: string, input: unknown): string {
     const i = (input ?? {}) as Record<string, unknown>;
     const mcp = /^mcp__(.+?)__(.+)$/.exec(name);
     if (mcp) return `${mcp[1]}: ${mcp[2]}${Object.keys(i).length ? ` ${oneLine(JSON.stringify(i), 160)}` : ''}`;
@@ -82,6 +83,11 @@ function summarizeResult(content: string): string[] {
     return content.split('\n');
 }
 
+/** Colour terminal: the look with word wrap, gutters and one-line tool lines. Pipes and dumb terminals get plain text. */
+export function prettyOutput(out: NodeJS.WriteStream = process.stdout): boolean {
+    return Boolean(out.isTTY) && !process.env.NO_COLOR && process.env.TERM !== 'dumb' && !process.env.LUMO_CLI_PLAIN;
+}
+
 type Block = 'thinking' | 'text' | 'tool' | 'other';
 
 export class TextRenderer {
@@ -106,8 +112,7 @@ export class TextRenderer {
         private readonly showReasoning = true,
         pretty?: boolean
     ) {
-        const o = out as NodeJS.WriteStream;
-        this.pretty = pretty ?? (Boolean(o.isTTY) && !process.env.NO_COLOR && process.env.TERM !== 'dumb' && !process.env.LUMO_CLI_PLAIN);
+        this.pretty = pretty ?? prettyOutput(out as NodeJS.WriteStream);
     }
 
     private get cols(): number {
@@ -228,9 +233,9 @@ export class TextRenderer {
                 const tag = magentaish(`  ↳ ${ev.name}`);
                 if (e.type === 'tool_use') {
                     this.newline();
-                    this.w(`${tag} ${dim(toolLabel(e.name, e.input))}\n`);
+                    this.w(`${this.line(`${tag} ${dim(toolLabel(e.name, e.input))}`)}\n`);
                 } else if (e.type === 'tool_result' && e.isError) {
-                    this.w(`${tag} ${red(oneLine(e.content, 140))}\n`);
+                    this.w(`${this.line(`${tag} ${red(oneLine(e.content, 140))}`)}\n`);
                 } else if (e.type === 'notice' || e.type === 'error') {
                     this.newline();
                     this.w(`${tag} ${e.type === 'error' ? red(e.message) : dim(e.message)}\n`);

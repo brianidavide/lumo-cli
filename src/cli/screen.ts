@@ -145,13 +145,17 @@ export class PromptFrame {
         private readonly status: () => StatusState,
         private readonly out: NodeJS.WriteStream = process.stdout
     ) {
-        process.stdin.on('keypress', () => {
+        process.stdin.on('keypress', (_s: string, key: { name?: string } | undefined) => {
             // Node's readline writes typed characters at the end of the line without counting the rows
             // they take (no completer), so a later cursor move across a wrapped line redraws one row too
-            // low. Keep its count in step: this is what its own redraw sets.
+            // low. Keep its count in step: this is what its own redraw sets. Not after Enter: the line is
+            // gone and the cursor is on a fresh row, but the prompt that was shown is still the prompt, so
+            // the count would be the rows of that prompt, and the next prompt would move up by that many
+            // rows and erase the output above it (a question that wrapped, then the answer's last lines).
+            const submitted = key?.name === 'return' || key?.name === 'enter';
             setImmediate(() => {
                 const r = this.rl as Interface & { prevRows?: number; terminal?: boolean };
-                if (r.terminal) r.prevRows = r.getCursorPos().rows;
+                if (r.terminal) r.prevRows = submitted ? 0 : r.getCursorPos().rows;
             });
             this.schedule();
         });

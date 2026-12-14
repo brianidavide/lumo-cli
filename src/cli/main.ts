@@ -51,7 +51,8 @@ import { MODELS, type ModelChoice, type StreamUsage, type TurnImage } from '../l
 import { fetchUsage, formatUsage } from '../lumo/usage.js';
 import { ndjsonWriter, StreamJsonEmitter } from '../output/stream-json.js';
 import { unifiedDiff } from '../output/diff.js';
-import { bold, contextShare, cyan, dim, green, red, TextRenderer, yellow } from '../output/text.js';
+import { bold, contextShare, cyan, dim, green, prettyOutput, red, TextRenderer, yellow } from '../output/text.js';
+import { approvalDetail, approvalQuestion, type ApprovalLook } from './approval.js';
 
 const HELP = `lumo-cli ${CLI_VERSION} — unofficial terminal agent for Proton Lumo (uses your Lumo plan; an API key optionally)
 
@@ -652,20 +653,21 @@ function printChange(req: ApprovalRequest): void {
     );
 }
 
-function approvalQuestion(req: ApprovalRequest, always: boolean): string {
-    const why = req.reason ? ` ${red(`(${req.reason})`)}` : '';
-    const choices = always
-        ? `[y]es / [n]o / [a]lways for ${req.name}${req.change ? ' / [f] always for this file' : ''} / [s]ave as a rule`
-        : '[y/N]';
-    return `${yellow('?')} Allow ${bold(req.summary)}${why} ? ${choices}: `;
+/** The tool line is already on the screen: under it, the whole command when that line was cut, then the diff of a file change. */
+function printApproval(req: ApprovalRequest): void {
+    const detail = approvalDetail(req, approvalLook());
+    if (detail.length) process.stdout.write(`${detail.join('\n')}\n`);
+    printChange(req);
 }
+
+const approvalLook = (): ApprovalLook => ({ cols: process.stdout.columns || 80, pretty: prettyOutput() });
 
 function ttyApprover(): (req: ApprovalRequest) => Promise<boolean> {
     return (req) =>
         new Promise((resolve) => {
             const rl = createInterface({ input: process.stdin, output: process.stdout });
-            printChange(req);
-            rl.question(approvalQuestion(req, false), (a) => {
+            printApproval(req);
+            rl.question(approvalQuestion(req, false, approvalLook()), (a) => {
                 rl.close();
                 resolve(/^y(es)?$/i.test(a.trim()));
             });
@@ -853,8 +855,8 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
         if (!req.reason && alwaysRules.match(req.name, req.input, opts.cwd)?.action === 'allow') return true;
         if (!req.reason && req.change && allowedFiles.has(req.change.path)) return true;
         spinner.stop();
-        printChange(req);
-        const a = (await ask(approvalQuestion(req, !req.reason))).trim().toLowerCase();
+        printApproval(req);
+        const a = (await ask(approvalQuestion(req, !req.reason, approvalLook()))).trim().toLowerCase();
         spinner.start('working');
         if (!req.reason && (a === 'a' || a === 'always')) {
             alwaysAllowed.add(req.name);
