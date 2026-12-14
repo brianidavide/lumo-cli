@@ -34,7 +34,8 @@ import { attachBlocks, attachMentions } from '../agent/attachments.js';
 import { ACP_MODES, eventToUpdates, mcpServersFromAcp, permissionRequest, promptFromBlocks, type SessionUpdate } from '../acp/translate.js';
 import { commandDirs, expandCommand, loadCommands, type SlashCommand } from '../agent/commands.js';
 import { agentDirs, DEFAULT_AGENT_MODELS, loadAgents, routeModel, type AgentDefinition, type AgentModelTable } from '../agent/subagents.js';
-import { discoverPlugins, dormantPluginsNote, pluginAgentsDir, pluginHooks, pluginMcpConfig, pluginSkillsDir, type Plugin } from '../agent/plugins.js';
+import { addMarketplace, addPlugin, installedPlugins, listMarketplaces, readState, removeMarketplace, removePlugin, setPluginEnabled, updatePlugins } from '../agent/plugin-store.js';
+import { discoverPlugins, dormantPluginsNote, pluginAgentModels, pluginCommandsDir, pluginAgentsDir, pluginHooks, pluginMcpConfig, pluginSkillsDir, type Plugin } from '../agent/plugins.js';
 import { addPersonalServer, loadMcpConfigs, McpHub, mcpLogin, parseMcpConfig, personalMcpFile, personalServers, removePersonalServer, setPersonalServerDisabled, type McpServerConfig, type McpServerStatus } from '../agent/mcp.js';
 import { isEphemeral, latestSession, listSessions, loadSession as loadSavedSession, loadTurns, renameSession, saveTurns, searchSessions, sessionMarkdown, setEphemeral } from '../agent/sessions.js';
 import { interpretReply, type AskUser, type QuestionAnswer } from '../agent/tools/ask-user.js';
@@ -66,6 +67,10 @@ Usage:
   lumo-cli sessions search <words> [--all]   Search saved sessions (this folder; --all: every folder)
   lumo-cli export [id] [--json]     A saved session as Markdown (or JSON); default: the latest here
   lumo-cli trust [dir]              Use the hooks and allow rules in this folder's .lumo/ settings
+  lumo-cli plugin add <owner/repo[#branch] | git URL | folder | name@marketplace>
+                                    Install a plugin (Claude Code format, or .lumo-plugin); plugin list|remove|update|enable|disable <name>
+  lumo-cli plugin marketplace add <owner/repo | git URL | folder>
+                                    Add a marketplace (.claude-plugin or .lumo-plugin marketplace.json); marketplace list|remove <name>
   lumo-cli proton-plugins [list|enable|disable] <name>|all
                                     Proton's skill plugins from the Lumo apps (Writing, Engineering, Privacy…), off by default
   lumo-cli schedule add "<cron>" -p "<prompt>" [--name n] [--mode auto-edit|plan] [--notify]
@@ -384,8 +389,9 @@ async function makeAgent(opts: Options, approve?: (req: ApprovalRequest) => Prom
     const rules = rulesFromSettings(settings, trusted);
     if (rules.invalid.length) process.stderr.write(yellow(`lumo-cli: permission rules not understood: ${rules.invalid.join(', ')}\n`));
     const claudePlugins = opts.claudePlugins || settings.some((x) => (!x.project || trusted) && x.data.claudePlugins === true);
-    const plugins = await discoverPlugins([...opts.pluginDirs, ...(await protonPluginDirs().catch(() => []))], opts.cwd, claudePlugins);
-    const setupNote = await dormantPluginsNote(plugins, claudePlugins);
+    const found = await discoverPlugins([...opts.pluginDirs, ...(await protonPluginDirs().catch(() => []))], opts.cwd, claudePlugins, await installedPlugins().catch(() => []));
+    for (const p of found) if (p.problem) process.stderr.write(yellow(`lumo-cli: plugin ${p.name} not loaded: ${p.problem}\n`));
+    const plugins = found.filter((p) => !p.problem);
     const skills = [
         ...(await loadSkills(skillDirs(opts.cwd, opts.skillDirs))),
         ...(await Promise.all(plugins.map((p) => loadSkills([pluginSkillsDir(p)], p.name)))).flat(),
@@ -393,9 +399,10 @@ async function makeAgent(opts: Options, approve?: (req: ApprovalRequest) => Prom
     const pluginMcp: Record<string, McpServerConfig> = {};
     for (const p of plugins) {
         const text = await pluginMcpConfig(p);
-        if (text) Object.assign(pluginMcp, parseMcpConfig(text, { CLAUDE_PLUGIN_ROOT: p.root }));
+        if (text) Object.assign(pluginMcp, parseMcpConfig(text, { CLAUDE_PLUGIN_ROOT: p.root, LUMO_PLUGIN_ROOT: p.root }));
     }
     mcpHub ??= await connectMcp(opts, opts.outputFormat === 'stream-json', pluginMcp);
+    const setupNote = [loadedNote(plugins, mcpHub.status), await dormantPluginsNote(plugins, claudePlugins)].filter(Boolean).join('\n');
     const hooks = new HookRunner({
         cwd: opts.cwd,
         sessionId: opts.sessionId,
@@ -409,14 +416,20 @@ async function makeAgent(opts: Options, approve?: (req: ApprovalRequest) => Prom
             if (h) hooks.add(h, `plugin ${p.name}`, p.root);
         }
     }
-    const agentModels = Object.assign({}, DEFAULT_AGENT_MODELS, ...settings.map((x) => (x.data.agentModels as AgentModelTable | undefined) ?? {})) as AgentModelTable;
+    // Plugins' own rows first, so the user's settings can override them.
+    const agentModels = Object.assign(
+        {},
+        DEFAULT_AGENT_MODELS,
+        ...plugins.map(pluginAgentModels),
+        ...settings.map((x) => (x.data.agentModels as AgentModelTable | undefined) ?? {})
+    ) as AgentModelTable;
     const agents = [
         ...(await loadAgents(agentDirs(opts.cwd))),
         ...(await Promise.all(plugins.map((p) => loadAgents([pluginAgentsDir(p)], p.name)))).flat(),
     ];
     loadedCommands = [
         ...(await loadCommands(commandDirs(opts.cwd))),
-        ...(await Promise.all(plugins.map((p) => loadCommands([join(p.root, 'commands')], p.name)))).flat(),
+        ...(await Promise.all(plugins.map((p) => loadCommands([pluginCommandsDir(p)], p.name)))).flat(),
     ];
     loadedPlugins = plugins;
     loadedSkills = skills;
@@ -778,6 +791,77 @@ function formatMcpStatus(status: McpServerStatus[]): string {
                 : `${red('●')} ${bold(st.name)} ${red(st.error ?? 'failed')}`
         )
         .join('\n');
+}
+
+/** For the system prompt: what this session loaded, so Lumo can name its plugins and MCP servers when asked. */
+function loadedNote(plugins: Plugin[], mcp: McpServerStatus[]): string {
+    const ok = mcp.filter((s) => s.ok);
+    const bits = [
+        plugins.length ? `plugins: ${plugins.map((p) => p.name).join(', ')}` : '',
+        ok.length ? `MCP servers: ${ok.map((s) => `${s.name} (${s.tools.length} tools, named mcp__${s.name}__*)`).join(', ')}` : '',
+    ].filter(Boolean);
+    return bits.length ? `Loaded in this session: ${bits.join('; ')}.` : '';
+}
+
+/** `lumo-cli plugin ...`: plugins installed in lumo-cli itself (src/agent/plugin-store.ts). */
+async function cmdPlugin(rest: string[], cwd: string): Promise<void> {
+    const [sub = 'list', ...args] = rest;
+    const need = (what: string) => {
+        if (!args.length) fail(`usage: lumo-cli plugin ${sub} ${what}`);
+    };
+    if (sub === 'add' || sub === 'install') {
+        need('<owner/repo | git URL | folder | name@marketplace>');
+        for (const a of args) {
+            const { name, plugin } = await addPlugin(a, cwd);
+            process.stdout.write(`${green('Installed')} ${bold(name)}${plugin.version ? ` ${plugin.version}` : ''}${plugin.description ? dim(` — ${plugin.description}`) : ''}\n`);
+        }
+        process.stdout.write(dim('Active from the next session; /plugins, /skills, /agents and /mcp show what it brings.\n'));
+        return;
+    }
+    if (sub === 'remove' || sub === 'uninstall') {
+        need('<name...>');
+        for (const a of args) process.stdout.write((await removePlugin(a)) ? `removed ${a}\n` : `no installed plugin "${a}"\n`);
+        return;
+    }
+    if (sub === 'enable' || sub === 'disable') {
+        need('<name...>');
+        for (const a of args) process.stdout.write((await setPluginEnabled(a, sub === 'enable')) ? `${sub}d ${a}\n` : `no installed plugin "${a}"\n`);
+        return;
+    }
+    if (sub === 'update') {
+        const done = await updatePlugins(args);
+        process.stdout.write(done.length ? `updated: ${done.join(', ')}\n` : 'nothing to update (folders are read in place)\n');
+        return;
+    }
+    if (sub === 'marketplace') {
+        const [op = 'list', ...margs] = args;
+        if (op === 'add') {
+            if (!margs[0]) fail('usage: lumo-cli plugin marketplace add <owner/repo | git URL | folder>');
+            const m = await addMarketplace(margs[0], cwd);
+            process.stdout.write(`${green('Added')} marketplace ${bold(m.name)}: ${m.plugins.join(', ') || 'no plugins'}\n${dim(`Install one with: lumo-cli plugin add <name>@${m.name}`)}\n`);
+        } else if (op === 'remove') {
+            if (!margs[0]) fail('usage: lumo-cli plugin marketplace remove <name>');
+            process.stdout.write((await removeMarketplace(margs[0])) ? `removed marketplace ${margs[0]}\n` : `no marketplace "${margs[0]}"\n`);
+        } else {
+            const ms = await listMarketplaces();
+            process.stdout.write(
+                ms.length
+                    ? `${ms
+                          .map((m) => `${bold(m.name)} ${dim(m.source)}\n${m.plugins.map((p) => `  ${p.installed ? green('●') : dim('○')} ${p.name}${p.description ? dim(` — ${p.description.slice(0, 100)}`) : ''}`).join('\n')}`)
+                          .join('\n')}\n`
+                    : 'no marketplaces (lumo-cli plugin marketplace add <owner/repo | folder>)\n'
+            );
+        }
+        return;
+    }
+    if (sub !== 'list') fail(`unknown: lumo-cli plugin ${sub} (add, list, remove, update, enable, disable, marketplace)`);
+    const state = await readState();
+    const rows = Object.entries(state.plugins);
+    process.stdout.write(
+        rows.length
+            ? `${rows.map(([n, e]) => `${e.enabled ? green('●') : dim('○')} ${bold(n)} ${dim(e.marketplace ? `${n}@${e.marketplace}` : e.source)}`).join('\n')}\n`
+            : 'no plugins installed (lumo-cli plugin add <owner/repo | folder | name@marketplace>)\n'
+    );
 }
 
 /** Interactive REPL. */
@@ -1347,7 +1431,12 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
                     break;
                 case 'agents': {
                     const settings = await readSettings(opts.cwd);
-                    const table = Object.assign({}, DEFAULT_AGENT_MODELS, ...settings.map((x) => (x.data.agentModels as AgentModelTable | undefined) ?? {})) as AgentModelTable;
+                    const table = Object.assign(
+                        {},
+                        DEFAULT_AGENT_MODELS,
+                        ...loadedPlugins.map(pluginAgentModels),
+                        ...settings.map((x) => (x.data.agentModels as AgentModelTable | undefined) ?? {})
+                    ) as AgentModelTable;
                     const defs = loadedAgents;
                     process.stdout.write(
                         defs.length
@@ -1573,6 +1662,10 @@ async function main(): Promise<void> {
     }
     if (first === 'usage') {
         process.stdout.write(`${formatUsage(await fetchUsage(await LumoApi.fromStoredSession(), Number(rest[0]) || 7))}\n`);
+        return;
+    }
+    if (first === 'plugin' || first === 'plugins') {
+        await cmdPlugin(rest, values.cwd ?? process.cwd());
         return;
     }
     if (first === 'proton-plugins') {
