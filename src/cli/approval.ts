@@ -6,47 +6,16 @@
  * The choices (y / n / a / f / s) and the permission logic are not touched here.
  */
 import type { ApprovalRequest } from '../agent/agent.js';
-import { bold, dim, red, toolLabel, yellow } from '../output/text.js';
-import { wrapText } from '../output/wrap.js';
+import { bold, dim, red, yellow } from '../output/text.js';
+import { commandBlock, splitLabel, type LineLook } from '../output/toolline.js';
 import { displayWidth, fit } from './screen.js';
 
-export interface ApprovalLook {
-    /** Terminal width in columns. */
-    cols: number;
-    /** The colour look (tool lines cut to one line); false for plain output, where lines run on and wrap by themselves. */
-    pretty: boolean;
-}
+export { splitLabel };
+export type ApprovalLook = LineLook;
 
-/** A sub-agent's request arrives as `[label] summary`. */
-export function splitLabel(summary: string): { label?: string; summary: string } {
-    const m = /^\[([^\]\n]+)\] ([\s\S]*)$/.exec(summary);
-    return m ? { label: m[1]!, summary: m[2]! } : { summary };
-}
-
-const INDENT = '    ';
-
-/** The text of the call as the person needs to read it: the whole command, or the tool's own summary. */
-function fullText(req: ApprovalRequest, summary: string): string {
-    if (req.name === 'run_shell_command' && typeof req.input.command === 'string') return req.input.command;
-    return summary;
-}
-
-/** Did the tool line (the renderer's `● label` or `↳ agent label`) show the whole call? */
-function lineShowsAll(req: ApprovalRequest, label: string | undefined, text: string, look: ApprovalLook): boolean {
-    const shown = toolLabel(req.name, req.input);
-    if (shown.endsWith('…')) return false; // cut to 200 characters (or 120 for other tools)
-    if (req.name === 'run_shell_command' && /\n/.test(text.trim())) return false; // the line shows a script flattened
-    if (!look.pretty) return true; // plain output is not cut: the terminal wraps it
-    const lead = label ? 4 + displayWidth(label) + 1 : 2; // "● " or "  ↳ label "
-    return lead + displayWidth(shown) <= Math.max(40, look.cols - 1);
-}
-
-/** The lines to print under the tool line (grey, indented, broken between words), or none when the line shows it all. */
+/** The lines to print under the tool line (grey, indented, broken at `&&` `|` `;` then between words), or none when the line shows it all. */
 export function approvalDetail(req: ApprovalRequest, look: ApprovalLook): string[] {
-    const { label, summary } = splitLabel(req.summary);
-    const text = fullText(req, req.name === 'run_shell_command' ? summary.replace(/^\$ /, '') : summary);
-    if (lineShowsAll(req, label, text, look)) return [];
-    return wrapText(text.trimEnd(), Math.max(20, look.cols - 1 - INDENT.length)).map((l) => dim(`${INDENT}${l}`));
+    return commandBlock(req, look).map((l) => dim(l));
 }
 
 /** What the question calls the thing it asks about: a command is "this command"; a short summary stands for itself. */

@@ -9,6 +9,8 @@ export interface ToolContext {
 export interface ToolResult {
     content: string;
     isError?: boolean;
+    /** The person said no to the confirmation: shown as their choice, not as an error. The model still gets `content`. */
+    denied?: boolean;
     /** Images for Lumo to look at (base64). Sent in a user turn after the tool results. */
     images?: { data: string; mimeType: string }[];
 }

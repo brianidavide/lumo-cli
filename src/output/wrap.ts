@@ -57,6 +57,8 @@ export class Wrapper {
         for (const ch of text) {
             if (ch === '\r') continue;
             if (ch === '\n') {
+                // A short line inside a ``` block (a single backtick) was waiting for a third character.
+                if (this.fence && this.lineStart && this.word) this.beginRaw();
                 this.flushWord();
                 this.endLine();
                 continue;
@@ -74,13 +76,16 @@ export class Wrapper {
                 continue;
             }
             this.word += ch;
-            // Decide early on lines that must not be wrapped, so they still stream.
-            if (this.lineStart && (this.fence || this.word === '|' || this.word === '```')) this.beginRaw();
+            // Decide early on lines that must not be wrapped, so they still stream. Inside a ``` block every
+            // line is code, but a line that starts with one or two backticks may turn out to be the closing
+            // ```: wait for the third character, so the closing fence is recognised and the block ends.
+            if (this.lineStart && (this.fence ? this.word.length >= 3 || !/^`+$/.test(this.word) : this.word === '|' || this.word === '```')) this.beginRaw();
         }
     }
 
     /** End of the block: print what is still held and close the line. */
     end(): void {
+        if (this.fence && this.lineStart && this.word) this.beginRaw();
         this.flushWord();
         if (!this.lineStart) this.endLine();
         this.bold = this.code = false;
@@ -195,21 +200,22 @@ export class Wrapper {
 /**
  * Plain text broken into lines of at most `width` columns, between words (spaces inside a line are kept
  * as they are; a word wider than a line is cut where the line ends, as a terminal would). Line breaks in
- * the text stay, and so does the indentation of each line, also on its continuation lines, so a script
- * keeps its shape. For showing a whole command that does not fit on one line.
+ * the text stay, and so does the indentation of each line; the lines a long one is broken into get `hang`
+ * more spaces. For showing a whole command that does not fit on one line.
  */
-export function wrapText(text: string, width: number): string[] {
+export function wrapText(text: string, width: number, hang = 0): string[] {
     const limit = Math.max(8, width);
     const out: string[] = [];
     for (const source of text.replace(/\r/g, '').replace(/\t/g, '    ').split('\n')) {
         const indent = ' '.repeat(Math.min(/^ */.exec(source)![0].length, Math.floor(limit / 2)));
+        const more = ' '.repeat(Math.min(hang, Math.floor(limit / 4)));
         let line = indent;
         let used = indent.length;
         let filled = false;
         const flush = () => {
             out.push(line.trimEnd());
-            line = indent;
-            used = indent.length;
+            line = indent + more;
+            used = line.length;
             filled = false;
         };
         for (const token of source.trimStart().split(/( +)/)) {
@@ -224,7 +230,7 @@ export function wrapText(text: string, width: number): string[] {
                 continue;
             }
             // Start a new line for a word that fits on one, so it is not split.
-            if (filled && used + w > limit && w <= limit - indent.length) flush();
+            if (filled && used + w > limit && w <= limit - indent.length - more.length) flush();
             for (const ch of token) {
                 const cw = displayWidth(ch);
                 if (used + cw > limit) flush();
@@ -235,5 +241,44 @@ export function wrapText(text: string, width: number): string[] {
         }
         if (filled || !source.trim()) flush();
     }
+    return out;
+}
+
+/**
+ * One line of light Markdown drawn for a terminal: `**bold**` and `` `code` `` lose their marks and get a look,
+ * `#` headings are bold, `- ` and `* ` bullets become `•`. `base` is the SGR code of the whole line (for example
+ * '2' for dim); with `color` false the marks go and no codes are written. Meant for short result lines (a sub-agent's report), not for streaming.
+ */
+export function styleInline(line: string, base = '', color = true): string {
+    let text = line;
+    let heading = false;
+    const lead = /^(\s*)(#{1,6}\s+|[-*+]\s+)/.exec(text);
+    if (lead) {
+        heading = lead[2]!.startsWith('#');
+        text = `${lead[1]}${heading ? '' : '• '}${text.slice(lead[0].length)}`;
+    }
+    let bold = heading;
+    let code = false;
+    let out = '';
+    let run = '';
+    const paint = (s: string) => {
+        const codes = [base, bold ? '1' : '', code ? '36' : ''].filter(Boolean);
+        return color && codes.length ? `\x1b[${codes.join(';')}m${s}\x1b[0m` : s;
+    };
+    const close = () => {
+        if (run) out += paint(run);
+        run = '';
+    };
+    for (let i = 0; i < text.length; i++) {
+        if (!code && text.startsWith('**', i)) {
+            close();
+            bold = !bold;
+            i++;
+        } else if (text[i] === '`') {
+            close();
+            code = !code;
+        } else run += text[i];
+    }
+    close();
     return out;
 }

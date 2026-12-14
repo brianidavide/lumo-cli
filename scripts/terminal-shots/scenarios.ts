@@ -24,6 +24,10 @@ export interface Scenario {
     args: (cwd: string) => string[];
     /** Files in the project folder the scenario works on. */
     files: Record<string, string>;
+    /** Files in the CLI's own config folder (XDG_CONFIG_HOME/lumo-cli), written before it starts. */
+    config?: Record<string, () => string>;
+    /** Environment for this scenario, over make-shots' own (e.g. switching the update check on). */
+    env?: Record<string, string>;
     rounds: (cwd: string) => Round[];
     steps: (cwd: string) => Step[];
 }
@@ -239,7 +243,7 @@ const c: Scenario = {
                     ...think('The user wants the local health endpoint tried and the list of hosts as a table. I read the config first to learn the host, then run one command that prints the hosts and posts a ping to the local endpoint.\n\nThe endpoint is on 127.0.0.1, so nothing leaves the machine; the output may be long, so I only summarise it.', 7, 14),
                     ...say('Leggo la configurazione, poi provo l\'endpoint locale e preparo l\'elenco degli host.', 5, 12),
                 ],
-                [...call(0, 'c1', 'read_file', { file_path: 'src/config.ts' }), ...call(1, 'c2', 'run_shell_command', { command: cmd })],
+                [...call(0, 'c1', 'read_file', { file_path: 'src/config.ts' }), ...call(1, 'c2', 'run_shell_command', { command: cmd }), ...call(2, 'c3', 'search_sessions', { query: 'timeout', all_folders: false })],
                 [4800, 260]
             ),
             answerRound(
@@ -360,4 +364,32 @@ const f: Scenario = {
     ],
 };
 
-export const SCENARIOS: Record<string, Scenario> = { 'a-pensiero': a, 'b-ask': b, 'c-yolo': c, 'd-subagente': d, 'f-print': f };
+// ---- g. the update notice: once at the start, not after every reply ----------------------------
+
+const g: Scenario = {
+    title: 'Avviso di aggiornamento: una volta all\'avvio, non dopo ogni risposta (due domande di seguito)',
+    args: (cwd) => ['--mode', 'ask', '--no-title', '--no-save', '--no-web', '--no-images', '--no-browser', '--cwd', cwd],
+    files: { 'src/config.ts': CONFIG_TS },
+    // The last check found a newer version a moment ago; the notice comes from this file, no network is asked.
+    config: { 'update-check.json': () => JSON.stringify({ checkedAt: Date.now(), latest: '9.9.9' }) },
+    env: { LUMO_CLI_NO_UPDATE_CHECK: '', CI: '' },
+    rounds: () => [
+        answerRound([FIRST_ROUND_DELAY], say('Tutto bene, grazie. Dimmi pure cosa devo fare.\n', 6, 10), [900, 40]),
+        answerRound([FIRST_ROUND_DELAY], say('Certo, ecco la seconda risposta.\n', 6, 10), [1100, 30]),
+    ],
+    steps: () => [
+        { wait: 'lumo-cli' },
+        { sleep: 800 },
+        { type: 'Ciao, come va?' },
+        { wait: 'Dimmi\\s+pure\\s+cosa', timeout: 30 },
+        { sleep: 800 },
+        { type: 'Ora una seconda domanda.' },
+        { wait: 'seconda\\s+risposta', timeout: 30 },
+        { sleep: 900 },
+        { snap: 'fine' },
+        { type: '/exit' },
+        { exit: 8 },
+    ],
+};
+
+export const SCENARIOS: Record<string, Scenario> = { 'a-pensiero': a, 'b-ask': b, 'c-yolo': c, 'd-subagente': d, 'f-print': f, 'g-update': g };

@@ -81,7 +81,7 @@ async function one(scenario, cols, rows) {
     const stepsFile = join(root, 'steps.json');
     await writeFile(stepsFile, JSON.stringify(info.steps));
     const rawFile = join(out, `${tag}.raw.json`);
-    const drove = await run('python3', [join(here, 'drive.py'), '--cols', String(cols), '--rows', String(rows), '--steps', stepsFile, '--out', rawFile, '--cwd', repo, '--', tsx, 'scripts/terminal-shots/run-mock.ts', scenario], { env });
+    const drove = await run('python3', [join(here, 'drive.py'), '--cols', String(cols), '--rows', String(rows), '--steps', stepsFile, '--out', rawFile, '--cwd', repo, '--', tsx, 'scripts/terminal-shots/run-mock.ts', scenario], { env: { ...env, ...info.env } });
     if (drove.code !== 0) process.stderr.write(`[${tag}] pilot: ${drove.stderr.trim()}\n`);
     const rendered = await run('node', [join(here, 'render.mjs'), '--raw', rawFile, '--prefix', join(out, tag), '--tools', tools], { env: cleanEnv });
     if (rendered.code !== 0) throw new Error(`render ${tag}: ${rendered.stderr}`);

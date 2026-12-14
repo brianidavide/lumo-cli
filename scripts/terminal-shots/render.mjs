@@ -105,7 +105,25 @@ const html = `<!doctype html><meta charset="utf-8">
       const t = line.translateToString(!buf.getLine(y + 1)?.isWrapped);
       if (line.isWrapped && text.length) text[text.length - 1] += t; else text.push(t);
     }
-    return { w: Math.ceil(r.width), h: Math.ceil(r.height), used, rowH, text };
+    // How each logical line is painted: the palette colours of its characters, and whether any is dim.
+    const cells = [];
+    for (let y = 0; y < used; y++) {
+      const line = buf.getLine(y);
+      const fg = new Set();
+      let dim = false;
+      for (let x = 0; x < cols; x++) {
+        const cell = line.getCell(x);
+        if (!cell || !cell.getChars().trim()) continue;
+        fg.add(cell.isFgPalette() ? cell.getFgColor() : cell.isFgRGB() ? 'rgb' : 'default');
+        if (cell.isDim()) dim = true;
+      }
+      if (line.isWrapped && cells.length) {
+        const last = cells[cells.length - 1];
+        fg.forEach((f) => last.fg.add(f));
+        last.dim = last.dim || dim;
+      } else cells.push({ fg, dim });
+    }
+    return { w: Math.ceil(r.width), h: Math.ceil(r.height), used, rowH, text, cells: cells.map((c) => ({ fg: [...c.fg], dim: c.dim })) };
   }
   window.draw = draw;
 </script>`;
@@ -140,6 +158,7 @@ const probe = await page.evaluate(([b, c, t]) => window.draw(b, c, 4000, t, ''),
 const tall = await shot(`${prefix}-tutto.png`, bytes, raw.cols, Math.min(probe.used, 900), 4);
 // The same transcript as text, for the checks (check.mjs).
 writeFileSync(`${prefix}-tutto.txt`, `${tall.text.join('\n')}\n`);
+writeFileSync(`${prefix}-tutto.cells.json`, JSON.stringify(tall.cells));
 writeFileSync(`${prefix}.json`, JSON.stringify({ cols: raw.cols, rows: raw.rows, snaps: raw.snaps, lines: probe.used, files: made }, null, 1));
 await browser.close();
 process.stdout.write(`${made.join('\n')}\n(${probe.used} lines in the whole transcript)\n`);

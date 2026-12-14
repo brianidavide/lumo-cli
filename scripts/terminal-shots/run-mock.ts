@@ -24,7 +24,7 @@ if (!scenario) {
 const cwd = process.env.LUMO_SHOTS_CWD ?? process.cwd();
 
 if (describe) {
-    process.stdout.write(JSON.stringify({ title: scenario.title, steps: scenario.steps(cwd) }));
+    process.stdout.write(JSON.stringify({ title: scenario.title, steps: scenario.steps(cwd), env: scenario.env ?? {} }));
     process.exit(0);
 }
 
@@ -67,6 +67,12 @@ for (const [file, text] of Object.entries(scenario.files)) {
     const path = join(cwd, file);
     await mkdir(dirname(path), { recursive: true });
     await writeFile(path, text);
+}
+
+for (const [file, text] of Object.entries(scenario.config ?? {})) {
+    const path = join(process.env.XDG_CONFIG_HOME ?? '', 'lumo-cli', file);
+    await mkdir(dirname(path), { recursive: true });
+    await writeFile(path, text());
 }
 
 // A signed-in session for the fake (config folder is the throwaway one).

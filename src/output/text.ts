@@ -2,7 +2,8 @@
 import type { AgentEvent } from '../agent/agent.js';
 import type { StreamUsage } from '../lumo/types.js';
 import { fit, type Spinner } from '../cli/screen.js';
-import { Wrapper } from './wrap.js';
+import { commandBlock, oneLine, toolLabel } from './toolline.js';
+import { styleInline, Wrapper } from './wrap.js';
 
 const tty = process.stdout.isTTY && !process.env.NO_COLOR;
 const c = (code: string) => (s: string) => (tty ? `\x1b[${code}m${s}\x1b[0m` : s);
@@ -13,44 +14,7 @@ export const yellow = c('33');
 export const red = c('31');
 export const green = c('32');
 
-export function oneLine(v: unknown, max = 160): string {
-    const s = typeof v === 'string' ? v : JSON.stringify(v);
-    const flat = (s ?? '').replace(/\s+/g, ' ').trim();
-    return flat.length > max ? `${flat.slice(0, max - 1)}…` : flat;
-}
-
-/** What the tool line says about a call (after the bullet): the command, the file, ... */
-export function toolLabel(name: string, input: unknown): string {
-    const i = (input ?? {}) as Record<string, unknown>;
-    const mcp = /^mcp__(.+?)__(.+)$/.exec(name);
-    if (mcp) return `${mcp[1]}: ${mcp[2]}${Object.keys(i).length ? ` ${oneLine(JSON.stringify(i), 160)}` : ''}`;
-    switch (name) {
-        case 'run_shell_command':
-            return `$ ${oneLine(i.command, 200)}`;
-        case 'read_file':
-            return `read ${Array.isArray(i.file_paths) ? i.file_paths.map(String).join(', ') : String(i.file_path ?? '')}`;
-        case 'write_file':
-            return `write ${String(i.file_path ?? '')}`;
-        case 'edit':
-            return `edit ${String(i.file_path ?? '')}`;
-        case 'list_directory':
-            return `ls ${String(i.path ?? '.')}`;
-        case 'glob':
-            return `glob ${String(i.pattern ?? '')}`;
-        case 'grep_search':
-            return `grep ${String(i.pattern ?? '')}`;
-        case 'use_skill':
-            return `skill ${String(i.name ?? '')}`;
-        case 'read_skill_file':
-            return `read ${String(i.skill ?? '')}/${String(i.path ?? '')}`;
-        case 'execute_skill_script':
-            return `run ${String(i.skill ?? '')}/${String(i.path ?? '')}${Array.isArray(i.args) ? ` ${(i.args as string[]).join(' ')}` : ''}`;
-        case 'create_artifact':
-            return `create ${String(i.type ?? 'document')} "${String(i.title ?? i.id ?? '')}"`;
-        default:
-            return `${name} ${oneLine(input, 120)}`;
-    }
-}
+export { oneLine, toolLabel };
 
 /** Lumo server tools answer with JSON (e.g. web search results): show a readable digest. */
 const magentaish = (t: string) => (process.stdout.isTTY ? `\x1b[35m${t}\x1b[0m` : t);
@@ -99,6 +63,8 @@ export class TextRenderer {
     private atLineStart = true;
     private queuedShown = false;
     private quiet = new Set<string>();
+    /** Tool name by call id: a sub-agent's report (delegate) is Markdown, other results are plain text. */
+    private toolNames = new Map<string, string>();
 
     /** Context window of the current model, for the "context N%" readout. */
     contextWindow: number | undefined;
@@ -106,6 +72,8 @@ export class TextRenderer {
     /** Set by the interactive session: a working indicator, and whether the status line shows quota and context. */
     spinner: Spinner | undefined;
     statusLine = false;
+    /** Set by the interactive session: the typed line is on the screen above, so the first block of a turn starts after a blank line. */
+    separateFromPrompt = false;
 
     constructor(
         private readonly out: NodeJS.WritableStream = process.stdout,
@@ -113,6 +81,13 @@ export class TextRenderer {
         pretty?: boolean
     ) {
         this.pretty = pretty ?? prettyOutput(out as NodeJS.WriteStream);
+    }
+
+    /** Under a cut tool line: the whole command (or path, ...) in grey, as the confirmation shows it. */
+    private callBlock(call: { name: string; input: Record<string, unknown> }, agent?: string): void {
+        const label = toolLabel(call.name, call.input);
+        const lines = commandBlock({ name: call.name, input: call.input, summary: `${agent ? `[${agent}] ` : ''}${label}` }, { cols: (this.out as NodeJS.WriteStream).columns || 80, pretty: this.pretty });
+        if (lines.length) this.w(`${lines.map((l) => dim(l)).join('\n')}\n`);
     }
 
     private get cols(): number {
@@ -124,7 +99,7 @@ export class TextRenderer {
         this.wrap?.end();
         this.wrap = undefined;
         this.newline();
-        if (this.pretty && this.last && this.last !== kind) this.w('\n');
+        if (this.pretty && (this.last ? this.last !== kind : this.separateFromPrompt)) this.w('\n');
         this.last = kind;
     }
 
@@ -197,6 +172,7 @@ export class TextRenderer {
             case 'tool_use':
                 this.inReasoning = false;
                 this.block('tool');
+                this.toolNames.set(ev.id, ev.name);
                 if (ev.name === 'ask_user_questions') {
                     this.quiet.add(ev.id); // the questions themselves are the display
                     return;
@@ -207,9 +183,18 @@ export class TextRenderer {
             case 'tool_result': {
                 if (this.quiet.has(ev.id) && !ev.isError) return;
                 const lines = summarizeResult(ev.content);
+                if (this.pretty && ev.denied) {
+                    // The person said no: their choice, not a failure (the model still reads the full sentence).
+                    this.w(`${dim('  ⎿ not run (you said no)')}\n`);
+                    this.spinner?.set('thinking');
+                    return;
+                }
                 if (this.pretty) {
                     while (lines.length > 1 && !lines[lines.length - 1]!.trim()) lines.pop();
-                    const shown = lines.slice(0, 4).map((l, i) => this.line(`${i ? '    ' : dim('  ⎿ ')}${ev.isError ? red(l) : dim(l)}`));
+                    // A sub-agent's report is Markdown: show its marks as a look, as the answer does.
+                    const report = !ev.isError && this.toolNames.get(ev.id) === 'delegate';
+                    const paint = (l: string) => (ev.isError ? red(l) : report ? styleInline(l, '2', tty) : dim(l));
+                    const shown = lines.slice(0, 4).map((l, i) => this.line(`${i ? '    ' : dim('  ⎿ ')}${paint(l)}`));
                     if (lines.length > 4) shown.push(dim(`    … +${lines.length - 4} lines`));
                     this.w(`${shown.join('\n')}\n`);
                     this.spinner?.set('thinking');
@@ -235,10 +220,13 @@ export class TextRenderer {
                     this.newline();
                     this.w(`${this.line(`${tag} ${dim(toolLabel(e.name, e.input))}`)}\n`);
                 } else if (e.type === 'tool_result' && e.isError) {
-                    this.w(`${this.line(`${tag} ${red(oneLine(e.content, 140))}`)}\n`);
+                    this.w(`${this.line(`${tag} ${e.denied ? dim('not run (you said no)') : red(oneLine(e.content, 140))}`)}\n`);
                 } else if (e.type === 'notice' || e.type === 'error') {
                     this.newline();
-                    this.w(`${tag} ${e.type === 'error' ? red(e.message) : dim(e.message)}\n`);
+                    if (e.type === 'notice' && e.call) {
+                        this.callBlock(e.call, ev.name);
+                        this.w(`${this.line(`${tag} ${yellow(`! ${e.message}`)}`)}\n`);
+                    } else this.w(`${tag} ${e.type === 'error' ? red(e.message) : dim(e.message)}\n`);
                 } else if (e.type === 'turn_end') {
                     this.newline();
                     this.w(`${tag} ${dim(`done in ${e.rounds} step${e.rounds === 1 ? '' : 's'}`)}\n`);
@@ -247,9 +235,13 @@ export class TextRenderer {
             }
             case 'notice':
                 if (this.pretty && this.last === 'tool') {
-                    // Part of the tool step it follows (e.g. "yolo: not asked …").
+                    // Part of the tool step it follows. "yolo: not asked …" is the one sign that a risky call went
+                    // ahead on its own: yellow, with a mark, and under the (cut) tool line the whole call as it ran.
                     this.newline();
-                    this.w(`${this.line(dim(`  ⎿ ${ev.message}`))}\n`);
+                    if (ev.call) {
+                        this.callBlock(ev.call);
+                        this.w(`${this.line(yellow(`  ⎿ ! ${ev.message}`))}\n`);
+                    } else this.w(`${this.line(dim(`  ⎿ ${ev.message}`))}\n`);
                     return;
                 }
                 this.block('other');

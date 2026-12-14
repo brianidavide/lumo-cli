@@ -884,6 +884,7 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
         return a === 'y' || a === 'yes';
     }, terminalAskUser(ask), async (need) => /^y(es)?$/i.test((await ask(trustQuestion(need, opts.cwd))).trim()));
     const renderer = new TextRenderer();
+    renderer.separateFromPrompt = true;
     let lastUsage: StreamUsage | undefined;
     let remaining: StatusState['remaining'];
     let onApiKey = false;
@@ -1066,12 +1067,6 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
         }
         current = undefined;
         setTitle(`lumo-cli · ${where}`);
-    if (opts.updateCheck !== false && tty) {
-        void installKind()
-            .then(updateNotice)
-            .then((notice) => notice && process.stdout.write(dim(`${notice}\n`)))
-            .catch(() => undefined);
-    }
         if (opts.bell !== false && tty && Date.now() - started >= 10_000) process.stdout.write('\x07');
         // Messages typed too late for this turn become the next prompt.
         const late = agent.takeSteering();
