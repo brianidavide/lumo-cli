@@ -17,6 +17,8 @@ lumo-cli plugin list | update [name] | enable <name> | disable <name> | remove <
 
 Installed plugins and marketplaces are recorded in `~/.config/lumo-cli/plugins.json`, and clones are kept in `~/.config/lumo-cli/plugins/`. A private repository needs git credentials (`gh auth setup-git`, or an ssh URL).
 
+Plugins installed from git update by themselves: once a day, when an interactive session starts and before the plugins are loaded, lumo-cli moves every clone to the latest commit of its branch and says which plugins changed. It never asks for credentials. A repository it cannot reach is tried again the next day, and the installed copy stays as it is. `"pluginAutoUpdate": false` in `~/.config/lumo-cli/settings.json`, or `LUMO_CLI_NO_PLUGIN_UPDATE=1`, turns this off. A plugin installed from a local folder is read in place and needs no update.
+
 Plugins installed in Claude Code load only with `--claude-plugins` (or `"claudePlugins": true` in `~/.config/lumo-cli/settings.json`). They are off by default because their hooks would run without being asked for.
 
 In a session, `/plugins`, `/skills`, `/agents`, `/commands` and `/mcp` show what was loaded.
