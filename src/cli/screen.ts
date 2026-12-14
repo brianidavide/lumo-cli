@@ -46,13 +46,22 @@ const red = sgr('31');
 const ANSI = /\x1b\[[0-9;?]*[A-Za-z]|\x1b[78]/g;
 export const stripAnsi = (s: string) => s.replace(ANSI, '');
 
+/** Emoji below U+2E80 that terminals draw two columns wide (East Asian Wide): ✅ ❌ ⭐ ⚡ ✨ ❓ ➕ ... */
+const WIDE_SYMBOLS: [number, number][] = [
+    [0x231a, 0x231b], [0x23e9, 0x23ec], [0x23f0, 0x23f0], [0x23f3, 0x23f3], [0x25fd, 0x25fe], [0x2614, 0x2615], [0x2648, 0x2653], [0x267f, 0x267f],
+    [0x2693, 0x2693], [0x26a1, 0x26a1], [0x26aa, 0x26ab], [0x26bd, 0x26be], [0x26c4, 0x26c5], [0x26ce, 0x26ce], [0x26d4, 0x26d4], [0x26ea, 0x26ea],
+    [0x26f2, 0x26f3], [0x26f5, 0x26f5], [0x26fa, 0x26fa], [0x26fd, 0x26fd], [0x2705, 0x2705], [0x270a, 0x270b], [0x2728, 0x2728], [0x274c, 0x274c],
+    [0x274e, 0x274e], [0x2753, 0x2755], [0x2757, 0x2757], [0x2795, 0x2797], [0x27b0, 0x27b0], [0x27bf, 0x27bf], [0x2b1b, 0x2b1c], [0x2b50, 0x2b50],
+    [0x2b55, 0x2b55],
+];
+
 /** Display width: wide (CJK, emoji) code points count twice, combining marks not at all. */
 export function displayWidth(s: string): number {
     let w = 0;
     for (const ch of stripAnsi(s)) {
         const cp = ch.codePointAt(0)!;
         if (cp < 32 || (cp >= 0x300 && cp < 0x370) || cp === 0x200d || (cp >= 0xfe00 && cp <= 0xfe0f)) continue;
-        w += (cp >= 0x1100 && cp <= 0x115f) || (cp >= 0x2e80 && cp <= 0xa4cf) || (cp >= 0xac00 && cp <= 0xd7a3) || (cp >= 0xf900 && cp <= 0xfaff) || (cp >= 0xff00 && cp <= 0xff60) || (cp >= 0x1f300 && cp <= 0x1faff) ? 2 : 1;
+        w += (cp >= 0x1100 && cp <= 0x115f) || (cp >= 0x2e80 && cp <= 0xa4cf) || (cp >= 0xac00 && cp <= 0xd7a3) || (cp >= 0xf900 && cp <= 0xfaff) || (cp >= 0xff00 && cp <= 0xff60) || (cp >= 0x1f300 && cp <= 0x1faff) || (cp < 0x2e80 && cp >= 0x231a && WIDE_SYMBOLS.some(([a, b]) => cp >= a && cp <= b)) ? 2 : 1;
     }
     return w;
 }
@@ -145,13 +154,17 @@ export class PromptFrame {
         private readonly status: () => StatusState,
         private readonly out: NodeJS.WriteStream = process.stdout
     ) {
-        process.stdin.on('keypress', () => {
+        process.stdin.on('keypress', (_s: string, key: { name?: string } | undefined) => {
             // Node's readline writes typed characters at the end of the line without counting the rows
             // they take (no completer), so a later cursor move across a wrapped line redraws one row too
-            // low. Keep its count in step: this is what its own redraw sets.
+            // low. Keep its count in step: this is what its own redraw sets. Not after Enter: the line is
+            // gone and the cursor is on a fresh row, but the prompt that was shown is still the prompt, so
+            // the count would be the rows of that prompt, and the next prompt would move up by that many
+            // rows and erase the output above it (a question that wrapped, then the answer's last lines).
+            const submitted = key?.name === 'return' || key?.name === 'enter';
             setImmediate(() => {
                 const r = this.rl as Interface & { prevRows?: number; terminal?: boolean };
-                if (r.terminal) r.prevRows = r.getCursorPos().rows;
+                if (r.terminal) r.prevRows = submitted ? 0 : r.getCursorPos().rows;
             });
             this.schedule();
         });
