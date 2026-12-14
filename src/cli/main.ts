@@ -12,7 +12,7 @@ import { homedir } from 'node:os';
 import { parseArgs } from 'node:util';
 
 import { Agent, PERMISSION_MODES, parseMode, TOOL_IMAGES_PREFIX, type AgentEvent, type ApprovalRequest, type PermissionMode } from '../agent/agent.js';
-import { memoryFiles, remember } from '../agent/memory.js';
+import { memoryDir, memoryFacts, memoryFiles, remember } from '../agent/memory.js';
 import { loadSkills, skillDirs, type Skill } from '../agent/skills.js';
 import { HookRunner, readSettings } from '../agent/hooks.js';
 import { systemKeychain } from '../auth/keychain.js';
@@ -138,7 +138,8 @@ Interactive commands:
   /fork               continue in a copy      /sessions          saved sessions
   /export [file]      save this session as Markdown
   /rename <title>     name this session       /remember <note>   add a note to ./LUMO.md
-  /memory             show the notes files    /terse [on|off]    shortest answers
+  /memory             notes files and Lumo's memory               /init   Lumo writes a first LUMO.md
+  /terse [on|off]     shortest answers
   /feedback up|down [style|wrong|instructions|unsafe] [comment]   rate the last answer (asks before sending it)
   /sign [on|off]      end Lumo's commits with Co-authored-by: Lumo (off by default)
   /image <file>       attach an image          /usage, /limits    usage and remaining quota
@@ -198,11 +199,27 @@ let loadedSkills: Skill[] = [];
 let loadedAgents: AgentDefinition[] = [];
 let loadedCommands: SlashCommand[] = [];
 
+/** `/init`: Lumo looks at the project and writes (or improves) its LUMO.md. */
+function initPrompt(cwd: string, extra: string): string {
+    const existing = memoryFiles(cwd).filter((f) => f.scope === 'project').map((f) => f.path);
+    return (
+        `Look at this project and write LUMO.md in ${cwd}: the notes you will be given at the start of every session here. ` +
+        (existing.length ? `There are notes already (${existing.join(', ')}): read them, keep what is still true, do not repeat them. ` : '') +
+        'Explore first (list the folders, read the README, the package or build files, the CI and a few central source files). ' +
+        'Then write, briefly: what the project is; the commands to build, test, lint and run (exactly as they are run here); ' +
+        'the layout of the code and where the main parts are; the conventions that the code follows and a newcomer would get ' +
+        'wrong. Only what is true of this project and not obvious from a file name: no generic advice. ' +
+        'Under 100 lines. When done, say in two lines what you wrote.' +
+        (extra ? `\nThe user adds: ${extra}` : '')
+    );
+}
+
 /** A custom command line (`/name args`) expanded to its prompt, or undefined when it is not one. */
 async function customCommand(line: string, cwd: string): Promise<string | undefined> {
     const m = /^\/(\S+)\s*([\s\S]*)$/.exec(line.trim());
     if (!m) return undefined;
     const cmd = loadedCommands.find((c) => c.name === m[1]) ?? loadedCommands.filter((c) => c.name.split(':').pop() === m[1]).at(0);
+    if (!cmd && m[1] === 'init') return initPrompt(cwd, m[2]!.trim());
     return cmd ? expandCommand(cmd, m[2]!.trim(), cwd) : undefined;
 }
 
@@ -1345,12 +1362,21 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
                     }
                     process.stdout.write(`noted in ${await remember(opts.cwd, arg)}\n`);
                     break;
-                case 'memory':
-                    for (const f of memoryFiles(opts.cwd)) {
+                case 'memory': {
+                    const files = memoryFiles(opts.cwd);
+                    for (const f of files) {
                         const text = await readFile(f.path, 'utf8').catch(() => '');
                         process.stdout.write(`${bold(f.scope)} ${dim(f.path)}\n${text.trim() || dim('(empty)')}\n\n`);
                     }
+                    if (!files.length) process.stdout.write(dim(`no notes files (LUMO.md, CLAUDE.md, AGENTS.md); /init writes a first LUMO.md, /remember adds a line\n\n`));
+                    const facts = memoryFacts(opts.cwd);
+                    process.stdout.write(
+                        `${bold("Lumo's memory")} ${dim(memoryDir(opts.cwd))}\n${
+                            facts.length ? facts.map((f) => `${dim(`[${f.type}]`)} ${bold(f.name)} ${f.body.split('\n')[0]!.slice(0, 160)}`).join('\n') : dim('(empty: Lumo saves facts here as it learns them)')
+                        }\n`
+                    );
                     break;
+                }
                 case 'terse':
                     agent.setTerse(arg ? arg === 'on' : !agent.terse);
                     process.stdout.write(`terse: ${agent.terse ? 'on' : 'off'}\n`);

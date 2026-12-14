@@ -84,7 +84,8 @@ Interactive commands:
 | `/rewind [n]` | undo the last n exchanges |
 | `/fork` | continue in a copy of this session; the original is kept |
 | `/sessions`, `/rename <title>` | saved sessions; name this one |
-| `/remember <note>`, `/memory` | notes Lumo reads every time: `./LUMO.md` (and `AGENTS.md`) for the project, `~/.config/lumo-cli/LUMO.md` for you |
+| `/remember <note>`, `/memory` | notes Lumo reads every time: `LUMO.md` (or `CLAUDE.md`) and `AGENTS.md` in every folder from the repository's root down, `~/.config/lumo-cli/LUMO.md` for you; and Lumo's own private memory of the project (below) |
+| `/init` | Lumo looks at the project and writes a first `LUMO.md` |
 | `/terse [on\|off]` | shortest answers |
 | `/sign [on\|off]` | Lumo's commits end with `Co-authored-by: Lumo <lumo@proton.me>`, as in Lumo Code (off by default; `"sign": true` or your own trailer text in settings.json, or `--sign`). Added only to a plain `git commit` command, shown in the command before it runs |
 | `/feedback up\|down [style\|wrong\|instructions\|unsafe] [comment]` | rate the last answer for Proton, as the thumbs in the app; your prompt and Lumo's answer go with it only if you say yes when asked. Plan sign-in only |
@@ -153,6 +154,12 @@ Several delegations in the same reply run in parallel (at most 3 at once; their 
 ## Custom commands
 
 Commands use Claude Code's format: `<name>.md` in `./.lumo/commands/` or `~/.config/lumo-cli/commands/` (a subfolder adds a namespace: `git/commit.md` is `/git:commit`), with frontmatter `description`, `argument-hint`, `allowed-tools`. The body becomes the prompt: `$ARGUMENTS` and `$1`…`$9` take the arguments, `@path` puts in a file's content, and `` !`command` `` the output of a shell command (only when `allowed-tools` lists `Bash`). Run one as `/<name> args`, in the REPL or with `-p`; `/commands` lists them.
+
+## Memory
+
+Lumo keeps its own memory of each project, outside the repository: `~/.config/lumo-cli/projects/<project>/memory/`, one Markdown file per fact (who you are and how you like to work, corrections, decisions of the project, where to find things) and `MEMORY.md` as the index. It saves and corrects facts by itself with its `remember` and `forget` tools, and it gets them at the start of every session in that project. `/memory` shows them; they are plain files, so you can edit or delete them.
+
+Notes meant for everyone who uses the repository go in `LUMO.md` (`/remember`, `/init`, or by asking Lumo to put a note "in the project").
 
 ## Plugins
 
