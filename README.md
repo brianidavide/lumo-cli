@@ -169,7 +169,7 @@ lumo-cli plugin marketplace add owner/repo
 lumo-cli plugin list | update | enable | disable | remove <name>
 ```
 
-A lumo-cli plugin has the same format as a Claude Code plugin, so one plugin works in both. It can add a `.lumo-plugin/plugin.json` for lumo-cli's own settings (Lumo model of each sub-agent, minimum lumo-cli version). How to write one: [docs/plugin.md](docs/plugin.md); a complete example: [examples/plugin-esempio](examples/plugin-esempio).
+Plugins installed from git update by themselves once a day, when a session starts (`"pluginAutoUpdate": false` in `settings.json` turns it off). A lumo-cli plugin has the same format as a Claude Code plugin, so one plugin works in both. It can add a `.lumo-plugin/plugin.json` for lumo-cli's own settings (Lumo model of each sub-agent, minimum lumo-cli version). How to write one: [docs/plugin.md](docs/plugin.md); a complete example: [examples/plugin-esempio](examples/plugin-esempio).
 
 lumo-cli loads Claude Code plugins: their skills (`<plugin>:<skill>`), sub-agents (`<plugin>:<agent>`), hooks (`hooks/hooks.json`, with `CLAUDE_PLUGIN_ROOT`) and MCP servers (`.mcp.json`, tools named `mcp__plugin_<plugin>_<server>__<tool>`, as in Claude Code).
 

@@ -34,7 +34,7 @@ import { attachBlocks, attachMentions } from '../agent/attachments.js';
 import { ACP_MODES, eventToUpdates, mcpServersFromAcp, permissionRequest, promptFromBlocks, type SessionUpdate } from '../acp/translate.js';
 import { commandDirs, expandCommand, loadCommands, type SlashCommand } from '../agent/commands.js';
 import { agentDirs, DEFAULT_AGENT_MODELS, loadAgents, routeModel, type AgentDefinition, type AgentModelTable } from '../agent/subagents.js';
-import { addMarketplace, addPlugin, installedPlugins, listMarketplaces, readState, removeMarketplace, removePlugin, setPluginEnabled, updatePlugins } from '../agent/plugin-store.js';
+import { addMarketplace, addPlugin, autoUpdatePlugins, installedPlugins, listMarketplaces, readState, removeMarketplace, removePlugin, setPluginEnabled, updatePlugins } from '../agent/plugin-store.js';
 import { discoverPlugins, dormantPluginsNote, pluginAgentModels, pluginCommandsDir, pluginAgentsDir, pluginHooks, pluginMcpConfig, pluginSkillsDir, type Plugin } from '../agent/plugins.js';
 import { addPersonalServer, loadMcpConfigs, McpHub, mcpLogin, parseMcpConfig, personalMcpFile, personalServers, removePersonalServer, setPersonalServerDisabled, type McpServerConfig, type McpServerStatus } from '../agent/mcp.js';
 import { isEphemeral, latestSession, listSessions, loadSession as loadSavedSession, loadTurns, renameSession, saveTurns, searchSessions, sessionMarkdown, setEphemeral } from '../agent/sessions.js';
@@ -155,6 +155,8 @@ Interactive commands:
 interface Options {
     /** Look for a new version once a day at the start of an interactive session. */
     updateCheck?: boolean;
+    /** Update installed plugins once a day at the start of an interactive session (settings "pluginAutoUpdate", LUMO_CLI_NO_PLUGIN_UPDATE=1). */
+    pluginAutoUpdate?: boolean;
     /** Co-authored-by trailer for Lumo's commits (--sign, settings "sign", /sign). */
     sign?: string;
     /** Ring the terminal bell when a long turn ends (settings "bell", LUMO_CLI_BELL=0). */
@@ -883,6 +885,11 @@ async function cmdPlugin(rest: string[], cwd: string): Promise<void> {
 
 /** Interactive REPL. */
 async function runInteractive(opts: Options, initialPrompt: string | undefined): Promise<void> {
+    if (opts.pluginAutoUpdate !== false && process.stdout.isTTY && process.stdin.isTTY) {
+        const r = await autoUpdatePlugins().catch(() => undefined);
+        if (r?.updated.length) process.stdout.write(dim(`plugins updated: ${r.updated.join(', ')}\n`));
+        if (r?.failed.length) process.stdout.write(dim(`plugins not updated (tried again tomorrow; lumo-cli plugin update shows why): ${r.failed.join(', ')}\n`));
+    }
     const rl = createInterface({ input: process.stdin, output: process.stdout, terminal: true });
     // Lines typed before a prompt is shown (at startup, while Lumo works) wait for the next main prompt
     // instead of being lost. Questions (approvals, ask_user) take only a line typed after they appear.
@@ -1973,6 +1980,7 @@ async function main(): Promise<void> {
         compactAt,
         ...(signature ? { sign: signature } : {}),
         updateCheck: !settingOff('updateCheck') && process.env.LUMO_CLI_NO_UPDATE_CHECK !== '1' && !process.env.CI,
+        pluginAutoUpdate: !settingOff('pluginAutoUpdate') && process.env.LUMO_CLI_NO_PLUGIN_UPDATE !== '1' && !process.env.CI,
         bell: !settingOff('bell') && process.env.LUMO_CLI_BELL !== '0',
         terminalTitle: !settingOff('terminalTitle'),
         ...(contextWindow ? { contextWindow } : {}),
