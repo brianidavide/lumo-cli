@@ -178,6 +178,6 @@ export function permissionRequest(req: ApprovalRequest, toolCallId: string, cwd:
 export const ACP_MODES = [
     { id: 'ask', name: 'Ask', description: 'Ask before editing files or running commands' },
     { id: 'auto-edit', name: 'Auto-edit', description: 'Edit files without asking; ask before commands' },
-    { id: 'yolo', name: 'Yolo', description: 'Act without asking (risky actions still need a yes)' },
+    { id: 'yolo', name: 'Yolo', description: 'Act without asking, risky actions included' },
     { id: 'plan', name: 'Plan', description: 'Read-only: explore and propose a plan' },
 ] as const;

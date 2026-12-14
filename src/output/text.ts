@@ -1,7 +1,8 @@
 /** Human-readable terminal rendering of agent events. */
 import type { AgentEvent } from '../agent/agent.js';
 import type { StreamUsage } from '../lumo/types.js';
-import type { Spinner } from '../cli/screen.js';
+import { fit, type Spinner } from '../cli/screen.js';
+import { Wrapper } from './wrap.js';
 
 const tty = process.stdout.isTTY && !process.env.NO_COLOR;
 const c = (code: string) => (s: string) => (tty ? `\x1b[${code}m${s}\x1b[0m` : s);
@@ -81,8 +82,14 @@ function summarizeResult(content: string): string[] {
     return content.split('\n');
 }
 
+type Block = 'thinking' | 'text' | 'tool' | 'other';
+
 export class TextRenderer {
     private inReasoning = false;
+    /** Colour terminal: wrap between words, draw Markdown, keep blocks apart. Pipes get the raw text. */
+    private readonly pretty: boolean;
+    private wrap: Wrapper | undefined;
+    private last: Block | undefined;
     private atLineStart = true;
     private queuedShown = false;
     private quiet = new Set<string>();
@@ -96,8 +103,30 @@ export class TextRenderer {
 
     constructor(
         private readonly out: NodeJS.WritableStream = process.stdout,
-        private readonly showReasoning = true
-    ) {}
+        private readonly showReasoning = true,
+        pretty?: boolean
+    ) {
+        const o = out as NodeJS.WriteStream;
+        this.pretty = pretty ?? (Boolean(o.isTTY) && !process.env.NO_COLOR && process.env.TERM !== 'dumb' && !process.env.LUMO_CLI_PLAIN);
+    }
+
+    private get cols(): number {
+        return Math.max(40, ((this.out as NodeJS.WriteStream).columns || 80) - 1);
+    }
+
+    /** Close the open text block and start a new kind of output, with a blank line between kinds. */
+    private block(kind: Block): void {
+        this.wrap?.end();
+        this.wrap = undefined;
+        this.newline();
+        if (this.pretty && this.last && this.last !== kind) this.w('\n');
+        this.last = kind;
+    }
+
+    /** One line, cut to the terminal width in pretty mode. */
+    private line(s: string): string {
+        return this.pretty ? fit(s, this.cols) : s;
+    }
 
     private w(s: string): void {
         if (!s) return;
@@ -121,6 +150,16 @@ export class TextRenderer {
                 return;
             case 'reasoning':
                 if (!this.showReasoning) return;
+                if (this.pretty) {
+                    if (!this.inReasoning) {
+                        this.block('thinking');
+                        this.w(`${dim('✻ thinking')}\n`);
+                        this.wrap = new Wrapper((t) => this.w(t), () => this.cols, { base: '2;3', gutter: dim('│ ') });
+                        this.inReasoning = true;
+                    }
+                    this.wrap?.push(ev.text);
+                    return;
+                }
                 if (!this.inReasoning) {
                     this.newline();
                     this.w(dim('thinking: '));
@@ -129,6 +168,15 @@ export class TextRenderer {
                 this.w(dim(ev.text));
                 return;
             case 'text':
+                if (this.pretty) {
+                    if (this.inReasoning || !this.wrap) {
+                        this.inReasoning = false;
+                        this.block('text');
+                        this.wrap = new Wrapper((t) => this.w(t), () => this.cols, { base: '', gutter: '' });
+                    }
+                    this.wrap.push(ev.text);
+                    return;
+                }
                 if (this.inReasoning) {
                     this.inReasoning = false;
                     this.newline();
@@ -137,20 +185,31 @@ export class TextRenderer {
                 return;
             case 'text_end':
                 this.inReasoning = false;
+                this.wrap?.end();
+                this.wrap = undefined;
                 this.newline();
                 return;
             case 'tool_use':
-                this.newline();
+                this.inReasoning = false;
+                this.block('tool');
                 if (ev.name === 'ask_user_questions') {
                     this.quiet.add(ev.id); // the questions themselves are the display
                     return;
                 }
-                this.w(`${cyan(ev.local ? '●' : '◆')} ${cyan(toolLabel(ev.name, ev.input))}${ev.local ? '' : dim(' (Lumo)')}\n`);
+                this.w(`${this.line(`${cyan(ev.local ? '●' : '◆')} ${cyan(toolLabel(ev.name, ev.input))}${ev.local ? '' : dim(' (Lumo)')}`)}\n`);
                 this.spinner?.set(oneLine(toolLabel(ev.name, ev.input), 60));
                 return;
             case 'tool_result': {
                 if (this.quiet.has(ev.id) && !ev.isError) return;
                 const lines = summarizeResult(ev.content);
+                if (this.pretty) {
+                    while (lines.length > 1 && !lines[lines.length - 1]!.trim()) lines.pop();
+                    const shown = lines.slice(0, 4).map((l, i) => this.line(`${i ? '    ' : dim('  ⎿ ')}${ev.isError ? red(l) : dim(l)}`));
+                    if (lines.length > 4) shown.push(dim(`    … +${lines.length - 4} lines`));
+                    this.w(`${shown.join('\n')}\n`);
+                    this.spinner?.set('thinking');
+                    return;
+                }
                 const shown = lines.slice(0, 4).map((l) => (l.length > 160 ? `${l.slice(0, 159)}…` : l));
                 const more = lines.length > 4 ? dim(` … (+${lines.length - 4} lines)`) : '';
                 this.w(`  ${ev.isError ? red(shown.join('\n  ')) : dim(shown.join('\n  '))}${more}\n`);
@@ -158,11 +217,14 @@ export class TextRenderer {
                 return;
             }
             case 'image':
-                this.newline();
+                this.block('other');
                 this.w(`${green('🖼')}  image saved: ${ev.path}\n`);
                 return;
             case 'subagent': {
                 const e = ev.event;
+                if (e.type === 'tool_use' || e.type === 'notice' || e.type === 'error' || e.type === 'turn_end' || (e.type === 'tool_result' && e.isError)) {
+                    if (this.last !== 'tool') this.block('tool');
+                }
                 const tag = magentaish(`  ↳ ${ev.name}`);
                 if (e.type === 'tool_use') {
                     this.newline();
@@ -179,16 +241,26 @@ export class TextRenderer {
                 return;
             }
             case 'notice':
-                this.newline();
+                if (this.pretty && this.last === 'tool') {
+                    // Part of the tool step it follows (e.g. "yolo: not asked …").
+                    this.newline();
+                    this.w(`${this.line(dim(`  ⎿ ${ev.message}`))}\n`);
+                    return;
+                }
+                this.block('other');
                 this.w(dim(`… ${ev.message}\n`));
                 return;
             case 'error':
-                this.newline();
+                this.block('other');
                 this.w(red(`✗ ${ev.message}\n`));
                 return;
             case 'turn_end': {
                 this.queuedShown = false;
+                this.inReasoning = false;
+                this.wrap?.end();
+                this.wrap = undefined;
                 this.newline();
+                this.last = undefined;
                 const rl = ev.usage?.remaining_limits;
                 const ctx = contextShare(ev.usage, this.contextWindow);
                 const parts = [

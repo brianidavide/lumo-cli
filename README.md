@@ -55,10 +55,10 @@ Permission modes:
 | --- | --- |
 | `ask` (default) | reads freely; asks before writing files or running commands |
 | `auto-edit` / `--auto-edit` | edits files on its own; asks before running commands |
-| `yolo` / `--yolo` | acts without asking |
+| `yolo` / `--yolo` | acts without asking, also for the risky actions below (they are only marked in the output) |
 | `plan` / `--plan` | read and search only |
 
-In an interactive session Shift+Tab cycles the modes. Whatever the mode, some actions are always confirmed: administrator commands, deleting outside the project, sending data over the network, `git push`, publishing packages, touching credentials or `.env` files, editing files outside the project. In `yolo` and `auto-edit`, once web results or files from outside the project enter the conversation, every action is confirmed again: text from the web could contain instructions meant to hijack Lumo. Without a terminal to ask (scripts, `-p` with no TTY, hosts), always-confirmed actions are refused.
+In an interactive session Shift+Tab cycles the modes. In `ask` and `auto-edit` some actions are always confirmed: administrator commands, deleting outside the project, sending data over the network, `git push`, publishing packages, touching credentials or `.env` files, editing files outside the project. In `auto-edit`, once web results or files from outside the project enter the conversation, every action is confirmed again: text from the web could contain instructions meant to hijack Lumo. `yolo` asks nothing: choose it only when you accept that risk. Without a terminal to ask (scripts, `-p` with no TTY, hosts), always-confirmed actions are refused, except in `yolo`.
 
 **Permission rules** keep your choices across sessions, in Claude Code's format, in `~/.config/lumo-cli/settings.json` or the project's `.lumo/settings.json` / `.lumo/settings.local.json`:
 
@@ -66,7 +66,7 @@ In an interactive session Shift+Tab cycles the modes. Whatever the mode, some ac
 { "permissions": { "allow": ["Bash(npm test)", "Bash(git diff:*)", "Edit(src/**)"], "ask": ["Bash(git commit:*)"], "deny": ["Read(.env)", "mcp__slack__post"] } }
 ```
 
-A rule is a tool name (`Bash`, `Read`, `Edit`, `Write`, `Glob`, `Grep`, `mcp__server`, `mcp__server__tool`, or lumo-cli's own names) with an optional pattern: the command for `Bash` (exact, `prefix:*`, or `*` wildcards), a path glob for `Read`/`Edit`/`Write` (relative to the project, `~/…`, `//absolute`). `deny` wins over `ask`, `ask` over `allow`; `ask` asks even in `yolo`; no rule skips the always-confirmed actions. At a prompt, `s` saves the rule for that call in `.lumo/settings.local.json`.
+A rule is a tool name (`Bash`, `Read`, `Edit`, `Write`, `Glob`, `Grep`, `mcp__server`, `mcp__server__tool`, or lumo-cli's own names) with an optional pattern: the command for `Bash` (exact, `prefix:*`, or `*` wildcards), a path glob for `Read`/`Edit`/`Write` (relative to the project, `~/…`, `//absolute`). `deny` wins over `ask`, `ask` over `allow`; `ask` asks even in `yolo`; no rule skips the always-confirmed actions (only `yolo` does). At a prompt, `s` saves the rule for that call in `.lumo/settings.local.json`.
 
 **Project trust.** A cloned repository could bring its own hooks (commands lumo-cli runs) and `allow` rules. Those in a project's `.lumo/` files apply only once you trust the folder: lumo-cli asks the first time (`lumo-cli trust [dir]` does it beforehand; hosts that already asked the user can set `LUMO_CLI_TRUST_PROJECT=1`). Its `ask` and `deny` rules always apply. Trusted folders are listed in `~/.config/lumo-cli/trusted.json`.
 
@@ -116,13 +116,13 @@ lumo-cli mcp list                                  # mcp tools <name>, mcp enabl
 lumo-cli --mcp-config servers.json                 # or inline JSON; --strict-mcp-config ignores mcp.json
 ```
 
-**Proton Mail.** `lumo-cli mcp add proton-mail` connects your mailbox through [Proton Mail Bridge](https://proton.me/mail/bridge), which decrypts mail on your computer and serves it on 127.0.0.1: nothing goes anywhere else. It asks for the username, password, ports and security Bridge shows for the account (Bridge's password, not your Proton one; it is kept in the system keychain). Lumo gets the same four tools as in Lumo Code and the desktop app: `list_messages`, `search_messages`, `read_message` (read-only), and `send_email`, which asks you every time, also in `yolo`. Mail text counts as outside content, like every MCP result.
+**Proton Mail.** `lumo-cli mcp add proton-mail` connects your mailbox through [Proton Mail Bridge](https://proton.me/mail/bridge), which decrypts mail on your computer and serves it on 127.0.0.1: nothing goes anywhere else. It asks for the username, password, ports and security Bridge shows for the account (Bridge's password, not your Proton one; it is kept in the system keychain). Lumo gets the same four tools as in Lumo Code and the desktop app: `list_messages`, `search_messages`, `read_message` (read-only), and `send_email`, which asks you every time, except in `yolo`. Mail text counts as outside content, like every MCP result.
 
 **Sign-in.** Most hosted servers (GitHub, Slack, Linear, Notion…) ask for OAuth. `lumo-cli mcp login <name>` opens the browser, registers lumo-cli with the server if it allows it, and keeps the tokens in the system keychain (or `~/.config/lumo-cli/mcp-auth/`, readable only by you); they are refreshed by themselves. A session never opens the browser: a server that needs signing in shows `needs sign-in: lumo-cli mcp login <name>` in `mcp list`. The browser comes back to `http://127.0.0.1:33418/callback`; when the server wants a registered app, give it in the config: `"oauth": {"clientId": "…", "clientSecret": "…", "redirectPort": 33418, "scopes": ["…"]}`.
 
 **Many tools.** `"tools": [...]` and `"excludeTools": [...]` keep or drop tools of a server. Above about 12,000 characters of MCP tool definitions, the tools are not all sent: Lumo gets `search_tools` and `enable_tools`, looks up what it needs and turns it on, which saves context and tells Proton less about what you have connected. `"defer": false` keeps a server's tools always sent, `"defer": true` always looked up.
 
-Tools the server marks read-only run without asking; the others follow the command approval rules. MCP results count as outside content: in `yolo` and `auto-edit` the next actions are confirmed again. Mark a server you trust with `"trusted": true` to skip that. Tool definitions go to Proton outside the encrypted messages, as for every client tool: don't put secrets in them.
+Tools the server marks read-only run without asking; the others follow the command approval rules. MCP results count as outside content: in `auto-edit` the next actions are confirmed again. Mark a server you trust with `"trusted": true` to skip that. Tool definitions go to Proton outside the encrypted messages, as for every client tool: don't put secrets in them.
 
 ## Local tools in short
 
