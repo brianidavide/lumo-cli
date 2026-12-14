@@ -59,10 +59,12 @@ export type AgentEvent =
     | { type: 'reasoning'; text: string }
     | { type: 'text_end' }
     | { type: 'tool_use'; id: string; name: string; input: unknown; local: boolean }
-    | { type: 'tool_result'; id: string; content: string; isError: boolean }
+    /** `denied`: the person said no to the confirmation (not a failure of the tool). */
+    | { type: 'tool_result'; id: string; content: string; isError: boolean; denied?: boolean }
     | { type: 'image'; id: string; path: string }
     | { type: 'usage'; usage: StreamUsage }
-    | { type: 'notice'; message: string }
+    /** `call`: the tool call the notice is about (for "yolo: not asked", so the renderer can show what ran). */
+    | { type: 'notice'; message: string; call?: { name: string; input: Record<string, unknown> } }
     | { type: 'subagent'; name: string; event: AgentEvent }
     | { type: 'error'; code: string; message: string }
     | { type: 'turn_end'; text: string; rounds: number; usage?: StreamUsage; isError: boolean };
@@ -663,7 +665,7 @@ export class Agent {
                     const started = early.get(call.id);
                     if (!started) emit({ type: 'tool_use', id: call.id, name: call.name, input, local: true });
                     const outcome = await (started ?? this.execute(call.name, input, signal));
-                    emit({ type: 'tool_result', id: call.id, content: outcome.content, isError: Boolean(outcome.isError) });
+                    emit({ type: 'tool_result', id: call.id, content: outcome.content, isError: Boolean(outcome.isError), ...(outcome.denied ? { denied: true } : {}) });
                     this.turns.push({
                         role: 'tool_call',
                         content: JSON.stringify({ id: call.id, name: call.name, arguments: input }),
@@ -720,14 +722,16 @@ export class Agent {
         if (mode === 'plan' && !tool.readOnly) {
             return { action: 'deny', why: 'Plan mode: this action is not allowed. Propose it in your plan instead.' };
         }
+        // yolo is the user's explicit choice to act without being asked: the built-in checks and the
+        // outside-content check give way; only the user's own deny/ask rules (and hooks) still apply.
+        if (mode === 'yolo') return rule?.action === 'ask' ? { action: 'ask' } : { action: 'allow' };
         const risky = riskyCall(name, input, this.opts.cwd);
         if (risky) return { action: 'ask', reason: risky };
         if (rule?.action === 'ask') return { action: 'ask' };
         if (tool.readOnly || rule?.action === 'allow') return { action: 'allow' };
-        if (this.tainted && (mode === 'yolo' || mode === 'auto-edit')) {
+        if (this.tainted && mode === 'auto-edit') {
             return { action: 'ask', reason: 'the conversation contains content from outside (web or files outside the project)' };
         }
-        if (mode === 'yolo') return { action: 'allow' };
         if (mode === 'auto-edit' && !tool.exec) return { action: 'allow' };
         return { action: 'ask' };
     }
@@ -784,6 +788,7 @@ export class Agent {
             if (o.permission === 'allow' && !risky) decision = { action: 'allow' };
         }
         const change = tool.plan ? await tool.plan(input, { cwd: this.opts.cwd }).catch(() => undefined) : undefined;
+        if (risky && decision.action === 'allow' && this.opts.mode === 'yolo') this.emitCurrent({ type: 'notice', message: `yolo: not asked (${risky})`, call: { name, input } });
         if (decision.action === 'ask') {
             if (!this.opts.approve) {
                 // No one to ask (scripts, hosts). In an autonomous mode chosen by the host, calls that
@@ -803,7 +808,7 @@ export class Agent {
                     ...(decision.reason ? { reason: decision.reason } : {}),
                     ...(change ? { change } : {}),
                 });
-                if (!ok) return { content: 'The user denied this action.', isError: true };
+                if (!ok) return { content: 'The user denied this action.', isError: true, denied: true };
             }
         }
         if (name === 'read_file' && typeof input.file_path === 'string' && isOutsideProject(this.opts.cwd, input.file_path)) {

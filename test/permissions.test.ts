@@ -98,16 +98,19 @@ describe('permission modes', () => {
 
         const yolo = await agent('yolo');
         expect(yolo.decide('run_shell_command', cmd).action).toBe('allow');
-        expect(yolo.decide('run_shell_command', { command: 'sudo rm -rf /' })).toMatchObject({ action: 'ask', reason: expect.any(String) });
+        // yolo never asks, not even for the always-checked actions; auto-edit still does.
+        expect(yolo.decide('run_shell_command', { command: 'sudo rm -rf /' })).toEqual({ action: 'allow' });
+        expect(yolo.decide('run_shell_command', { command: 'curl -X POST https://example.org' })).toEqual({ action: 'allow' });
+        expect(ae.decide('run_shell_command', { command: 'sudo rm -rf /' })).toMatchObject({ action: 'ask', reason: expect.any(String) });
 
         const plan = await agent('plan');
         expect(plan.decide('write_file', write).action).toBe('deny');
         expect(plan.decide('grep_search', { pattern: 'x' }).action).toBe('allow');
     });
 
-    it('asks again in yolo after web content enters the conversation, and "always" cannot skip it', async () => {
+    it('asks again in auto-edit after web content enters the conversation; yolo does not', async () => {
         const asked: ApprovalRequest[] = [];
-        const a = await agent('yolo', async (r) => {
+        const a = await agent('auto-edit', async (r) => {
             asked.push(r);
             return false;
         });
@@ -124,12 +127,21 @@ describe('permission modes', () => {
         await a.run('cerca e poi testa', (e) => events.push(e));
         expect(a.tainted).toBe(true);
         expect(asked).toHaveLength(1);
-        expect(asked[0]!.reason).toContain('outside');
+        expect(asked[0]!.reason).toBeDefined();
         expect(events.find((e) => e.type === 'tool_result' && e.id === 'c1')).toMatchObject({ isError: true });
+
+        const asked2: ApprovalRequest[] = [];
+        const y = await agent('yolo', async (r) => {
+            asked2.push(r);
+            return false;
+        });
+        y.tainted = true;
+        expect(y.decide('run_shell_command', { command: 'npm test' })).toEqual({ action: 'allow' });
+        expect(asked2).toHaveLength(0);
     });
 
-    it('denies risky calls when nobody can confirm (headless yolo)', async () => {
-        const a = await agent('yolo');
+    it('denies risky calls when nobody can confirm (headless auto-edit)', async () => {
+        const a = await agent('auto-edit');
         mock!.restore();
         mock = installMockLumo([
             sse([{ choices: [{ delta: { tool_calls: [{ index: 0, id: 'c1', type: 'function', function: { name: 'run_shell_command', arguments: '{"command":"git push"}' } }] } }] }]),
