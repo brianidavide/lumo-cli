@@ -3,7 +3,7 @@
  * Lumo Code's sessions__search / sessions__read and the web app's search over past chats) and the
  * project notes in LUMO.md (as Lumo Code's memory__remember; `/remember` is the user's version).
  */
-import { remember } from '../memory.js';
+import { forgetFact, MEMORY_TYPES, remember, saveFact } from '../memory.js';
 import { loadSession, searchSessions, sessionMarkdown } from '../sessions.js';
 import { num, str, type LocalTool } from './types.js';
 
@@ -78,20 +78,51 @@ export const rememberTool: LocalTool = {
         function: {
             name: 'remember',
             description:
-                "Add a short note to the project's LUMO.md, which is given to you at the start of every session here. " +
-                'Use it for durable facts the user wants kept (conventions, commands, preferences), not for the current task.',
+                'Save a durable fact in your memory of this project, given to you at the start of every later session here. ' +
+                'where "memory" (default): your private memory, outside the repository; one fact per name, and the same name ' +
+                'replaces the old fact. where "project": a line in the project\'s LUMO.md, shared with everyone who uses the ' +
+                'repository: only when the user asks for it. Not for details of the current task.',
             parameters: {
                 type: 'object',
-                properties: { note: { type: 'string', description: 'One line' } },
+                properties: {
+                    name: { type: 'string', description: 'Short kebab-case name of the fact, e.g. "uses-pnpm" (memory only)' },
+                    note: { type: 'string', description: 'The fact. For feedback and project facts, add why and how to apply it.' },
+                    description: { type: 'string', description: 'One line: what the fact is about, to tell later if it matters' },
+                    type: { type: 'string', enum: [...MEMORY_TYPES], description: 'user: who the user is; feedback: how to work (corrections, confirmed ways); project: decisions and constraints; reference: where to find things' },
+                    where: { type: 'string', enum: ['memory', 'project'] },
+                },
                 required: ['note'],
             },
         },
     },
-    describe: (a) => `remember "${String(a.note ?? '').slice(0, 80)}"`,
+    describe: (a) => `remember ${a.where === 'project' ? 'in LUMO.md' : `"${String(a.name ?? '')}"`}: ${String(a.note ?? '').slice(0, 80)}`,
     async run(args, ctx) {
-        const note = str(args, 'note').replace(/\s+/g, ' ').trim();
+        const note = str(args, 'note').trim();
         if (!note) return { content: 'Empty note.', isError: true };
-        const path = await remember(ctx.cwd, note.slice(0, 500));
-        return { content: `Noted in ${path}.` };
+        if (args.where === 'project') {
+            const path = await remember(ctx.cwd, note.replace(/\s+/g, ' ').slice(0, 500));
+            return { content: `Noted in ${path}.` };
+        }
+        const opt = (k: string) => (typeof args[k] === 'string' ? (args[k] as string).trim() : '');
+        const name = opt('name') || note.split(/\s+/).slice(0, 5).join(' ');
+        const file = await saveFact(ctx.cwd, { name, body: note.slice(0, 4000), description: opt('description'), type: opt('type') });
+        return { content: `Saved in ${file}.` };
+    },
+};
+
+export const forgetTool: LocalTool = {
+    readOnly: false,
+    definition: {
+        type: 'function',
+        function: {
+            name: 'forget',
+            description: 'Remove a fact from your private memory of this project, by its name, when it is wrong or no longer true.',
+            parameters: { type: 'object', properties: { name: { type: 'string' } }, required: ['name'] },
+        },
+    },
+    describe: (a) => `forget "${String(a.name ?? '')}"`,
+    async run(args, ctx) {
+        const name = str(args, 'name');
+        return (await forgetFact(ctx.cwd, name)) ? { content: `Forgot "${name}".` } : { content: `No fact named "${name}".`, isError: true };
     },
 };
