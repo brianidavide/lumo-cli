@@ -34,7 +34,7 @@ import { attachBlocks, attachMentions } from '../agent/attachments.js';
 import { ACP_MODES, eventToUpdates, mcpServersFromAcp, permissionRequest, promptFromBlocks, type SessionUpdate } from '../acp/translate.js';
 import { commandDirs, expandCommand, loadCommands, type SlashCommand } from '../agent/commands.js';
 import { agentDirs, DEFAULT_AGENT_MODELS, loadAgents, routeModel, type AgentDefinition, type AgentModelTable } from '../agent/subagents.js';
-import { discoverPlugins, pluginAgentsDir, pluginHooks, pluginMcpConfig, pluginSkillsDir, type Plugin } from '../agent/plugins.js';
+import { discoverPlugins, dormantPluginsNote, pluginAgentsDir, pluginHooks, pluginMcpConfig, pluginSkillsDir, type Plugin } from '../agent/plugins.js';
 import { addPersonalServer, loadMcpConfigs, McpHub, mcpLogin, parseMcpConfig, personalMcpFile, personalServers, removePersonalServer, setPersonalServerDisabled, type McpServerConfig, type McpServerStatus } from '../agent/mcp.js';
 import { isEphemeral, latestSession, listSessions, loadSession as loadSavedSession, loadTurns, renameSession, saveTurns, searchSessions, sessionMarkdown, setEphemeral } from '../agent/sessions.js';
 import { interpretReply, type AskUser, type QuestionAnswer } from '../agent/tools/ask-user.js';
@@ -385,6 +385,7 @@ async function makeAgent(opts: Options, approve?: (req: ApprovalRequest) => Prom
     if (rules.invalid.length) process.stderr.write(yellow(`lumo-cli: permission rules not understood: ${rules.invalid.join(', ')}\n`));
     const claudePlugins = opts.claudePlugins || settings.some((x) => (!x.project || trusted) && x.data.claudePlugins === true);
     const plugins = await discoverPlugins([...opts.pluginDirs, ...(await protonPluginDirs().catch(() => []))], opts.cwd, claudePlugins);
+    const setupNote = await dormantPluginsNote(plugins, claudePlugins);
     const skills = [
         ...(await loadSkills(skillDirs(opts.cwd, opts.skillDirs))),
         ...(await Promise.all(plugins.map((p) => loadSkills([pluginSkillsDir(p)], p.name)))).flat(),
@@ -444,6 +445,7 @@ async function makeAgent(opts: Options, approve?: (req: ApprovalRequest) => Prom
         ...(opts.aspect ? { imageAspectRatio: opts.aspect } : {}),
         ...(opts.jsonSchema ? { jsonSchema: opts.jsonSchema } : {}),
         ...(opts.appendSystemPrompt ? { appendSystemPrompt: opts.appendSystemPrompt } : {}),
+        ...(setupNote ? { setupNote } : {}),
         ...(approve ? { approve } : {}),
         ...(askUser ? { askUser } : {}),
     });
