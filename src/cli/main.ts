@@ -37,7 +37,7 @@ import { agentDirs, DEFAULT_AGENT_MODELS, loadAgents, routeModel, type AgentDefi
 import { addMarketplace, addPlugin, autoUpdatePlugins, installedPlugins, listMarketplaces, readState, removeMarketplace, removePlugin, setPluginEnabled, updatePlugins } from '../agent/plugin-store.js';
 import { discoverPlugins, dormantPluginsNote, pluginAgentModels, pluginCommandsDir, pluginAgentsDir, pluginHooks, pluginMcpConfig, pluginSkillsDir, type Plugin } from '../agent/plugins.js';
 import { addPersonalServer, loadMcpConfigs, McpHub, mcpLogin, parseMcpConfig, personalMcpFile, personalServers, removePersonalServer, setPersonalServerDisabled, type McpServerConfig, type McpServerStatus } from '../agent/mcp.js';
-import { isEphemeral, latestSession, listSessions, loadSession as loadSavedSession, loadTurns, renameSession, saveTurns, searchSessions, sessionMarkdown, setEphemeral } from '../agent/sessions.js';
+import { isEphemeral, latestSession, listSessions, loadSession as loadSavedSession, loadTurns, renameSession, saveTurns, searchSessions, sessionMarkdown, setEphemeral, withProgressSaves } from '../agent/sessions.js';
 import { interpretReply, type AskUser, type QuestionAnswer } from '../agent/tools/ask-user.js';
 import { shellTool } from '../agent/tools/shell.js';
 import { ALL_TOOLS } from '../agent/tools/index.js';
@@ -494,6 +494,9 @@ async function makeAgent(opts: Options, approve?: (req: ApprovalRequest) => Prom
     return agent;
 }
 
+/** A save during a request that fails is reported, and the request goes on. */
+const saveFailed = (err: unknown) => process.stderr.write(`lumo-cli: could not save the session: ${err instanceof Error ? err.message : String(err)}\n`);
+
 /** ACP (Agent Client Protocol) over stdio, for Zed and other ACP editors. */
 async function runAcp(base: Options): Promise<void> {
     const acp = await import('@agentclientprotocol/sdk');
@@ -580,15 +583,21 @@ async function runAcp(base: Options): Promise<void> {
             s.abort = new AbortController();
             let end: { isError: boolean; text: string } | undefined;
             let errorCode = '';
-            await s.agent.run(
-                attached.text,
-                (e) => {
-                    if (e.type === 'turn_end') end = e;
-                    if (e.type === 'error') errorCode = e.code;
-                    for (const u of eventToUpdates(e, s.cwd)) void update(params.sessionId, u);
-                },
-                s.abort.signal,
-                images.length ? images : undefined
+            await withProgressSaves(
+                s.agent,
+                () => saveTurns(params.sessionId, s.cwd, s.agent.turns),
+                () =>
+                    s.agent.run(
+                        attached.text,
+                        (e) => {
+                            if (e.type === 'turn_end') end = e;
+                            if (e.type === 'error') errorCode = e.code;
+                            for (const u of eventToUpdates(e, s.cwd)) void update(params.sessionId, u);
+                        },
+                        s.abort!.signal,
+                        images.length ? images : undefined
+                    ),
+                saveFailed
             );
             const cancelled = s.abort.signal.aborted;
             s.abort = undefined;
@@ -630,15 +639,21 @@ async function runPrint(opts: Options, prompt: string): Promise<void> {
     prompt = (await customCommand(prompt, opts.cwd)) ?? prompt;
     const attached = await attachMentions(prompt, opts.cwd);
     for (const note of attached.notes) process.stderr.write(dim(`${note}\n`));
-    await agent.run(attached.text, (e) => {
-        if (e.type === 'turn_end') {
-            isError = e.isError;
-            finalText = e.text;
-        }
-        // With --json-schema stdout carries only the JSON answer; progress goes to stderr if verbose.
-        if (!opts.jsonSchema) renderer.handle(e);
-        else if (e.type === 'error') process.stderr.write(`${red(`✗ ${e.message}`)}\n`);
-    }, ac.signal, attached.images.length ? attached.images : undefined);
+    await withProgressSaves(
+        agent,
+        () => saveTurns(opts.sessionId, opts.cwd, agent.turns, opts.name),
+        () =>
+            agent.run(attached.text, (e) => {
+                if (e.type === 'turn_end') {
+                    isError = e.isError;
+                    finalText = e.text;
+                }
+                // With --json-schema stdout carries only the JSON answer; progress goes to stderr if verbose.
+                if (!opts.jsonSchema) renderer.handle(e);
+                else if (e.type === 'error') process.stderr.write(`${red(`✗ ${e.message}`)}\n`);
+            }, ac.signal, attached.images.length ? attached.images : undefined),
+        saveFailed
+    );
     if (opts.jsonSchema) process.stdout.write(`${finalText.trim()}\n`);
     await saveTurns(opts.sessionId, opts.cwd, agent.turns, opts.name);
     process.exitCode = isError ? 1 : 0;
@@ -737,7 +752,13 @@ async function runStreamJson(opts: Options, firstPrompt: string | undefined): Pr
         while (queue.length) {
             const next = queue.shift()!;
             current = new AbortController();
-            await agent.run(next.text, (e: AgentEvent) => emitter.handle(e), current.signal, next.images.length ? next.images : undefined);
+            const signal = current.signal;
+            await withProgressSaves(
+                agent,
+                () => saveTurns(opts.sessionId, opts.cwd, agent.turns),
+                () => agent.run(next.text, (e: AgentEvent) => emitter.handle(e), signal, next.images.length ? next.images : undefined),
+                saveFailed
+            );
             current = undefined;
             await saveTurns(opts.sessionId, opts.cwd, agent.turns);
         }
@@ -1209,19 +1230,26 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
             return true;
         };
         try {
-            await agent.run(
-                full,
-                (e) => {
-                    if (e.type === 'turn_end') {
-                        lastShare = contextShare(e.usage, renderer.contextWindow);
-                        if (e.usage) lastUsage = e.usage;
-                        if (e.usage?.remaining_limits && !onApiKey) remaining = { ...remaining, ...e.usage.remaining_limits };
-                        frame.stopActivity();
-                    }
-                    renderer.handle(e);
-                },
-                current.signal,
-                images
+            const signal = current.signal;
+            await withProgressSaves(
+                agent,
+                save,
+                () =>
+                    agent.run(
+                        full,
+                        (e) => {
+                            if (e.type === 'turn_end') {
+                                lastShare = contextShare(e.usage, renderer.contextWindow);
+                                if (e.usage) lastUsage = e.usage;
+                                if (e.usage?.remaining_limits && !onApiKey) remaining = { ...remaining, ...e.usage.remaining_limits };
+                                frame.stopActivity();
+                            }
+                            renderer.handle(e);
+                        },
+                        signal,
+                        images
+                    ),
+                saveFailed
             );
         } finally {
             if (current?.signal.aborted) {
