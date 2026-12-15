@@ -27,6 +27,7 @@ if (mode === 'request') {
 } else {
     const turns: Turn[] = Array.from({ length: 400 }, (_, i) => ({ role: i % 2 ? 'assistant' : 'user', content: `${i} ${'x'.repeat(20_000)}` }));
     // The first save is complete before the test may kill: on a slow machine it can take a while.
+    turns[0] = { role: 'user', content: 'giro 0' };
     await saveTurns(id, cwd, turns);
     process.stdout.write('ready\n');
     for (let n = 0; ; n++) {
