@@ -1,19 +1,20 @@
 # lumo-cli
 
-> lumo-cli is een onofficiële terminalagent voor ontwikkelaars die Proton Lumo gebruiken. De agent leest en bewerkt lokale bestanden, doorzoekt code en voert shellopdrachten uit. Gebruik een Lumo-abonnement of een API-sleutel voor Lumo. Het project is onafhankelijk en heeft geen banden met Proton.
+> lumo-cli is een onofficiële terminalagent voor Proton Lumo. Je kunt de agent gebruiken voor schrijfwerk, onderzoek en softwareontwikkeling. De agent leest en bewerkt lokale bestanden, doorzoekt code en het web en voert shellopdrachten uit. Gebruik een Lumo-abonnement of een API-sleutel voor Lumo. Het project is onafhankelijk en heeft geen banden met Proton.
 
-De CLI draait op Linux, macOS en Windows en versleutelt de berichtinhoud van elk verzoek aan Lumo. De definities van de hulpmiddelen van de client worden buiten de versleutelde berichtinhoud verzonden. Kies je een andere aanbieder, dan ontvangt die gewone JSON zonder de versleuteling van Lumo. Standaard slaat de CLI gesprekken lokaal op als onversleutelde JSON.
+De CLI draait op Linux, macOS en Windows en versleutelt de berichtinhoud van elk verzoek aan Lumo. De definities van de hulpmiddelen van de client worden buiten de versleutelde berichtinhoud verzonden. Kies je een andere aanbieder, dan ontvangt die gewone JSON zonder de versleuteling van Lumo. Standaard slaat de CLI het gesprek na elke voltooide stap lokaal op als onversleutelde JSON.
 
 ## Installatie en gebruik
 
-- [Installatie en opdrachten](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md): instructies voor v0.12.0 voor geplande taken, Proton Mail Bridge, Proton-plugins, aanbieders en API-sleutels voor Lumo.
+- [Installatie en opdrachten](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/README.md): instructies voor v0.16.1 voor geplande taken, Proton Mail Bridge, Proton-plugins, aanbieders en API-sleutels voor Lumo.
 - [Gepubliceerde versies](https://github.com/brianidavide/lumo-cli/releases): versienotities en zelfstandige downloads voor Linux, macOS en Windows.
 
 ## Technische documentatie
 
-- [Protocolnotities](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md): aanmelden, chatversleuteling, quota en de verwerking van afbeeldingen. In het Italiaans.
-- [Modelbenchmark](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md): scores per taak, aantallen berichten, tijden en steekproefgroottes. In het Italiaans.
-- [Projectplanning](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md): mijlpalen met datums en bekende beperkingen.
+- [Protocolnotities](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/protocollo-lumo.md): aanmelden, chatversleuteling, quota en de verwerking van afbeeldingen. In het Italiaans.
+- [Handleiding voor plugins](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/plugin.md): plugins installeren vanuit een map, een Git-repository of een marktplaats en een plugin instellen voor lumo-cli.
+- [Modelbenchmark](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/benchmark-modelli.md): scores per taak, aantallen berichten, tijden en steekproefgroottes. In het Italiaans.
+- [Projectplanning](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/ROADMAP.md): mijlpalen met datums en bekende beperkingen.
 
 ## Project
 
@@ -23,6 +24,6 @@ De CLI draait op Linux, macOS en Windows en versleutelt de berichtinhoud van elk
 
 ## Veelgestelde vragen
 
-- [Kost lumo-cli geld of heb ik API-tegoed nodig?](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#with-an-api-key): De CLI is gratis en opensource. Standaard deelt de CLI het quotum van je abonnement met de Lumo-webapp. Gebruik je een API-sleutel voor Lumo, dan verbruik je API-tegoed.
-- [Wie beheert mijn Proton-wachtwoord?](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#how-it-works): Je meldt je in een browser aan bij Proton. Proton regelt je wachtwoord, tweefactorauthenticatie en passkeys. De CLI ontvangt sessietokens.
-- [Waar bewaart de CLI mijn aanmeldtokens?](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#where-the-session-is-stored): De CLI gebruikt macOS Keychain of Linux Secret Service als die beschikbaar zijn. Op Windows of zonder sleutelbos bewaart de CLI tokens in ~/.config/lumo-cli/session.json. Een opgeslagen API-sleutel voor Lumo gebruikt dezelfde opslag. Bij bestandsopslag staat de sleutel in api-key.json. Voer lumo-cli status uit om te zien welke opslag in gebruik is.
+- [Kost lumo-cli geld of heb ik API-tegoed nodig?](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/README.md#with-an-api-key): De CLI is gratis en opensource. Standaard deelt de CLI het quotum van je abonnement met de Lumo-webapp. Gebruik je een API-sleutel voor Lumo, dan verbruik je API-tegoed.
+- [Wie beheert mijn Proton-wachtwoord?](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/README.md#how-it-works): Je meldt je in een browser aan bij Proton. Proton regelt je wachtwoord, tweefactorauthenticatie en passkeys. De CLI ontvangt sessietokens.
+- [Waar bewaart de CLI mijn aanmeldtokens?](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/README.md#where-the-session-is-stored): De CLI gebruikt macOS Keychain of Linux Secret Service als die beschikbaar zijn. Op Windows of zonder sleutelbos bewaart de CLI tokens in ~/.config/lumo-cli/session.json. Een opgeslagen API-sleutel voor Lumo gebruikt dezelfde opslag. Bij bestandsopslag staat de sleutel in api-key.json. Voer lumo-cli status uit om te zien welke opslag in gebruik is.
