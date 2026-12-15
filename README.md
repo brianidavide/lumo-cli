@@ -20,7 +20,7 @@ With Node.js 22 or later, from npm:
 npm install -g @brianidavide/lumo-cli
 ```
 
-Without Node.js: download the executable for your system (Linux x64/arm64, macOS Apple/Intel, Windows x64) from the [releases](https://github.com/brianidavide/lumo-cli/releases), unpack it and put `lumo-cli` on your PATH. On macOS, if the system blocks it the first time: `xattr -d com.apple.quarantine lumo-cli`.
+Without Node.js: download the executable for your system (Linux x64/arm64, macOS Apple silicon, Windows x64; on an Intel Mac use npm) from the [releases](https://github.com/brianidavide/lumo-cli/releases), unpack it and put `lumo-cli` on your PATH. On macOS, if the system blocks it the first time: `xattr -d com.apple.quarantine lumo-cli`.
 
 From source:
 
