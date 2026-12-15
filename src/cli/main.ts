@@ -1166,7 +1166,8 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
     const turn = async (prompt: string) => {
         current = new AbortController();
         const limit = compactLimit(opts.compactAt, renderer.contextWindow);
-        const used = usedTokens(lastUsage);
+        // The last usage lags a step and leaves images out: take the larger of it and lumo-cli's own estimate.
+        const used = Math.max(usedTokens(lastUsage) ?? 0, agent.contextEstimate()) || undefined;
         if (limit && used && used >= limit) {
             // First the free step: clear old tool output. Summarize only if that is not enough.
             const freed = Math.round(agent.pruneToolOutputs() / CHARS_PER_TOKEN);

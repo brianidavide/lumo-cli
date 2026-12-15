@@ -12,7 +12,7 @@ import type { LumoApi } from '../auth/api.js';
 import type { ClientType, ImageAspectRatio } from '../lumo/body.js';
 import { cleanExternal } from './hidden-text.js';
 import type { PermissionRules } from './rules.js';
-import { CHARS_PER_TOKEN, usedTokens } from './context.js';
+import { CHARS_PER_TOKEN, KEEP_RECENT_TOKENS, usedTokens } from './context.js';
 import { answerNow, newJob, runCompletion, type CompletionResult } from '../lumo/client.js';
 import type { ModelChoice, ServerToolName, StreamUsage, Turn, TurnImage } from '../lumo/types.js';
 import { EXTERNAL_SERVER_TOOLS, isOutsideProject, riskyCall } from './guard.js';
@@ -87,6 +87,20 @@ const EYES_PROMPT = [
     'Cover explicitly the points the task and the agent\'s words show it is checking.',
     'Report what you see, not a verdict: never write that the image is fine, correct or ready; the agent judges. Say plainly when something is not visible or you are unsure.',
 ].join('\n');
+/** Rough tokens one image takes in Lumo's context (82 frames of 1080×1920 overflowed 262k, seen live). */
+const IMAGE_TOKENS = 2500;
+/** Turns whose images stay in the conversation; older ones keep lumo-lite's description or a note. */
+const KEEP_IMAGE_TURNS = 2;
+/** Times a turn is sent back to work after an answer cut short or a tool call written as text. */
+const MAX_RECOVERIES = 3;
+/** The end of the reasoning kept when an answer is cut short. */
+const REASONING_KEPT = 6000;
+/** Notes lumo-cli adds to the conversation itself (not the user's words). */
+export const NOTE_PREFIX = '[lumo-cli:';
+export const WORK_SUMMARY_PREFIX = '[Summary of the work so far on this request]';
+/** A tool call written as text instead of through function calling (seen live: ":invoke run_shell_command :"). */
+const FAKE_CALL = /(^|\n)\s*(:invoke\b|<invoke\b|<\/?function_calls>|<\/?tool_call>|<\|tool_call|```tool_code)/;
+
 /** Messages left in the plan below which a long turn asks before going on (5% of the Max plan's 1000). */
 export const LOW_QUOTA_RESERVE = 50;
 /** The same call with the same result this many times in the recent steps: Lumo is told to change approach… */
@@ -219,6 +233,8 @@ export class Agent {
     private readonly undoStack: { path: string; before: string | null }[] = [];
     /** Messages typed during a turn, for its next step. */
     private steering: string[] = [];
+    /** Context estimate after the last attempt to make room in this request (see makeRoom). */
+    private roomFloor = 0;
     /** Deferred tools Lumo turned on with enable_tools in this session. */
     private readonly enabledTools = new Set<string>();
 
@@ -281,7 +297,9 @@ export class Agent {
         if (this.opts.jsonSchema) return [];
         const tools: ServerToolName[] = ['proton_info'];
         if (this.opts.webSearch) tools.push('web_search', 'web_extract', 'weather', 'stock', 'cryptocurrency');
-        if (this.opts.images) tools.push('generate_image', 'edit_image', 'describe_image');
+        // Not describe_image: it needs image ids lumo-cli does not give, and seen live its separate pass
+        // misread proportions (a bar a quarter filled described as 75%); lumo-lite's task-aware description replaces it.
+        if (this.opts.images) tools.push('generate_image', 'edit_image');
         return tools;
     }
 
@@ -506,7 +524,15 @@ export class Agent {
     userPrompts(): { index: number; text: string }[] {
         return this.turns
             .map((t, index) => ({ index, t }))
-            .filter(({ t }) => t.role === 'user' && !t.content.startsWith(SUMMARY_PREFIX) && !t.content.startsWith(TOOL_IMAGES_PREFIX) && !t.content.startsWith('<stop-hook-feedback>'))
+            .filter(
+                ({ t }) =>
+                    t.role === 'user' &&
+                    !t.content.startsWith(SUMMARY_PREFIX) &&
+                    !t.content.startsWith(WORK_SUMMARY_PREFIX) &&
+                    !t.content.startsWith(NOTE_PREFIX) &&
+                    !t.content.startsWith(TOOL_IMAGES_PREFIX) &&
+                    !t.content.startsWith('<stop-hook-feedback>')
+            )
             .map(({ index, t }) => ({ index, text: t.content }));
     }
 
@@ -518,6 +544,113 @@ export class Agent {
         const removed = prompts.slice(Math.max(0, prompts.length - n)).map((p) => p.text);
         this.turns = this.turns.slice(0, cut.index);
         return removed;
+    }
+
+    /** Rough size of the next request in tokens: text, tool definitions and images (usage lags a step, and leaves images out). */
+    contextEstimate(): number {
+        let chars = JSON.stringify(this.clientTools()).length;
+        let images = 0;
+        for (const t of this.requestTurns(this.opts.model)) chars += t.content.length;
+        for (const t of this.turns) images += t.images?.length ?? 0;
+        return Math.round(chars / CHARS_PER_TOKEN) + images * IMAGE_TOKENS;
+    }
+
+    /**
+     * Keep image bytes only in the newest `keep` turns that carry images. Older images leave the
+     * conversation: lumo-lite's description stays when there is one, otherwise a note says how to
+     * look again. Returns the number of images removed.
+     */
+    expireImages(keep = KEEP_IMAGE_TURNS): number {
+        let seen = 0;
+        let removed = 0;
+        for (let i = this.turns.length - 1; i >= 0; i--) {
+            const t = this.turns[i]!;
+            if (!t.images?.length) continue;
+            if (++seen <= keep) continue;
+            removed += t.images.length;
+            const note = t.content.includes(EYES_MARK) ? '' : `\n[${t.images.length} image(s) removed from the conversation to save room; open the file again to look at it]`;
+            this.turns[i] = { role: t.role, content: `${t.content}${note}` };
+        }
+        return removed;
+    }
+
+    /**
+     * Make room during a request, as Claude Code compacts mid-task: old images, then old tool output,
+     * then (when still above 80% of the limit, or `force`) a summary of the work done so far on this
+     * request, keeping the request itself and the most recent steps.
+     */
+    private async makeRoom(limit: number, emit: (e: AgentEvent) => void, signal?: AbortSignal, force = false): Promise<void> {
+        const images = this.expireImages(force ? 1 : KEEP_IMAGE_TURNS);
+        const freed = this.pruneToolOutputs(force ? 1 : 3);
+        if (images || freed) {
+            const parts = [images ? `${images} old image(s)` : '', freed ? `old tool output (about ${Math.round(freed / CHARS_PER_TOKEN / 1000)}k tokens)` : ''].filter(Boolean);
+            emit({ type: 'notice', message: `context nearly full: cleared ${parts.join(' and ')}` });
+        }
+        // A summary costs a message: try again only once the conversation has grown since the last try.
+        const estimate = this.contextEstimate();
+        if (!force && (estimate < limit * 0.8 || estimate < this.roomFloor + limit * 0.1)) return;
+        try {
+            const done = await this.compactWork(signal, undefined, () =>
+                emit({ type: 'notice', message: 'context nearly full: summarizing the work so far on this request (one message)…' })
+            );
+            if (!done && force) emit({ type: 'notice', message: 'nothing older to summarize in this request' });
+        } catch (err) {
+            if (signal?.aborted) throw err;
+            emit({ type: 'notice', message: `could not summarize: ${err instanceof Error ? err.message : String(err)}` });
+        }
+        this.roomFloor = this.contextEstimate();
+    }
+
+    /**
+     * Summarize the steps of the current request, except the most recent ones (about `keepChars`),
+     * so a long task goes on within the context window. The request stays as it is. Returns false
+     * when there is nothing to summarize.
+     */
+    async compactWork(signal?: AbortSignal, keepChars = KEEP_RECENT_TOKENS * CHARS_PER_TOKEN, starting?: () => void): Promise<boolean> {
+        const prompt = this.userPrompts().at(-1);
+        if (!prompt) return false;
+        const start = prompt.index + 1;
+        // A cut falls where a step begins: Lumo's words or call right after a tool result or a note
+        // (never between a call and its result, nor between Lumo's words and the call they introduce).
+        const starts: number[] = [];
+        for (let i = start + 1; i < this.turns.length; i++) {
+            const t = this.turns[i]!;
+            const prev = this.turns[i - 1]!.role;
+            if ((t.role === 'tool_call' || (t.role === 'assistant' && t.content)) && (prev === 'tool_result' || prev === 'user')) starts.push(i);
+        }
+        if (!starts.length) return false;
+        let cut = starts[starts.length - 1]!;
+        for (let k = starts.length - 1; k >= 0; k--) {
+            const size = this.turns.slice(starts[k]!).reduce((n, t) => n + t.content.length, 0);
+            if (size > keepChars) break;
+            cut = starts[k]!;
+        }
+        if (cut <= start + 1) return false;
+        const request =
+            'Summarize the work done so far on the current request, for yourself, to go on with it without losing anything: ' +
+            'the plan, the task list with what is done and what is left, files created or changed (with paths), commands and results that matter, ' +
+            'problems found and how they were solved, decisions taken, and the next step. Be complete but compact; use the language of the request. ' +
+            'Answer with the summary only.';
+        starting?.();
+        const all = this.turns;
+        this.turns = all.slice(0, cut);
+        let result: CompletionResult;
+        try {
+            result = await this.complete(
+                this.opts.api,
+                [...this.requestTurns(), { role: 'user', content: request }],
+                { model: this.opts.model, reasoning: false, serverTools: [], clientTools: [], clientType: this.clientType },
+                () => {},
+                signal
+            );
+        } finally {
+            this.turns = all;
+        }
+        if (result.error) throw new Error(result.error.message);
+        const summary = result.text.trim();
+        if (!summary) throw new Error('Lumo returned an empty summary');
+        this.turns = [...all.slice(0, start), { role: 'user', content: `${WORK_SUMMARY_PREFIX}\n${summary}` }, ...all.slice(cut)];
+        return true;
     }
 
     /**
@@ -621,6 +754,10 @@ export class Agent {
         let stopBlocks = 0;
         const maxRounds = this.opts.maxRounds ?? Number.POSITIVE_INFINITY;
         const recentCalls: string[] = [];
+        let recoveries = 0;
+        this.roomFloor = 0;
+        let overflowRetries = 0;
+        let lastReasoning = '';
         let quotaAsked = false;
         let finalText = '';
         let lastUsage: StreamUsage | undefined;
@@ -633,8 +770,11 @@ export class Agent {
             for (rounds = 1; rounds <= maxRounds; rounds++) {
                 if (signal?.aborted) break;
                 emit({ type: 'round_start', round: rounds });
+                this.expireImages();
                 const roundModel = await this.roundModel(emit, signal);
-                const result: CompletionResult = await this.complete(
+                let result: CompletionResult;
+                try {
+                    result = await this.complete(
                     this.opts.api,
                     this.requestTurns(roundModel),
                     {
@@ -697,21 +837,31 @@ export class Agent {
                     },
                     signal
                 );
+                } catch (err) {
+                    // The request did not fit the model's context: make room the hard way and try the step again.
+                    const limit = this.opts.contextLimit?.();
+                    if (!signal?.aborted && overflowRetries < 2 && /context_length_exceeded|maximum context length/i.test(String(err instanceof Error ? err.message : err))) {
+                        overflowRetries++;
+                        emit({ type: 'notice', message: 'the request did not fit the context: making room and trying again' });
+                        await this.makeRoom(limit ?? 0, emit, signal, true);
+                        this.stripTrailingEmptyAssistant();
+                        this.turns.push({ role: 'assistant', content: '' });
+                        rounds--;
+                        continue;
+                    }
+                    throw err;
+                }
                 await Promise.all(pendingImages.splice(0));
                 if (result.usage) lastUsage = result.usage;
                 emit({ type: 'text_end' });
-                const limit = this.opts.contextLimit?.();
-                const used = usedTokens(result.usage);
-                if (limit && used && used >= limit && !result.error) {
-                    const freed = this.pruneToolOutputs();
-                    if (freed) emit({ type: 'notice', message: `context nearly full: cleared old tool output (about ${Math.round(freed / CHARS_PER_TOKEN / 1000)}k tokens)` });
-                }
+                if (result.reasoning.trim()) lastReasoning = result.reasoning;
 
                 if (result.error) {
                     isError = true;
                     finalText = result.text || result.error.message;
                     this.stripTrailingEmptyAssistant();
                     if (result.text.trim()) this.turns.push({ role: 'assistant', content: result.text });
+                    this.keepReasoning(lastReasoning);
                     break;
                 }
 
@@ -725,6 +875,39 @@ export class Agent {
                         (c.name === DELEGATE_TOOL_NAME && this.canDelegate()) ||
                         ((c.name === SEARCH_TOOLS_DEFINITION.function.name || c.name === ENABLE_TOOLS_DEFINITION.function.name) && this.deferredTools().length > 0)
                 );
+                if (calls.length === 0 && !this.opts.jsonSchema && recoveries < MAX_RECOVERIES) {
+                    // Not a real end: cut at the output limit (often inside long reasoning), or a tool call written as text.
+                    // Lumo ends a normal answer with finish_reason "stop" (seen live); "length", or no reason with nothing written, is a cut.
+                    const empty = !result.text.trim();
+                    const thought = result.reasoning.trim();
+                    const cut = result.finishReason === 'length' || (empty && result.finishReason !== 'stop' && (thought || result.finishReason === undefined));
+                    // Seen live: lumo-max sometimes puts its final answer in the reasoning and writes nothing.
+                    const inReasoning = !cut && empty && Boolean(thought);
+                    const fake = !cut && !empty && FAKE_CALL.test(result.text);
+                    if (cut || inReasoning || fake) {
+                        recoveries++;
+                        const kept = thought ? `\n${thought.slice(-REASONING_KEPT)}\n[end of kept reasoning]` : '';
+                        const note = cut
+                            ? `${NOTE_PREFIX} your last answer was cut off at the length limit before you called a tool or finished.` +
+                              (kept ? ` The end of your reasoning, kept for you:]${kept}` : ']') +
+                              '\nDo not plan again from the start: go on from where you stopped. Keep reasoning short, act with tools, and write large files in several smaller steps (write_file, then edit to add the rest).'
+                            : inReasoning
+                              ? `${NOTE_PREFIX} you ended with nothing written: your words stayed in your reasoning, which is not shown as an answer. The end of it:]${kept}\n` +
+                                'If the work is done, write the final answer now. If it is not, go on with tools.'
+                              : `${NOTE_PREFIX} you wrote a tool call as text, so it did not run. Call the tool through function calling, or answer in plain text if you are done.]`;
+                        emit({
+                            type: 'notice',
+                            message: cut
+                                ? 'the answer was cut short: Lumo goes on from its reasoning'
+                                : inReasoning
+                                  ? 'the answer stayed in the reasoning: Lumo is asked to write it'
+                                  : 'a tool call was written as text: Lumo is asked to call it',
+                        });
+                        this.turns.push({ role: 'user', content: note });
+                        this.turns.push({ role: 'assistant', content: '' });
+                        continue;
+                    }
+                }
                 if (calls.length === 0) {
                     finalText = result.text;
                     // Stop hooks may send Lumo back to work (Claude Code's `decision: block`), at most 3 times.
@@ -806,6 +989,10 @@ export class Agent {
                     emit({ type: 'notice', message: finalText });
                     break;
                 }
+                recoveries = 0;
+                // Room in the context, measured on the next request (usage lags a step and leaves images out).
+                const limit = this.opts.contextLimit?.();
+                if (limit && Math.max(usedTokens(result.usage) ?? 0, this.contextEstimate()) >= limit) await this.makeRoom(limit, emit, signal);
                 // Guards in place of a fixed step limit: going round in circles, and the plan running out.
                 if (loopName) {
                     const why = `Lumo repeated the same ${loopName} call ${LOOP_STOP} times with the same result, without progress.`;
@@ -835,6 +1022,7 @@ export class Agent {
             }
         } catch (error) {
             this.stripTrailingEmptyAssistant();
+            this.keepReasoning(lastReasoning);
             isError = true;
             finalText = error instanceof Error ? error.message : String(error);
             if (!signal?.aborted) emit({ type: 'error', code: 'exception', message: finalText });
@@ -842,6 +1030,15 @@ export class Agent {
         this.stripTrailingEmptyAssistant();
         emit({ type: 'turn_end', text: finalText, rounds: Math.min(rounds, maxRounds), ...(lastUsage ? { usage: lastUsage } : {}), isError });
         return finalText;
+    }
+
+    /**
+     * A turn that ends on an error keeps the end of Lumo's last reasoning, so the plan is not lost when
+     * the work is resumed (reasoning is not part of the conversation otherwise).
+     */
+    private keepReasoning(reasoning: string): void {
+        const kept = reasoning.trim().slice(-REASONING_KEPT);
+        if (kept) this.turns.push({ role: 'assistant', content: `(My reasoning before the interruption, kept by lumo-cli:)\n${kept}` });
     }
 
     /** Messages left in the quota the last step was billed to (plan only). */

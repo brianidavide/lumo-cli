@@ -22,6 +22,7 @@ describe('StreamParser', () => {
             'tool_call_delta',
             'tool_call_delta',
             'tool_calls_finish',
+            'finish',
             'usage',
             'done',
         ]);

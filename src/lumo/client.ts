@@ -17,6 +17,8 @@ export interface CompletionResult {
     usage?: StreamUsage;
     model?: string;
     error?: { code: string; message: string };
+    /** The model's own reason for stopping, when the stream says it (`stop`, `tool_calls`, `length`). */
+    finishReason?: string;
 }
 
 export class LumoError extends Error {
@@ -147,6 +149,9 @@ export async function runCompletion(
             case 'error':
                 result.error = { code: ev.code, message: ev.message };
                 onEvent({ type: 'error', code: ev.code, message: ev.message });
+                return;
+            case 'finish':
+                result.finishReason = ev.reason;
                 return;
             case 'tool_calls_finish':
             case 'done':
