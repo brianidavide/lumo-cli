@@ -2,6 +2,7 @@
 <html lang="et" dir="ltr">
 <head>
 <meta charset="utf-8">
+<meta name="lumo-cli-version" content="0.16.1">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="text-scale" content="scale">
 <title>lumo-cli | Proton Lumo mitteametlik terminaliagent</title>
@@ -77,7 +78,7 @@
 <meta name="twitter:description" content="Loe ja muuda kohalikke faile Proton Lumoga Linuxis, macOS-is või Windowsis. Sõltumatu CLI kasutab vaikimisi Lumo paketti. API-võtmega kulub API-krediiti.">
 <meta name="twitter:image" content="https://brianidavide.github.io/lumo-cli/assets/og.png">
 <meta name="twitter:image:alt" content="lumo-cli. Proton Lumo mitteametlik terminaliagent.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.12.0","description":"Proton Lumot kasutava arendaja mitteametlik terminaliagent. Loeb ja muudab faile, otsib koodist ja täidab shellikäske Lumo paketi või Lumo API-võtmega.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"Programmi lumo-cli allalaadimine","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/et/","inLanguage":"et","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.16.1","description":"Proton Lumo mitteametlik terminaliagent. Kirjuta, uuri ja arenda paketi või API-võtmega. Loe ja muuda faile, otsi koodist ja veebist, täida shellikäske.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"Programmi lumo-cli allalaadimine","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/et/","inLanguage":"et","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kas lumo-cli on tasuline või vajab API-krediiti?","acceptedAnswer":{"@type":"Answer","text":"Käsureaprogramm on tasuta ja avatud lähtekoodiga. Vaikimisi kasutab see Lumo veebirakendusega sama paketikvooti. Lumo API-võtmega kulub API-krediiti."}},{"@type":"Question","name":"Kes töötleb minu Protoni parooli?","acceptedAnswer":{"@type":"Answer","text":"Logid brauseris oma Protoni kontole sisse. Parooli, kaheastmelise autentimise ja pääsuvõtmetega tegeleb Proton. Käsureaprogramm saab seansitõendid."}},{"@type":"Question","name":"Kus hoiab käsureaprogramm minu sisselogimistõendeid?","acceptedAnswer":{"@type":"Answer","text":"Võimaluse korral kasutab käsureaprogramm teenust macOS Keychain või Linux Secret Service. Windowsis või võtmehoidla puudumisel salvestab programm tõendid faili ~/.config/lumo-cli/session.json. Salvestatud Lumo API-võtit hoitakse samas hoidlas, faili salvestamisel on kasutusel api-key.json. Hoidlat saad kontrollida käsuga lumo-cli status."}}],"url":"https://brianidavide.github.io/lumo-cli/et/","inLanguage":"et"}</script>
 <link rel="stylesheet" href="../assets/fonts.css?v=2b8a0a0f">
 <link rel="stylesheet" href="../assets/tokens.css?v=a325ab0b">
@@ -89,10 +90,10 @@
 <a class="salta" href="#principale">Liigu sisu juurde</a>
 
 <header class="testata entra" style="--i:0">
-  <a class="marchio" href="./" aria-label="lumo-cli v0.12.0">
+  <a class="marchio" href="./" aria-label="lumo-cli v0.16.1">
     <span class="marchio__gatto" aria-hidden="true"> /\_/\
 ( •ᴥ• )</span>
-    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.12.0</span></span>
+    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.16.1</span></span>
   </a>
   <div class="testata__voci">
     <nav class="menu" aria-label="Lehe jaotised" data-aperto="false">
@@ -150,7 +151,7 @@
 <section class="eroe" aria-labelledby="titolo">
   <div class="eroe__testo">
     <h1 class="titolo entra" id="titolo" style="--i:1"><span class="titolo__nome">lumo-cli</span>, Proton Lumo mitteametlik terminaliagent</h1>
-    <p class="guida entra" style="--i:2"><span class="intero">lumo-cli</span> on sõltumatu projekt, mis ei ole Protoniga seotud. Lumo paketi või Lumo <span class="intero">API-võtmega</span> saad lugeda ja muuta projektifaile, otsida koodist ja käivitada käske. Juhend käsitleb versiooni v0.12.0.</p>
+    <p class="guida entra" style="--i:2"><span class="intero">lumo-cli</span> on sõltumatu projekt, mis ei ole Protoniga seotud. Lumo paketi või Lumo <span class="intero">API-võtmega</span> saad lugeda ja muuta projektifaile, otsida koodist ja käivitada käske. Juhend käsitleb versiooni v0.16.1.</p>
     <div class="azioni entra" style="--i:3">
       <a class="comando" href="#installtitle">Paigalda Linuxile, macOS-ile või Windowsile <span class="comando__freccia" aria-hidden="true">↓</span></a>
       <div class="riga-comando"><code class="riga-comando__testo" id="cmd-npm">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm" aria-label="Kopeeri lõikelauale"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
@@ -168,8 +169,8 @@
           <span class="banner__largo banner__gatto"><span class="t-violetto">  /\_/\  </span>
 <span class="t-viola"> ( •ᴥ• ) </span>
 <span class="t-viola"> ╰─────╯ </span></span>
-          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.12.0</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
-          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.12.0</span>
+          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.16.1</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
+          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.16.1</span>
 lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span>
         </div>
         <div data-righe>
@@ -228,7 +229,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
           <div class="riga-comando riga-comando--largo"><code class="riga-comando__testo" id="cmd-npm-2">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm-2" aria-label="Kopeeri lõikelauale"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
         </div>
         <div class="schede__pannello" role="tabpanel" id="p-arch" aria-labelledby="s-arch" tabindex="0">
-          <p>Ilma Node.<span class="intero">js-ita</span> paigaldamiseks <a href="https://github.com/brianidavide/lumo-cli/releases/tag/v0.12.0">laadi alla oma süsteemile sobiv versiooni v0.12.0 arhiiv</a>.</p>
+          <p>Ilma Node.<span class="intero">js-ita</span> paigaldamiseks <a href="https://github.com/brianidavide/lumo-cli/releases/latest">laadi alla oma süsteemile sobiv versiooni v0.16.1 arhiiv</a>.</p>
           <table class="archivi">
             <thead><tr><th scope="col">Süsteem</th><th scope="col">Arhiivi failinime lõpp</th></tr></thead>
             <tbody>
@@ -243,7 +244,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
         </div>
         <div class="schede__pannello" role="tabpanel" id="p-src" aria-labelledby="s-src" tabindex="0">
           <p>Selle versiooni ehitamiseks lähtekoodist kasuta Node.<span class="intero">js-i</span> versiooni 22 või uuemat.</p>
-          <div class="blocco-comandi"><pre><code id="cmd-src">git clone --branch v0.12.0 https://github.com/brianidavide/lumo-cli.git
+          <div class="blocco-comandi"><pre><code id="cmd-src">git clone --branch v0.16.1 https://github.com/brianidavide/lumo-cli.git
 cd lumo-cli
 npm install
 npm run build
@@ -268,12 +269,13 @@ npm link</code></pre><button class="copia" type="button" data-copia="cmd-src" ar
         <p>Vaata, millised mudelid on saadaval. Kui kasutad Lumo paketti, vaata ka allesjäänud sõnumite arvu. Seejärel alusta seanssi.</p>
         <div class="blocco-comandi"><pre><code id="cmd-run">lumo-cli status
 lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" aria-label="Kopeeri lõikelauale"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-        <p>Kui vajutad vastamise ajal klahvi Enter, saadetakse parandus siis, kui parasjagu kasutatav tööriist on töö lõpetanud. Kui vastus on juba valmis, saab parandusest järgmine sisend. Alt+Enter paneb teksti järgmise vastuse jaoks järjekorda. Esc peatab poolelioleva vastuse.</p>
-        <p>Ctrl+V lisab pildi lõikelaualt (Linuxis on vaja programmi <code>wl-paste</code> või <code>xclip</code>). Pikk kleebitud tekst kuvatakse ekraanil lühendatult, kuid jõuab Lumosse tervikuna. Terminali tiitliribalt näed, kas töö käib. Vaikimisi annab terminal helisignaali, kui vastamine kestab üle kümne sekundi.</p>
+        <p>Saad kirjutada ka siis, kui Lumo töötab. Vajuta Enterit, et suunata pooleliolevat vastust järgmisel sammul, kui parajasti töötav tööriist on lõpetanud. Kui vastus valmib enne, saab sinu sõnumist järgmine sisend. Alt+Enter paneb sõnumi järgmise vastuse jaoks järjekorda. Esc peatab poolelioleva vastuse.</p>
+        <p>Terminal kuvab Markdowni tabeleid ja koodiplokke. Ctrl+V lisab pildi lõikelaualt (Linuxis on vaja programmi <code>wl-paste</code> või <code>xclip</code>). Pikk kleebitud tekst kuvatakse ekraanil lühendatult, kuid jõuab Lumosse tervikuna. Terminali tiitliribalt näed, kas töö käib. Vaikimisi annab terminal helisignaali, kui vastamine kestab üle kümne sekundi.</p>
       </div>
       <div class="passo" data-passo-avvio="lavoro">
         <p>Lisa PDF- või Office'i fail (DOCX, ODT, XLSX, ODS või RTF) kujul <code>@path</code>. Käsureaprogramm eraldab failidest teksti ja saab lugeda mitut faili korraga. Ühe tööriistakutsega saab teha samas failis mitu muudatust. Dokumendid salvestatakse Markdowni ja Wordi vormingus, soovi korral ka <span class="intero">PDF-ina</span>. Slaidid salvestatakse PowerPointi vormingus ja loodud pildid kataloogi <code>./lumo-images/</code>.</p>
-        <p>Lumo otsib veebist Protoni kaudu. Kohalikud <code>fetch_url</code>-päringud võivad pöörduda localhosti poole. Privaatvõrgu aadresside kasutamiseks on vaja luba.</p>
+        <p>Kirjutades võid paluda Lumol lugeda kaht mustandit, võrrelda neis esitatud väiteid ja salvestada kokkuvõtte. Uurimistööks saab Lumo Protoni kaudu veebist teavet otsida. Kohalikke <code>fetch_url</code>-päringuid saab saata nii localhostile kui ka privaatvõrgu aadressidele.</p>
+        <p>Vaikimisi kasutab Lumo iga päringu puhul arutlusrežiimi. Selle saad välja lülitada käsuga <code>/thinking</code>. Mitme sammuga töö puhul näitab Lumo terminalis ülesannete loendit (<code>todo_write</code>). Pikalt töötavad käsud, näiteks ehituskäsud, võivad käia taustal. Käsureaprogrammi sulgemisel lõpevad ka taustatööd.</p>
         <p>Kui soovid tööpäeviti kell 9 hommikul saata päringu faili TODO.md uuendamiseks, käivita Linuxis või <span class="intero">macOS-is</span> projekti kataloogis järgmine käsk.</p>
         <div class="riga-comando"><code class="riga-comando__testo" id="cmd-schedule">lumo-cli schedule add &quot;0 9 * * 1-5&quot; -p &quot;Read the open TODOs and update TODO.md&quot; --name todo</code><button class="copia" type="button" data-copia="cmd-schedule" aria-label="Kopeeri lõikelauale"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
         <p>Ajastatud käivitused kasutavad sinu Lumo paketti. Neid käivitab crontab, Linuxis on varuvariandiks systemd kasutajataimer. Vaikimisi lubab režiim <code>auto-edit</code> projektis muudatusi teha. Ainult lugemiseks kasuta valikut <code>--mode plan</code>. Järelevalveta käivitamisel keeldub programm täitmast shellikäske, kasutamast võrgutööriistu ja tegemast toiminguid, mis nõuavad luba.</p>
@@ -296,7 +298,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
           <p class="riga"><span class="t-debole">$</span> lumo-cli status</p>
           <p class="riga">Session: <span class="t-debole">…</span> · stored in <span class="t-debole">…</span></p>
           <p class="riga"><span class="t-debole">$</span> lumo-cli</p>
-          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.12.0</span></p>
+          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.16.1</span></p>
           <p class="riga">lumo-max <span class="t-debole">·</span> ask <span class="t-debole">·</span> <span class="t-debole">~/project</span></p>
         </div>
       </div>
@@ -313,7 +315,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
       <dl class="modi" data-modi-testo>
         <div data-per="ask"><dt><code>ask</code> (vaikimisi)</dt><dd>Loeb faile. Küsib luba enne muudatusi ja shellikäskude täitmist.</dd></div>
         <div data-per="auto-edit"><dt><code>auto-edit</code></dt><dd>Teeb tavalisi muudatusi. Küsib luba enne shellikäskude täitmist.</dd></div>
-        <div data-per="yolo"><dt><code>yolo</code></dt><dd>Kasutab tavalisi tööriistu luba küsimata.</dd></div>
+        <div data-per="yolo"><dt><code>yolo</code></dt><dd>Jätab sisseehitatud loaküsimused vahele ja märgistab riskantsed toimingud väljundis.</dd></div>
         <div data-per="plan"><dt><code>plan</code></dt><dd>Loeb ja otsib.</dd></div>
       </dl>
       <p>Vali režiim, et proovida uuesti sama kuut tööriistakutset.</p>
@@ -344,9 +346,9 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
       </div>
     </div>
     <div class="permessi__guardie">
-      <p>Märgistatud toimingud nõuavad luba ka režiimis <code>yolo</code>. Nende hulka kuuluvad üleslaadimine, <code>git push</code>, administraatoriõigusi vajavad käsud, juurdepääs autentimisandmetele või <code>.env</code>-failidele ja muudatused väljaspool projekti. Kui luba küsida ei saa, keeldub käsureaprogramm toimingust. <strong class="permessi__limite">Need kontrollid ei loo shelli jaoks isoleeritud keskkonda.</strong></p>
-      <p>Kui seanssi jõuab ebausaldusväärne sisu väljastpoolt, küsivad <code>auto-edit</code> ja <code>yolo</code> järgmiste muudatuste ja käskude jaoks luba. Käsureaprogramm eemaldab välistest failidest ja MCP tulemustest nähtamatud juhtmärgid.</p>
-      <p>Tavalisel loa küsimisel salvesta klahviga <code>s</code> lubav reegel faili <code>.lumo/settings.local.json</code> ka järgmiste seansside jaoks. Claude Code’i õigusreeglites on <code>deny</code> ülimuslik reegli <code>ask</code> suhtes ja <code>ask</code> reegli <code>allow</code> suhtes. Märgistatud toimingu jaoks tuleb luba küsida ka lubava reegli korral.</p>
+      <p>Režiimides <code>ask</code> ja <code>auto-edit</code> on märgistatud toiminguteks vaja luba ka reegli <code>allow</code> korral. Nende hulka kuuluvad üleslaadimine, päringud privaatvõrgu aadressidele, <code>git push</code>, administraatoriõigusi vajavad käsud, juurdepääs autentimisandmetele või <code>.env</code>-failidele ja muudatused väljaspool projekti. Kui pole kedagi, kes saaks loa anda, keeldub käsureaprogramm toimingust. <strong class="permessi__limite">Need kontrollid ei loo shelli jaoks isoleeritud keskkonda.</strong></p>
+      <p>Kui seanssi jõuab väljastpoolt ebausaldusväärne sisu, küsib <code>auto-edit</code> järgmisteks toiminguteks luba. Käsureaprogramm eemaldab välistest failidest ja MCP tulemustest nähtamatud juhtmärgid.</p>
+      <p>Tavalisel loa küsimisel saad klahviga <code>s</code> salvestada lubava reegli faili <code>.lumo/settings.local.json</code> ka järgmiste seansside jaoks. Claude Code’i õigusreeglites on <code>deny</code> ülimuslik reegli <code>ask</code> suhtes ja <code>ask</code> reegli <code>allow</code> suhtes. Otsene <code>ask</code>-reegel või haak võib nõuda luba ka režiimis <code>yolo</code>.</p>
       <p>Projekti haakide ja lubavate reeglite aktiveerimiseks käivita projekti kataloogis <code>lumo-cli trust</code>. Luba küsivad ja keelavad reeglid kehtivad juba enne seda.</p>
     </div>
   </div>
@@ -359,11 +361,11 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
     <div class="viaggio" data-viaggio>
       <div class="viaggio__lato viaggio__lato--qui">
         <p class="viaggio__dove">Selles arvutis <code>~/project</code></p>
-        <p>Vaikimisi salvestab käsureaprogramm vestlused krüptimata <span class="intero">JSON-ina</span> kataloogi <code>~/.config/lumo-cli/sessions/</code>. Neid ei sünkroonita veebirakendusega. Kui soovid jätta vestluse salvestamata, käivita programm valikuga <code>--no-save</code>. Seansile saad nime anda valikuga <code>-n</code> või käsuga <code>/rename</code>. Selle kataloogi uusima seansi jätkamiseks kasuta valikut <code>-c</code>, kindla seansi jaoks valikut <code>-r &lt;session-id&gt;</code>.</p>
+        <p>Vaikimisi salvestab käsureaprogramm seansi pärast iga sammu krüptimata <span class="intero">JSON-ina</span> kataloogi <code>~/.config/lumo-cli/sessions/</code>. Pärast programmi krahhi saad valikuga <code>-r &lt;session-id&gt;</code> jätkata viimasest salvestatud sammust. Kui ühendus Lumoga katkeb, proovib käsureaprogramm sama sammu umbes kahe minuti jooksul uuesti. Ootamise lõpetamiseks vajuta Esc.</p>
         <div class="blocco-comandi"><pre><code id="cmd-history">lumo-cli sessions search &quot;installation&quot;
 lumo-cli export
 lumo-cli export --json</code></pre><button class="copia" type="button" data-copia="cmd-history" aria-label="Kopeeri lõikelauale"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-        <p>Vaikimisi eksporditakse vestlus Markdowni vormingus. Lumo saab selle kataloogi varasemaid seansse otsida ja lugeda. Tööriist <code>remember</code> kirjutab projekti märkmed faili <code>./LUMO.md</code> tavapäraste muutmisõiguste alusel.</p>
+        <p>Seansse ei sünkroonita veebirakendusega. Kui soovid jätta vestluse salvestamata, käivita programm valikuga <code>--no-save</code>. Seansile saad nime anda valikuga <code>-n</code> või käsuga <code>/rename</code>. Selle kataloogi uusima seansi jätkamiseks kasuta valikut <code>-c</code>.</p>
       </div>
       <div class="viaggio__strada">
         <div class="pacco" data-pacco aria-hidden="true" lang="en">
@@ -375,7 +377,7 @@ lumo-cli export --json</code></pre><button class="copia" type="button" data-copi
       <div class="viaggio__lato viaggio__lato--la">
         <p class="viaggio__dove">Lumosse saadetud <code>lumo.proton.me</code></p>
         <p>Lumo seansis töötavad faili- ja shellitööriistad kohalikus arvutis ning saadavad tulemused Lumosse. Iga vestluspäringu jaoks krüptib käsureaprogramm sõnumi sisu uue <span class="intero">AES-GCM-võtmega</span> ja krüptib võtme Lumo jaoks.</p>
-        <p>Tööriistade kirjeldused, sealhulgas MCP kirjeldused, saadetakse väljaspool krüptitud sisu. Ära lisa neisse salajasi andmeid. Haagid ja <span class="intero">MCP-serverid</span> võivad ühendust võtta teiste teenustega. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md">Protokolli kirjeldus (itaalia keeles)</a></p>
+        <p>Tööriistade kirjeldused, sealhulgas MCP kirjeldused, saadetakse väljaspool krüptitud sisu. Ära lisa neisse salajasi andmeid. Haagid ja <span class="intero">MCP-serverid</span> võivad ühendust võtta teiste teenustega. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/protocollo-lumo.md">Protokolli kirjeldus (itaalia keeles)</a></p>
         <p>Valikuga <code>--provider</code> saadetakse sõnumid ja tööriistade tulemused valitud <span class="intero">OpenAI-ga</span> ühilduvale teenusele <span class="intero">JSON-vormingus</span> ilma Lumo sõnumikrüptimiseta. Järgmised käsud kuvavad näiteks Ollama mudelite loendi ja alustavad seanssi.</p>
         <div class="blocco-comandi"><pre><code id="cmd-providers">lumo-cli models --provider ollama
 lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="button" data-copia="cmd-providers" aria-label="Kopeeri lõikelauale"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
@@ -390,10 +392,11 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
   <div class="tratto__dentro integra">
     <div class="integra__testo">
       <h2 class="tratto__titolo" id="integrationstitle">Claude Code’i, Proton Maili ja redaktorite integratsioonid</h2>
-      <p><span class="intero">lumo-cli</span> loeb Claude Code’i vormingus haake, <span class="intero">MCP-serverite</span> kirjeldusi, alamagente, kaldkriipsukäske, õigusreegleid ja pistikprogramme. Samuti laadib see Agent <span class="intero">Skills-vormingus</span> oskusi. Claude Code’is aktiveeritud pistikprogrammide kasutamiseks lisa valik <code>--claude-plugins</code>.</p>
+      <p><span class="intero">lumo-cli</span> loeb Claude Code’i vormingus haake, <span class="intero">MCP-serverite</span> kirjeldusi, alamagente, kaldkriipsukäske, õigusreegleid ja pistikprogramme. Samuti laadib see Agent <span class="intero">Skills-vormingus</span> oskusi. Claude Code’i paigaldatud pistikprogrammid on <span class="intero">lumo-cli-s</span> välja lülitatud, kuni lülitad need sisse valikuga <code>--claude-plugins</code> või sättega <code>claudePlugins</code>.</p>
+        <p>Otse hoidlast paigaldamiseks kasuta käsku <code>lumo-cli plugin add owner/repo</code>. Pistikprogrammide kataloogist paigaldamiseks käivita esmalt <code>lumo-cli plugin marketplace add owner/repo</code>, seejärel <code>lumo-cli plugin add name@marketplace</code>. Vaikimisi uuenevad Gitist paigaldatud pistikprogrammid kord päevas interaktiivse seansi alguses. <span class="intero">lumo-cli</span> sätted saab kirja panna valikulisse manifestifaili <code>.lumo-plugin/plugin.json</code>.</p>
         <p>Kaasasolevas 15 Protoni pistikprogrammis on 68 Lumo rakendustest pärit oskust. Alguses on kõik pistikprogrammid välja lülitatud. Nimekirja näed käsuga <code>lumo-cli proton-plugins</code>. Ühe pistikprogrammi saad sisse lülitada näiteks käsuga <code>lumo-cli proton-plugins enable engineering</code>.</p>
         <p>Serverite kontrollimiseks kasuta käsku <code>lumo-cli mcp list</code> ja brauseris OAuthiga autentimiseks käsku <code>lumo-cli mcp login &lt;name&gt;</code>. Kui serverid pakuvad palju tööriistu, saab Lumo neid vajaduse korral otsida ja sisse lülitada.</p>
-      <p>Käivita <code>lumo-cli mcp add proton-mail</code>. Kui programm küsib kasutajanime ja parooli, sisesta Proton Mail Bridge’ist saadud andmed. Bridge dekrüptib kirjad selles arvutis. Lumo saab kirju loetleda, otsida ja lugeda. Käsureaprogramm käsitleb kirju välise sisuna. Saatmiseks on alati vaja luba, ka režiimis <code>yolo</code>.</p>
+      <p>Käivita <code>lumo-cli mcp add proton-mail</code>. Kui programm küsib kasutajanime ja parooli, sisesta Proton Mail Bridge’ist saadud andmed. Bridge dekrüptib kirjad selles arvutis. Lumo saab kirju loetleda, otsida ja lugeda. Käsureaprogramm käsitleb kirju välise sisuna. Režiimides <code>ask</code> ja <code>auto-edit</code> küsib programm iga kord enne saatmist luba. Režiimis <code>yolo</code> jätab see küsimuse vahele.</p>
     </div>
     <div class="integra__zed">
       <p>Zed ja teised Agent Client Protocoli (ACP) toetavad redaktorid käivitavad käsu <code>lumo-cli --acp</code> ning kasutavad standardsisendit ja -väljundit. Logi üks kord terminalis sisse ja lisa seejärel Lumo kirje Zedi faili <code>settings.json</code>.</p>
@@ -408,7 +411,7 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
       </div>
       <p>Claude Code’i reavahetustega eraldatud <span class="intero">JSON-vormingut</span> kasutavad programmid saavad käsureaprogrammi käivitada järgmiste valikutega.</p>
       <div class="riga-comando"><code class="riga-comando__testo" id="cmd-stream">lumo-cli --input-format stream-json --output-format stream-json</code><button class="copia" type="button" data-copia="cmd-stream" aria-label="Kopeeri lõikelauale"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.12.0/integrations/reasonance/lumo.json">Reasonance’i seadistuse näide</a></p>
+      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.16.1/integrations/reasonance/lumo.json">Reasonance’i seadistuse näide</a></p>
     </div>
   </div>
 </section>
@@ -441,11 +444,12 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
       </div>
     </div>
     <div class="quota__testo">
-      <p>Vaikemudel on <code>lumo-max</code>. Lumo paketiga näed olekureal eraldi Maxi ja Lite’i järelejäänud sõnumite arvu. Mudelid <code>lumo-lite</code>, <code>apertus-15</code>, <code>lumo-preview</code> ja <code>auto</code> kasutavad Lite’i kvooti. Preview ei pruugi alati saadaval olla. Uusi pilte analüüsivad sammud kasutavad Lite’i. Piltide loomiseks on eraldi kvoot.</p>
+      <p>Vaikemudel on <code>lumo-max</code>. Lumo paketiga näed olekureal eraldi Maxi ja Lite’i järelejäänud sõnumite arvu. Mudelid <code>lumo-lite</code>, <code>apertus-15</code>, <code>lumo-preview</code> ja <code>auto</code> kasutavad Lite’i kvooti. Preview ei pruugi alati saadaval olla. Lite kirjeldab uusi pilte Maxi jaoks. Selleks kulub üks Lite’i sõnum iga sammu kohta, milles on uusi pilte. Piltide loomiseks on eraldi kvoot.</p>
       <p>Kui oled sisse loginud paketiga, näitab <code>lumo-cli keys</code> võtmeid ja nende aegumiskuupäevi. Käsk <code>lumo-cli keys create &quot;laptop&quot;</code> kuvab uue võtme ühe korra ja <code>lumo-cli keys delete laptop</code> kustutab selle. Vaikimisi kasutatavalt paketilt <span class="intero">API-krediidile</span> üleminekuks salvesta võti käsuga <code>lumo-cli login --with-api-key</code> ja vali see käsuga <code>lumo-cli --auth api-key</code>.</p>
       <p>Paketiga kulub igale voorule üks sõnum, ka alamagendi igale sammule. Automaatsele pealkirjale kulub üks Lite’i sõnum. Pealkirjast loobumiseks kasuta valikut <code>--no-title</code>. Paketi jääki näed käsuga <code>/limits</code>.</p>
-        <p>Olekurealt näed, kui suur osa kontekstist on kasutusel. Vaikimisi kustutab käsureaprogramm 85% täitumisel tööriistade vana väljundi. Selleks sõnumeid ei kulu. Vajaduse korral teeb programm varasemast vestlusest kokkuvõtte, milleks kulub paketist üks sõnum. Pikkade tulemuste väljajäetud osi saab seansi ajal lugeda tööriistaga <code>read_output</code>.</p>
-      <p>Projekt hoiatab, et tavapärasest oluliselt suuremat kasutust võidakse pidada ülemääraseks. Muudatused teenuses võivad käsureaprogrammi töö katkestada. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md">Projekti tegevuskava</a></p>
+        <p>Lumo kasutab tööriistu seni, kuni saab vastata. Vaikimisi pole sammude arv piiratud. Lumo peatub, kui viies ühesugune tööriistakutse annab sama tulemuse või kui paketi sõnumijääk langeb reservini (vaikimisi 50) või alla selle. Interaktiivses seansis küsib Lumo, kas jätkata. Reservi saad määrata valikuga <code>--quota-reserve &lt;n&gt;</code> ja sammude ülempiiri valikuga <code>--max-turns &lt;n&gt;</code>.</p>
+        <p>Lumo jätkab pikkusepiirangu tõttu pooleli jäänud vastust. Olekureal näed konteksti kasutust, mis hõlmab ka pilte. Vaikimisi eemaldab käsureaprogramm 85% täitumisel vanad pildid ja tööriistade varasema väljundi. Selleks sõnumeid ei kulu. Vajaduse korral teeb programm varasemast vestlusest kokkuvõtte, milleks kulub paketist üks sõnum. Päring ja viimased sammud jäävad alles. Kui samm ikka kontekstiaknasse ei mahu, teeb programm ruumi ja proovib uuesti. Pikkade tulemuste väljajäetud osi saab seansi ajal lugeda tööriistaga <code>read_output</code>.</p>
+      <p>Projekt hoiatab, et tavapärasest oluliselt suuremat kasutust võidakse pidada ülemääraseks. Muudatused teenuses võivad käsureaprogrammi töö katkestada. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/ROADMAP.md">Projekti tegevuskava</a></p>
         <p>Paketiga saad viimast vastust hinnata käsuga <code>/feedback up</code> või <code>/feedback down</code>. Proton saab päringu ja vastuse ainult sinu nõusolekul. Käsk <code>/sign on</code> lisab Lumo tavaliste <code>git commit</code>-käskude puhul kaasautoriks.</p>
     </div>
   </div>
@@ -470,7 +474,7 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
         </tbody>
       </table>
     </div>
-    <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md">Võrdlustesti ülesanded, tulemused ja piirangud (itaalia keeles)</a></p>
+    <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/benchmark-modelli.md">Võrdlustesti ülesanded, tulemused ja piirangud (itaalia keeles)</a></p>
   </div>
 </section>
 
@@ -511,7 +515,7 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
     </div>
     <ul class="piede__collegamenti">
       <li><a href="https://github.com/brianidavide/lumo-cli">Lähtekood</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md">Versiooni v0.12.0 käsud</a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.16.1/README.md">Versiooni v0.16.1 käsud</a></li>
       <li><a href="https://github.com/brianidavide/lumo-cli/releases">Väljalasked</a></li>
       <li><a href="https://github.com/brianidavide/lumo-cli/issues">Teata veast</a></li>
       <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md">Kaastööjuhend</a></li>
@@ -521,6 +525,6 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
 </footer>
 <script src="../assets/copia.js?v=eb755751" defer></script>
 <script src="../assets/sessione.js?v=e7a80ae9" defer></script>
-<script src="../assets/pagina.js?v=da346bd8" defer></script>
+<script src="../assets/pagina.js?v=1421dc01" defer></script>
 </body>
 </html>

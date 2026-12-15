@@ -2,6 +2,7 @@
 <html lang="es" dir="ltr">
 <head>
 <meta charset="utf-8">
+<meta name="lumo-cli-version" content="0.16.1">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="text-scale" content="scale">
 <title>lumo-cli | Agente de terminal no oficial para Proton Lumo</title>
@@ -77,7 +78,7 @@
 <meta name="twitter:description" content="Lee y edita archivos locales con Proton Lumo en Linux, macOS o Windows. La CLI independiente usa tu plan por defecto o una clave API que consume créditos.">
 <meta name="twitter:image" content="https://brianidavide.github.io/lumo-cli/assets/og.png">
 <meta name="twitter:image:alt" content="lumo-cli. Agente de terminal no oficial para Proton Lumo.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.12.0","description":"Agente de terminal no oficial para desarrollo con Proton Lumo. Lee y edita archivos, busca en el código y ejecuta comandos de shell con plan o clave API.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"Descarga de lumo-cli","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/es/","inLanguage":"es","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.16.1","description":"Agente de terminal no oficial para Proton Lumo. Lee y edita archivos, busca en el código y en la web y ejecuta comandos de shell para tareas de redacción, investigación y desarrollo. Usa tu plan de Lumo o una clave de la API de Lumo.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"Descarga de lumo-cli","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/es/","inLanguage":"es","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cuesta dinero lumo-cli o requiere créditos de la API?","acceptedAnswer":{"@type":"Answer","text":"La CLI es gratuita y de código abierto. De forma predeterminada, comparte la cuota del plan con la aplicación web de Lumo. Si usas una clave de la API de Lumo, consumes créditos de la API."}},{"@type":"Question","name":"¿Quién gestiona mi contraseña de Proton?","acceptedAnswer":{"@type":"Answer","text":"Inicias sesión con Proton en un navegador. Proton gestiona tu contraseña, la autenticación de dos factores y las claves de acceso. La CLI recibe los tokens de sesión."}},{"@type":"Question","name":"¿Dónde guarda la CLI mis tokens de inicio de sesión?","acceptedAnswer":{"@type":"Answer","text":"La CLI usa macOS Keychain o Linux Secret Service cuando están disponibles. En Windows o si no hay un llavero, guarda los tokens en ~/.config/lumo-cli/session.json. Si guardas una clave de la API de Lumo, la CLI usa el mismo almacén y, si guarda los datos en un archivo, usa api-key.json. Ejecuta lumo-cli status para consultar qué almacén se usa."}}],"url":"https://brianidavide.github.io/lumo-cli/es/","inLanguage":"es"}</script>
 <link rel="stylesheet" href="../assets/fonts.css?v=2b8a0a0f">
 <link rel="stylesheet" href="../assets/tokens.css?v=a325ab0b">
@@ -89,10 +90,10 @@
 <a class="salta" href="#principale">Saltar al contenido</a>
 
 <header class="testata entra" style="--i:0">
-  <a class="marchio" href="./" aria-label="lumo-cli v0.12.0">
+  <a class="marchio" href="./" aria-label="lumo-cli v0.16.1">
     <span class="marchio__gatto" aria-hidden="true"> /\_/\
 ( •ᴥ• )</span>
-    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.12.0</span></span>
+    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.16.1</span></span>
   </a>
   <div class="testata__voci">
     <nav class="menu" aria-label="Secciones de la página" data-aperto="false">
@@ -150,7 +151,7 @@
 <section class="eroe" aria-labelledby="titolo">
   <div class="eroe__testo">
     <h1 class="titolo entra" id="titolo" style="--i:1"><span class="titolo__nome">lumo-cli</span>, un agente de terminal no oficial para Proton Lumo</h1>
-    <p class="guida entra" style="--i:2"><span class="intero">lumo-cli</span> es un proyecto independiente, sin afiliación con Proton. Con tu plan de Lumo o una clave de la API de Lumo puedes leer y editar archivos del proyecto, buscar en el código y ejecutar comandos. Esta guía corresponde a la versión v0.12.0.</p>
+    <p class="guida entra" style="--i:2"><span class="intero">lumo-cli</span> es un proyecto independiente, sin afiliación con Proton. Con tu plan de Lumo o una clave de la API de Lumo puedes leer y editar archivos del proyecto, buscar en el código y ejecutar comandos. Esta guía corresponde a la versión v0.16.1.</p>
     <div class="azioni entra" style="--i:3">
       <a class="comando" href="#installtitle">Instalar en Linux, macOS o Windows <span class="comando__freccia" aria-hidden="true">↓</span></a>
       <div class="riga-comando"><code class="riga-comando__testo" id="cmd-npm">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm" aria-label="Copiar al portapapeles"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
@@ -168,8 +169,8 @@
           <span class="banner__largo banner__gatto"><span class="t-violetto">  /\_/\  </span>
 <span class="t-viola"> ( •ᴥ• ) </span>
 <span class="t-viola"> ╰─────╯ </span></span>
-          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.12.0</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
-          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.12.0</span>
+          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.16.1</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
+          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.16.1</span>
 lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span>
         </div>
         <div data-righe>
@@ -228,7 +229,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
           <div class="riga-comando riga-comando--largo"><code class="riga-comando__testo" id="cmd-npm-2">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm-2" aria-label="Copiar al portapapeles"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
         </div>
         <div class="schede__pannello" role="tabpanel" id="p-arch" aria-labelledby="s-arch" tabindex="0">
-          <p>Para instalarlo sin Node.js, <a href="https://github.com/brianidavide/lumo-cli/releases/tag/v0.12.0">descarga el archivo de la versión v0.12.0 para tu sistema</a>.</p>
+          <p>Para instalarlo sin Node.js, <a href="https://github.com/brianidavide/lumo-cli/releases/latest">descarga el archivo de la versión v0.16.1 para tu sistema</a>.</p>
           <table class="archivi">
             <thead><tr><th scope="col">Sistema</th><th scope="col">Terminación del nombre del archivo</th></tr></thead>
             <tbody>
@@ -243,7 +244,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
         </div>
         <div class="schede__pannello" role="tabpanel" id="p-src" aria-labelledby="s-src" tabindex="0">
           <p>Compila esta versión a partir del código fuente con Node.js 22 o posterior.</p>
-          <div class="blocco-comandi"><pre><code id="cmd-src">git clone --branch v0.12.0 https://github.com/brianidavide/lumo-cli.git
+          <div class="blocco-comandi"><pre><code id="cmd-src">git clone --branch v0.16.1 https://github.com/brianidavide/lumo-cli.git
 cd lumo-cli
 npm install
 npm run build
@@ -268,12 +269,13 @@ npm link</code></pre><button class="copia" type="button" data-copia="cmd-src" ar
         <p>Comprueba los modelos y, si usas un plan de Lumo, los mensajes que te quedan. Después, inicia una sesión.</p>
         <div class="blocco-comandi"><pre><code id="cmd-run">lumo-cli status
 lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" aria-label="Copiar al portapapeles"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-        <p>Mientras se genera una respuesta, Enter envía una corrección cuando termina la herramienta en curso. Si la respuesta ya ha terminado, la corrección pasa a ser la siguiente petición. Alt+Enter deja el texto en cola para la próxima respuesta. Esc detiene la respuesta en curso.</p>
-        <p>Ctrl+V adjunta una imagen del portapapeles (Linux necesita <code>wl-paste</code> o <code>xclip</code>). Los textos largos que pegues se muestran plegados en pantalla y llegan completos a Lumo. El título del terminal indica si hay actividad. De forma predeterminada, el terminal emite una señal sonora cuando una respuesta tarda más de diez segundos.</p>
+        <p>Escribe mientras Lumo trabaja. Con Enter, Lumo tiene en cuenta tu mensaje en el siguiente paso. Si hay una herramienta en curso, Lumo espera a que termine. Si la respuesta termina antes, el mensaje pasa a ser la siguiente petición. Alt+Enter lo deja en cola para la próxima respuesta. Esc detiene la respuesta en curso.</p>
+        <p>El terminal muestra tablas Markdown y bloques de código. Ctrl+V adjunta una imagen del portapapeles (Linux necesita <code>wl-paste</code> o <code>xclip</code>). Los textos largos que pegues se muestran plegados en pantalla y llegan completos a Lumo. El título del terminal indica si hay actividad. De forma predeterminada, el terminal emite una señal sonora cuando una respuesta tarda más de diez segundos.</p>
       </div>
       <div class="passo" data-passo-avvio="lavoro">
         <p>Adjunta documentos PDF o archivos de Office (DOCX, ODT, XLSX, ODS o RTF) con <code>@path</code>. La CLI extrae el texto y puede leer varios archivos a la vez. Puede aplicar varios cambios a un archivo en una sola llamada. Guarda los documentos en Markdown y Word, y en PDF si lo pides. Guarda las diapositivas en PowerPoint y las imágenes generadas en <code>./lumo-images/</code>.</p>
-        <p>Lumo busca en la web a través de Proton. Las peticiones locales de <code>fetch_url</code> pueden acceder a localhost y requieren aprobación para acceder a direcciones privadas.</p>
+        <p>Para un trabajo de redacción, pide a Lumo que lea dos borradores, compare lo que afirman y guarde un resumen. Para investigar, Lumo puede buscar en la web a través de Proton. Las peticiones locales de <code>fetch_url</code> pueden acceder a localhost y a direcciones de redes privadas.</p>
+        <p>El razonamiento está activado de forma predeterminada en todas las peticiones. Usa <code>/thinking</code> para desactivarlo. En los trabajos de varios pasos, Lumo muestra su lista de tareas (<code>todo_write</code>) en el terminal. Los comandos que tardan en terminar, como los de compilación, pueden ejecutarse en segundo plano. Las tareas en segundo plano se detienen al salir de la CLI.</p>
         <p>En Linux o macOS, ejecuta este comando desde la carpeta del proyecto para pedir que se actualice TODO.md a las 9 de la mañana de lunes a viernes.</p>
         <div class="riga-comando"><code class="riga-comando__testo" id="cmd-schedule">lumo-cli schedule add &quot;0 9 * * 1-5&quot; -p &quot;Read the open TODOs and update TODO.md&quot; --name todo</code><button class="copia" type="button" data-copia="cmd-schedule" aria-label="Copiar al portapapeles"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
         <p>Las tareas programadas usan tu plan de Lumo. Las inicia crontab o, en su defecto, un temporizador de usuario de systemd en Linux. El modo predeterminado <code>auto-edit</code> permite modificar el proyecto. Usa <code>--mode plan</code> para trabajar en modo de solo lectura. Las tareas sin supervisión rechazan los comandos de shell, las operaciones de red de las herramientas y cualquier acción que requiera aprobación.</p>
@@ -296,7 +298,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
           <p class="riga"><span class="t-debole">$</span> lumo-cli status</p>
           <p class="riga">Session: <span class="t-debole">…</span> · stored in <span class="t-debole">…</span></p>
           <p class="riga"><span class="t-debole">$</span> lumo-cli</p>
-          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.12.0</span></p>
+          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.16.1</span></p>
           <p class="riga">lumo-max <span class="t-debole">·</span> ask <span class="t-debole">·</span> <span class="t-debole">~/project</span></p>
         </div>
       </div>
@@ -313,7 +315,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
       <dl class="modi" data-modi-testo>
         <div data-per="ask"><dt><code>ask</code> (predeterminado)</dt><dd>Lee archivos. Pide permiso antes de hacer cambios o ejecutar comandos de shell.</dd></div>
         <div data-per="auto-edit"><dt><code>auto-edit</code></dt><dd>Hace cambios ordinarios. Pide permiso antes de ejecutar comandos de shell.</dd></div>
-        <div data-per="yolo"><dt><code>yolo</code></dt><dd>Ejecuta herramientas ordinarias sin preguntar.</dd></div>
+        <div data-per="yolo"><dt><code>yolo</code></dt><dd>Omite las solicitudes de aprobación integradas y señala las acciones de riesgo en la salida.</dd></div>
         <div data-per="plan"><dt><code>plan</code></dt><dd>Lee y realiza búsquedas.</dd></div>
       </dl>
       <p>Elige un modo para volver a probar las mismas seis llamadas a herramientas.</p>
@@ -344,9 +346,9 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
       </div>
     </div>
     <div class="permessi__guardie">
-      <p>Incluso en <code>yolo</code>, las acciones marcadas requieren aprobación. Entre ellas están la subida de archivos, <code>git push</code>, los comandos de administrador, el acceso a credenciales o archivos <code>.env</code> y los cambios fuera del proyecto. Si no puede pedir permiso, la CLI rechaza estas acciones. <strong class="permessi__limite">Estos controles no aíslan el shell.</strong></p>
-      <p>Si una sesión recibe contenido externo que no es de confianza, <code>auto-edit</code> y <code>yolo</code> piden permiso antes de hacer más cambios o ejecutar comandos. La CLI elimina los caracteres de control invisibles de los archivos externos y de los resultados de MCP.</p>
-      <p>Cuando la CLI pide permiso para una acción ordinaria, <code>s</code> guarda una regla de autorización en <code>.lumo/settings.local.json</code> para futuras sesiones. En las reglas de permisos de Claude Code, <code>deny</code> tiene prioridad sobre <code>ask</code>, y <code>ask</code> sobre <code>allow</code>. Una regla de autorización no exime de aprobar una acción marcada.</p>
+      <p>En <code>ask</code> y <code>auto-edit</code>, las acciones marcadas requieren aprobación incluso con una regla <code>allow</code>. Entre ellas están las subidas de archivos, las peticiones a direcciones privadas, <code>git push</code> y los comandos de administrador. También se incluyen el acceso a credenciales o archivos <code>.env</code> y los cambios fuera del proyecto. Si nadie puede aprobarlas, la CLI rechaza estas acciones. <strong class="permessi__limite">Estos controles no aíslan el shell.</strong></p>
+      <p>Si una sesión recibe contenido externo que no es de confianza, <code>auto-edit</code> pide permiso antes de realizar más acciones. La CLI elimina los caracteres de control invisibles de los archivos externos y de los resultados de MCP.</p>
+      <p>Cuando la CLI pide permiso para una acción ordinaria, <code>s</code> guarda una regla de autorización en <code>.lumo/settings.local.json</code> para futuras sesiones. En las reglas de permisos de Claude Code, <code>deny</code> tiene prioridad sobre <code>ask</code>, y <code>ask</code> sobre <code>allow</code>. Una regla <code>ask</code> explícita o un hook pueden exigir aprobación incluso en <code>yolo</code>.</p>
       <p>Ejecuta <code>lumo-cli trust</code> en la carpeta del proyecto para activar sus hooks y sus reglas de autorización. Las reglas ask y deny se aplican incluso antes.</p>
     </div>
   </div>
@@ -359,11 +361,11 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
     <div class="viaggio" data-viaggio>
       <div class="viaggio__lato viaggio__lato--qui">
         <p class="viaggio__dove">En este equipo <code>~/project</code></p>
-        <p>De forma predeterminada, la CLI guarda las conversaciones en JSON sin cifrar en <code>~/.config/lumo-cli/sessions/</code>. No se sincronizan con la aplicación web. Inicia la sesión con <code>--no-save</code> para evitar que se guarde la conversación. Asigna un nombre a la sesión con <code>-n</code> o <code>/rename</code>. Reanuda la última sesión de esta carpeta con <code>-c</code> o usa <code>-r &lt;session-id&gt;</code>.</p>
+        <p>De forma predeterminada, la CLI guarda la sesión en JSON sin cifrar en <code>~/.config/lumo-cli/sessions/</code> después de cada paso. Tras un cierre inesperado, <code>-r &lt;session-id&gt;</code> reanuda la sesión desde el último paso guardado. Si se pierde la conexión con Lumo, la CLI vuelve a intentar ese paso durante unos dos minutos. Esc interrumpe la espera.</p>
         <div class="blocco-comandi"><pre><code id="cmd-history">lumo-cli sessions search &quot;installation&quot;
 lumo-cli export
 lumo-cli export --json</code></pre><button class="copia" type="button" data-copia="cmd-history" aria-label="Copiar al portapapeles"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-        <p>La exportación usa Markdown de forma predeterminada. Lumo puede buscar y leer sesiones anteriores de esta carpeta. Su herramienta <code>remember</code> escribe notas del proyecto en <code>./LUMO.md</code> con los permisos de edición habituales.</p>
+        <p>Las sesiones no se sincronizan con la aplicación web. Inicia la sesión con <code>--no-save</code> para evitar que se guarde la conversación. Asigna un nombre a la sesión con <code>-n</code> o <code>/rename</code>. Reanuda la última sesión de esta carpeta con <code>-c</code>.</p>
       </div>
       <div class="viaggio__strada">
         <div class="pacco" data-pacco aria-hidden="true" lang="en">
@@ -375,7 +377,7 @@ lumo-cli export --json</code></pre><button class="copia" type="button" data-copi
       <div class="viaggio__lato viaggio__lato--la">
         <p class="viaggio__dove">Enviado a Lumo <code>lumo.proton.me</code></p>
         <p>En una sesión de Lumo, las herramientas de archivos y de shell se ejecutan localmente y envían sus resultados a Lumo. Para cada petición de chat, la CLI cifra el contenido de los mensajes con una nueva clave <span class="intero">AES-GCM</span> y cifra esa clave para Lumo.</p>
-        <p>Las definiciones de las herramientas, incluidas las de MCP, se transmiten fuera del contenido cifrado. Evita incluir secretos en ellas. Los hooks y los servidores MCP pueden contactar con otros servicios. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md">Notas sobre el protocolo (en italiano)</a></p>
+        <p>Las definiciones de las herramientas, incluidas las de MCP, se transmiten fuera del contenido cifrado. Evita incluir secretos en ellas. Los hooks y los servidores MCP pueden contactar con otros servicios. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/protocollo-lumo.md">Notas sobre el protocolo (en italiano)</a></p>
         <p>Con <code>--provider</code>, el servicio compatible con OpenAI que elijas recibe los mensajes y los resultados de las herramientas en JSON sin el cifrado de mensajes de Lumo. Por ejemplo, estos comandos enumeran los modelos de Ollama e inician una sesión.</p>
         <div class="blocco-comandi"><pre><code id="cmd-providers">lumo-cli models --provider ollama
 lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="button" data-copia="cmd-providers" aria-label="Copiar al portapapeles"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
@@ -390,10 +392,11 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
   <div class="tratto__dentro integra">
     <div class="integra__testo">
       <h2 class="tratto__titolo" id="integrationstitle">Integraciones con Claude Code, Proton Mail y editores</h2>
-      <p><span class="intero">lumo-cli</span> lee los formatos de Claude Code para hooks, servidores MCP, subagentes, comandos de barra, permisos y plugins. También carga Agent Skills. Usa <code>--claude-plugins</code> para los plugins activados en Claude Code.</p>
+      <p><span class="intero">lumo-cli</span> lee los formatos de Claude Code para hooks, servidores MCP, subagentes, comandos de barra, permisos y plugins. También carga Agent Skills. Los plugins instalados en Claude Code permanecen desactivados en <span class="intero">lumo-cli</span> salvo que los actives con <code>--claude-plugins</code> o con el ajuste <code>claudePlugins</code>.</p>
+        <p>Para instalar un plugin directamente, usa <code>lumo-cli plugin add owner/repo</code>. Para instalarlo desde un catálogo, ejecuta <code>lumo-cli plugin marketplace add owner/repo</code> y después <code>lumo-cli plugin add name@marketplace</code>. De forma predeterminada, los plugins instalados desde Git se actualizan una vez al día al iniciar una sesión interactiva. El manifiesto opcional <code>.lumo-plugin/plugin.json</code> contiene los ajustes para <span class="intero">lumo-cli</span>.</p>
         <p>Los 15 plugins de Proton incluidos contienen 68 habilidades de las aplicaciones de Lumo. Todos los plugins están desactivados inicialmente. Puedes ver la lista con <code>lumo-cli proton-plugins</code> o activar uno con <code>lumo-cli proton-plugins enable engineering</code>.</p>
         <p>Usa <code>lumo-cli mcp list</code> para consultar los servidores y <code>lumo-cli mcp login &lt;name&gt;</code> para autenticarte mediante OAuth en el navegador. Cuando los servidores ofrecen muchas herramientas, Lumo puede buscarlas y activarlas cuando las necesita.</p>
-      <p>Ejecuta <code>lumo-cli mcp add proton-mail</code>. Cuando se te solicite, introduce el nombre de usuario y la contraseña de Proton Mail Bridge. Bridge descifra el correo en este equipo. Lumo puede enumerar, buscar y leer mensajes. La CLI trata el correo como contenido externo. Enviar un mensaje siempre requiere aprobación, incluso en <code>yolo</code>.</p>
+      <p>Ejecuta <code>lumo-cli mcp add proton-mail</code>. Cuando se te solicite, introduce el nombre de usuario y la contraseña de Proton Mail Bridge. Bridge descifra el correo en este equipo. Lumo puede enumerar, buscar y leer mensajes. La CLI trata el correo como contenido externo. En <code>ask</code> y <code>auto-edit</code>, la CLI pide permiso cada vez que envías un mensaje. En <code>yolo</code> omite esa solicitud.</p>
     </div>
     <div class="integra__zed">
       <p>Zed y otros editores compatibles con Agent Client Protocol (ACP) ejecutan <code>lumo-cli --acp</code> mediante la entrada y la salida estándar. Inicia sesión una vez en un terminal y añade la entrada de Lumo al archivo <code>settings.json</code> de Zed.</p>
@@ -408,7 +411,7 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
       </div>
       <p>Los programas que usan el formato JSON de Claude Code con un registro por línea pueden iniciar la CLI con estas opciones.</p>
       <div class="riga-comando"><code class="riga-comando__testo" id="cmd-stream">lumo-cli --input-format stream-json --output-format stream-json</code><button class="copia" type="button" data-copia="cmd-stream" aria-label="Copiar al portapapeles"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.12.0/integrations/reasonance/lumo.json">Ejemplo de configuración de Reasonance</a></p>
+      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.16.1/integrations/reasonance/lumo.json">Ejemplo de configuración de Reasonance</a></p>
     </div>
   </div>
 </section>
@@ -441,11 +444,12 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
       </div>
     </div>
     <div class="quota__testo">
-      <p><code>lumo-max</code> es el modelo predeterminado. Si usas un plan, la línea de estado muestra por separado los saldos de Max y Lite. <code>lumo-lite</code>, <code>apertus-15</code>, <code>lumo-preview</code> y <code>auto</code> consumen la cuota de Lite. La disponibilidad de Preview puede variar. Los pasos que examinan imágenes nuevas usan Lite. La generación de imágenes tiene una cuota aparte.</p>
+      <p><code>lumo-max</code> es el modelo predeterminado. Si usas un plan, la línea de estado muestra por separado los saldos de Max y Lite. <code>lumo-lite</code>, <code>apertus-15</code>, <code>lumo-preview</code> y <code>auto</code> consumen la cuota de Lite. La disponibilidad de Preview puede variar. Lite describe las imágenes nuevas para Max. Cada paso con imágenes nuevas consume un mensaje de Lite. La generación de imágenes tiene una cuota aparte.</p>
       <p>Si has iniciado sesión con tu plan, <code>lumo-cli keys</code> muestra las claves y sus fechas de caducidad. <code>lumo-cli keys create &quot;laptop&quot;</code> muestra una nueva clave una sola vez y <code>lumo-cli keys delete laptop</code> la elimina. Para pasar del plan predeterminado a los créditos de la API, guarda una clave con <code>lumo-cli login --with-api-key</code> y selecciónala con <code>lumo-cli --auth api-key</code>.</p>
       <p>Con un plan, cada ronda consume un mensaje, incluido cada paso de un subagente. Cada título automático consume un mensaje de Lite. Usa <code>--no-title</code> para omitir los títulos. Introduce <code>/limits</code> para comprobar el saldo del plan.</p>
-        <p>La línea de estado muestra cuánto contexto se ha utilizado. De forma predeterminada, cuando el uso llega al 85 %, la CLI borra los resultados antiguos de las herramientas sin consumir mensajes. Si hace falta, resume los intercambios anteriores y consume un mensaje del plan. Durante la sesión, <code>read_output</code> recupera las partes omitidas de los resultados largos.</p>
-      <p>El proyecto advierte que un uso muy superior al habitual puede considerarse excesivo. Los cambios en el servicio pueden interrumpir el funcionamiento de la CLI. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md">Hoja de ruta del proyecto</a></p>
+        <p>Lumo usa herramientas hasta que puede responder. De forma predeterminada, no hay límite de pasos. Se detiene en la quinta llamada idéntica con el mismo resultado. También se detiene si los mensajes restantes del plan llegan a la reserva o quedan por debajo de ella. La reserva predeterminada es de 50 mensajes. En una sesión interactiva, la CLI te pregunta si quieres continuar. Ajusta la reserva con <code>--quota-reserve &lt;n&gt;</code> o fija un límite de pasos con <code>--max-turns &lt;n&gt;</code>.</p>
+        <p>Lumo continúa las respuestas que se cortan al llegar al límite de longitud. La línea de estado muestra cuánto contexto se ha utilizado, incluidas las imágenes. De forma predeterminada, al llegar al 85 %, la CLI borra las imágenes y los resultados de herramientas antiguos sin consumir mensajes. Si hace falta, resume los intercambios anteriores y conserva la petición y los últimos pasos. El resumen consume un mensaje del plan. Si un paso sigue superando la ventana de contexto, la CLI libera espacio y vuelve a intentarlo. Durante la sesión, <code>read_output</code> recupera las partes omitidas de los resultados largos.</p>
+      <p>El proyecto advierte que un uso muy superior al habitual puede considerarse excesivo. Los cambios en el servicio pueden interrumpir el funcionamiento de la CLI. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/ROADMAP.md">Hoja de ruta del proyecto</a></p>
         <p>Si usas un plan, valora la última respuesta con <code>/feedback up</code> o <code>/feedback down</code>. Proton solo recibe la petición y la respuesta con tu consentimiento. Usa <code>/sign on</code> para añadir a Lumo como coautor en los comandos <code>git commit</code> simples.</p>
     </div>
   </div>
@@ -470,7 +474,7 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
         </tbody>
       </table>
     </div>
-    <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md">Tareas, resultados y limitaciones de la prueba (en italiano)</a></p>
+    <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/benchmark-modelli.md">Tareas, resultados y limitaciones de la prueba (en italiano)</a></p>
   </div>
 </section>
 
@@ -511,7 +515,7 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
     </div>
     <ul class="piede__collegamenti">
       <li><a href="https://github.com/brianidavide/lumo-cli">Código fuente</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md">Referencia de comandos de v0.12.0</a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.16.1/README.md">Referencia de comandos de v0.16.1</a></li>
       <li><a href="https://github.com/brianidavide/lumo-cli/releases">Versiones</a></li>
       <li><a href="https://github.com/brianidavide/lumo-cli/issues">Informar de un problema</a></li>
       <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md">Guía de contribución</a></li>
@@ -521,6 +525,6 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
 </footer>
 <script src="../assets/copia.js?v=eb755751" defer></script>
 <script src="../assets/sessione.js?v=e7a80ae9" defer></script>
-<script src="../assets/pagina.js?v=da346bd8" defer></script>
+<script src="../assets/pagina.js?v=1421dc01" defer></script>
 </body>
 </html>
