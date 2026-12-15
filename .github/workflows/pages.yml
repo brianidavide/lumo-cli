@@ -1,12 +1,18 @@
 name: pages
 
 # The website (24 languages) built into site/ by design/percorso/lavoro/site-build.mjs, published on GitHub Pages at
-# https://brianidavide.github.io/lumo-cli/. Runs on a push to main that changes site/, or by hand. Needs
+# https://brianidavide.github.io/lumo-cli/. Runs on a push to main that changes site/, after every release run, or by
+# hand. Before publishing, the version the site names (brand, terminal, structured data, links to the tag) is set to
+# the one in package.json, so the site follows the latest release without a new build. Needs
 # Settings > Pages > Source set to "GitHub Actions" in the repository.
 on:
   push:
     branches: [main]
     paths: ['site/**']
+  # The release commit is pushed by the workflow's own token, which starts no push workflow: follow the run instead.
+  workflow_run:
+    workflows: [release]
+    types: [completed]
   workflow_dispatch:
 
 # The minimum for Pages: read the code, publish the page, prove the identity of the deployment.
@@ -23,6 +29,8 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    # After a release run: only when it got as far as publishing a version (a cancelled run is skipped).
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'cancelled'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -31,6 +39,9 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
+      # The version just released (release.yml writes it to package.json on main).
+      - name: Set the site to the current version
+        run: node design/percorso/lavoro/versione-sito.mjs site
       # Static checks of what is about to go out: links, hreflang, sitemap, structured data, the 404 page.
       - name: Check the site
         run: node design/percorso/lavoro/controlla-sito.mjs site

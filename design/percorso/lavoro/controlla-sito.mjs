@@ -59,7 +59,8 @@ for (const k of ['en', ...pubblicate.filter((x) => x !== 'en')]) { // l'inglese 
   const ld = [...h.matchAll(/<script type="application\/ld\+json">([^]*?)<\/script>/g)].map((m) => { try { return JSON.parse(m[1]); } catch { return null; } });
   q('due JSON-LD che si leggono', ld.length === 2 && ld.every(Boolean));
   const app = ld.find((x) => x?.['@type'] === 'SoftwareApplication'), faq = ld.find((x) => x?.['@type'] === 'FAQPage');
-  q('SoftwareApplication con softwareVersion 0.12.0, url e lingua', app?.softwareVersion === '0.12.0' && app.url === url(k) && app.inLanguage === k && !!app.offers && !!app.operatingSystem);
+  const versione = /<meta name="lumo-cli-version" content="([^"]+)">/.exec(h)?.[1];
+  q('SoftwareApplication con softwareVersion uguale a quella della pagina, url e lingua', !!versione && app?.softwareVersion === versione && app.url === url(k) && app.inLanguage === k && !!app.offers && !!app.operatingSystem);
   const dom = [...h.matchAll(/<summary>[^]*?<span class="domanda__testo">([^]*?)<\/span><\/summary>\s*<div class="domanda__risposta"><p>([^]*?)<\/p><\/div>/g)].map((m) => [testo(m[1]), testo(m[2])]);
   q('FAQPage: le domande e le risposte sono quelle visibili nella pagina', faq && dom.length === faq.mainEntity.length && dom.every(([d, r], i) => norm(faq.mainEntity[i].name) === d && norm(faq.mainEntity[i].acceptedAnswer.text) === r), `visibili ${dom.length}, nei dati ${faq?.mainEntity.length}`);
   // i file a cui la pagina rimanda
@@ -79,7 +80,11 @@ for (const k of ['en', ...pubblicate.filter((x) => x !== 'en')]) { // l'inglese 
   if (k === 'en') strutturaEn = forma; else q('stessa struttura dell\'inglese (sezioni, comandi da copiare, domande, tabella, voci del menu, schede, tasti)', JSON.stringify(forma) === JSON.stringify(strutturaEn), JSON.stringify(forma) + ' ≠ ' + JSON.stringify(strutturaEn));
   q('llms.txt della lingua', existsSync(join(SITO, k === 'en' ? 'llms.txt' : `${k}/llms.txt`)) && /^#\s/.test(leggi(join(SITO, k === 'en' ? 'llms.txt' : `${k}/llms.txt`))));
   const srcTesto = join(TESTI, k, 'llms.txt');
-  if (existsSync(srcTesto)) q('llms.txt è quello dei testi', leggi(join(SITO, k === 'en' ? 'llms.txt' : `${k}/llms.txt`)).trim() === leggi(srcTesto).trim());
+  if (existsSync(srcTesto)) {
+    // A parte il numero di versione, che il sito aggiorna da sé (versione-sito.mjs).
+    const senzaVersione = (t) => t.trim().replace(/(?<![\d.])\d+\.\d+\.\d+(?!\d|\.\d)/g, 'X.Y.Z');
+    q('llms.txt è quello dei testi (versione a parte)', senzaVersione(leggi(join(SITO, k === 'en' ? 'llms.txt' : `${k}/llms.txt`))) === senzaVersione(leggi(srcTesto)));
+  }
 }
 
 // ---- i file del sito ----
