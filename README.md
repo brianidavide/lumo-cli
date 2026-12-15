@@ -129,11 +129,15 @@ Tools the server marks read-only run without asking; the others follow the comma
 
 Besides reading, writing and searching files and running commands: `edit` takes several changes to one file in one call (all or none) and, when the exact text is not there, matches ignoring indentation and keeps the file's own; `fetch_url` downloads a page from this machine, so it reaches `localhost` and your local network, which Lumo's own web tools (run by Proton) cannot: it asks like a command, its result counts as outside content, and a local or private address is always confirmed; `read_output` reads the full text of an output that was cut.
 
+Long jobs (builds, renders, test suites, servers) run in the background: `run_shell_command` with `run_in_background` returns an id at once, `shell_output` reads the new output and can wait for the end, and `shell_kill` stops the job. Background jobs end when lumo-cli exits. For work of several steps Lumo keeps a task list with `todo_write`, shown whole in the terminal.
+
+There is no fixed limit on steps: Lumo works until it answers without calling a tool, as Claude Code does, and Esc stops it. Two guards take the place of the limit. When Lumo repeats the same call with the same result, it is told to change approach, and at the fifth time the task stops. When the plan has 50 messages or fewer left, the task stops (`--quota-reserve <n>` or `quotaReserve` in settings.json; `0` turns it off). In an interactive session both ask you whether to go on. `--max-turns <n>` still sets a limit. Reasoning is on by default: `/thinking` or `--no-thinking` (`"thinking": false` in settings.json) turns it off.
+
 ## Images
 
 `@path` in a prompt attaches a file (quote paths with spaces: `@"my file.txt"`): text files go into the message, PDFs and office documents (`.docx`, `.odt`, `.xlsx`, `.ods`, `.rtf`) as their extracted text (spreadsheets as one CSV block per sheet), images as images; `read_file` reads the same formats, and several files in one call. The old binary `.doc`/`.xls` are not read. In stream-json input, `image` and `document` (PDF) content blocks are accepted, as Claude Code does.
 
-Lumo sees images from `/image`, from `@image.png`, from `read_file` on an image file, and from tools that return images (such as MCP screenshots). Only `lumo-lite` can see them (verified live: `lumo-max` says it cannot, or makes up their content), so a step that has to look at new images runs on `lumo-lite` with a notice, and the next steps go back to your model.
+Lumo sees images from `/image`, from `@image.png`, from `read_file` on an image file, and from tools that return images (such as MCP screenshots). Only `lumo-lite` can see them (verified live: `lumo-max` says it cannot, or makes up their content). With `lumo-max`, `lumo-lite` looks at the new images first and describes them for the task in progress: every text, positions and sizes, proportions measured from the drawing rather than read from labels, what overlaps, overflows or is cut off. `lumo-max` reads that description and keeps deciding. This costs one Lite message per step with new images. If the description fails, the step runs on `lumo-lite` as before.
 
 ## Hooks
 

@@ -4,7 +4,7 @@
  * Turn bookkeeping mirrors Proton's client (`appendClientToolResults` in lumo-api-client).
  */
 import { withTrailer } from './sign.js';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
@@ -73,6 +73,33 @@ export type AgentEvent =
 const VISION_MODEL: ModelChoice = 'lumo-lite';
 export const seesImages = (model: ModelChoice) => model === 'lumo-lite' || model === 'auto';
 const MAX_IMAGES_PER_ROUND = 4;
+/** Starts lumo-lite's description of images inside the turn that carries them. */
+const EYES_MARK = '[What lumo-lite sees in these images, described for you because your model cannot see them:]';
+const EYES_PROMPT = [
+    'You are the eyes of an agent whose model cannot see images. It decides what to do from your description alone and cannot ask you again, so be exact and complete.',
+    'For each image, in order:',
+    '1. Inventory: list every element, also the thin and faint ones (lines, connectors, rules, borders, dots, icons, shadows, outlines), with its position and size as fractions of the width and height (for example "title from 10% to 90% of the width, at 30% of the height").',
+    '2. Every piece of visible text, verbatim, where it is, and whether anything is drawn over it, crosses it or cuts it.',
+    '3. Crossings and contacts: for each line or shape, say what it passes over or through. Look at the places where elements meet; do not assume a layout is clean.',
+    '4. Shapes, bars, lines and charts: measure their proportions from the drawing itself, never from the labels next to them (if a bar labelled -75% is only a quarter filled, say so).',
+    '5. Anything cut off, outside the margins or off the edge, illegible, too small, low in contrast, broken (empty boxes in place of characters, artifacts), and large empty areas.',
+    '6. For user interfaces: the state of controls, errors and messages on screen.',
+    'Cover explicitly the points the task and the agent\'s words show it is checking.',
+    'Report what you see, not a verdict: never write that the image is fine, correct or ready; the agent judges. Say plainly when something is not visible or you are unsure.',
+].join('\n');
+/** Messages left in the plan below which a long turn asks before going on (5% of the Max plan's 1000). */
+export const LOW_QUOTA_RESERVE = 50;
+/** The same call with the same result this many times in the recent steps: Lumo is told to change approach… */
+const LOOP_WARN = 3;
+/** …and at this many the turn stops (or asks). */
+const LOOP_STOP = 5;
+const LOOP_WINDOW = 12;
+/** Calls that legitimately repeat with the same result (waiting on a job, rewriting the task list). */
+const LOOP_EXEMPT = new Set(['shell_output', 'todo_write']);
+
+function callKey(name: string, input: unknown, result: string): string {
+    return `${name}\u0000${JSON.stringify(input)}\u0000${createHash('sha1').update(result).digest('hex')}`;
+}
 const MAX_PARALLEL_DELEGATES = 3;
 
 /** At most `size` tasks at once. */
@@ -161,7 +188,15 @@ export interface AgentOptions {
     askUser?: AskUser;
     /** Asked when a call needs the user's confirmation. Without it such calls are denied. */
     approve?: (req: ApprovalRequest) => Promise<boolean>;
+    /** Steps per prompt; none by default: Lumo works until it answers without a tool (as Claude Code). */
     maxRounds?: number;
+    /**
+     * Plan messages left (in the quota the step used) below which a turn stops to ask whether to go on
+     * (default LOW_QUOTA_RESERVE; 0 never). Asked through `confirmContinue`; without it the turn stops.
+     */
+    quotaReserve?: number;
+    /** Asked when a long turn hits a guard (quota running low, Lumo going round in circles). Without it the turn stops. */
+    confirmContinue?: (why: string) => Promise<boolean>;
     /** Permission rules from settings.json (allow / ask / deny). */
     rules?: PermissionRules;
     /** Tokens at which old tool output is cleared during a turn (free: no request). */
@@ -327,25 +362,78 @@ export class Agent {
         this.opts.terse = on;
     }
 
-    /**
-     * The model for the next request. Only lumo-lite sees images (verified live: lumo-max says it cannot
-     * see them, or invents their content); a step whose newest turns carry images goes to lumo-lite.
-     */
-    private roundModel(emit?: (e: AgentEvent) => void): ModelChoice {
-        const model = this.opts.model;
-        if (seesImages(model)) return model;
-        let fresh = false;
+    /** Turns with images the model has not been told about yet (newest first, back to its last reply). */
+    private freshImageTurns(): Turn[] {
+        const fresh: Turn[] = [];
         for (let i = this.turns.length - 1; i >= 0; i--) {
             const t = this.turns[i]!;
-            if (t.images?.length) {
-                fresh = true;
-                break;
-            }
+            if (t.images?.length && !t.content.includes(EYES_MARK)) fresh.push(t);
             if (t.role === 'assistant' && t.content) break;
         }
-        if (!fresh) return model;
-        emit?.({ type: 'notice', message: `${model} cannot see images: this step uses ${VISION_MODEL}` });
+        return fresh;
+    }
+
+    /**
+     * The model for the next request. Only lumo-lite sees images (verified live: lumo-max says it cannot
+     * see them, or invents their content). With a model that cannot see, lumo-lite looks at the new images
+     * first and describes them, measured, for what the task needs; the description goes into the turn and
+     * the step stays with the chosen model, which keeps the judgment (as Claude Code's model judges what it
+     * looks at). If the description fails, the step goes to lumo-lite as before.
+     */
+    private async roundModel(emit: (e: AgentEvent) => void, signal?: AbortSignal): Promise<ModelChoice> {
+        const model = this.opts.model;
+        if (seesImages(model)) return model;
+        const fresh = this.freshImageTurns();
+        if (!fresh.length) return model;
+        if (this.opts.completer === undefined || this.opts.completer === runCompletion) {
+            emit({ type: 'notice', message: `${VISION_MODEL} looks at the images for ${model}` });
+            try {
+                for (const t of fresh.reverse()) {
+                    const seen = await this.describeImages(t, signal);
+                    if (!seen) throw new Error('empty description');
+                    t.content = `${t.content}\n${EYES_MARK}\n${seen}\n[end of ${VISION_MODEL}'s description]`;
+                }
+                return model;
+            } catch (err) {
+                if (signal?.aborted) throw err;
+            }
+        }
+        emit({ type: 'notice', message: `${model} cannot see images: this step uses ${VISION_MODEL}` });
         return VISION_MODEL;
+    }
+
+    /** lumo-lite describes one turn's images for the working model, knowing what the task is. */
+    private async describeImages(turn: Turn, signal?: AbortSignal): Promise<string> {
+        const asked = this.userPrompts().filter((p) => !p.text.startsWith(TOOL_IMAGES_PREFIX) && !p.text.startsWith(STEER_PREFIX));
+        const task = [asked[0]?.text, asked.length > 1 ? asked[asked.length - 1]!.text : undefined].filter(Boolean).join('\n…\n');
+        const at = this.turns.indexOf(turn);
+        const before = this.turns.slice(0, at < 0 ? this.turns.length : at);
+        const thought = [...before].reverse().find((t) => t.role === 'assistant' && t.content.trim())?.content ?? '';
+        const calls = before
+            .slice(-12)
+            .filter((t) => t.role === 'tool_call')
+            .map((t) => t.content.slice(0, 400))
+            .slice(-4);
+        const brief = [
+            `The user's task:\n${task.slice(0, 3000) || '(not given)'}`,
+            thought ? `What the agent said before looking:\n${thought.slice(-1500)}` : '',
+            calls.length ? `The calls that produced or opened the images:\n${calls.join('\n')}` : '',
+            `${turn.images!.length} image(s) follow, in order.`,
+        ]
+            .filter(Boolean)
+            .join('\n\n');
+        const result = await this.complete(
+            this.opts.api,
+            [
+                { role: 'system', content: EYES_PROMPT },
+                { role: 'user', content: brief, images: turn.images! },
+            ],
+            { model: VISION_MODEL, reasoning: true, serverTools: [], clientTools: [], clientType: this.clientType },
+            () => {},
+            signal
+        );
+        if (result.error) throw new Error(result.error.message);
+        return result.text.trim();
     }
 
     private requestTurns(model: ModelChoice = this.opts.model): Turn[] {
@@ -372,7 +460,11 @@ export class Agent {
         }
         // A model that cannot see images gets a placeholder instead of the bytes.
         if (!seesImages(model)) {
-            turns = turns.map((t) => (t.images?.length ? { role: t.role, content: `${t.content}\n[${t.images.length} image(s), not visible to this model]` } : t));
+            turns = turns.map((t) =>
+                t.images?.length
+                    ? { role: t.role, content: t.content.includes(EYES_MARK) ? t.content : `${t.content}\n[${t.images.length} image(s), not visible to this model]` }
+                    : t
+            );
         }
         return [{ role: 'system', content: parts.join('\n\n') }, ...turns];
     }
@@ -527,7 +619,9 @@ export class Agent {
         }
         this.turns.push({ role: 'user', content: prompt, ...(images?.length ? { images } : {}) });
         let stopBlocks = 0;
-        const maxRounds = this.opts.maxRounds ?? 60;
+        const maxRounds = this.opts.maxRounds ?? Number.POSITIVE_INFINITY;
+        const recentCalls: string[] = [];
+        let quotaAsked = false;
         let finalText = '';
         let lastUsage: StreamUsage | undefined;
         let rounds = 0;
@@ -539,11 +633,12 @@ export class Agent {
             for (rounds = 1; rounds <= maxRounds; rounds++) {
                 if (signal?.aborted) break;
                 emit({ type: 'round_start', round: rounds });
+                const roundModel = await this.roundModel(emit, signal);
                 const result: CompletionResult = await this.complete(
                     this.opts.api,
-                    this.requestTurns(this.roundModel()),
+                    this.requestTurns(roundModel),
                     {
-                        model: this.roundModel(emit),
+                        model: roundModel,
                         reasoning: this.opts.reasoning,
                         serverTools: this.serverTools(),
                         clientTools: this.clientTools(),
@@ -647,6 +742,7 @@ export class Agent {
                 }
 
                 const roundImages: { tool: string; data: string }[] = [];
+                let loopName: string | undefined;
                 // Delegations in the same reply run in parallel (at most MAX_PARALLEL_DELEGATES at once);
                 // their results still go back to Lumo in the order of the calls.
                 const early = new Map<string, Promise<ToolResult>>();
@@ -668,6 +764,18 @@ export class Agent {
                     const started = early.get(call.id);
                     if (!started) emit({ type: 'tool_use', id: call.id, name: call.name, input, local: true });
                     const outcome = await (started ?? this.execute(call.name, input, signal));
+                    if (!LOOP_EXEMPT.has(call.name)) {
+                        const key = callKey(call.name, input, outcome.content);
+                        recentCalls.push(key);
+                        if (recentCalls.length > LOOP_WINDOW) recentCalls.shift();
+                        const seen = recentCalls.filter((k) => k === key).length;
+                        if (seen >= LOOP_WARN) {
+                            outcome.content +=
+                                `\n\n[lumo-cli: this exact call has now given this exact result ${seen} times. ` +
+                                'Repeating it will not change anything: find the cause, try a different approach, or tell the user what blocks you.]';
+                        }
+                        if (seen >= LOOP_STOP) loopName = call.name;
+                    }
                     emit({ type: 'tool_result', id: call.id, content: outcome.content, isError: Boolean(outcome.isError), ...(outcome.denied ? { denied: true } : {}) });
                     this.turns.push({
                         role: 'tool_call',
@@ -698,8 +806,29 @@ export class Agent {
                     emit({ type: 'notice', message: finalText });
                     break;
                 }
+                // Guards in place of a fixed step limit: going round in circles, and the plan running out.
+                if (loopName) {
+                    const why = `Lumo repeated the same ${loopName} call ${LOOP_STOP} times with the same result, without progress.`;
+                    if (!(await this.goOn(why, emit))) {
+                        finalText = `Stopped: ${why}`;
+                        isError = true;
+                        break;
+                    }
+                    recentCalls.length = 0;
+                }
+                const left = this.quotaLeft(lastUsage);
+                const reserve = this.opts.quotaReserve ?? LOW_QUOTA_RESERVE;
+                if (!quotaAsked && left !== undefined && reserve > 0 && left.count <= reserve) {
+                    quotaAsked = true;
+                    const why = `Only ${left.count} ${left.category} messages are left in your plan, and this task is still going.`;
+                    if (!(await this.goOn(why, emit))) {
+                        finalText = `Stopped: ${why}`;
+                        isError = true;
+                        break;
+                    }
+                }
             }
-            if (rounds > maxRounds) {
+            if (rounds > maxRounds && Number.isFinite(maxRounds)) {
                 isError = true;
                 finalText = `Stopped after ${maxRounds} tool rounds.`;
                 emit({ type: 'error', code: 'max_rounds', message: finalText });
@@ -713,6 +842,25 @@ export class Agent {
         this.stripTrailingEmptyAssistant();
         emit({ type: 'turn_end', text: finalText, rounds: Math.min(rounds, maxRounds), ...(lastUsage ? { usage: lastUsage } : {}), isError });
         return finalText;
+    }
+
+    /** Messages left in the quota the last step was billed to (plan only). */
+    private quotaLeft(usage: StreamUsage | undefined): { category: string; count: number } | undefined {
+        if (!this.onPlan || !usage?.remaining_limits) return undefined;
+        const category = usage.applied_limit_category === 'lite' ? 'lite' : usage.applied_limit_category === 'max' ? 'max' : undefined;
+        const count = category ? usage.remaining_limits[category] : undefined;
+        return category && typeof count === 'number' ? { category, count } : undefined;
+    }
+
+    /** A guard was hit: ask the user (interactive), or stop (nobody to ask). */
+    private async goOn(why: string, emit: (e: AgentEvent) => void): Promise<boolean> {
+        emit({ type: 'notice', message: why });
+        if (!this.opts.confirmContinue) return false;
+        return this.approvals.run(() => this.opts.confirmContinue!(why));
+    }
+
+    setConfirmContinue(fn: ((why: string) => Promise<boolean>) | undefined): void {
+        this.opts.confirmContinue = fn;
     }
 
     /** Decide whether a call runs, is denied, or needs the user's confirmation. */
@@ -918,7 +1066,6 @@ export class Agent {
             agents: [],
             subagent: { id: randomUUID(), type: label },
             toolFilter,
-            maxRounds: 30,
             ...(def ? { appendSystemPrompt: `You are the "${label}" sub-agent. Your final answer is your report to the agent that gave you the task.\n\n${def.instructions}` } : {}),
             // Parallel sub-agents ask one question at a time.
             ...(parentApprove ? { approve: (req: ApprovalRequest) => this.approvals.run(() => parentApprove({ ...req, summary: `[${label}] ${req.summary}` })) } : {}),

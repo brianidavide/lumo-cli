@@ -193,9 +193,13 @@ export class TextRenderer {
                     while (lines.length > 1 && !lines[lines.length - 1]!.trim()) lines.pop();
                     // A sub-agent's report is Markdown: show its marks as a look, as the answer does.
                     const report = !ev.isError && this.toolNames.get(ev.id) === 'delegate';
-                    const paint = (l: string) => (ev.isError ? red(l) : report ? styleInline(l, '2', tty) : dim(l));
-                    const shown = lines.slice(0, 4).map((l, i) => this.line(`${i ? '    ' : dim('  ⎿ ')}${paint(l)}`));
-                    if (lines.length > 4) shown.push(dim(`    … +${lines.length - 4} lines`));
+                    // The task list is shown whole: done items dim, the one in progress bold.
+                    const todos = !ev.isError && this.toolNames.get(ev.id) === 'todo_write';
+                    const paint = (l: string) =>
+                        ev.isError ? red(l) : report ? styleInline(l, '2', tty) : todos ? (l.startsWith('☑') ? dim(l) : l.startsWith('◐') ? bold(l) : l) : dim(l);
+                    const keep = todos ? lines.length : 4;
+                    const shown = lines.slice(0, keep).map((l, i) => this.line(`${i ? '    ' : dim('  ⎿ ')}${paint(l)}`));
+                    if (lines.length > keep) shown.push(dim(`    … +${lines.length - keep} lines`));
                     this.w(`${shown.join('\n')}\n`);
                     this.spinner?.set('thinking');
                     return;

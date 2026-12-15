@@ -48,6 +48,9 @@ export const CLAUDE_TOOL_NAMES: Record<string, string> = {
     web_search: 'WebSearch',
     web_extract: 'WebFetch',
     fetch_url: 'WebFetch',
+    shell_output: 'BashOutput',
+    shell_kill: 'KillShell',
+    todo_write: 'TodoWrite',
 };
 
 export function claudeToolName(name: string): string {

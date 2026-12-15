@@ -4,7 +4,8 @@ import { fetchUrlTool } from './fetch.js';
 import { readOutputTool } from './read-output.js';
 import { forgetTool, readSessionTool, rememberTool, searchSessionsTool } from './recall.js';
 import { globTool, grepTool } from './search.js';
-import { shellTool } from './shell.js';
+import { todoTool } from './todo.js';
+import { shellKillTool, shellOutputTool, shellTool } from './shell.js';
 import type { LocalTool } from './types.js';
 
 export const ALL_TOOLS: LocalTool[] = [
@@ -15,10 +16,13 @@ export const ALL_TOOLS: LocalTool[] = [
     globTool,
     grepTool,
     shellTool,
+    shellOutputTool,
+    shellKillTool,
     fetchUrlTool,
     readOutputTool,
     searchSessionsTool,
     readSessionTool,
+    todoTool,
     rememberTool,
     forgetTool,
     createArtifactTool(),

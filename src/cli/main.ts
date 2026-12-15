@@ -11,7 +11,7 @@ import { banner, PromptFrame, violet, type StatusState } from './screen.js';
 import { homedir } from 'node:os';
 import { parseArgs } from 'node:util';
 
-import { Agent, PERMISSION_MODES, parseMode, TOOL_IMAGES_PREFIX, type AgentEvent, type ApprovalRequest, type PermissionMode } from '../agent/agent.js';
+import { Agent, LOW_QUOTA_RESERVE, PERMISSION_MODES, parseMode, TOOL_IMAGES_PREFIX, type AgentEvent, type ApprovalRequest, type PermissionMode } from '../agent/agent.js';
 import { memoryDir, memoryFacts, memoryFiles, remember } from '../agent/memory.js';
 import { loadSkills, skillDirs, type Skill } from '../agent/skills.js';
 import { HookRunner, readSettings } from '../agent/hooks.js';
@@ -97,7 +97,7 @@ Options:
                             or yours in providers.json); -m names its model. Plain JSON, no Lumo encryption or quota
       --base-url <url>      An OpenAI-compatible endpoint by address (with --provider: overrides its address)
   -m, --model <name>        ${MODELS.join(' | ')} (default: lumo-max)
-      --thinking            Enable reasoning (thinking) mode
+      --no-thinking         Turn reasoning (thinking) off; it is on by default ("thinking": false in settings.json)
       --mode <mode>         ask (default) | auto-edit | yolo | plan
       --auto-edit           Same as --mode auto-edit: edit files without asking, ask before commands
       --yolo                Same as --mode yolo: run actions without asking
@@ -120,7 +120,9 @@ Options:
       --compact-at <80%|100k>   Make room in the context at this share or size (default 85%): first old tool
                             output is cleared, then the older part is summarized (also compactAt in settings.json)
       --context-window <n>  Context window in tokens, when the models list does not say it (contextWindow)
-      --max-turns <n>       At most n Lumo messages per prompt (default 60)
+      --max-turns <n>       At most n Lumo messages per prompt (default: no limit, Lumo works until it is done)
+      --quota-reserve <n>   Stop and ask when the plan has n messages left during a task (default ${LOW_QUOTA_RESERVE}; 0 never;
+                            quotaReserve in settings.json). Without anyone to ask (-p), the task stops there
       --acp                 Speak the Agent Client Protocol on stdio (Zed and other ACP editors)
       --session-id <id>     Use this session id (new session)
   -r, --resume <id>         Resume a saved session
@@ -192,6 +194,8 @@ interface Options {
     pluginDirs: string[];
     claudePlugins: boolean;
     maxTurns?: number;
+    /** Plan messages left at which a running task stops to ask (0: never). */
+    quotaReserve?: number;
 }
 
 /** Connected MCP servers of this process; closed on exit. */
@@ -460,6 +464,7 @@ async function makeAgent(opts: Options, approve?: (req: ApprovalRequest) => Prom
         ...(opts.sign ? { sign: opts.sign } : {}),
         contextLimit: () => compactLimit(opts.compactAt, opts.contextWindow ?? windows.get(servedModel(agent.model))),
         ...(opts.maxTurns ? { maxRounds: opts.maxTurns } : {}),
+        ...(opts.quotaReserve !== undefined ? { quotaReserve: opts.quotaReserve } : {}),
         ...(agents.length ? { agents, agentModels } : {}),
         ...(hooks.count() ? { hooks } : {}),
         ...(rules.count() ? { rules } : {}),
@@ -992,6 +997,13 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
         }
         return a === 'y' || a === 'yes';
     }, terminalAskUser(ask), async (need) => /^y(es)?$/i.test((await ask(trustQuestion(need, opts.cwd))).trim()));
+    // No step limit: when a guard trips (quota low, Lumo going round in circles) the person decides.
+    agent.setConfirmContinue(async (why) => {
+        frame.suspend();
+        const a = (await ask(`${yellow(why)}\nKeep going? [y/N] `)).trim();
+        frame.resume();
+        return /^y(es)?$/i.test(a);
+    });
     // While a turn runs, the model's output is printed above the live input line (so you can type your
     // next message as the reply streams); whole lines are buffered and handed to the frame one at a time.
     let outBuf = '';
@@ -1583,6 +1595,8 @@ async function main(): Promise<void> {
             'plugin-dir': { type: 'string', multiple: true },
             'claude-plugins': { type: 'boolean' },
             'max-turns': { type: 'string' },
+            'quota-reserve': { type: 'string' },
+            'no-thinking': { type: 'boolean' },
             acp: { type: 'boolean' },
             json: { type: 'boolean' },
             // Accepted for compatibility with hosts that launch Claude-style CLIs.
@@ -1969,6 +1983,10 @@ async function main(): Promise<void> {
     const contextWindow = windowText ? parseTokens(windowText) : undefined;
     if (windowText && !contextWindow) fail(`invalid --context-window "${windowText}" (tokens, like 128k)`);
 
+    const reserveText = values['quota-reserve'] ?? fromSettings('quotaReserve');
+    const quotaReserve = reserveText === undefined ? LOW_QUOTA_RESERVE : Number.parseInt(reserveText, 10);
+    if (!Number.isInteger(quotaReserve) || quotaReserve < 0) fail(`invalid --quota-reserve "${reserveText}" (messages, 0 or more)`);
+
     if (values['no-save']) setEphemeral(true);
     let continued: string | undefined;
     if (values.continue) {
@@ -1985,7 +2003,9 @@ async function main(): Promise<void> {
         terminalTitle: !settingOff('terminalTitle'),
         ...(contextWindow ? { contextWindow } : {}),
         model,
-        thinking: Boolean(values.thinking),
+        // Reasoning is on unless turned off (as Claude Code thinks on every step); --thinking is still accepted.
+        thinking: values['no-thinking'] ? false : values.thinking ? true : !settingOff('thinking'),
+        quotaReserve,
         mode,
         web: !values['no-web'],
         images: !values['no-images'],
