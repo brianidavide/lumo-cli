@@ -50,5 +50,15 @@ jobs:
         with:
           path: site
           include-hidden-files: true
-      - id: deployment
+      # deploy-pages sometimes fails right after the upload with "Fetching artifact metadata failed" (seen on
+      # 13/12 and twice on 15/12/2026; a re-run always worked): one more try after a pause, without a person.
+      - id: first
         uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - if: steps.first.outcome == 'failure'
+        run: sleep 30
+      - id: second
+        if: steps.first.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+      - id: deployment
+        run: echo "page_url=${{ steps.first.outputs.page_url || steps.second.outputs.page_url }}" >> "$GITHUB_OUTPUT"
