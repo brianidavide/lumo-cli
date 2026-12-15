@@ -3,8 +3,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import JSZip from 'jszip';
-import { describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
+import { findChrome } from '../src/agent/preview/chrome.js';
 import { createArtifactTool } from '../src/agent/tools/artifact.js';
 
 const tool = createArtifactTool();
@@ -46,6 +47,14 @@ print("ciao")
 `;
 
 describe('create_artifact', () => {
+    // Saving is tested without the preview (it starts a browser); the preview has its own test below.
+    beforeAll(() => {
+        process.env.LUMO_CLI_NO_PREVIEW = '1';
+    });
+    afterAll(() => {
+        delete process.env.LUMO_CLI_NO_PREVIEW;
+    });
+
     it('saves a document as Markdown + DOCX by default, with the text inside the Word file', async () => {
         const cwd = await work();
         const res = await tool.run({ id: 'relazione-q3', type: 'document', title: 'Relazione Q3', content: MD }, { cwd });
@@ -120,7 +129,8 @@ describe('create_artifact', () => {
         expect((await readdir(join(cwd, 'deck'))).sort()).toEqual(['slides.md', 'slides.pptx']);
     });
 
-    it('returns a preview of the main file', async () => {
+    it.skipIf(!findChrome())('returns a preview of the main file', async () => {
+        delete process.env.LUMO_CLI_NO_PREVIEW;
         const cwd = await work();
         const res = await tool.run({ id: 'r', type: 'document', title: 'R', content: MD, formats: ['pdf'] }, { cwd });
         expect(res.content).toMatch(/Preview of r\.pdf/);
@@ -128,5 +138,6 @@ describe('create_artifact', () => {
             expect(res.content).toMatch(/1 page\(s\), A4 portrait/);
             expect(res.images?.length).toBe(1);
         }
-    }, 60_000);
+        process.env.LUMO_CLI_NO_PREVIEW = '1';
+    }, 90_000);
 });

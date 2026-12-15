@@ -74,7 +74,21 @@ export class Headless {
         };
     }
 
-    static async start(timeoutMs = 20_000): Promise<Headless> {
+    /**
+     * Start a browser. Ubuntu 23.10+ forbids the user namespaces Chrome's sandbox needs, and Chrome
+     * then exits at once ("No usable sandbox"): in that case start again without the sandbox. Pages
+     * opened here are the user's own local files.
+     */
+    static async start(timeoutMs = 30_000): Promise<Headless> {
+        try {
+            return await Headless.launch(timeoutMs, false);
+        } catch (error) {
+            if (!(error as Error & { exited?: boolean }).exited || process.platform !== 'linux') throw error;
+            return Headless.launch(timeoutMs, true);
+        }
+    }
+
+    private static async launch(timeoutMs: number, noSandbox: boolean): Promise<Headless> {
         const chrome = findChrome();
         if (!chrome) throw new Error('no Chrome, Chromium, Edge or Brave found (set LUMO_CLI_CHROME to its path)');
         const profile = await mkdtemp(join(tmpdir(), 'lumo-preview-'));
@@ -88,6 +102,7 @@ export class Headless {
                 '--hide-scrollbars',
                 '--mute-audio',
                 '--allow-file-access-from-files',
+                ...(noSandbox ? ['--no-sandbox'] : []),
                 `--user-data-dir=${profile}`,
                 '--remote-debugging-port=0',
                 'about:blank',
@@ -102,9 +117,10 @@ export class Headless {
             if (proc.exitCode !== null) break;
         }
         if (!port) {
+            const exited = proc.exitCode !== null;
             proc.kill();
             await rm(profile, { recursive: true, force: true }).catch(() => undefined);
-            throw new Error('the browser did not start');
+            throw Object.assign(new Error(exited ? `the browser exited at start (code ${proc.exitCode})` : 'the browser did not start in time'), { exited });
         }
         const targets = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()) as { type: string; webSocketDebuggerUrl: string }[];
         const page = targets.find((t) => t.type === 'page');
