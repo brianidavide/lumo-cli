@@ -11,6 +11,9 @@ import type { Turn } from '../../src/lumo/types.js';
 import { installMockLumo, sse } from '../helpers/mock-lumo.js';
 
 const [mode, id, cwd] = process.argv.slice(2) as [string, string, string];
+// If the test goes away without killing this process (its stdin closes), stop: never run on alone.
+process.stdin.on('end', () => process.exit(0)).on('error', () => process.exit(0)).resume();
+setTimeout(() => process.exit(0), 120_000).unref();
 process.env.LUMO_CLI_SESSION_STORE = 'file';
 
 const call = (callId: string, command: string) =>
@@ -19,9 +22,20 @@ const call = (callId: string, command: string) =>
         '[DONE]',
     ]);
 
-if (mode === 'request') {
+if (mode === 'commands') {
+    // A command in the background, then one in the foreground that does not end: the test then ends this process.
+    const marker = id;
     await saveSession({ uid: 'u', accessToken: 'at', refreshToken: 'rt', expiresAt: new Date(Date.now() + 3600_000).toISOString(), createdAt: new Date().toISOString() });
-    installMockLumo([call('c1', 'echo primo-passo-fatto'), call('c2', 'sleep 600')]);
+    const bg = sse([
+        { choices: [{ delta: { tool_calls: [{ index: 0, id: 'b1', function: { name: 'run_shell_command', arguments: JSON.stringify({ command: `sleep ${marker}`, run_in_background: true }) } }] }, finish_reason: 'tool_calls' }] },
+        '[DONE]',
+    ]);
+    installMockLumo([bg, call('f1', `sleep ${marker}`)]);
+    const agent = new Agent({ api: await LumoApi.fromStoredSession(), cwd, model: 'lumo-max', reasoning: false, mode: 'yolo', webSearch: false, images: false, clientType: 'frontend' });
+    await agent.run('due comandi', () => undefined);
+} else if (mode === 'request') {
+    await saveSession({ uid: 'u', accessToken: 'at', refreshToken: 'rt', expiresAt: new Date(Date.now() + 3600_000).toISOString(), createdAt: new Date().toISOString() });
+    installMockLumo([call('c1', 'echo primo-passo-fatto'), call('c2', 'while kill -0 $PPID 2>/dev/null; do sleep 0.2; done')]);
     const agent = new Agent({ api: await LumoApi.fromStoredSession(), cwd, model: 'lumo-max', reasoning: false, mode: 'yolo', webSearch: false, images: false, clientType: 'frontend' });
     await withProgressSaves(agent, () => saveTurns(id, cwd, agent.turns), () => agent.run('un compito lungo', () => undefined), undefined, 0);
 } else {
