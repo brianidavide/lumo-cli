@@ -40,10 +40,27 @@ function killGroup(child: ReturnType<typeof spawn>): void {
     }
 }
 
-/** Background commands do not outlive lumo-cli. */
-process.once('exit', () => {
+/** Commands running in the foreground now (each in a process group of its own). */
+const running = new Set<ReturnType<typeof spawn>>();
+
+/** Stop every command lumo-cli started that is still running, in the foreground or in the background. */
+export function stopAllCommands(): void {
     for (const j of jobs.values()) if (j.ended === undefined) j.kill();
-});
+    for (const child of running) killGroup(child);
+}
+
+/**
+ * Commands do not outlive lumo-cli. They run in process groups of their own (so Ctrl+C reaches lumo-cli
+ * only), which also means that closing the terminal does not reach them: stop them on exit, and on the
+ * signals that end lumo-cli without an exit event (terminal closed, kill). SIGKILL cannot be caught.
+ */
+process.once('exit', stopAllCommands);
+for (const [signal, code] of [['SIGHUP', 1], ['SIGTERM', 15]] as const) {
+    process.once(signal, () => {
+        stopAllCommands();
+        process.exit(128 + code);
+    });
+}
 
 function startBackground(command: string, cwd: string): BackgroundJob {
     const [cmd, argv] = shellCommand(command);
@@ -141,6 +158,9 @@ export const shellTool: LocalTool = {
                 stdio: ['ignore', 'pipe', 'pipe'],
                 detached: !isWin,
             });
+            running.add(child);
+            child.once('close', () => running.delete(child));
+            child.once('error', () => running.delete(child));
             let stdout = '';
             let stderr = '';
             let timedOut = false;
