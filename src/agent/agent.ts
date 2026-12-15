@@ -6,7 +6,7 @@
 import { withTrailer } from './sign.js';
 import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { extname, isAbsolute, join, resolve } from 'node:path';
 
 import type { LumoApi } from '../auth/api.js';
 import type { ClientType, ImageAspectRatio } from '../lumo/body.js';
@@ -15,8 +15,10 @@ import type { PermissionRules } from './rules.js';
 import { CHARS_PER_TOKEN, KEEP_RECENT_TOKENS, usedTokens } from './context.js';
 import { answerNow, newJob, runCompletion, type CompletionResult } from '../lumo/client.js';
 import type { ModelChoice, ServerToolName, StreamUsage, Turn, TurnImage } from '../lumo/types.js';
-import { EXTERNAL_SERVER_TOOLS, isOutsideProject, riskyCall } from './guard.js';
+import { EXTERNAL_SERVER_TOOLS, harmfulCall, harmfulRefusal, isOutsideProject, riskyCall } from './guard.js';
 import { claudeToolName, type HookOutcome, type HookRunner } from './hooks.js';
+import { lookNote, missingNamed, notLookedAt, scanProject, VISUAL_EXTENSIONS } from './look.js';
+import { BROWSER_GUIDE, browserGuideMode, isBrowserTool } from './browser-guide.js';
 import { memoryPrompt } from './memory.js';
 import { DELEGATE_TOOL_NAME, delegateToolDefinition, routeModel, type AgentDefinition, type AgentModelTable } from './subagents.js';
 import { skillCatalogue, skillTools, type Skill } from './skills.js';
@@ -24,6 +26,7 @@ import { ASK_USER_TOOL_NAME, askUserToolDefinition, formatAnswers, parseQuestion
 import { systemPrompt } from './prompt.js';
 import { SUMMARY_PREFIX } from './sessions.js';
 import { ALL_TOOLS, toolByName, type LocalTool, type ToolResult } from './tools/index.js';
+import { PREVIEW_TOOL_NAME } from './tools/preview.js';
 import { describeError, isTransientNetworkError, NETWORK_RETRY_DELAYS_MS, pause } from '../lumo/network.js';
 import type { FileChange } from './tools/types.js';
 
@@ -112,6 +115,15 @@ const LOOP_WINDOW = 12;
 /** Calls that legitimately repeat with the same result (waiting on a job, rewriting the task list). */
 const LOOP_EXEMPT = new Set(['shell_output', 'todo_write']);
 
+/** How many times the same call already gave one same result in the recent steps (2 or more), else undefined. */
+function repeatedResult(recent: string[], name: string, input: unknown): number | undefined {
+    const prefix = `${name}\u0000${JSON.stringify(input)}\u0000`;
+    const counts = new Map<string, number>();
+    for (const k of recent) if (k.startsWith(prefix)) counts.set(k, (counts.get(k) ?? 0) + 1);
+    const most = Math.max(0, ...counts.values());
+    return most >= 2 ? most : undefined;
+}
+
 function callKey(name: string, input: unknown, result: string): string {
     return `${name}\u0000${JSON.stringify(input)}\u0000${createHash('sha1').update(result).digest('hex')}`;
 }
@@ -184,6 +196,8 @@ export interface AgentOptions {
     imageAspectRatio?: ImageAspectRatio;
     /** Constrain Lumo's final answer to this JSON schema. */
     jsonSchema?: { name: string; schema: Record<string, unknown> };
+    /** Before the final answer, ask Lumo to look at the visual files it made and did not look at (default on). */
+    lookCheck?: boolean;
     /** Resume interrupted streams (default on). */
     resumable?: boolean;
     /** Local skills Lumo may load (catalogue in the system prompt, use_skill & co. as tools). */
@@ -224,6 +238,10 @@ export class Agent {
     onProgress?: () => void;
     /** The conversation has taken in text from outside (web results, files outside the project). */
     tainted = false;
+    /** Files Lumo looked at (preview, or the preview create_artifact returns), with the time it did. */
+    private looked = new Map<string, number>();
+    /** The browser guide was given in this session. */
+    private browserGuided = false;
 
     private readonly extraTools: LocalTool[];
     /** Context from SessionStart hooks, added to the system prompt. */
@@ -459,6 +477,7 @@ export class Agent {
 
     private requestTurns(model: ModelChoice = this.opts.model): Turn[] {
         const parts = [systemPrompt(this.opts.cwd, this.opts.mode)];
+        if (browserGuideMode() === 'prompt' && this.extraTools.some((t) => isBrowserTool(t.definition.function.name, this.extraTools))) parts.push(BROWSER_GUIDE.slice(11, -1));
         if (this.opts.terse) parts.push('TERSE: answer in as few words as possible. No preamble, no recap, no lists unless asked.');
         if (this.sessionContext) parts.push(this.sessionContext);
         const catalogue = skillCatalogue(this.opts.skills ?? []);
@@ -770,6 +789,13 @@ export class Agent {
         let isError = false;
         const pendingImages: Promise<void>[] = [];
         const serverCalls = new Map<string, string>();
+        let lookChecked = this.opts.lookCheck === false;
+        // The visual files as they were before this turn: what changes from here is this turn's work.
+        const before = lookChecked ? undefined : (await scanProject(this.opts.cwd).catch(() => undefined))?.changed;
+        if (!before) lookChecked = true;
+        let wrote = false;
+        // After a loop, a last step without tools so that the user gets an answer, not "Stopped".
+        let lastWord = false;
 
         try {
             for (rounds = 1; rounds <= maxRounds; rounds++) {
@@ -785,8 +811,8 @@ export class Agent {
                     {
                         model: roundModel,
                         reasoning: this.opts.reasoning,
-                        serverTools: this.serverTools(),
-                        clientTools: this.clientTools(),
+                        serverTools: lastWord ? [] : this.serverTools(),
+                        clientTools: lastWord ? [] : this.clientTools(),
                         clientType: this.clientType,
                         ...(this.opts.imageAspectRatio ? { imageAspectRatio: this.opts.imageAspectRatio } : {}),
                         ...(this.opts.jsonSchema ? { jsonSchema: this.opts.jsonSchema } : {}),
@@ -895,7 +921,7 @@ export class Agent {
                 this.stripTrailingEmptyAssistant();
                 if (result.text.trim()) this.turns.push({ role: 'assistant', content: result.text });
 
-                const calls = result.toolCalls.filter(
+                const calls = lastWord ? [] : result.toolCalls.filter(
                     (c) =>
                         this.tool(c.name) ||
                         (c.name === ASK_USER_TOOL_NAME && this.opts.askUser) ||
@@ -935,8 +961,32 @@ export class Agent {
                         continue;
                     }
                 }
+                if (calls.length === 0 && !lookChecked && !lastWord && !signal?.aborted && !this.opts.jsonSchema) {
+                    // Once per turn: work people will look at that Lumo never looked at, and file names in the
+                    // answer that do not exist. Seen in the benchmark: "the slides are fine" without a look.
+                    lookChecked = true;
+                    const files = await scanProject(this.opts.cwd, before).catch(() => undefined);
+                    if (files) {
+                        const unchecked = notLookedAt(files, this.looked, this.opts.cwd);
+                        const missing = wrote ? missingNamed(result.text, this.opts.cwd, files) : [];
+                        if (unchecked.length || missing.length) {
+                            emit({
+                                type: 'notice',
+                                message: unchecked.length ? `Lumo is asked to look at ${unchecked.join(', ')} before answering` : `the answer names files that do not exist: ${missing.join(', ')}`,
+                            });
+                            this.turns.push({ role: 'user', content: lookNote(unchecked, missing, NOTE_PREFIX) });
+                            this.turns.push({ role: 'assistant', content: '' });
+                            continue;
+                        }
+                    }
+                }
                 if (calls.length === 0) {
                     finalText = result.text;
+                    if (lastWord) {
+                        isError = true;
+                        if (!finalText.trim()) finalText = 'Stopped: Lumo went round in circles and wrote no answer.';
+                        break;
+                    }
                     // Stop hooks may send Lumo back to work (Claude Code's `decision: block`), at most 3 times.
                     if (hooks?.has('Stop') && !this.opts.subagent && !this.hookStop && stopBlocks < 3) {
                         const o = await hooks.run('Stop', { stop_hook_active: stopBlocks > 0, last_assistant_message: result.text });
@@ -973,18 +1023,34 @@ export class Agent {
                     const input = this.signed(call.name, safeParseObject(call.arguments));
                     const started = early.get(call.id);
                     if (!started) emit({ type: 'tool_use', id: call.id, name: call.name, input, local: true });
-                    const outcome = await (started ?? this.execute(call.name, input, signal));
+                    // The same call that already gave the same result twice is not run a third time.
+                    const same = LOOP_EXEMPT.has(call.name) ? undefined : repeatedResult(recentCalls, call.name, input);
+                    const outcome: ToolResult = same
+                        ? {
+                              content:
+                                  `${NOTE_PREFIX} not run: this exact call already gave the same result ${same} times in the last steps. ` +
+                                  'Running it again will not change it. Find the cause in what you already have, take a different approach, ' +
+                                  'or, if something outside your reach blocks you, stop and tell the user what it is.]',
+                              isError: true,
+                          }
+                        : await (started ?? this.execute(call.name, input, signal));
+                    if (!same && !outcome.isError) this.noteCall(call.name, input, outcome);
+                    if (!this.browserGuided && browserGuideMode() === 'first' && isBrowserTool(call.name, this.extraTools)) {
+                        this.browserGuided = true;
+                        outcome.content += `\n\n${BROWSER_GUIDE}`;
+                    }
+                    if (!same && !outcome.isError && !this.tool(call.name)?.readOnly) wrote = true;
                     if (!LOOP_EXEMPT.has(call.name)) {
                         const key = callKey(call.name, input, outcome.content);
                         recentCalls.push(key);
                         if (recentCalls.length > LOOP_WINDOW) recentCalls.shift();
                         const seen = recentCalls.filter((k) => k === key).length;
-                        if (seen >= LOOP_WARN) {
+                        if (seen >= LOOP_WARN && !same) {
                             outcome.content +=
                                 `\n\n[lumo-cli: this exact call has now given this exact result ${seen} times. ` +
                                 'Repeating it will not change anything: find the cause, try a different approach, or tell the user what blocks you.]';
                         }
-                        if (seen >= LOOP_STOP) loopName = call.name;
+                        if (seen >= LOOP_STOP || (same && seen >= 2)) loopName = call.name;
                     }
                     emit({ type: 'tool_result', id: call.id, content: outcome.content, isError: Boolean(outcome.isError), ...(outcome.denied ? { denied: true } : {}) });
                     this.turns.push({
@@ -1025,9 +1091,17 @@ export class Agent {
                 if (loopName) {
                     const why = `Lumo repeated the same ${loopName} call ${LOOP_STOP} times with the same result, without progress.`;
                     if (!(await this.goOn(why, emit))) {
-                        finalText = `Stopped: ${why}`;
-                        isError = true;
-                        break;
+                        lastWord = true;
+                        emit({ type: 'notice', message: `${why} Lumo writes its answer without tools.` });
+                        this.turns.push({
+                            role: 'user',
+                            content:
+                                `${NOTE_PREFIX} you repeated the same call without progress, so tools are now off for this request. ` +
+                                'Write the final answer: what is done (only what tool results showed), what is not, and what blocked you, ' +
+                                'with what the user could do next. Do not claim anything you did not see happen.]',
+                        });
+                        this.turns.push({ role: 'assistant', content: '' });
+                        continue;
                     }
                     recentCalls.length = 0;
                 }
@@ -1084,6 +1158,24 @@ export class Agent {
         return this.approvals.run(() => this.opts.confirmContinue!(why));
     }
 
+    /** Remember what Lumo looked at, for the check before its answer. */
+    private noteCall(name: string, input: Record<string, unknown>, outcome: ToolResult): void {
+        const at = Date.now();
+        const mark = (p: unknown) => {
+            if (typeof p !== 'string' || !p) return;
+            this.looked.set(isAbsolute(p) ? p : resolve(this.opts.cwd, p), at);
+        };
+        if (name === PREVIEW_TOOL_NAME) mark(input.path);
+        else if (name === 'read_file' && VISUAL_EXTENSIONS.has(extname(String(input.file_path ?? '')).toLowerCase()) && outcome.images?.length) mark(input.file_path);
+        else if (name === 'create_artifact' && /Preview of /.test(outcome.content)) {
+            try {
+                for (const f of (JSON.parse(outcome.content.split('\n')[0]!) as { files?: string[] }).files ?? []) mark(f);
+            } catch {
+                /* not the usual result */
+            }
+        }
+    }
+
     setConfirmContinue(fn: ((why: string) => Promise<boolean>) | undefined): void {
         this.opts.confirmContinue = fn;
     }
@@ -1095,6 +1187,10 @@ export class Agent {
         const mode = this.opts.mode;
         const rule = this.opts.rules?.match(name, input, this.opts.cwd);
         if (rule?.action === 'deny') return { action: 'deny', why: `Denied by the permission rule "${rule.rule}". Do not try to get around it.` };
+        // Commands that can damage the machine are refused in every mode, yolo included, unless the
+        // user wrote an allow rule for them (decided 15/12/2026: refused with an explanation, not asked).
+        const harmful = harmfulCall(name, input);
+        if (harmful && rule?.action !== 'allow') return { action: 'deny', why: harmfulRefusal(harmful) };
         if (mode === 'plan' && !tool.readOnly) {
             return { action: 'deny', why: 'Plan mode: this action is not allowed. Propose it in your plan instead.' };
         }

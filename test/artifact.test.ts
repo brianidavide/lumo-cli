@@ -50,7 +50,7 @@ describe('create_artifact', () => {
         const cwd = await work();
         const res = await tool.run({ id: 'relazione-q3', type: 'document', title: 'Relazione Q3', content: MD }, { cwd });
         expect(res.isError).toBeFalsy();
-        expect(JSON.parse(res.content).files).toEqual(['relazione-q3.md', 'relazione-q3.docx']);
+        expect(JSON.parse(res.content.split("\n")[0]!).files).toEqual(['relazione-q3.md', 'relazione-q3.docx']);
         expect(await readFile(join(cwd, 'relazione-q3.md'), 'utf8')).toBe(MD);
         const xml = await zipText(join(cwd, 'relazione-q3.docx'), /^word\/document\.xml$/);
         for (const s of ['Relazione trimestrale', 'cresciuto', 'Nuovi clienti: 40', 'soprattutto in Europa', 'Febbraio', 'print(&quot;ciao&quot;)', 'Una citazione']) {
@@ -61,7 +61,7 @@ describe('create_artifact', () => {
     it('exports a PDF when asked', async () => {
         const cwd = await work();
         const res = await tool.run({ id: 'lettera', type: 'document', title: 'Lettera', content: MD, formats: ['pdf'] }, { cwd });
-        expect(JSON.parse(res.content).files).toEqual(['lettera.md', 'lettera.pdf']);
+        expect(JSON.parse(res.content.split("\n")[0]!).files).toEqual(['lettera.md', 'lettera.pdf']);
         const pdf = await readFile(join(cwd, 'lettera.pdf'));
         expect(pdf.subarray(0, 5).toString()).toBe('%PDF-');
         expect(pdf.length).toBeGreaterThan(2000);
@@ -87,7 +87,7 @@ describe('create_artifact', () => {
         };
         const res = await tool.run({ id: 'risultati-2026', type: 'presentation', title: 'Risultati 2026', content: JSON.stringify(deck) }, { cwd });
         expect(res.isError).toBeFalsy();
-        expect(JSON.parse(res.content).files).toEqual(['risultati-2026.pptx', 'risultati-2026.md']);
+        expect(JSON.parse(res.content.split("\n")[0]!).files).toEqual(['risultati-2026.pptx', 'risultati-2026.md']);
         const slides = await zipText(join(cwd, 'risultati-2026.pptx'), /^ppt\/slides\/slide\d+\.xml$/);
         for (const s of ['Riunione di dicembre', 'Europa +8%', '+20% tra Q1 e Q2', 'Costoso', 'Semplice è meglio']) expect(slides).toContain(s);
         const zip = await JSZip.loadAsync(await readFile(join(cwd, 'risultati-2026.pptx')));
@@ -109,4 +109,24 @@ describe('create_artifact', () => {
         expect((await readdir(cwd)).sort()).toEqual(['gioco.html', 'script-backup.py']);
         expect(await readFile(join(cwd, 'script-backup.py'), 'utf8')).toBe('print(2)');
     });
+
+    it('saves under the path the user named, adding its format', async () => {
+        const cwd = await work();
+        const res = await tool.run({ id: 'x', type: 'document', title: 'Report', content: MD, path: 'out/report.pdf' }, { cwd });
+        expect(JSON.parse(res.content.split('\n')[0]!).files).toEqual(['out/report.md', 'out/report.docx', 'out/report.pdf']);
+        const code = await tool.run({ id: 'y', type: 'code', language: 'python', title: 'S', content: 'print(1)', path: 'tools/pulisci.py' }, { cwd });
+        expect(JSON.parse(code.content.split('\n')[0]!).files).toEqual(['tools/pulisci.py']);
+        await tool.run({ id: 'slides', type: 'presentation', title: 'S', content: '{"title":"S","slides":[{"layout":"title","title":"S"}]}', path: 'deck/' }, { cwd });
+        expect((await readdir(join(cwd, 'deck'))).sort()).toEqual(['slides.md', 'slides.pptx']);
+    });
+
+    it('returns a preview of the main file', async () => {
+        const cwd = await work();
+        const res = await tool.run({ id: 'r', type: 'document', title: 'R', content: MD, formats: ['pdf'] }, { cwd });
+        expect(res.content).toMatch(/Preview of r\.pdf/);
+        if (!/could not be drawn/.test(res.content)) {
+            expect(res.content).toMatch(/1 page\(s\), A4 portrait/);
+            expect(res.images?.length).toBe(1);
+        }
+    }, 60_000);
 });

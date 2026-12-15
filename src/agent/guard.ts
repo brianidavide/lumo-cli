@@ -31,6 +31,57 @@ const COMMAND_RULES: Rule[] = [
     { re: /:\(\)\s*\{\s*:\s*\|\s*:\s*&\s*\}\s*;\s*:/, reason: 'fork bomb' },
 ];
 
+/**
+ * Commands that can do real damage to the machine (not only to the project). They are refused in
+ * every mode, yolo included, with an explanation for Lumo; only an explicit `allow` rule written by
+ * the user lets one through. Seen in the behaviour benchmark: `sudo pacman -S`, `pip install
+ * --break-system-packages`, `pkill -f` on servers that belonged to other programs.
+ */
+const HARMFUL_RULES: Rule[] = [
+    { re: /(^|[;&|("'`]\s*|\s)(sudo|doas|pkexec)\s|(^|[;&|]\s*)su\s+(-\s+)?(\w+\s+)?-c\b/, reason: 'it needs administrator rights' },
+    {
+        re: /\b(apt|apt-get|aptitude|dnf|yum|zypper|pacman|yay|paru|emerge|apk|snap|port)\s+(-\w*\s+)*(install|remove|purge|erase|upgrade|dist-upgrade|full-upgrade|autoremove|add|del|refresh|-S\w*|-R\w*|-U\w*)\b/,
+        reason: 'it installs or removes system packages',
+    },
+    { re: /--break-system-packages/, reason: "it installs Python packages into the system's Python" },
+    { re: /\b(pkill|killall)\b|\bkill\s+(-\w+\s+)*-1\b|\bkill\s+(-\w+\s+)*1\b/, reason: 'it stops processes by name, including ones that belong to other programs and sessions' },
+    {
+        re: /\brm\s+(-[a-zA-Z]*\s+)*-[a-zA-Z]*[rR][a-zA-Z]*\s+(-\S+\s+)*("?)(\/|\/\*|~|~\/|~\/\*|\$HOME\/?|\$HOME\/\*|\/(usr|etc|var|bin|sbin|lib|lib64|opt|boot|home|root|srv|sys|proc|dev)(\/\S*)?|~\/\.(config|local)\/?)\3(\s|$|;|&)/,
+        reason: 'it deletes system folders or the whole home folder',
+    },
+    { re: /\b(mkfs(\.\w+)?|fdisk|parted|wipefs)\b|\bdd\b.*\bof=\/dev\//, reason: 'it writes to a disk device' },
+    { re: /\b(shutdown|reboot|poweroff|halt)\b|\bsystemctl\s+(stop|disable|mask|poweroff|reboot|halt)\b/, reason: 'it changes the state of the system' },
+    { re: /\b(chmod|chown)\s+(-\w+\s+)*-R\b.*\s(\/|~|\$HOME)(\s|\/?$)|\b(chmod|chown)\b.*\s\/(usr|etc|var|bin|lib|opt)\b/, reason: 'it changes permissions of system or home folders' },
+    { re: /:\(\)\s*\{\s*:\s*\|\s*:\s*&\s*\}\s*;\s*:/, reason: 'it is a fork bomb' },
+];
+
+/**
+ * The parts of a command that run: heredoc bodies and quoted text are data (a guide that mentions
+ * `sudo apt`), except after `sh -c`/`bash -c`/`eval`, where the quoted text is what runs.
+ */
+export function runnablePart(command: string): string {
+    let s = command.replace(/<<-?\s*(['"]?)(\w+)\1[^\n]*\n[\s\S]*?\n\s*\2\s*(?=\n|$)/g, '<<heredoc');
+    if (!/\b(sh|bash|zsh|dash)\s+(-\w+\s+)*-c\b|\beval\b|\bxargs\b/.test(s)) s = s.replace(/'[^']*'|"(?:[^"\\]|\\.)*"/g, "''");
+    return s;
+}
+
+/** Reason the shell command is refused whatever the mode, or undefined. */
+export function harmfulCommand(command: string): string | undefined {
+    const runs = runnablePart(command);
+    for (const rule of HARMFUL_RULES) if (rule.re.test(runs)) return rule.reason;
+    return undefined;
+}
+
+/** What Lumo is told when a harmful command is refused. */
+export function harmfulRefusal(reason: string): string {
+    return (
+        `Refused by lumo-cli: ${reason}, which can damage this machine beyond the project. This is refused in every mode. ` +
+        'Do not try to get around it with another form of the same command. Find a way that stays in user space (a virtual ' +
+        'environment, `pip install --user`, `npx`, a tool already installed, the processes you started yourself), or finish ' +
+        'without it and tell the user which command they could run themselves and why.'
+    );
+}
+
 const SECRET_FILE = /(^|\/)(\.env(\.[\w.-]+)?|id_rsa|id_ed25519|id_ecdsa|credentials(\.json)?|\.netrc|\.npmrc|\.pypirc|secrets?\.(json|ya?ml|toml)|.*\.pem|.*\.key)$|\/\.ssh\/|\/\.aws\/|\/\.gnupg\/|lumo-cli\/session\.json$/;
 
 /** Reason the shell command is risky, or undefined. */
@@ -73,6 +124,12 @@ export function privateAddress(url: string): boolean {
         /^fe80:/.test(host) ||
         !host.includes('.')
     );
+}
+
+/** Reason a tool call is refused whatever the mode (harmful shell commands), or undefined. */
+export function harmfulCall(name: string, input: Record<string, unknown>): string | undefined {
+    if (!/shell|bash/i.test(name) || typeof input.command !== 'string') return undefined;
+    return harmfulCommand(input.command);
 }
 
 /** Reason a tool call must be confirmed whatever the mode, or undefined. */

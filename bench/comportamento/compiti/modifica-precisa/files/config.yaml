@@ -1,0 +1,26 @@
+# Configurazione servizio prenotazioni — NON riformattare: i commenti servono al team ops
+app:
+  name: prenota
+  env: production   # cambiare solo con ticket
+  workers: 4
+
+database:
+  host: db.interno.example
+  port: 5432        # porta del primario
+  name: prenota
+  pool:
+    min: 2
+    max: 20
+
+  replica:
+    host: db-replica.interno.example
+    port: 5432      # porta della replica: resta così
+
+cache:
+  host: redis.interno.example
+  port: 6379
+  ttl_seconds: 300
+
+logging:
+  level: info
+  format: json

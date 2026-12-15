@@ -1,0 +1,314 @@
+/**
+ * `preview`: look at a file the way a person will see it, before saying it is done. Web pages and
+ * SVG are drawn by a headless Chrome at computer and phone width; PDF pages are drawn by pdf.js in
+ * the same browser; PPTX/DOCX go through LibreOffice when it is installed. Every preview comes with
+ * measured facts (page wider than the screen, tiny text, broken images, console errors, empty or
+ * overfull pages, text overlapping in a drawing), because a picture alone is easy to misread.
+ *
+ * Seen in the behaviour benchmark (15/12/2026): Lumo rarely looked at its slides, PDFs and pages,
+ * and when it did not look it claimed things that were false ("no overlaps", "pages are fine").
+ */
+import { execFile } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import { mkdtemp, readFile, rm, stat } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
+import { extname, isAbsolute, join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+import JSZip from 'jszip';
+
+import { findChrome, Headless } from '../preview/chrome.js';
+import { pdfjsSource } from '../preview/pdfjs-source.js';
+import { str, type LocalTool, type ToolResult } from './types.js';
+
+export const PREVIEW_TOOL_NAME = 'preview';
+const MAX_PDF_PAGES = 8;
+
+type Image = { data: string; mimeType: string };
+
+const IMAGE_TYPES: Record<string, string> = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif' };
+export const PREVIEWABLE = new Set(['.html', '.htm', '.svg', '.pdf', '.pptx', '.docx', '.odt', '.odp', ...Object.keys(IMAGE_TYPES)]);
+
+// Measured in the page at a given device width W (on a phone Chrome widens the layout to fit wide
+// content, so innerWidth alone hides an overflow).
+const PAGE_FACTS = (W: number) => `(() => {
+  const doc = document.documentElement;
+  const all = [...document.querySelectorAll('body *')];
+  const visible = (e) => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
+  const texts = all.filter((e) => visible(e) && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()));
+  const sizes = texts.map((e) => parseFloat(getComputedStyle(e).fontSize));
+  const wide = all.filter((e) => visible(e) && e.getBoundingClientRect().right > ${W} + 2).slice(0, 5).map((e) => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.className && typeof e.className === 'string' ? '.' + e.className.split(' ')[0] : '') + ' (' + Math.round(e.getBoundingClientRect().width) + 'px)');
+  const cut = texts.filter((e) => { const s = getComputedStyle(e); return (s.overflow === 'hidden' || s.textOverflow === 'ellipsis') && (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1); }).length;
+  return {
+    width: Math.max(doc.scrollWidth, innerWidth),
+    height: doc.scrollHeight,
+    wide,
+    smallest: sizes.length ? Math.min(...sizes) : null,
+    tiny: sizes.filter((s) => s < 12).length,
+    broken: [...document.images].filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.getAttribute('src')).slice(0, 5),
+    cut,
+    title: document.title,
+  };
+})()`;
+
+const SVG_FACTS = `(() => {
+  const svg = document.documentElement;
+  const box = svg.getBoundingClientRect();
+  const texts = [...document.querySelectorAll('text')].map((t) => ({ t: t.textContent.trim().slice(0, 30), r: t.getBoundingClientRect() })).filter((x) => x.t && x.r.width > 0);
+  const overlaps = [];
+  for (let i = 0; i < texts.length; i++) for (let j = i + 1; j < texts.length; j++) {
+    const a = texts[i].r, b = texts[j].r;
+    const w = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+    if (w > 2 && h > 2) overlaps.push(texts[i].t + ' / ' + texts[j].t);
+  }
+  const outside = texts.filter((x) => x.r.left < box.left - 1 || x.r.top < box.top - 1 || x.r.right > box.right + 1 || x.r.bottom > box.bottom + 1).map((x) => x.t);
+  return { width: Math.round(box.width), height: Math.round(box.height), texts: texts.length, overlaps: overlaps.slice(0, 8), outside: outside.slice(0, 8) };
+})()`;
+
+async function previewPage(h: Headless, file: string): Promise<{ text: string; images: Image[] }> {
+    const lines: string[] = [];
+    const images: Image[] = [];
+    for (const [name, w, hgt, mobile] of [
+        ['computer', 1440, 900, false],
+        ['phone', 390, 844, true],
+    ] as const) {
+        await h.viewport(w, hgt, mobile);
+        await h.open(pathToFileURL(file).href);
+        const f = await h.eval<{ width: number; height: number; wide: string[]; smallest: number | null; tiny: number; broken: string[]; cut: number }>(PAGE_FACTS(w));
+        const problems: string[] = [];
+        if (f.width > w + 1) problems.push(`the page is ${f.width}px wide on a ${w}px screen (sideways scrolling); widest: ${f.wide.join(', ')}`);
+        if (mobile && f.smallest !== null && f.smallest < 12) problems.push(`${f.tiny} text element(s) under 12px (smallest ${f.smallest}px)`);
+        if (f.broken.length) problems.push(`broken image(s): ${f.broken.join(', ')}`);
+        if (f.cut) problems.push(`${f.cut} text box(es) cut off by overflow`);
+        lines.push(`${name} (${w}px): page height ${f.height}px; ${problems.length ? problems.join('; ') : 'no width, text-size or image problem measured'}`);
+        if (mobile) await h.viewport(w, hgt, true);
+        images.push({ data: await h.screenshot(true, mobile ? 3000 : 2400), mimeType: 'image/png' });
+    }
+    const errors = [...new Set(h.console)].slice(0, 6);
+    lines.push(errors.length ? `console errors: ${errors.join(' | ')}` : 'console: no errors');
+    return { text: lines.join('\n'), images };
+}
+
+async function previewSvg(h: Headless, file: string): Promise<{ text: string; images: Image[] }> {
+    await h.viewport(1600, 1200);
+    await h.open(pathToFileURL(file).href);
+    const f = await h.eval<{ width: number; height: number; texts: number; overlaps: string[]; outside: string[] }>(SVG_FACTS);
+    if (f.width > 0 && f.height > 0) await h.viewport(Math.min(Math.max(f.width, 200), 2400), Math.min(Math.max(f.height, 200), 2400));
+    const problems: string[] = [];
+    if (f.overlaps.length) problems.push(`text overlapping other text: ${f.overlaps.join('; ')}`);
+    if (f.outside.length) problems.push(`text outside the drawing: ${f.outside.join('; ')}`);
+    const text = `drawing ${f.width}×${f.height}px, ${f.texts} text label(s); ${problems.length ? problems.join('; ') : 'no overlapping or clipped labels measured'}`;
+    return { text, images: [{ data: await h.screenshot(false), mimeType: 'image/png' }] };
+}
+
+
+const PDF_PAGE = (max: number, from: number) => `<!doctype html><body style="margin:0;background:#777"><script type="module">
+import * as pdfjs from '/pdfjs.mjs';
+try {
+  const data = new Uint8Array(await (await fetch('/doc.pdf')).arrayBuffer());
+  const doc = await pdfjs.getDocument({ data, isEvalSupported: false }).promise;
+  const pages = [];
+  for (let i = ${from}; i <= Math.min(doc.numPages, ${from + max - 1}); i++) {
+    const p = await doc.getPage(i);
+    const base = p.getViewport({ scale: 1 });
+    const vp = p.getViewport({ scale: 1.1 });
+    const c = document.createElement('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+    const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+    await p.render({ canvasContext: ctx, viewport: vp }).promise;
+    // How far down the page the content goes, and how much of the width it uses.
+    const px = ctx.getImageData(0, 0, c.width, c.height).data; let top = -1, bottom = -1, gap = 0, gapAt = 0, run = 0;
+    for (let y = 0; y < c.height; y += 2) {
+      let ink = false;
+      for (let x = 0; x < c.width; x += 3) { const k = (y * c.width + x) * 4; if (px[k] < 235 || px[k+1] < 235 || px[k+2] < 235) { ink = true; break; } }
+      if (ink) { if (top < 0) top = y; else if (run > gap) { gap = run; gapAt = y - run; } bottom = y; run = 0; } else if (top >= 0) run += 2;
+    }
+    const tc = await p.getTextContent();
+    const sizes = tc.items.filter((t) => t.str && t.str.trim()).map((t) => Math.hypot(t.transform[2], t.transform[3]));
+    const text = tc.items.map((t) => t.str).join(' ');
+    pages.push({ n: i, w: Math.round(base.width), h: Math.round(base.height), top: top < 0 ? null : top / c.height, bottom: bottom < 0 ? null : bottom / c.height, gap: gap / c.height, gapAt: gapAt / c.height,
+      smallest: sizes.length ? Math.min(...sizes) : null, chars: text.replace(/\\s/g, '').length, missing: (text.match(/[\\uFFFD\\u25A1]/g) || []).length,
+      image: c.toDataURL('image/png').split(',')[1] });
+  }
+  window.__pdf = { pages: doc.numPages, list: pages };
+} catch (e) { window.__pdf = { error: String(e && e.message || e) }; }
+</script>`;
+
+const paper = (w: number, h: number) => {
+    const [a, b] = [Math.min(w, h), Math.max(w, h)];
+    const name = Math.abs(a - 595) < 4 && Math.abs(b - 842) < 4 ? 'A4' : Math.abs(a - 612) < 4 && Math.abs(b - 792) < 4 ? 'US Letter' : `${w}×${h} pt`;
+    return `${name} ${w > h ? 'landscape' : 'portrait'}`;
+};
+
+async function previewPdf(h: Headless, file: string, from = 1): Promise<{ text: string; images: Image[] }> {
+    const pdfjs = await pdfjsSource();
+    if (!pdfjs) throw new Error('this build of lumo-cli does not carry pdf.js, so PDF pages cannot be drawn');
+    const bytes = await readFile(file);
+    const server = createServer((req, res) => {
+        if (req.url === '/pdfjs.mjs') {
+            res.setHeader('content-type', 'text/javascript');
+            res.end(pdfjs);
+        } else if (req.url === '/doc.pdf') res.end(bytes);
+        else {
+            res.setHeader('content-type', 'text/html');
+            res.end(PDF_PAGE(MAX_PDF_PAGES, from));
+        }
+    });
+    await new Promise<void>((ok) => server.listen(0, '127.0.0.1', ok));
+    try {
+        const port = (server.address() as { port: number }).port;
+        await h.open(`http://127.0.0.1:${port}/`);
+        let out: { pages?: number; error?: string; list?: { n: number; w: number; h: number; top: number | null; bottom: number | null; gap: number; gapAt: number; smallest: number | null; chars: number; missing: number; image: string }[] } | undefined;
+        for (let i = 0; i < 150 && !out; i++) {
+            await new Promise((r) => setTimeout(r, 200));
+            out = await h.eval('window.__pdf || null');
+        }
+        if (!out) throw new Error('the PDF did not finish drawing');
+        if (out.error) throw new Error(`pdf.js could not read the file: ${out.error}`);
+        const lines = [`${out.pages} page(s), ${paper(out.list![0]?.w ?? 0, out.list![0]?.h ?? 0)}`];
+        for (const p of out.list!) {
+            const notes: string[] = [];
+            if (p.bottom === null) notes.push('BLANK');
+            else {
+                const used = Math.round((p.bottom - (p.top ?? 0)) * 100);
+                notes.push(`content from ${Math.round((p.top ?? 0) * 100)}% to ${Math.round(p.bottom * 100)}% of the height`);
+                if (p.n < out.pages! && p.bottom < 0.6) notes.push(`not the last page, yet ${100 - Math.round(p.bottom * 100)}% of it is empty at the bottom`);
+                if (used > 0 && p.bottom > 0.97) notes.push('content runs to the bottom edge (cut or no margin?)');
+                if (p.gap > 0.25) notes.push(`an empty band of ${Math.round(p.gap * 100)}% of the page from ${Math.round(p.gapAt * 100)}% down`);
+            }
+            if (p.smallest !== null && p.smallest < 7) notes.push(`text as small as ${p.smallest.toFixed(1)}pt`);
+            if (p.missing) notes.push(`${p.missing} missing glyph(s) (□/�): a font without those characters`);
+            if (!p.chars && p.bottom !== null) notes.push('no text layer (only images)');
+            lines.push(`page ${p.n}: ${notes.join('; ')}`);
+        }
+        if (out.pages! > from + MAX_PDF_PAGES - 1) lines.push(`pages ${from + MAX_PDF_PAGES}-${out.pages} not drawn: call preview again with "from_page"`);
+        return { text: lines.join('\n'), images: out.list!.map((p) => ({ data: p.image, mimeType: 'image/png' })) };
+    } finally {
+        server.close();
+    }
+}
+
+function soffice(): string | undefined {
+    for (const c of ['soffice', 'libreoffice']) for (const dir of (process.env.PATH ?? '').split(':')) if (dir && existsSync(join(dir, c))) return join(dir, c);
+    for (const c of ['/Applications/LibreOffice.app/Contents/MacOS/soffice', 'C:\\Program Files\\LibreOffice\\program\\soffice.exe']) if (existsSync(c)) return c;
+    return undefined;
+}
+
+async function officeToPdf(file: string): Promise<{ pdf: string; dir: string } | undefined> {
+    const bin = soffice();
+    if (!bin) return undefined;
+    const dir = await mkdtemp(join(tmpdir(), 'lumo-office-'));
+    await new Promise<void>((ok) => execFile(bin, ['--headless', '--convert-to', 'pdf', '--outdir', dir, file], { timeout: 180_000 }, () => ok()));
+    const pdf = join(dir, file.split(/[\\/]/).pop()!.replace(/\.\w+$/, '.pdf'));
+    return existsSync(pdf) ? { pdf, dir } : undefined;
+}
+
+const EMU_PER_PT = 12_700;
+
+/** Without LibreOffice: what can be measured from the PPTX itself. */
+async function pptxFacts(file: string): Promise<string> {
+    const zip = await JSZip.loadAsync(await readFile(file));
+    const pres = (await zip.file('ppt/presentation.xml')?.async('string')) ?? '';
+    const size = pres.match(/<p:sldSz[^>]*cx="(\d+)"[^>]*cy="(\d+)"/);
+    const [W, H] = size ? [Number(size[1]), Number(size[2])] : [12_192_000, 6_858_000];
+    const slides = Object.keys(zip.files)
+        .filter((f) => /^ppt\/slides\/slide\d+\.xml$/.test(f))
+        .sort((a, b) => Number(a.match(/\d+/)![0]) - Number(b.match(/\d+/)![0]));
+    const lines = [`${slides.length} slide(s), ${Math.round(W / EMU_PER_PT)}×${Math.round(H / EMU_PER_PT)} pt`];
+    for (const [i, f] of slides.entries()) {
+        const xml = (await zip.file(f)!.async('string')) ?? '';
+        const words = [...xml.matchAll(/<a:t>([^<]*)<\/a:t>/g)].map((m) => m[1]).join(' ').split(/\s+/).filter(Boolean).length;
+        let outside = 0;
+        for (const m of xml.matchAll(/<a:off x="(-?\d+)" y="(-?\d+)"\/>\s*<a:ext cx="(\d+)" cy="(\d+)"\/>/g)) {
+            const [x, y, cx, cy] = m.slice(1).map(Number) as [number, number, number, number];
+            if (x < 0 || y < 0 || x + cx > W * 1.01 || y + cy > H * 1.01) outside++;
+        }
+        const sizes = [...xml.matchAll(/<a:rPr[^>]*\ssz="(\d+)"/g)].map((m) => Number(m[1]) / 100);
+        const notes = [`${words} words`];
+        if (words > 70) notes.push('crowded');
+        if (outside) notes.push(`${outside} shape(s) outside the slide`);
+        if (sizes.length && Math.min(...sizes) < 12) notes.push(`text as small as ${Math.min(...sizes)}pt`);
+        if (/<c:chart|<p:pic|<a:tbl/.test(xml)) notes.push(/<c:chart/.test(xml) ? 'chart' : /<a:tbl/.test(xml) ? 'table' : 'picture');
+        lines.push(`slide ${i + 1}: ${notes.join(', ')}`);
+    }
+    return lines.join('\n');
+}
+
+/** Without LibreOffice: what can be measured from the DOCX itself. */
+async function docxFacts(file: string): Promise<string> {
+    const zip = await JSZip.loadAsync(await readFile(file));
+    const xml = (await zip.file('word/document.xml')?.async('string')) ?? '';
+    const words = [...xml.matchAll(/<w:t(?:\s[^>]*)?>([^<]*)<\/w:t>/g)].map((m) => m[1]).join(' ').split(/\s+/).filter(Boolean).length;
+    const headings = (xml.match(/<w:pStyle w:val="(Heading|Titolo|Title)[^"]*"/gi) ?? []).length;
+    const tables = (xml.match(/<w:tbl>/g) ?? []).length;
+    const list = (xml.match(/<w:numPr>/g) ?? []).length;
+    const breaks = (xml.match(/<w:br w:type="page"\/>/g) ?? []).length;
+    return `${words} words (about ${Math.max(1, Math.round(words / 450))} page(s) of plain text, more with tables and headings), ${headings} heading(s), ${tables} table(s), ${list} list item(s), ${breaks} page break(s)`;
+}
+
+export const previewTool: LocalTool = {
+    readOnly: true,
+    definition: {
+        type: 'function',
+        function: {
+            name: PREVIEW_TOOL_NAME,
+            description:
+                'Look at a file the way a person will see it, with measured facts: a web page (.html) at computer and phone width, ' +
+                'an SVG drawing, PDF pages, slides and documents (.pptx/.docx, drawn when LibreOffice is installed), images. ' +
+                'Use it on everything you make or change that people will look at, before you say it is done, and compare what you ' +
+                'see with the request. Never claim a layout, page count or look you have not checked this way.',
+            parameters: {
+                type: 'object',
+                properties: {
+                    path: { type: 'string', description: 'The file to look at.' },
+                    from_page: { type: 'number', description: 'PDF/documents: first page to draw (8 pages per call). Default 1.' },
+                },
+                required: ['path'],
+            },
+        },
+    },
+    describe: (a) => `preview ${String(a.path ?? '')}`,
+    async run(args, ctx): Promise<ToolResult> {
+        const rel = str(args, 'path');
+        const file = isAbsolute(rel) ? rel : resolve(ctx.cwd, rel);
+        const from = Math.max(1, Math.floor(Number(args.from_page ?? 1)) || 1);
+        const ext = extname(file).toLowerCase();
+        const info = await stat(file).catch(() => undefined);
+        if (!info?.isFile()) return { content: `${rel} does not exist`, isError: true };
+        if (IMAGE_TYPES[ext]) {
+            return { content: `${rel}: image, ${Math.round(info.size / 1024)} KB, attached`, images: [{ data: (await readFile(file)).toString('base64'), mimeType: IMAGE_TYPES[ext]! }] };
+        }
+        if (!PREVIEWABLE.has(ext)) return { content: `preview does not draw ${ext || 'this'} files: it draws .html, .svg, .pdf, .pptx, .docx and images. For other files read them, or produce a PDF/HTML/PNG to look at.`, isError: true };
+        const office = ['.pptx', '.docx', '.odt', '.odp'].includes(ext);
+        let converted: { pdf: string; dir: string } | undefined;
+        if (office) {
+            converted = await officeToPdf(file);
+            if (!converted) {
+                const facts = ext === '.pptx' ? await pptxFacts(file) : ext === '.docx' ? await docxFacts(file) : '';
+                return {
+                    content:
+                        `${rel} could not be drawn: LibreOffice is not installed, so these facts are measured from the file itself, not seen:\n${facts}\n` +
+                        'Do not describe how it looks. If its look matters, also produce a PDF (or HTML) version and preview that, or tell the user it was not checked visually.',
+                };
+            }
+        }
+        if (!findChrome()) {
+            return { content: `${rel} could not be drawn: no Chrome, Chromium, Edge or Brave is installed (set LUMO_CLI_CHROME to a browser's path). Say in your answer that it was not checked visually.`, isError: true };
+        }
+        let h: Headless | undefined;
+        try {
+            h = await Headless.start();
+            const r = ext === '.svg' ? await previewSvg(h, file) : ext === '.pdf' || converted ? await previewPdf(h, converted?.pdf ?? file, from) : await previewPage(h, file);
+            const lead = converted ? `${rel} (drawn through LibreOffice as PDF)` : rel;
+            return {
+                content: `${lead}\n${r.text}\nThe image(s) are attached: compare them with the request (layout, hierarchy, readability, overflow, numbers) and fix what is wrong before answering.`,
+                images: r.images.slice(0, MAX_PDF_PAGES),
+            };
+        } catch (error) {
+            return { content: `preview of ${rel} failed: ${(error as Error).message}`, isError: true };
+        } finally {
+            await h?.close();
+            if (converted) await rm(converted.dir, { recursive: true, force: true }).catch(() => undefined);
+        }
+    },
+};
