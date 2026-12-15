@@ -24,6 +24,7 @@ import { ASK_USER_TOOL_NAME, askUserToolDefinition, formatAnswers, parseQuestion
 import { systemPrompt } from './prompt.js';
 import { SUMMARY_PREFIX } from './sessions.js';
 import { ALL_TOOLS, toolByName, type LocalTool, type ToolResult } from './tools/index.js';
+import { describeError, isTransientNetworkError, NETWORK_RETRY_DELAYS_MS, pause } from '../lumo/network.js';
 import type { FileChange } from './tools/types.js';
 
 /**
@@ -760,6 +761,7 @@ export class Agent {
         let recoveries = 0;
         this.roomFloor = 0;
         let overflowRetries = 0;
+        let networkRetries = 0;
         let lastReasoning = '';
         let quotaAsked = false;
         let finalText = '';
@@ -852,8 +854,30 @@ export class Agent {
                         rounds--;
                         continue;
                     }
+                    // The connection to Lumo failed (network down, DNS, dropped, gateway): wait and do the step
+                    // again instead of ending the whole task. Client tools run only after a complete answer, so
+                    // none runs twice; at most the step's message is counted again.
+                    if (!signal?.aborted && isTransientNetworkError(err) && networkRetries < NETWORK_RETRY_DELAYS_MS.length) {
+                        const wait = NETWORK_RETRY_DELAYS_MS[networkRetries++]!;
+                        emit({ type: 'text_end' });
+                        emit({
+                            type: 'notice',
+                            message: `no connection to Lumo (${describeError(err)}): trying the step again in ${Math.round(wait / 1000)}s (${networkRetries} of ${NETWORK_RETRY_DELAYS_MS.length})`,
+                        });
+                        await pause(wait, signal);
+                        if (signal?.aborted) throw err;
+                        rounds--;
+                        continue;
+                    }
+                    if (isTransientNetworkError(err)) {
+                        throw new Error(
+                            `no connection to Lumo after ${networkRetries + 1} attempts: ${describeError(err)}. ` +
+                                'The work so far is kept: send a message (for example "continue") when the network is back.'
+                        );
+                    }
                     throw err;
                 }
+                networkRetries = 0;
                 await Promise.all(pendingImages.splice(0));
                 if (result.usage) lastUsage = result.usage;
                 emit({ type: 'text_end' });
@@ -1028,7 +1052,7 @@ export class Agent {
             this.stripTrailingEmptyAssistant();
             this.keepReasoning(lastReasoning);
             isError = true;
-            finalText = error instanceof Error ? error.message : String(error);
+            finalText = describeError(error);
             if (!signal?.aborted) emit({ type: 'error', code: 'exception', message: finalText });
         }
         this.stripTrailingEmptyAssistant();
