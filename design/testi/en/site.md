@@ -75,7 +75,6 @@ To install without Node.js, [download the v0.12.0 archive for your system](https
 | Linux x64 | `linux-x64.tar.gz` |
 | Linux arm64 | `linux-arm64.tar.gz` |
 | macOS, Apple silicon | `macos-arm64.tar.gz` |
-| macOS, Intel | `macos-x64.tar.gz` |
 | Windows x64 | `windows-x64.zip` |
 
 Unpack the archive. Put `lumo-cli` (`lumo-cli.exe` on Windows) on your PATH. If macOS blocks the first launch, run this from the executable’s folder.

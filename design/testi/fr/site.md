@@ -75,7 +75,6 @@ Pour installer lumo-cli sans Node.js, [téléchargez l’archive de la version v
 | Linux x64 | `linux-x64.tar.gz` |
 | Linux arm64 | `linux-arm64.tar.gz` |
 | macOS, Apple silicon | `macos-arm64.tar.gz` |
-| macOS, Intel | `macos-x64.tar.gz` |
 | Windows x64 | `windows-x64.zip` |
 
 Décompressez l’archive. Placez `lumo-cli` (`lumo-cli.exe` sous Windows) dans un répertoire du PATH. Si macOS bloque le premier lancement, exécutez cette commande depuis le répertoire de l’exécutable.

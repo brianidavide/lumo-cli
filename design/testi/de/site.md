@@ -75,7 +75,6 @@ Für die Installation ohne Node.js [lade das Archiv der Version v0.12.0 für dei
 | Linux x64 | `linux-x64.tar.gz` |
 | Linux arm64 | `linux-arm64.tar.gz` |
 | macOS, Apple silicon | `macos-arm64.tar.gz` |
-| macOS, Intel | `macos-x64.tar.gz` |
 | Windows x64 | `windows-x64.zip` |
 
 Entpacke das Archiv. Lege `lumo-cli` (unter Windows `lumo-cli.exe`) in einem Verzeichnis in deinem PATH ab. Wenn macOS den ersten Start blockiert, führe diesen Befehl im Verzeichnis der ausführbaren Datei aus.

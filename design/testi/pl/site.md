@@ -75,7 +75,6 @@ Aby zainstalować program bez Node.js, należy [pobrać archiwum v0.12.0 dla swo
 | Linux x64 | `linux-x64.tar.gz` |
 | Linux arm64 | `linux-arm64.tar.gz` |
 | macOS, Apple silicon | `macos-arm64.tar.gz` |
-| macOS, Intel | `macos-x64.tar.gz` |
 | Windows x64 | `windows-x64.zip` |
 
 Po rozpakowaniu archiwum należy umieścić `lumo-cli` (w systemie Windows: `lumo-cli.exe`) w katalogu wskazanym przez PATH. Jeśli macOS blokuje pierwsze uruchomienie, należy wykonać poniższe polecenie w katalogu z plikiem wykonywalnym.

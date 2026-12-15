@@ -75,7 +75,6 @@ Ilma Node.js-ita paigaldamiseks [laadi alla oma süsteemile sobiv versiooni v0.1
 | Linux x64 | `linux-x64.tar.gz` |
 | Linux arm64 | `linux-arm64.tar.gz` |
 | macOS, Apple silicon | `macos-arm64.tar.gz` |
-| macOS, Intel | `macos-x64.tar.gz` |
 | Windows x64 | `windows-x64.zip` |
 
 Paki arhiiv lahti. Pane `lumo-cli` (Windowsis `lumo-cli.exe`) kataloogi, mis kuulub otsinguteesse PATH. Kui macOS takistab esimest käivitust, käivita järgmine käsk täitmisfaili kataloogis.

@@ -75,7 +75,6 @@ Jos haluat asentaa ohjelman ilman Node.js:ää, [lataa järjestelmällesi sopiva
 | Linux x64 | `linux-x64.tar.gz` |
 | Linux arm64 | `linux-arm64.tar.gz` |
 | macOS, Apple silicon | `macos-arm64.tar.gz` |
-| macOS, Intel | `macos-x64.tar.gz` |
 | Windows x64 | `windows-x64.zip` |
 
 Pura arkisto. Siirrä `lumo-cli` (Windowsissa `lumo-cli.exe`) PATH-muuttujassa mainittuun hakemistoon. Jos macOS estää ensimmäisen käynnistyksen, suorita seuraava komento ohjelmatiedoston kansiossa.

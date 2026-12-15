@@ -75,7 +75,6 @@ Norėdami įdiegti be Node.js, [atsisiųskite savo sistemai skirtą v0.12.0 arch
 | Linux x64 | `linux-x64.tar.gz` |
 | Linux arm64 | `linux-arm64.tar.gz` |
 | macOS, Apple silicon | `macos-arm64.tar.gz` |
-| macOS, Intel | `macos-x64.tar.gz` |
 | Windows x64 | `windows-x64.zip` |
 
 Išpakuokite archyvą. Įkelkite `lumo-cli` („Windows“ sistemoje – `lumo-cli.exe`) į vieną iš PATH nurodytų aplankų. Jei „macOS“ neleidžia pirmą kartą paleisti programos, vykdomojo failo aplanke įvykdykite šią komandą.

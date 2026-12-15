@@ -75,7 +75,6 @@ Lai instalētu bez Node.js, [lejupielādējiet savai sistēmai paredzēto v0.12.
 | Linux x64 | `linux-x64.tar.gz` |
 | Linux arm64 | `linux-arm64.tar.gz` |
 | macOS, Apple silicon | `macos-arm64.tar.gz` |
-| macOS, Intel | `macos-x64.tar.gz` |
 | Windows x64 | `windows-x64.zip` |
 
 Izpakojiet arhīvu. Ievietojiet `lumo-cli` (Windows vidē `lumo-cli.exe`) kādā no PATH norādītajām mapēm. Ja macOS bloķē pirmo palaišanu, izpildiet šo komandu izpildfaila mapē.

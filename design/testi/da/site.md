@@ -75,7 +75,6 @@ Hvis du vil installere uden Node.js, kan du [hente arkivet med v0.12.0 til dit s
 | Linux x64 | `linux-x64.tar.gz` |
 | Linux arm64 | `linux-arm64.tar.gz` |
 | macOS, Apple silicon | `macos-arm64.tar.gz` |
-| macOS, Intel | `macos-x64.tar.gz` |
 | Windows x64 | `windows-x64.zip` |
 
 Pak arkivet ud. Læg `lumo-cli` (`lumo-cli.exe` på Windows) i en mappe i din PATH. Hvis macOS blokerer første gang, du starter programmet, skal du køre følgende i mappen med den eksekverbare fil.

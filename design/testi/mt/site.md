@@ -75,7 +75,6 @@ Biex tinstalla mingħajr Node.js, [niżżel l-arkivju ta’ v0.12.0 għas-sistem
 | Linux x64 | `linux-x64.tar.gz` |
 | Linux arm64 | `linux-arm64.tar.gz` |
 | macOS, Apple silicon | `macos-arm64.tar.gz` |
-| macOS, Intel | `macos-x64.tar.gz` |
 | Windows x64 | `windows-x64.zip` |
 
 Oħroġ il-fajls mill-arkivju. Poġġi `lumo-cli` (`lumo-cli.exe` fuq Windows) f’direttorju fil-PATH tiegħek. Jekk macOS jimblokka l-programm l-ewwel darba li tiftħu, ħaddem dan il-kmand mill-fowlder tal-fajl eżegwibbli.

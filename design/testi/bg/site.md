@@ -75,7 +75,6 @@ npm install -g @brianidavide/lumo-cli
 | Linux x64 | `linux-x64.tar.gz` |
 | Linux arm64 | `linux-arm64.tar.gz` |
 | macOS, Apple silicon | `macos-arm64.tar.gz` |
-| macOS, Intel | `macos-x64.tar.gz` |
 | Windows x64 | `windows-x64.zip` |
 
 Разархивирайте файла. Поставете `lumo-cli` (при Windows — `lumo-cli.exe`) в директория от PATH. Ако macOS блокира първото стартиране, изпълнете следната команда от папката с изпълнимия файл.

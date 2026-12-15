@@ -75,7 +75,6 @@ Ha Node.js nélkül szeretné telepíteni a programot, [töltse le a rendszerén
 | Linux x64 | `linux-x64.tar.gz` |
 | Linux arm64 | `linux-arm64.tar.gz` |
 | macOS, Apple silicon | `macos-arm64.tar.gz` |
-| macOS, Intel | `macos-x64.tar.gz` |
 | Windows x64 | `windows-x64.zip` |
 
 Csomagolja ki az archívumot. Helyezze a `lumo-cli` fájlt (Windows alatt a `lumo-cli.exe` fájlt) a PATH egyik könyvtárába. Ha a macOS letiltja az első indítást, futtassa az alábbi parancsot a végrehajtható fájl könyvtárából.

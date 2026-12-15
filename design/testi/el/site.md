@@ -75,7 +75,6 @@ npm install -g @brianidavide/lumo-cli
 | Linux x64 | `linux-x64.tar.gz` |
 | Linux arm64 | `linux-arm64.tar.gz` |
 | macOS, Apple silicon | `macos-arm64.tar.gz` |
-| macOS, Intel | `macos-x64.tar.gz` |
 | Windows x64 | `windows-x64.zip` |
 
 Αποσυμπιέστε το αρχείο. Τοποθετήστε το `lumo-cli` (`lumo-cli.exe` στα Windows) σε κατάλογο του PATH. Αν το macOS εμποδίσει την πρώτη εκκίνηση, εκτελέστε την παρακάτω εντολή από τον φάκελο του εκτελέσιμου.

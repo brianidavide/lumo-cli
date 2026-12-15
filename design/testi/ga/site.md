@@ -75,7 +75,6 @@ Chun é a shuiteáil gan Node.js, [íoslódáil cartlann v0.12.0 do do chóras](
 | Linux x64 | `linux-x64.tar.gz` |
 | Linux arm64 | `linux-arm64.tar.gz` |
 | macOS, Apple silicon | `macos-arm64.tar.gz` |
-| macOS, Intel | `macos-x64.tar.gz` |
 | Windows x64 | `windows-x64.zip` |
 
 Díphacáil an chartlann. Cuir `lumo-cli` (`lumo-cli.exe` ar Windows) i bhfillteán ar do PATH. Má chuireann macOS bac air an chéad uair a thosaíonn tú é, rith an t-ordú seo ó fhillteán an chomhaid inrite.

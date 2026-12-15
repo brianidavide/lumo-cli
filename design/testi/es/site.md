@@ -75,7 +75,6 @@ Para instalarlo sin Node.js, [descarga el archivo de la versión v0.12.0 para tu
 | Linux x64 | `linux-x64.tar.gz` |
 | Linux arm64 | `linux-arm64.tar.gz` |
 | macOS, Apple silicon | `macos-arm64.tar.gz` |
-| macOS, Intel | `macos-x64.tar.gz` |
 | Windows x64 | `windows-x64.zip` |
 
 Descomprime el archivo. Coloca `lumo-cli` (`lumo-cli.exe` en Windows) en un directorio incluido en PATH. Si macOS bloquea el primer inicio, ejecuta este comando desde la carpeta del ejecutable.

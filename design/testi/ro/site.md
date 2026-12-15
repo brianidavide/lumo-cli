@@ -75,7 +75,6 @@ Pentru instalare fără Node.js, [descarcă arhiva v0.12.0 pentru sistemul tău]
 | Linux x64 | `linux-x64.tar.gz` |
 | Linux arm64 | `linux-arm64.tar.gz` |
 | macOS, Apple silicon | `macos-arm64.tar.gz` |
-| macOS, Intel | `macos-x64.tar.gz` |
 | Windows x64 | `windows-x64.zip` |
 
 Dezarhivează fișierele. Pune `lumo-cli` (`lumo-cli.exe` pe Windows) într-un director din PATH. Dacă macOS blochează prima pornire, rulează comanda de mai jos din directorul executabilului.

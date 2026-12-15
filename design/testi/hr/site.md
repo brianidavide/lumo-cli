@@ -75,7 +75,6 @@ Za instalaciju bez okruženja Node.js [preuzmite arhivu v0.12.0 za svoj sustav](
 | Linux x64 | `linux-x64.tar.gz` |
 | Linux arm64 | `linux-arm64.tar.gz` |
 | macOS, Apple silicon | `macos-arm64.tar.gz` |
-| macOS, Intel | `macos-x64.tar.gz` |
 | Windows x64 | `windows-x64.zip` |
 
 Raspakirajte arhivu. Stavite `lumo-cli` (`lumo-cli.exe` na sustavu Windows) u mapu navedenu u varijabli PATH. Ako macOS blokira prvo pokretanje, u mapi s izvršnom datotekom pokrenite sljedeću naredbu.
