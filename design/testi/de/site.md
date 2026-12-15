@@ -68,7 +68,7 @@ npm install -g @brianidavide/lumo-cli
 
 ## install.binary
 
-Für die Installation ohne Node.js [lade das Archiv der Version v0.12.0 für dein System herunter](https://github.com/brianidavide/lumo-cli/releases/tag/v0.12.0).
+Für die Installation ohne Node.js [lade das Archiv der Version v0.12.0 für dein System herunter](https://github.com/brianidavide/lumo-cli/releases/latest).
 
 | System | Endung des Archivnamens |
 | --- | --- |

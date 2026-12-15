@@ -1,6 +1,6 @@
 # English website copy review · v0.12.0
 
-The English guide now covers v0.12.0, published on 13 December 2026. The owner confirmed the tag in assignment 12. The source-build command, archive link and command reference point to that release. The package manifest and the SoftwareApplication entry both give the version as `0.12.0`. [Release](https://github.com/brianidavide/lumo-cli/releases/tag/v0.12.0) · [Tagged command reference](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md)
+The English guide now covers v0.12.0, published on 13 December 2026. The owner confirmed the tag in assignment 12. The source-build command, archive link and command reference point to that release. The package manifest and the SoftwareApplication entry both give the version as `0.12.0`. [Release](https://github.com/brianidavide/lumo-cli/releases/latest) · [Tagged command reference](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md)
 
 ## New blocks for the design
 

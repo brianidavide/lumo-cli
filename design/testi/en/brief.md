@@ -76,7 +76,7 @@ Source: `design/incarichi/12-testi-v012.md`, 13 December 2026.
 - /tmp/claude-1000/s/293156063793/scratchpad/ref-next/docs/ROADMAP.md — Compatibility evidence, service changes and usage policy.
 - /tmp/claude-1000/s/293156063793/scratchpad/ref-next/docs/benchmark-modelli.md — Six configurations, five tasks, scores, messages, timing and sample size.
 
-- [v0.12.0 release](https://github.com/brianidavide/lumo-cli/releases/tag/v0.12.0) — publication on 13 December 2026 confirmed by the owner in assignment 12.
+- [v0.12.0 release](https://github.com/brianidavide/lumo-cli/releases/latest) — publication on 13 December 2026 confirmed by the owner in assignment 12.
 - [v0.12.0 command reference](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md) — the supplied checkout is the read-only copy of this tag.
 
 ## Facts

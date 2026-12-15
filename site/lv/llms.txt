@@ -6,14 +6,14 @@ CLI darbojas Linux, macOS un Windows vidē. Katrā Lumo pieprasījumā tas šifr
 
 ## Instalēšana un lietošana
 
-- [Instalēšana un komandas](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md): v0.12.0 norādījumi par uzdevumu plānošanu, Proton Mail Bridge, Proton spraudņiem, pakalpojumu sniedzējiem un Lumo API atslēgām.
+- [Instalēšana un komandas](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/README.md): v0.16.1 norādījumi par uzdevumu plānošanu, Proton Mail Bridge, Proton spraudņiem, pakalpojumu sniedzējiem un Lumo API atslēgām.
 - [Publicētie laidieni](https://github.com/brianidavide/lumo-cli/releases): Laidienu piezīmes un patstāvīgi darbināmas programmas lejupielādei Linux, macOS un Windows vidē.
 
 ## Tehniskā dokumentācija
 
-- [Piezīmes par protokolu](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md): Pierakstīšanās, tērzēšanas šifrēšana, kvota un attēlu apstrāde. Itāļu valodā.
-- [Modeļu salīdzinošais tests](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md): Uzdevumu vērtējumi, ziņojumu skaits, izpildes laiki un izlases lielums. Itāļu valodā.
-- [Attīstības plāns](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md): Projekta posmi ar datumiem un zināmie ierobežojumi.
+- [Piezīmes par protokolu](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/protocollo-lumo.md): Pierakstīšanās, tērzēšanas šifrēšana, kvota un attēlu apstrāde. Itāļu valodā.
+- [Modeļu salīdzinošais tests](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/benchmark-modelli.md): Uzdevumu vērtējumi, ziņojumu skaits, izpildes laiki un izlases lielums. Itāļu valodā.
+- [Attīstības plāns](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/ROADMAP.md): Projekta posmi ar datumiem un zināmie ierobežojumi.
 
 ## Projekts
 
@@ -23,6 +23,6 @@ CLI darbojas Linux, macOS un Windows vidē. Katrā Lumo pieprasījumā tas šifr
 
 ## Biežāk uzdotie jautājumi
 
-- [Vai lumo-cli ir par maksu vai tam vajadzīgi API kredīti?](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#with-an-api-key): CLI ir bezmaksas atvērtā pirmkoda programma. Pēc noklusējuma CLI un Lumo tīmekļa lietotnei ir kopīga plāna kvota. Izmantojot Lumo API atslēgu, tiek tērēti API kredīti.
-- [Kas apstrādā manu Proton paroli?](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#how-it-works): Jūs pierakstāties Proton kontā pārlūkā. Par paroli, divfaktoru autentifikāciju un piekļuves atslēgām atbild Proton. CLI saņem sesijas marķierus.
-- [Kur CLI glabā manus pierakstīšanās marķierus?](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#where-the-session-is-stored): Ja pieejams macOS Keychain vai Linux Secret Service, CLI izmanto šo krātuvi. Windows vidē vai tad, ja atslēgu saišķis nav pieejams, CLI marķierus saglabā failā ~/.config/lumo-cli/session.json. Saglabātajai Lumo API atslēgai izmanto to pašu krātuvi, bet, glabājot failā, izmanto api-key.json. Lai pārbaudītu, kuru krātuvi CLI izmanto, izpildiet lumo-cli status.
+- [Vai lumo-cli ir par maksu vai tam vajadzīgi API kredīti?](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/README.md#with-an-api-key): CLI ir bezmaksas atvērtā pirmkoda programma. Pēc noklusējuma CLI un Lumo tīmekļa lietotnei ir kopīga plāna kvota. Izmantojot Lumo API atslēgu, tiek tērēti API kredīti.
+- [Kas apstrādā manu Proton paroli?](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/README.md#how-it-works): Jūs pierakstāties Proton kontā pārlūkā. Par paroli, divfaktoru autentifikāciju un piekļuves atslēgām atbild Proton. CLI saņem sesijas marķierus.
+- [Kur CLI glabā manus pierakstīšanās marķierus?](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/README.md#where-the-session-is-stored): Ja pieejams macOS Keychain vai Linux Secret Service, CLI izmanto šo krātuvi. Windows vidē vai tad, ja atslēgu saišķis nav pieejams, CLI marķierus saglabā failā ~/.config/lumo-cli/session.json. Saglabātajai Lumo API atslēgai izmanto to pašu krātuvi, bet, glabājot failā, izmanto api-key.json. Lai pārbaudītu, kuru krātuvi CLI izmanto, izpildiet lumo-cli status.

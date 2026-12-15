@@ -68,7 +68,7 @@ npm install -g @brianidavide/lumo-cli
 
 ## install.binary
 
-Jos haluat asentaa ohjelman ilman Node.js:ää, [lataa järjestelmällesi sopiva v0.12.0-arkisto](https://github.com/brianidavide/lumo-cli/releases/tag/v0.12.0).
+Jos haluat asentaa ohjelman ilman Node.js:ää, [lataa järjestelmällesi sopiva v0.12.0-arkisto](https://github.com/brianidavide/lumo-cli/releases/latest).
 
 | Järjestelmä | Arkistonimen loppuosa |
 | --- | --- |

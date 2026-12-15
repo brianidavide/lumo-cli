@@ -68,7 +68,7 @@ npm install -g @brianidavide/lumo-cli
 
 ## install.binary
 
-Chun é a shuiteáil gan Node.js, [íoslódáil cartlann v0.12.0 do do chóras](https://github.com/brianidavide/lumo-cli/releases/tag/v0.12.0).
+Chun é a shuiteáil gan Node.js, [íoslódáil cartlann v0.12.0 do do chóras](https://github.com/brianidavide/lumo-cli/releases/latest).
 
 | Córas | Deireadh ainm na cartlainne |
 | --- | --- |

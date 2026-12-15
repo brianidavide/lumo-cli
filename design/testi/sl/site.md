@@ -68,7 +68,7 @@ npm install -g @brianidavide/lumo-cli
 
 ## install.binary
 
-Za namestitev brez okolja Node.js [prenesite arhiv v0.12.0 za svoj sistem](https://github.com/brianidavide/lumo-cli/releases/tag/v0.12.0).
+Za namestitev brez okolja Node.js [prenesite arhiv v0.12.0 za svoj sistem](https://github.com/brianidavide/lumo-cli/releases/latest).
 
 | Sistem | Končnica imena arhiva |
 | --- | --- |

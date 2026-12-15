@@ -2,6 +2,7 @@
 <html lang="mt" dir="ltr">
 <head>
 <meta charset="utf-8">
+<meta name="lumo-cli-version" content="0.16.1">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="text-scale" content="scale">
 <title>lumo-cli | Proton Lumo fit-terminal b’aġent mhux uffiċjali</title>
@@ -77,7 +78,7 @@
 <meta name="twitter:description" content="Aqra u editja fajls lokali bi Proton Lumo fuq Linux, macOS jew Windows. Is-CLI indipendenti tuża l-pjan Lumo b’mod prestabbilit jew ċavetta API bi krediti.">
 <meta name="twitter:image" content="https://brianidavide.github.io/lumo-cli/assets/og.png">
 <meta name="twitter:image:alt" content="lumo-cli. Aġent tat-terminal mhux uffiċjali għal Proton Lumo.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.12.0","description":"Aġent tat-terminal mhux uffiċjali għal żviluppaturi bi Proton Lumo. Aqra u editja fajls, fittex fil-kodiċi u ħaddem kmandi shell bi pjan jew ċavetta API.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"Tniżżil tal-programm lumo-cli","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/mt/","inLanguage":"mt","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.16.1","description":"Aġent tat-terminal mhux uffiċjali għal żviluppaturi bi Proton Lumo. Aqra u editja fajls, fittex fil-kodiċi u ħaddem kmandi shell bi pjan jew ċavetta API.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"Tniżżil tal-programm lumo-cli","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/mt/","inLanguage":"mt","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"lumo-cli għandu xi spiża jew jeħtieġ krediti tal-API?","acceptedAnswer":{"@type":"Answer","text":"Is-CLI hija bla ħlas u l-kodiċi sors tagħha huwa miftuħ. B’mod prestabbilit, taqsam il-kwota tal-pjan mal-applikazzjoni tal-web ta’ Lumo. L-użu ta’ ċavetta tal-API ta’ Lumo jikkonsma krediti tal-API."}},{"@type":"Question","name":"Min jieħu ħsieb il-password tiegħi ta’ Proton?","acceptedAnswer":{"@type":"Answer","text":"Tidħol fil-kont ta’ Proton permezz ta’ brawżer. Proton jieħu ħsieb il-password, l-awtentikazzjoni b’żewġ fatturi u l-passkeys tiegħek. Is-CLI tirċievi t-tokens tas-sessjoni."}},{"@type":"Question","name":"Fejn jinħażnu t-tokens tad-dħul tiegħi meta nuża s-CLI?","acceptedAnswer":{"@type":"Answer","text":"Is-CLI tuża macOS Keychain jew Linux Secret Service meta jkunu disponibbli. Fuq Windows jew meta ma jkunx hemm keychain, taħżen it-tokens f’~/.config/lumo-cli/session.json. Ċavetta tal-API ta’ Lumo tinħażen bl-istess mod. Għall-ħżin f’fajl jintuża api-key.json. Ħaddem lumo-cli status biex tara fejn jinħażnu l-kredenzjali."}}],"url":"https://brianidavide.github.io/lumo-cli/mt/","inLanguage":"mt"}</script>
 <link rel="stylesheet" href="../assets/fonts.css?v=2b8a0a0f">
 <link rel="stylesheet" href="../assets/tokens.css?v=a325ab0b">
@@ -89,10 +90,10 @@
 <a class="salta" href="#principale">Mur <span class="intero">għall-kontenut</span></a>
 
 <header class="testata entra" style="--i:0">
-  <a class="marchio" href="./" aria-label="lumo-cli v0.12.0">
+  <a class="marchio" href="./" aria-label="lumo-cli v0.16.1">
     <span class="marchio__gatto" aria-hidden="true"> /\_/\
 ( •ᴥ• )</span>
-    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.12.0</span></span>
+    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.16.1</span></span>
   </a>
   <div class="testata__voci">
     <nav class="menu" aria-label="Taqsimiet tal-paġna" data-aperto="false">
@@ -150,7 +151,7 @@
 <section class="eroe" aria-labelledby="titolo">
   <div class="eroe__testo">
     <h1 class="titolo entra" id="titolo" style="--i:1"><span class="titolo__nome">lumo-cli</span>, aġent mhux uffiċjali biex tuża Proton Lumo <span class="intero">mit-terminal</span></h1>
-    <p class="guida entra" style="--i:2"><span class="intero">lumo-cli</span> huwa proġett indipendenti u mhuwiex affiljat ma’ Proton. <span class="intero">Bil-pjan</span> Lumo tiegħek jew b’ċavetta <span class="intero">tal-API</span> ta’ Lumo tista’ taqra u teditja <span class="intero">l-fajls</span> <span class="intero">tal-proġett</span>, tfittex <span class="intero">fil-kodiċi</span> u tħaddem kmandi. Din <span class="intero">il-gwida</span> tkopri <span class="intero">l-verżjoni</span> v0.12.0.</p>
+    <p class="guida entra" style="--i:2"><span class="intero">lumo-cli</span> huwa proġett indipendenti u mhuwiex affiljat ma’ Proton. <span class="intero">Bil-pjan</span> Lumo tiegħek jew b’ċavetta <span class="intero">tal-API</span> ta’ Lumo tista’ taqra u teditja <span class="intero">l-fajls</span> <span class="intero">tal-proġett</span>, tfittex <span class="intero">fil-kodiċi</span> u tħaddem kmandi. Din <span class="intero">il-gwida</span> tkopri <span class="intero">l-verżjoni</span> v0.16.1.</p>
     <div class="azioni entra" style="--i:3">
       <a class="comando" href="#installtitle">Installa fuq Linux, macOS jew Windows <span class="comando__freccia" aria-hidden="true">↓</span></a>
       <div class="riga-comando"><code class="riga-comando__testo" id="cmd-npm">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm" aria-label="Ikkopja fil-clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
@@ -168,8 +169,8 @@
           <span class="banner__largo banner__gatto"><span class="t-violetto">  /\_/\  </span>
 <span class="t-viola"> ( •ᴥ• ) </span>
 <span class="t-viola"> ╰─────╯ </span></span>
-          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.12.0</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
-          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.12.0</span>
+          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.16.1</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
+          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.16.1</span>
 lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span>
         </div>
         <div data-righe>
@@ -228,7 +229,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
           <div class="riga-comando riga-comando--largo"><code class="riga-comando__testo" id="cmd-npm-2">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm-2" aria-label="Ikkopja fil-clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
         </div>
         <div class="schede__pannello" role="tabpanel" id="p-arch" aria-labelledby="s-arch" tabindex="0">
-          <p>Biex tinstalla mingħajr Node.js, <a href="https://github.com/brianidavide/lumo-cli/releases/tag/v0.12.0">niżżel <span class="intero">l-arkivju</span> ta’ v0.12.0 <span class="intero">għas-sistema</span> tiegħek</a>.</p>
+          <p>Biex tinstalla mingħajr Node.js, <a href="https://github.com/brianidavide/lumo-cli/releases/latest">niżżel <span class="intero">l-arkivju</span> ta’ v0.16.1 <span class="intero">għas-sistema</span> tiegħek</a>.</p>
           <table class="archivi">
             <thead><tr><th scope="col">Sistema</th><th scope="col"><span class="intero">L-aħħar</span> parti ta’ isem <span class="intero">l-arkivju</span></th></tr></thead>
             <tbody>
@@ -243,7 +244,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
         </div>
         <div class="schede__pannello" role="tabpanel" id="p-src" aria-labelledby="s-src" tabindex="0">
           <p>Ibni din <span class="intero">il-verżjoni</span> <span class="intero">mill-kodiċi</span> sors b’Node.js 22 jew b’verżjoni aktar ġdida.</p>
-          <div class="blocco-comandi"><pre><code id="cmd-src">git clone --branch v0.12.0 https://github.com/brianidavide/lumo-cli.git
+          <div class="blocco-comandi"><pre><code id="cmd-src">git clone --branch v0.16.1 https://github.com/brianidavide/lumo-cli.git
 cd lumo-cli
 npm install
 npm run build
@@ -296,7 +297,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
           <p class="riga"><span class="t-debole">$</span> lumo-cli status</p>
           <p class="riga">Session: <span class="t-debole">…</span> · stored in <span class="t-debole">…</span></p>
           <p class="riga"><span class="t-debole">$</span> lumo-cli</p>
-          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.12.0</span></p>
+          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.16.1</span></p>
           <p class="riga">lumo-max <span class="t-debole">·</span> ask <span class="t-debole">·</span> <span class="t-debole">~/project</span></p>
         </div>
       </div>
@@ -375,7 +376,7 @@ lumo-cli export --json</code></pre><button class="copia" type="button" data-copi
       <div class="viaggio__lato viaggio__lato--la">
         <p class="viaggio__dove">Jintbagħat lil Lumo <code>lumo.proton.me</code></p>
         <p>F’sessjoni ta’ Lumo, <span class="intero">l-għodod</span> <span class="intero">tal-fajls</span> u <span class="intero">tax-shell</span> jaħdmu lokalment u jibagħtu <span class="intero">r-riżultati</span> lura lil Lumo. Għal kull talba <span class="intero">fiċ-chat</span> ta’ Lumo, <span class="intero">is-CLI</span> tiċċifra <span class="intero">l-kontenut</span> <span class="intero">tal-messaġġi</span> b’ċavetta <span class="intero">AES-GCM</span> ġdida u tiċċifra dik <span class="intero">iċ-ċavetta</span> għal Lumo.</p>
-        <p><span class="intero">Id-definizzjonijiet</span> <span class="intero">tal-għodod</span>, inklużi dawk ta’ MCP, jintbagħtu barra <span class="intero">l-kontenut</span> iċċifrat. Tinkludix sigrieti fihom. <span class="intero">Il-hooks</span> u <span class="intero">s-servers</span> MCP jistgħu jikkuntattjaw servizzi oħra. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md">Noti dwar <span class="intero">il-protokoll</span> (<span class="intero">bit-Taljan</span>)</a></p>
+        <p><span class="intero">Id-definizzjonijiet</span> <span class="intero">tal-għodod</span>, inklużi dawk ta’ MCP, jintbagħtu barra <span class="intero">l-kontenut</span> iċċifrat. Tinkludix sigrieti fihom. <span class="intero">Il-hooks</span> u <span class="intero">s-servers</span> MCP jistgħu jikkuntattjaw servizzi oħra. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/protocollo-lumo.md">Noti dwar <span class="intero">il-protokoll</span> (<span class="intero">bit-Taljan</span>)</a></p>
         <p>B’<code>--provider</code>, <span class="intero">is-servizz</span> kompatibbli ma’ OpenAI li tagħżel jirċievi <span class="intero">l-messaġġi</span> u <span class="intero">r-riżultati</span> <span class="intero">tal-għodod</span> f’format JSON mingħajr <span class="intero">iċ-ċifrar</span> <span class="intero">tal-messaġġi</span> ta’ Lumo. Pereżempju, tista’ tara <span class="intero">l-lista</span> <span class="intero">tal-mudelli</span> ta’ Ollama u tibda sessjoni.</p>
         <div class="blocco-comandi"><pre><code id="cmd-providers">lumo-cli models --provider ollama
 lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="button" data-copia="cmd-providers" aria-label="Ikkopja fil-clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
@@ -408,7 +409,7 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
       </div>
       <p><span class="intero">Il-programmi</span> li jużaw <span class="intero">il-format</span> ta’ Claude Code b’valur JSON għal kull linja jistgħu jħaddmu <span class="intero">s-CLI</span> b’dawn <span class="intero">l-għażliet</span>.</p>
       <div class="riga-comando"><code class="riga-comando__testo" id="cmd-stream">lumo-cli --input-format stream-json --output-format stream-json</code><button class="copia" type="button" data-copia="cmd-stream" aria-label="Ikkopja fil-clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.12.0/integrations/reasonance/lumo.json">Eżempju ta’ konfigurazzjoni għal Reasonance</a></p>
+      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.16.1/integrations/reasonance/lumo.json">Eżempju ta’ konfigurazzjoni għal Reasonance</a></p>
     </div>
   </div>
 </section>
@@ -445,7 +446,7 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
       <p>Meta tidħol <span class="intero">bil-pjan</span>, <code>lumo-cli keys</code> jelenka <span class="intero">ċ-ċwievet</span> u <span class="intero">d-dati</span> ta’ skadenza. <code>lumo-cli keys create &quot;laptop&quot;</code> juri ċavetta ġdida darba biss u <code>lumo-cli keys delete laptop</code> ineħħiha. Biex tuża <span class="intero">l-krediti</span> <span class="intero">tal-API</span> minflok <span class="intero">il-pjan</span> prestabbilit, issejvja ċavetta b’<code>lumo-cli login --with-api-key</code> u agħżilha b’<code>lumo-cli --auth api-key</code>.</p>
       <p><span class="intero">Bil-pjan</span>, kull ċiklu juża messaġġ wieħed. Dan jgħodd ukoll għal kull pass ta’ sottoaġent. Kull titlu awtomatiku jiswa messaġġ wieħed ta’ Lite. Uża <code>--no-title</code> biex taqbeż <span class="intero">it-titli</span>. Daħħal <code>/limits</code> biex tara <span class="intero">l-bilanċ</span> <span class="intero">tal-pjan</span>.</p>
         <p><span class="intero">Il-linja</span> <span class="intero">tal-istatus</span> turi kemm <span class="intero">mill-kuntest</span> qed jintuża. Meta <span class="intero">l-użu</span> jilħaq <span class="intero">il-limitu</span> prestabbilit ta’ 85%, <span class="intero">is-CLI</span> tneħħi <span class="intero">r-riżultati</span> qodma <span class="intero">tal-għodod</span> mingħajr ma tonfoq messaġġi. Jekk ikun hemm bżonn, tiġbor <span class="intero">fil-qosor</span> skambji preċedenti għal messaġġ wieħed <span class="intero">mill-pjan</span>. Waqt <span class="intero">is-sessjoni</span>, <code>read_output</code> iġib <span class="intero">il-partijiet</span> li tħallew barra minn riżultati twal.</p>
-      <p><span class="intero">Il-proġett</span> iwissi li użu ferm ogħla <span class="intero">mis-soltu</span> jista’ jitqies eċċessiv. Bidliet <span class="intero">fis-servizz</span> jistgħu jinterrompu <span class="intero">l-ħidma</span> <span class="intero">tas-CLI</span>. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md">Pjan <span class="intero">tal-proġett</span></a></p>
+      <p><span class="intero">Il-proġett</span> iwissi li użu ferm ogħla <span class="intero">mis-soltu</span> jista’ jitqies eċċessiv. Bidliet <span class="intero">fis-servizz</span> jistgħu jinterrompu <span class="intero">l-ħidma</span> <span class="intero">tas-CLI</span>. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/ROADMAP.md">Pjan <span class="intero">tal-proġett</span></a></p>
         <p><span class="intero">Bil-pjan</span>, tista’ tevalwa <span class="intero">l-aħħar</span> tweġiba b’<code>/feedback up</code> jew <code>/feedback down</code>. Proton jirċievi <span class="intero">t-talba</span> u <span class="intero">t-tweġiba</span> biss <span class="intero">bil-kunsens</span> tiegħek. Uża <code>/sign on</code> biex iżżid lil Lumo bħala koawtur f’kmandi ordinarji ta’ <code>git commit</code>.</p>
     </div>
   </div>
@@ -470,7 +471,7 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
         </tbody>
       </table>
     </div>
-    <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md">Kompiti, riżultati u limiti <span class="intero">tat-test</span> (<span class="intero">bit-Taljan</span>)</a></p>
+    <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/benchmark-modelli.md">Kompiti, riżultati u limiti <span class="intero">tat-test</span> (<span class="intero">bit-Taljan</span>)</a></p>
   </div>
 </section>
 
@@ -511,7 +512,7 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
     </div>
     <ul class="piede__collegamenti">
       <li><a href="https://github.com/brianidavide/lumo-cli">Kodiċi sors</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md">Referenza tal-kmandi ta’ v0.12.0</a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.16.1/README.md">Referenza tal-kmandi ta’ v0.16.1</a></li>
       <li><a href="https://github.com/brianidavide/lumo-cli/releases">Verżjonijiet ippubblikati</a></li>
       <li><a href="https://github.com/brianidavide/lumo-cli/issues">Irrapporta problema</a></li>
       <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md">Gwida għall-kontributuri</a></li>

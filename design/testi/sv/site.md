@@ -68,7 +68,7 @@ npm install -g @brianidavide/lumo-cli
 
 ## install.binary
 
-Om du vill installera utan Node.js kan du [ladda ner arkivet för v0.12.0 för ditt system](https://github.com/brianidavide/lumo-cli/releases/tag/v0.12.0).
+Om du vill installera utan Node.js kan du [ladda ner arkivet för v0.12.0 för ditt system](https://github.com/brianidavide/lumo-cli/releases/latest).
 
 | System | Arkivnamnets slut |
 | --- | --- |

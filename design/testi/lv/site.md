@@ -68,7 +68,7 @@ npm install -g @brianidavide/lumo-cli
 
 ## install.binary
 
-Lai instalētu bez Node.js, [lejupielādējiet savai sistēmai paredzēto v0.12.0 arhīvu](https://github.com/brianidavide/lumo-cli/releases/tag/v0.12.0).
+Lai instalētu bez Node.js, [lejupielādējiet savai sistēmai paredzēto v0.12.0 arhīvu](https://github.com/brianidavide/lumo-cli/releases/latest).
 
 | Sistēma | Arhīva nosaukuma beigas |
 | --- | --- |

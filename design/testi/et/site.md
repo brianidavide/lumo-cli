@@ -68,7 +68,7 @@ npm install -g @brianidavide/lumo-cli
 
 ## install.binary
 
-Ilma Node.js-ita paigaldamiseks [laadi alla oma süsteemile sobiv versiooni v0.12.0 arhiiv](https://github.com/brianidavide/lumo-cli/releases/tag/v0.12.0).
+Ilma Node.js-ita paigaldamiseks [laadi alla oma süsteemile sobiv versiooni v0.12.0 arhiiv](https://github.com/brianidavide/lumo-cli/releases/latest).
 
 | Süsteem | Arhiivi failinime lõpp |
 | --- | --- |

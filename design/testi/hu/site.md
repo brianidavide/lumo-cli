@@ -68,7 +68,7 @@ npm install -g @brianidavide/lumo-cli
 
 ## install.binary
 
-Ha Node.js nélkül szeretné telepíteni a programot, [töltse le a rendszerének megfelelő v0.12.0 archívumot](https://github.com/brianidavide/lumo-cli/releases/tag/v0.12.0).
+Ha Node.js nélkül szeretné telepíteni a programot, [töltse le a rendszerének megfelelő v0.12.0 archívumot](https://github.com/brianidavide/lumo-cli/releases/latest).
 
 | Rendszer | Az archívum nevének végződése |
 | --- | --- |

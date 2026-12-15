@@ -68,7 +68,7 @@ npm install -g @brianidavide/lumo-cli
 
 ## install.binary
 
-Pentru instalare fără Node.js, [descarcă arhiva v0.12.0 pentru sistemul tău](https://github.com/brianidavide/lumo-cli/releases/tag/v0.12.0).
+Pentru instalare fără Node.js, [descarcă arhiva v0.12.0 pentru sistemul tău](https://github.com/brianidavide/lumo-cli/releases/latest).
 
 | Sistem | Sufixul numelui arhivei |
 | --- | --- |

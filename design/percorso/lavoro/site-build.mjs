@@ -21,6 +21,8 @@ import {readFileSync, writeFileSync, mkdirSync, existsSync, statSync, readdirSyn
 import {resolve, dirname, join, relative} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {sostituisciVersione} from './versione-sito.mjs';
 import {leggiBlocchi, inline, semplice, esc, collegamenti} from './md.mjs';
 import {renderPagina, LINGUE, leggiScena} from './pagina.mjs';
 
@@ -35,7 +37,13 @@ const MODO_PERCORSO = flag('percorso');
 const USCITA = resolve(arg('uscita', MODO_PERCORSO ? PERCORSO : join(REPO, 'site')));
 const SOLO = arg('lingue', '').split(',').filter(Boolean);
 const RAPPORTO = resolve(arg('rapporto', join(PERCORSO, 'prove/lingue-seo/build/rapporto.json')));
-const VERSIONE = '0.12.0'; // la versione che il sito racconta: marchio, terminale, dati strutturati
+// La versione per cui sono scritti i testi (design/testi/*): i loro «v…» e i link ai tag la portano.
+const VERSIONE_TESTI = '0.12.0';
+// La versione che il sito racconta (marchio, terminale, dati strutturati, link ai tag): --versione, altrimenti
+// l'ultimo tag v* del repository, altrimenti quella dei testi. Dopo ogni release pages.yml la aggiorna da sé
+// (versione-sito.mjs), così il sito pubblicato segue sempre l'ultima release.
+const ultimoTag = () => { try { return execFileSync('git', ['tag', '--list', 'v*', '--sort=-v:refname'], { cwd: REPO, encoding: 'utf8' }).split('\n')[0].trim().replace(/^v/, ''); } catch { return ''; } };
+const VERSIONE = (arg('versione', '') || ultimoTag() || VERSIONE_TESTI).replace(/^v/, '');
 const BASE_PATH = new URL(BASE).pathname;
 const CODICI = LINGUE.map((l) => l[0]);
 const LOCALE = Object.fromEntries(LINGUE.map((l) => [l[0], l[2]]));
@@ -148,6 +156,7 @@ function capo({ lang, seo, pubbl, T, aiuto, mtime }) {
   const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
   const righe = [
     '<meta charset="utf-8">',
+    `<meta name="lumo-cli-version" content="${VERSIONE}">`,
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
     '<meta name="text-scale" content="scale">',
     `<title>${esc(seo.title)}</title>`,
@@ -196,12 +205,12 @@ function paginaOg(T) {
 <link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="componenti.css"><link rel="stylesheet" href="pagina.css">
 </head>
 <body style="width:1200px;height:630px;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;padding:var(--spazio-8) var(--spazio-8) var(--spazio-7);gap:var(--spazio-5)">
-<div class="marchio" style="font-size:var(--testo-guida)"><span class="marchio__gatto" style="font-size:var(--testo-piccolo);display:inline">/\\_/\\</span><span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v${VERSIONE}</span></span></div>
+<div class="marchio" style="font-size:var(--testo-guida)"><span class="marchio__gatto" style="font-size:var(--testo-piccolo);display:inline">/\\_/\\</span><span><span class="marchio__nome">lumo-cli</span></span></div>
 <h1 class="titolo" style="font-size:4.25rem;max-width:68rem;align-self:center"><span class="titolo__nome">${esc(m[1])}</span>, ${esc(m[2])}</h1>
 <div class="finestra" style="font-size:var(--testo-guida)"><div class="schermo" style="min-height:0;padding:var(--spazio-5) var(--spazio-6)">
 <div class="banner riga" style="margin-bottom:var(--spazio-4)"><span class="banner__gatto"><span class="t-violetto">${'  /\\_/\\  '}</span>
 <span class="t-viola">${' ( •ᴥ• ) '}</span>
-<span class="t-viola">${' ╰─────╯ '}</span></span><span class="banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v${VERSIONE}</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> ask <span class="t-debole">·</span> <span class="t-debole">~/project</span></span></span></div>
+<span class="t-viola">${' ╰─────╯ '}</span></span><span class="banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> ask <span class="t-debole">·</span> <span class="t-debole">~/project</span></span></span></div>
 <p class="riga"><span class="t-violetto">›</span> ${esc(scena.richiesta)}</p>
 <p class="riga"><span class="t-domanda">?</span> Allow <span class="t-forte">${esc(scena.nome)}</span> ? <span class="t-debole">[y]es / [n]o</span> <span class="cursore" style="animation:none">_</span></p>
 </div></div>
@@ -362,6 +371,11 @@ if (!MODO_PERCORSO) {
   if (rapporto.diTroppo.length) avviso(`file in ${relative(REPO, USCITA) || USCITA} che questa build non produce (non cancellati): ${rapporto.diTroppo.join(', ')}`);
 }
 
+// I testi portano la versione per cui sono scritti: nel sito va quella che il sito racconta.
+if (!MODO_PERCORSO && VERSIONE !== VERSIONE_TESTI) {
+  const v = sostituisciVersione(USCITA, VERSIONE_TESTI, VERSIONE);
+  console.log(`versione dei testi ${VERSIONE_TESTI} → ${VERSIONE} (${v.sostituzioni} sostituzioni in ${v.file} file)`);
+}
 mkdirSync(dirname(RAPPORTO), { recursive: true });
 writeFileSync(RAPPORTO, JSON.stringify(rapporto, null, 1));
 const non = Object.entries(rapporto.lingue).filter(([, v]) => v.stato === 'non pubblicata');

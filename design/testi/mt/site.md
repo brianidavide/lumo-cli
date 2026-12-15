@@ -68,7 +68,7 @@ npm install -g @brianidavide/lumo-cli
 
 ## install.binary
 
-Biex tinstalla mingħajr Node.js, [niżżel l-arkivju ta’ v0.12.0 għas-sistema tiegħek](https://github.com/brianidavide/lumo-cli/releases/tag/v0.12.0).
+Biex tinstalla mingħajr Node.js, [niżżel l-arkivju ta’ v0.12.0 għas-sistema tiegħek](https://github.com/brianidavide/lumo-cli/releases/latest).
 
 | Sistema | L-aħħar parti ta’ isem l-arkivju |
 | --- | --- |

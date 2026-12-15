@@ -68,7 +68,7 @@ npm install -g @brianidavide/lumo-cli
 
 ## install.binary
 
-Norėdami įdiegti be Node.js, [atsisiųskite savo sistemai skirtą v0.12.0 archyvą](https://github.com/brianidavide/lumo-cli/releases/tag/v0.12.0).
+Norėdami įdiegti be Node.js, [atsisiųskite savo sistemai skirtą v0.12.0 archyvą](https://github.com/brianidavide/lumo-cli/releases/latest).
 
 | Sistema | Archyvo pavadinimo pabaiga |
 | --- | --- |
