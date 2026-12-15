@@ -219,6 +219,8 @@ export interface AgentOptions {
 
 export class Agent {
     turns: Turn[] = [];
+    /** Called when the turns change during a request (the prompt, each finished step), so the session can be saved as it goes. */
+    onProgress?: () => void;
     /** The conversation has taken in text from outside (web results, files outside the project). */
     tainted = false;
 
@@ -751,6 +753,7 @@ export class Agent {
             if (o.context.length) prompt = `${prompt}\n\n<hook-context>\n${o.context.join('\n\n')}\n</hook-context>`;
         }
         this.turns.push({ role: 'user', content: prompt, ...(images?.length ? { images } : {}) });
+        this.onProgress?.();
         let stopBlocks = 0;
         const maxRounds = this.opts.maxRounds ?? Number.POSITIVE_INFINITY;
         const recentCalls: string[] = [];
@@ -984,6 +987,7 @@ export class Agent {
                     emit({ type: 'notice', message: `Lumo reads your message${said.length > 1 ? 's' : ''} now` });
                 }
                 this.turns.push({ role: 'assistant', content: '' });
+                this.onProgress?.();
                 if (this.hookStop) {
                     finalText = `Stopped by a hook: ${this.hookStop}`;
                     emit({ type: 'notice', message: finalText });
