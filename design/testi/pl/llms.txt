@@ -1,8 +1,8 @@
 # lumo-cli
 
-> lumo-cli to nieoficjalny agent terminalowy dla programistów korzystających z Proton Lumo. Czyta i edytuje lokalne pliki, przeszukuje kod i wykonuje polecenia powłoki. Działa z planem Lumo lub kluczem API Lumo. Projekt jest niezależny i niezwiązany z firmą Proton.
+> lumo-cli to nieoficjalny agent terminalowy dla Proton Lumo. Przy pisaniu, zbieraniu materiałów i tworzeniu oprogramowania może czytać i edytować lokalne pliki, przeszukiwać kod i internet oraz wykonywać polecenia powłoki. Działa z planem Lumo lub kluczem API Lumo. Projekt jest niezależny i niezwiązany z firmą Proton.
 
-Program działa w systemach Linux, macOS i Windows. Szyfruje treść wiadomości w każdym żądaniu do Lumo. Definicje narzędzi klienta są przesyłane poza zaszyfrowaną treścią wiadomości. W razie wyboru innego dostawcy otrzymuje on dane w formacie JSON bez szyfrowania przez Lumo. Domyślnie program zapisuje rozmowy lokalnie jako niezaszyfrowane pliki JSON.
+Program działa w systemach Linux, macOS i Windows. Szyfruje treść wiadomości w każdym żądaniu do Lumo. Definicje narzędzi klienta są przesyłane poza zaszyfrowaną treścią wiadomości. W razie wyboru innego dostawcy otrzymuje on dane w formacie JSON bez szyfrowania przez Lumo. Domyślnie po każdym ukończonym kroku program zapisuje rozmowy lokalnie jako niezaszyfrowane pliki JSON.
 
 ## Instalacja i obsługa
 
@@ -12,6 +12,7 @@ Program działa w systemach Linux, macOS i Windows. Szyfruje treść wiadomości
 ## Dokumentacja techniczna
 
 - [Opis protokołu](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md): logowanie, szyfrowanie rozmów, limity i obsługa obrazów. Po włosku.
+- [Poradnik dotyczący wtyczek](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/plugin.md): instalowanie wtyczek z katalogu na dysku, repozytorium Git lub katalogu wtyczek oraz konfigurowanie wtyczki do pracy z lumo-cli.
 - [Porównanie modeli](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md): wyniki zadań, liczba wiadomości, czasy wykonania i liczebność prób. Po włosku.
 - [Plan rozwoju](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md): etapy projektu z datami i znane ograniczenia.
 

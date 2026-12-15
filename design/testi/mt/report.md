@@ -16,3 +16,11 @@ L-istruzzjonijiet jużaw l-imperattiv fis-singular, bħal “Agħżel” u “Ħ
 “Long pastes fold onscreen” saret “Meta twaħħal test twil, fuq l-iskrin jidher imqassar”. Il-bqija tas-sentenza tispeċifika li Lumo jirċievi t-test sħiħ. “Ring the bell” saret “it-terminal jagħti sinjal bil-ħoss”.
 
 Ma żdiedu ebda fatti dwar il-prodott. Ma fadalx mistoqsijiet miftuħa.
+
+## Aggiornamento v0.16.1
+
+Ġew aġġornati 10 blokok mis-70 tal-paġna. Iż-żewġ blokok ta’ kmandi u t-63 silta ta’ kodiċi fit-test ta’ dawk l-10 blokok jaqblu mas-sors Ingliż. Is-26 link tal-paġna u t-12 tal-indiċi jwasslu għall-istess destinazzjonijiet bħall-links Ingliżi. It-3 mistoqsijiet frekwenti u t-tweġibiet tagħhom jaqblu kelma b’kelma fit-tliet fajls.
+
+F’`seo.json` inbidlet biss id-deskrizzjoni ta’ `SoftwareApplication`. Għandha 152 karattru. F’`llms.txt` inbidlu żewġ paragrafi u żdiedet il-gwida għall-plugins. Id-deskrizzjoni qasira ssemmi l-kitba, ir-riċerka u l-iżvilupp, l-għodod u l-għażla bejn pjan u ċavetta API.
+
+“Steers the current reply” saret “Lumo jqis il-messaġġ fil-pass li jmiss tat-tweġiba”. “Marketplace” saret “katalgu tal-plugins”. L-għodda `controlli.py` ma tappoġġjax il-Malti. Qrajt l-għaxar blokok maġenb is-sors, b’attenzjoni għal meta tintalab approvazzjoni u kemm jiswa kull pass b’immaġnijiet ġodda. Ma fadalx mistoqsijiet miftuħa.

@@ -1,44 +1,50 @@
-# English website copy review · v0.12.0
+# English website copy review · v0.16.1
 
-The English guide now covers v0.12.0, published on 13 December 2026. The owner confirmed the tag in assignment 12. The source-build command, archive link and command reference point to that release. The package manifest and the SoftwareApplication entry both give the version as `0.12.0`. [Release](https://github.com/brianidavide/lumo-cli/releases/latest) · [Tagged command reference](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md)
+The English copy covers the six releases from v0.12.1 through v0.16.1 (15 December 2026). The build uses the literal `0.12.0` in the copy, tag links, source-build command and structured data to insert the current version. The archive link points to `releases/latest`.
 
-## New blocks for the design
+## Blocks for translation
 
-| Block ID | Reader task | Content |
-| --- | --- | --- |
-| `work.schedules` | Install and understand permissions (T4, T5) | A weekday prompt, supported schedulers, default project edits, read-only mode and the actions an unattended run refuses. |
-| `data.providers` | Understand where data goes and select a service (T2, T6) | An Ollama example, custom provider configuration and what the selected service receives without Lumo’s message encryption. |
-| `integrations.mail` | Connect a mailbox and understand approval (T2, T5, T6) | Bridge credentials, local decryption, mail the model can read and confirmation before each send. |
+| Changed ID | Change |
+| --- | --- |
+| `start.run` | Compose a message during a reply, steer the current task or queue the next. Read tables and code blocks in the terminal. |
+| `work.files` | A writing example, default reasoning, the task list, background commands and local network requests. |
+| `permissions.modes` | How `yolo` handles risky actions. |
+| `permissions.guards` | Confirmation in `ask` and `auto-edit`, and the effect of outside content on `auto-edit`. |
+| `permissions.rules` | Explicit rules and hooks in `yolo`. |
+| `data.history` | Recovery after a crash or connection loss, private project memory, shared notes and `/init`. |
+| `integrations.claude` | Direct installation, marketplaces, the optional manifest, daily Git updates and Claude Code plugin opt-in. |
+| `integrations.mail` | When sending through Bridge prompts for approval. |
+| `quota.models` | The Lite message used to describe new images for Max. |
+| `quota.rounds` | Default stopping conditions, optional limits, truncated answers, images and context recovery. |
 
-The bundled Proton plugins fit in `integrations.claude`, beside the existing plugin commands. Lumo key management fits in `quota.apikey`, beside the choice between plan usage and API credits.
+**New blocks and proposed placements** — None. All ten changes use existing blocks. The other 55 blocks retain their earlier text.
 
 ## Delivery checks
 
-- The page has 65 nonempty blocks with unique IDs. It retains all 62 earlier IDs. Fifty blocks keep their earlier text verbatim. All six in-page links resolve.
+- All 65 block IDs are unique, nonempty and in their original order. All six internal links resolve.
 - All three FAQ questions and answers match word for word across the page, FAQPage and `llms.txt`. The search title uses 52 of 60 characters and the description uses 154 of 155.
-- Versioned documentation paths and FAQ link targets were checked against the supplied read-only release copy. All six benchmark rows match its results table.
+- The six benchmark rows match the source data. The 20-message limit describes the historical coding test.
+- The README and documentation paths in versioned links, including the three FAQ fragments, exist in the supplied checkout.
 
 ## Writer checks
 
-The saved site tone is `sobrio`. The writer’s five questions covered unattended permissions, Bridge credentials, plugin activation, the recipient of provider requests and key management versus billing. The tagged README answers all five. The answers and their sources are in the brief. `brief_check.py` found all required fields present and local sources readable.
+The writer reviewed the brief for missing information, then assembled the changes. `brief_check.py` found all required fields present and local sources readable. Counts below use `controlli.py --lang en --tone sobrio`. The page check includes the earlier 1,200-word target and the owner’s quoted wording.
 
-| Text | Words counted | Sentences counted | Syntax | Concision | Prose | Vocabulary |
+| Text | Words | Sentences | Syntax | Concision | Prose | Vocabulary |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Page after assembly | 1,384 | 160 | 0 | 1 | 0 | 1 |
-| Final page | 1,390 | 160 | 0 | 1 | 0 | 1 |
-| Search, social and application titles and descriptions | 151 | 14 | 0 | 7 | 0 | 0 |
-| Final llms.txt, including FAQ | 250 | 25 | 0 | 0 | 0 | 0 |
+| Page after assembly | 1,655 | 184 | 0 | 1 | 0 | 1 |
+| Final page | 1,668 | 186 | 0 | 1 | 0 | 1 |
+| Search, social and application copy | 156 | 14 | 0 | 7 | 0 | 0 |
+| Final llms.txt, including FAQ | 273 | 27 | 0 | 0 | 0 |
 
-Counts use `controlli.py --lang en --tone sobrio`. The final page exceeds the earlier 1,200-word target by 190 words. The new material retains the operating-system, approval, billing and encryption limits alongside the commands. The vocabulary finding comes from comparing English copy with the owner’s Italian instructions. The seven metadata findings count shared wording across separate previews. The tool excludes headings, code, table rows and blockquotes from these prose counts.
+The page exceeds the earlier target by 468 words. The vocabulary finding concerns the Italian word *anche* in the owner’s editorial instructions. The seven concision findings in metadata come from repeated wording across search and social previews.
 
-## Editorial review
-
-`applica.py` applied all five of the editor’s proposals. The schedule now requests a TODO update and identifies the Linux timer fallback. The provider passage names local tool results among the data sent. Mail setup prompts for Bridge credentials, and the key example says when the new secret appears. The final key-management block fits the requested three sentences. The editor found no further changes necessary in the metadata or index. `distorsione.py` reports that the final page retains 99% of the assembled draft’s content words.
+The editor proposed seven local changes covering Enter, background jobs at exit, built-in prompts, flagged actions, session saves, Git plugin updates and the plan reserve. `applica.py` applied all seven. `distorsione.py` measured 98% retention of the assembled draft’s content words.
 
 ## Claims without a source
 
-None.
+None in the delivered copy. The brief records the README and documentation passages for the changes. All six release notes were read on GitHub after `gh release view` could not connect.
 
-## Open questions for the owner
+## Open question for the owner
 
-None.
+Which passage in the product documentation or release notes describes word wrapping and the separate on-screen reasoning display? It would support one more sentence in `start.run`. The current copy covers the tables and code blocks named in the release notes. [v0.12.1 release notes](https://github.com/brianidavide/lumo-cli/releases/tag/v0.12.1)

@@ -118,9 +118,9 @@ lumo-cli status
 lumo-cli
 ```
 
-Jei rengiant atsakymą paspausite Enter, pataisa bus išsiųsta, kai įrankis baigs darbą. Jei atsakymas jau baigtas, pataisa tampa kita užklausa. Alt+Enter įrašo tekstą į eilę kitam atsakymui. Esc sustabdo rengiamą atsakymą.
+Kol Lumo rengia atsakymą, galite rašyti. Paspauskite Enter, kad kitame žingsnyje Lumo atsižvelgtų į jūsų žinutę. Jei tuo metu veikia įrankis, Lumo palauks, kol jis baigs darbą. Jei atsakymas baigiamas anksčiau, žinutė tampa kita užklausa. Alt+Enter įrašo žinutę į eilę kitam atsakymui. Esc sustabdo rengiamą atsakymą.
 
-Paspaudus Ctrl+V pridedamas paveikslas iš iškarpinės („Linux“ sistemoje reikia `wl-paste` arba `xclip`). Ilgą įklijuotą tekstą terminalas rodo suskleistą, o Lumo gauna jį visą. Iš terminalo lango antraštės matyti, kada vyksta darbas. Pagal numatytąsias nuostatas, jei atsakymo rengimas trunka ilgiau nei dešimt sekundžių, suskamba signalas.
+Terminalas atvaizduoja Markdown lenteles ir kodo blokus. Paspaudus Ctrl+V pridedamas paveikslas iš iškarpinės („Linux“ sistemoje reikia `wl-paste` arba `xclip`). Ilgą įklijuotą tekstą terminalas rodo suskleistą, o Lumo gauna jį visą. Iš terminalo lango antraštės matyti, kada vyksta darbas. Pagal numatytąsias nuostatas, jei atsakymo rengimas trunka ilgiau nei dešimt sekundžių, suskamba signalas.
 
 ## example.title
 
@@ -168,7 +168,9 @@ Pakartoti pakeitimą
 
 Su `@path` pridėkite PDF arba biuro dokumentus (DOCX, ODT, XLSX, ODS ar RTF). CLI iš jų ištraukia tekstą ir gali skaityti kelis failus iš karto. Vienu įrankio iškvietimu galima atlikti kelis pakeitimus tame pačiame faile. Dokumentai įrašomi Markdown ir Word formatais, o paprašius – ir PDF formatu. Skaidrės įrašomos PowerPoint formatu, o sugeneruoti paveikslai – į aplanką `./lumo-images/`.
 
-Lumo ieško internete per Proton. Vietinės `fetch_url` užklausos gali pasiekti localhost. Norint kreiptis į privačius adresus, reikia patvirtinimo.
+Rengdami tekstą, galite paprašyti Lumo perskaityti du juodraščius, palyginti jų teiginius ir įrašyti santrauką. Tyrimams reikalingos informacijos Lumo gali ieškoti internete per Proton. Vietinės `fetch_url` užklausos gali pasiekti localhost ir privačiojo tinklo adresus.
+
+Pagal numatytąsias nuostatas samprotavimas įjungtas visoms užklausoms. Jį išjungsite komanda `/thinking`. Kai darbą sudaro keli žingsniai, Lumo terminale rodo užduočių sąrašą (`todo_write`). Ilgai trunkančias komandas, pavyzdžiui, projekto kompiliavimą, galima vykdyti fone. Uždarius CLI, foninės užduotys sustoja.
 
 ## work.schedules
 
@@ -192,7 +194,7 @@ Norėdami seanso metu perjungti režimą, paspauskite Shift+Tab arba naudokite `
 | --- | --- |
 | `ask` (numatytasis) | Skaito failus. Prieš juos keisdama ar vykdydama apvalkalo komandas, CLI prašo leidimo. |
 | `auto-edit` | Atlieka įprastus pakeitimus. Prieš vykdydama apvalkalo komandas, CLI prašo leidimo. |
-| `yolo` | Naudoja įprastus įrankius neprašydama leidimo. |
+| `yolo` | Praleidžia įtaisytąsias patvirtinimo užklausas ir išvestyje pažymi rizikingus veiksmus. |
 | `plan` | Skaito ir ieško. |
 
 ## permissions.try
@@ -205,13 +207,13 @@ Pridėti į šį seansą turinio iš interneto.
 
 ## permissions.guards
 
-Net ir pasirinkus `yolo`, pažymėtus veiksmus reikia patvirtinti. Tarp jų – duomenų įkėlimas, `git push`, administratoriaus komandos, prieiga prie prisijungimo duomenų ar `.env` failų ir failų keitimas už projekto ribų. Jei CLI negali paprašyti leidimo, ji atsisako vykdyti šiuos veiksmus. Šios patikros neizoliuoja apvalkalo.
+Režimais `ask` ir `auto-edit` pažymėtus veiksmus reikia patvirtinti, net jei galioja `allow` taisyklė. Tarp jų – duomenų įkėlimas, užklausos privačiais adresais, `git push`, administratoriaus komandos, prieiga prie prisijungimo duomenų ar `.env` failų ir failų keitimas už projekto ribų. Jei nėra kam jų patvirtinti, CLI atsisako juos vykdyti. Šios patikros neizoliuoja apvalkalo.
 
-Kai į seansą patenka nepatikimo išorinio turinio, režimais `auto-edit` ir `yolo` CLI prašo leidimo prieš tolesnius pakeitimus ir komandas. Iš išorinių failų ir MCP rezultatų CLI pašalina nematomus valdymo ženklus.
+Kai į seansą patenka nepatikimo išorinio turinio, režimu `auto-edit` CLI prašo leidimo prieš tolesnius veiksmus. Iš išorinių failų ir MCP rezultatų CLI pašalina nematomus valdymo ženklus.
 
 ## permissions.rules
 
-Gavę įprastą patvirtinimo užklausą, paspauskite `s`, kad faile `.lumo/settings.local.json` išsaugotumėte leidžiančią taisyklę vėlesniems seansams. Claude Code leidimų taisyklėse `deny` turi pirmenybę prieš `ask`, o `ask` – prieš `allow`. Net esant leidžiančiai taisyklei, pažymėtą veiksmą reikia patvirtinti.
+Gavę įprastą patvirtinimo užklausą, paspauskite `s`, kad faile `.lumo/settings.local.json` išsaugotumėte leidžiančią taisyklę vėlesniems seansams. Claude Code leidimų taisyklėse `deny` turi pirmenybę prieš `ask`, o `ask` – prieš `allow`. Aiškiai nurodyta `ask` taisyklė arba įvykių apdorojimo procedūra gali reikalauti patvirtinimo net ir režimu `yolo`.
 
 ## permissions.trust
 
@@ -248,7 +250,9 @@ Savo paslaugas nurodykite faile `~/.config/lumo-cli/providers.json`. Vietiniams 
 
 ## data.history
 
-Pagal numatytąsias nuostatas CLI pokalbius įrašo nešifruotu JSON formatu aplanke `~/.config/lumo-cli/sessions/`. Su žiniatinklio programa jie nesinchronizuojami. Jei nenorite įrašyti pokalbio, pradėkite seansą su `--no-save`. Seansą pavadinkite naudodami `-n` arba `/rename`. Su `-c` tęskite paskutinį šio aplanko seansą arba naudokite `-r <session-id>`.
+Pagal numatytąsias nuostatas po kiekvieno žingsnio CLI įrašo seansą nešifruotu JSON formatu aplanke `~/.config/lumo-cli/sessions/`. Jei programa netikėtai nutraukė darbą, su `-r <session-id>` galite tęsti seansą nuo paskutinio įrašyto žingsnio. Nutrūkus ryšiui su Lumo, CLI maždaug dvi minutes bando pakartoti žingsnį. Paspaudę Esc nutrauksite laukimą.
+
+Seansai nesinchronizuojami su žiniatinklio programa. Jei nenorite įrašyti pokalbio, pradėkite seansą su `--no-save`. Seansą pavadinkite naudodami `-n` arba `/rename`. Su `-c` tęskite paskutinį šio aplanko seansą.
 
 ```sh
 lumo-cli sessions search "installation"
@@ -256,7 +260,9 @@ lumo-cli export
 lumo-cli export --json
 ```
 
-Numatytasis eksporto formatas yra Markdown. Lumo gali ieškoti ankstesniuose šio aplanko seansuose ir juos skaityti. Įrankis `remember` įrašo projekto pastabas į `./LUMO.md` pagal įprastus redagavimo leidimus.
+Numatytasis eksporto formatas yra Markdown. Lumo gali ieškoti ankstesniuose šio aplanko seansuose ir juos skaityti. Seanso pradžioje Lumo iš `~/.config/lumo-cli/projects/<project>/memory/` nuskaito ankstesnius projekto sprendimus ir nuostatas. Juos peržiūrėsite komanda `/memory`.
+
+Bendrąsias instrukcijas Lumo skaito iš `LUMO.md` (arba `CLAUDE.md`) ir `AGENTS.md` failų, pradėdamas nuo saugyklos šakninio aplanko ir baigdamas darbiniu aplanku. Pirmąjį `LUMO.md` failą sukursite komanda `/init`.
 
 ## integrations.title
 
@@ -264,7 +270,9 @@ Integracija su Claude Code, Proton Mail ir redaktoriais
 
 ## integrations.claude
 
-lumo-cli skaito Claude Code formatų įvykių apdorojimo procedūras, MCP serverių aprašus, pagalbinių agentų, pasvirojo brūkšnio komandų, leidimų ir papildinių nustatymus. Ji taip pat įkelia Agent Skills. Claude Code įjungtiems papildiniams įkelti naudokite `--claude-plugins`.
+lumo-cli skaito Claude Code formatų įvykių apdorojimo procedūras, MCP serverių aprašus, pagalbinių agentų, pasvirojo brūkšnio komandų, leidimų ir papildinių nustatymus. Ji taip pat įkelia Agent Skills. Claude Code įdiegti papildiniai programoje lumo-cli lieka išjungti. Juos galite įjungti parinktimi `--claude-plugins` arba nuostata `claudePlugins`.
+
+Norėdami įdiegti papildinį tiesiogiai, įvykdykite `lumo-cli plugin add owner/repo`. Jei diegiate iš papildinių katalogo, pirmiausia įvykdykite `lumo-cli plugin marketplace add owner/repo`, tada `lumo-cli plugin add name@marketplace`. Pagal numatytąsias nuostatas iš Git įdiegti papildiniai atnaujinami kartą per dieną, kai pradedamas interaktyvus seansas. Papildinio nuostatas, skirtas lumo-cli, galima įrašyti į neprivalomą manifesto failą `.lumo-plugin/plugin.json`.
 
 Kartu pateikiamuose 15 Proton papildinių yra 68 gebėjimai iš Lumo programų. Iš pradžių visi papildiniai išjungti. Jų sąrašą parodys `lumo-cli proton-plugins`. Papildinį galima įjungti komanda `lumo-cli proton-plugins enable engineering`.
 
@@ -272,7 +280,7 @@ Serveriams patikrinti naudokite `lumo-cli mcp list`, o norėdami prisijungti nar
 
 ## integrations.mail
 
-Įvykdykite `lumo-cli mcp add proton-mail`. Kai bus paprašyta, įveskite Proton Mail Bridge pateiktą naudotojo vardą ir slaptažodį. Bridge iššifruoja paštą šiame kompiuteryje. Lumo gali pateikti laiškų sąrašą, juose ieškoti ir juos skaityti. CLI laiškus laiko išoriniu turiniu. Laiško siuntimą visada reikia patvirtinti, net ir režimu `yolo`.
+Įvykdykite `lumo-cli mcp add proton-mail`. Kai bus paprašyta, įveskite Proton Mail Bridge pateiktą naudotojo vardą ir slaptažodį. Bridge iššifruoja paštą šiame kompiuteryje. Lumo gali pateikti laiškų sąrašą, juose ieškoti ir juos skaityti. CLI laiškus laiko išoriniu turiniu. Režimais `ask` ir `auto-edit` prieš siųsdama laišką CLI kaskart prašo patvirtinimo. Režimu `yolo` šią užklausą ji praleidžia.
 
 ## integrations.zed
 
@@ -302,7 +310,7 @@ Modeliai, kvota ir API kreditai
 
 ## quota.models
 
-Numatytasis modelis yra `lumo-max`. Naudojant planą, būsenos eilutėje atskirai rodomi Max ir Lite žinučių likučiai. Modeliai `lumo-lite`, `apertus-15`, `lumo-preview` ir `auto` naudoja Lite kvotą. Preview prieinamumas gali keistis. Naujiems paveikslams nagrinėti naudojamas Lite. Paveikslams generuoti skirta atskira kvota.
+Numatytasis modelis yra `lumo-max`. Naudojant planą, būsenos eilutėje atskirai rodomi Max ir Lite žinučių likučiai. Modeliai `lumo-lite`, `apertus-15`, `lumo-preview` ir `auto` naudoja Lite kvotą. Preview prieinamumas gali keistis. Lite aprašo naujus paveikslus modeliui Max. Kiekvienam žingsniui su naujais paveikslais sunaudojama viena Lite žinutė. Paveikslams generuoti skirta atskira kvota.
 
 ## quota.apikey
 
@@ -312,7 +320,9 @@ Prisijungus su planu, `lumo-cli keys` parodo raktus ir jų galiojimo pabaigos da
 
 Kiekvienas vykdymo ciklas sunaudoja vieną plano žinutę. Tai galioja ir kiekvienam pagalbinio agento žingsniui. Automatinei antraštei sukurti reikia vienos Lite žinutės. Naudokite `--no-title`, jei antraštės nereikia. Įvedę `/limits` patikrinsite, kiek plane liko žinučių.
 
-Būsenos eilutė rodo, kokia konteksto dalis užimta. Pasiekusi numatytąją 85 % ribą, CLI pašalina senus įrankių rezultatus nenaudodama žinučių. Prireikus ji apibendrina ankstesnį pokalbį už vieną plano žinutę. Seanso metu su `read_output` galima gauti praleistas ilgų rezultatų dalis.
+Lumo naudoja įrankius tol, kol galės atsakyti. Pagal numatytąsias nuostatas žingsnių skaičius neribojamas. Lumo sustoja, kai penktas toks pat įrankio iškvietimas duoda tą patį rezultatą. Darbas taip pat sustoja, kai likusių plano žinučių skaičius pasiekia nustatytą atsargą (pagal numatytąsias nuostatas – 50) arba nukrinta žemiau jos. Interaktyviame seanse Lumo klausia, ar tęsti. Žinučių atsargą nustatykite su `--quota-reserve <n>`, o žingsnių ribą – su `--max-turns <n>`.
+
+Lumo pratęsia atsakymus, nutrūkusius dėl ilgio ribos. Būsenos eilutė rodo, kokia konteksto dalis užimta, įskaitant paveikslus. Pasiekusi numatytąją 85 % ribą, CLI pašalina senus paveikslus ir įrankių rezultatus nenaudodama žinučių. Prireikus ji apibendrina ankstesnį pokalbį už vieną plano žinutę ir išsaugo užklausą bei paskutinius žingsnius. Jei žingsnis vis tiek netelpa į konteksto langą, CLI atlaisvina vietos ir jį pakartoja. Seanso metu su `read_output` galima gauti praleistas ilgų rezultatų dalis.
 
 ## quota.try
 

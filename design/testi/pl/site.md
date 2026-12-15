@@ -118,9 +118,9 @@ lumo-cli status
 lumo-cli
 ```
 
-Podczas odpowiedzi klawisz Enter wysyła poprawkę, gdy bieżące narzędzie zakończy pracę. Jeśli odpowiedź już się zakończyła, poprawka staje się kolejnym poleceniem dla Lumo. Alt+Enter dodaje tekst do kolejki na następną odpowiedź. Esc zatrzymuje bieżącą odpowiedź.
+Podczas pracy Lumo można wpisać wiadomość. Po naciśnięciu Enter Lumo uwzględni ją w następnym kroku, gdy używane narzędzie zakończy pracę. Jeśli odpowiedź skończy się wcześniej, wiadomość stanie się kolejnym poleceniem dla Lumo. Alt+Enter dodaje ją do kolejki na następną odpowiedź. Esc zatrzymuje bieżącą odpowiedź.
 
-Ctrl+V dołącza obraz ze schowka (w systemie Linux wymaga `wl-paste` lub `xclip`). Długi wklejony tekst wyświetla się w postaci zwiniętej, ale do Lumo trafia w całości. Tytuł terminala wskazuje aktywność. Domyślnie po odpowiedzi trwającej ponad dziesięć sekund rozlega się sygnał dźwiękowy.
+Terminal wyświetla tabele i bloki kodu w formacie Markdown. Ctrl+V dołącza obraz ze schowka (w systemie Linux wymaga `wl-paste` lub `xclip`). Długi wklejony tekst wyświetla się w postaci zwiniętej, ale do Lumo trafia w całości. Tytuł terminala wskazuje aktywność. Domyślnie po odpowiedzi trwającej ponad dziesięć sekund rozlega się sygnał dźwiękowy.
 
 ## example.title
 
@@ -168,7 +168,9 @@ Powtórz edycję
 
 Pliki PDF lub dokumenty biurowe (DOCX, ODT, XLSX, ODS lub RTF) można dołączyć za pomocą `@path`. Program wyodrębnia z nich tekst i może czytać kilka plików jednocześnie. W jednym wywołaniu może wprowadzić kilka zmian w tym samym pliku. Zapisuje dokumenty w formatach Markdown i Word, a na życzenie także w PDF. Slajdy zapisuje w formacie PowerPoint, a wygenerowane obrazy w katalogu `./lumo-images/`.
 
-Lumo przeszukuje internet za pośrednictwem firmy Proton. Lokalne żądania `fetch_url` mogą łączyć się z localhost. W przypadku adresów prywatnych wymagają zgody.
+Przy pracy nad tekstem można poprosić Lumo o przeczytanie dwóch wersji roboczych, porównanie zawartych w nich twierdzeń i zapisanie podsumowania. Przy zbieraniu materiałów Lumo może przeszukiwać internet za pośrednictwem firmy Proton. Lokalne żądania `fetch_url` mogą docierać do localhost i prywatnych adresów sieciowych.
+
+Tryb rozumowania jest domyślnie włączony dla każdego żądania. Można go wyłączyć poleceniem `/thinking`. Przy pracy w kilku krokach Lumo wyświetla w terminalu listę zadań (`todo_write`). Długotrwałe polecenia, na przykład budowanie projektu, mogą działać w tle. Zakończenie programu zatrzymuje zadania w tle.
 
 ## work.schedules
 
@@ -192,7 +194,7 @@ Podczas sesji można zmienić tryb za pomocą Shift+Tab lub `/mode`.
 | --- | --- |
 | `ask` (domyślny) | Czyta pliki. Pyta o zgodę przed edycją i wykonaniem polecenia powłoki. |
 | `auto-edit` | Wprowadza zwykłe zmiany. Pyta o zgodę przed wykonaniem polecenia powłoki. |
-| `yolo` | Uruchamia zwykłe narzędzia bez pytania. |
+| `yolo` | Pomija wbudowane pytania o zgodę i oznacza ryzykowne działania w wynikach. |
 | `plan` | Czyta i wyszukuje. |
 
 ## permissions.try
@@ -205,13 +207,13 @@ Dodaj treść z internetu do tej sesji.
 
 ## permissions.guards
 
-Nawet w trybie `yolo` operacje oznaczone przez program wymagają zgody. Należą do nich m.in. wysyłanie plików, `git push`, polecenia administratora, dostęp do danych uwierzytelniających lub plików `.env` oraz edycja poza projektem. Gdy program nie może zapytać o zgodę, odmawia wykonania takich operacji. Te mechanizmy nie izolują powłoki.
+W trybach `ask` i `auto-edit` oznaczone operacje wymagają zgody nawet przy regule `allow`. Należą do nich m.in. wysyłanie plików, żądania do adresów prywatnych, `git push`, polecenia administratora, dostęp do danych uwierzytelniających lub plików `.env` oraz edycja poza projektem. Gdy nie ma kto zatwierdzić operacji, program odmawia jej wykonania. Te mechanizmy nie izolują powłoki.
 
-Gdy do sesji trafi niezaufana treść z zewnątrz, w trybach `auto-edit` i `yolo` program pyta o zgodę przed dalszą edycją i wykonywaniem poleceń. Z plików zewnętrznych i wyników MCP usuwa niewidoczne znaki sterujące.
+Gdy do sesji trafi niezaufana treść z zewnątrz, w trybie `auto-edit` program pyta o zgodę przed kolejnymi działaniami. Z plików zewnętrznych i wyników MCP usuwa niewidoczne znaki sterujące.
 
 ## permissions.rules
 
-Przy zwykłym pytaniu o zgodę klawisz `s` zapisuje w `.lumo/settings.local.json` regułę zezwalającą na daną czynność w kolejnych sesjach. W regułach uprawnień Claude Code `deny` ma pierwszeństwo przed `ask`, a `ask` przed `allow`. Reguła zezwalająca nie znosi wymogu zatwierdzenia oznaczonej operacji.
+Przy zwykłym pytaniu o zgodę klawisz `s` zapisuje w `.lumo/settings.local.json` regułę zezwalającą na daną czynność w kolejnych sesjach. W regułach uprawnień Claude Code `deny` ma pierwszeństwo przed `ask`, a `ask` przed `allow`. Jawna reguła `ask` lub hook mogą wymagać zgody nawet w trybie `yolo`.
 
 ## permissions.trust
 
@@ -248,7 +250,9 @@ Własne usługi definiuje się w `~/.config/lumo-cli/providers.json`. Lokalne na
 
 ## data.history
 
-Domyślnie program zapisuje rozmowy jako niezaszyfrowane pliki JSON w `~/.config/lumo-cli/sessions/`. Nie synchronizuje ich z aplikacją internetową. Opcja `--no-save` przy uruchomieniu wyłącza zapis rozmowy. Do nadania sesji nazwy służy `-n` lub `/rename`. Opcja `-c` wznawia ostatnią sesję w tym katalogu, a `-r <session-id>` sesję o podanym identyfikatorze.
+Domyślnie po każdym kroku program zapisuje sesję w postaci niezaszyfrowanego pliku JSON w `~/.config/lumo-cli/sessions/`. Po awarii opcja `-r <session-id>` wznawia sesję od ostatniego zapisanego kroku. Jeśli połączenie z Lumo zostanie przerwane, program przez około dwie minuty ponawia próbę wykonania kroku. Klawisz Esc przerywa oczekiwanie.
+
+Program nie synchronizuje sesji z aplikacją internetową. Opcja `--no-save` przy uruchomieniu wyłącza zapis rozmowy. Do nadania sesji nazwy służy `-n` lub `/rename`. Opcja `-c` wznawia ostatnią sesję w tym katalogu.
 
 ```sh
 lumo-cli sessions search "installation"
@@ -256,7 +260,9 @@ lumo-cli export
 lumo-cli export --json
 ```
 
-Domyślnym formatem eksportu jest Markdown. Lumo może przeszukiwać i odczytywać wcześniejsze sesje z tego katalogu. Narzędzie `remember` zapisuje notatki projektu w `./LUMO.md` zgodnie ze zwykłymi uprawnieniami do edycji.
+Domyślnym formatem eksportu jest Markdown. Lumo może przeszukiwać i odczytywać wcześniejsze sesje z tego katalogu. Na początku sesji wczytuje z `~/.config/lumo-cli/projects/<project>/memory/` zapisane decyzje i preferencje dotyczące projektu. Można je wyświetlić poleceniem `/memory`.
+
+Lumo wczytuje wspólne instrukcje z plików `LUMO.md` (lub `CLAUDE.md`) oraz `AGENTS.md` w kolejnych katalogach od głównego katalogu repozytorium po katalog roboczy. Polecenie `/init` tworzy pierwszy plik `LUMO.md`.
 
 ## integrations.title
 
@@ -264,7 +270,9 @@ Integracja z Claude Code, Proton Mail i edytorami
 
 ## integrations.claude
 
-lumo-cli odczytuje formaty Claude Code używane przez hooki, serwery MCP, podagentów, polecenia zaczynające się od ukośnika, uprawnienia i wtyczki. Wczytuje również Agent Skills. Opcja `--claude-plugins` pozwala używać wtyczek włączonych w Claude Code.
+lumo-cli odczytuje formaty Claude Code używane przez hooki, serwery MCP, podagentów, polecenia zaczynające się od ukośnika, uprawnienia i wtyczki. Wczytuje również Agent Skills. Wtyczki zainstalowane w Claude Code pozostają wyłączone w lumo-cli, dopóki nie włączy się ich opcją `--claude-plugins` lub ustawieniem `claudePlugins`.
+
+Wtyczkę można zainstalować bezpośrednio poleceniem `lumo-cli plugin add owner/repo`. Aby skorzystać z katalogu wtyczek, należy go dodać poleceniem `lumo-cli plugin marketplace add owner/repo`, a następnie zainstalować wtyczkę poleceniem `lumo-cli plugin add name@marketplace`. Domyślnie wtyczki zainstalowane z repozytoriów Git aktualizują się raz dziennie przy rozpoczęciu sesji interaktywnej. Opcjonalny plik manifestu `.lumo-plugin/plugin.json` zawiera ustawienia dla lumo-cli.
 
 W 15 dołączonych wtyczkach Proton znajduje się 68 umiejętności z aplikacji Lumo. Początkowo wszystkie wtyczki są wyłączone. Polecenie `lumo-cli proton-plugins` wyświetla ich listę, a `lumo-cli proton-plugins enable engineering` włącza jedną z nich.
 
@@ -272,7 +280,7 @@ Polecenie `lumo-cli mcp list` wyświetla serwery, a `lumo-cli mcp login <name>` 
 
 ## integrations.mail
 
-Po uruchomieniu `lumo-cli mcp add proton-mail` program poprosi o nazwę użytkownika i hasło z Proton Mail Bridge. Bridge odszyfrowuje pocztę na tym komputerze. Lumo może wyświetlać listę wiadomości, przeszukiwać je i czytać. Program traktuje pocztę jako treść zewnętrzną. Wysłanie wiadomości zawsze wymaga zgody, nawet w trybie `yolo`.
+Po uruchomieniu `lumo-cli mcp add proton-mail` program poprosi o nazwę użytkownika i hasło z Proton Mail Bridge. Bridge odszyfrowuje pocztę na tym komputerze. Lumo może wyświetlać listę wiadomości, przeszukiwać je i czytać. Program traktuje pocztę jako treść zewnętrzną. W trybach `ask` i `auto-edit` program pyta o zgodę przed każdym wysłaniem wiadomości. W trybie `yolo` pomija to pytanie.
 
 ## integrations.zed
 
@@ -302,7 +310,7 @@ Modele, limity i kredyty API
 
 ## quota.models
 
-Domyślny model to `lumo-max`. Przy korzystaniu z planu wiersz stanu podaje osobno liczbę wiadomości pozostałych dla Max i Lite. Modele `lumo-lite`, `apertus-15`, `lumo-preview` i opcja `auto` korzystają z limitu Lite. Dostępność Preview może się zmieniać. Do analizy nowych obrazów służy Lite. Generowanie obrazów ma osobny limit.
+Domyślny model to `lumo-max`. Przy korzystaniu z planu wiersz stanu podaje osobno liczbę wiadomości pozostałych dla Max i Lite. Modele `lumo-lite`, `apertus-15`, `lumo-preview` i opcja `auto` korzystają z limitu Lite. Dostępność Preview może się zmieniać. Lite opisuje nowe obrazy dla modelu Max. Każdy krok z nowymi obrazami kosztuje jedną wiadomość Lite. Generowanie obrazów ma osobny limit.
 
 ## quota.apikey
 
@@ -312,7 +320,9 @@ Po zalogowaniu w ramach planu polecenie `lumo-cli keys` wyświetla klucze i daty
 
 W ramach planu każda runda zużywa jedną wiadomość. Dotyczy to również każdego kroku podagenta. Automatyczne nadanie tytułu kosztuje jedną wiadomość Lite. Opcja `--no-title` wyłącza nadawanie tytułów. Polecenie `/limits` pokazuje, ile wiadomości pozostało w planie.
 
-Wiersz stanu pokazuje wykorzystanie kontekstu. Domyślnie przy 85% program usuwa stare wyniki narzędzi bez zużywania wiadomości. W razie potrzeby streszcza wcześniejszą część rozmowy kosztem jednej wiadomości z planu. Podczas sesji narzędzie `read_output` pozwala odczytać pominięte fragmenty długich wyników.
+Lumo korzysta z narzędzi, aż będzie w stanie odpowiedzieć. Domyślnie liczba kroków jest nieograniczona. Lumo zatrzymuje się przy piątym identycznym wywołaniu z tym samym wynikiem. Zatrzymuje się również, gdy liczba pozostałych wiadomości w planie spadnie do poziomu rezerwy (domyślnie 50) lub poniżej. W sesji interaktywnej pyta wtedy, czy kontynuować. Opcja `--quota-reserve <n>` ustawia rezerwę, a `--max-turns <n>` ogranicza liczbę kroków.
+
+Lumo kontynuuje odpowiedzi przerwane z powodu limitu długości. Wiersz stanu pokazuje wykorzystanie kontekstu z uwzględnieniem obrazów. Domyślnie przy 85% program usuwa stare obrazy i wyniki narzędzi bez zużywania wiadomości. W razie potrzeby streszcza wcześniejszą część rozmowy kosztem jednej wiadomości z planu, zachowując polecenie użytkownika i ostatnie kroki. Jeśli krok nadal przekracza rozmiar okna kontekstu, program zwalnia miejsce i ponawia próbę. Podczas sesji narzędzie `read_output` pozwala odczytać pominięte fragmenty długich wyników.
 
 ## quota.try
 

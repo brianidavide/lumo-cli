@@ -1,8 +1,8 @@
 # lumo-cli
 
-> lumo-cli yra neoficialus terminalo agentas programuotojams, naudojantiems Proton Lumo. Jis skaito ir redaguoja vietinius failus, ieško kode ir vykdo apvalkalo komandas. Naudokite Lumo planą arba Lumo API raktą. Projektas yra nepriklausomas ir nesusijęs su Proton.
+> lumo-cli yra neoficialus terminalo agentas darbui su Proton Lumo. Rašant tekstus, atliekant tyrimus ar kuriant programas, jis gali skaityti ir redaguoti vietinius failus, ieškoti kode bei internete ir vykdyti apvalkalo komandas. Naudokite Lumo planą arba Lumo API raktą. Projektas yra nepriklausomas ir nesusijęs su Proton.
 
-CLI veikia „Linux“, „macOS“ ir „Windows“ sistemose. Ji užšifruoja kiekvienos Lumo užklausos žinučių turinį. Kliento įrankių aprašai nepatenka į šifruojamą žinutės turinį. Jei pasirinksite kitą teikėją, jis gaus duomenis JSON formatu be Lumo šifravimo. Pagal numatytąsias nuostatas CLI pokalbius įrašo vietoje nešifruotu JSON formatu.
+CLI veikia „Linux“, „macOS“ ir „Windows“ sistemose. Ji užšifruoja kiekvienos Lumo užklausos žinučių turinį. Kliento įrankių aprašai nepatenka į šifruojamą žinutės turinį. Jei pasirinksite kitą teikėją, jis gaus duomenis JSON formatu be Lumo šifravimo. Pagal numatytąsias nuostatas po kiekvieno užbaigto žingsnio CLI įrašo pokalbį vietoje nešifruotu JSON formatu.
 
 ## Diegimas ir naudojimas
 
@@ -12,6 +12,7 @@ CLI veikia „Linux“, „macOS“ ir „Windows“ sistemose. Ji užšifruoja 
 ## Techninė dokumentacija
 
 - [Protokolo aprašas](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md): Prisijungimas, pokalbių šifravimas, kvota ir paveikslų apdorojimas. Italų kalba.
+- [Papildinių vadovas](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/plugin.md): Kaip įdiegti papildinius iš aplanko, Git saugyklos ar papildinių katalogo ir sukonfigūruoti papildinį darbui su lumo-cli.
 - [Modelių palyginimas](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md): Užduočių įverčiai, žinučių skaičius, vykdymo trukmė ir imčių dydžiai. Italų kalba.
 - [Projekto planas](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md): Projekto etapai, jų datos ir žinomi apribojimai.
 

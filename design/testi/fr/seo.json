@@ -11,7 +11,7 @@
     "@type": "SoftwareApplication",
     "name": "lumo-cli",
     "softwareVersion": "0.12.0",
-    "description": "Agent de terminal non officiel pour Proton Lumo. Il lit et modifie les fichiers, cherche dans le code et lance des commandes. Avec forfait Lumo ou clé API.",
+    "description": "Agent CLI non officiel pour Proton Lumo. Lit et édite les fichiers, cherche dans le code et sur le Web. Shell pour écrire, étudier, coder. Forfait/clé API.",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": [
       "Linux",

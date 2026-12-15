@@ -1,8 +1,8 @@
 # lumo-cli
 
-> lumo-cli huwa aġent tat-terminal mhux uffiċjali għall-iżviluppaturi li jużaw Proton Lumo. Jaqra u jeditja fajls lokali, ifittex fil-kodiċi u jħaddem kmandi tax-shell. Uża pjan Lumo jew ċavetta tal-API ta’ Lumo. Il-proġett huwa indipendenti u mhuwiex affiljat ma’ Proton.
+> lumo-cli huwa aġent tat-terminal mhux uffiċjali għal Proton Lumo. Jaqra u jeditja fajls lokali, ifittex fil-kodiċi u fuq il-web u jħaddem kmandi tax-shell għal xogħol ta’ kitba, riċerka u żvilupp. Uża pjan Lumo jew ċavetta tal-API ta’ Lumo. Il-proġett huwa indipendenti u mhuwiex affiljat ma’ Proton.
 
-Is-CLI taħdem fuq Linux, macOS u Windows. Tiċċifra l-kontenut tal-messaġġi f’kull talba lil Lumo. Id-definizzjonijiet tal-għodod tal-klijent jintbagħtu barra l-kontenut iċċifrat tal-messaġġ. Jekk tagħżel fornitur ieħor, dan jirċievi d-data bħala JSON mingħajr iċ-ċifrar ta’ Lumo. B’mod prestabbilit, is-CLI taħżen il-konversazzjonijiet lokalment bħala JSON mhux iċċifrat.
+Is-CLI taħdem fuq Linux, macOS u Windows. Tiċċifra l-kontenut tal-messaġġi f’kull talba lil Lumo. Id-definizzjonijiet tal-għodod tal-klijent jintbagħtu barra l-kontenut iċċifrat tal-messaġġ. Jekk tagħżel fornitur ieħor, dan jirċievi d-data bħala JSON mingħajr iċ-ċifrar ta’ Lumo. B’mod prestabbilit, wara kull pass li jitlesta, is-CLI taħżen il-konversazzjonijiet lokalment bħala JSON mhux iċċifrat.
 
 ## Installazzjoni u użu
 
@@ -12,6 +12,7 @@ Is-CLI taħdem fuq Linux, macOS u Windows. Tiċċifra l-kontenut tal-messaġġi 
 ## Dokumentazzjoni teknika
 
 - [Noti dwar il-protokoll](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/protocollo-lumo.md): Id-dħul fil-kont, iċ-ċifrar taċ-chat, il-kwota u l-ipproċessar tal-immaġnijiet. Bit-Taljan.
+- [Gwida għall-plugins](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/plugin.md): Kif tinstalla plugins minn fowlder, repożitorju Git jew katalgu tal-plugins, u kif tikkonfigura plugin għal lumo-cli.
 - [Tqabbil tal-mudelli](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/benchmark-modelli.md): Punteġġi tal-kompiti, għadd ta’ messaġġi, ħinijiet u daqsijiet tal-kampjuni. Bit-Taljan.
 - [Pjan tal-proġett](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/ROADMAP.md): Stadji bid-dati tagħhom u limiti magħrufa.
 

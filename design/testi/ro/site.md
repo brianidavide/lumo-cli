@@ -118,9 +118,9 @@ lumo-cli status
 lumo-cli
 ```
 
-În timp ce Lumo răspunde, poți apăsa Enter pentru a trimite o corectură imediat ce instrumentul curent își termină execuția. Dacă răspunsul s-a încheiat, corectura devine următoarea cerere. Alt+Enter pune textul în așteptare pentru următorul răspuns. Esc oprește răspunsul în curs.
+Poți scrie în timp ce Lumo lucrează. Apasă Enter pentru ca Lumo să țină cont de mesaj la pasul următor. Dacă un instrument rulează deja, Lumo așteaptă să se încheie execuția. Dacă răspunsul se încheie mai întâi, mesajul devine următoarea cerere. Alt+Enter pune mesajul în așteptare pentru următorul răspuns. Esc oprește răspunsul în curs.
 
-Ctrl+V atașează o imagine din clipboard (pe Linux ai nevoie de `wl-paste` sau `xclip`). Când lipești un text lung, terminalul îl afișează restrâns, iar Lumo îl primește integral. Titlul terminalului indică activitatea. Implicit, terminalul emite un semnal sonor dacă răspunsul durează mai mult de zece secunde.
+Terminalul afișează tabele Markdown și blocuri de cod. Ctrl+V atașează o imagine din clipboard (pe Linux ai nevoie de `wl-paste` sau `xclip`). Când lipești un text lung, terminalul îl afișează restrâns, iar Lumo îl primește integral. Titlul terminalului indică activitatea. Implicit, terminalul emite un semnal sonor dacă răspunsul durează mai mult de zece secunde.
 
 ## example.title
 
@@ -168,7 +168,9 @@ Reia modificarea
 
 Atașează fișiere PDF sau Office (DOCX, ODT, XLSX, ODS sau RTF) cu `@path`. CLI-ul extrage textul și poate citi mai multe fișiere împreună. Poate modifica un fișier în mai multe locuri cu un singur apel. Salvează documentele în formatele Markdown și Word, iar la cerere și în PDF. Salvează prezentările în format PowerPoint și imaginile generate în `./lumo-images/`.
 
-Lumo caută pe web prin Proton. Cererile locale `fetch_url` pot accesa localhost și necesită aprobare pentru adresele private.
+Când redactezi un text, îi poți cere lui Lumo să citească două versiuni de lucru, să compare afirmațiile din ele și să salveze un rezumat. Pentru cercetare, Lumo poate căuta pe web prin Proton. Cererile locale `fetch_url` pot accesa localhost și adrese din rețele private.
+
+Raționamentul este activat implicit pentru toate cererile. Îl poți dezactiva cu `/thinking`. Când are de parcurs mai mulți pași, Lumo afișează lista de sarcini (`todo_write`) în terminal. Comenzile de lungă durată, cum sunt cele de compilare, pot rula în fundal. Sarcinile din fundal se opresc la închiderea CLI-ului.
 
 ## work.schedules
 
@@ -192,7 +194,7 @@ Apasă Shift+Tab sau folosește `/mode` pentru a schimba modul în timpul sesiun
 | --- | --- |
 | `ask` (implicit) | Citește fișiere. Cere aprobare înainte de modificări și comenzi shell. |
 | `auto-edit` | Face modificările obișnuite. Cere aprobare înainte de comenzile shell. |
-| `yolo` | Rulează instrumentele obișnuite fără să ceară aprobare. |
+| `yolo` | Omite cererile de aprobare integrate și semnalează acțiunile riscante în rezultat. |
 | `plan` | Citește și caută. |
 
 ## permissions.try
@@ -205,13 +207,13 @@ Adaugă conținut web în această sesiune.
 
 ## permissions.guards
 
-Chiar și în modul `yolo`, acțiunile semnalate necesită aprobare. Printre ele se numără încărcările de date, `git push`, comenzile cu drepturi de administrator, accesarea datelor de autentificare sau a fișierelor `.env` și modificările din afara proiectului. Când nu poate cere aprobare, CLI-ul refuză aceste acțiuni. Verificările nu izolează shell-ul.
+În modurile `ask` și `auto-edit`, acțiunile semnalate necesită aprobare chiar dacă există o regulă `allow`. Printre ele se numără încărcările de date, cererile către adrese private, `git push` și comenzile cu drepturi de administrator. Aprobarea se cere și pentru accesul la datele de autentificare sau la fișierele `.env` și pentru modificările din afara proiectului. Dacă nu are cine să le aprobe, CLI-ul refuză aceste acțiuni. Verificările nu izolează shell-ul.
 
-După ce în sesiune intră conținut extern care nu este de încredere, modurile `auto-edit` și `yolo` cer aprobare înainte de alte modificări sau comenzi. CLI-ul elimină caracterele de control invizibile din fișierele externe și din rezultatele MCP.
+După ce în sesiune intră conținut extern care nu este de încredere, modul `auto-edit` cere aprobare înainte de alte acțiuni. CLI-ul elimină caracterele de control invizibile din fișierele externe și din rezultatele MCP.
 
 ## permissions.rules
 
-Când ți se cere o aprobare obișnuită, tasta `s` salvează în `.lumo/settings.local.json` o regulă care permite acțiunea și în sesiunile viitoare. În regulile de permisiuni Claude Code, `deny` are prioritate față de `ask`, iar `ask` față de `allow`. O regulă care permite o acțiune nu poate elimina cerința de aprobare dacă acțiunea a fost semnalată.
+Când ți se cere o aprobare obișnuită, tasta `s` salvează în `.lumo/settings.local.json` o regulă care permite acțiunea și în sesiunile viitoare. În regulile de permisiuni Claude Code, `deny` are prioritate față de `ask`, iar `ask` față de `allow`. O regulă explicită `ask` sau un hook poate impune aprobarea chiar și în `yolo`.
 
 ## permissions.trust
 
@@ -248,7 +250,9 @@ Configurează serviciile personalizate în `~/.config/lumo-cli/providers.json`. 
 
 ## data.history
 
-Implicit, CLI-ul salvează conversațiile în format JSON necriptat în `~/.config/lumo-cli/sessions/`. Nu le sincronizează cu aplicația web. Pornește cu `--no-save` dacă nu vrei să salvezi conversația. Dă un nume sesiunii cu `-n` sau `/rename`. Reia ultima sesiune a proiectului din acest director cu `-c` sau folosește `-r <session-id>`.
+Implicit, după fiecare pas, CLI-ul salvează sesiunea în format JSON necriptat în `~/.config/lumo-cli/sessions/`. Dacă programul se închide neașteptat, poți relua sesiunea de la ultimul pas salvat cu `-r <session-id>`. Dacă se întrerupe conexiunea la Lumo, CLI-ul reîncearcă pasul timp de aproximativ două minute. Apasă Esc pentru a opri așteptarea.
+
+Sesiunile nu se sincronizează cu aplicația web. Pornește cu `--no-save` dacă nu vrei să salvezi conversația. Dă un nume sesiunii cu `-n` sau `/rename`. Reia cea mai recentă sesiune din acest director cu `-c`.
 
 ```sh
 lumo-cli sessions search "installation"
@@ -256,7 +260,9 @@ lumo-cli export
 lumo-cli export --json
 ```
 
-Formatul implicit de export este Markdown. Lumo poate căuta în sesiunile anterioare asociate acestui director și le poate citi. Instrumentul `remember` scrie notele proiectului în `./LUMO.md`, cu permisiunile obișnuite de editare.
+Formatul implicit de export este Markdown. Lumo poate căuta în sesiunile anterioare asociate acestui director și le poate citi. La începutul sesiunii, încarcă deciziile și preferințele proiectului din `~/.config/lumo-cli/projects/<project>/memory/`. Folosește `/memory` pentru a le vedea.
+
+Lumo citește instrucțiunile comune din fișierele `LUMO.md` (sau `CLAUDE.md`) și `AGENTS.md`, de la rădăcina depozitului până la directorul de lucru. Rulează `/init` pentru a crea primul fișier `LUMO.md`.
 
 ## integrations.title
 
@@ -264,7 +270,9 @@ Integrare cu Claude Code, Proton Mail și editoare
 
 ## integrations.claude
 
-lumo-cli citește formatele Claude Code pentru hook-uri, servere MCP, subagenți, comenzi cu bară oblică, permisiuni și pluginuri. Încarcă și Agent Skills. Folosește `--claude-plugins` pentru pluginurile activate în Claude Code.
+lumo-cli citește formatele Claude Code pentru hook-uri, servere MCP, subagenți, comenzi cu bară oblică, permisiuni și pluginuri. Încarcă și Agent Skills. Pluginurile instalate în Claude Code rămân dezactivate în lumo-cli până când le activezi cu `--claude-plugins` sau prin setarea `claudePlugins`.
+
+Pentru instalarea directă a unui plugin, folosește `lumo-cli plugin add owner/repo`. Pentru instalarea dintr-un catalog de pluginuri, rulează `lumo-cli plugin marketplace add owner/repo`, apoi `lumo-cli plugin add name@marketplace`. Implicit, pluginurile instalate din Git se actualizează o dată pe zi, la pornirea unei sesiuni interactive. Fișierul manifest opțional `.lumo-plugin/plugin.json` conține setările pentru lumo-cli.
 
 Cele 15 pluginuri Proton incluse conțin 68 de abilități din aplicațiile Lumo. Inițial, toate pluginurile sunt dezactivate. Vezi lista cu `lumo-cli proton-plugins` sau activează unul cu `lumo-cli proton-plugins enable engineering`.
 
@@ -272,7 +280,7 @@ Folosește `lumo-cli mcp list` pentru a verifica serverele și `lumo-cli mcp log
 
 ## integrations.mail
 
-Rulează `lumo-cli mcp add proton-mail`. Când ți se cere, introdu numele de utilizator și parola din Proton Mail Bridge. Bridge decriptează e-mailurile pe acest calculator. Lumo poate afișa lista mesajelor, poate căuta în ele și le poate citi. CLI-ul tratează e-mailurile drept conținut extern. Trimiterea necesită întotdeauna aprobare, chiar și în `yolo`.
+Rulează `lumo-cli mcp add proton-mail`. Când ți se cere, introdu numele de utilizator și parola din Proton Mail Bridge. Bridge decriptează e-mailurile pe acest calculator. Lumo poate afișa lista mesajelor, poate căuta în ele și le poate citi. CLI-ul tratează e-mailurile drept conținut extern. În `ask` și `auto-edit`, CLI-ul cere aprobare la fiecare trimitere. În `yolo`, omite această cerere.
 
 ## integrations.zed
 
@@ -302,7 +310,7 @@ Modele, cote și credite API
 
 ## quota.models
 
-Modelul implicit este `lumo-max`. Dacă folosești un plan, linia de stare afișează separat soldurile Max și Lite. Modelele `lumo-lite`, `apertus-15`, `lumo-preview` și opțiunea `auto` consumă din cota Lite. Disponibilitatea modelului Preview poate varia. Lumo folosește modelul Lite la pașii în care analizează imagini noi. Generarea de imagini are o cotă separată.
+Modelul implicit este `lumo-max`. Dacă folosești un plan, linia de stare afișează separat soldurile Max și Lite. Modelele `lumo-lite`, `apertus-15`, `lumo-preview` și opțiunea `auto` consumă din cota Lite. Disponibilitatea modelului Preview poate varia. Lite descrie imaginile noi pentru Max. Fiecare pas cu imagini noi consumă un mesaj Lite. Generarea de imagini are o cotă separată.
 
 ## quota.apikey
 
@@ -312,7 +320,9 @@ Când te autentifici prin planul Lumo, `lumo-cli keys` afișează cheile și dat
 
 Pe un plan Lumo, fiecare rundă consumă un mesaj, inclusiv fiecare pas al unui subagent. Generarea automată a unui titlu costă un mesaj Lite. Folosește `--no-title` pentru a omite titlurile automate. Introdu `/limits` pentru a vedea soldul planului.
 
-Linia de stare arată cât din context este ocupat. La pragul implicit de 85%, CLI-ul elimină rezultatele vechi ale instrumentelor fără să consume mesaje. Dacă este necesar, rezumă schimburile anterioare, folosind un mesaj din plan. În timpul sesiunii, `read_output` recuperează părțile omise din rezultatele lungi.
+Lumo folosește instrumentele până când poate răspunde. Implicit, numărul de pași este nelimitat. Lumo se oprește la al cincilea apel identic cu același rezultat sau când numărul de mesaje rămase în plan ajunge la nivelul rezervei ori scade sub el. Rezerva implicită este de 50 de mesaje. În sesiunile interactive, CLI-ul te întreabă dacă vrei să continui. Stabilește rezerva cu `--quota-reserve <n>` sau limita de pași cu `--max-turns <n>`.
+
+Lumo continuă răspunsurile întrerupte la atingerea limitei de lungime. Linia de stare arată cât din context este ocupat, inclusiv de imagini. La pragul implicit de 85%, CLI-ul elimină imaginile vechi și rezultatele vechi ale instrumentelor fără să consume mesaje. Dacă este necesar, rezumă schimburile anterioare, folosind un mesaj din plan, și păstrează cererea și ultimii pași. Dacă un pas depășește și acum fereastra de context, CLI-ul eliberează spațiu și reîncearcă pasul. În timpul sesiunii, `read_output` recuperează părțile omise din rezultatele lungi.
 
 ## quota.try
 

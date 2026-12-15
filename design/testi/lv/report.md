@@ -20,3 +20,11 @@ Norādījumos lietota pieklājības daudzskaitļa forma, piemēram, “izvēliet
 Frāze *long pastes fold onscreen* aprakstīta ar to, ko lietotājs redz terminālī un ko saņem Lumo. *Ring the bell* izteikts ar “atskan signāls”. *Archive ending* tulkots kā “arhīva nosaukuma beigas”, jo tabulā dotā nosaukuma daļa ietver arī platformu.
 
 Nekādi jauni apgalvojumi nav pievienoti. Neatrisinātu jautājumu nav.
+
+## Aggiornamento v0.16.1
+
+Ar angļu tekstu salīdzināti visi 10 atjauninātie bloki. Tajos sakrīt abi koda bloki un visi 63 koda fragmenti tekstā. Pārējo 60 bloku teksts un visu 26 lapas saišu adreses ir saglabātas. Failā `llms.txt` mainītas divas rindkopas un pievienota saite uz spraudņu rokasgrāmatu. Visu 12 saišu adreses sakrīt ar angļu avotu. Visi trīs BUJ jautājumi un atbildes ir vārds vārdā vienādi lapā, FAQPage datos un failā `llms.txt`.
+
+Metadatos mainīts vienīgi `SoftwareApplication` apraksts. 154 rakstzīmēs minēti trīs lietojuma veidi, rīku darbības un abi piekļuves veidi – plāns vai API atslēga. Rīks `controlli.py` neatbalsta latviešu valodu, tādēļ atjauninātais teksts pārlasīts un salīdzināts ar avotu.
+
+Frāze *steers the current reply* izteikta ar vārdiem “lai nākamajā solī Lumo ņemtu vērā jūsu ziņu”. Vārds *marketplace* tekstā atveidots kā “spraudņu katalogs”, bet komandās atstāts angliski. Neatrisinātu jautājumu nav.

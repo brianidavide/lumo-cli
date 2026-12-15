@@ -118,9 +118,9 @@ lumo-cli status
 lumo-cli
 ```
 
-Le linn freagra, brúigh Enter chun ceartúchán a sheoladh a luaithe a chríochnaíonn an uirlis reatha. Má tá an freagra críochnaithe, úsáidtear an ceartúchán mar an chéad iarratas eile. Cuireann Alt+Enter téacs sa scuaine don chéad fhreagra eile. Stopann Esc an freagra reatha.
+Is féidir leat clóscríobh agus Lumo i mbun oibre. Brúigh Enter chun an freagra reatha a threorú ag an gcéad chéim eile, tar éis d’aon uirlis atá ag rith críochnú. Má chríochnaíonn an freagra roimhe sin, úsáidtear do theachtaireacht mar an chéad iarratas eile. Cuireann Alt+Enter sa scuaine í don chéad fhreagra eile. Stopann Esc an freagra reatha.
 
-Ceanglaíonn Ctrl+V íomhá ón ngearrthaisce leis an iarratas (teastaíonn `wl-paste` nó `xclip` ar Linux). Nuair a ghreamaíonn tú téacs fada, giorraítear ar an scáileán é ach faigheann Lumo ina iomláine é. Léiríonn teideal an teirminéil an ghníomhaíocht. De réir réamhshocraithe, cloistear clog má thógann freagra níos mó ná deich soicind.
+Taispeánann an teirminéal táblaí Markdown agus bloic chóid. Ceanglaíonn Ctrl+V íomhá ón ngearrthaisce leis an iarratas (teastaíonn `wl-paste` nó `xclip` ar Linux). Nuair a ghreamaíonn tú téacs fada, giorraítear ar an scáileán é ach faigheann Lumo ina iomláine é. Léiríonn teideal an teirminéil an ghníomhaíocht. De réir réamhshocraithe, cloistear clog má thógann freagra níos mó ná deich soicind.
 
 ## example.title
 
@@ -168,7 +168,9 @@ Taispeáin an t-athrú arís
 
 Ceangail comhaid PDF nó Office (DOCX, ODT, XLSX, ODS nó RTF) le `@path`. Baineann an CLI an téacs astu agus is féidir leis roinnt comhad a léamh le chéile. Is féidir leis roinnt athruithe a dhéanamh ar chomhad amháin in aon ghlao amháin. Sábhálann sé doiciméid i bhformáidí Markdown agus Word, agus mar PDF ach é sin a iarraidh. Sábhálann sé sleamhnáin i bhformáid PowerPoint agus íomhánna ginte in `./lumo-images/`.
 
-Cuardaíonn Lumo an gréasán trí Proton. Is féidir le hiarratais áitiúla `fetch_url` localhost a rochtain. Ní mór cead a thabhairt dóibh chun seoltaí príobháideacha a rochtain.
+Má tá tú ag scríobh, iarr ar Lumo dhá dhréacht a léamh, na maímh iontu a chur i gcomparáid agus achoimre a shábháil. Le haghaidh taighde, is féidir le Lumo an gréasán a chuardach trí Proton. Is féidir le hiarratais áitiúla `fetch_url` localhost agus seoltaí líonra príobháideacha a rochtain.
+
+Bíonn an réasúnaíocht ar siúl de réir réamhshocraithe do gach iarratas. Úsáid `/thinking` chun í a mhúchadh. Nuair atá roinnt céimeanna sa tasc, taispeánann Lumo a liosta tascanna (`todo_write`) sa teirminéal. Is féidir le horduithe fada, amhail orduithe tiomsaithe, rith sa chúlra. Stopann jabanna cúlra nuair a dhúnann an CLI.
 
 ## work.schedules
 
@@ -192,7 +194,7 @@ Brúigh Shift+Tab nó úsáid `/mode` chun mód a athrú le linn seisiúin.
 | --- | --- |
 | `ask` (réamhshocrú) | Léann sé comhaid. Iarrann sé cead sula ndéanann sé athruithe nó sula ritheann sé orduithe blaoisce. |
 | `auto-edit` | Déanann sé gnáthathruithe. Iarrann sé cead sula ritheann sé orduithe blaoisce. |
-| `yolo` | Ritheann sé na gnáthuirlisí gan cead a iarraidh. |
+| `yolo` | Fágann sé na hiarratais cheada ionsuite ar lár agus marcálann sé gníomhartha contúirteacha san aschur. |
 | `plan` | Léann sé agus cuardaíonn sé. |
 
 ## permissions.try
@@ -205,13 +207,13 @@ Cuir ábhar ón ngréasán leis an seisiún seo.
 
 ## permissions.guards
 
-Fiú sa mhód `yolo`, teastaíonn cead i gcás gníomhartha a bhfuil bratach leo. Orthu sin tá uaslódálacha, `git push`, orduithe riarthóra, rochtain ar dhintiúir nó ar chomhaid `.env` agus athruithe lasmuigh den tionscadal. Mura féidir leis an CLI cead a iarraidh, diúltaíonn sé dóibh. Ní chuireann na seiceálacha seo an bhlaosc i dtimpeallacht aonraithe.
+Sna móid `ask` agus `auto-edit`, teastaíonn cead i gcás gníomhartha a mharcálann an CLI, fiú má tá riail `allow` ann. Orthu sin tá uaslódálacha, iarratais chuig seoltaí príobháideacha, `git push` agus orduithe riarthóra. Áirítear freisin rochtain ar dhintiúir nó ar chomhaid `.env` agus athruithe lasmuigh den tionscadal. Mura bhfuil aon duine ann chun cead a thabhairt, diúltaíonn an CLI do na gníomhartha sin. Ní chuireann na seiceálacha seo an bhlaosc i dtimpeallacht aonraithe.
 
-Nuair a thagann ábhar seachtrach nach bhfuil iontaofa isteach i seisiún, iarrann `auto-edit` agus `yolo` cead sula ndéantar tuilleadh athruithe nó sula ritear orduithe eile. Baineann an CLI carachtair rialaithe dhofheicthe de chomhaid sheachtracha agus de thorthaí MCP.
+Nuair a thagann ábhar seachtrach nach bhfuil iontaofa isteach i seisiún, iarrann `auto-edit` cead sula ndéantar aon ghníomh eile. Baineann an CLI carachtair rialaithe dhofheicthe de chomhaid sheachtracha agus de thorthaí MCP.
 
 ## permissions.rules
 
-Nuair a iarrtar cead le haghaidh gnáthghnímh, sábhálann an eochair `s` riail in `.lumo/settings.local.json` a cheadaíonn an gníomh i seisiúin amach anseo. I rialacha ceada Claude Code, bíonn tosaíocht ag `deny` ar `ask` agus ag `ask` ar `allow`. Má tá bratach le gníomh, teastaíonn cead fiú má tá riail ann a cheadaíonn é.
+Nuair a iarrtar cead le haghaidh gnáthghnímh, sábhálann an eochair `s` riail in `.lumo/settings.local.json` a cheadaíonn an gníomh i seisiúin amach anseo. I rialacha ceada Claude Code, bíonn tosaíocht ag `deny` ar `ask` agus ag `ask` ar `allow`. Féadfaidh riail shainráite `ask` nó crúca cead a éileamh fiú sa mhód `yolo`.
 
 ## permissions.trust
 
@@ -248,7 +250,9 @@ Sonraigh seirbhísí saincheaptha in `~/.config/lumo-cli/providers.json`. Teasta
 
 ## data.history
 
-De réir réamhshocraithe, sábhálann an CLI comhráite mar JSON neamhchriptithe in `~/.config/lumo-cli/sessions/`. Ní shioncronaítear leis an aip ghréasáin iad. Tosaigh le `--no-save` chun an comhrá a fhágáil gan sábháil. Tabhair ainm ar sheisiún le `-n` nó `/rename`. Úsáid `-c` chun filleadh ar an seisiún is déanaí san fhillteán seo, nó úsáid `-r <session-id>`.
+De réir réamhshocraithe, sábhálann an CLI an seisiún mar JSON neamhchriptithe in `~/.config/lumo-cli/sessions/` tar éis gach céime. Má thuairteálann an clár, úsáid `-r <session-id>` chun leanúint ón gcéim dheireanach a sábháladh. Má bhristear an nasc le Lumo, leanann an CLI de thriail a bhaint as an gcéim arís ar feadh thart ar dhá nóiméad. Brúigh Esc chun deireadh a chur leis an bhfeitheamh.
+
+Ní shioncronaítear na seisiúin leis an aip ghréasáin. Tosaigh le `--no-save` chun an comhrá a fhágáil gan sábháil. Tabhair ainm ar sheisiún le `-n` nó `/rename`. Úsáid `-c` chun filleadh ar an seisiún is déanaí san fhillteán seo.
 
 ```sh
 lumo-cli sessions search "installation"
@@ -256,7 +260,9 @@ lumo-cli export
 lumo-cli export --json
 ```
 
-Is é Markdown an fhormáid easpórtála réamhshocraithe. Is féidir le Lumo seisiúin roimhe seo a bhaineann leis an bhfillteán a chuardach agus a léamh. Scríobhann an uirlis `remember` nótaí faoin tionscadal in `./LUMO.md` faoi na gnáthcheadanna eagarthóireachta.
+Is é Markdown an fhormáid easpórtála réamhshocraithe. Is féidir le Lumo seisiúin roimhe seo a bhaineann leis an bhfillteán a chuardach agus a léamh. Ag tús seisiúin, léann Lumo cinntí agus sainroghanna an tionscadail ó `~/.config/lumo-cli/projects/<project>/memory/`. Úsáid `/memory` chun iad a fheiceáil.
+
+Léann Lumo treoracha comhroinnte ó `LUMO.md` (nó `CLAUDE.md`) agus `AGENTS.md` ó fhréamh an stóir síos go dtí an fillteán oibre. Rith `/init` chun an chéad chomhad `LUMO.md` a chruthú.
 
 ## integrations.title
 
@@ -264,7 +270,9 @@ Claude Code, Proton Mail agus eagarthóirí
 
 ## integrations.claude
 
-Léann lumo-cli formáidí Claude Code do chrúcaí, freastalaithe MCP, foghníomhairí, orduithe a thosaíonn le slais, ceadanna agus breiseáin. Lódálann sé Agent Skills freisin. Úsáid `--claude-plugins` le haghaidh breiseáin atá cumasaithe in Claude Code.
+Léann lumo-cli formáidí Claude Code do chrúcaí, freastalaithe MCP, foghníomhairí, orduithe a thosaíonn le slais, ceadanna agus breiseáin. Lódálann sé Agent Skills freisin. Fanann breiseáin atá suiteáilte in Claude Code díchumasaithe in lumo-cli mura gcumasaíonn tú iad le `--claude-plugins` nó leis an socrú `claudePlugins`.
+
+Suiteáil breiseán go díreach le `lumo-cli plugin add owner/repo`. Chun margadh breiseán a úsáid, rith `lumo-cli plugin marketplace add owner/repo` agus ansin `lumo-cli plugin add name@marketplace`. De réir réamhshocraithe, déantar breiseáin a suiteáladh ó Git a nuashonrú uair sa lá nuair a thosaíonn seisiún idirghníomhach. Tá comhad roghnach `.lumo-plugin/plugin.json` ann do shocruithe lumo-cli.
 
 Tá 68 scil ó aipeanna Lumo sna 15 bhreiseán Proton a thagann leis an gclár. Bíonn na breiseáin ar fad díchumasaithe ar dtús. Liostaigh iad le `lumo-cli proton-plugins` nó cumasaigh ceann acu le `lumo-cli proton-plugins enable engineering`.
 
@@ -272,7 +280,7 @@ Tá 68 scil ó aipeanna Lumo sna 15 bhreiseán Proton a thagann leis an gclár. 
 
 ## integrations.mail
 
-Rith `lumo-cli mcp add proton-mail`. Nuair a iarrtar ort é, cuir isteach an t-ainm úsáideora agus an focal faire ó Proton Mail Bridge. Díchriptíonn Bridge an ríomhphost ar an ríomhaire seo. Is féidir le Lumo teachtaireachtaí a liostú, a chuardach agus a léamh. Déileálann an CLI leis an ríomhphost mar ábhar seachtrach. Teastaíonn cead i gcónaí chun teachtaireacht a sheoladh, fiú sa mhód `yolo`.
+Rith `lumo-cli mcp add proton-mail`. Nuair a iarrtar ort é, cuir isteach an t-ainm úsáideora agus an focal faire ó Proton Mail Bridge. Díchriptíonn Bridge an ríomhphost ar an ríomhaire seo. Is féidir le Lumo teachtaireachtaí a liostú, a chuardach agus a léamh. Déileálann an CLI leis an ríomhphost mar ábhar seachtrach. Sna móid `ask` agus `auto-edit`, iarrann an CLI cead gach uair a sheoltar teachtaireacht. Sa mhód `yolo`, fágann sé an t-iarratas ceada sin ar lár.
 
 ## integrations.zed
 
@@ -302,7 +310,7 @@ Samhlacha, cuótaí agus creidiúintí API
 
 ## quota.models
 
-Is é `lumo-max` an tsamhail réamhshocraithe. Má tá plean in úsáid agat, taispeántar iarmhéid Max agus iarmhéid Lite ar leithligh sa líne stádais. Baineann `lumo-lite`, `apertus-15`, `lumo-preview` agus `auto` úsáid as cuóta Lite. D’fhéadfadh infhaighteacht Preview athrú. Úsáideann na céimeanna a scrúdaíonn íomhánna nua Lite. Tá cuóta ar leith ag giniúint íomhánna.
+Is é `lumo-max` an tsamhail réamhshocraithe. Má tá plean in úsáid agat, taispeántar iarmhéid Max agus iarmhéid Lite ar leithligh sa líne stádais. Baineann `lumo-lite`, `apertus-15`, `lumo-preview` agus `auto` úsáid as cuóta Lite. D’fhéadfadh infhaighteacht Preview athrú. Déanann Lite cur síos do Max ar íomhánna nua, ar chostas teachtaireachta Lite amháin in aghaidh gach céime ina bhfuil íomhánna nua. Tá cuóta ar leith ag giniúint íomhánna.
 
 ## quota.apikey
 
@@ -312,7 +320,9 @@ Má shíníonn tú isteach le do phlean, taispeánann `lumo-cli keys` na heochra
 
 Má tá plean in úsáid agat, ídítear teachtaireacht amháin in aghaidh gach babhta, gach céim de chuid foghníomhaire san áireamh. Cosnaíonn teideal uathoibríoch teachtaireacht Lite amháin. Úsáid `--no-title` chun na teidil sin a fhágáil ar lár. Cuir isteach `/limits` chun iarmhéid an phlean a sheiceáil.
 
-Léiríonn an líne stádais cé mhéad den chomhthéacs atá in úsáid. Nuair a shroicheann sé 85% de réir réamhshocraithe, glanann an CLI sean-aschur na n-uirlisí gan teachtaireacht a ídiú. Más gá, déanann sé achoimre ar chomhráite níos sine ar chostas teachtaireachta amháin ón bplean. Le linn an tseisiúin, aisghabhann `read_output` na codanna a fágadh ar lár i dtorthaí fada.
+Úsáideann Lumo uirlisí go dtí gur féidir leis freagra a thabhairt. De réir réamhshocraithe, níl teorainn le líon na gcéimeanna. Stopann sé má dhéantar an glao céanna den chúigiú huair agus má fhaightear an toradh céanna. Stopann sé freisin má bhíonn líon na dteachtaireachtaí atá fágtha ar an bplean cothrom leis an gcúlchiste (50 de réir réamhshocraithe) nó faoina bhun. I seisiún idirghníomhach, fiafraíonn an CLI díot ar mhaith leat leanúint ar aghaidh. Socraigh an cúlchiste le `--quota-reserve <n>` nó cuir teorainn le líon na gcéimeanna le `--max-turns <n>`.
+
+Má chuirtear isteach ar fhreagra toisc an teorainn faid a bheith sroichte, leanann Lumo leis. Léiríonn an líne stádais cé mhéad den chomhthéacs atá in úsáid, íomhánna san áireamh. Ag 85% de réir réamhshocraithe, glanann an CLI seaníomhánna agus sean-aschur na n-uirlisí gan teachtaireacht a ídiú. Más gá, déanann sé achoimre ar na teachtaireachtaí níos sine ar chostas teachtaireachta amháin ón bplean agus coinníonn sé an t-iarratas agus na céimeanna is déanaí. Má bhíonn céim fós rófhada don fhuinneog chomhthéacs, déanann an CLI spás agus baineann sé triail eile aisti. Le linn an tseisiúin, aisghabhann `read_output` na codanna a fágadh ar lár i dtorthaí fada.
 
 ## quota.try
 

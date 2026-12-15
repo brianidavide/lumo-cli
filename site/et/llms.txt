@@ -1,8 +1,8 @@
 # lumo-cli
 
-> lumo-cli on mitteametlik terminaliagent arendajatele, kes kasutavad Proton Lumot. See loeb ja muudab kohalikke faile, otsib koodist ja täidab shellikäske. Kasuta Lumo paketti või Lumo API-võtit. Projekt on sõltumatu ega ole Protoniga seotud.
+> lumo-cli on Proton Lumo mitteametlik terminaliagent kirjutamiseks, uurimistööks ja arenduseks. See loeb ja muudab kohalikke faile, otsib koodist ja veebist ning täidab shellikäske. Kasuta Lumo paketti või Lumo API-võtit. Projekt on sõltumatu ega ole Protoniga seotud.
 
-Käsureaprogramm töötab Linuxis, macOS-is ja Windowsis. See krüptib iga Lumole saadetava päringu sõnumisisu. Kliendi tööriistade kirjeldused saadetakse väljaspool krüptitud sõnumikeha. Kui valid teise teenusepakkuja, saab ta andmed tavalise JSON-ina ilma Lumo krüptimiseta. Vaikimisi salvestab käsureaprogramm vestlused kohalikus arvutis krüptimata JSON-ina.
+Käsureaprogramm töötab Linuxis, macOS-is ja Windowsis. See krüptib iga Lumole saadetava päringu sõnumisisu. Kliendi tööriistade kirjeldused saadetakse väljaspool krüptitud sõnumikeha. Kui valid teise teenusepakkuja, saab ta andmed tavalise JSON-ina ilma Lumo krüptimiseta. Vaikimisi salvestab käsureaprogramm vestluse iga sammu lõpus kohalikus arvutis krüptimata JSON-ina.
 
 ## Paigaldamine ja kasutamine
 
@@ -12,6 +12,7 @@ Käsureaprogramm töötab Linuxis, macOS-is ja Windowsis. See krüptib iga Lumol
 ## Tehniline dokumentatsioon
 
 - [Protokolli kirjeldus](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/protocollo-lumo.md): sisselogimine, vestluse krüptimine, kvoot ja piltide töötlemine. Itaalia keeles.
+- [Pistikprogrammide juhend](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/plugin.md): kuidas paigaldada pistikprogramme kaustast, Giti hoidlast või pistikprogrammide kataloogist ja seadistada pistikprogrammi lumo-cli jaoks.
 - [Mudelite võrdlustest](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/benchmark-modelli.md): ülesannete hinded, sõnumite arv, ajakulu ja valimite suurused. Itaalia keeles.
 - [Tegevuskava](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/ROADMAP.md): kuupäevadega vahe-eesmärgid ja teadaolevad piirangud.
 

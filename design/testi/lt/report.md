@@ -20,3 +20,11 @@ Instrukcijose vartojamos mandagios daugiskaitos formos „pasirinkite“, „įv
 Posakis *long pastes fold onscreen* perteiktas išskiriant du veiksmus – terminalas tekstą parodo suskleistą, o Lumo jį gauna visą. *Ring the bell* išversta „suskamba signalas“. Lentelės antraštė *archive ending* išversta „archyvo pavadinimo pabaiga“, nes nurodytoje pavadinimo dalyje yra ir platforma.
 
 Papildomų teiginių į vertimą neįtraukta. Neišspręstų klausimų nėra.
+
+## Aggiornamento v0.16.1
+
+Su anglišku tekstu palyginti visi 10 atnaujintų blokų. Juose sutampa abu kodo blokai ir visi 63 tekste esantys kodo fragmentai. Likusių 60 blokų tekstas ir visų 26 puslapio nuorodų adresai išliko tokie patys. Faile `llms.txt` pakeistos dvi pastraipos ir pridėta papildinių vadovo nuoroda. Visi 12 nuorodų adresų sutampa su angliškais. Visų trijų DUK klausimų ir atsakymų tekstas sutampa puslapyje, FAQPage duomenyse ir faile `llms.txt`.
+
+Metaduomenyse pakeistas tik `SoftwareApplication` aprašas. 155 ženklų apraše nurodytos trys paskirtys, įrankių veiksmai ir abu prieigos būdai – planas arba API raktas. Kadangi `controlli.py` neturi lietuvių kalbos patikros, atnaujintas tekstas perskaitytas ir palygintas su šaltiniu.
+
+Frazė *steers the current reply* nusako, kada Lumo atsižvelgia į žinutę. Vertime tai išreikšta žodžiais „kad kitame žingsnyje Lumo atsižvelgtų į jūsų žinutę“. Terminas *marketplace* tekste išverstas „papildinių katalogas“, o komandose paliktas angliškai. Neišspręstų klausimų nėra.

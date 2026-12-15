@@ -11,7 +11,7 @@
     "@type": "SoftwareApplication",
     "name": "lumo-cli",
     "softwareVersion": "0.12.0",
-    "description": "Неофициален терминален агент за разработчици с Proton Lumo. Чете и променя файлове, търси код и изпълнява команди на обвивката с план или API ключ.",
+    "description": "Неофициален терминален агент за Proton Lumo. Чете и редактира файлове, търси в кода и в интернет и изпълнява команди на обвивката при писане, проучвания и разработка на софтуер. Използвайте план за Lumo или API ключ за Lumo.",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": [
       "Linux",

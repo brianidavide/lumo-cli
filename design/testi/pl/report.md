@@ -26,3 +26,11 @@ Instrukcje mają formę bezosobową lub grzecznościową. Przyciski używają kr
 „Long pastes fold onscreen” opisuje zwinięcie tekstu na ekranie. Drugą część zdania zachowano, aby było jasne, że do Lumo trafia cały tekst. „Ring the bell” oddaje „sygnał dźwiękowy”. W przykładzie harmonogramu „weekdays” oznacza „od poniedziałku do piątku”, zgodnie z przytoczonym poleceniem.
 
 Brak otwartych pytań.
+
+## Aggiornamento v0.16.1
+
+Na stronie zmieniono 10 z 70 bloków. W tych dziesięciu blokach 2 bloki poleceń i 63 fragmenty kodu wplecione w tekst są zgodne z angielskim źródłem. Sprawdzono adresy 26 odsyłaczy na stronie i 12 w indeksie. Wszystkie 3 pytania FAQ i odpowiedzi mają identyczną treść w trzech plikach.
+
+W `seo.json` zmienił się wyłącznie opis `SoftwareApplication` (155 znaków). W `llms.txt` zmieniono dwa akapity i dodano odsyłacz do poradnika dotyczącego wtyczek. Krótki opis wymienia trzy zastosowania, czynności agenta oraz obie metody dostępu.
+
+„Steers the current reply” oddano przez „Lumo uwzględni ją w następnym kroku”, a „marketplace” przez „katalog wtyczek”. `controlli.py` nie obsługuje polskiego. Przy lekturze porównawczej wszystkich dziesięciu bloków sprawdzono m.in. wymagania dotyczące zgody i koszt kroku z nowymi obrazami. Brak otwartych pytań.

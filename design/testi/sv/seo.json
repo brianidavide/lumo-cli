@@ -11,7 +11,7 @@
     "@type": "SoftwareApplication",
     "name": "lumo-cli",
     "softwareVersion": "0.12.0",
-    "description": "Inofficiell terminalagent för utvecklare med Proton Lumo. Läs och ändra filer, sök i kod och kör skalkommandon med ett Lumo-abonnemang eller en API-nyckel.",
+    "description": "Inofficiell terminalagent för Proton Lumo. Skriv, forska, utveckla. Läs och ändra filer, sök i kod och på webben, kör skalkommandon. Abonnemang/API-nyckel.",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": [
       "Linux",

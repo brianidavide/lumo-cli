@@ -1,8 +1,8 @@
 # lumo-cli
 
-> A lumo-cli nem hivatalos terminálügynök a Proton Lumo szolgáltatást használó fejlesztők számára. Helyi fájlokat olvas és szerkeszt, keres a kódban és parancsokat futtat a parancsértelmezőben. Lumo-csomaggal vagy Lumo API-kulccsal használható. A projekt független, nem áll kapcsolatban a Proton céggel.
+> A lumo-cli a Proton Lumo nem hivatalos terminálügynöke. Íráshoz, kutatáshoz és fejlesztéshez helyi fájlokat olvas és szerkeszt, keres a kódban és a weben, valamint héjparancsokat futtat. Lumo-csomaggal vagy Lumo API-kulccsal használható. A projekt független, nem áll kapcsolatban a Proton céggel.
 
-A program Linux, macOS és Windows alatt fut. Minden Lumo-kérésben titkosítja az üzenetek tartalmát. A kliens eszközdefiníciói a titkosított üzenettörzsön kívül jutnak el a szolgáltatáshoz. Ha másik szolgáltatót választ, az JSON formátumban kapja meg az adatokat, a Lumo titkosítása nélkül. A program alapértelmezés szerint helyben, titkosítatlan JSON formátumban menti a beszélgetéseket.
+A program Linux, macOS és Windows alatt fut. Minden Lumo-kérésben titkosítja az üzenetek tartalmát. A kliens eszközdefiníciói a titkosított üzenettörzsön kívül jutnak el a szolgáltatáshoz. Ha másik szolgáltatót választ, az JSON formátumban kapja meg az adatokat, a Lumo titkosítása nélkül. A program alapértelmezés szerint minden befejezett lépés után helyben, titkosítatlan JSON formátumban menti a beszélgetéseket.
 
 ## Telepítés és használat
 
@@ -12,6 +12,7 @@ A program Linux, macOS és Windows alatt fut. Minden Lumo-kérésben titkosítja
 ## Műszaki dokumentáció
 
 - [A protokoll leírása](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md): bejelentkezés, a csevegés titkosítása, keretek és képkezelés. Olasz nyelven.
+- [Útmutató a bővítményekhez](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/plugin.md): bővítmények telepítése mappából, Git-tárolóból vagy piactérről. Bővítmény beállítása a lumo-cli-hez.
 - [Modellek összehasonlítása](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md): feladatonkénti pontszámok, üzenetszámok, futási idők és mintanagyságok. Olasz nyelven.
 - [Ütemterv](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md): a projekt mérföldkövei dátummal és az ismert korlátok.
 

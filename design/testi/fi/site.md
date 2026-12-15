@@ -118,9 +118,9 @@ lumo-cli status
 lumo-cli
 ```
 
-Jos painat Enter-näppäintä vastauksen aikana, korjauksesi lähtee, kun nykyinen työkalu on suorittanut tehtävänsä. Jos vastaus on jo valmis, korjauksesta tulee seuraava kehote. Alt+Enter siirtää tekstin jonoon seuraavaa vastausta varten. Esc keskeyttää nykyisen vastauksen.
+Voit kirjoittaa Lumon työskennellessä. Jos painat Enteriä, viestisi ohjaa vastausta seuraavassa vaiheessa. Lumo odottaa ensin, että käynnissä oleva työkalu saa työnsä valmiiksi. Jos vastaus valmistuu ensin, viestistä tulee seuraava kehote. Alt+Enter siirtää viestin jonoon seuraavaa vastausta varten. Esc keskeyttää nykyisen vastauksen.
 
-Ctrl+V liittää kuvan leikepöydältä. Linuxissa tähän tarvitaan `wl-paste` tai `xclip`. Pitkä liitetty teksti näkyy näytössä lyhennettynä ja välittyy Lumolle kokonaan. Päätteen otsikko kertoo, milloin ohjelma työskentelee. Oletusarvoisesti pääte antaa äänimerkin, jos vastaukseen kuluu yli kymmenen sekuntia.
+Pääte näyttää Markdown-taulukot ja koodilohkot. Ctrl+V liittää kuvan leikepöydältä. Linuxissa tähän tarvitaan `wl-paste` tai `xclip`. Pitkä liitetty teksti näkyy näytössä lyhennettynä ja välittyy Lumolle kokonaan. Päätteen otsikko kertoo, milloin ohjelma työskentelee. Oletusarvoisesti pääte antaa äänimerkin, jos vastaukseen kuluu yli kymmenen sekuntia.
 
 ## example.title
 
@@ -168,7 +168,9 @@ Toista muokkaus
 
 Liitä PDF- tai Office-tiedostoja (DOCX, ODT, XLSX, ODS tai RTF) merkinnällä `@path`. Komentorivityökalu poimii tiedostoista tekstin ja voi lukea useita tiedostoja kerralla. Se voi tehdä samaan tiedostoon useita muutoksia yhdellä työkalukutsulla. Asiakirjat tallentuvat Markdown- ja Word-muotoon, pyynnöstä myös PDF-muotoon. Diat tallentuvat PowerPoint-muotoon ja luodut kuvat kansioon `./lumo-images/`.
 
-Lumo hakee tietoa verkosta Protonin kautta. Paikalliset `fetch_url`-pyynnöt voivat tavoittaa localhostin. Yksityisten verkko-osoitteiden käyttö vaatii hyväksynnän.
+Kirjoitustyössä voit pyytää Lumoa lukemaan kaksi luonnosta, vertaamaan niiden väitteitä ja tallentamaan yhteenvedon. Tutkimustyötä varten Lumo voi hakea tietoa verkosta Protonin kautta. Paikalliset `fetch_url`-pyynnöt voivat tavoittaa localhostin ja yksityisverkon osoitteet.
+
+Päättely on oletuksena käytössä kaikissa pyynnöissä. Poista se käytöstä komennolla `/thinking`. Kun työssä on useita vaiheita, Lumo näyttää tehtävälistansa (`todo_write`) päätteessä. Pitkään kestävät komennot, kuten ohjelman kääntäminen, voivat jatkua taustalla. Taustatyöt pysähtyvät, kun komentorivityökalu suljetaan.
 
 ## work.schedules
 
@@ -192,7 +194,7 @@ Vaihda tilaa istunnon aikana näppäinyhdistelmällä Shift+Tab tai komennolla `
 | --- | --- |
 | `ask` (oletus) | Lukee tiedostoja. Pyytää luvan muokkauksiin ja komentotulkin komentoihin. |
 | `auto-edit` | Tekee tavalliset muokkaukset. Pyytää luvan komentotulkin komentoihin. |
-| `yolo` | Käyttää tavallisia työkaluja kysymättä. |
+| `yolo` | Ohittaa sisäänrakennetut lupakyselyt ja merkitsee riskialttiit toimet tulosteeseen. |
 | `plan` | Lukee ja tekee hakuja. |
 
 ## permissions.try
@@ -205,13 +207,13 @@ Lisää verkkosisältöä tähän istuntoon.
 
 ## permissions.guards
 
-Erikseen merkityt toimet vaativat hyväksynnän myös tilassa `yolo`. Näitä ovat esimerkiksi tiedostojen lähettäminen, `git push`, järjestelmänvalvojan komennot, tunnistetietojen tai `.env`-tiedostojen käyttö ja muutokset projektin ulkopuolella. Jos komentorivityökalu ei voi pyytää lupaa, se estää toimen. Tarkistukset eivät eristä komentotulkkia.
+Tiloissa `ask` ja `auto-edit` merkityt toimet vaativat hyväksynnän myös silloin, kun niihin sovelletaan `allow`-sääntöä. Näitä ovat esimerkiksi tiedostojen lähettäminen, pyynnöt yksityisverkon osoitteisiin, `git push`, järjestelmänvalvojan komennot, tunnistetietojen tai `.env`-tiedostojen käyttö ja muutokset projektin ulkopuolella. Jos hyväksyjää ei ole, komentorivityökalu estää toimen. Tarkistukset eivät eristä komentotulkkia.
 
-Kun istuntoon tulee ulkopuolista sisältöä, jota ei pidetä luotettuna, `auto-edit` ja `yolo` pyytävät luvan seuraaviin muokkauksiin ja komentoihin. Komentorivityökalu poistaa näkymättömät ohjausmerkit ulkopuolisista tiedostoista ja MCP-tuloksista.
+Kun istuntoon tulee ulkopuolista sisältöä, jota ei pidetä luotettuna, `auto-edit` pyytää luvan ennen seuraavia toimia. Komentorivityökalu poistaa näkymättömät ohjausmerkit ulkopuolisista tiedostoista ja MCP-tuloksista.
 
 ## permissions.rules
 
-Tavallisessa lupakyselyssä `s` tallentaa sallivan säännön tiedostoon `.lumo/settings.local.json` tulevia istuntoja varten. Claude Coden käyttöoikeussäännöissä `deny` ohittaa säännön `ask`, ja `ask` ohittaa säännön `allow`. Salliva sääntö ei ohita toimen erillistä hyväksyntävaatimusta.
+Tavallisessa lupakyselyssä `s` tallentaa sallivan säännön tiedostoon `.lumo/settings.local.json` tulevia istuntoja varten. Claude Coden käyttöoikeussäännöissä `deny` ohittaa säännön `ask`, ja `ask` ohittaa säännön `allow`. Erikseen määritetty `ask`-sääntö tai koukku voi vaatia hyväksynnän myös tilassa `yolo`.
 
 ## permissions.trust
 
@@ -248,7 +250,9 @@ Määritä omat palvelut tiedostossa `~/.config/lumo-cli/providers.json`. Paikal
 
 ## data.history
 
-Komentorivityökalu tallentaa keskustelut oletusarvoisesti salaamattomassa JSON-muodossa kansioon `~/.config/lumo-cli/sessions/`. Ne eivät synkronoidu verkkosovellukseen. Jos haluat jättää keskustelun tallentamatta, käynnistä ohjelma valitsimella `--no-save`. Nimeä istunto valitsimella `-n` tai komennolla `/rename`. Jatka tämän kansion viimeisintä istuntoa valitsimella `-c` tai valitse istunto tunnisteella `-r <session-id>`.
+Komentorivityökalu tallentaa istunnon oletusarvoisesti jokaisen vaiheen jälkeen salaamattomassa JSON-muodossa kansioon `~/.config/lumo-cli/sessions/`. Jos ohjelma kaatuu, voit jatkaa viimeksi tallennetusta vaiheesta valitsimella `-r <session-id>`. Jos yhteys Lumoon katkeaa, komentorivityökalu yrittää samaa vaihetta uudelleen noin kahden minuutin ajan. Esc lopettaa odotuksen.
+
+Istunnot eivät synkronoidu verkkosovellukseen. Jos haluat jättää keskustelun tallentamatta, käynnistä ohjelma valitsimella `--no-save`. Nimeä istunto valitsimella `-n` tai komennolla `/rename`. Jatka tämän kansion viimeisintä istuntoa valitsimella `-c`.
 
 ```sh
 lumo-cli sessions search "installation"
@@ -256,7 +260,9 @@ lumo-cli export
 lumo-cli export --json
 ```
 
-Viennin oletusmuoto on Markdown. Lumo voi hakea tämän kansion aiemmista istunnoista ja lukea niitä. Sen `remember`-työkalu kirjoittaa projektin muistiinpanoja tiedostoon `./LUMO.md` tavallisilla muokkausoikeuksilla.
+Viennin oletusmuoto on Markdown. Lumo voi hakea tämän kansion aiemmista istunnoista ja lukea niitä. Istunnon alussa Lumo lukee kansiosta `~/.config/lumo-cli/projects/<project>/memory/` projektin aiemmat päätökset ja siihen tallennetut mieltymykset. Näet ne komennolla `/memory`.
+
+Lumo lukee yhteiset ohjeet tiedostoista `LUMO.md` (tai `CLAUDE.md`) ja `AGENTS.md` kaikista kansioista tietovaraston juuresta työkansioon asti. Suorita `/init`, niin saat ensimmäisen `LUMO.md`-tiedoston.
 
 ## integrations.title
 
@@ -264,7 +270,9 @@ Claude Code, Proton Mail ja editorien liitännät
 
 ## integrations.claude
 
-lumo-cli lukee Claude Coden muotoisia koukkujen, MCP-palvelinten, aliagenttien, vinoviivakomentojen, käyttöoikeuksien ja lisäosien määrityksiä. Se lataa myös Agent Skills -taitoja. Ota Claude Codessa aktivoidut lisäosat käyttöön valitsimella `--claude-plugins`.
+lumo-cli lukee Claude Coden muotoisia koukkujen, MCP-palvelinten, aliagenttien, vinoviivakomentojen, käyttöoikeuksien ja lisäosien määrityksiä. Se lataa myös Agent Skills -taitoja. Claude Codeen asennetut lisäosat ovat poissa käytöstä lumo-cli:ssä, kunnes otat ne käyttöön valitsimella `--claude-plugins` tai asetuksella `claudePlugins`.
+
+Asenna lisäosa suoraan komennolla `lumo-cli plugin add owner/repo`. Jos käytät lisäosaluetteloa, suorita ensin `lumo-cli plugin marketplace add owner/repo` ja sitten `lumo-cli plugin add name@marketplace`. Gitistä asennetut lisäosat päivittyvät oletusarvoisesti kerran päivässä vuorovaikutteisen istunnon alkaessa. lumo-cli:n asetukset voi määrittää valinnaisessa `.lumo-plugin/plugin.json`-manifestitiedostossa.
 
 Mukana tulevat 15 Proton-lisäosaa sisältävät 68 taitoa Lumon sovelluksista. Aluksi kaikki lisäosat ovat poissa käytöstä. Listaa ne komennolla `lumo-cli proton-plugins` tai ota yksi niistä käyttöön komennolla `lumo-cli proton-plugins enable engineering`.
 
@@ -272,7 +280,7 @@ Tarkista palvelimet komennolla `lumo-cli mcp list`. Kirjaudu selaimessa OAuthill
 
 ## integrations.mail
 
-Suorita `lumo-cli mcp add proton-mail`. Anna pyydettäessä Proton Mail Bridgestä saamasi käyttäjätunnus ja salasana. Bridge purkaa viestien salauksen tällä tietokoneella. Lumo voi luetella viestejä, hakea niistä ja lukea niitä. Komentorivityökalu käsittelee sähköpostia ulkopuolisena sisältönä. Lähettäminen vaatii aina hyväksynnän, myös tilassa `yolo`.
+Suorita `lumo-cli mcp add proton-mail`. Anna pyydettäessä Proton Mail Bridgestä saamasi käyttäjätunnus ja salasana. Bridge purkaa viestien salauksen tällä tietokoneella. Lumo voi luetella viestejä, hakea niistä ja lukea niitä. Komentorivityökalu käsittelee sähköpostia ulkopuolisena sisältönä. Tiloissa `ask` ja `auto-edit` se pyytää luvan jokaiseen lähetykseen. Tilassa `yolo` se ohittaa tämän kyselyn.
 
 ## integrations.zed
 
@@ -302,7 +310,7 @@ Mallit, kiintiö ja API-krediitit
 
 ## quota.models
 
-Oletusmalli on `lumo-max`. Tilausta käytettäessä tilarivi näyttää Maxin ja Liten viestisaldot erikseen. Mallit `lumo-lite`, `apertus-15` ja `lumo-preview` sekä valinta `auto` käyttävät Liten kiintiötä. Preview-mallin saatavuus voi vaihdella. Uusien kuvien tarkasteluun käytetään Liteä. Kuvien luonnilla on oma kiintiönsä.
+Oletusmalli on `lumo-max`. Tilausta käytettäessä tilarivi näyttää Maxin ja Liten viestisaldot erikseen. Mallit `lumo-lite`, `apertus-15` ja `lumo-preview` sekä valinta `auto` käyttävät Liten kiintiötä. Preview-mallin saatavuus voi vaihdella. Lite kuvailee uudet kuvat Maxille. Siihen kuluu yksi Lite-viesti jokaisessa vaiheessa, jossa on uusia kuvia. Kuvien luonnilla on oma kiintiönsä.
 
 ## quota.apikey
 
@@ -312,7 +320,9 @@ Kun kirjaudut sisään tilauksellasi, `lumo-cli keys` näyttää avaimet ja niid
 
 Tilauksen kiintiöstä kuluu yksi viesti joka kierroksella, myös jokaisessa aliagentin vaiheessa. Otsikon luominen automaattisesti maksaa yhden Lite-viestin. Voit ohittaa otsikon luonnin valitsimella `--no-title`. Tarkista tilauksen jäljellä oleva kiintiö komennolla `/limits`.
 
-Tilarivi näyttää, kuinka suuri osa kontekstista on käytössä. Kun käyttö saavuttaa oletusrajan 85 %, komentorivityökalu tyhjentää vanhoja työkalutuloksia viestejä kuluttamatta. Tarvittaessa se tiivistää keskustelun aiempia osia, mikä kuluttaa tilauksesta yhden viestin. Istunnon aikana `read_output` hakee pitkistä tuloksista pois jätetyt osat.
+Lumo käyttää työkaluja, kunnes se pystyy vastaamaan. Vaiheiden määrää ei oletusarvoisesti rajoiteta. Lumo pysähtyy, kun viides samanlainen työkalukutsu antaa saman tuloksen tai kun tilauksen viestejä on jäljellä enintään varalle jätetty määrä (oletuksena 50). Vuorovaikutteisessa istunnossa Lumo kysyy, jatketaanko. Aseta varalle jätettävien viestien määrä valitsimella `--quota-reserve <n>` tai vaiheiden enimmäismäärä valitsimella `--max-turns <n>`.
+
+Lumo jatkaa pituusrajan vuoksi kesken jäänyttä vastausta. Tilarivi näyttää, kuinka suuri osa kontekstista on käytössä, kuvat mukaan lukien. Kun käyttö saavuttaa oletusrajan 85 %, komentorivityökalu poistaa vanhat kuvat ja työkalujen aiemmat tulosteet viestejä kuluttamatta. Tarvittaessa se tiivistää keskustelun aiempia osia ja säilyttää pyynnön sekä viimeisimmät vaiheet. Tiivistämiseen kuluu tilauksen kiintiöstä yksi viesti. Jos vaihe ei vieläkään mahdu konteksti-ikkunaan, työkalu tekee tilaa ja yrittää uudelleen. Istunnon aikana `read_output` hakee pitkistä tuloksista pois jätetyt osat.
 
 ## quota.try
 

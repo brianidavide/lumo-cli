@@ -11,7 +11,7 @@
     "@type": "SoftwareApplication",
     "name": "lumo-cli",
     "softwareVersion": "0.12.0",
-    "description": "Epävirallinen Proton Lumo -pääteagentti kehittäjille. Lue ja muokkaa tiedostoja, hae koodista ja aja shell-komentoja Lumo-tilauksella tai API-avaimella.",
+    "description": "Proton Lumon epävirallinen pääteagentti. Lue ja muokkaa tiedostoja, hae koodista ja verkosta, aja komentoja. Kirjoita, tutki, kehitä. Tilaus tai API-avain.",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": [
       "Linux",

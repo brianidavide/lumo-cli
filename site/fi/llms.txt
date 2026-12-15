@@ -1,8 +1,8 @@
 # lumo-cli
 
-> lumo-cli on epävirallinen pääteagentti Proton Lumoa käyttäville kehittäjille. Se lukee ja muokkaa paikallisia tiedostoja, hakee koodista ja suorittaa komentotulkin komentoja. Käytä Lumo-tilausta tai Lumon API-avainta. Projekti on itsenäinen, eikä sillä ole sidoksia Protoniin.
+> lumo-cli on epävirallinen pääteagentti Proton Lumolle. Se lukee ja muokkaa paikallisia tiedostoja, hakee tietoa koodista ja verkosta sekä suorittaa komentotulkin komentoja kirjoitus-, tutkimus- ja kehitystyössä. Käytä Lumo-tilausta tai Lumon API-avainta. Projekti on itsenäinen, eikä sillä ole sidoksia Protoniin.
 
-Komentorivityökalu toimii Linuxissa, macOS:ssä ja Windowsissa. Se salaa jokaisen Lumolle lähetettävän pyynnön viestisisällön. Asiakasohjelman työkalumääritykset kulkevat salatun viestisisällön ulkopuolella. Jos valitset toisen palveluntarjoajan, se saa tiedot JSON-muodossa ilman Lumon salausta. Oletusarvoisesti komentorivityökalu tallentaa keskustelut paikallisesti salaamattomassa JSON-muodossa.
+Komentorivityökalu toimii Linuxissa, macOS:ssä ja Windowsissa. Se salaa jokaisen Lumolle lähetettävän pyynnön viestisisällön. Asiakasohjelman työkalumääritykset kulkevat salatun viestisisällön ulkopuolella. Jos valitset toisen palveluntarjoajan, se saa tiedot JSON-muodossa ilman Lumon salausta. Oletusarvoisesti komentorivityökalu tallentaa keskustelun paikallisesti salaamattomassa JSON-muodossa aina vaiheen valmistuttua.
 
 ## Asennus ja käyttö
 
@@ -12,6 +12,7 @@ Komentorivityökalu toimii Linuxissa, macOS:ssä ja Windowsissa. Se salaa jokais
 ## Tekniset ohjeet
 
 - [Protokollan kuvaus](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/protocollo-lumo.md): Kirjautuminen, keskustelujen salaus, kiintiö ja kuvien käsittely. Italiaksi.
+- [Lisäosaopas](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/plugin.md): Lisäosan asentaminen kansiosta, Git-tietovarastosta tai lisäosaluettelosta ja sen asetusten määrittäminen lumo-cli:tä varten.
 - [Mallien vertailu](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/benchmark-modelli.md): Tehtävien pisteet, viestimäärät, suoritusajat ja otoskoot. Italiaksi.
 - [Etenemissuunnitelma](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/ROADMAP.md): Päivätyt välitavoitteet ja tunnetut rajoitukset.
 

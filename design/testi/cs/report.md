@@ -25,3 +25,9 @@ Návod čtenáři vyká, tlačítka používají infinitiv. Výraz „plan“ v 
 „Long pastes fold onscreen“ popisuji jako sbalení dlouhého vloženého textu pouze na obrazovce. „Ring the bell“ překládám jako zvukový signál. „Weekdays“ u příkladu plánování znamená pondělí až pátek podle příkazu crontab.
 
 Při kontrole nevznikly další věcné otázky. Překlad nepřidává nová tvrzení o produktu.
+
+## Aggiornamento v0.16.1
+
+Změnilo se 10 ze 70 bloků stránky. Oba příklady příkazů a všech 63 úseků kódu v řádku v těchto blocích odpovídají anglickému znění. V `llms.txt` se změnily dva řádky a přibyl odkaz na příručku k pluginům. Cíle i pořadí všech 12 odkazů odpovídají anglické předloze. V JSON se změnil pouze popis aplikace. Titulek pro vyhledávání má 56 znaků a meta popis 133. Všechny tři otázky i odpovědi se na všech třech místech doslova shodují.
+
+`controlli.py` nemá pravidla pro češtinu. U všech deseti bloků jsem ručně zkontroloval větnou stavbu, stručnost, terminologii a věcnou shodu. „Enter steers the current reply“ překládám jako „Stisknutím Enter upřesníte zadání pro aktuální odpověď“. Kdy se zpráva uplatní, uvádí následující věta. „Marketplace“ překládám jako „tržiště“. Žádné otázky nezůstaly otevřené.

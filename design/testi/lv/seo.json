@@ -11,7 +11,7 @@
     "@type": "SoftwareApplication",
     "name": "lumo-cli",
     "softwareVersion": "0.12.0",
-    "description": "Neoficiāls Proton Lumo termināļa aģents programmētājiem. Ar Lumo plānu vai Lumo API atslēgu lasa un labo failus, meklē kodā un izpilda čaulas komandas.",
+    "description": "Neoficiāls Proton Lumo CLI aģents raksta, pēta un programmē. Ar plānu vai API atslēgu lasa un labo failus, meklē kodā un tīmeklī, izpilda čaulas komandas.",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": [
       "Linux",

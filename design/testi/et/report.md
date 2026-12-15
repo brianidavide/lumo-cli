@@ -17,3 +17,11 @@ Tõlke aluseks on versiooni v0.12.0 ingliskeelne leht, otsinguandmed ja `llms.tx
 Juhistes on ainsuse teine pööre ja enamasti käskiv kõneviis, näiteks „vali“ ja „käivita“. Läbivas tekstis vastab inglise sõnale *CLI* „käsureaprogramm“, lühikestes otsingutekstides on kasutusel „CLI“. *Plan* on arvelduse kontekstis „pakett“, režiimi nimi `plan` säilitab käsureal kasutatava kuju.
 
 „Replies longer than ten seconds ring the bell“ on tõlgitud vastamise kestuse ja terminali helisignaali kaudu. „Long pastes fold onscreen“ on sõnastatud kasutaja vaatenurgast: ekraanil lühendatud tekst jõuab Lumosse tervikuna. Näidispäring ja terminali vastus jäid ingliskeelseks ning jaluses on programmi keel eraldi kirjas.
+
+## Aggiornamento v0.16.1
+
+Kontrollisin kümmet uuendatud jaotist. Nende kaks käsunäidet ja 63 tekstisisest koodilõiku kattuvad ingliskeelse lähtetekstiga. Kõik kolm küsimust ja vastust on lehel, andmetes `FAQPage` ja failis `llms.txt` sõna-sõnalt samad. Kontrollisin faili `llms.txt` kõigi 12 lingi sihtkohti, sealhulgas uut pistikprogrammide juhendi linki.
+
+Otsingupealkirjas on 50, otsingukirjelduses 140 ja rakenduse kirjelduses 152 tähemärki. `controlli.py` eesti keelt ei toeta. Võrdlesin tõlget ingliskeelse tekstiga ning lugesin juhised läbi, pöörates tähelepanu käskivale kõneviisile ja sellele, millal programm luba küsib.
+
+Inglise lauses „Use `/memory` to see them“ viitab „them“ projekti otsustele ja eelistustele. Tõlkes „Neid näed käsuga `/memory`“ jääb viide eelmise lause juurde ja käsk on lause lõpus.

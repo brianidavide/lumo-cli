@@ -118,9 +118,9 @@ lumo-cli status
 lumo-cli
 ```
 
-During a reply, Enter sends a correction after the current tool finishes. If the reply has ended, the correction becomes the next prompt. Alt+Enter queues text for the next reply. Esc stops the current reply.
+Type while Lumo works. Enter steers the current reply at the next step, after any running tool finishes. If the reply ends first, the message becomes the next prompt. Alt+Enter queues it for the next reply. Esc stops the current reply.
 
-Ctrl+V attaches a clipboard image (Linux needs `wl-paste` or `xclip`). Long pastes fold onscreen and reach Lumo in full. The terminal title indicates activity. By default, replies longer than ten seconds ring the bell.
+The terminal renders Markdown tables and code blocks. Ctrl+V attaches a clipboard image (Linux needs `wl-paste` or `xclip`). Long pastes fold onscreen and reach Lumo in full. The terminal title indicates activity. By default, replies longer than ten seconds ring the bell.
 
 ## example.title
 
@@ -168,7 +168,9 @@ Replay edit
 
 Attach PDFs or Office files (DOCX, ODT, XLSX, ODS or RTF) with `@path`. The CLI extracts their text and can read several files together. It can apply multiple edits to one file in one call. Documents save as Markdown and Word, with PDF on request. Slides save as PowerPoint and generated images go in `./lumo-images/`.
 
-Lumo searches the web through Proton. Local `fetch_url` requests can reach localhost and require approval for private addresses.
+For a writing task, ask Lumo to read two drafts, compare their claims and save a summary. For research, Lumo can search the web through Proton. Local `fetch_url` requests can reach localhost and private network addresses.
+
+Reasoning is on by default for any request. Use `/thinking` to switch it off. For work with several steps, Lumo shows its task list (`todo_write`) in the terminal. Long commands such as builds can run in the background. Background jobs stop when the CLI exits.
 
 ## work.schedules
 
@@ -192,7 +194,7 @@ Press Shift+Tab or use `/mode` to switch modes during a session.
 | --- | --- |
 | `ask` (default) | Reads files. Asks before edits and shell commands. |
 | `auto-edit` | Makes ordinary edits. Asks before shell commands. |
-| `yolo` | Runs ordinary tools without asking. |
+| `yolo` | Skips built-in prompts and marks risky actions in the output. |
 | `plan` | Reads and searches. |
 
 ## permissions.try
@@ -205,13 +207,13 @@ Add web content to this session.
 
 ## permissions.guards
 
-Even in `yolo`, flagged actions require approval. Examples include uploads, `git push`, administrator commands, access to credentials or `.env` files, and edits outside the project. Without a way to ask, the CLI refuses them. These checks do not sandbox the shell.
+In `ask` and `auto-edit`, flagged actions require approval even with an `allow` rule. Examples include uploads, requests to private addresses, `git push`, administrator commands, credential or `.env` access, and edits outside the project. Without an approver, the CLI refuses them. These checks do not sandbox the shell.
 
-After untrusted outside content enters a session, `auto-edit` and `yolo` ask before further edits and commands. The CLI strips invisible controls from outside files and MCP results.
+After untrusted outside content enters a session, `auto-edit` asks before further actions. The CLI strips invisible controls from outside files and MCP results.
 
 ## permissions.rules
 
-At an ordinary approval prompt, `s` saves an allow rule in `.lumo/settings.local.json` for later sessions. Claude Code permission rules give `deny` precedence over `ask`, and `ask` over `allow`. An allow rule cannot bypass a flagged action.
+At an ordinary approval prompt, `s` saves an allow rule in `.lumo/settings.local.json` for later sessions. Claude Code permission rules give `deny` precedence over `ask`, and `ask` over `allow`. An explicit `ask` rule or a hook can require approval even in `yolo`.
 
 ## permissions.trust
 
@@ -248,7 +250,9 @@ Custom services go in `~/.config/lumo-cli/providers.json`. Local tools require a
 
 ## data.history
 
-By default, the CLI saves conversations as plain JSON under `~/.config/lumo-cli/sessions/`. They do not sync with the web app. Start with `--no-save` to skip saving the conversation. Name a session with `-n` or `/rename`. Resume this folder’s latest with `-c`, or use `-r <session-id>`.
+By default, the CLI saves the session as plain JSON under `~/.config/lumo-cli/sessions/` after each step. After a crash, `-r <session-id>` resumes from the last saved step. If the connection to Lumo drops, the CLI retries the step for about two minutes. Esc stops the wait.
+
+Sessions do not sync with the web app. Start with `--no-save` to skip saving the conversation. Name a session with `-n` or `/rename`. Resume this folder’s latest with `-c`.
 
 ```sh
 lumo-cli sessions search "installation"
@@ -256,7 +260,9 @@ lumo-cli export
 lumo-cli export --json
 ```
 
-Export defaults to Markdown. Lumo can search and read this folder’s earlier sessions. Its `remember` tool writes project notes to `./LUMO.md` under the usual edit permissions.
+Export defaults to Markdown. Lumo can search and read this folder’s earlier sessions. At session start it recalls project decisions and preferences from `~/.config/lumo-cli/projects/<project>/memory/`. Use `/memory` to see them.
+
+For shared instructions, Lumo reads `LUMO.md` (or `CLAUDE.md`) and `AGENTS.md` from the repository root down to the working folder. Run `/init` to create a first `LUMO.md`.
 
 ## integrations.title
 
@@ -264,7 +270,9 @@ Claude Code, Proton Mail and editor integrations
 
 ## integrations.claude
 
-lumo-cli reads Claude Code formats for hooks, MCP servers, sub-agents, slash commands, permissions and plugins. It also loads Agent Skills. Use `--claude-plugins` for plugins enabled in Claude Code.
+lumo-cli reads Claude Code formats for hooks, MCP servers, sub-agents, slash commands, permissions and plugins. It also loads Agent Skills. Plugins installed in Claude Code stay off in lumo-cli unless you opt in with `--claude-plugins` or the `claudePlugins` setting.
+
+Install directly with `lumo-cli plugin add owner/repo`. For a marketplace, run `lumo-cli plugin marketplace add owner/repo`, then `lumo-cli plugin add name@marketplace`. By default, plugins installed from Git update once a day when an interactive session starts. An optional `.lumo-plugin/plugin.json` manifest holds lumo-cli settings.
 
 The 15 bundled Proton plugins contain 68 skills from the Lumo apps. All start disabled. List them with `lumo-cli proton-plugins` or enable one with `lumo-cli proton-plugins enable engineering`.
 
@@ -272,7 +280,7 @@ Use `lumo-cli mcp list` to check servers and `lumo-cli mcp login <name>` for bro
 
 ## integrations.mail
 
-Run `lumo-cli mcp add proton-mail`. When prompted, enter the username and password from Proton Mail Bridge. Bridge decrypts mail on this computer. Lumo can list, search and read messages. The CLI treats mail as outside content. Sending always requires approval, even in `yolo`.
+Run `lumo-cli mcp add proton-mail`. When prompted, enter the username and password from Proton Mail Bridge. Bridge decrypts mail on this computer. Lumo can list, search and read messages. The CLI treats mail as outside content. Sending asks for approval each time in `ask` and `auto-edit`. In `yolo` it skips that prompt.
 
 ## integrations.zed
 
@@ -302,7 +310,7 @@ Models, quota and API credits
 
 ## quota.models
 
-`lumo-max` is the default. On a plan, the status line shows separate Max and Lite balances. `lumo-lite`, `apertus-15`, `lumo-preview` and `auto` use the Lite allowance. Preview availability can vary. Steps that inspect new images use Lite. Image generation has a separate allowance.
+`lumo-max` is the default. On a plan, the status line shows separate Max and Lite balances. `lumo-lite`, `apertus-15`, `lumo-preview` and `auto` use the Lite allowance. Preview availability can vary. Lite describes new images for Max at a cost of one Lite message per step with new images. Image generation has a separate allowance.
 
 ## quota.apikey
 
@@ -312,7 +320,9 @@ With plan sign-in, `lumo-cli keys` lists keys and expiry dates. `lumo-cli keys c
 
 On a plan, each round uses one message, including each sub-agent step. Automatic titles cost one Lite message. Use `--no-title` to skip them. Enter `/limits` to check the plan balance.
 
-The status line shows context usage. At 85% by default, the CLI clears old tool output at no message cost. If needed, it summarizes older exchanges for one message on the plan. During the session, `read_output` retrieves omitted parts of long results.
+Lumo uses tools until it can answer. There is no default step limit. It stops on the fifth identical call with the same result or when remaining plan messages fall to or below the reserve (50 by default). Interactive sessions ask whether to continue. Set the reserve with `--quota-reserve <n>` or a step limit with `--max-turns <n>`.
+
+Lumo continues replies cut short by the length limit. The status line shows context usage, including images. At 85% by default, the CLI clears old images and tool output at no message cost. If needed, it summarizes older exchanges for one plan message and keeps the request and latest steps. If a step still exceeds the context window, the CLI makes room and retries it. During the session, `read_output` retrieves omitted parts of long results.
 
 ## quota.try
 

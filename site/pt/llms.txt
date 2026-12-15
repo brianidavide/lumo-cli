@@ -1,8 +1,8 @@
 # lumo-cli
 
-> O lumo-cli é um agente de terminal não oficial para quem programa com o Proton Lumo. Lê e edita ficheiros locais, pesquisa código e executa comandos da shell. Usa um plano Lumo ou uma chave da API do Lumo. O projeto é independente e não tem qualquer vínculo com a Proton.
+> O lumo-cli é um agente de terminal não oficial para o Proton Lumo. Para escrever, investigar ou programar, podes usá-lo para ler e editar ficheiros locais, pesquisar no código e na Web e executar comandos da shell. Usa um plano Lumo ou uma chave da API do Lumo. O projeto é independente e não tem qualquer vínculo com a Proton.
 
-A CLI funciona em Linux, macOS e Windows. Cifra o conteúdo das mensagens em cada pedido ao Lumo. As definições das ferramentas do cliente seguem fora do corpo cifrado da mensagem. Se escolheres outro fornecedor, este recebe JSON sem a cifragem do Lumo. Por predefinição, a CLI guarda as conversas localmente em JSON sem cifragem.
+A CLI funciona em Linux, macOS e Windows. Cifra o conteúdo das mensagens em cada pedido ao Lumo. As definições das ferramentas do cliente seguem fora do corpo cifrado da mensagem. Se escolheres outro fornecedor, este recebe JSON sem a cifragem do Lumo. Por predefinição, a CLI guarda as conversas localmente em JSON sem cifragem após cada passo concluído.
 
 ## Instalação e utilização
 
@@ -12,6 +12,7 @@ A CLI funciona em Linux, macOS e Windows. Cifra o conteúdo das mensagens em cad
 ## Documentação técnica
 
 - [Notas sobre o protocolo](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/protocollo-lumo.md): início de sessão, cifragem de conversas, quota e tratamento de imagens. Em italiano.
+- [Guia de plugins](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/plugin.md): como instalar plugins a partir de uma pasta, de um repositório Git ou de um catálogo e configurar um plugin para o lumo-cli.
 - [Teste comparativo de modelos](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/benchmark-modelli.md): pontuações das tarefas, números de mensagens, tempos e dimensões das amostras. Em italiano.
 - [Roteiro](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/ROADMAP.md): etapas do projeto com as respetivas datas e limitações conhecidas.
 

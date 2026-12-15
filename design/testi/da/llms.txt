@@ -1,8 +1,8 @@
 # lumo-cli
 
-> lumo-cli er en uofficiel terminalagent til udviklere, der bruger Proton Lumo. Den læser og redigerer lokale filer, søger i kode og kører shellkommandoer. Brug et Lumo-abonnement eller en API-nøgle til Lumo. Projektet er uafhængigt og har ingen tilknytning til Proton.
+> lumo-cli er en uofficiel terminalagent til Proton Lumo. Den læser og redigerer lokale filer, søger i kode og på nettet og kører shellkommandoer til skriveopgaver, research og udvikling. Brug et Lumo-abonnement eller en API-nøgle til Lumo. Projektet er uafhængigt og har ingen tilknytning til Proton.
 
-CLI'en kører på Linux, macOS og Windows. Den krypterer beskedindholdet i hvert kald til Lumo. Klientens værktøjsdefinitioner sendes uden for det krypterede beskedindhold. Vælger du en anden udbyder, modtager den almindelig JSON uden Lumos kryptering. Som standard gemmer CLI'en samtaler lokalt som ukrypteret JSON.
+CLI'en kører på Linux, macOS og Windows. Den krypterer beskedindholdet i hvert kald til Lumo. Klientens værktøjsdefinitioner sendes uden for det krypterede beskedindhold. Vælger du en anden udbyder, modtager den almindelig JSON uden Lumos kryptering. Som standard gemmer CLI'en samtaler lokalt som ukrypteret JSON efter hvert afsluttet trin.
 
 ## Installation og brug
 
@@ -12,6 +12,7 @@ CLI'en kører på Linux, macOS og Windows. Den krypterer beskedindholdet i hvert
 ## Teknisk dokumentation
 
 - [Protokolnoter](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md): Login, chatkryptering, kvoter og billedhåndtering. På italiensk.
+- [Vejledning til plugins](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/plugin.md): Installér plugins fra en mappe, et Git-repositorium eller en markedsplads. Konfigurer et plugin til lumo-cli.
 - [Sammenligning af modeller](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md): Point pr. opgave, antal beskeder, tidsmålinger og antal kørsler. På italiensk.
 - [Køreplan](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md): Milepæle med datoer og kendte begrænsninger.
 

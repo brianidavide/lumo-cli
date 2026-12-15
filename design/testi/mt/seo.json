@@ -11,7 +11,7 @@
     "@type": "SoftwareApplication",
     "name": "lumo-cli",
     "softwareVersion": "0.12.0",
-    "description": "Aġent tat-terminal mhux uffiċjali għal żviluppaturi bi Proton Lumo. Aqra u editja fajls, fittex fil-kodiċi u ħaddem kmandi shell bi pjan jew ċavetta API.",
+    "description": "CLI mhux uffiċjali għal Proton Lumo bi pjan jew ċavetta API. Aqra u editja fajls, fittex fil-kodiċi u online. Uża x-shell għal kitba, riċerka u żvilupp.",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": [
       "Linux",

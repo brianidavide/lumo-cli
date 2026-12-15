@@ -1,8 +1,8 @@
 # lumo-cli
 
-> lumo-cli je neoficiální agent pro vývojáře, kteří používají Proton Lumo v terminálu. Čte a upravuje místní soubory, prohledává kód a spouští příkazy shellu. Můžete použít tarif Lumo nebo klíč k API Lumo. Projekt je nezávislý a není spojen se společností Proton.
+> lumo-cli je neoficiální agent pro Proton Lumo v terminálu. Čte a upravuje místní soubory, prohledává kód i web a spouští příkazy shellu při psaní, rešerších a vývoji. Můžete použít tarif Lumo nebo klíč k API Lumo. Projekt je nezávislý a není spojen se společností Proton.
 
-CLI běží v Linuxu, macOS a Windows. V každém požadavku na Lumo šifruje obsah zpráv. Definice nástrojů klienta se přenášejí mimo zašifrované tělo zprávy. Pokud zvolíte jiného poskytovatele, dostane běžný JSON bez šifrování používaného v Lumo. Ve výchozím nastavení ukládá CLI konverzace místně jako nešifrovaný JSON.
+CLI běží v Linuxu, macOS a Windows. V každém požadavku na Lumo šifruje obsah zpráv. Definice nástrojů klienta se přenášejí mimo zašifrované tělo zprávy. Pokud zvolíte jiného poskytovatele, dostane běžný JSON bez šifrování používaného v Lumo. Ve výchozím nastavení ukládá CLI konverzace po každém dokončeném kroku místně jako nešifrovaný JSON.
 
 ## Instalace a použití
 
@@ -12,6 +12,7 @@ CLI běží v Linuxu, macOS a Windows. V každém požadavku na Lumo šifruje ob
 ## Technická dokumentace
 
 - [Poznámky k protokolu](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/protocollo-lumo.md): Přihlášení, šifrování chatu, kvóty a práce s obrázky. Italsky.
+- [Příručka k pluginům](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/plugin.md): Instalace pluginů ze složky, repozitáře Git nebo tržiště a nastavení pluginu pro lumo-cli.
 - [Srovnávací test modelů](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/benchmark-modelli.md): Výsledky úloh, počty zpráv, naměřené časy a velikost vzorku. Italsky.
 - [Plán vývoje](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/ROADMAP.md): Milníky s termíny a známá omezení.
 

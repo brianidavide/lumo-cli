@@ -11,7 +11,7 @@
     "@type": "SoftwareApplication",
     "name": "lumo-cli",
     "softwareVersion": "0.12.0",
-    "description": "Neslužbeni terminalski agent za Proton Lumo. Programeri uz paket Lumo ili ključ za API čitaju i uređuju datoteke, pretražuju kôd i izvode naredbe ljuske.",
+    "description": "Neslužbeni CLI agent za Proton Lumo (paket/API ključ) čita i uređuje datoteke, pretražuje kôd i web, rabi naredbe ljuske za pisanje, istraživanje i razvoj.",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": [
       "Linux",

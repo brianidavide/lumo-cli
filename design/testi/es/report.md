@@ -34,3 +34,17 @@ Se usa el tuteo en las instrucciones y el infinitivo en los botones. «Cuota» d
 - En los metadatos, «por defecto» y «clave API» permiten conservar la diferencia entre el plan predeterminado y el consumo de créditos dentro del límite de caracteres.
 
 La traducción no introduce afirmaciones adicionales. No quedan dudas sobre el texto de origen.
+
+## Aggiornamento v0.16.1
+
+Se revisaron los 10 bloques actualizados de la página, la descripción de SoftwareApplication y 3 líneas de `llms.txt` (presentación, datos y guía de plugins). Los otros 60 bloques se conservaron íntegros. En los 10 bloques revisados, los 2 bloques de código y los 63 fragmentos de código en línea coinciden con el inglés. Los 12 destinos de los enlaces de `llms.txt` coinciden con el original. Las 3 preguntas frecuentes y sus respuestas coinciden en los tres archivos.
+
+| Texto | Palabras | Oraciones | Oraciones de más de 28 palabras |
+| --- | ---: | ---: | ---: |
+| 10 bloques de la página | 1.101 | 95 | 0 |
+| Descripción de SoftwareApplication | 45 | 3 | 0 |
+| 3 líneas de `llms.txt` | 146 | 10 | 0 |
+
+El recuento excluye las tablas, los bloques de código y los destinos de los enlaces. Cada fragmento de código en línea cuenta como una palabra. El título de búsqueda tiene 57 caracteres y la descripción de búsqueda, 155. Como `controlli.py` solo admite inglés e italiano, el español se revisó mediante lectura y cotejo con el original.
+
+Se mantuvo el tuteo. «Steers the current reply» se tradujo como «Lumo tiene en cuenta tu mensaje en el siguiente paso». Se usó «catálogo» para el lugar desde el que se instalan plugins y se conservó `marketplace` en los comandos. No quedan dudas de traducción.

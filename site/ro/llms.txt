@@ -1,8 +1,8 @@
 # lumo-cli
 
-> lumo-cli este un agent neoficial pentru dezvoltatorii care folosesc Proton Lumo în terminal. Citește și editează fișiere locale, caută în cod și rulează comenzi shell. Folosește un plan Lumo sau o cheie API Lumo. Proiectul este independent, fără afiliere la Proton.
+> lumo-cli este un agent neoficial pentru Proton Lumo în terminal. Îl poți folosi pentru redactare, cercetare și dezvoltare. Citește și editează fișiere locale, caută în cod și pe web și rulează comenzi shell. Folosește un plan Lumo sau o cheie API Lumo. Proiectul este independent, fără afiliere la Proton.
 
-CLI-ul rulează pe Linux, macOS și Windows. Criptează conținutul mesajelor din fiecare cerere către Lumo. Definițiile instrumentelor clientului se transmit în afara corpului criptat al mesajului. Dacă alegi alt furnizor, acesta primește datele în format JSON, fără criptarea oferită de Lumo. Implicit, CLI-ul salvează conversațiile local în format JSON necriptat.
+CLI-ul rulează pe Linux, macOS și Windows. Criptează conținutul mesajelor din fiecare cerere către Lumo. Definițiile instrumentelor clientului se transmit în afara corpului criptat al mesajului. Dacă alegi alt furnizor, acesta primește datele în format JSON, fără criptarea oferită de Lumo. Implicit, CLI-ul salvează conversațiile local în format JSON necriptat după fiecare pas încheiat.
 
 ## Instalare și utilizare
 
@@ -12,6 +12,7 @@ CLI-ul rulează pe Linux, macOS și Windows. Criptează conținutul mesajelor di
 ## Documentație tehnică
 
 - [Note despre protocol](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/protocollo-lumo.md): autentificare, criptarea conversațiilor, cote și gestionarea imaginilor. În italiană.
+- [Ghid pentru pluginuri](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/plugin.md): cum instalezi pluginuri dintr-un director, dintr-un depozit Git sau dintr-un catalog și cum configurezi un plugin pentru lumo-cli.
 - [Evaluarea modelelor](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/benchmark-modelli.md): scoruri pe sarcini, număr de mesaje, durate și dimensiunile eșantioanelor. În italiană.
 - [Plan de dezvoltare](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/ROADMAP.md): etape cu date și limitări cunoscute.
 

@@ -11,7 +11,7 @@
     "@type": "SoftwareApplication",
     "name": "lumo-cli",
     "softwareVersion": "0.12.0",
-    "description": "Nieoficjalny agent terminalowy dla programistów. Z planem Lumo lub kluczem API Lumo czyta i edytuje pliki, przeszukuje kod i wykonuje polecenia powłoki.",
+    "description": "Nieoficjalny agent Proton Lumo (plan lub klucz API) do pisania, badań i kodowania. Czyta i edytuje pliki, szuka w kodzie i sieci, wykonuje komendy powłoki.",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": [
       "Linux",

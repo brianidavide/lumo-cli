@@ -21,3 +21,17 @@ Le istruzioni si rivolgono al lettore con il tu. Le descrizioni indicano quando 
 «Alle 9 dal lunedì al venerdì» esplicita l’orario della pianificazione. «Con un oggetto per riga» descrive il formato JSON di Claude Code. «Messaggi rimasti» rende il saldo del piano dove la riga di stato mostra il numero di messaggi. «Non isolano la shell in una sandbox» conserva il limite dei controlli. Le etichette della demo usano «ripeti» perché l’azione si può provare di nuovo.
 
 Nessuna affermazione aggiunta. Nessun dubbio aperto.
+
+## Aggiornamento v0.16.1
+
+Sono cambiati 10 dei 70 blocchi della pagina. In questi 10 blocchi i 2 esempi di terminale e i 63 frammenti di codice in linea corrispondono all’inglese. In `llms.txt` sono cambiati i due paragrafi iniziali ed è comparso il link alla guida ai plugin. Tutti i 12 link puntano alle stesse destinazioni dell’indice inglese. Le tre FAQ coincidono parola per parola nella pagina, nei dati strutturati e nell’indice.
+
+| Testo controllato con `controlli.py --lang it --tone sobrio` | Parole | Frasi | Sintassi | Sintesi | Prosa | Vocabolario |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Dieci blocchi della pagina | 1.053 | 98 | 2 | 1 | 0 | 0 |
+| Descrizione di SoftwareApplication | 28 | 2 | 0 | 0 | 0 | 0 |
+| Tre passaggi aggiornati di llms.txt | 143 | 10 | 0 | 0 | 0 | 0 |
+
+Le due segnalazioni di sintassi riguardano «disponibilità di Preview» e «generazione di immagini». La ripetizione riguarda le righe `ask` e `auto-edit` della tabella, dove chi legge deve poter verificare i permessi di ciascuna modalità. Nel JSON è cambiata solo la descrizione di SoftwareApplication, che occupa 155 caratteri. Il titolo e la descrizione per la ricerca ne occupano rispettivamente 60 e 152.
+
+«Confrontare ciò che affermano» riferisce il confronto alle affermazioni delle due bozze. «Se nessuno può approvarle» rende esplicito quando la CLI rifiuta le azioni segnalate. Per la quota Lite il costo è espresso per passaggio con nuove immagini. Nessun dubbio aperto.

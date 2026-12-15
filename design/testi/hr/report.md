@@ -22,3 +22,11 @@ U uputama se čitatelju obraćam u drugom licu množine. Oznake gumba imaju kra�
 Za »fold onscreen« upotrijebio sam »na zaslonu se prikazuje skraćeno« uz podatak da Lumo prima cijeli tekst. Kod označenih radnji opisano je da se i uz pravilo koje dopušta radnju i dalje traži odobrenje. Primjeri u terminalu ostaju na engleskom, a podnožje stranice navodi jezik programa.
 
 Otvorena pitanja za recenzenta: 0.
+
+## Aggiornamento v0.16.1
+
+Provjereno je deset ažuriranih blokova. Oba primjera naredbi i svi isječci koda u tekstu (63) podudaraju se s engleskim izvornikom. Sva tri pitanja i odgovori doslovno su isti na stranici, u podacima `FAQPage` i u datoteci `llms.txt`. Provjerena su odredišta svih 12 poveznica u toj datoteci, uključujući novu poveznicu na vodič za dodatke.
+
+Naslov za tražilice ima 54 znakova, opis za tražilice 148, a opis aplikacije 155. Alat `controlli.py` ne podržava hrvatski. Usporedbom s izvornikom provjereni su obraćanje u drugom licu množine i uvjeti pod kojima CLI traži odobrenje.
+
+Izraz »steers the current reply« prenesen je glagolskim izrazom »uzeti u obzir«. Iz rečenice se vidi da Lumo poruku uzima u obzir u sljedećem koraku, kad alat završi s radom.

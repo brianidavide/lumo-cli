@@ -34,3 +34,11 @@ Die Anleitung spricht den Leser mit „du“ an. Schaltflächen tragen kurze Bes
 - Die Kurzbeschreibungen kennzeichnen den Tarif mit „(Standard)“, damit auch die alternative Nutzung eines API-Schlüssels und der Credits im verfügbaren Platz erkennbar ist.
 
 Die Übersetzung enthält keine zusätzlichen Produktaussagen. Zum englischen Text sind keine Fragen offen.
+
+## Aggiornamento v0.16.1
+
+10 der 70 Seitenblöcke sind aktualisiert. Die beiden Codeblöcke und alle 63 Vorkommen von Codefragmenten im Fließtext und in der Tabelle dieser Abschnitte stimmen mit der englischen Vorlage überein. Die Tabelle enthält dieselben vier Modi und zwei Spalten. Alle 26 Linkziele der Seite und alle 12 im Index entsprechen der Vorlage. Die drei Fragen und Antworten sind auf der Seite, in FAQPage und im Index wortgleich.
+
+`controlli.py` unterstützt Deutsch nicht. Die 10 Blöcke wurden in der bisherigen Du-Form von Hand geprüft. Die Zählroutinen des Werkzeugs ergaben ohne Code, Überschriften und Tabellen 941 Wörter und 92 Satzsegmente, keines länger als 28 Wörter. Der Suchtitel umfasst 55 Zeichen, die Meta-Beschreibung 151 und die Beschreibung in SoftwareApplication 263.
+
+Für *Enter steers the current reply* beschreibt die Anleitung, wann Lumo die Nachricht berücksichtigt. *When remaining plan messages fall to or below the reserve* heißt hier »wenn das verbleibende Tarifkontingent die Reserve erreicht oder unterschreitet«. Es sind keine Fragen offen.

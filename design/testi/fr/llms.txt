@@ -1,8 +1,8 @@
 # lumo-cli
 
-> lumo-cli est un agent de terminal non officiel pour les développeurs qui utilisent Proton Lumo. Il lit et modifie les fichiers locaux, cherche dans le code et exécute des commandes shell. Utilisez un forfait Lumo ou une clé API Lumo. Le projet est indépendant et sans affiliation avec Proton.
+> lumo-cli est un agent de terminal non officiel pour Proton Lumo. Pour vos travaux de rédaction, de recherche ou de développement, il lit et modifie les fichiers locaux, cherche dans le code et sur le Web et exécute des commandes shell. Utilisez un forfait Lumo ou une clé API Lumo. Le projet est indépendant et sans affiliation avec Proton.
 
-La CLI fonctionne sous Linux, macOS et Windows. Elle chiffre le contenu des messages à chaque requête adressée à Lumo. Les définitions des outils du client circulent en dehors du corps chiffré du message. Si vous choisissez un autre fournisseur, il reçoit du JSON en clair, sans le chiffrement de Lumo. Par défaut, la CLI enregistre les conversations localement en JSON en clair.
+La CLI fonctionne sous Linux, macOS et Windows. Elle chiffre le contenu des messages à chaque requête adressée à Lumo. Les définitions des outils du client circulent en dehors du corps chiffré du message. Si vous choisissez un autre fournisseur, il reçoit du JSON en clair, sans le chiffrement de Lumo. Par défaut, la CLI enregistre les conversations localement en JSON en clair après chaque étape terminée.
 
 ## Installation et utilisation
 
@@ -12,6 +12,7 @@ La CLI fonctionne sous Linux, macOS et Windows. Elle chiffre le contenu des mess
 ## Documentation technique
 
 - [Notes sur le protocole](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md) : connexion, chiffrement des conversations, quotas et traitement des images. En italien.
+- [Guide des plugins](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/plugin.md) : installer des plugins depuis un répertoire, un dépôt Git ou un catalogue et configurer un plugin pour lumo-cli.
 - [Évaluation comparative des modèles](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md) : scores par tâche, nombre de messages, temps et tailles des échantillons. En italien.
 - [Feuille de route](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md) : jalons datés et limites connues.
 

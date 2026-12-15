@@ -22,3 +22,11 @@ Les consignes emploient le vouvoiement et les libellés, l’infinitif. « Forfa
 « Du lundi au vendredi » précise les jours de la tâche planifiée. « Un objet par ligne » décrit le format JSON de Claude Code. « Bac à sable » traduit le terme *sandbox* dans le passage sur les limites des contrôles du shell. « Évaluation comparative » désigne le benchmark et « avec raisonnement » les deux configurations correspondantes. Les boutons de démonstration emploient « rejouer » pour la modification et « relancer » pour la requête.
 
 Aucune affirmation ajoutée. Aucune question en suspens.
+
+## Aggiornamento v0.16.1
+
+Vérification des dix blocs mis à jour. Les deux exemples de commandes et les 63 passages de code en ligne correspondent à la source anglaise. Les trois questions et leurs réponses concordent mot pour mot entre la page, les données `FAQPage` et le fichier `llms.txt`. Les douze liens de ce fichier mènent aux mêmes destinations que dans la source, y compris le nouveau guide des plugins.
+
+Le titre pour la recherche compte 58 caractères, sa description 154 et celle de l’application 155. Le français ne figure pas parmi les langues de `controlli.py`. La relecture a porté en particulier sur le vouvoiement et les conditions dans lesquelles la CLI demande une autorisation.
+
+Dans le passage sur la touche Enter, « votre message devient la requête suivante » précise ce que devient le texte saisi si Lumo termine sa réponse entre-temps.

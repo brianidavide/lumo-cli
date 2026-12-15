@@ -118,9 +118,9 @@ lumo-cli status
 lumo-cli
 ```
 
-Durante una risposta, premi Enter per inviare una correzione appena lo strumento in uso ha finito. Se la risposta è già terminata, la correzione diventa la richiesta successiva. Alt+Enter mette il testo in coda per la risposta successiva. Esc interrompe la risposta in corso.
+Puoi scrivere mentre Lumo lavora. Con Enter puoi correggere la risposta in corso dal passaggio successivo. Se uno strumento è in esecuzione, Lumo aspetta che finisca. Se la risposta termina prima, il messaggio diventa la richiesta successiva. Alt+Enter lo mette in coda per la risposta successiva. Esc interrompe la risposta in corso.
 
-Ctrl+V allega un’immagine dagli appunti (su Linux serve `wl-paste` o `xclip`). Se incolli un testo lungo, il terminale lo comprime a video e Lumo lo riceve per intero. Il titolo del terminale indica se la CLI è al lavoro. Per impostazione predefinita, se una risposta richiede più di dieci secondi il terminale emette un segnale acustico.
+Il terminale visualizza le tabelle Markdown e i blocchi di codice. Ctrl+V allega un’immagine dagli appunti (su Linux serve `wl-paste` o `xclip`). Se incolli un testo lungo, il terminale lo comprime a video e Lumo lo riceve per intero. Il titolo del terminale indica se la CLI è al lavoro. Per impostazione predefinita, se una risposta richiede più di dieci secondi il terminale emette un segnale acustico.
 
 ## example.title
 
@@ -168,7 +168,9 @@ Ripeti la modifica
 
 Allega PDF o file Office (DOCX, ODT, XLSX, ODS o RTF) con `@path`. La CLI ne estrae il testo e può leggere più file insieme. Può applicare più modifiche allo stesso file in una sola chiamata. Salva i documenti in formato Markdown e Word e, su richiesta, in PDF. Salva le diapositive in formato PowerPoint e le immagini generate in `./lumo-images/`.
 
-Lumo cerca sul web tramite Proton. Le richieste locali di `fetch_url` possono raggiungere localhost. Per gli indirizzi privati serve l’approvazione.
+Quando scrivi, puoi chiedere a Lumo di leggere due bozze, confrontare ciò che affermano e salvare un riepilogo. Per una ricerca, Lumo può consultare il web tramite Proton. Le richieste locali di `fetch_url` possono raggiungere localhost e gli indirizzi di rete privati.
+
+Per impostazione predefinita, il ragionamento è attivo per ogni richiesta. Puoi disattivarlo con `/thinking`. Se il lavoro richiede più passaggi, Lumo mostra nel terminale l’elenco delle cose da fare (`todo_write`). I comandi lunghi, come quelli di compilazione, possono proseguire in background. Quando esci dalla CLI, le attività in background si fermano.
 
 ## work.schedules
 
@@ -192,7 +194,7 @@ Premi Shift+Tab o usa `/mode` per cambiare modalità durante una sessione.
 | --- | --- |
 | `ask` (predefinita) | Legge i file. Chiede conferma prima di modificare file o eseguire comandi di shell. |
 | `auto-edit` | Applica le modifiche ordinarie. Chiede conferma prima di eseguire comandi di shell. |
-| `yolo` | Usa gli strumenti per le operazioni ordinarie senza chiedere conferma. |
+| `yolo` | Salta le richieste di conferma integrate e segnala le azioni a rischio nell’output. |
 | `plan` | Legge i file ed esegue ricerche. |
 
 ## permissions.try
@@ -205,13 +207,13 @@ Aggiungi contenuti web a questa sessione.
 
 ## permissions.guards
 
-Anche in `yolo`, le azioni segnalate richiedono approvazione. Tra queste ci sono i caricamenti, `git push`, i comandi di amministratore, l’accesso a credenziali o file `.env` e le modifiche fuori dal progetto. Se non può chiedere conferma, la CLI rifiuta queste operazioni. Questi controlli non isolano la shell in una sandbox.
+In `ask` e `auto-edit`, le azioni segnalate richiedono conferma anche in presenza di una regola `allow`. Tra queste ci sono i caricamenti, le richieste a indirizzi privati, `git push`, i comandi di amministratore, l’accesso a credenziali o file `.env` e le modifiche fuori dal progetto. Se nessuno può approvarle, la CLI rifiuta queste operazioni. Questi controlli non isolano la shell in una sandbox.
 
-Dopo l’ingresso di contenuti esterni non attendibili nella sessione, `auto-edit` e `yolo` chiedono conferma prima di altre modifiche o comandi. La CLI rimuove i caratteri di controllo invisibili dai file esterni e dai risultati MCP.
+Se nella sessione entrano contenuti esterni non attendibili, `auto-edit` chiede conferma prima di ogni altra azione. La CLI rimuove i caratteri di controllo invisibili dai file esterni e dai risultati MCP.
 
 ## permissions.rules
 
-A una normale richiesta di conferma, premi `s` per salvare in `.lumo/settings.local.json` una regola di autorizzazione per le sessioni successive. Nelle regole dei permessi di Claude Code, `deny` ha la precedenza su `ask` e `ask` su `allow`. Una regola di autorizzazione non permette di aggirare il controllo sulle azioni segnalate.
+A una normale richiesta di conferma, premi `s` per salvare in `.lumo/settings.local.json` una regola di autorizzazione per le sessioni successive. Nelle regole dei permessi di Claude Code, `deny` ha la precedenza su `ask` e `ask` su `allow`. Una regola `ask` esplicita o un hook possono richiedere conferma anche in `yolo`.
 
 ## permissions.trust
 
@@ -248,7 +250,9 @@ Configura i servizi personalizzati in `~/.config/lumo-cli/providers.json`. Gli s
 
 ## data.history
 
-Per impostazione predefinita, la CLI salva le conversazioni come file JSON in chiaro in `~/.config/lumo-cli/sessions/`. Le conversazioni non si sincronizzano con l’app web. Avvia la CLI con `--no-save` per evitare il salvataggio. Assegna un nome alla sessione con `-n` o `/rename`. Riprendi l’ultima sessione della cartella con `-c` oppure usa `-r <session-id>`.
+Per impostazione predefinita, dopo ogni passaggio la CLI salva la sessione in formato JSON in chiaro in `~/.config/lumo-cli/sessions/`. Dopo un arresto imprevisto, riprendi dall’ultimo passaggio salvato con `-r <session-id>`. Se cade la connessione a Lumo, la CLI riprova a eseguire il passaggio per circa due minuti. Premi Esc per interrompere l’attesa.
+
+Le sessioni non si sincronizzano con l’app web. Avvia la CLI con `--no-save` per evitare il salvataggio della conversazione. Assegna un nome alla sessione con `-n` o `/rename`. Riprendi l’ultima sessione della cartella con `-c`.
 
 ```sh
 lumo-cli sessions search "installation"
@@ -256,7 +260,9 @@ lumo-cli export
 lumo-cli export --json
 ```
 
-Il formato di esportazione predefinito è Markdown. Lumo può cercare e leggere le sessioni precedenti della cartella. Con lo strumento `remember` scrive appunti sul progetto in `./LUMO.md`, con i consueti permessi di modifica.
+Il formato di esportazione predefinito è Markdown. Lumo può cercare e leggere le sessioni precedenti della cartella. All’inizio della sessione recupera le decisioni e le preferenze del progetto da `~/.config/lumo-cli/projects/<project>/memory/`. Puoi consultarle con `/memory`.
+
+Per le istruzioni condivise, Lumo legge i file `LUMO.md` (o `CLAUDE.md`) e `AGENTS.md` dalla radice del repository fino alla cartella di lavoro. Esegui `/init` per creare un primo `LUMO.md`.
 
 ## integrations.title
 
@@ -264,7 +270,9 @@ Integrazioni con Claude Code, Proton Mail e gli editor
 
 ## integrations.claude
 
-lumo-cli legge i formati di Claude Code per hook, server MCP, sottoagenti, comandi con barra iniziale, permessi e plugin. Carica anche le Agent Skills. Usa `--claude-plugins` per i plugin attivi in Claude Code.
+lumo-cli legge i formati di Claude Code per hook, server MCP, sottoagenti, comandi con barra iniziale, permessi e plugin. Carica anche le Agent Skills. I plugin installati in Claude Code restano disattivati in lumo-cli finché non li attivi con `--claude-plugins` o con l’impostazione `claudePlugins`.
+
+Per installare direttamente un plugin, usa `lumo-cli plugin add owner/repo`. Se usi un marketplace, esegui `lumo-cli plugin marketplace add owner/repo` e poi `lumo-cli plugin add name@marketplace`. Per impostazione predefinita, i plugin installati da Git si aggiornano una volta al giorno all’avvio di una sessione interattiva. Il manifest facoltativo `.lumo-plugin/plugin.json` contiene le impostazioni per lumo-cli.
 
 I 15 plugin Proton inclusi contengono 68 skill delle app Lumo. All’inizio i plugin sono tutti disattivati. Elencali con `lumo-cli proton-plugins` oppure attivane uno con `lumo-cli proton-plugins enable engineering`.
 
@@ -272,7 +280,7 @@ Usa `lumo-cli mcp list` per controllare i server e `lumo-cli mcp login <name>` p
 
 ## integrations.mail
 
-Esegui `lumo-cli mcp add proton-mail`. Quando richiesto, inserisci il nome utente e la password forniti da Proton Mail Bridge. Bridge decifra la posta su questo computer. Lumo può elencare, cercare e leggere i messaggi. La CLI tratta la posta come contenuto esterno. Per inviare serve sempre l’approvazione, anche in `yolo`.
+Esegui `lumo-cli mcp add proton-mail`. Quando richiesto, inserisci il nome utente e la password forniti da Proton Mail Bridge. Bridge decifra la posta su questo computer. Lumo può elencare, cercare e leggere i messaggi. La CLI tratta la posta come contenuto esterno. In `ask` e `auto-edit` chiede conferma a ogni invio. In `yolo` salta questa richiesta.
 
 ## integrations.zed
 
@@ -302,7 +310,7 @@ Modelli, quote e crediti API
 
 ## quota.models
 
-`lumo-max` è il modello predefinito. Se usi un piano, la riga di stato mostra separatamente i messaggi rimasti per Max e Lite. `lumo-lite`, `apertus-15`, `lumo-preview` e `auto` usano la quota Lite. La disponibilità di Preview può variare. I passaggi che analizzano nuove immagini usano Lite. La generazione di immagini ha una quota separata.
+`lumo-max` è il modello predefinito. Se usi un piano, la riga di stato mostra separatamente i messaggi rimasti per Max e Lite. `lumo-lite`, `apertus-15`, `lumo-preview` e `auto` usano la quota Lite. La disponibilità di Preview può variare. Lite descrive le nuove immagini a Max. Ogni passaggio con nuove immagini costa un messaggio Lite. La generazione di immagini ha una quota separata.
 
 ## quota.apikey
 
@@ -312,7 +320,9 @@ Se accedi con il piano, `lumo-cli keys` elenca le chiavi e le relative scadenze.
 
 Sul piano, ogni turno consuma un messaggio, compreso ogni passaggio di un sottoagente. Ogni titolo automatico costa un messaggio Lite. Usa `--no-title` per disattivare i titoli automatici. Digita `/limits` per verificare quanti messaggi restano sul piano.
 
-La riga di stato mostra quanto spazio occupa il contesto. Alla soglia predefinita dell’85%, la CLI elimina i vecchi risultati degli strumenti senza consumare messaggi. Se necessario, riassume gli scambi meno recenti al costo di un messaggio del piano. Durante la sessione, `read_output` recupera le parti omesse dai risultati lunghi.
+Lumo usa gli strumenti finché non è in grado di rispondere. Il numero di passaggi non ha un limite predefinito. Lumo si ferma alla quinta chiamata identica con lo stesso risultato. Si ferma anche quando i messaggi rimasti sul piano sono pari o inferiori alla riserva, che di norma è di 50 messaggi. Nelle sessioni interattive Lumo chiede se vuoi continuare. Puoi impostare la riserva con `--quota-reserve <n>` o un limite di passaggi con `--max-turns <n>`.
+
+Lumo prosegue le risposte interrotte dal limite di lunghezza. La riga di stato mostra quanto spazio occupa il contesto, immagini comprese. Alla soglia predefinita dell’85%, la CLI elimina le vecchie immagini e i vecchi risultati degli strumenti senza consumare messaggi. Se necessario, riassume gli scambi meno recenti al costo di un messaggio del piano e conserva la richiesta e gli ultimi passaggi. Se un passaggio supera ancora la finestra di contesto, la CLI libera spazio e riprova. Durante la sessione, `read_output` recupera le parti omesse dai risultati lunghi.
 
 ## quota.try
 

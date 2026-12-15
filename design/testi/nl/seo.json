@@ -11,7 +11,7 @@
     "@type": "SoftwareApplication",
     "name": "lumo-cli",
     "softwareVersion": "0.12.0",
-    "description": "Onofficiële terminalagent voor Proton Lumo. Lees en bewerk bestanden, doorzoek code en voer shellopdrachten uit met je Lumo-abonnement of API-sleutel.",
+    "description": "Onofficiële Proton Lumo-CLI (abonnement of API-sleutel). Lees en bewerk bestanden, doorzoek code en web. Werk in de shell aan tekst, onderzoek en software.",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": [
       "Linux",

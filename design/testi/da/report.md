@@ -24,3 +24,11 @@ Teksten bruger du og bydeform i instruktionerne. *Abonnement* betegner Lumos pla
 *Long pastes fold onscreen* er gengivet som ”Når du indsætter en lang tekst, vises den sammenfoldet”. Resten af sætningen angiver, at Lumo modtager hele teksten. *Ring the bell* er gengivet som ”Terminalen giver som standard lyd”. Det korte menupunkt ”Spørgsmål og svar” fører til ”Ofte stillede spørgsmål”.
 
 Ingen nye faktuelle oplysninger eller åbne spørgsmål.
+
+## Aggiornamento v0.16.1
+
+10 af sidens 70 afsnit er opdateret. De to kodeblokke og alle 63 forekomster af kodeudtryk i de 10 afsnit stemmer med den engelske tekst. Tabellen over tilstande har de samme fire tilstande og to kolonner. De 26 linkmål på siden og de 12 i `llms.txt` svarer til forlæggets. Alle tre spørgsmål med svar er ordret ens på siden, i FAQPage og i `llms.txt`.
+
+`controlli.py` understøtter ikke dansk. De 10 afsnit er gennemlæst manuelt i den hidtidige du-form. Værktøjets optælling af brødtekst uden kode, overskrifter og tabeller gav 931 ord og 94 sætningssegmenter, ingen over 28 ord. Søgetitel og metabeskrivelse er på 50 og 150 tegn. Beskrivelsen i SoftwareApplication er på 220 tegn.
+
+*Enter steers the current reply* er gengivet som »så tager Lumo din besked med i næste trin af det igangværende svar«. *Recalls project decisions and preferences* er gengivet med »henter« og stien til de gemte oplysninger. Ingen åbne spørgsmål.

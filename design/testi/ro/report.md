@@ -24,3 +24,15 @@ Instrucțiunile folosesc persoana a doua singular, cu imperative precum „Rulea
 „De luni până vineri” precizează zilele din expresia cron. „Cu câte un obiect pe linie” descrie formatul JSON folosit de Claude Code. În exemplul de editare, „în mai multe locuri cu un singur apel” păstrează distincția dintre numărul modificărilor și numărul apelurilor. Eticheta „Evaluarea modelelor” introduce comparația dintre configurații și rezultate.
 
 Nicio afirmație adăugată și nicio întrebare deschisă.
+
+## Actualizare v0.16.1
+
+Din cele 70 de blocuri din `site.md`, traducerea actualizează cele 10 indicate în originalul englez. În aceste blocuri, cele 63 de fragmente de cod din text și cele două blocuri de cod coincid cu originalul.
+
+Cele 26 de linkuri din pagină și cele 12 din `llms.txt`, inclusiv cel către ghidul de pluginuri, au aceleași destinații ca în engleză. Toate cele 3 întrebări frecvente și răspunsurile lor coincid în cele trei fișiere. Titlul pentru căutare are 57 de caractere, iar descrierea are 149. Descrierea `SoftwareApplication` are 155 de caractere.
+
+`controlli.py` are reguli doar pentru engleză și italiană. Revizia în română s-a făcut prin lectură, cu păstrarea persoanei a doua singular în instrucțiuni.
+
+În exemplul de redactare, „să compare afirmațiile din ele” se referă la conținutul celor două versiuni de lucru. „Catalog de pluginuri” redă termenul *marketplace* din comenzile de instalare.
+
+Nicio întrebare deschisă.

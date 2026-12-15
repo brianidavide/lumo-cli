@@ -11,7 +11,7 @@
     "@type": "SoftwareApplication",
     "name": "lumo-cli",
     "softwareVersion": "0.12.0",
-    "description": "Neoficiálny agent pre vývojárov s Proton Lumo v termináli. Číta a mení súbory, hľadá v kóde a spúšťa príkazy shellu. Používa plán Lumo či kľúč k API.",
+    "description": "Neoficiálny CLI agent pre Proton Lumo na písanie, výskum a vývoj. Číta a mení súbory, hľadá v kóde i na webe, spúšťa príkazy shellu. Plán Lumo či kľúč API.",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": [
       "Linux",

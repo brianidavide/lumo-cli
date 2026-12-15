@@ -28,3 +28,19 @@ De stijlcontrole `controlli.py` ondersteunt alleen Italiaans en Engels. De Neder
 - Opdrachten, sneltoetsen, antwoordtoetsen, paden en de tekst uit de voorbeeldterminal behouden hun oorspronkelijke spelling. De benchmarkcijfers behouden de decimale punten uit de bron.
 
 Toegevoegde productclaims: 0. Open vragen: 0.
+
+## Aggiornamento v0.16.1
+
+De 10 bijgewerkte blokken zijn handmatig nagelezen in de bestaande je-vorm. De stijlcontrole `controlli.py` ondersteunt alleen Engels en Italiaans.
+
+| Controle | Uitkomst |
+| --- | --- |
+| Blokken in site.md | Alle 70 bloknamen staan in dezelfde volgorde. Alleen de 10 blokken uit de opdracht zijn gewijzigd. |
+| Code in die 10 blokken | Alle 63 stukken code in de lopende tekst en beide codeblokken komen per blok overeen met het Engels. |
+| llms.txt | 2 alinea’s bijgewerkt en 1 link naar de pluginhandleiding toegevoegd. Alle 12 linkdoelen komen in dezelfde volgorde voor als in het Engels. |
+| Metadata | Alleen de beschrijving van SoftwareApplication is gewijzigd. Ze telt 155 tekens, inclusief spaties. |
+| Veelgestelde vragen | Alle 3 vragen en antwoorden staan woordelijk gelijk in site.md, FAQPage en llms.txt. |
+
+Met ‘het huidige antwoord bijsturen’ is aangegeven op welk antwoord Enter invloed heeft. Bij de reserve noemen we eerst de grens waarbij Lumo stopt en daarna de standaardwaarde van 50 berichten. De korte softwarebeschrijving vermeldt beide toegangsmethoden tussen haakjes. De slotzin noemt tekst, onderzoek en software als toepassingen.
+
+Toegevoegde productclaims: 0. Open vragen: 0.

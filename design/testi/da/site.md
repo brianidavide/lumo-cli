@@ -118,9 +118,9 @@ lumo-cli status
 lumo-cli
 ```
 
-Mens Lumo svarer, kan du trykke på Enter for at sende en rettelse, når det aktive værktøj er færdigt. Hvis svaret er afsluttet, bliver rettelsen din næste instruktion. Alt+Enter sætter tekst i kø til næste svar. Esc afbryder det igangværende svar.
+Du kan skrive, mens Lumo arbejder. Tryk på Enter, så tager Lumo din besked med i næste trin af det igangværende svar. Hvis et værktøj kører, venter Lumo, til det er færdigt. Når Lumo at afslutte svaret inden da, bliver din besked den næste instruktion. Alt+Enter sætter beskeden i kø til næste svar. Esc afbryder det igangværende svar.
 
-Ctrl+V vedhæfter et billede fra udklipsholderen (Linux kræver `wl-paste` eller `xclip`). Når du indsætter en lang tekst, vises den sammenfoldet, men Lumo modtager hele teksten. Terminalens titel viser, når der er aktivitet. Terminalen giver som standard lyd, hvis et svar tager mere end ti sekunder.
+Terminalen viser Markdown-tabeller og kodeblokke. Ctrl+V vedhæfter et billede fra udklipsholderen (Linux kræver `wl-paste` eller `xclip`). Når du indsætter en lang tekst, vises den sammenfoldet, men Lumo modtager hele teksten. Terminalens titel viser, når der er aktivitet. Terminalen giver som standard lyd, hvis et svar tager mere end ti sekunder.
 
 ## example.title
 
@@ -168,7 +168,9 @@ Afspil ændringen igen
 
 Vedhæft PDF- eller Office-filer (DOCX, ODT, XLSX, ODS eller RTF) med `@path`. CLI'en udtrækker teksten og kan læse flere filer på én gang. Den kan foretage flere ændringer i en fil med ét kald. Dokumenter gemmes i Markdown- og Word-format og efter anmodning som PDF. Præsentationer gemmes i PowerPoint-format og genererede billeder i `./lumo-images/`.
 
-Lumo søger på nettet via Proton. Lokale kald til `fetch_url` kan nå localhost og kræver godkendelse ved adgang til private adresser.
+Når du arbejder med en tekst, kan du bede Lumo læse to udkast, sammenligne deres påstande og gemme et resumé. Til research kan Lumo søge på nettet via Proton. Lokale kald til `fetch_url` kan nå localhost og private netværksadresser.
+
+Lumo ræsonnerer som standard ved hver forespørgsel. Slå funktionen fra med `/thinking`. Ved opgaver med flere trin viser Lumo sin opgaveliste (`todo_write`) i terminalen. Langvarige kommandoer, for eksempel byggekommandoer, kan køre i baggrunden. Baggrundsjob stopper, når CLI'en afsluttes.
 
 ## work.schedules
 
@@ -192,7 +194,7 @@ Tryk på Shift+Tab, eller brug `/mode` for at skifte tilstand under en session.
 | --- | --- |
 | `ask` (standard) | Læser filer. Spørger før ændringer og shellkommandoer. |
 | `auto-edit` | Foretager almindelige ændringer. Spørger før shellkommandoer. |
-| `yolo` | Kører almindelige værktøjer uden at spørge. |
+| `yolo` | Springer de indbyggede spørgsmål om godkendelse over og markerer risikable handlinger i outputtet. |
 | `plan` | Læser og søger. |
 
 ## permissions.try
@@ -205,13 +207,13 @@ Føj webindhold til denne session.
 
 ## permissions.guards
 
-Handlinger, der er markeret til godkendelse, kræver tilladelse selv i `yolo`. Det gælder blandt andet upload, `git push`, administratorkommandoer, adgang til loginoplysninger eller `.env`-filer og ændringer uden for projektet. Hvis CLI'en ikke kan spørge, afviser den handlingen. Disse kontroller isolerer ikke shellen.
+I `ask` og `auto-edit` kræver markerede handlinger godkendelse, selv med en `allow`-regel. Det gælder blandt andet upload, kald til private adresser, `git push`, administratorkommandoer, adgang til loginoplysninger eller `.env`-filer og ændringer uden for projektet. Hvis ingen kan godkende handlingerne, afviser CLI'en dem. Disse kontroller isolerer ikke shellen.
 
-Når en session har modtaget eksternt indhold fra en kilde, der ikke er tillid til, spørger `auto-edit` og `yolo` før yderligere ændringer og kommandoer. CLI'en fjerner usynlige kontroltegn fra eksterne filer og MCP-resultater.
+Når en session har modtaget eksternt indhold fra en kilde, der ikke er tillid til, spørger `auto-edit` før yderligere handlinger. CLI'en fjerner usynlige kontroltegn fra eksterne filer og MCP-resultater.
 
 ## permissions.rules
 
-Når CLI'en beder om en almindelig godkendelse, gemmer `s` en tilladelsesregel i `.lumo/settings.local.json` til senere sessioner. I Claude Codes tilladelsesregler går `deny` forud for `ask`, og `ask` går forud for `allow`. En tilladelsesregel fritager ikke en markeret handling for godkendelse.
+Når CLI'en beder om en almindelig godkendelse, gemmer `s` en tilladelsesregel i `.lumo/settings.local.json` til senere sessioner. I Claude Codes tilladelsesregler går `deny` forud for `ask`, og `ask` går forud for `allow`. En udtrykkelig `ask`-regel eller en hook kan kræve godkendelse selv i `yolo`.
 
 ## permissions.trust
 
@@ -248,7 +250,9 @@ Tilføj egne tjenester i `~/.config/lumo-cli/providers.json`. Lokale værktøjer
 
 ## data.history
 
-Som standard gemmer CLI'en samtaler som ukrypteret JSON i `~/.config/lumo-cli/sessions/`. De synkroniseres ikke med webappen. Start med `--no-save` for at undlade at gemme samtalen. Giv en session et navn med `-n` eller `/rename`. Genoptag mappens seneste session med `-c`, eller brug `-r <session-id>`.
+Som standard gemmer CLI'en sessionen som ukrypteret JSON i `~/.config/lumo-cli/sessions/` efter hvert trin. Efter et nedbrud kan du fortsætte fra det senest gemte trin med `-r <session-id>`. Hvis forbindelsen til Lumo afbrydes, forsøger CLI'en at udføre trinnet igen i cirka to minutter. Tryk på Esc for at afbryde ventetiden.
+
+Sessionerne synkroniseres ikke med webappen. Start med `--no-save` for at undlade at gemme samtalen. Giv en session et navn med `-n` eller `/rename`. Genoptag mappens seneste session med `-c`.
 
 ```sh
 lumo-cli sessions search "installation"
@@ -256,7 +260,9 @@ lumo-cli export
 lumo-cli export --json
 ```
 
-Standardformatet ved eksport er Markdown. Lumo kan søge i og læse tidligere sessioner fra denne mappe. Værktøjet `remember` skriver projektnoter i `./LUMO.md` med de almindelige redigeringstilladelser.
+Standardformatet ved eksport er Markdown. Lumo kan søge i og læse tidligere sessioner fra denne mappe. Når sessionen starter, henter Lumo projektets beslutninger og præferencer fra `~/.config/lumo-cli/projects/<project>/memory/`. Se dem med `/memory`.
+
+Lumo læser fælles instruktioner i `LUMO.md` (eller `CLAUDE.md`) og `AGENTS.md` fra roden af repositoriet ned til arbejdsmappen. Kør `/init` for at oprette den første `LUMO.md`.
 
 ## integrations.title
 
@@ -264,7 +270,9 @@ Claude Code, Proton Mail og integration med kodeeditorer
 
 ## integrations.claude
 
-lumo-cli læser Claude Codes formater for hooks, MCP-servere, underagenter, skråstregskommandoer, tilladelser og plugins. Det indlæser også Agent Skills. Brug `--claude-plugins` til de plugins, der er aktiveret i Claude Code.
+lumo-cli læser Claude Codes formater for hooks, MCP-servere, underagenter, skråstregskommandoer, tilladelser og plugins. Det indlæser også Agent Skills. Plugins, der er installeret i Claude Code, er deaktiveret i lumo-cli, medmindre du aktiverer dem med `--claude-plugins` eller indstillingen `claudePlugins`.
+
+Installér et plugin direkte med `lumo-cli plugin add owner/repo`. For at installere fra en markedsplads skal du først køre `lumo-cli plugin marketplace add owner/repo` og derefter `lumo-cli plugin add name@marketplace`. Som standard opdateres plugins fra Git én gang om dagen ved starten af en interaktiv session. Manifestfilen `.lumo-plugin/plugin.json` er valgfri og indeholder indstillinger for lumo-cli.
 
 De 15 medfølgende plugins fra Proton indeholder 68 færdigheder fra Lumo-appene. Alle plugins er deaktiveret fra start. Se listen med `lumo-cli proton-plugins`, eller aktivér et plugin med `lumo-cli proton-plugins enable engineering`.
 
@@ -272,7 +280,7 @@ Brug `lumo-cli mcp list` til at kontrollere serverne og `lumo-cli mcp login <nam
 
 ## integrations.mail
 
-Kør `lumo-cli mcp add proton-mail`. Angiv brugernavnet og adgangskoden fra Proton Mail Bridge, når du bliver bedt om det. Bridge dekrypterer e-mail på denne computer. Lumo kan vise en liste over beskeder, søge i dem og læse dem. CLI'en behandler e-mail som eksternt indhold. Afsendelse kræver altid godkendelse, også i `yolo`.
+Kør `lumo-cli mcp add proton-mail`. Angiv brugernavnet og adgangskoden fra Proton Mail Bridge, når du bliver bedt om det. Bridge dekrypterer e-mail på denne computer. Lumo kan vise en liste over beskeder, søge i dem og læse dem. CLI'en behandler e-mail som eksternt indhold. I `ask` og `auto-edit` beder CLI'en om godkendelse, hver gang den skal sende en besked. I `yolo` springer den det spørgsmål over.
 
 ## integrations.zed
 
@@ -302,7 +310,7 @@ Modeller, kvoter og API-kreditter
 
 ## quota.models
 
-`lumo-max` er standardmodellen. Hvis du bruger et abonnement, viser statuslinjen separate saldi for Max og Lite. `lumo-lite`, `apertus-15`, `lumo-preview` og `auto` bruger Lite-kvoten. Adgangen til Preview kan variere. Trin, der undersøger nye billeder, bruger Lite. Billedgenerering har sin egen kvote.
+`lumo-max` er standardmodellen. Hvis du bruger et abonnement, viser statuslinjen separate saldi for Max og Lite. `lumo-lite`, `apertus-15`, `lumo-preview` og `auto` bruger Lite-kvoten. Adgangen til Preview kan variere. Lite beskriver nye billeder for Max. Det koster én Lite-besked pr. trin med nye billeder. Billedgenerering har sin egen kvote.
 
 ## quota.apikey
 
@@ -312,7 +320,9 @@ Når du er logget ind med et abonnement, viser `lumo-cli keys` dine nøgler og d
 
 Med et abonnement bruger hver runde én besked. Det gælder også hvert trin, en underagent udfører. En automatisk titel koster én Lite-besked. Spring automatiske titler over med `--no-title`. Skriv `/limits` for at se, hvor mange beskeder du har tilbage.
 
-Statuslinjen viser, hvor meget af konteksten der er i brug. Som standard rydder CLI'en ældre værktøjsresultater ved 85 % uden at bruge beskeder. Om nødvendigt sammenfatter den tidligere dele af samtalen til en pris af én besked på abonnementet. Under sessionen kan `read_output` hente udeladte dele af lange resultater.
+Lumo bruger værktøjer, indtil den kan svare. Som standard er der ingen grænse for antallet af trin. Lumo stopper ved det femte identiske kald med samme resultat. Lumo stopper også, når antallet af beskeder tilbage på abonnementet når ned på eller under reserven. Reserven er som standard 50 beskeder. I en interaktiv session bliver du spurgt, om du vil fortsætte. Angiv reserven med `--quota-reserve <n>` eller en grænse for antallet af trin med `--max-turns <n>`.
+
+Lumo fortsætter svar, der er blevet afbrudt af længdegrænsen. Statuslinjen viser, hvor meget af konteksten der er i brug, inklusive billeder. Som standard fjerner CLI'en gamle billeder og værktøjsresultater ved 85 % uden at bruge beskeder. Om nødvendigt sammenfatter den tidligere dele af samtalen for én besked på abonnementet og bevarer forespørgslen og de seneste trin. Hvis et trin stadig er for stort til kontekstvinduet, frigør CLI'en plads og prøver trinnet igen. Under sessionen kan `read_output` hente udeladte dele af lange resultater.
 
 ## quota.try
 

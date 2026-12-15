@@ -118,9 +118,9 @@ lumo-cli status
 lumo-cli
 ```
 
-Waqt tweġiba, agħfas Enter biex tibgħat korrezzjoni malli l-għodda li qed taħdem tlesti. Jekk it-tweġiba tkun diġà ntemmet, il-korrezzjoni ssir it-talba li jmiss. Alt+Enter iżomm it-test fil-kju għat-tweġiba li jmiss. Esc iwaqqaf it-tweġiba li tkun għaddejja.
+Ikteb waqt li Lumo jkun qed jaħdem. Agħfas Enter biex Lumo jqis il-messaġġ fil-pass li jmiss tat-tweġiba, wara li tlesti kwalunkwe għodda li tkun qed taħdem. Jekk it-tweġiba tintemm qabel, il-messaġġ isir it-talba li jmiss. Alt+Enter iżomm il-messaġġ fil-kju għat-tweġiba li jmiss. Esc iwaqqaf it-tweġiba li tkun għaddejja.
 
-Ctrl+V jehmeż immaġni mill-clipboard (fuq Linux teħtieġ `wl-paste` jew `xclip`). Meta twaħħal test twil, fuq l-iskrin jidher imqassar u għand Lumo jasal sħiħ. It-titlu tat-terminal juri meta jkun għaddej ix-xogħol. B’mod awtomatiku, jekk tweġiba ddum aktar minn għaxar sekondi, it-terminal jagħti sinjal bil-ħoss.
+It-terminal juri t-tabelli u l-blokok tal-kodiċi fil-format Markdown. Ctrl+V jehmeż immaġni mill-clipboard (fuq Linux teħtieġ `wl-paste` jew `xclip`). Meta twaħħal test twil, fuq l-iskrin jidher imqassar u għand Lumo jasal sħiħ. It-titlu tat-terminal juri meta jkun għaddej ix-xogħol. B’mod awtomatiku, jekk tweġiba ddum aktar minn għaxar sekondi, it-terminal jagħti sinjal bil-ħoss.
 
 ## example.title
 
@@ -168,7 +168,9 @@ Erġa’ uri l-bidla
 
 Ehmeż fajls PDF jew Office (DOCX, ODT, XLSX, ODS jew RTF) b’`@path`. Is-CLI tiġbed it-test minnhom u tista’ taqra diversi fajls flimkien. B’sejħa waħda tista’ tagħmel diversi bidliet fl-istess fajl. Id-dokumenti jinħażnu fil-formati Markdown u Word, u fil-format PDF jekk titlobu. Is-slajds jinħażnu fil-format PowerPoint u l-immaġnijiet iġġenerati jmorru f’`./lumo-images/`.
 
-Lumo jfittex fuq il-web permezz ta’ Proton. It-talbiet lokali ta’ `fetch_url` jistgħu jilħqu localhost u jeħtieġu approvazzjoni għall-indirizzi privati.
+Għal xogħol ta’ kitba, itlob lil Lumo jaqra żewġ abbozzi, iqabbel dak li jsostnu u jikteb sommarju f’fajl. Għar-riċerka, Lumo jista’ jfittex fuq il-web permezz ta’ Proton. It-talbiet lokali ta’ `fetch_url` jistgħu jilħqu localhost u indirizzi privati tan-network.
+
+Ir-raġunament ikun attiv b’mod prestabbilit għal kull talba. Uża `/thinking` biex titfih. Għal xogħol li jsir f’diversi passi, Lumo juri l-lista tal-kompiti tiegħu (`todo_write`) fit-terminal. Kmandi li jieħdu l-ħin, bħal dawk li jibnu l-proġett, jistgħu jitħaddmu fl-isfond. Meta s-CLI tieqaf, il-kompiti li jkunu qed jaħdmu fl-isfond jieqfu.
 
 ## work.schedules
 
@@ -192,7 +194,7 @@ Agħfas Shift+Tab jew uża `/mode` biex tibdel il-modalità waqt sessjoni.
 | --- | --- |
 | `ask` (prestabbilita) | Taqra l-fajls. Titlob permess qabel bidliet u kmandi tax-shell. |
 | `auto-edit` | Tagħmel bidliet ordinarji. Titlob permess qabel kmandi tax-shell. |
-| `yolo` | Tħaddem l-għodod ordinarji mingħajr ma titlob permess. |
+| `yolo` | Taqbeż it-talbiet għall-approvazzjoni integrati fis-CLI u timmarka l-azzjonijiet riskjużi fir-riżultat. |
 | `plan` | Taqra u tfittex. |
 
 ## permissions.try
@@ -205,13 +207,13 @@ Agħżel modalità biex terġa’ tipprova l-istess sitt sejħiet lill-għodod.
 
 ## permissions.guards
 
-Anke f’`yolo`, l-azzjonijiet immarkati jeħtieġu approvazzjoni. Dawn jinkludu t-tlugħ ta’ fajls, `git push`, kmandi ta’ amministratur, aċċess għal kredenzjali jew fajls `.env`, u bidliet barra l-proġett. Jekk ma tistax titlob il-permess, is-CLI tirrifjutahom. Dawn il-kontrolli ma jiżolawx ix-shell.
+Fil-modalitajiet `ask` u `auto-edit`, l-azzjonijiet immarkati jeħtieġu approvazzjoni anke meta jkun hemm regola `allow`. Fosthom hemm it-tlugħ ta’ fajls, talbiet lil indirizzi privati, `git push`, kmandi ta’ amministratur, aċċess għal kredenzjali jew fajls `.env`, u bidliet barra l-proġett. Jekk ma jkun hemm ħadd biex japprovahom, is-CLI tirrifjutahom. Dawn il-kontrolli ma jiżolawx ix-shell.
 
-Ladarba jidħol fis-sessjoni kontenut estern li mhuwiex ta’ fiduċja, `auto-edit` u `yolo` jitolbu permess qabel aktar bidliet u kmandi. Is-CLI tneħħi l-karattri ta’ kontroll inviżibbli minn fajls esterni u mir-riżultati ta’ MCP.
+Ladarba jidħol fis-sessjoni kontenut estern li mhuwiex ta’ fiduċja, `auto-edit` titlob permess qabel kull azzjoni oħra. Is-CLI tneħħi l-karattri ta’ kontroll inviżibbli minn fajls esterni u mir-riżultati ta’ MCP.
 
 ## permissions.rules
 
-F’talba ordinarja għal approvazzjoni, `s` taħżen regola li tagħti permess f’`.lumo/settings.local.json` għas-sessjonijiet li ġejjin. Fir-regoli tal-permessi ta’ Claude Code, `deny` tieħu preċedenza fuq `ask`, u `ask` tieħu preċedenza fuq `allow`. Regola li tagħti permess ma tistax tevita l-approvazzjoni ta’ azzjoni mmarkata.
+F’talba ordinarja għal approvazzjoni, `s` taħżen regola li tagħti permess f’`.lumo/settings.local.json` għas-sessjonijiet li ġejjin. Fir-regoli tal-permessi ta’ Claude Code, `deny` tieħu preċedenza fuq `ask`, u `ask` tieħu preċedenza fuq `allow`. Regola espliċita `ask` jew hook jistgħu jeħtieġu approvazzjoni anke f’`yolo`.
 
 ## permissions.trust
 
@@ -248,7 +250,9 @@ Daħħal is-servizzi personalizzati f’`~/.config/lumo-cli/providers.json`. L-g
 
 ## data.history
 
-B’mod prestabbilit, is-CLI taħżen il-konversazzjonijiet bħala JSON mhux iċċifrat f’`~/.config/lumo-cli/sessions/`. Dawn ma jiġux issinkronizzati mal-applikazzjoni tal-web. Ibda b’`--no-save` jekk ma tridx taħżen il-konversazzjoni. Agħti isem lis-sessjoni b’`-n` jew `/rename`. Kompli l-aħħar sessjoni ta’ dan il-fowlder b’`-c`, jew uża `-r <session-id>`.
+B’mod prestabbilit, is-CLI taħżen is-sessjoni bħala JSON mhux iċċifrat f’`~/.config/lumo-cli/sessions/` wara kull pass. Jekk il-programm jieqaf ħesrem, uża `-r <session-id>` biex tkompli mill-aħħar pass li jkun inħażen. Jekk il-konnessjoni ma’ Lumo tinqata’, is-CLI tibqa’ tipprova twettaq il-pass għal madwar żewġ minuti. Agħfas Esc biex tieqaf tistenna.
+
+Is-sessjonijiet ma jiġux issinkronizzati mal-applikazzjoni tal-web. Ibda b’`--no-save` jekk ma tridx taħżen il-konversazzjoni. Agħti isem lis-sessjoni b’`-n` jew `/rename`. Kompli l-aħħar sessjoni ta’ dan il-fowlder b’`-c`.
 
 ```sh
 lumo-cli sessions search "installation"
@@ -256,7 +260,9 @@ lumo-cli export
 lumo-cli export --json
 ```
 
-Il-format prestabbilit għall-esportazzjoni huwa Markdown. Lumo jista’ jfittex fis-sessjonijiet preċedenti ta’ dan il-fowlder u jaqrahom. L-għodda `remember` tiegħu tikteb noti tal-proġett f’`./LUMO.md` skont il-permessi tas-soltu għall-editjar.
+Il-format prestabbilit għall-esportazzjoni huwa Markdown. Lumo jista’ jfittex fis-sessjonijiet preċedenti ta’ dan il-fowlder u jaqrahom. Fil-bidu tas-sessjoni jaqra d-deċiżjonijiet u l-preferenzi tal-proġett minn `~/.config/lumo-cli/projects/<project>/memory/`. Uża `/memory` biex tarahom.
+
+Lumo jaqra l-istruzzjonijiet komuni minn `LUMO.md` (jew `CLAUDE.md`) u `AGENTS.md` fil-fowlders mill-għerq tar-repożitorju sal-fowlder tax-xogħol. Ħaddem `/init` biex toħloq l-ewwel fajl `LUMO.md`.
 
 ## integrations.title
 
@@ -264,7 +270,9 @@ Integrazzjoni ma’ Claude Code, Proton Mail u edituri
 
 ## integrations.claude
 
-lumo-cli jaqra l-formati ta’ Claude Code għall-hooks, is-servers MCP, is-sottoaġenti, il-kmandi li jibdew bi slash, il-permessi u l-plugins. Jgħabbi wkoll Agent Skills. Uża `--claude-plugins` għall-plugins attivati fi Claude Code.
+lumo-cli jaqra l-formati ta’ Claude Code għall-hooks, is-servers MCP, is-sottoaġenti, il-kmandi li jibdew bi slash, il-permessi u l-plugins. Jgħabbi wkoll Agent Skills. Il-plugins installati fi Claude Code jibqgħu diżattivati f’lumo-cli sakemm tattivahom b’`--claude-plugins` jew bl-għażla `claudePlugins`.
+
+Installa plugin direttament b’`lumo-cli plugin add owner/repo`. Biex tinstalla minn katalgu tal-plugins, ħaddem `lumo-cli plugin marketplace add owner/repo` u mbagħad `lumo-cli plugin add name@marketplace`. B’mod prestabbilit, il-plugins installati minn Git jiġu aġġornati darba kuljum meta tibda sessjoni interattiva. Il-fajl fakultattiv tal-manifest `.lumo-plugin/plugin.json` fih il-konfigurazzjoni għal lumo-cli.
 
 Il-pakkett jinkludi 15-il plugin ta’ Proton li flimkien fihom 68 ħila mill-applikazzjonijiet ta’ Lumo. Għall-ewwel il-plugins kollha jkunu diżattivati. Ara l-lista b’`lumo-cli proton-plugins` jew attiva wieħed b’`lumo-cli proton-plugins enable engineering`.
 
@@ -272,7 +280,7 @@ Uża `lumo-cli mcp list` biex tiċċekkja s-servers u `lumo-cli mcp login <name>
 
 ## integrations.mail
 
-Ħaddem `lumo-cli mcp add proton-mail`. Meta tintalab, daħħal l-isem tal-utent u l-password li jagħtik Proton Mail Bridge. Bridge jiddeċifra l-posta fuq dan il-kompjuter. Lumo jista’ jelenka l-messaġġi, ifittex fihom u jaqrahom. Is-CLI tqis il-posta bħala kontenut estern. Biex tibgħat messaġġ dejjem teħtieġ approvazzjoni, anke f’`yolo`.
+Ħaddem `lumo-cli mcp add proton-mail`. Meta tintalab, daħħal l-isem tal-utent u l-password li jagħtik Proton Mail Bridge. Bridge jiddeċifra l-posta fuq dan il-kompjuter. Lumo jista’ jelenka l-messaġġi, ifittex fihom u jaqrahom. Is-CLI tqis il-posta bħala kontenut estern. Fil-modalitajiet `ask` u `auto-edit`, is-CLI titlob approvazzjoni kull darba li tibgħat messaġġ. Fil-modalità `yolo` taqbeż dik it-talba.
 
 ## integrations.zed
 
@@ -302,7 +310,7 @@ Mudelli, kwota u krediti tal-API
 
 ## quota.models
 
-Il-mudell prestabbilit huwa `lumo-max`. Bil-pjan, il-linja tal-istatus turi l-bilanċi separati ta’ Max u Lite. `lumo-lite`, `apertus-15`, `lumo-preview` u `auto` jużaw il-kwota ta’ Lite. Id-disponibbiltà ta’ Preview tista’ tvarja. Il-passi li jeżaminaw immaġnijiet ġodda jużaw Lite. Il-ġenerazzjoni tal-immaġnijiet għandha kwota separata.
+Il-mudell prestabbilit huwa `lumo-max`. Bil-pjan, il-linja tal-istatus turi l-bilanċi separati ta’ Max u Lite. `lumo-lite`, `apertus-15`, `lumo-preview` u `auto` jużaw il-kwota ta’ Lite. Id-disponibbiltà ta’ Preview tista’ tvarja. Lite jiddeskrivi l-immaġnijiet ġodda għal Max. Kull pass li jkun fih immaġnijiet ġodda jiswa messaġġ wieħed ta’ Lite. Il-ġenerazzjoni tal-immaġnijiet għandha kwota separata.
 
 ## quota.apikey
 
@@ -312,7 +320,9 @@ Meta tidħol bil-pjan, `lumo-cli keys` jelenka ċ-ċwievet u d-dati ta’ skaden
 
 Bil-pjan, kull ċiklu juża messaġġ wieħed. Dan jgħodd ukoll għal kull pass ta’ sottoaġent. Kull titlu awtomatiku jiswa messaġġ wieħed ta’ Lite. Uża `--no-title` biex taqbeż it-titli. Daħħal `/limits` biex tara l-bilanċ tal-pjan.
 
-Il-linja tal-istatus turi kemm mill-kuntest qed jintuża. Meta l-użu jilħaq il-limitu prestabbilit ta’ 85%, is-CLI tneħħi r-riżultati qodma tal-għodod mingħajr ma tonfoq messaġġi. Jekk ikun hemm bżonn, tiġbor fil-qosor skambji preċedenti għal messaġġ wieħed mill-pjan. Waqt is-sessjoni, `read_output` iġib il-partijiet li tħallew barra minn riżultati twal.
+Lumo juża l-għodod sakemm ikun jista’ jwieġeb. Ma hemmx limitu prestabbilit għall-għadd ta’ passi. Lumo jieqaf mal-ħames sejħa identika li tagħti l-istess riżultat. Jieqaf ukoll meta l-għadd ta’ messaġġi li fadal fil-pjan jinżel sal-livell tar-riżerva jew taħtu. Ir-riżerva prestabbilita hija ta’ 50 messaġġ. F’sessjoni interattiva Lumo jistaqsik jekk tridx tkompli. Issettja r-riżerva b’`--quota-reserve <n>` jew il-limitu tal-passi b’`--max-turns <n>`.
+
+Lumo jkompli t-tweġibiet li jkunu nqatgħu minħabba l-limitu tat-tul. Il-linja tal-istatus turi kemm mill-kuntest qed jintuża, inkluż għall-immaġnijiet. Meta l-użu jilħaq il-limitu prestabbilit ta’ 85%, is-CLI tneħħi l-immaġnijiet u r-riżultati tal-għodod li jkunu qodma mingħajr ma tonfoq messaġġi. Jekk ikun hemm bżonn, tiġbor fil-qosor l-iskambji preċedenti għal messaġġ wieħed mill-pjan u żżomm it-talba u l-aħħar passi. Jekk pass xorta jaqbeż il-limitu tal-kuntest, is-CLI tagħmel il-wisa’ u terġa’ tipprova twettqu. Waqt is-sessjoni, `read_output` iġib il-partijiet li tħallew barra minn riżultati twal.
 
 ## quota.try
 

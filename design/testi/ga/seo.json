@@ -11,7 +11,7 @@
     "@type": "SoftwareApplication",
     "name": "lumo-cli",
     "softwareVersion": "0.12.0",
-    "description": "Gníomhaire neamhoifigiúil d’fhorbróirí. Léigh comhaid agus cuir in eagar iad, cuardaigh cód agus rith orduithe blaoisce le plean Lumo nó eochair API Lumo.",
+    "description": "Gníomhaire CLI neamhoifigiúil Proton Lumo. Léamh is leasú comhad, cuardach cóid is gréasáin, rith orduithe. Scríobh, taighde, forbairt. Plean/eochair API.",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": [
       "Linux",

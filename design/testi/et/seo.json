@@ -11,7 +11,7 @@
     "@type": "SoftwareApplication",
     "name": "lumo-cli",
     "softwareVersion": "0.12.0",
-    "description": "Proton Lumot kasutava arendaja mitteametlik terminaliagent. Loeb ja muudab faile, otsib koodist ja täidab shellikäske Lumo paketi või Lumo API-võtmega.",
+    "description": "Proton Lumo mitteametlik terminaliagent. Kirjuta, uuri ja arenda paketi või API-võtmega. Loe ja muuda faile, otsi koodist ja veebist, täida shellikäske.",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": [
       "Linux",

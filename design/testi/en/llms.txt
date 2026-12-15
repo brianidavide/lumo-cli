@@ -1,8 +1,8 @@
 # lumo-cli
 
-> lumo-cli is an unofficial terminal agent for developers who use Proton Lumo. It reads and edits local files, searches code and runs shell commands. Use a Lumo plan or a Lumo API key. The project is independent and unaffiliated with Proton.
+> lumo-cli is an unofficial terminal agent for Proton Lumo. It reads and edits local files, searches code and the web, and runs shell commands for writing, research and development. Use a Lumo plan or a Lumo API key. The project is independent and unaffiliated with Proton.
 
-The CLI runs on Linux, macOS and Windows. It encrypts message content in each Lumo request. Client tool definitions travel outside the encrypted message body. If you select another provider, it receives plain JSON without Lumo’s encryption. By default the CLI saves conversations locally as plain JSON.
+The CLI runs on Linux, macOS and Windows. It encrypts message content in each Lumo request. Client tool definitions travel outside the encrypted message body. If you select another provider, it receives plain JSON without Lumo’s encryption. By default the CLI saves conversations locally as plain JSON after each completed step.
 
 ## Installation and use
 
@@ -12,6 +12,7 @@ The CLI runs on Linux, macOS and Windows. It encrypts message content in each Lu
 ## Technical documentation
 
 - [Protocol notes](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md): Sign-in, chat encryption, quota and image handling. In Italian.
+- [Plugin guide](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/plugin.md): Install plugins from a folder, a Git repository or a marketplace. Configure a plugin for lumo-cli.
 - [Model benchmark](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md): Task scores, message counts, timings and sample sizes. In Italian.
 - [Roadmap](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md): Dated milestones and known limits.
 

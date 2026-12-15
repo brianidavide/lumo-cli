@@ -16,3 +16,11 @@ Ohjeissa käytän suoraa yksikön toisen persoonan käskymuotoa, esimerkiksi ”
 Ilmaus ”Long pastes fold onscreen” on suomeksi ”Pitkä liitetty teksti näkyy näytössä lyhennettynä”. Saman virkkeen loppu kertoo, että Lumo saa koko tekstin. Ilmaus ”ring the bell” on ”pääte antaa äänimerkin”.
 
 Lähteiden ulkopuolisia tuoteväitteitä tai avoimia kysymyksiä ei ole.
+
+## Aggiornamento v0.16.1
+
+Tarkistin kymmenen päivitettyä lohkoa. Niiden kaksi komentoesimerkkiä ja 63 tekstinsisäistä koodimerkintää vastaavat englanninkielistä lähdettä. Kaikki kolme kysymystä ja vastausta ovat sanasta sanaan samat sivulla, `FAQPage`-tiedoissa ja `llms.txt`-tiedostossa. Tarkistin myös hakemiston 12 linkin kohteet, mukaan lukien uuden lisäosaoppaan.
+
+Hakuotsikossa on 52 merkkiä, hakukuvauksessa 151 ja sovelluksen kuvauksessa 155. `controlli.py` ei tue suomea. Vertasin tekstiä englanninkieliseen lähteeseen ja tarkistin ohjeiden puhuttelun sekä hyväksyntää koskevat ehdot lukemalla.
+
+Ilmauksessa ”Jos vastaus valmistuu ensin” verbi ”valmistuu” kertoo, että Lumo on jo saanut vastauksen valmiiksi. Silloin kirjoitettu viesti siirtyy seuraavaksi kehotteeksi.

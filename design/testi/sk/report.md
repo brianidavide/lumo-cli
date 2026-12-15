@@ -25,3 +25,15 @@ Návod používa vykanie a na tlačidlách neurčitok. Výraz „plan“ v súvi
 „Long pastes fold onscreen“ opisujem ako zbalenie dlhého vloženého textu iba na obrazovke. „Ring the bell“ prekladám ako zvukový signál. „Weekdays“ v príklade plánovania znamená pondelok až piatok podľa príkazu crontab.
 
 Pri kontrole nevznikli ďalšie vecné otázky. Preklad nepridáva nové tvrdenia o produkte.
+
+## Aktualizácia v0.16.1
+
+Aktualizácia sa týka 10 zo 70 blokov v súbore `site.md` podľa zmien v anglickom texte. S originálom sa v týchto blokoch zhoduje všetkých 63 úsekov kódu v riadku aj oba bloky kódu.
+
+Všetkých 26 odkazov na stránke a 12 odkazov v súbore `llms.txt` má rovnaké ciele ako v anglickom origináli. Pribudol odkaz na príručku k pluginom. Všetky 3 časté otázky aj odpovede sa v troch súboroch zhodujú slovo za slovom. Titulok pre vyhľadávače má 56 znakov, opis 131 a opis v `SoftwareApplication` 155.
+
+Nástroj `controlli.py` má jazykové pravidlá iba pre angličtinu a taliančinu. Slovenský text prešiel ručnou kontrolou a v pokynoch používa vykanie.
+
+Výraz *marketplace* označuje v návode na inštaláciu „katalóg“. Formulácia „pri ďalšom kroku zohľadní vašu správu“ vystihuje, kedy sa po stlačení Enter prejaví zmena zadania.
+
+Pri kontrole nezostali otvorené otázky.

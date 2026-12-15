@@ -1,8 +1,8 @@
 # lumo-cli
 
-> lumo-cli ist ein inoffizieller Terminal-Agent für alle, die mit Proton Lumo entwickeln. Er liest und bearbeitet lokale Dateien, durchsucht Code und führt Shell-Befehle aus. Verwende einen Lumo-Tarif oder einen Lumo-API-Schlüssel. Das Projekt ist unabhängig und gehört nicht zu Proton.
+> lumo-cli ist ein inoffizieller Terminal-Agent für Proton Lumo. Er liest und bearbeitet lokale Dateien, durchsucht Code und das Web und führt Shell-Befehle aus. Du kannst ihn zum Schreiben, Recherchieren und Entwickeln nutzen. Verwende einen Lumo-Tarif oder einen Lumo-API-Schlüssel. Das Projekt ist unabhängig und steht in keiner Verbindung zu Proton.
 
-Die CLI läuft unter Linux, macOS und Windows. Sie verschlüsselt den Nachrichteninhalt bei jeder Anfrage an Lumo. Die Werkzeugdefinitionen des Clients werden außerhalb des verschlüsselten Nachrichteninhalts übertragen. Wenn du einen anderen Anbieter auswählst, erhält dieser die Daten als JSON ohne die Verschlüsselung von Lumo. Standardmäßig speichert die CLI Unterhaltungen lokal als unverschlüsseltes JSON.
+Die CLI läuft unter Linux, macOS und Windows. Sie verschlüsselt den Nachrichteninhalt bei jeder Anfrage an Lumo. Die Werkzeugdefinitionen des Clients werden außerhalb des verschlüsselten Nachrichteninhalts übertragen. Wenn du einen anderen Anbieter auswählst, erhält dieser die Daten als JSON ohne die Verschlüsselung von Lumo. Standardmäßig speichert die CLI Unterhaltungen nach jedem abgeschlossenen Schritt lokal als unverschlüsseltes JSON.
 
 ## Installation und Verwendung
 
@@ -12,6 +12,7 @@ Die CLI läuft unter Linux, macOS und Windows. Sie verschlüsselt den Nachrichte
 ## Technische Dokumentation
 
 - [Protokollnotizen](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md): Anmeldung, Chatverschlüsselung, Kontingente und Verarbeitung von Bildern. Auf Italienisch.
+- [Plugin-Leitfaden](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/plugin.md): Installiere Plugins aus einem Ordner, einem Git-Repository oder von einem Marktplatz. Konfiguriere ein Plugin für lumo-cli.
 - [Modellvergleich](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md): Punktzahlen je Aufgabe, Nachrichtenanzahl, Laufzeiten und Stichprobengrößen. Auf Italienisch.
 - [Projektplan](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md): Meilensteine mit Datum und bekannte Einschränkungen.
 

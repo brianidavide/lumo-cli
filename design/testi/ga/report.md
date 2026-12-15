@@ -24,3 +24,11 @@ Tá na 65 bloc ón leathanach Béarla agus na cúig bhloc ó `blocchi-nuovi.md` 
 Sa sampla sceidealaithe, cuireann «ó Luan go hAoine» na laethanta sa slonn cron in iúl. Sa chur síos ar an mblaosc, léiríonn «timpeallacht aonraithe» teorainn na seiceálacha ceada. Míníonn «le líne ar leith do gach oibiacht» formáid JSON Claude Code.
 
 Níor cuireadh aon mhaíomh nua leis. Níl aon cheist oscailte ann.
+
+## Aggiornamento v0.16.1
+
+Seiceáladh na deich mbloc a nuashonraíodh. Tagann an dá shampla d’orduithe leis an bhfoinse Bhéarla, mar a thagann gach mír chóid sa téacs (63 san iomlán). Tá na trí cheist agus a bhfreagraí díreach mar an gcéanna ar an leathanach, sna sonraí `FAQPage` agus in `llms.txt`. Seiceáladh gach nasc in `llms.txt` (12 san iomlán), an nasc nua leis an treoir maidir le breiseáin san áireamh.
+
+Tá 55 carachtar sa teideal cuardaigh, 149 sa chur síos cuardaigh agus 154 sa chur síos ar an bhfeidhmchlár. Ní thacaíonn `controlli.py` leis an nGaeilge. Rinneadh comparáid leis an mBéarla agus seiceáladh an dara pearsa uatha sna treoracha agus na coinníollacha faoina n-iarrtar cead.
+
+Sa leagan «in aghaidh gach céime ina bhfuil íomhánna nua», baineann an costas leis an gcéim ina ndéanann Lite cur síos do Max ar na híomhánna. Is ionann an costas sa chéim sin agus teachtaireacht Lite amháin, fiú má bhíonn roinnt íomhánna nua ann.

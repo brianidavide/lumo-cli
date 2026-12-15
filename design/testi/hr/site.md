@@ -118,9 +118,9 @@ lumo-cli status
 lumo-cli
 ```
 
-Pritisnete li Enter tijekom odgovora, ispravak se šalje čim trenutačni alat završi s radom. Ako je odgovor već dovršen, ispravak postaje sljedeći upit. Alt+Enter stavlja tekst u red čekanja za sljedeći odgovor. Esc prekida trenutačni odgovor.
+Dok Lumo radi, možete pisati novu poruku. Pritisnete li Enter, Lumo će je uzeti u obzir u sljedećem koraku. Ako neki alat još radi, najprije će pričekati da završi. Ako odgovor završi prije toga, poruka postaje sljedeći upit. Alt+Enter stavlja je u red čekanja za sljedeći odgovor. Esc prekida trenutačni odgovor.
 
-Kombinacijom Ctrl+V prilažete sliku iz međuspremnika (na Linuxu je potreban `wl-paste` ili `xclip`). Dugi zalijepljeni tekst na zaslonu se prikazuje skraćeno, a Lumo ga prima u cijelosti. Naslov terminala prikazuje aktivnost. Prema zadanim postavkama oglašava se zvučni signal za odgovore koji traju dulje od deset sekundi.
+Terminal prikazuje Markdown tablice i blokove koda. Kombinacijom Ctrl+V prilažete sliku iz međuspremnika (na Linuxu je potreban `wl-paste` ili `xclip`). Dugi zalijepljeni tekst na zaslonu se prikazuje skraćeno, a Lumo ga prima u cijelosti. Naslov terminala prikazuje aktivnost. Prema zadanim postavkama oglašava se zvučni signal za odgovore koji traju dulje od deset sekundi.
 
 ## example.title
 
@@ -168,7 +168,9 @@ Ponovi prikaz izmjene
 
 Zapisom `@path` priložite PDF ili uredske datoteke (DOCX, ODT, XLSX, ODS ili RTF). CLI izdvaja njihov tekst i može čitati više datoteka odjednom. U jednom pozivu može primijeniti više izmjena na istu datoteku. Dokumente sprema u formatima Markdown i Word, a na zahtjev i kao PDF. Slajdove sprema u formatu PowerPoint, a generirane slike u `./lumo-images/`.
 
-Lumo pretražuje web putem usluge Proton. Lokalni zahtjevi `fetch_url` mogu pristupiti adresi localhost, a za privatne adrese traže odobrenje.
+Pri pisanju možete zatražiti da Lumo pročita dva nacrta, usporedi tvrdnje u njima i spremi sažetak. Pri istraživanju Lumo može pretraživati web putem usluge Proton. Lokalni zahtjevi `fetch_url` mogu pristupiti adresi localhost i privatnim mrežnim adresama.
+
+Zaključivanje je prema zadanim postavkama uključeno za svaki upit. Isključite ga naredbom `/thinking`. Kad rad ima više koraka, Lumo prikazuje popis zadataka (`todo_write`) u terminalu. Dugotrajne naredbe, primjerice za izgradnju projekta, mogu se izvršavati u pozadini. Pozadinski se poslovi zaustavljaju kad CLI završi s radom.
 
 ## work.schedules
 
@@ -192,7 +194,7 @@ Tijekom sesije promijenite način rada kombinacijom Shift+Tab ili naredbom `/mod
 | --- | --- |
 | `ask` (zadano) | Čita datoteke. Traži dopuštenje prije izmjena i naredbi ljuske. |
 | `auto-edit` | Obavlja uobičajene izmjene. Traži dopuštenje prije naredbi ljuske. |
-| `yolo` | Pokreće uobičajene alate bez traženja dopuštenja. |
+| `yolo` | Preskače ugrađene upite za odobrenje i u ispisu označava rizične radnje. |
 | `plan` | Čita i pretražuje. |
 
 ## permissions.try
@@ -205,13 +207,13 @@ Dodaj web-sadržaj u ovu sesiju.
 
 ## permissions.guards
 
-I u načinu rada `yolo` za označene radnje potrebno je odobrenje. Primjeri su prijenos podataka na poslužitelj, `git push`, administratorske naredbe, pristup vjerodajnicama ili datotekama `.env` te izmjene izvan projekta. Ako CLI ne može zatražiti odobrenje, odbija takve radnje. Te provjere ne izoliraju ljusku.
+U načinima rada `ask` i `auto-edit` označene radnje zahtijevaju odobrenje čak i uz pravilo `allow`. Primjeri su prijenos podataka na poslužitelj, zahtjevi upućeni privatnim adresama, `git push`, administratorske naredbe, pristup vjerodajnicama ili datotekama `.env` te izmjene izvan projekta. Ako nema tko odobriti radnju, CLI je odbija. Te provjere ne izoliraju ljusku.
 
-Kad u sesiju uđe nepouzdan vanjski sadržaj, načini rada `auto-edit` i `yolo` traže odobrenje prije daljnjih izmjena i naredbi. CLI uklanja nevidljive kontrolne znakove iz vanjskih datoteka i rezultata MCP-a.
+Kad u sesiju uđe nepouzdan vanjski sadržaj, CLI u načinu rada `auto-edit` traži odobrenje prije daljnjih radnji. CLI uklanja nevidljive kontrolne znakove iz vanjskih datoteka i rezultata MCP-a.
 
 ## permissions.rules
 
-Pri uobičajenom upitu za odobrenje tipkom `s` u `.lumo/settings.local.json` spremate pravilo koje dopušta radnju u budućim sesijama. U pravilima dopuštenja za Claude Code `deny` ima prednost pred `ask`, a `ask` pred `allow`. Čak i ako pravilo dopušta označenu radnju, za nju je potrebno odobrenje.
+Pri uobičajenom upitu za odobrenje tipkom `s` u `.lumo/settings.local.json` spremate pravilo koje dopušta radnju u budućim sesijama. U pravilima dopuštenja za Claude Code `deny` ima prednost pred `ask`, a `ask` pred `allow`. Izričito pravilo `ask` ili okidač može zahtijevati odobrenje čak i u načinu rada `yolo`.
 
 ## permissions.trust
 
@@ -248,7 +250,9 @@ Prilagođene usluge upišite u `~/.config/lumo-cli/providers.json`. Lokalni alat
 
 ## data.history
 
-CLI prema zadanim postavkama sprema razgovore kao nešifrirani JSON u `~/.config/lumo-cli/sessions/`. Oni se ne sinkroniziraju s web-aplikacijom. Za razgovor bez spremanja pokrenite sesiju s `--no-save`. Dodijelite naziv sesiji s `-n` ili `/rename`. Posljednju sesiju u ovoj mapi nastavite s `-c` ili upotrijebite `-r <session-id>`.
+CLI prema zadanim postavkama nakon svakog koraka sprema sesiju kao nešifrirani JSON u `~/.config/lumo-cli/sessions/`. Nakon pada programa sesiju možete nastaviti od posljednjeg spremljenog koraka s pomoću opcije `-r <session-id>`. Ako se prekine veza s uslugom Lumo, CLI oko dvije minute pokušava ponoviti taj korak. Tipkom Esc prekidate čekanje.
+
+Sesije se ne sinkroniziraju s web-aplikacijom. Za razgovor bez spremanja pokrenite sesiju s `--no-save`. Dodijelite naziv sesiji s `-n` ili `/rename`. Posljednju sesiju u ovoj mapi nastavite s `-c`.
 
 ```sh
 lumo-cli sessions search "installation"
@@ -256,7 +260,9 @@ lumo-cli export
 lumo-cli export --json
 ```
 
-Zadani format izvoza je Markdown. Lumo može pretraživati i čitati prijašnje sesije iz ove mape. Njegov alat `remember` zapisuje bilješke o projektu u `./LUMO.md` uz uobičajena dopuštenja za uređivanje.
+Zadani format izvoza je Markdown. Lumo može pretraživati i čitati prijašnje sesije iz ove mape. Na početku sesije učitava spremljene odluke i preferencije za projekt iz `~/.config/lumo-cli/projects/<project>/memory/`. Možete ih pregledati naredbom `/memory`.
+
+Lumo čita zajedničke upute iz datoteka `LUMO.md` (ili `CLAUDE.md`) i `AGENTS.md` u mapama od korijena repozitorija do radne mape. Naredbom `/init` izradite prvu datoteku `LUMO.md`.
 
 ## integrations.title
 
@@ -264,7 +270,9 @@ Integracije s alatima Claude Code i Proton Mail te s uređivačima
 
 ## integrations.claude
 
-lumo-cli čita formate koje Claude Code koristi za okidače, poslužitelje MCP-a, podagente, naredbe s kosom crtom, dopuštenja i dodatke. Učitava i Agent Skills. Za dodatke omogućene u alatu Claude Code upotrijebite `--claude-plugins`.
+lumo-cli čita formate koje Claude Code koristi za okidače, poslužitelje MCP-a, podagente, naredbe s kosom crtom, dopuštenja i dodatke. Učitava i Agent Skills. Dodaci instalirani u alatu Claude Code ostaju isključeni u programu lumo-cli dok ih ne uključite opcijom `--claude-plugins` ili postavkom `claudePlugins`.
+
+Dodatak instalirajte izravno naredbom `lumo-cli plugin add owner/repo`. Za instalaciju s tržišta dodataka pokrenite `lumo-cli plugin marketplace add owner/repo`, a zatim `lumo-cli plugin add name@marketplace`. Prema zadanim postavkama dodaci instalirani iz repozitorija Git ažuriraju se jednom dnevno pri pokretanju interaktivne sesije. Postavke za lumo-cli mogu se navesti u neobaveznoj datoteci manifesta `.lumo-plugin/plugin.json`.
 
 U 15 priloženih dodataka za Proton nalazi se 68 vještina iz aplikacija Lumo. Svi su dodaci u početku isključeni. Popis možete vidjeti naredbom `lumo-cli proton-plugins`, a pojedinačni dodatak omogućiti naredbom poput `lumo-cli proton-plugins enable engineering`.
 
@@ -272,7 +280,7 @@ Provjerite poslužitelje naredbom `lumo-cli mcp list`, a za prijavu putem OAuth-
 
 ## integrations.mail
 
-Pokrenite `lumo-cli mcp add proton-mail`. Kad vas CLI upita, unesite korisničko ime i lozinku iz aplikacije Proton Mail Bridge. Bridge dešifrira poštu na ovom računalu. Lumo može prikazati popis poruka, pretraživati ih i čitati. CLI s poštom postupa kao s vanjskim sadržajem. Slanje uvijek zahtijeva odobrenje, čak i u načinu rada `yolo`.
+Pokrenite `lumo-cli mcp add proton-mail`. Kad vas CLI upita, unesite korisničko ime i lozinku iz aplikacije Proton Mail Bridge. Bridge dešifrira poštu na ovom računalu. Lumo može prikazati popis poruka, pretraživati ih i čitati. CLI s poštom postupa kao s vanjskim sadržajem. U načinima rada `ask` i `auto-edit` CLI traži odobrenje pri svakom slanju. U načinu rada `yolo` preskače taj upit.
 
 ## integrations.zed
 
@@ -302,7 +310,7 @@ Modeli, kvote i krediti za API
 
 ## quota.models
 
-`lumo-max` je zadani model. Ako koristite paket, redak stanja zasebno prikazuje preostale kvote za Max i Lite. Modeli `lumo-lite`, `apertus-15` i `lumo-preview` te opcija `auto` troše kvotu za Lite. Dostupnost modela Preview može se mijenjati. Koraci u kojima se pregledavaju nove slike koriste Lite. Za generiranje slika postoji zasebna kvota.
+`lumo-max` je zadani model. Ako koristite paket, redak stanja zasebno prikazuje preostale kvote za Max i Lite. Modeli `lumo-lite`, `apertus-15` i `lumo-preview` te opcija `auto` troše kvotu za Lite. Dostupnost modela Preview može se mijenjati. Lite opisuje nove slike za Max i pritom troši jednu poruku iz kvote za Lite po koraku s novim slikama. Za generiranje slika postoji zasebna kvota.
 
 ## quota.apikey
 
@@ -312,7 +320,9 @@ Kad se prijavite putem paketa, `lumo-cli keys` ispisuje ključeve i datume istek
 
 U paketu svaki krug troši jednu poruku, uključujući svaki korak podagenta. Automatski naslov troši jednu poruku iz kvote za Lite. Automatske naslove isključite opcijom `--no-title`. Naredbom `/limits` provjerite preostalu kvotu paketa.
 
-Redak stanja prikazuje zauzeće konteksta. Kad zauzeće dosegne zadani prag od 85 %, CLI uklanja stare ispise alata bez trošenja poruka. Po potrebi sažima starije dijelove razgovora, što troši jednu poruku iz paketa. Tijekom sesije alatom `read_output` možete dohvatiti izostavljene dijelove dugih rezultata.
+Lumo koristi alate dok ne bude mogao odgovoriti. Prema zadanim postavkama nema ograničenja broja koraka. Zaustavlja se pri petom istovjetnom pozivu s istim rezultatom ili kad broj preostalih poruka u paketu padne na razinu pričuve ili ispod nje. Zadana je pričuva 50 poruka. U interaktivnoj sesiji Lumo vas pita želite li nastaviti. Pričuvu postavite opcijom `--quota-reserve <n>`, a ograničenje broja koraka opcijom `--max-turns <n>`.
+
+Lumo nastavlja odgovore prekinute zbog ograničenja duljine. Redak stanja prikazuje zauzeće konteksta, uključujući slike. Kad zauzeće dosegne zadani prag od 85 %, CLI uklanja stare slike i ispise alata bez trošenja poruka. Po potrebi sažima starije dijelove razgovora za jednu poruku iz paketa, a zadržava upit i posljednje korake. Ako korak i dalje ne stane u kontekst, CLI oslobađa prostor i ponavlja ga. Tijekom sesije alatom `read_output` možete dohvatiti izostavljene dijelove dugih rezultata.
 
 ## quota.try
 

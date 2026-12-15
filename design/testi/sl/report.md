@@ -22,3 +22,15 @@ Navodila bralca vikajo. Gumbi uporabljajo kratke velelnike, denimo »Kopiraj v o
 Pri dolgem prilepljenem besedilu sem »fold onscreen« prevedel kot »se na zaslonu strne« in ohranil pojasnilo, da Lumo prejme vse besedilo. Pri pravilu za označena dejanja sem izrecno navedel, da je tudi ob dovoljujočem pravilu potrebna odobritev. Primeri v terminalu so v angleščini, jezik programa je naveden v nogi strani.
 
 Odprta vprašanja za pregledovalca: 0.
+
+## Posodobitev v0.16.1
+
+Posodobitev zajema 10 od 70 blokov v datoteki `site.md`, kot določa angleški izvirnik. V teh blokih se z izvirnikom ujema vseh 63 odsekov kode med besedilom in oba bloka kode.
+
+Vseh 26 povezav na strani in 12 povezav v datoteki `llms.txt`, med njimi nova povezava do vodnika za vtičnike, ima enake cilje kot v izvirniku. Vsa 3 pogosta vprašanja in pripadajoči odgovori so v vseh treh datotekah dobesedno enaki. Naslov za iskalnike ima 52 znakov, opis 154, opis v `SoftwareApplication` pa 155.
+
+`controlli.py` ima jezikovna pravila le za angleščino in italijanščino. Slovensko besedilo je bilo pregledano ročno. Navodila ohranjajo vikanje.
+
+Izraz »tržnica« označuje mesto, od koder namestite vtičnik. Besedilo ob tipki Enter pojasni, pri katerem koraku Lumo upošteva sporočilo, vneseno med pripravo odgovora.
+
+Pri pregledu ni ostalo nobeno odprto vprašanje.

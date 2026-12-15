@@ -118,9 +118,9 @@ lumo-cli status
 lumo-cli
 ```
 
-Kui vajutad vastamise ajal klahvi Enter, saadetakse parandus siis, kui parasjagu kasutatav tööriist on töö lõpetanud. Kui vastus on juba valmis, saab parandusest järgmine sisend. Alt+Enter paneb teksti järgmise vastuse jaoks järjekorda. Esc peatab poolelioleva vastuse.
+Saad kirjutada ka siis, kui Lumo töötab. Vajuta Enterit, et suunata pooleliolevat vastust järgmisel sammul, kui parajasti töötav tööriist on lõpetanud. Kui vastus valmib enne, saab sinu sõnumist järgmine sisend. Alt+Enter paneb sõnumi järgmise vastuse jaoks järjekorda. Esc peatab poolelioleva vastuse.
 
-Ctrl+V lisab pildi lõikelaualt (Linuxis on vaja programmi `wl-paste` või `xclip`). Pikk kleebitud tekst kuvatakse ekraanil lühendatult, kuid jõuab Lumosse tervikuna. Terminali tiitliribalt näed, kas töö käib. Vaikimisi annab terminal helisignaali, kui vastamine kestab üle kümne sekundi.
+Terminal kuvab Markdowni tabeleid ja koodiplokke. Ctrl+V lisab pildi lõikelaualt (Linuxis on vaja programmi `wl-paste` või `xclip`). Pikk kleebitud tekst kuvatakse ekraanil lühendatult, kuid jõuab Lumosse tervikuna. Terminali tiitliribalt näed, kas töö käib. Vaikimisi annab terminal helisignaali, kui vastamine kestab üle kümne sekundi.
 
 ## example.title
 
@@ -168,7 +168,9 @@ Korda muudatust
 
 Lisa PDF- või Office'i fail (DOCX, ODT, XLSX, ODS või RTF) kujul `@path`. Käsureaprogramm eraldab failidest teksti ja saab lugeda mitut faili korraga. Ühe tööriistakutsega saab teha samas failis mitu muudatust. Dokumendid salvestatakse Markdowni ja Wordi vormingus, soovi korral ka PDF-ina. Slaidid salvestatakse PowerPointi vormingus ja loodud pildid kataloogi `./lumo-images/`.
 
-Lumo otsib veebist Protoni kaudu. Kohalikud `fetch_url`-päringud võivad pöörduda localhosti poole. Privaatvõrgu aadresside kasutamiseks on vaja luba.
+Kirjutades võid paluda Lumol lugeda kaht mustandit, võrrelda neis esitatud väiteid ja salvestada kokkuvõtte. Uurimistööks saab Lumo Protoni kaudu veebist teavet otsida. Kohalikke `fetch_url`-päringuid saab saata nii localhostile kui ka privaatvõrgu aadressidele.
+
+Vaikimisi kasutab Lumo iga päringu puhul arutlusrežiimi. Selle saad välja lülitada käsuga `/thinking`. Mitme sammuga töö puhul näitab Lumo terminalis ülesannete loendit (`todo_write`). Pikalt töötavad käsud, näiteks ehituskäsud, võivad käia taustal. Käsureaprogrammi sulgemisel lõpevad ka taustatööd.
 
 ## work.schedules
 
@@ -192,7 +194,7 @@ Seansi ajal saad režiimi vahetada klahvidega Shift+Tab või käsuga `/mode`.
 | --- | --- |
 | `ask` (vaikimisi) | Loeb faile. Küsib luba enne muudatusi ja shellikäskude täitmist. |
 | `auto-edit` | Teeb tavalisi muudatusi. Küsib luba enne shellikäskude täitmist. |
-| `yolo` | Kasutab tavalisi tööriistu luba küsimata. |
+| `yolo` | Jätab sisseehitatud loaküsimused vahele ja märgistab riskantsed toimingud väljundis. |
 | `plan` | Loeb ja otsib. |
 
 ## permissions.try
@@ -205,13 +207,13 @@ Lisa seansile veebisisu.
 
 ## permissions.guards
 
-Märgistatud toimingud nõuavad luba ka režiimis `yolo`. Nende hulka kuuluvad üleslaadimine, `git push`, administraatoriõigusi vajavad käsud, juurdepääs autentimisandmetele või `.env`-failidele ja muudatused väljaspool projekti. Kui luba küsida ei saa, keeldub käsureaprogramm toimingust. Need kontrollid ei loo shelli jaoks isoleeritud keskkonda.
+Režiimides `ask` ja `auto-edit` on märgistatud toiminguteks vaja luba ka reegli `allow` korral. Nende hulka kuuluvad üleslaadimine, päringud privaatvõrgu aadressidele, `git push`, administraatoriõigusi vajavad käsud, juurdepääs autentimisandmetele või `.env`-failidele ja muudatused väljaspool projekti. Kui pole kedagi, kes saaks loa anda, keeldub käsureaprogramm toimingust. Need kontrollid ei loo shelli jaoks isoleeritud keskkonda.
 
-Kui seanssi jõuab ebausaldusväärne sisu väljastpoolt, küsivad `auto-edit` ja `yolo` järgmiste muudatuste ja käskude jaoks luba. Käsureaprogramm eemaldab välistest failidest ja MCP tulemustest nähtamatud juhtmärgid.
+Kui seanssi jõuab väljastpoolt ebausaldusväärne sisu, küsib `auto-edit` järgmisteks toiminguteks luba. Käsureaprogramm eemaldab välistest failidest ja MCP tulemustest nähtamatud juhtmärgid.
 
 ## permissions.rules
 
-Tavalisel loa küsimisel salvesta klahviga `s` lubav reegel faili `.lumo/settings.local.json` ka järgmiste seansside jaoks. Claude Code’i õigusreeglites on `deny` ülimuslik reegli `ask` suhtes ja `ask` reegli `allow` suhtes. Märgistatud toimingu jaoks tuleb luba küsida ka lubava reegli korral.
+Tavalisel loa küsimisel saad klahviga `s` salvestada lubava reegli faili `.lumo/settings.local.json` ka järgmiste seansside jaoks. Claude Code’i õigusreeglites on `deny` ülimuslik reegli `ask` suhtes ja `ask` reegli `allow` suhtes. Otsene `ask`-reegel või haak võib nõuda luba ka režiimis `yolo`.
 
 ## permissions.trust
 
@@ -248,7 +250,9 @@ Muud teenused kirjelda failis `~/.config/lumo-cli/providers.json`. Kohalikud tö
 
 ## data.history
 
-Vaikimisi salvestab käsureaprogramm vestlused krüptimata JSON-ina kataloogi `~/.config/lumo-cli/sessions/`. Neid ei sünkroonita veebirakendusega. Kui soovid jätta vestluse salvestamata, käivita programm valikuga `--no-save`. Seansile saad nime anda valikuga `-n` või käsuga `/rename`. Selle kataloogi uusima seansi jätkamiseks kasuta valikut `-c`, kindla seansi jaoks valikut `-r <session-id>`.
+Vaikimisi salvestab käsureaprogramm seansi pärast iga sammu krüptimata JSON-ina kataloogi `~/.config/lumo-cli/sessions/`. Pärast programmi krahhi saad valikuga `-r <session-id>` jätkata viimasest salvestatud sammust. Kui ühendus Lumoga katkeb, proovib käsureaprogramm sama sammu umbes kahe minuti jooksul uuesti. Ootamise lõpetamiseks vajuta Esc.
+
+Seansse ei sünkroonita veebirakendusega. Kui soovid jätta vestluse salvestamata, käivita programm valikuga `--no-save`. Seansile saad nime anda valikuga `-n` või käsuga `/rename`. Selle kataloogi uusima seansi jätkamiseks kasuta valikut `-c`.
 
 ```sh
 lumo-cli sessions search "installation"
@@ -256,7 +260,9 @@ lumo-cli export
 lumo-cli export --json
 ```
 
-Vaikimisi eksporditakse vestlus Markdowni vormingus. Lumo saab selle kataloogi varasemaid seansse otsida ja lugeda. Tööriist `remember` kirjutab projekti märkmed faili `./LUMO.md` tavapäraste muutmisõiguste alusel.
+Vaikimisi eksporditakse vestlus Markdowni vormingus. Lumo saab selle kataloogi varasemaid seansse otsida ja lugeda. Seansi alguses loeb Lumo projekti kohta salvestatud otsused ja eelistused kataloogist `~/.config/lumo-cli/projects/<project>/memory/`. Neid näed käsuga `/memory`.
+
+Lumo loeb ühiseid juhiseid failidest `LUMO.md` (või `CLAUDE.md`) ja `AGENTS.md`, alustades hoidla juurkataloogist ja lõpetades töökataloogiga. Käivita `/init`, et luua esimene `LUMO.md`.
 
 ## integrations.title
 
@@ -264,7 +270,9 @@ Claude Code’i, Proton Maili ja redaktorite integratsioonid
 
 ## integrations.claude
 
-lumo-cli loeb Claude Code’i vormingus haake, MCP-serverite kirjeldusi, alamagente, kaldkriipsukäske, õigusreegleid ja pistikprogramme. Samuti laadib see Agent Skills-vormingus oskusi. Claude Code’is aktiveeritud pistikprogrammide kasutamiseks lisa valik `--claude-plugins`.
+lumo-cli loeb Claude Code’i vormingus haake, MCP-serverite kirjeldusi, alamagente, kaldkriipsukäske, õigusreegleid ja pistikprogramme. Samuti laadib see Agent Skills-vormingus oskusi. Claude Code’i paigaldatud pistikprogrammid on lumo-cli-s välja lülitatud, kuni lülitad need sisse valikuga `--claude-plugins` või sättega `claudePlugins`.
+
+Otse hoidlast paigaldamiseks kasuta käsku `lumo-cli plugin add owner/repo`. Pistikprogrammide kataloogist paigaldamiseks käivita esmalt `lumo-cli plugin marketplace add owner/repo`, seejärel `lumo-cli plugin add name@marketplace`. Vaikimisi uuenevad Gitist paigaldatud pistikprogrammid kord päevas interaktiivse seansi alguses. lumo-cli sätted saab kirja panna valikulisse manifestifaili `.lumo-plugin/plugin.json`.
 
 Kaasasolevas 15 Protoni pistikprogrammis on 68 Lumo rakendustest pärit oskust. Alguses on kõik pistikprogrammid välja lülitatud. Nimekirja näed käsuga `lumo-cli proton-plugins`. Ühe pistikprogrammi saad sisse lülitada näiteks käsuga `lumo-cli proton-plugins enable engineering`.
 
@@ -272,7 +280,7 @@ Serverite kontrollimiseks kasuta käsku `lumo-cli mcp list` ja brauseris OAuthig
 
 ## integrations.mail
 
-Käivita `lumo-cli mcp add proton-mail`. Kui programm küsib kasutajanime ja parooli, sisesta Proton Mail Bridge’ist saadud andmed. Bridge dekrüptib kirjad selles arvutis. Lumo saab kirju loetleda, otsida ja lugeda. Käsureaprogramm käsitleb kirju välise sisuna. Saatmiseks on alati vaja luba, ka režiimis `yolo`.
+Käivita `lumo-cli mcp add proton-mail`. Kui programm küsib kasutajanime ja parooli, sisesta Proton Mail Bridge’ist saadud andmed. Bridge dekrüptib kirjad selles arvutis. Lumo saab kirju loetleda, otsida ja lugeda. Käsureaprogramm käsitleb kirju välise sisuna. Režiimides `ask` ja `auto-edit` küsib programm iga kord enne saatmist luba. Režiimis `yolo` jätab see küsimuse vahele.
 
 ## integrations.zed
 
@@ -302,7 +310,7 @@ Mudelid, kvoot ja API-krediit
 
 ## quota.models
 
-Vaikemudel on `lumo-max`. Lumo paketiga näed olekureal eraldi Maxi ja Lite’i järelejäänud sõnumite arvu. Mudelid `lumo-lite`, `apertus-15`, `lumo-preview` ja `auto` kasutavad Lite’i kvooti. Preview ei pruugi alati saadaval olla. Uusi pilte analüüsivad sammud kasutavad Lite’i. Piltide loomiseks on eraldi kvoot.
+Vaikemudel on `lumo-max`. Lumo paketiga näed olekureal eraldi Maxi ja Lite’i järelejäänud sõnumite arvu. Mudelid `lumo-lite`, `apertus-15`, `lumo-preview` ja `auto` kasutavad Lite’i kvooti. Preview ei pruugi alati saadaval olla. Lite kirjeldab uusi pilte Maxi jaoks. Selleks kulub üks Lite’i sõnum iga sammu kohta, milles on uusi pilte. Piltide loomiseks on eraldi kvoot.
 
 ## quota.apikey
 
@@ -312,7 +320,9 @@ Kui oled sisse loginud paketiga, näitab `lumo-cli keys` võtmeid ja nende aegum
 
 Paketiga kulub igale voorule üks sõnum, ka alamagendi igale sammule. Automaatsele pealkirjale kulub üks Lite’i sõnum. Pealkirjast loobumiseks kasuta valikut `--no-title`. Paketi jääki näed käsuga `/limits`.
 
-Olekurealt näed, kui suur osa kontekstist on kasutusel. Vaikimisi kustutab käsureaprogramm 85% täitumisel tööriistade vana väljundi. Selleks sõnumeid ei kulu. Vajaduse korral teeb programm varasemast vestlusest kokkuvõtte, milleks kulub paketist üks sõnum. Pikkade tulemuste väljajäetud osi saab seansi ajal lugeda tööriistaga `read_output`.
+Lumo kasutab tööriistu seni, kuni saab vastata. Vaikimisi pole sammude arv piiratud. Lumo peatub, kui viies ühesugune tööriistakutse annab sama tulemuse või kui paketi sõnumijääk langeb reservini (vaikimisi 50) või alla selle. Interaktiivses seansis küsib Lumo, kas jätkata. Reservi saad määrata valikuga `--quota-reserve <n>` ja sammude ülempiiri valikuga `--max-turns <n>`.
+
+Lumo jätkab pikkusepiirangu tõttu pooleli jäänud vastust. Olekureal näed konteksti kasutust, mis hõlmab ka pilte. Vaikimisi eemaldab käsureaprogramm 85% täitumisel vanad pildid ja tööriistade varasema väljundi. Selleks sõnumeid ei kulu. Vajaduse korral teeb programm varasemast vestlusest kokkuvõtte, milleks kulub paketist üks sõnum. Päring ja viimased sammud jäävad alles. Kui samm ikka kontekstiaknasse ei mahu, teeb programm ruumi ja proovib uuesti. Pikkade tulemuste väljajäetud osi saab seansi ajal lugeda tööriistaga `read_output`.
 
 ## quota.try
 

@@ -1,8 +1,8 @@
 # lumo-cli
 
-> lumo-cli ir neoficiāls termināļa aģents izstrādātājiem, kas lieto Proton Lumo. Tas lasa un rediģē vietējos failus, meklē kodā un izpilda čaulas komandas. Izmantojiet Lumo plānu vai Lumo API atslēgu. Projekts ir neatkarīgs un nav saistīts ar Proton.
+> lumo-cli ir neoficiāls termināļa aģents darbam ar Proton Lumo. Rakstīšanas, izpētes un izstrādes uzdevumos tas lasa un rediģē vietējos failus, meklē kodā un tīmeklī un izpilda čaulas komandas. Izmantojiet Lumo plānu vai Lumo API atslēgu. Projekts ir neatkarīgs un nav saistīts ar Proton.
 
-CLI darbojas Linux, macOS un Windows vidē. Katrā Lumo pieprasījumā tas šifrē ziņojumu saturu. Klienta rīku definīcijas nosūta ārpus šifrētā ziņojuma satura. Ja izvēlaties citu pakalpojumu sniedzēju, tas saņem datus JSON formātā bez Lumo šifrēšanas. Pēc noklusējuma CLI sarunas saglabā lokāli nešifrētā JSON formātā.
+CLI darbojas Linux, macOS un Windows vidē. Katrā Lumo pieprasījumā tas šifrē ziņojumu saturu. Klienta rīku definīcijas nosūta ārpus šifrētā ziņojuma satura. Ja izvēlaties citu pakalpojumu sniedzēju, tas saņem datus JSON formātā bez Lumo šifrēšanas. Pēc noklusējuma CLI pēc katra pabeigta soļa saglabā sarunu lokāli nešifrētā JSON formātā.
 
 ## Instalēšana un lietošana
 
@@ -12,6 +12,7 @@ CLI darbojas Linux, macOS un Windows vidē. Katrā Lumo pieprasījumā tas šifr
 ## Tehniskā dokumentācija
 
 - [Piezīmes par protokolu](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/protocollo-lumo.md): Pierakstīšanās, tērzēšanas šifrēšana, kvota un attēlu apstrāde. Itāļu valodā.
+- [Spraudņu rokasgrāmata](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/plugin.md): Kā instalēt spraudņus no mapes, Git repozitorija vai spraudņu kataloga un konfigurēt spraudni darbam ar lumo-cli.
 - [Modeļu salīdzinošais tests](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/benchmark-modelli.md): Uzdevumu vērtējumi, ziņojumu skaits, izpildes laiki un izlases lielums. Itāļu valodā.
 - [Attīstības plāns](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/ROADMAP.md): Projekta posmi ar datumiem un zināmie ierobežojumi.
 

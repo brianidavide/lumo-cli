@@ -118,9 +118,9 @@ lumo-cli status
 lumo-cli
 ```
 
-Ak počas odpovede stlačíte Enter, oprava sa odošle, keď nástroj dokončí prácu. Ak je už odpoveď hotová, oprava sa použije ako ďalšie zadanie. Alt+Enter zaradí text do frontu na ďalšiu odpoveď. Esc zastaví práve vytváranú odpoveď.
+Môžete písať, aj keď Lumo ešte pracuje. Stlačte Enter a Lumo pri ďalšom kroku zohľadní vašu správu. Ak práve beží nástroj, Lumo najprv počká na jeho dokončenie. Ak Lumo dokončí odpoveď skôr, správa sa použije ako ďalšie zadanie. Alt+Enter zaradí správu do frontu na ďalšiu odpoveď. Esc zastaví aktuálnu odpoveď.
 
-Ctrl+V priloží obrázok zo schránky (v Linuxe je potrebný `wl-paste` alebo `xclip`). Dlhý vložený text sa na obrazovke zbalí, ale do Lumo sa odošle celý. Z názvu okna terminálu zistíte, či CLI pracuje. Ak odpoveď trvá dlhšie ako desať sekúnd, v predvolenom nastavení zaznie zvukový signál.
+Terminál zobrazuje tabuľky a bloky kódu vo formáte Markdown. Ctrl+V priloží obrázok zo schránky (v Linuxe je potrebný `wl-paste` alebo `xclip`). Dlhý vložený text sa na obrazovke zbalí, ale do Lumo sa odošle celý. Z názvu okna terminálu zistíte, či CLI pracuje. Ak odpoveď trvá dlhšie ako desať sekúnd, v predvolenom nastavení zaznie zvukový signál.
 
 ## example.title
 
@@ -168,7 +168,9 @@ Zopakovať úpravu
 
 Pomocou `@path` priložíte PDF alebo kancelárske súbory (DOCX, ODT, XLSX, ODS či RTF). CLI z nich získa text a dokáže čítať niekoľko súborov naraz. Jedným volaním môže vykonať viacero úprav v jednom súbore. Dokumenty ukladá vo formátoch Markdown a Word, na požiadanie aj v PDF. Prezentácie ukladá vo formáte PowerPoint a vygenerované obrázky do `./lumo-images/`.
 
-Lumo prehľadáva web prostredníctvom služby Proton. Lokálne požiadavky `fetch_url` majú prístup k localhostu. Prístup na súkromné adresy vyžaduje schválenie.
+Pri písaní môžete požiadať Lumo, aby prečítalo dva koncepty, porovnalo ich tvrdenia a uložilo zhrnutie. Pri výskume môže Lumo prehľadávať web prostredníctvom služby Proton. Lokálne požiadavky `fetch_url` majú prístup k localhostu aj k súkromným sieťovým adresám.
+
+Uvažovanie je predvolene zapnuté pri každej požiadavke. Vypnete ho príkazom `/thinking`. Pri práci s viacerými krokmi zobrazuje Lumo v termináli zoznam úloh (`todo_write`). Dlhotrvajúce príkazy, napríklad zostavenie projektu, môžu bežať na pozadí. Pri ukončení CLI sa úlohy na pozadí zastavia.
 
 ## work.schedules
 
@@ -192,7 +194,7 @@ Počas relácie môžete zmeniť režim stlačením Shift+Tab alebo príkazom `/
 | --- | --- |
 | `ask` (predvolený) | Číta súbory. Pred úpravami a príkazmi shellu žiada o schválenie. |
 | `auto-edit` | Vykonáva bežné úpravy. Pred príkazmi shellu žiada o schválenie. |
-| `yolo` | Spúšťa bežné nástroje bez opýtania. |
+| `yolo` | Preskakuje vstavané výzvy na schválenie a vo výstupe označuje rizikové akcie. |
 | `plan` | Číta a vyhľadáva. |
 
 ## permissions.try
@@ -205,13 +207,13 @@ Pridať obsah z webu do tejto relácie.
 
 ## permissions.guards
 
-Aj v režime `yolo` vyžadujú označené akcie schválenie. Patrí k nim napríklad odosielanie súborov, `git push`, príkazy správcu, prístup k prihlasovacím údajom či súborom `.env` a úpravy mimo projektu. Ak sa CLI nemôže opýtať, akciu odmietne. Samotné kontroly shell neizolujú.
+V režimoch `ask` a `auto-edit` vyžadujú označené akcie schválenie aj pri pravidle `allow`. Patrí k nim napríklad odosielanie súborov, požiadavky na súkromné adresy, `git push`, príkazy správcu, prístup k prihlasovacím údajom či súborom `.env` a úpravy mimo projektu. Ak akciu nemá kto schváliť, CLI ju odmietne. Samotné kontroly shell neizolujú.
 
-Keď sa do relácie dostane nedôveryhodný obsah zvonka, režimy `auto-edit` a `yolo` vyžadujú schválenie ďalších úprav a príkazov. Zo súborov mimo projektu a z výsledkov MCP odstraňuje CLI neviditeľné riadiace znaky.
+Keď sa do relácie dostane nedôveryhodný obsah zvonka, režim `auto-edit` vyžaduje pred ďalšími akciami schválenie. CLI odstraňuje neviditeľné riadiace znaky z externých súborov a z výsledkov MCP.
 
 ## permissions.rules
 
-Pri bežnej žiadosti o schválenie uložíte klávesom `s` do `.lumo/settings.local.json` pravidlo na povolenie akcie aj v ďalších reláciách. V pravidlách oprávnení Claude Code má `deny` prednosť pred `ask` a `ask` pred `allow`. Pravidlom allow nemožno obísť schvaľovanie označenej akcie.
+Pri bežnej žiadosti o schválenie uložíte klávesom `s` do `.lumo/settings.local.json` pravidlo na povolenie akcie aj v ďalších reláciách. V pravidlách oprávnení Claude Code má `deny` prednosť pred `ask` a `ask` pred `allow`. Výslovné pravidlo `ask` alebo hook môže vyžadovať schválenie aj v režime `yolo`.
 
 ## permissions.trust
 
@@ -248,7 +250,9 @@ Vlastné služby zapíšte do `~/.config/lumo-cli/providers.json`. Lokálne nás
 
 ## data.history
 
-V predvolenom nastavení ukladá CLI konverzácie ako nešifrovaný JSON do `~/.config/lumo-cli/sessions/`. S webovou aplikáciou sa nesynchronizujú. Ak konverzáciu nechcete uložiť, spustite CLI s voľbou `--no-save`. Reláciu pomenujete pomocou `-n` alebo `/rename`. Voľba `-c` obnoví poslednú reláciu v tomto priečinku. Konkrétnu reláciu vyberiete pomocou `-r <session-id>`.
+CLI predvolene ukladá reláciu po každom kroku ako nešifrovaný JSON do `~/.config/lumo-cli/sessions/`. Po páde programu pokračujete od posledného uloženého kroku pomocou `-r <session-id>`. Ak sa preruší spojenie s Lumo, CLI sa približne dve minúty pokúša krok zopakovať. Čakanie ukončíte klávesom Esc.
+
+Relácie sa nesynchronizujú s webovou aplikáciou. Ak konverzáciu nechcete uložiť, spustite CLI s voľbou `--no-save`. Reláciu pomenujete pomocou `-n` alebo `/rename`. Voľba `-c` obnoví poslednú reláciu v tomto priečinku.
 
 ```sh
 lumo-cli sessions search "installation"
@@ -256,7 +260,9 @@ lumo-cli export
 lumo-cli export --json
 ```
 
-Predvoleným formátom exportu je Markdown. Lumo môže prehľadávať a čítať predchádzajúce relácie v tomto priečinku. Jeho nástroj `remember` zapisuje poznámky k projektu do `./LUMO.md` podľa bežných oprávnení na úpravy.
+Predvoleným formátom exportu je Markdown. Lumo môže prehľadávať a čítať predchádzajúce relácie v tomto priečinku. Na začiatku relácie načíta rozhodnutia a preferencie pre projekt z `~/.config/lumo-cli/projects/<project>/memory/`. Zobrazíte ich príkazom `/memory`.
+
+Lumo číta spoločné pokyny zo súborov `LUMO.md` (alebo `CLAUDE.md`) a `AGENTS.md` od koreňa repozitára až po pracovný priečinok. Príkazom `/init` vytvoríte prvý súbor `LUMO.md`.
 
 ## integrations.title
 
@@ -264,7 +270,9 @@ Prepojenie s Claude Code, Proton Mail a editormi
 
 ## integrations.claude
 
-lumo-cli číta formáty Claude Code pre hooky, servery MCP, čiastkových agentov, príkazy začínajúce lomkou, oprávnenia a pluginy. Načítava aj Agent Skills. Pluginy povolené v Claude Code načítate pomocou `--claude-plugins`.
+lumo-cli číta formáty Claude Code pre hooky, servery MCP, čiastkových agentov, príkazy začínajúce lomkou, oprávnenia a pluginy. Načítava aj Agent Skills. Pluginy nainštalované v Claude Code sú v lumo-cli vypnuté, kým ich nezapnete voľbou `--claude-plugins` alebo nastavením `claudePlugins`.
+
+Plugin nainštalujete priamo príkazom `lumo-cli plugin add owner/repo`. Ak ho chcete nainštalovať z katalógu, spustite `lumo-cli plugin marketplace add owner/repo` a potom `lumo-cli plugin add name@marketplace`. Pluginy nainštalované z Gitu sa predvolene aktualizujú raz denne pri spustení interaktívnej relácie. Nastavenia pre lumo-cli môžete uviesť vo voliteľnom súbore manifestu `.lumo-plugin/plugin.json`.
 
 Súčasťou CLI je 15 pluginov Proton so 68 zručnosťami z aplikácií Lumo. Spočiatku sú všetky pluginy vypnuté. Zoznam zobrazíte príkazom `lumo-cli proton-plugins`. Príkazom `lumo-cli proton-plugins enable engineering` jeden z nich zapnete.
 
@@ -272,7 +280,7 @@ Príkazom `lumo-cli mcp list` skontrolujete servery. Príkazom `lumo-cli mcp log
 
 ## integrations.mail
 
-Spustite `lumo-cli mcp add proton-mail`. Na výzvu zadajte používateľské meno a heslo z Proton Mail Bridge. Bridge dešifruje poštu na tomto počítači. Lumo môže správy vypisovať, vyhľadávať a čítať. CLI zaobchádza s poštou ako s obsahom zvonka. Odoslanie vždy vyžaduje schválenie, a to aj v režime `yolo`.
+Spustite `lumo-cli mcp add proton-mail`. Na výzvu zadajte používateľské meno a heslo z Proton Mail Bridge. Bridge dešifruje poštu na tomto počítači. Lumo môže správy vypisovať, vyhľadávať a čítať. CLI zaobchádza s poštou ako s obsahom zvonka. V režimoch `ask` a `auto-edit` žiada CLI o schválenie pri každom odoslaní. V režime `yolo` túto výzvu preskočí.
 
 ## integrations.zed
 
@@ -302,7 +310,7 @@ Modely, kvóty a kredity API
 
 ## quota.models
 
-Predvoleným modelom je `lumo-max`. Pri pláne Lumo zobrazuje stavový riadok zvlášť zostávajúci počet správ pre Max a Lite. Modely `lumo-lite`, `apertus-15`, `lumo-preview` a režim `auto` čerpajú z kvóty Lite. Dostupnosť modelu Preview sa môže meniť. Kroky, ktoré spracúvajú nové obrázky, používajú Lite. Generovanie obrázkov má samostatnú kvótu.
+Predvoleným modelom je `lumo-max`. Pri pláne Lumo zobrazuje stavový riadok zvlášť zostávajúci počet správ pre Max a Lite. Modely `lumo-lite`, `apertus-15`, `lumo-preview` a režim `auto` čerpajú z kvóty Lite. Dostupnosť modelu Preview sa môže meniť. Lite opisuje nové obrázky pre Max. Každý krok s novými obrázkami stojí jednu správu Lite. Generovanie obrázkov má samostatnú kvótu.
 
 ## quota.apikey
 
@@ -312,7 +320,9 @@ Po prihlásení cez plán Lumo vypíše `lumo-cli keys` kľúče a dátumy skon�
 
 V rámci plánu Lumo sa za každé kolo odpočíta jedna správa, a to aj za každý krok čiastkového agenta. Automatický názov stojí jednu správu Lite. Vytváranie názvov vypnete voľbou `--no-title`. Zostávajúci počet správ v pláne zistíte príkazom `/limits`.
 
-Stavový riadok ukazuje využitie kontextu. Pri dosiahnutí predvolenej hranice 85 % CLI odstráni staré výstupy nástrojov bez toho, aby sa odpočítala správa. V prípade potreby zhrnie staršiu časť konverzácie za jednu správu z plánu. Počas relácie môžete pomocou `read_output` načítať vynechané časti dlhých výsledkov.
+Lumo používa nástroje, kým nedokáže odpovedať. Počet krokov nie je predvolene obmedzený. Lumo sa zastaví pri piatom rovnakom volaní s rovnakým výsledkom alebo keď počet zostávajúcich správ v pláne klesne na úroveň rezervy (predvolene 50) alebo pod ňu. V interaktívnej relácii sa CLI opýta, či má pokračovať. Rezervu nastavíte voľbou `--quota-reserve <n>` a maximálny počet krokov voľbou `--max-turns <n>`.
+
+Ak odpoveď dosiahne limit dĺžky, Lumo v nej pokračuje. Stavový riadok ukazuje využitie kontextu vrátane obrázkov. Pri dosiahnutí predvolenej hranice 85 % CLI odstráni staré obrázky a výstupy nástrojov bez odpočítania správy. V prípade potreby zhrnie staršiu časť konverzácie za jednu správu z plánu a ponechá zadanie aj posledné kroky. Ak sa krok stále nezmestí do kontextového okna, CLI uvoľní miesto a skúsi ho znova. Počas relácie môžete pomocou `read_output` načítať vynechané časti dlhých výsledkov.
 
 ## quota.try
 

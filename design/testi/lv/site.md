@@ -118,9 +118,9 @@ lumo-cli status
 lumo-cli
 ```
 
-Ja atbildes veidošanas laikā nospiežat Enter, labojums tiek nosūtīts, tiklīdz rīks pabeidz darbu. Ja atbilde jau ir pabeigta, labojums kļūst par nākamo pieprasījumu. Alt+Enter ievieto tekstu rindā nākamajai atbildei. Esc aptur pašreizējo atbildi.
+Varat rakstīt, kamēr Lumo gatavo atbildi. Nospiediet Enter, lai nākamajā solī Lumo ņemtu vērā jūsu ziņu. Ja kāds rīks vēl darbojas, Lumo sagaida, līdz tas beidz darbu. Ja atbilde tiek pabeigta agrāk, ziņa kļūst par nākamo pieprasījumu. Alt+Enter ievieto ziņu rindā nākamajai atbildei. Esc aptur pašreizējo atbildi.
 
-Ar Ctrl+V var pievienot attēlu no starpliktuves (Linux vidē vajadzīgs `wl-paste` vai `xclip`). Garu ielīmētu tekstu terminālis parāda sakļautu, bet Lumo saņem visu tekstu. Termināļa loga virsraksts rāda, kad notiek darbs. Pēc noklusējuma atskan signāls, ja atbildes veidošana ilgst vairāk nekā desmit sekundes.
+Terminālis attēlo Markdown tabulas un koda blokus. Ar Ctrl+V var pievienot attēlu no starpliktuves (Linux vidē vajadzīgs `wl-paste` vai `xclip`). Garu ielīmētu tekstu terminālis parāda sakļautu, bet Lumo saņem visu tekstu. Termināļa loga virsraksts rāda, kad notiek darbs. Pēc noklusējuma atskan signāls, ja atbildes veidošana ilgst vairāk nekā desmit sekundes.
 
 ## example.title
 
@@ -168,7 +168,9 @@ Atkārtot labojumu
 
 Ar `@path` pievienojiet PDF vai biroja dokumentus (DOCX, ODT, XLSX, ODS vai RTF). CLI izvelk to tekstu un var vienlaikus lasīt vairākus failus. Ar vienu rīka izsaukumu var veikt vairākus labojumus vienā failā. Dokumentus saglabā Markdown un Word formātā, pēc pieprasījuma arī PDF formātā. Slaidus saglabā PowerPoint formātā, bet ģenerētos attēlus ievieto mapē `./lumo-images/`.
 
-Lumo meklē tīmeklī ar Proton starpniecību. Vietējie `fetch_url` pieprasījumi var sasniegt localhost. Piekļuvei privātām adresēm vajadzīgs apstiprinājums.
+Rakstot tekstu, varat lūgt Lumo izlasīt divus melnrakstus, salīdzināt tajos izteiktos apgalvojumus un saglabāt kopsavilkumu. Izpētei vajadzīgo informāciju Lumo var meklēt tīmeklī ar Proton starpniecību. Vietējie `fetch_url` pieprasījumi var sasniegt gan localhost, gan privātā tīkla adreses.
+
+Pēc noklusējuma spriešana ir ieslēgta visiem pieprasījumiem. To var izslēgt ar `/thinking`. Ja darbam ir vairāki soļi, Lumo terminālī rāda savu uzdevumu sarakstu (`todo_write`). Ilgstošas komandas, piemēram, projekta būvēšanas komandu, var palaist fonā. Aizverot CLI, fona uzdevumi apstājas.
 
 ## work.schedules
 
@@ -192,7 +194,7 @@ Lai sesijas laikā pārslēgtu režīmu, nospiediet Shift+Tab vai izmantojiet `/
 | --- | --- |
 | `ask` (noklusējums) | Lasa failus. Pirms labošanas un čaulas komandu izpildes lūdz atļauju. |
 | `auto-edit` | Veic parastus labojumus. Pirms čaulas komandu izpildes lūdz atļauju. |
-| `yolo` | Izmanto parastos rīkus, neprasot atļauju. |
+| `yolo` | Izlaiž iebūvētos apstiprinājuma pieprasījumus un izvadē atzīmē riskantas darbības. |
 | `plan` | Lasa un meklē. |
 
 ## permissions.try
@@ -205,13 +207,13 @@ Pievienot šai sesijai saturu no tīmekļa.
 
 ## permissions.guards
 
-Pat režīmā `yolo` atzīmētām darbībām vajadzīgs apstiprinājums. Pie tām pieder augšupielāde, `git push`, administratora komandas, piekļuve akreditācijas datiem vai `.env` failiem un labojumi ārpus projekta. Ja nav iespējas lūgt atļauju, CLI šīs darbības atsaka. Šīs pārbaudes neizolē čaulu.
+Režīmos `ask` un `auto-edit` atzīmētām darbībām vajadzīgs apstiprinājums arī tad, ja ir spēkā `allow` kārtula. Pie šīm darbībām pieder augšupielāde, pieprasījumi uz privātām adresēm, `git push`, administratora komandas, piekļuve akreditācijas datiem vai `.env` failiem un labojumi ārpus projekta. Ja nav neviena, kas šīs darbības varētu apstiprināt, CLI atsakās tās izpildīt. Šīs pārbaudes neizolē čaulu.
 
-Kad sesijā nonāk neuzticams ārējs saturs, režīmos `auto-edit` un `yolo` CLI lūdz atļauju pirms turpmākiem labojumiem un komandu izpildes. CLI izņem neredzamās vadības rakstzīmes no ārējiem failiem un MCP rezultātiem.
+Kad sesijā nonāk neuzticams ārējs saturs, režīmā `auto-edit` CLI lūdz atļauju pirms turpmākajām darbībām. CLI izņem neredzamās vadības rakstzīmes no ārējiem failiem un MCP rezultātiem.
 
 ## permissions.rules
 
-Parastā apstiprinājuma pieprasījumā ar `s` var saglabāt atļaujas kārtulu failā `.lumo/settings.local.json` turpmākajām sesijām. Claude Code atļauju kārtulās `deny` ir priekšroka pār `ask`, bet `ask` ir priekšroka pār `allow`. Atļaujas kārtula neatceļ prasību apstiprināt atzīmētu darbību.
+Parastā apstiprinājuma pieprasījumā ar `s` var saglabāt atļaujas kārtulu failā `.lumo/settings.local.json` turpmākajām sesijām. Claude Code atļauju kārtulās `deny` ir priekšroka pār `ask`, bet `ask` ir priekšroka pār `allow`. Skaidri norādīta `ask` kārtula vai āķis var pieprasīt apstiprinājumu arī režīmā `yolo`.
 
 ## permissions.trust
 
@@ -248,7 +250,9 @@ Pielāgotos pakalpojumus norādiet failā `~/.config/lumo-cli/providers.json`. V
 
 ## data.history
 
-Pēc noklusējuma CLI sarunas saglabā nešifrētā JSON formātā mapē `~/.config/lumo-cli/sessions/`. Tās netiek sinhronizētas ar tīmekļa lietotni. Lai sarunu nesaglabātu, sāciet sesiju ar `--no-save`. Piešķiriet sesijai nosaukumu ar `-n` vai `/rename`. Ar `-c` atsāciet pēdējo sesiju šajā mapē vai izmantojiet `-r <session-id>`.
+Pēc noklusējuma CLI pēc katra soļa saglabā sesiju nešifrētā JSON formātā mapē `~/.config/lumo-cli/sessions/`. Pēc avārijas ar `-r <session-id>` varat atsākt sesiju no pēdējā saglabātā soļa. Ja pārtrūkst savienojums ar Lumo, CLI aptuveni divas minūtes mēģina atkārtot soli. Nospiediet Esc, lai pārtrauktu gaidīšanu.
+
+Sesijas netiek sinhronizētas ar tīmekļa lietotni. Lai sarunu nesaglabātu, sāciet sesiju ar `--no-save`. Piešķiriet sesijai nosaukumu ar `-n` vai `/rename`. Ar `-c` atsāciet pēdējo sesiju šajā mapē.
 
 ```sh
 lumo-cli sessions search "installation"
@@ -256,7 +260,9 @@ lumo-cli export
 lumo-cli export --json
 ```
 
-Noklusējuma eksporta formāts ir Markdown. Lumo var meklēt informāciju šīs mapes iepriekšējās sesijās un lasīt to saturu. Tā rīks `remember` ieraksta projekta piezīmes failā `./LUMO.md` saskaņā ar parastajām rediģēšanas atļaujām.
+Noklusējuma eksporta formāts ir Markdown. Lumo var meklēt informāciju šīs mapes iepriekšējās sesijās un lasīt to saturu. Sesijas sākumā Lumo no `~/.config/lumo-cli/projects/<project>/memory/` ielasa projektā pieņemtos lēmumus un saglabātās izvēles. Lai tos apskatītu, izmantojiet `/memory`.
+
+Kopīgos norādījumus Lumo lasa no failiem `LUMO.md` (vai `CLAUDE.md`) un `AGENTS.md`, sākot no repozitorija saknes un beidzot ar darba mapi. Izpildiet `/init`, lai izveidotu pirmo `LUMO.md`.
 
 ## integrations.title
 
@@ -264,7 +270,9 @@ Integrācija ar Claude Code, Proton Mail un redaktoriem
 
 ## integrations.claude
 
-lumo-cli lasa Claude Code formātos definētos āķus, MCP serverus, apakšaģentus, ar slīpsvītru sāktās komandas, atļaujas un spraudņus. Tas ielādē arī Agent Skills. Claude Code iespējotos spraudņus ielādējiet ar `--claude-plugins`.
+lumo-cli lasa Claude Code formātos definētos āķus, MCP serverus, apakšaģentus, ar slīpsvītru sāktās komandas, atļaujas un spraudņus. Tas ielādē arī Agent Skills. Claude Code instalētie spraudņi programmā lumo-cli paliek izslēgti, līdz tos iespējojat ar opciju `--claude-plugins` vai iestatījumu `claudePlugins`.
+
+Lai instalētu spraudni tieši, izpildiet `lumo-cli plugin add owner/repo`. Ja spraudni instalējat no kataloga, vispirms izpildiet `lumo-cli plugin marketplace add owner/repo` un pēc tam `lumo-cli plugin add name@marketplace`. Pēc noklusējuma no Git instalētie spraudņi atjauninās reizi dienā, kad sākat interaktīvu sesiju. Spraudņa iestatījumus darbam ar lumo-cli var norādīt neobligātā manifesta failā `.lumo-plugin/plugin.json`.
 
 Komplektā iekļautajos 15 Proton spraudņos ir 68 prasmes no Lumo lietotnēm. Sākumā visi spraudņi ir atspējoti. Skatiet sarakstu ar `lumo-cli proton-plugins` vai iespējojiet vienu spraudni ar `lumo-cli proton-plugins enable engineering`.
 
@@ -272,7 +280,7 @@ Lai pārbaudītu serverus, izmantojiet `lumo-cli mcp list`. Lai autorizētos pā
 
 ## integrations.mail
 
-Izpildiet `lumo-cli mcp add proton-mail`. Kad parādās uzaicinājums, ievadiet Proton Mail Bridge izsniegto lietotājvārdu un paroli. Bridge atšifrē pastu šajā datorā. Lumo var parādīt vēstuļu sarakstu, meklēt vēstules un tās lasīt. CLI pastu uzskata par ārēju saturu. Vēstules nosūtīšanai vienmēr vajadzīgs apstiprinājums, arī režīmā `yolo`.
+Izpildiet `lumo-cli mcp add proton-mail`. Kad parādās uzaicinājums, ievadiet Proton Mail Bridge izsniegto lietotājvārdu un paroli. Bridge atšifrē pastu šajā datorā. Lumo var parādīt vēstuļu sarakstu, meklēt vēstules un tās lasīt. CLI pastu uzskata par ārēju saturu. Režīmos `ask` un `auto-edit` CLI pirms vēstules nosūtīšanas ikreiz lūdz apstiprinājumu. Režīmā `yolo` tas šo pieprasījumu izlaiž.
 
 ## integrations.zed
 
@@ -302,7 +310,7 @@ Modeļi, kvota un API kredīti
 
 ## quota.models
 
-Noklusējuma modelis ir `lumo-max`. Izmantojot plānu, statusa rinda atsevišķi rāda atlikušo Max un Lite ziņojumu skaitu. Modeļi `lumo-lite`, `apertus-15`, `lumo-preview` un `auto` izmanto Lite kvotu. Preview pieejamība var mainīties. Jaunu attēlu analīzei izmanto Lite. Attēlu ģenerēšanai ir atsevišķa kvota.
+Noklusējuma modelis ir `lumo-max`. Izmantojot plānu, statusa rinda atsevišķi rāda atlikušo Max un Lite ziņojumu skaitu. Modeļi `lumo-lite`, `apertus-15`, `lumo-preview` un `auto` izmanto Lite kvotu. Preview pieejamība var mainīties. Lite apraksta jaunos attēlus modelim Max. Katrs solis ar jauniem attēliem patērē vienu Lite ziņojumu. Attēlu ģenerēšanai ir atsevišķa kvota.
 
 ## quota.apikey
 
@@ -312,7 +320,9 @@ Ja pierakstāties ar plānu, `lumo-cli keys` parāda atslēgas un to derīguma t
 
 Izmantojot plānu, katrs cikls patērē vienu ziņojumu. Arī katrs apakšaģenta solis patērē vienu ziņojumu. Automātiska nosaukuma izveide maksā vienu Lite ziņojumu. Ar `--no-title` var izlaist nosaukuma izveidi. Ievadiet `/limits`, lai pārbaudītu, cik ziņojumu plānā atlicis.
 
-Statusa rinda rāda konteksta izmantojumu. Pēc noklusējuma, sasniedzot 85%, CLI dzēš vecos rīku rezultātus, netērējot ziņojumus. Ja vajadzīgs, tas apkopo agrāko sarunas daļu par vienu plāna ziņojumu. Sesijas laikā ar `read_output` var izgūt garu rezultātu izlaistās daļas.
+Lumo izmanto rīkus, līdz var sniegt atbildi. Pēc noklusējuma soļu skaits nav ierobežots. Lumo apstājas, ja piektais identiskais izsaukums dod to pašu rezultātu. Tas apstājas arī tad, ja atlikušo plāna ziņojumu skaits sasniedz rezervi (pēc noklusējuma 50) vai nokrītas zem tās. Interaktīvā sesijā Lumo jautā, vai turpināt. Rezervi iestatiet ar `--quota-reserve <n>`, bet soļu skaita ierobežojumu ar `--max-turns <n>`.
+
+Lumo turpina atbildes, kas pārtrūkušas garuma ierobežojuma dēļ. Statusa rinda rāda konteksta izmantojumu, ieskaitot attēlus. Sasniedzot slieksni (pēc noklusējuma 85%), CLI dzēš vecos attēlus un rīku rezultātus, netērējot ziņojumus. Ja vajadzīgs, tas par vienu plāna ziņojumu apkopo agrāko sarunas daļu un saglabā pieprasījumu un pēdējos soļus. Ja solis joprojām neietilpst konteksta logā, CLI atbrīvo vietu un atkārto soli. Sesijas laikā ar `read_output` var izgūt garu rezultātu izlaistās daļas.
 
 ## quota.try
 

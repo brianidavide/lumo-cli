@@ -83,7 +83,7 @@
     ridotto.addEventListener('change', tutto); tutto();
   }
 
-  // ---- 3. permessi: le stesse chiamate in ogni modalità, decise come in agent.ts decide() ----
+  // ---- 3. permessi: le stesse chiamate in ogni modalità, decise come in agent.ts decide() (v0.12.1 e dopo) ----
   const perm = document.querySelector('[data-permessi]');
   if (perm) {
     const chiamate = [...perm.querySelectorAll('.chiamata')];
@@ -94,17 +94,21 @@
     const decide = (c) => {
       const lettura = 'solaLettura' in c.dataset; const esegue = 'esegue' in c.dataset; const rischio = c.dataset.rischio;
       if (modo === 'plan' && !lettura) return { tipo: 'deny', testo: 'Plan mode: this action is not allowed. Propose it in your plan instead.' };
+      // yolo (da v0.12.1): non chiede niente; un'azione a rischio è solo segnata, come in output/text.ts
+      if (modo === 'yolo') return { tipo: 'allow', segno: rischio };
       if (rischio) return { tipo: 'ask', perche: rischio };
       if (lettura) return { tipo: 'allow' };
-      if (esterno && (modo === 'yolo' || modo === 'auto-edit')) return { tipo: 'ask', perche: 'the conversation contains content from outside (web or files outside the project)' };
-      if (modo === 'yolo') return { tipo: 'allow' };
+      if (esterno && modo === 'auto-edit') return { tipo: 'ask', perche: 'the conversation contains content from outside (web or files outside the project)' };
       if (modo === 'auto-edit' && !esegue) return { tipo: 'allow' };
       return { tipo: 'ask' };
     };
     const scrivi = (c) => {
       const d = decide(c); const e = c.querySelector('[data-esito]'); const nome = c.querySelector('.chiamata__nome').textContent;
       e.dataset.tipo = d.tipo;
-      if (d.tipo === 'allow') e.textContent = `● ${nome}`;
+      if (d.tipo === 'allow') {
+        e.textContent = `● ${nome}`;
+        if (d.segno) { const r = document.createElement('span'); r.className = 't-domanda'; r.style.display = 'block'; r.textContent = `  ⎿ ! yolo: not asked (${d.segno})`; e.append(r); }
+      }
       else if (d.tipo === 'deny') e.textContent = d.testo;
       else e.innerHTML = `<span class="t-domanda">?</span> Allow <span class="t-forte"></span>${d.perche ? ' <span class="chiamata__perche"></span>' : ''} ? [y]es / [n]o`;
       if (d.tipo === 'ask') { e.querySelector('.t-forte').textContent = nome; if (d.perche) e.querySelector('.chiamata__perche').textContent = `(${d.perche})`; }

@@ -28,3 +28,15 @@ O verificador de estilo `controlli.py` só aceita italiano e inglês. A revisão
 - Os comandos, atalhos, teclas de aprovação, caminhos e transcrição do terminal mantêm-se em inglês. Nas tabelas do teste, manteve-se o ponto decimal da fonte. Os nomes dos modos e das regras continuam a corresponder aos da CLI.
 
 Afirmações acrescentadas à fonte: 0. Dúvidas em aberto: 0.
+
+## Atualização v0.16.1
+
+Dos 70 blocos de `site.md`, foram revistos os 10 indicados no original inglês. Nestes blocos, os 63 trechos de código em linha e os 2 blocos de código coincidem com o original.
+
+As 26 ligações da página e as 12 de `llms.txt`, incluindo a nova ligação ao guia de plugins, apontam para os mesmos destinos da versão inglesa. As 3 perguntas frequentes e respetivas respostas coincidem nos três ficheiros. O título e a descrição para pesquisa têm 60 e 154 caracteres. A descrição de `SoftwareApplication` tem 154.
+
+O `controlli.py` só tem regras para inglês e italiano. A revisão do português europeu foi feita por leitura, mantendo o tratamento por «tu».
+
+No exemplo de escrita, «compare o que afirmam» indica o que o Lumo deve comparar nos dois rascunhos. «Catálogo» designa o local de instalação referido como *marketplace* nos comandos.
+
+Sem dúvidas em aberto.

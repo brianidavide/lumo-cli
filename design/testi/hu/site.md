@@ -118,9 +118,9 @@ lumo-cli status
 lumo-cli
 ```
 
-Válaszadás közben az Enter billentyűvel küldhet pontosítást, amelyet Lumo az éppen futó eszköz befejeződése után kap meg. Ha a válasz már elkészült, a pontosítás lesz a következő kérés. Az Alt+Enter a következő válaszhoz állítja sorba a szöveget. Az Esc megszakítja az aktuális választ.
+Amíg Lumo dolgozik, megírhatja az üzenetét. Az Enterrel elküldött üzenetet Lumo a következő lépésben veszi figyelembe. Ha még fut egy eszköz, előbb megvárja, amíg az végez. Ha addigra elkészül a válasz, az üzenet lesz a következő kérés. Az Alt+Enter a következő válaszhoz állítja sorba az üzenetet. Az Esc megszakítja az aktuális választ.
 
-A Ctrl+V képet csatol a vágólapról (Linux alatt ehhez `wl-paste` vagy `xclip` szükséges). A hosszú beillesztett szöveg a képernyőn összecsukva látszik, de Lumo a teljes szöveget megkapja. A terminál címe jelzi a tevékenységet. Alapértelmezés szerint a tíz másodpercnél tovább tartó válaszokat hangjelzés kíséri.
+A terminál megjeleníti a Markdown-táblázatokat és a kódblokkokat. A Ctrl+V képet csatol a vágólapról (Linux alatt ehhez `wl-paste` vagy `xclip` szükséges). A hosszú beillesztett szöveg a képernyőn összecsukva látszik, de Lumo a teljes szöveget megkapja. A terminál címe jelzi a tevékenységet. Alapértelmezés szerint a tíz másodpercnél tovább tartó válaszokat hangjelzés kíséri.
 
 ## example.title
 
@@ -168,7 +168,9 @@ Módosítás visszajátszása
 
 A `@path` jelöléssel PDF- vagy irodai fájlokat (DOCX, ODT, XLSX, ODS vagy RTF) csatolhat. A program kinyeri belőlük a szöveget, és több fájlt is képes együtt olvasni. Egyetlen eszközhívással több módosítást is végezhet ugyanabban a fájlban. A dokumentumokat Markdown és Word formátumban menti, kérésre PDF-ben is. A diákat PowerPoint formátumban menti, a létrehozott képeket pedig a `./lumo-images/` könyvtárba helyezi.
 
-Lumo a Proton szolgáltatásán keresztül keres a weben. A helyi `fetch_url` kérések elérhetik a localhost címet. Privát címek eléréséhez jóváhagyás szükséges.
+Írás közben megkérheti a Lumo ügynököt, hogy olvasson el két szövegváltozatot, vesse össze a bennük szereplő állításokat, és mentsen róluk összefoglalót. Kutatáshoz Lumo a Proton szolgáltatásán keresztül kereshet a weben. A helyi `fetch_url` kérések elérhetik a localhost címet és a magánhálózati címeket.
+
+A következtetés alapértelmezés szerint minden kérésnél be van kapcsolva. A `/thinking` paranccsal kapcsolhatja ki. Többlépéses feladatoknál Lumo megjeleníti a teendőlistáját (`todo_write`) a terminálban. A hosszabb parancsok a háttérben is futhatnak, például a projekt fordításakor. A program kilépésekor a háttérfeladatok leállnak.
 
 ## work.schedules
 
@@ -192,7 +194,7 @@ Munkamenet közben a Shift+Tab billentyűkombinációval vagy a `/mode` paranccs
 | --- | --- |
 | `ask` (alapértelmezett) | Fájlokat olvas. Szerkesztés és héjparancsok futtatása előtt engedélyt kér. |
 | `auto-edit` | Elvégzi a szokásos módosításokat. A héjparancsok futtatásához engedélyt kér. |
-| `yolo` | Kérdezés nélkül futtatja a szokásos eszközöket. |
+| `yolo` | Kihagyja a beépített engedélykéréseket, a kimenetben megjelöli a kockázatos műveleteket. |
 | `plan` | Olvas és keres. |
 
 ## permissions.try
@@ -205,13 +207,13 @@ Webes tartalom hozzáadása a munkamenethez.
 
 ## permissions.guards
 
-A megjelölt műveletek még `yolo` módban is jóváhagyást igényelnek. Ilyen például a feltöltés, a `git push`, a rendszergazdai parancsok futtatása, a hitelesítő adatok vagy a `.env` fájlok elérése és a projekten kívüli szerkesztés. Ha nem tud engedélyt kérni, a program elutasítja ezeket. Ezek az ellenőrzések nem szigetelik el a parancsértelmezőt.
+Az `ask` és az `auto-edit` módban a megjelölt műveletekhez akkor is jóváhagyás szükséges, ha van `allow` szabály. Ilyen például a feltöltés, a magánhálózati címekre küldött kérés, a `git push` és a rendszergazdai parancsok futtatása. Ide tartozik a hitelesítő adatok vagy a `.env` fájlok elérése és a projekten kívüli szerkesztés is. Ha nincs, aki jóváhagyja ezeket a műveleteket, a program elutasítja őket. Ezek az ellenőrzések nem szigetelik el a parancsértelmezőt.
 
-Ha a munkamenetbe nem megbízható külső tartalom kerül, `auto-edit` és `yolo` módban a program engedélyt kér a további módosítások és parancsok előtt. A külső fájlokból és az MCP-eredményekből eltávolítja a láthatatlan vezérlőkaraktereket.
+Ha a munkamenetbe nem megbízható külső tartalom kerül, `auto-edit` módban a program engedélyt kér a további műveletek előtt. A külső fájlokból és az MCP-eredményekből eltávolítja a láthatatlan vezérlőkaraktereket.
 
 ## permissions.rules
 
-Szokásos engedélykéréskor az `s` billentyűvel engedélyező szabályt menthet a `.lumo/settings.local.json` fájlba a későbbi munkamenetekhez. A Claude Code jogosultsági szabályai közül a `deny` megelőzi az `ask` szabályt, az `ask` pedig az `allow` szabályt. Az engedélyező szabály a megjelölt műveleteknél nem váltja ki a jóváhagyást.
+Szokásos engedélykéréskor az `s` billentyűvel engedélyező szabályt menthet a `.lumo/settings.local.json` fájlba a későbbi munkamenetekhez. A Claude Code jogosultsági szabályai közül a `deny` megelőzi az `ask` szabályt, az `ask` pedig az `allow` szabályt. Egy külön megadott `ask` szabály vagy egy hook még `yolo` módban is előírhatja a jóváhagyást.
 
 ## permissions.trust
 
@@ -248,7 +250,9 @@ Az egyéni szolgáltatásokat a `~/.config/lumo-cli/providers.json` fájlban adh
 
 ## data.history
 
-Alapértelmezés szerint a program a `~/.config/lumo-cli/sessions/` könyvtárba menti a beszélgetéseket titkosítatlan JSON formátumban. Nem szinkronizálja őket a webalkalmazással. Ha nem szeretné menteni a beszélgetést, indítsa a programot a `--no-save` kapcsolóval. A munkamenetnek a `-n` kapcsolóval vagy a `/rename` paranccsal adhat nevet. A `-c` az adott könyvtár legutóbbi munkamenetét folytatja, a `-r <session-id>` pedig az azonosítóval megadott munkamenetet.
+Alapértelmezés szerint a program minden lépés után a `~/.config/lumo-cli/sessions/` könyvtárba menti a munkamenetet titkosítatlan JSON formátumban. Összeomlás után a `-r <session-id>` kapcsolóval az utolsó mentett lépéstől folytathatja a munkát. Ha megszakad a kapcsolat a Lumo szolgáltatással, a program körülbelül két percig próbálkozik újra a lépéssel. Az Esc megszakítja a várakozást.
+
+A munkamenetek nem szinkronizálódnak a webalkalmazással. Ha nem szeretné menteni a beszélgetést, indítsa a programot a `--no-save` kapcsolóval. A munkamenetnek a `-n` kapcsolóval vagy a `/rename` paranccsal adhat nevet. A `-c` az adott könyvtár legutóbbi munkamenetét folytatja.
 
 ```sh
 lumo-cli sessions search "installation"
@@ -256,7 +260,9 @@ lumo-cli export
 lumo-cli export --json
 ```
 
-Az exportálás alapértelmezett formátuma a Markdown. Lumo kereshet a könyvtár korábbi munkameneteiben, és elolvashatja őket. A `remember` eszköz a szokásos szerkesztési jogosultságokkal ír projektjegyzeteket a `./LUMO.md` fájlba.
+Az exportálás alapértelmezett formátuma a Markdown. Lumo kereshet a könyvtár korábbi munkameneteiben, és elolvashatja őket. A munkamenet kezdetén a `~/.config/lumo-cli/projects/<project>/memory/` könyvtárból felidézi a projekthez mentett döntéseket és preferenciákat. Ezeket a `/memory` paranccsal tekintheti meg.
+
+Lumo a tároló gyökerétől a munkakönyvtárig minden útba eső könyvtárban elolvassa a `LUMO.md` (vagy `CLAUDE.md`) és az `AGENTS.md` fájlban található közös utasításokat. Az `/init` paranccsal hozhatja létre az első `LUMO.md` fájlt.
 
 ## integrations.title
 
@@ -264,7 +270,9 @@ Integráció a Claude Code-dal, a Proton Maillel és a kódszerkesztőkkel
 
 ## integrations.claude
 
-A lumo-cli olvassa a Claude Code formátumait a hookokhoz, az MCP-szerverekhez, az alügynökökhöz, a perjellel kezdődő parancsokhoz, a jogosultságokhoz és a bővítményekhez. Betölti az Agent Skills készségeket is. A Claude Code-ban engedélyezett bővítményekhez használja a `--claude-plugins` kapcsolót.
+A lumo-cli olvassa a Claude Code formátumait a hookokhoz, az MCP-szerverekhez, az alügynökökhöz, a perjellel kezdődő parancsokhoz, a jogosultságokhoz és a bővítményekhez. Betölti az Agent Skills készségeket is. A Claude Code-ban telepített bővítmények a lumo-cli-ben kikapcsolva maradnak, amíg a `--claude-plugins` kapcsolóval vagy a `claudePlugins` beállítással nem engedélyezi őket.
+
+Bővítményt közvetlenül a `lumo-cli plugin add owner/repo` paranccsal telepíthet. Ha piactérről telepít, futtassa a `lumo-cli plugin marketplace add owner/repo`, majd a `lumo-cli plugin add name@marketplace` parancsot. A Git-tárolóból telepített bővítmények alapértelmezés szerint naponta egyszer frissülnek egy interaktív munkamenet indításakor. A lumo-cli beállításait az opcionális `.lumo-plugin/plugin.json` leírófájl tartalmazhatja.
 
 A mellékelt 15 Proton-bővítmény a Lumo alkalmazásaiból származó 68 készséget tartalmaz. Kezdetben minden bővítmény ki van kapcsolva. A `lumo-cli proton-plugins` kilistázza őket, a `lumo-cli proton-plugins enable engineering` pedig bekapcsolja az egyiket.
 
@@ -272,7 +280,7 @@ A szervereket a `lumo-cli mcp list` paranccsal ellenőrizheti. A böngészős OA
 
 ## integrations.mail
 
-Futtassa a `lumo-cli mcp add proton-mail` parancsot. Amikor a program kéri, adja meg a Proton Mail Bridge által biztosított felhasználónevet és jelszót. A Bridge ezen a számítógépen fejti vissza a leveleket. Lumo listázhatja és olvashatja az üzeneteket, valamint kereshet bennük. A program a leveleket külső tartalomként kezeli. A küldéshez mindig jóváhagyás szükséges, még `yolo` módban is.
+Futtassa a `lumo-cli mcp add proton-mail` parancsot. Amikor a program kéri, adja meg a Proton Mail Bridge által biztosított felhasználónevet és jelszót. A Bridge ezen a számítógépen fejti vissza a leveleket. Lumo listázhatja és olvashatja az üzeneteket, valamint kereshet bennük. A program a leveleket külső tartalomként kezeli. Az `ask` és az `auto-edit` módban a program minden küldés előtt jóváhagyást kér. A `yolo` módban ezt az engedélykérést kihagyja.
 
 ## integrations.zed
 
@@ -302,7 +310,7 @@ Modellek, keretek és API-kreditek
 
 ## quota.models
 
-Az alapértelmezett modell a `lumo-max`. Lumo-csomag használatakor az állapotsor külön mutatja a Max és a Lite fennmaradó keretét. A `lumo-lite`, az `apertus-15`, a `lumo-preview` és az `auto` a Lite keretét használja. A Preview elérhetősége változhat. Az új képek vizsgálatát végző lépések a Lite modellt használják. A képgenerálásra külön keret vonatkozik.
+Az alapértelmezett modell a `lumo-max`. Lumo-csomag használatakor az állapotsor külön mutatja a Max és a Lite fennmaradó keretét. A `lumo-lite`, az `apertus-15`, a `lumo-preview` és az `auto` a Lite keretét használja. A Preview elérhetősége változhat. A Lite leírja az új képeket a Max számára. Ez lépésenként egy Lite-üzenetbe kerül, ha a lépésben van új kép. A képgenerálásra külön keret vonatkozik.
 
 ## quota.apikey
 
@@ -312,7 +320,9 @@ Ha a Lumo-csomagjával jelentkezett be, a `lumo-cli keys` kilistázza a kulcsoka
 
 A csomag keretéből minden forduló egy üzenetet használ fel. Ez az alügynökök minden egyes lépésére is vonatkozik. Az automatikus címadás egy Lite-üzenetbe kerül. A `--no-title` kapcsolóval kihagyhatja a címadást. A `/limits` paranccsal ellenőrizheti, mennyi maradt a keretből.
 
-Az állapotsor mutatja a kontextus kihasználtságát. Alapbeállítás mellett 85%-nál a program törli a régi eszközkimeneteket, ez nem fogyaszt üzenetet. Szükség esetén a csomag egy üzenetéért összefoglalja a korábbi üzenetváltásokat. A munkamenet alatt a `read_output` eszközzel lekérhetők a hosszú eredmények kihagyott részei.
+Lumo addig használja az eszközöket, amíg választ nem tud adni. A lépések számának alapértelmezés szerint nincs felső határa. Lumo megáll az ötödik azonos hívásnál, ha az eredmény is ugyanaz. Akkor is megáll, ha a csomagban legfeljebb annyi üzenet marad, amennyi a tartalék (alapértelmezés szerint 50). Interaktív munkamenetben megkérdezi, hogy folytassa-e. A tartalékot a `--quota-reserve <n>`, a lépések felső határát a `--max-turns <n>` kapcsolóval állíthatja be.
+
+Lumo folytatja a hosszkorlát miatt félbeszakadt válaszokat. Az állapotsor mutatja a kontextus kihasználtságát, a képeket is beleszámítva. Alapértelmezés szerint 85%-nál a program törli a régi képeket és eszközkimeneteket. Ez nem fogyaszt üzenetet. Szükség esetén a csomag egy üzenetéért összefoglalja a korábbi üzenetváltásokat, a kérést és a legutóbbi lépéseket pedig megőrzi. Ha egy lépés így sem fér el a kontextusablakban, a program helyet szabadít fel, és újra megkísérli a lépést. A munkamenet alatt a `read_output` eszközzel lekérhetők a hosszú eredmények kihagyott részei.
 
 ## quota.try
 

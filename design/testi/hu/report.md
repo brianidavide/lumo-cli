@@ -26,3 +26,11 @@ Az útmutató magázó alakokat használ, például „futtassa” és „válas
 A „ring the bell” megfelelője „hangjelzés”. A hosszú beillesztésnél az „összecsukva látszik” azt írja le, mit lát az olvasó a képernyőn. A mondat azt is közli, hogy Lumo a teljes szöveget megkapja. Az ütemezési példában a „weekdays” fordítása „hétfőtől péntekig”, a parancsban megadott napok szerint.
 
 Nyitott kérdés nem maradt.
+
+## Aggiornamento v0.16.1
+
+A tíz frissített blokk mindkét parancspéldája és mind a 63 szövegközi kódrészlet egyezik az angol eredetivel. Mindhárom kérdés és válasz szó szerint azonos az oldalon, a `FAQPage` adataiban és a `llms.txt` fájlban. Ellenőriztem a fájl mind a 12 hivatkozásának célját, köztük a bővítmények útmutatójára mutató új hivatkozást.
+
+A keresési cím 54, a keresési leírás 147, az alkalmazás leírása 154 karakteres. A `controlli.py` a magyar nyelvet nem támogatja. Az angol eredetivel összevetve ellenőriztem a magázó alakokat és azt, hogy az egyes módokban mikor kér jóváhagyást a program.
+
+A „fall to or below the reserve” fordításában a „legfeljebb annyi üzenet marad, amennyi a tartalék” kifejezés azt is jelzi, hogy a program már a tartalék elérésekor megáll.

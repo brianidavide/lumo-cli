@@ -1,8 +1,8 @@
 # lumo-cli
 
-> lumo-cli è un agente da terminale non ufficiale per chi sviluppa con Proton Lumo. Legge e modifica file locali, cerca nel codice ed esegue comandi di shell. Puoi usare un piano Lumo o una chiave API Lumo. Il progetto è indipendente e non è affiliato a Proton.
+> lumo-cli è un agente da terminale non ufficiale per Proton Lumo. Per scrivere, fare ricerca e sviluppare software, legge e modifica file locali, cerca nel codice e sul web ed esegue comandi di shell. Puoi usare un piano Lumo o una chiave API Lumo. Il progetto è indipendente e non è affiliato a Proton.
 
-La CLI funziona su Linux, macOS e Windows. Cifra il contenuto dei messaggi in ogni richiesta a Lumo. Le definizioni degli strumenti del client viaggiano fuori dal corpo cifrato del messaggio. Se scegli un altro fornitore, riceve dati JSON in chiaro, senza la cifratura di Lumo. Per impostazione predefinita la CLI salva le conversazioni in locale in formato JSON in chiaro.
+La CLI funziona su Linux, macOS e Windows. Cifra il contenuto dei messaggi in ogni richiesta a Lumo. Le definizioni degli strumenti del client viaggiano fuori dal corpo cifrato del messaggio. Se scegli un altro fornitore, riceve dati JSON in chiaro, senza la cifratura di Lumo. Per impostazione predefinita, dopo ogni passaggio completato la CLI salva la conversazione in locale in formato JSON in chiaro.
 
 ## Installazione e uso
 
@@ -12,6 +12,7 @@ La CLI funziona su Linux, macOS e Windows. Cifra il contenuto dei messaggi in og
 ## Documentazione tecnica
 
 - [Note sul protocollo](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/protocollo-lumo.md): accesso, cifratura della chat, quote e gestione delle immagini. In italiano.
+- [Guida ai plugin](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/plugin.md): come installare un plugin da una cartella, da un repository Git o da un marketplace e configurarlo per lumo-cli.
 - [Benchmark dei modelli](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/benchmark-modelli.md): punteggi per prova, numero di messaggi, tempi e dimensioni del campione. In italiano.
 - [Roadmap](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/ROADMAP.md): tappe con relative date e limiti noti.
 

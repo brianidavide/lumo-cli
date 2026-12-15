@@ -1,8 +1,8 @@
 # lumo-cli
 
-> Is gníomhaire teirminéil neamhoifigiúil é lumo-cli d’fhorbróirí a úsáideann Proton Lumo. Léann sé comhaid áitiúla agus cuireann sé in eagar iad, cuardaíonn sé cód agus ritheann sé orduithe blaoisce. Úsáid plean Lumo nó eochair API Lumo. Tá an tionscadal neamhspleách agus níl sé cleamhnaithe le Proton.
+> Is gníomhaire teirminéil neamhoifigiúil do Proton Lumo é lumo-cli. Le haghaidh scríbhneoireachta, taighde agus forbartha, léann sé comhaid áitiúla agus cuireann sé in eagar iad, cuardaíonn sé cód agus an gréasán agus ritheann sé orduithe blaoisce. Úsáid plean Lumo nó eochair API Lumo. Tá an tionscadal neamhspleách agus níl sé cleamhnaithe le Proton.
 
-Ritheann an CLI ar Linux, macOS agus Windows. Criptíonn sé ábhar na dteachtaireachtaí i ngach iarratas chuig Lumo. Seoltar sainmhínithe uirlisí an chliaint lasmuigh de chorp criptithe na teachtaireachta. Má roghnaíonn tú soláthraí eile, faigheann sé na sonraí mar ghnáth-JSON gan criptiú Lumo. De réir réamhshocraithe, sábhálann an CLI comhráite go háitiúil mar JSON neamhchriptithe.
+Ritheann an CLI ar Linux, macOS agus Windows. Criptíonn sé ábhar na dteachtaireachtaí i ngach iarratas chuig Lumo. Seoltar sainmhínithe uirlisí an chliaint lasmuigh de chorp criptithe na teachtaireachta. Má roghnaíonn tú soláthraí eile, faigheann sé na sonraí mar ghnáth-JSON gan criptiú Lumo. De réir réamhshocraithe, sábhálann an CLI comhráite go háitiúil mar JSON neamhchriptithe tar éis gach céim a chríochnú.
 
 ## Suiteáil agus úsáid
 
@@ -12,6 +12,7 @@ Ritheann an CLI ar Linux, macOS agus Windows. Criptíonn sé ábhar na dteachtai
 ## Doiciméadacht theicniúil
 
 - [Nótaí faoin bprótacal](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md): síniú isteach, criptiú comhráite, cuótaí agus láimhseáil íomhánna. In Iodáilis.
+- [Treoir maidir le breiseáin](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/plugin.md): conas breiseáin a shuiteáil ó fhillteán, ó stór Git nó ó mhargadh breiseán agus breiseán a chumrú do lumo-cli.
 - [Tástáil chomparáideach ar na samhlacha](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md): scóir na dtascanna, líon teachtaireachtaí, amanna agus méideanna na samplaí. In Iodáilis.
 - [Plean forbartha](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md): clocha míle agus a ndátaí, agus teorainneacha atá ar eolas.
 

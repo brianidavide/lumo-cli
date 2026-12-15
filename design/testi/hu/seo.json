@@ -11,7 +11,7 @@
     "@type": "SoftwareApplication",
     "name": "lumo-cli",
     "softwareVersion": "0.12.0",
-    "description": "Nem hivatalos terminálügynök fejlesztőknek. Lumo-csomaggal vagy Lumo API-kulccsal fájlokat olvas és szerkeszt, kódban keres és héjparancsokat futtat.",
+    "description": "Nem hivatalos Proton Lumo CLI-ügynök (csomag/API-kulcs). Írás, kutatás, fejlesztés során fájlt olvas, szerkeszt, kódban, weben keres, héjparancsot futtat.",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": [
       "Linux",

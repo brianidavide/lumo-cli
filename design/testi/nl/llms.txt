@@ -1,8 +1,8 @@
 # lumo-cli
 
-> lumo-cli is een onofficiële terminalagent voor ontwikkelaars die Proton Lumo gebruiken. De agent leest en bewerkt lokale bestanden, doorzoekt code en voert shellopdrachten uit. Gebruik een Lumo-abonnement of een API-sleutel voor Lumo. Het project is onafhankelijk en heeft geen banden met Proton.
+> lumo-cli is een onofficiële terminalagent voor Proton Lumo. Je kunt de agent gebruiken voor schrijfwerk, onderzoek en softwareontwikkeling. De agent leest en bewerkt lokale bestanden, doorzoekt code en het web en voert shellopdrachten uit. Gebruik een Lumo-abonnement of een API-sleutel voor Lumo. Het project is onafhankelijk en heeft geen banden met Proton.
 
-De CLI draait op Linux, macOS en Windows en versleutelt de berichtinhoud van elk verzoek aan Lumo. De definities van de hulpmiddelen van de client worden buiten de versleutelde berichtinhoud verzonden. Kies je een andere aanbieder, dan ontvangt die gewone JSON zonder de versleuteling van Lumo. Standaard slaat de CLI gesprekken lokaal op als onversleutelde JSON.
+De CLI draait op Linux, macOS en Windows en versleutelt de berichtinhoud van elk verzoek aan Lumo. De definities van de hulpmiddelen van de client worden buiten de versleutelde berichtinhoud verzonden. Kies je een andere aanbieder, dan ontvangt die gewone JSON zonder de versleuteling van Lumo. Standaard slaat de CLI het gesprek na elke voltooide stap lokaal op als onversleutelde JSON.
 
 ## Installatie en gebruik
 
@@ -12,6 +12,7 @@ De CLI draait op Linux, macOS en Windows en versleutelt de berichtinhoud van elk
 ## Technische documentatie
 
 - [Protocolnotities](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md): aanmelden, chatversleuteling, quota en de verwerking van afbeeldingen. In het Italiaans.
+- [Handleiding voor plugins](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/plugin.md): plugins installeren vanuit een map, een Git-repository of een marktplaats en een plugin instellen voor lumo-cli.
 - [Modelbenchmark](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md): scores per taak, aantallen berichten, tijden en steekproefgroottes. In het Italiaans.
 - [Projectplanning](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md): mijlpalen met datums en bekende beperkingen.
 

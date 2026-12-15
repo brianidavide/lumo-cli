@@ -11,7 +11,7 @@
     "@type": "SoftwareApplication",
     "name": "lumo-cli",
     "softwareVersion": "0.12.0",
-    "description": "An unofficial terminal agent for developers who use Proton Lumo. It reads and edits files, searches code and runs shell commands. Use your Lumo plan or a Lumo API key.",
+    "description": "An unofficial terminal agent for Proton Lumo. It reads and edits files, searches code and the web, and runs shell commands for writing, research and development. Use your Lumo plan or a Lumo API key.",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": [
       "Linux",

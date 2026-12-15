@@ -11,7 +11,7 @@
     "@type": "SoftwareApplication",
     "name": "lumo-cli",
     "softwareVersion": "0.12.0",
-    "description": "Neuradni terminalski agent za Proton Lumo. Razvijalci s paketom Lumo ali ključem API berejo in urejajo datoteke, iščejo po kodi in izvajajo ukaze lupine.",
+    "description": "Neuradni agent CLI za Proton Lumo bere in ureja datoteke, išče po kodi in spletu, izvaja ukaze lupine za pisanje, razvoj in raziskave. Paket ali ključ API.",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": [
       "Linux",

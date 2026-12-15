@@ -11,7 +11,7 @@
     "@type": "SoftwareApplication",
     "name": "lumo-cli",
     "softwareVersion": "0.12.0",
-    "description": "Inoffizieller Terminal-Agent für Entwickler mit Proton Lumo. Dateien lesen und ändern, Code durchsuchen, Shell-Befehle ausführen. Mit Tarif oder API-Key.",
+    "description": "Ein inoffizieller Terminal-Agent für Proton Lumo. Er liest und bearbeitet Dateien, durchsucht Code und das Web und führt Shell-Befehle aus. Du kannst ihn zum Schreiben, Recherchieren und Entwickeln nutzen. Verwende deinen Lumo-Tarif oder einen Lumo-API-Schlüssel.",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": [
       "Linux",

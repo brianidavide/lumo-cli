@@ -24,3 +24,15 @@ Texten använder du och imperativ i instruktionerna. *Abonnemang* avser Lumos pl
 *Long pastes fold onscreen* har blivit ”Långa inklistrade texter visas hopfällda”. Fortsättningen anger att hela texten når Lumo. *Ring the bell* återges med ”ljuder terminalsignalen”. Den korta sociala beskrivningen använder ”förval” för standardvalet av abonnemang.
 
 Inga nya sakuppgifter eller öppna frågor.
+
+## Uppdatering v0.16.1
+
+I `site.md` har 10 av 70 avsnitt uppdaterats enligt den engelska förlagan. Avsnittens 63 koduttryck i löptexten och båda kodblocken stämmer med förlagan.
+
+Alla 26 länkar på sidan och alla 12 i `llms.txt` går till samma mål som i förlagan. En länk till guiden för insticksprogram har tillkommit. De 3 vanliga frågorna och svaren är ordagrant lika i de tre filerna. Söktiteln har 52 tecken och sökbeskrivningen 153. Beskrivningen i `SoftwareApplication` har 155 tecken.
+
+`controlli.py` har bara språkregler för engelska och italienska. Den svenska texten har därför granskats manuellt med samma du-tilltal som tidigare.
+
+I exemplet med de två utkasten används ”jämföra påståendena” för det som Lumo ska jämföra. Meningen ”Om ett verktyg körs får det först köra klart” anger när meddelandet som skickas med Enter får effekt.
+
+Inga öppna frågor.

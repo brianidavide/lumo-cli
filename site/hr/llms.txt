@@ -1,8 +1,8 @@
 # lumo-cli
 
-> lumo-cli je neslužbeni terminalski agent za razvojne programere koji koriste Proton Lumo. Čita i uređuje lokalne datoteke, pretražuje kôd i izvršava naredbe ljuske. Koristite paket Lumo ili ključ za Lumo API. Projekt je neovisan i nije povezan s tvrtkom Proton.
+> lumo-cli je neslužbeni terminalski agent za Proton Lumo. Pri pisanju, istraživanju i razvoju čita i uređuje lokalne datoteke, pretražuje kôd i web te izvršava naredbe ljuske. Koristite paket Lumo ili ključ za Lumo API. Projekt je neovisan i nije povezan s tvrtkom Proton.
 
-CLI radi na Linuxu, macOS-u i Windowsu. Šifrira sadržaj poruke pri svakom zahtjevu upućenom usluzi Lumo. Definicije klijentskih alata prenose se izvan šifriranog tijela poruke. Ako odaberete drugog pružatelja, on prima podatke u formatu JSON bez šifriranja koje primjenjuje Lumo. CLI prema zadanim postavkama lokalno sprema razgovore kao nešifrirani JSON.
+CLI radi na Linuxu, macOS-u i Windowsu. Šifrira sadržaj poruke pri svakom zahtjevu upućenom usluzi Lumo. Definicije klijentskih alata prenose se izvan šifriranog tijela poruke. Ako odaberete drugog pružatelja, on prima podatke u formatu JSON bez šifriranja koje primjenjuje Lumo. CLI prema zadanim postavkama nakon svakog dovršenog koraka lokalno sprema razgovore kao nešifrirani JSON.
 
 ## Instalacija i uporaba
 
@@ -12,6 +12,7 @@ CLI radi na Linuxu, macOS-u i Windowsu. Šifrira sadržaj poruke pri svakom zaht
 ## Tehnička dokumentacija
 
 - [Bilješke o protokolu](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/protocollo-lumo.md): Prijava, šifriranje razgovora, kvote i obrada slika. Na talijanskom.
+- [Vodič za dodatke](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/plugin.md): Kako instalirati dodatke iz mape, repozitorija Git ili s tržišta dodataka te kako konfigurirati dodatak za lumo-cli.
 - [Usporedno testiranje modela](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/benchmark-modelli.md): Ocjene zadataka, broj poruka, trajanja i veličine uzoraka. Na talijanskom.
 - [Plan razvoja](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/ROADMAP.md): Datumi razvojnih etapa i poznata ograničenja.
 
