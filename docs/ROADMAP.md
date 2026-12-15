@@ -28,7 +28,7 @@ What lumo-cli should become: a terminal agent as useful as Claude Code or Codex 
 
 - MCP servers (Claude Code's schema), hooks, sub-agents (`delegate`, in parallel), custom `/` commands, and Claude Code plugins (`--claude-plugins`, `--plugin-dir`): swissknife runs unchanged.
 - Model table for sub-agent roles, from a benchmark ([benchmark-modelli.md](benchmark-modelli.md)).
-- Images from tools and from `@file`: only lumo-lite sees images, so the steps that look at them run on lumo-lite.
+- Images from tools and from `@file`: only lumo-lite sees images, so with lumo-max it describes them for the task and lumo-max keeps the step.
 - Files as input: `@path`, PDFs as text, image and document blocks in stream-json.
 - Session in the system keychain (macOS Keychain, Secret Service), with the 0600 file as fallback.
 - ACP mode (`--acp`) for Zed and other editors.

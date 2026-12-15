@@ -76,6 +76,6 @@ A plugin that should behave differently on Lumo checks `LUMO_CLI` first, because
 ## Things to know about Lumo
 
 - **Quota.** Every step of a sub-agent uses one Lumo message from the user's plan. Do not start many sub-agents in parallel for small tasks.
-- **Images.** Only lumo-lite sees images: a step that has to look at an image or a screenshot runs on lumo-lite.
+- **Images.** Only lumo-lite sees images. With lumo-max, lumo-lite describes each new image or screenshot for the task, and lumo-max decides from that description.
 - **Skills.** Lumo reads a skill when a request matches its `description`, so write the description as "what it does + when to use it".
 - **Tests.** `lumo-cli --plugin-dir ./my-plugin -p "..." --model lumo-lite` tries a plugin with one question.
