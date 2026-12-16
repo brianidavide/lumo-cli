@@ -37,7 +37,10 @@ const PAGE_FACTS = (W: number) => `(() => {
   const all = [...document.querySelectorAll('body *')];
   const visible = (e) => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
   const texts = all.filter((e) => visible(e) && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()));
-  const sizes = texts.map((e) => parseFloat(getComputedStyle(e).fontSize));
+  // In a scaled SVG (a chart with a viewBox) the font size is in drawing units: what counts is the size on screen.
+  const shown = (e) => { const f = parseFloat(getComputedStyle(e).fontSize); const m = e instanceof SVGGraphicsElement && e.getScreenCTM ? e.getScreenCTM() : null; return m ? Math.round(f * Math.hypot(m.a, m.b) * 10) / 10 : f; };
+  const sizes = texts.map(shown);
+  const tinyText = texts.filter((e, i) => sizes[i] < 12).slice(0, 4).map((e, i) => e.tagName.toLowerCase() + ' "' + e.textContent.trim().slice(0, 20) + '"');
   const wide = all.filter((e) => visible(e) && e.getBoundingClientRect().right > ${W} + 2).slice(0, 5).map((e) => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.className && typeof e.className === 'string' ? '.' + e.className.split(' ')[0] : '') + ' (' + Math.round(e.getBoundingClientRect().width) + 'px)');
   const cut = texts.filter((e) => { const s = getComputedStyle(e); return (s.overflow === 'hidden' || s.textOverflow === 'ellipsis') && (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1); }).length;
   return {
@@ -46,6 +49,7 @@ const PAGE_FACTS = (W: number) => `(() => {
     wide,
     smallest: sizes.length ? Math.min(...sizes) : null,
     tiny: sizes.filter((s) => s < 12).length,
+    tinyText,
     broken: [...document.images].filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.getAttribute('src')).slice(0, 5),
     cut,
     title: document.title,
@@ -75,13 +79,13 @@ async function previewPage(h: Headless, file: string): Promise<{ text: string; i
     ] as const) {
         await h.viewport(w, hgt, mobile);
         await h.open(pathToFileURL(file).href);
-        const f = await h.eval<{ width: number; height: number; wide: string[]; smallest: number | null; tiny: number; broken: string[]; cut: number }>(PAGE_FACTS(w));
+        const f = await h.eval<{ width: number; height: number; wide: string[]; smallest: number | null; tiny: number; tinyText: string[]; broken: string[]; cut: number }>(PAGE_FACTS(w));
         const problems: string[] = [];
         if (f.width > w + 1) problems.push(`the page is ${f.width}px wide on a ${w}px screen (sideways scrolling); widest: ${f.wide.join(', ')}`);
-        if (mobile && f.smallest !== null && f.smallest < 12) problems.push(`${f.tiny} text element(s) under 12px (smallest ${f.smallest}px)`);
+        if (mobile && f.smallest !== null && f.smallest < 12) problems.push(`${f.tiny} text element(s) shown under 12px, too small to read on a phone (smallest ${f.smallest}px; for example ${f.tinyText.join(', ')})`);
         if (f.broken.length) problems.push(`broken image(s): ${f.broken.join(', ')}`);
         if (f.cut) problems.push(`${f.cut} text box(es) cut off by overflow`);
-        lines.push(`${name} (${w}px): page height ${f.height}px; ${problems.length ? problems.join('; ') : 'no width, text-size or image problem measured'}`);
+        lines.push(`${name} (${w}px): page height ${f.height}px; ${problems.length ? `PROBLEMS TO FIX: ${problems.join('; ')}` : 'no width, text-size or image problem measured'}`);
         if (mobile) await h.viewport(w, hgt, true);
         images.push({ data: await h.screenshot(true, mobile ? 3000 : 2400), mimeType: 'image/png' });
     }

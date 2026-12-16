@@ -17,7 +17,7 @@ import { answerNow, newJob, runCompletion, type CompletionResult } from '../lumo
 import type { ModelChoice, ServerToolName, StreamUsage, Turn, TurnImage } from '../lumo/types.js';
 import { EXTERNAL_SERVER_TOOLS, harmfulCall, harmfulRefusal, isOutsideProject, riskyCall } from './guard.js';
 import { claudeToolName, type HookOutcome, type HookRunner } from './hooks.js';
-import { lookNote, missingNamed, notLookedAt, scanProject, VISUAL_EXTENSIONS } from './look.js';
+import { lookNote, missingNamed, notLookedAt, scanProject, stillFlagged, VISUAL_EXTENSIONS } from './look.js';
 import { BROWSER_GUIDE, browserGuideMode, isBrowserTool } from './browser-guide.js';
 import { memoryPrompt } from './memory.js';
 import { DELEGATE_TOOL_NAME, delegateToolDefinition, routeModel, type AgentDefinition, type AgentModelTable } from './subagents.js';
@@ -240,6 +240,8 @@ export class Agent {
     tainted = false;
     /** Files Lumo looked at (preview, or the preview create_artifact returns), with the time it did. */
     private looked = new Map<string, number>();
+    /** Files whose last preview in this turn measured problems, with what it measured. */
+    private flagged = new Map<string, { at: number; problems: string }>();
     /** The browser guide was given in this session. */
     private browserGuided = false;
 
@@ -789,6 +791,7 @@ export class Agent {
         let isError = false;
         const pendingImages: Promise<void>[] = [];
         const serverCalls = new Map<string, string>();
+        this.flagged.clear();
         let lookChecked = this.opts.lookCheck === false;
         // The visual files as they were before this turn: what changes from here is this turn's work.
         const before = lookChecked ? undefined : (await scanProject(this.opts.cwd).catch(() => undefined))?.changed;
@@ -969,12 +972,17 @@ export class Agent {
                     if (files) {
                         const unchecked = notLookedAt(files, this.looked, this.opts.cwd);
                         const missing = wrote ? missingNamed(result.text, this.opts.cwd, files) : [];
-                        if (unchecked.length || missing.length) {
+                        const flagged = stillFlagged(this.flagged, this.opts.cwd);
+                        if (unchecked.length || missing.length || flagged.length) {
                             emit({
                                 type: 'notice',
-                                message: unchecked.length ? `Lumo is asked to look at ${unchecked.join(', ')} before answering` : `the answer names files that do not exist: ${missing.join(', ')}`,
+                                message: unchecked.length
+                                    ? `Lumo is asked to look at ${unchecked.join(', ')} before answering`
+                                    : flagged.length
+                                      ? `Lumo is asked to fix what its preview measured: ${flagged.join('; ')}`
+                                      : `the answer names files that do not exist: ${missing.join(', ')}`,
                             });
-                            this.turns.push({ role: 'user', content: lookNote(unchecked, missing, NOTE_PREFIX) });
+                            this.turns.push({ role: 'user', content: lookNote(unchecked, missing, NOTE_PREFIX, flagged) });
                             this.turns.push({ role: 'assistant', content: '' });
                             continue;
                         }
@@ -1165,7 +1173,15 @@ export class Agent {
             if (typeof p !== 'string' || !p) return;
             this.looked.set(isAbsolute(p) ? p : resolve(this.opts.cwd, p), at);
         };
-        if (name === PREVIEW_TOOL_NAME) mark(input.path);
+        if (name === PREVIEW_TOOL_NAME) {
+            mark(input.path);
+            if (typeof input.path === 'string' && input.path) {
+                const file = isAbsolute(input.path) ? input.path : resolve(this.opts.cwd, input.path);
+                const problems = [...outcome.content.matchAll(/PROBLEMS TO FIX: ([^\n]+)/g)].map((m) => m[1]!.slice(0, 200));
+                if (problems.length) this.flagged.set(file, { at, problems: problems.join('; ') });
+                else this.flagged.delete(file);
+            }
+        }
         else if (name === 'read_file' && VISUAL_EXTENSIONS.has(extname(String(input.file_path ?? '')).toLowerCase()) && outcome.images?.length) mark(input.file_path);
         else if (name === 'create_artifact' && /Preview of /.test(outcome.content)) {
             try {

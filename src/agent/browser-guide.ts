@@ -22,8 +22,9 @@ export const BROWSER_GUIDE =
     'it lists the elements with an id (uid/ref) for each. Act with click, fill, press_key and the like on those ids, then read the ' +
     'snapshot the action returns, or take a new one, to see what changed. Take a screenshot only when the look matters or the text ' +
     'does not explain what happened: never to find buttons, and not after every step. Use the browser only through these tools: ' +
-    'do not start, stop or script browsers yourself. Rich text editors (posts, mail, comments) do not read Markdown: use the editor\'s ' +
-    'own formatting buttons or its Markdown mode if it has one, then check the text in a snapshot. Do not submit, publish or send ' +
+    'do not start, stop or script browsers yourself. Rich text editors (posts, mail, comments) do not read Markdown: when the text is ' +
+    'Markdown and the editor has a Markdown mode, switch to that mode first and only then fill in the text; otherwise use the ' +
+    'editor\'s own formatting buttons. Then check in a snapshot that the formatting is really there before saying so. Do not submit, publish or send ' +
     'anything the user did not ask you to.]';
 
 export type BrowserGuideMode = 'first' | 'prompt' | 'off';

@@ -164,6 +164,23 @@ describe('before the final answer', () => {
         expect(notes(b)).toHaveLength(0);
     });
 
+    it('asks to fix what the last preview measured when the file was not changed after it', async () => {
+        await writeFile(join(cwd, 'dash.html'), '<p>x</p>');
+        await writeFile(join(cwd, 'ok.html'), '<p>x</p>');
+        const a = await agent();
+        // What the preview tool reports (it needs Chrome, so its result is given here as it comes back).
+        const note = (a as unknown as { noteCall: (n: string, i: Record<string, unknown>, o: { content: string }) => void }).noteCall.bind(a);
+        mock = installMockLumo([say('Fatto.'), say('Fatto: le etichette restano piccole.')]);
+        const run = a.run('fai una dashboard', () => {});
+        note('preview', { path: 'dash.html' }, { content: 'dash.html\nphone (390px): page height 800px; PROBLEMS TO FIX: 3 text element(s) shown under 12px (smallest 5px)' });
+        note('preview', { path: 'ok.html' }, { content: 'ok.html\nphone (390px): page height 800px; PROBLEMS TO FIX: page too wide' });
+        note('preview', { path: 'ok.html' }, { content: 'ok.html\nphone (390px): page height 800px; no width, text-size or image problem measured' });
+        expect(await run).toBe('Fatto: le etichette restano piccole.');
+        expect(notes(a)).toHaveLength(1);
+        expect(notes(a)[0]).toMatch(/measured problems you have not fixed: dash\.html \(3 text element\(s\) shown under 12px/);
+        expect(notes(a)[0]).not.toContain('ok.html');
+    });
+
     it('can be turned off', async () => {
         mock = installMockLumo([call('c1', 'write_file', { file_path: 'p.html', content: '<p>x</p>' }), say('fatto')]);
         const a = await agent({ lookCheck: false });

@@ -4,7 +4,7 @@
  * benchmark (15/12/2026): decks, PDFs and pages delivered without a look ("the layout is fine"), and
  * answers pointing to file names that were never written.
  */
-import { existsSync } from 'node:fs';
+import { existsSync, statSync } from 'node:fs';
 import { readdir, stat } from 'node:fs/promises';
 import { basename, extname, isAbsolute, join, relative, resolve } from 'node:path';
 
@@ -72,8 +72,29 @@ export function notLookedAt(files: ProjectFiles, looked: Map<string, number>, cw
     return out.sort((a, b) => Number(/\.(png|jpe?g|webp)$/i.test(a)) - Number(/\.(png|jpe?g|webp)$/i.test(b))).slice(0, 8);
 }
 
-export function lookNote(unchecked: string[], missing: string[], prefix: string): string {
+/** Problems a preview measured in this turn, on files not changed since (seen 16/12/2026: 5px chart labels left as they were). */
+export function stillFlagged(flagged: Map<string, { at: number; problems: string }>, cwd: string): string[] {
+    const out: string[] = [];
+    for (const [file, f] of flagged) {
+        let mtime: number;
+        try {
+            mtime = statSync(file).mtimeMs;
+        } catch {
+            continue;
+        }
+        if (mtime <= f.at) out.push(`${relative(cwd, file) || file} (${f.problems})`);
+    }
+    return out.slice(0, 4);
+}
+
+export function lookNote(unchecked: string[], missing: string[], prefix: string, flagged: string[] = []): string {
     const parts: string[] = [];
+    if (flagged.length) {
+        parts.push(
+            `your last preview measured problems you have not fixed: ${flagged.join('; ')}. Fix them and preview again, ` +
+                'or, if one cannot or should not be fixed, say so in the answer'
+        );
+    }
     if (unchecked.length) {
         parts.push(
             `these files people will look at were made or changed and you have not looked at them since: ${unchecked.join(', ')}. ` +
