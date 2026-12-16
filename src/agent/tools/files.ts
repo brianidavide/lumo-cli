@@ -4,6 +4,7 @@ import { dirname, isAbsolute, relative, resolve, extname } from 'node:path';
 import { officeText, OFFICE_EXTENSIONS } from '../../documents/read-office.js';
 import { pdfText } from '../attachments.js';
 import { num, str, truncate, type LocalTool, type ToolContext } from './types.js';
+import { syntaxNote, syntaxProblem } from './syntax.js';
 
 export function resolvePath(ctx: ToolContext, p: string): string {
     return isAbsolute(p) ? p : resolve(ctx.cwd, p);
@@ -114,7 +115,8 @@ export const writeFileTool: LocalTool = {
         const content = str(args, 'content');
         await mkdir(dirname(file), { recursive: true });
         await writeFile(file, content, 'utf8');
-        return { content: `Wrote ${content.length} characters to ${show(ctx, file)}` };
+        const problem = await syntaxProblem(file, content);
+        return { content: `Wrote ${content.length} characters to ${show(ctx, file)}${syntaxNote(problem)}` };
     },
 };
 
@@ -233,7 +235,8 @@ export const editFileTool: LocalTool = {
         if ('error' in res) return { content: `${res.error} (${show(ctx, file)})`, isError: true };
         await writeFile(file, res.text, 'utf8');
         const loose = res.loose ? `; ${res.loose} matched ignoring indentation, kept the file's indentation` : '';
-        return { content: `Edited ${show(ctx, file)} (${res.count} replacement${res.count === 1 ? '' : 's'}${loose})` };
+        const problem = await syntaxProblem(file, res.text);
+        return { content: `Edited ${show(ctx, file)} (${res.count} replacement${res.count === 1 ? '' : 's'}${loose})${syntaxNote(problem)}` };
     },
 };
 

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preventivo 2026/118 – Edilcasa Ferri</title>
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<div class="barra">
+  <span>Gestionale Edilcasa · Preventivi</span>
+  <div class="azioni"><button onclick="window.print()">Stampa</button><button>Invia per email</button><button>Duplica</button></div>
+</div>
+
+<div class="foglio">
+  <header class="intestazione">
+    <div>
+      <div class="ditta">Edilcasa Ferri s.r.l.</div>
+      <div>Via dell'Artigiano 14 · 40026 Imola (BO)</div>
+      <div>P. IVA 03456780372 · tel. 0542 000000</div>
+    </div>
+    <div class="titolo-doc">
+      <div class="tipo">PREVENTIVO</div>
+      <div>N. 2026/118 del 15/12/2026</div>
+      <div>Valido 30 giorni</div>
+    </div>
+  </header>
+
+  <section class="cliente">
+    <div class="etichetta">Cliente</div>
+    <div>Sig.ra Laura Monti</div>
+    <div>Via Selice 77, 40026 Imola (BO)</div>
+    <div class="etichetta">Oggetto</div>
+    <div>Rifacimento completo del bagno al primo piano</div>
+  </section>
+
+  <table class="voci">
+    <thead><tr><th>#</th><th>Descrizione</th><th>Q.tà</th><th>U.m.</th><th>Prezzo unit.</th><th>Importo</th></tr></thead>
+    <tbody>
+        <tr><td class="n">1</td><td>Sopralluogo e rilievo misure dell'appartamento</td><td class="num">1</td><td>forfait</td><td class="num">120,00 €</td><td class="num">120,00 €</td></tr>
+        <tr><td class="n">2</td><td>Demolizione rivestimento bagno esistente e smaltimento in discarica autorizzata</td><td class="num">1</td><td>forfait</td><td class="num">680,00 €</td><td class="num">680,00 €</td></tr>
+        <tr><td class="n">3</td><td>Rifacimento impianto idraulico bagno: adduzione e scarichi in multistrato</td><td class="num">1</td><td>forfait</td><td class="num">1.450,00 €</td><td class="num">1.450,00 €</td></tr>
+        <tr><td class="n">4</td><td>Massetto sabbia-cemento per pavimento bagno, spessore medio 5 cm</td><td class="num">6,5</td><td>m²</td><td class="num">28,00 €</td><td class="num">182,00 €</td></tr>
+        <tr><td class="n">5</td><td>Impermeabilizzazione area doccia con guaina liquida e bandelle angolari</td><td class="num">4,2</td><td>m²</td><td class="num">36,00 €</td><td class="num">151,20 €</td></tr>
+        <tr><td class="n">6</td><td>Posa piastrelle a pavimento formato 60×60, colla e fughe comprese</td><td class="num">6,5</td><td>m²</td><td class="num">42,00 €</td><td class="num">273,00 €</td></tr>
+        <tr><td class="n">7</td><td>Posa rivestimento a parete fino a 220 cm di altezza</td><td class="num">18,4</td><td>m²</td><td class="num">39,00 €</td><td class="num">717,60 €</td></tr>
+        <tr><td class="n">8</td><td>Piatto doccia in resina 80×140 cm, bianco opaco, con piletta</td><td class="num">1</td><td>pz</td><td class="num">395,00 €</td><td class="num">395,00 €</td></tr>
+        <tr><td class="n">9</td><td>Vaso e bidet sospesi con cassetta a incasso e placca di comando</td><td class="num">1</td><td>pz</td><td class="num">610,00 €</td><td class="num">610,00 €</td></tr>
+        <tr><td class="n">10</td><td>Mobile lavabo 80 cm con specchio e lampada LED</td><td class="num">1</td><td>pz</td><td class="num">540,00 €</td><td class="num">540,00 €</td></tr>
+        <tr><td class="n">11</td><td>Miscelatori termostatici doccia e lavabo</td><td class="num">2</td><td>pz</td><td class="num">165,00 €</td><td class="num">330,00 €</td></tr>
+        <tr><td class="n">12</td><td>Punti luce e prese nuove, quadro esistente invariato</td><td class="num">6</td><td>pz</td><td class="num">48,00 €</td><td class="num">288,00 €</td></tr>
+        <tr><td class="n">13</td><td>Tinteggiatura soffitto con pittura antimuffa</td><td class="num">5,5</td><td>m²</td><td class="num">14,00 €</td><td class="num">77,00 €</td></tr>
+        <tr><td class="n">14</td><td>Pulizia finale del cantiere</td><td class="num">1</td><td>forfait</td><td class="num">90,00 €</td><td class="num">90,00 €</td></tr>
+    </tbody>
+  </table>
+
+  <div class="totali">
+    <div><span>Imponibile</span><span id="imponibile">6.842,60 €</span></div>
+    <div><span>IVA 10%</span><span id="iva">684,26 €</span></div>
+    <div class="totale"><span>Totale</span><span id="totale">7.526,86 €</span></div>
+  </div>
+
+  <section class="condizioni">
+    <div class="etichetta">Condizioni</div>
+    <p>Pagamento: 30% all'accettazione, 40% a metà lavori, saldo a fine lavori. Tempi di esecuzione: 12 giorni lavorativi dall'inizio del cantiere. Sono esclusi i lavori non indicati e le opere murarie impreviste, da concordare a parte.</p>
+    <p>Per accettazione, firma e data: ______________________________</p>
+  </section>
+</div>
+</body>
+</html>

@@ -192,9 +192,30 @@ async function resultText(
     return parts.join('\n') || '(no output)';
 }
 
+/** What Lumo is told when a server is gone for good: say so, do not work around it. */
+export function deadServerMessage(name: string, why: string): string {
+    return (
+        `The MCP server "${name}" has stopped (${why}) and lumo-cli could not restart it: its tools are unavailable ` +
+        'for the rest of this session. Do not try to replace it: do not kill or start processes to bring it back, do not ' +
+        'write your own client or driver for what it did. Finish what you can without it, then tell the user plainly ' +
+        'which part could not be done because the server stopped; restarting lumo-cli (resume with -r) brings it back.'
+    );
+}
+
+interface Server {
+    name: string;
+    config: McpServerConfig;
+    cwd: string;
+    client?: Client;
+    /** The connection closed (process exited, network dropped). */
+    closed: boolean;
+    /** A restart was tried and failed: no more attempts in this session. */
+    gone?: string;
+}
+
 /** Connected MCP servers and their tools, as LocalTools. */
 export class McpHub {
-    private clients: { name: string; client: Client }[] = [];
+    private servers = new Map<string, Server>();
     readonly tools: LocalTool[] = [];
     readonly status: McpServerStatus[] = [];
 
@@ -217,21 +238,61 @@ export class McpHub {
         for (const t of this.tools) if (t.deferred === undefined) t.deferred = true;
     }
 
-    private async add(name: string, config: McpServerConfig, cwd: string): Promise<void> {
+    /** Connect (or reconnect) a server; returns its tool list. */
+    private async open(server: Server): Promise<Awaited<ReturnType<Client['listTools']>>['tools']> {
         const client = new Client({ name: 'lumo-cli', version: CLI_VERSION });
         try {
-            const transport = makeTransport(name, config, cwd);
+            const transport = makeTransport(server.name, server.config, server.cwd);
             try {
-                await withTimeout(client.connect(transport), CONNECT_TIMEOUT_MS, `connecting to ${name}`);
+                await withTimeout(client.connect(transport), CONNECT_TIMEOUT_MS, `connecting to ${server.name}`);
             } catch (error) {
-                if (error instanceof UnauthorizedError || error instanceof NeedsLoginError) throw new NeedsLoginError(name);
+                if (error instanceof UnauthorizedError || error instanceof NeedsLoginError) throw new NeedsLoginError(server.name);
                 throw error;
             }
-            const listed = await withTimeout(client.listTools(), CONNECT_TIMEOUT_MS, `listing tools of ${name}`);
-            this.clients.push({ name, client });
+            const listed = await withTimeout(client.listTools(), CONNECT_TIMEOUT_MS, `listing tools of ${server.name}`);
+            client.onclose = () => {
+                if (server.client === client) server.closed = true;
+            };
+            server.client = client;
+            server.closed = false;
+            return listed.tools;
+        } catch (error) {
+            await client.close().catch(() => undefined);
+            throw error;
+        }
+    }
+
+    /**
+     * The client to call, restarting the server once if its connection closed. Returns a note for
+     * Lumo when it was restarted (its state, such as open pages, is lost), or throws the message
+     * that it is gone.
+     */
+    private async live(server: Server): Promise<{ client: Client; note?: string }> {
+        if (server.gone) throw new Error(server.gone);
+        if (server.client && !server.closed) return { client: server.client };
+        await server.client?.close().catch(() => undefined);
+        try {
+            await this.open(server);
+            return {
+                client: server.client!,
+                note: `[lumo-cli: the MCP server "${server.name}" had stopped and was restarted. What it held before (open pages, sessions, selections) is lost: check the state before going on.]`,
+            };
+        } catch (error) {
+            server.gone = deadServerMessage(server.name, `restart failed: ${(error as Error).message}`);
+            const st = this.status.find((x) => x.name === server.name);
+            if (st) Object.assign(st, { ok: false, error: 'stopped during the session' });
+            throw new Error(server.gone);
+        }
+    }
+
+    private async add(name: string, config: McpServerConfig, cwd: string): Promise<void> {
+        const server: Server = { name, config, cwd, closed: false };
+        try {
+            const listed = await this.open(server);
+            this.servers.set(name, server);
             const names: string[] = [];
             const keep = (tool: string) => (!config.tools || config.tools.includes(tool)) && !config.excludeTools?.includes(tool);
-            for (const t of listed.tools) {
+            for (const t of listed) {
                 if (!keep(t.name)) continue;
                 const full = `mcp__${safeName(name)}__${safeName(t.name)}`.slice(0, 64);
                 names.push(t.name);
@@ -251,15 +312,30 @@ export class McpHub {
                     },
                     describe: (a) => `${name}: ${t.name}${Object.keys(a).length ? ` ${truncate(JSON.stringify(a), 120)}` : ''}`,
                     run: async (args, ctx) => {
+                        let live: { client: Client; note?: string };
                         try {
-                            const res = await client.callTool({ name: t.name, arguments: args }, undefined, {
+                            live = await this.live(server);
+                        } catch (error) {
+                            return { content: (error as Error).message, isError: true };
+                        }
+                        try {
+                            const res = await live.client.callTool({ name: t.name, arguments: args }, undefined, {
                                 timeout: CALL_TIMEOUT_MS,
                                 ...(ctx.signal ? { signal: ctx.signal } : {}),
                             });
                             const images: { data: string; mimeType: string }[] = [];
                             const text = await resultText((res.content ?? []) as McpContentItem[], ctx.cwd, res.structuredContent, images);
-                            return { content: truncate(text, 30_000), ...(res.isError ? { isError: true } : {}), ...(images.length ? { images } : {}) };
+                            const body = live.note ? `${live.note}\n\n${text}` : text;
+                            return { content: truncate(body, 30_000), ...(res.isError ? { isError: true } : {}), ...(images.length ? { images } : {}) };
                         } catch (error) {
+                            // The process died during the call: the next call restarts it (once).
+                            if (server.closed || /not connected|connection closed/i.test((error as Error).message)) {
+                                server.closed = true;
+                                return {
+                                    content: `MCP error (${name}/${t.name}): the server stopped during this call (${(error as Error).message}). lumo-cli will try to restart it once at the next call to one of its tools; if that fails it stays unavailable.`,
+                                    isError: true,
+                                };
+                            }
                             return { content: `MCP error (${name}/${t.name}): ${(error as Error).message}`, isError: true };
                         }
                     },
@@ -267,14 +343,14 @@ export class McpHub {
             }
             this.status.push({ name, ok: true, tools: names });
         } catch (error) {
-            await client.close().catch(() => undefined);
             this.status.push({ name, ok: false, tools: [], error: (error as Error).message });
         }
     }
 
     async close(): Promise<void> {
-        await Promise.all(this.clients.map((c) => c.client.close().catch(() => undefined)));
-        this.clients = [];
+        const all = [...this.servers.values()];
+        this.servers.clear();
+        await Promise.all(all.map((s) => s.client?.close().catch(() => undefined)));
     }
 }
 

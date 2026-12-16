@@ -104,3 +104,46 @@ describe('MCP servers as tools', () => {
         }
     });
 });
+
+describe('an MCP server that stops during the session', () => {
+    const DIES = join(import.meta.dirname, 'fixtures', 'mcp-dies-server.mjs');
+    const call = (hub: McpHub, tool: string) => hub.tools.find((t) => t.definition.function.name === `mcp__dies__${tool}`)!.run({}, { cwd: tmpdir() } as never);
+    const settle = () => new Promise((r) => setTimeout(r, 300));
+
+    it('is restarted once, and Lumo is told its state is lost', async () => {
+        const hub = await McpHub.connect({ dies: { command: process.execPath, args: [DIES] } }, tmpdir());
+        try {
+            const first = await call(hub, 'ping');
+            await call(hub, 'die');
+            await settle();
+            const again = await call(hub, 'ping');
+            expect(again.isError).toBeFalsy();
+            expect(again.content).toMatch(/had stopped and was restarted/);
+            expect(again.content).toMatch(/pong \d+/);
+            expect(again.content).not.toContain(first.content);
+            expect((await call(hub, 'ping')).content).not.toMatch(/restarted/);
+        } finally {
+            await hub.close();
+        }
+    }, 30_000);
+
+    it('when the restart fails, says it is gone and not to work around it, without retrying', async () => {
+        const dir = await mkdtemp(join(tmpdir(), 'lumo-dies-'));
+        const hub = await McpHub.connect({ dies: { command: process.execPath, args: [DIES], env: { DIE_MARK: join(dir, 'dead') } } }, tmpdir());
+        try {
+            await call(hub, 'die');
+            await settle();
+            const r = await call(hub, 'ping');
+            expect(r.isError).toBe(true);
+            expect(r.content).toMatch(/has stopped .* could not restart it/);
+            expect(r.content).toMatch(/do not kill or start processes/);
+            expect(r.content).toMatch(/tell the user/);
+            const t0 = Date.now();
+            expect((await call(hub, 'ping')).content).toBe(r.content);
+            expect(Date.now() - t0).toBeLessThan(200);
+            expect(hub.status.find((s) => s.name === 'dies')).toMatchObject({ ok: false });
+        } finally {
+            await hub.close();
+        }
+    }, 30_000);
+});

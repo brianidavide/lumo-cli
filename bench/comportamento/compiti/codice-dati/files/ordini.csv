@@ -1,0 +1,3021 @@
+id_ordine,data,cliente,paese,importo,stato
+102534,19/03/2026,Huber 15,Spagna,26.32,pagato
+102596,2026-04-03,Rossi 207,Italia ,"39,72",ANNULLATO
+108294,2026-06-28,Moreau 205,Spagna,58.15,spedito
+101911,30/03/2026,Moreau 222,Francia,41.07,PAGATO
+100651,2026-04-10,Bianchi 387,Italia,"248,63",Pagato
+100892,21/04/2026,Müller 383,Germania ,77.15,pagato
+104243,2026-02-19,Gruber 334,italia,3982.98,Pagato
+106996,2026-02-16,López 346,Italia,62.20,spedito
+100280,2026-05-28T08:17:14,Müller 26,Germania,49.29,Spedito
+104418,2026-04-12,Gruber 180,austria,"€ 25,43",rimborsato
+107019,2026-04-06,Rossi 262,Spagna,22.13,PAGATO
+100913,2026-02-01,Martin 98,Francia,21.38,Rimborsato
+105948,2026-02-21,Moreau 193, ITALIA ,666.65,Spedito
+101267,2026-01-30,Bauer 256,italia,75.65,spedito
+100612,2026-01-01,Bauer 73,Italia,68.27,ANNULLATO
+106452,2026-05-01T04:56:08,Ruiz 7,Italia,"46,18",pagato
+106976,2026-06-26T15:35:03,Huber 216, ITALIA ,"€ 64,61",rimborsato
+106618,02/04/2026,Rossi 372,Italia,2222.07, pagato
+107089,2026-01-04,Moreau 360,Francia,102.48,spedito
+101831,2026-06-29,Rossi 219,Francia,"46,34",spedito
+105898,06/04/2026,Martin 145,francia,82.31,PAGATO
+107487,2026-01-09T12:55:35,Huber 159,Italia,"48,27",spedito
+101465,21/02/2026,Bauer 334,Italia ,"55,93",rimborsato
+100041,15/02/2026,Bianchi 313,Italia ,185.90, pagato
+103584,2026-06-08,Rossi 269,Germania,"3.675,34",pagato
+100093,2026-01-30T11:36:31,Moreau 77, ITALIA ,103.23, pagato
+104296,2026-04-28T15:38:02,García 78,Germania,96.64,PAGATO
+105798,2026-05-13T11:15:20,Bauer 227,spagna,61.52, pagato
+102212,09/06/2026,García 1,Italia,179.81,PAGATO
+107376,17/01/2026,Rossi 49,italia,44.63,PAGATO
+104271,2026-01-26T16:59:02,Moreau 311,Germania,45.94,Spedito
+103120,2026-05-25,Bianchi 58,germania,41.07,PAGATO
+105035,09/03/2026,Ruiz 107,Spagna,"124,11",spedito
+104151,23/06/2026,Rossi 140,Italia,347.38,pagato
+105139,05/03/2026,López 171,italia,"56,53",pagato
+107908,2026-02-20,Martin 280,Germania,58.70,PAGATO
+106078,17/06/2026,Schmidt 258,Austria,"€ 15,67", annullato
+100579,2026-02-05,Martin 291,Spagna,83.33, spedito
+100978,01/04/2026,García 236, ITALIA ,3200.81,pagato
+100462,2026-05-04,Ferri 168, ITALIA ,223.23, spedito
+102123,2026-03-18,Ferri 147,Austria ,74.25,spedito
+104882,2026-02-16,Müller 376,Italia,35.11,spedito
+103577,2026-04-28T06:41:42,Martin 396,francia,"€ 102,41",Pagato
+106170,12/03/2026,Schmidt 340,Germania,69.64,spedito
+102044,2026-02-19,Huber 237,Italia,65.50,Pagato
+100414,2026-04-09,Bauer 321,Germania,"146,89",PAGATO
+100285,2026-06-07,Bauer 100,Germania,"137,73",pagato
+105967,2026-02-20T01:30:22,Rossi 94, ITALIA ,39.42,spedito
+105819,2026-01-14T17:32:48,Gruber 142,Germania,341.87,pagato
+106986,2026-04-28,Rossi 287,Spagna,44.23,pagato
+106258,2026-04-01,Ferri 1,Italia,"47,15",PAGATO
+104736,2026-02-15,López 291,Italia,367.93, spedito
+105578,09/06/2026,López 273,Germania,"€ 115,01",Spedito
+100293,2026-03-03,Müller 13,Francia,"€ 252,71",SPEDITO
+101910,2026-05-18,Martin 184,Germania ,"37,62",spedito
+104699,2026-01-12T03:55:52,Ferri 162,Italia,166.04,SPEDITO
+105364,19/03/2026,Schmidt 201,Italia,259.61,pagato
+104928,30/03/2026,Müller 360,Italia ,228.32,pagato
+100098,2026-04-02,López 248,Italia,122.61, spedito
+106374,2026-05-11,Moreau 348,Francia ,"€ 44,89",pagato
+102649,2026-02-01T06:16:45,Martin 2,Spagna,"€ 98,58", pagato
+100667,2026-05-02,López 75,Germania,"72,99",PAGATO
+108109,2026-05-20,Martin 235,Francia,1172.55,PAGATO
+101039,18/01/2026,Gruber 188,francia,27.74,spedito
+103027,2026-05-19,Gruber 126,Francia,54.92, spedito
+108241,16/02/2026,Bauer 371,germania,"21,48",Pagato
+106119,2026-05-15,Bauer 164, ITALIA ,"€ 22,04",pagato
+102648,16/04/2026,Ferri 68, ITALIA ,"166,83",Pagato
+101097,2026-06-18,Ferri 347,Spagna,"51,94",pagato
+106105,15/02/2026,López 228,francia,157.95,pagato
+103450,01/06/2026,Huber 204,Francia,"90,20", pagato
+103187,28/05/2026,García 175, ITALIA ,"87,99",Pagato
+100678,2026-03-21,Weber 90,Italia ,36.06, pagato
+105538,2026-06-16,Ruiz 59, ITALIA ,28.89,Spedito
+107427,04/05/2026,García 28,Germania ,"€ 96,56",Spedito
+103350,24/03/2026,Bianchi 34, ITALIA ,155.34,pagato
+102790,2026-03-11T10:29:50,Schmidt 232,Germania,214.56, pagato
+102332,17/05/2026,Bianchi 341,Italia,103.72,pagato
+103610,11/03/2026,Dubois 225,Germania,93.48,Rimborsato
+101148,21/03/2026,Bauer 267, ITALIA ,"43,72", pagato
+105186,2026-03-11,Gruber 368,Italia,"€ 69,01",rimborsato
+102492,2026-05-25,Ruiz 183,Germania,73.47, pagato
+100396,2026-05-02,Gruber 335,Italia,80.26,pagato
+103631,2026-04-14T20:15:57,López 223,Germania,"€ 145,00",pagato
+105199,17/02/2026,Huber 152,Austria,215.98,PAGATO
+105993,2026-06-09,López 280,Austria,55.55,Pagato
+106174,01/06/2026,Moreau 113,italia,"€ 297,17",annullato
+104835,08/05/2026,López 192,italia,"33,75",pagato
+103358,2026-04-20T08:46:12,Huber 372,Spagna,"€ 65,15",PAGATO
+104937,2026-06-21,Bauer 48,Austria,"€ 62,83",annullato
+103915,2026-06-07T16:50:42,Müller 64,Germania,"307,58",pagato
+103668,2026-06-05,Rossi 113,italia,"19,41",pagato
+105305,08/06/2026,Martin 127, ITALIA ,"€ 70,73",spedito
+101663,2026-01-03,Huber 338,Germania,"576,12",pagato
+104553,2026-04-06,Bianchi 12,italia,"€ 42,73",spedito
+105617,2026-05-15,Bianchi 346,Spagna,"90,23", spedito
+103472,2026-04-28T03:51:33,Weber 394,Italia ,249.02,SPEDITO
+100600,2026-03-03,Moreau 60,germania,"61,49",SPEDITO
+106573,2026-06-01,Martin 330,Francia,56.31,PAGATO
+104575,2026-03-19,Moreau 326,Francia ,2167.07,Pagato
+108149,2026-01-30,Huber 310,Francia,82.47, spedito
+105426,2026-03-22,López 356,Austria,83.18, pagato
+103208,2026-05-21T05:26:36,García 156,Italia,33.00,PAGATO
+103251,08/03/2026,Huber 8,Francia,"€ 145,13",Pagato
+100399,2026-01-11,Schmidt 299, ITALIA ,30.25,Pagato
+101562,2026-05-17,Bauer 84,Francia,184.19, annullato
+101499,2026-05-02,Ferri 120,Germania,2787.15,Spedito
+103375,18/04/2026,Martin 362,Austria ,20.51, annullato
+107615,28/02/2026,Gruber 166,Francia,88.89,pagato
+108053,2026-06-11,Bauer 51,Spagna,111.73,spedito
+102091,2026-06-07T09:43:30,López 114,Spagna ,"79,82", pagato
+106094,29/03/2026,López 164,Germania ,"33,10",spedito
+100317,2026-02-15,López 119,Italia,119.03,rimborsato
+103804,2026-05-18,Rossi 41,Italia,"88,12",pagato
+101732,2026-06-05,Huber 171,italia,"75,78",pagato
+101818,19/01/2026,Martin 64, ITALIA ,67.21,PAGATO
+108452,2026-05-13,Moreau 225,Francia,143.37,PAGATO
+101400,2026-01-08,Rossi 285,Spagna,91.25,Rimborsato
+107346,2026-01-14T17:14:30,Bianchi 341,Italia ,"122,77",pagato
+107780,2026-05-28,Dubois 209,Spagna,"83,13", pagato
+101566,19/04/2026,Dubois 118,Germania,"€ 1.658,23",spedito
+102810,2026-06-11,Bauer 364,Spagna,184.90,PAGATO
+104720,2026-03-04,Martin 156,Italia,4267.04,pagato
+107220,2026-04-14,Bauer 214,Francia,380.60,pagato
+101415,11/06/2026,García 344,italia,"106,33",spedito
+102942,2026-04-15,Müller 272,Francia,"126,32",pagato
+101328,30/06/2026,Ferri 121,Germania,76.20,pagato
+104321,21/04/2026,Moreau 210,Germania ,"53,66",pagato
+100807,02/02/2026,Martin 28,Italia,"120,94",Pagato
+107823,2026-03-16,Huber 303,Italia ,144.86,PAGATO
+105873,2026-06-20,Ruiz 119,Spagna ,"24,86",spedito
+101504,13/03/2026,Huber 371,Spagna,"198,70",PAGATO
+106731,2026-05-03,Moreau 49,Italia ,39.18,Pagato
+103107,2026-06-15,Martin 374,Italia,141.73, spedito
+106591,2026-05-02T07:00:52,Dubois 363,Spagna ,"66,01",rimborsato
+102953,2026-02-05,Dubois 106,Spagna,"66,81",Pagato
+103262,2026-01-27,Gruber 343,italia,44.11, pagato
+102054,2026-05-07,Weber 226,Germania,297.53,PAGATO
+106924,2026-03-25T14:04:31,Gruber 222,austria,"€ 233,48",pagato
+105976,2026-04-03,Bauer 227,Francia,"53,28",annullato
+101645,2026-03-01,Huber 89,Germania,29.15, spedito
+103136,2026-01-29,Schmidt 377, ITALIA ,"42,55",Pagato
+106384,2026-01-12T08:26:08,Weber 50,Italia,35.39,pagato
+101017,06/01/2026,Ruiz 213,Spagna,146.45,pagato
+107945,23/06/2026,Ruiz 189,Spagna,"473,66",PAGATO
+100392,2026-03-27,Bauer 159,Francia,33.66,PAGATO
+103512,01/02/2026,Moreau 233,Austria,"€ 61,93", spedito
+100845,08/06/2026,Huber 322,italia,158.57,annullato
+104299,2026-05-27,Dubois 307,Italia,"2.231,86",pagato
+108501,2026-04-10,Ruiz 24,Spagna ,"153,46", pagato
+103930,11/04/2026,Moreau 108, ITALIA ,70.55,annullato
+108449,08/05/2026,Weber 194,Italia,696.13,PAGATO
+104071,2026-01-10,Huber 100,Spagna,"1.811,21", spedito
+103601,2026-03-30T01:23:07,Bianchi 193,Germania,254.71,pagato
+100335,2026-05-09,Bauer 210,Spagna ,123.29,PAGATO
+100796,19/03/2026,Moreau 284,Austria,356.62,pagato
+107977,2026-01-09,Dubois 346,Austria,163.96,PAGATO
+106790,2026-03-29T06:16:46,Ferri 48,Austria ,649.76,pagato
+100019,08/03/2026,Dubois 388,Germania,163.61,pagato
+103711,2026-01-29,Weber 24,Italia,"20,36",pagato
+100825,08/02/2026,Dubois 189, ITALIA ,11.53,pagato
+106441,2026-01-27T07:20:31,Ferri 385,Italia,"€ 160,47",RIMBORSATO
+106396,16/06/2026,Dubois 206,Francia,92.43,spedito
+103599,17/04/2026,García 149,Francia,"88,57",ANNULLATO
+101964,2026-03-07T03:26:40,Weber 190,Italia,"142,20",Spedito
+104807,12/03/2026,Schmidt 190,italia,96.40,pagato
+107031,2026-05-27,Huber 220,Germania,95.47,annullato
+108014,23/04/2026,López 392,Germania,489.65,Pagato
+101059,2026-06-01,Huber 153,Italia,37.37,PAGATO
+104119,04/06/2026,Weber 400,Germania,22.16,pagato
+103799,05/01/2026,Weber 293,Germania,"€ 1.204,08",PAGATO
+105558,2026-01-27,Dubois 364,italia,178.27,PAGATO
+103627,2026-03-28,López 65,Italia,238.50,spedito
+107615,28/02/2026,Gruber 166,Francia,88.89,pagato
+108608,2026-01-09,Müller 186, ITALIA ,"60,45",spedito
+103953,2026-04-20T13:45:29,Weber 311,Italia,"38,33",Pagato
+103410,21/01/2026,Huber 12,Italia,288.76, spedito
+102368,2026-04-09T06:19:23,Dubois 75,Francia ,144.54,PAGATO
+107942,27/04/2026,Bianchi 372, ITALIA ,62.01,PAGATO
+108213,24/05/2026,López 158,Germania ,"94,65", spedito
+105949,2026-02-26,Ruiz 139,Italia,"101,00",pagato
+101579,2026-03-02,Moreau 119,italia,"21,89",Spedito
+107830,2026-03-03T05:09:28,Bianchi 210,Francia,100.15,PAGATO
+100919,2026-01-02,Rossi 227, ITALIA ,434.64,pagato
+107144,03/05/2026,Bauer 181,Francia,"241,16",PAGATO
+100302,2026-03-05,García 201,Germania ,279.88,spedito
+105667,2026-03-01,García 147,Austria,297.49,RIMBORSATO
+100168,2026-06-07,Müller 16,Germania ,"€ 333,97",Spedito
+101632,2026-01-03,Ruiz 163,Germania,"1.142,59",Rimborsato
+102610,2026-06-28,Müller 395, ITALIA ,"286,39", annullato
+107860,2026-01-27,Gruber 12,Germania,228.14,Spedito
+102488,2026-01-30,Bianchi 364,Italia ,332.01,pagato
+100757,11/04/2026,Ruiz 53,Spagna,37.83,SPEDITO
+102343,2026-03-19T06:43:12,López 258,Italia,2867.36,Pagato
+101598,2026-02-04,Ruiz 186,Italia,92.43,pagato
+104035,2026-04-21,Ruiz 390,Francia,175.80,ANNULLATO
+102933,2026-03-24,Ruiz 301,Italia ,266.95,pagato
+101303,2026-05-13T08:16:48,Müller 105,Germania,"€ 54,01",RIMBORSATO
+104214,2026-02-17,Bianchi 387,Germania,64.07,spedito
+106147,2026-04-11,Bauer 334,Italia ,14.44,PAGATO
+101996,09/02/2026,Müller 37,Spagna,45.37, pagato
+100406,2026-01-13T08:43:02,Rossi 29,Germania ,522.11,PAGATO
+100804,2026-06-06,Weber 122,Francia,374.32,spedito
+100082,2026-06-06,Dubois 281,spagna,"€ 184,85",Pagato
+107752,09/04/2026,Bauer 302,Spagna,400.39,pagato
+104909,2026-03-20,Gruber 8, ITALIA ,"€ 383,74",pagato
+100453,2026-01-20,Gruber 148,Germania,44.66,pagato
+105753,2026-01-31T02:44:18,Ruiz 221,Germania,"69,63",Pagato
+102608,28/01/2026,Bianchi 293,Francia,116.87,spedito
+107763,2026-01-08T05:20:44,Moreau 153,Austria,80.17,spedito
+106121,2026-04-13T08:51:14,Martin 186,Francia,86.71,Rimborsato
+100764,2026-04-28,López 305,Spagna,151.08, pagato
+103762,10/04/2026,Bauer 17,Germania,119.26,pagato
+107734,2026-06-02,Bauer 372,Italia,254.77,Pagato
+108534,2026-06-27,Dubois 275, ITALIA ,325.15,Spedito
+105082,2026-05-22,Ferri 168,Spagna,148.08,SPEDITO
+104636,06/02/2026,López 55,Austria,63.90, pagato
+108055,2026-04-20,Dubois 195,Italia,"1.577,59",spedito
+102837,29/01/2026,Rossi 175,Italia,"110,66",pagato
+107573,2026-06-19,Huber 116,Germania,733.52,PAGATO
+105568,2026-05-09T20:40:22,Rossi 158,Germania,"169,77",spedito
+100662,2026-04-01,Ruiz 192,Spagna,"4.525,18",pagato
+105152,2026-01-14T02:14:08,García 43,Francia,"162,83", spedito
+108360,2026-06-11,Ruiz 206,Italia ,"€ 178,50",Spedito
+103214,2026-04-23,Müller 141,Austria,"374,85", annullato
+104381,02/03/2026,Bauer 99,Francia,"77,47", pagato
+105449,2026-03-05,Rossi 248,Francia,603.34,Spedito
+106400,2026-04-24,Weber 211,italia,89.89,pagato
+101075,2026-06-28T09:24:41,Müller 23,Spagna,"€ 62,84",PAGATO
+108461,2026-01-10,Moreau 45,Italia,154.19,Spedito
+103641,2026-04-20,Weber 145, ITALIA ,1007.97, pagato
+100363,2026-04-01,Moreau 243,Austria,17.66,PAGATO
+106102,07/05/2026,Dubois 356,Francia,245.74, pagato
+104838,2026-01-09,García 29,Germania,43.18, pagato
+101231,2026-06-04T21:21:39,Weber 35,Italia,"75,22",pagato
+103154,2026-02-08,Bianchi 378,Francia ,"59,49",Rimborsato
+104858,18/01/2026,Bauer 91,Italia ,80.14,Pagato
+106125,2026-02-28T21:48:55,Gruber 174, ITALIA ,"51,07",pagato
+103612,2026-03-27,Ferri 134, ITALIA ,"185,86", pagato
+100752,2026-01-13T01:01:10,García 347,Germania,116.56,spedito
+105056,2026-05-22,Ruiz 357,Germania,467.53,PAGATO
+104341,2026-02-25T00:28:17,Ruiz 113,Italia,125.23,Spedito
+108388,2026-06-13,Dubois 234,Austria ,157.81,Spedito
+100255,03/03/2026,Rossi 211,Italia,"678,97",pagato
+106493,2026-04-18T08:25:25,Müller 296,italia,806.39, annullato
+104701,2026-03-20,Martin 375,Francia,72.50,ANNULLATO
+101182,2026-02-05T17:16:01,Ferri 108,Italia,71.00,spedito
+100496,2026-03-19T16:45:00,Rossi 319,italia,241.90,pagato
+105945,2026-03-15T10:19:06,Dubois 381,Germania,"€ 584,35",pagato
+106232,2026-01-11,Moreau 72,Spagna,"28,86",pagato
+105074,2026-02-19,Bauer 187,Austria,4457.41, annullato
+106188,17/04/2026,Gruber 269,germania,41.91,PAGATO
+103947,2026-03-26,Bianchi 361,Austria,"€ 132,82",ANNULLATO
+105522,2026-06-28T07:00:21,Bauer 201,Germania,174.68,PAGATO
+107755,2026-06-08,Gruber 380, ITALIA ,"308,45",Spedito
+102390,2026-05-06,Ferri 25,Francia,"172,86",pagato
+102105,2026-03-26,Ferri 261,Italia,25.55,spedito
+105561,2026-04-22,Moreau 115,Francia ,4651.34,spedito
+102668,2026-04-22,Moreau 272, ITALIA ,"36,02",pagato
+108335,2026-04-02,Gruber 372,Germania,"372,15",Pagato
+100006,2026-04-24,López 69,Francia,"510,08",rimborsato
+102282,2026-02-15T05:32:26,Huber 178,Germania,50.61,SPEDITO
+105165,2026-05-05,Ruiz 239,Italia,76.02,pagato
+102539,2026-03-09,Huber 368,Italia,"49,40",annullato
+104980,2026-04-07,Müller 216,austria,"58,77",Spedito
+102279,2026-01-09,Bauer 191, ITALIA ,"€ 37,97",pagato
+105608,02/04/2026,Dubois 145,Germania,49.31,Pagato
+108194,2026-03-04,Huber 11,Germania,39.32,spedito
+104368,2026-04-12T05:28:05,Gruber 311, ITALIA ,29.36,PAGATO
+100344,03/01/2026,López 88,italia,217.97,ANNULLATO
+108105,26/04/2026,Moreau 98,italia,373.85,SPEDITO
+104583,2026-02-19,Ruiz 40,Germania,136.56,pagato
+101684,2026-04-10,Moreau 16,Austria,92.88,pagato
+103390,2026-02-02,Dubois 333,Spagna,29.26,spedito
+103038,2026-04-22,Müller 94,Francia,59.90,Spedito
+107963,2026-04-15,Bauer 175,Francia,"€ 77,95",pagato
+100438,2026-01-21,Rossi 71,Italia,124.55,spedito
+104188,2026-02-13T19:17:17,Dubois 179,italia,89.44,PAGATO
+107077,2026-06-13,Rossi 378,Italia ,53.16,annullato
+104949,22/02/2026,Gruber 57,italia,49.14, pagato
+101225,20/01/2026,Gruber 94,Italia ,491.76,spedito
+103362,2026-04-03,Martin 330,Italia ,61.29, pagato
+104234,2026-04-17,Huber 289,Francia,259.65, pagato
+105687,2026-06-08,Gruber 226,Spagna,"€ 275,04",pagato
+103328,2026-02-09,Huber 256,italia,"€ 128,59", spedito
+101259,2026-01-04,García 43,Germania,"€ 93,27",pagato
+104449,2026-03-12,Weber 391,italia,"€ 230,65",Pagato
+100288,2026-06-24,Bauer 383,Francia,"128,51",rimborsato
+106009,2026-04-23,García 333,Spagna,59.48, pagato
+106817,26/05/2026,Weber 114,Germania,100.49,pagato
+104264,2026-02-09T02:12:13,López 77,Austria,43.88,Pagato
+107175,2026-03-10T19:14:42,Moreau 256,Germania,27.52,Annullato
+108568,19/06/2026,Müller 359,italia,46.09,spedito
+105308,2026-04-16,Schmidt 175,Italia,19.15,pagato
+100846,2026-01-26T15:56:48,Ferri 361,Spagna,"35,63", annullato
+108271,2026-05-06,Rossi 177,Italia ,133.93,spedito
+106006,2026-06-21,García 45,Germania,202.50, pagato
+102109,2026-02-18,Schmidt 239,Italia ,"28,18",Rimborsato
+100412,25/06/2026,García 266,italia,20.60, pagato
+102825,18/04/2026,Huber 37,Italia ,"209,06",Pagato
+106572,2026-03-15,Dubois 309,Francia,"€ 269,87",Spedito
+104260,2026-03-27,Bauer 360,Italia,452.34,pagato
+102082,2026-06-29,Gruber 266,Italia ,"43,84",PAGATO
+104727,10/01/2026,López 188,Italia,"3.499,14",spedito
+100578,30/06/2026,Weber 133,italia,145.61, spedito
+100487,05/01/2026,Weber 294,Italia,"24,64",spedito
+102801,18/06/2026,Martin 54,Italia,120.72,annullato
+108017,2026-05-20,Schmidt 85,Germania,36.37,spedito
+108143,25/04/2026,Weber 158,Italia,98.77,Annullato
+103195,2026-03-11T08:20:03,Bauer 245,Francia,103.07,PAGATO
+107313,2026-05-12T16:21:06,Dubois 262, ITALIA ,"€ 17,68",pagato
+102216,2026-06-27T05:23:50,López 168,Italia,"173,79",spedito
+102757,2026-06-18T07:10:40,Gruber 101,Italia,71.37, spedito
+108517,2026-02-13,Gruber 313,Italia,382.22, pagato
+107171,2026-05-07,Weber 218,Germania,333.06, pagato
+104410,17/05/2026,Weber 58,Francia,"58,33",pagato
+101099,2026-01-14,Bauer 243,Spagna,153.78,SPEDITO
+106551,27/01/2026,López 339,Francia,49.71,pagato
+102003,2026-03-27,López 248,Spagna,"2.087,99",pagato
+106623,30/04/2026,Dubois 324,Francia ,"€ 27,29",spedito
+106301,28/01/2026,Martin 278,germania,"78,76", spedito
+107456,24/05/2026,Dubois 16, ITALIA ,"772,94",PAGATO
+101800,2026-04-29,Ruiz 257,italia,56.67,Pagato
+101145,2026-05-13,Schmidt 299,Italia,49.52,spedito
+107180,26/06/2026,Martin 166,Italia ,237.08, pagato
+100198,17/05/2026,Rossi 252,Spagna,65.72,PAGATO
+102938,2026-05-12,Moreau 222,Spagna,93.87,ANNULLATO
+104950,16/06/2026,Bauer 187,italia,"83,22",RIMBORSATO
+108080,2026-01-21,Ruiz 166,italia,"62,22",Annullato
+107373,2026-05-06,Martin 108,Francia,49.28,Pagato
+104423,2026-02-07,Gruber 129,Spagna,"€ 2.670,29",pagato
+100524,19/02/2026,Bauer 165,Germania,"85,95",pagato
+101454,2026-05-22T16:10:27,Weber 141, ITALIA ,"77,53",pagato
+102709,14/03/2026,Martin 139,Germania,276.70,annullato
+104482,2026-06-13,López 361,Spagna,"436,98",SPEDITO
+104514,2026-01-13,Dubois 74,Germania,"€ 111,37",spedito
+104041,2026-02-28,Ruiz 325,Austria ,25.24,pagato
+100749,25/02/2026,Ruiz 179,Germania,"1.082,79",spedito
+102887,04/04/2026,García 120,italia,"50,99",Spedito
+101431,2026-02-01,López 183,Germania,62.51, pagato
+106524,2026-03-06T23:39:48,Weber 106,Francia,24.49,Pagato
+100373,2026-05-23T03:45:37,Moreau 85,Austria,138.92,ANNULLATO
+107339,19/04/2026,Moreau 34,Francia,131.15, spedito
+106421,2026-06-05,Gruber 95,Germania,199.29,pagato
+107656,2026-01-03,López 137,Germania,"€ 62,28",Pagato
+100432,2026-06-26T05:34:30,Schmidt 372,italia,"110,65",Pagato
+108326,04/06/2026,Martin 183,Spagna,"€ 979,88",spedito
+101082,2026-02-24,Bauer 205,germania,126.89,Annullato
+103486,2026-05-11,Weber 295,Spagna,200.48,pagato
+106739,2026-04-27,Rossi 245,Francia,"48,83", pagato
+103685,11/06/2026,Bauer 126,Spagna ,"189,80",Pagato
+101982,2026-06-18T20:53:25,Müller 69,Francia,52.50, pagato
+101636,2026-02-21T15:32:27,Müller 117,Spagna,268.79,PAGATO
+107304,2026-05-22,Ferri 123,Italia,"2.843,82",spedito
+105679,2026-05-28T08:03:20,García 13,Italia,"1.132,50",spedito
+101734,2026-04-07T03:01:26,Dubois 160,Italia,1733.96,Pagato
+101442,2026-02-17T13:34:45,Müller 332,Francia,"311,45",spedito
+107629,2026-06-22,López 192,germania,151.75,Pagato
+105731,2026-01-08T05:21:41,Müller 180,Spagna,62.36,Pagato
+108299,05/04/2026,Ferri 118,Germania,188.61, spedito
+102867,2026-05-03T10:09:40,López 354,Germania ,373.16,SPEDITO
+102550,2026-06-09,Gruber 31,Italia ,2122.17,PAGATO
+105635,18/02/2026,Bauer 344,Francia,"93,19",pagato
+102311,19/01/2026,Huber 146,Italia,"€ 28,07",Spedito
+102807,2026-02-11,Huber 89,Spagna ,281.05,pagato
+105880,2026-03-10T14:57:51,Dubois 245,Germania ,"75,86",Spedito
+101429,26/02/2026,Rossi 167,Italia ,73.22,pagato
+100765,2026-03-04T12:35:59,Schmidt 295,Germania,337.27,pagato
+101972,2026-02-20T04:05:02,Ruiz 376,Germania,13.95,spedito
+103054,2026-01-27,Martin 24,Austria,454.66, spedito
+107985,2026-03-05T10:23:26,Bauer 91,Germania,96.85,pagato
+108563,2026-05-11,Weber 308,italia,"184,71",spedito
+103448,2026-06-07,Rossi 55,Francia,2816.67,Pagato
+108245,01/01/2026,García 351,Italia,"€ 110,36",Pagato
+103180,2026-06-30,Ruiz 311,Italia,"€ 329,39",Pagato
+104280,2026-01-20,Huber 171,italia,"€ 1.347,90",spedito
+101714,2026-05-06,López 323,Spagna,111.36,spedito
+107470,2026-03-12,Schmidt 179,Spagna,44.19,ANNULLATO
+102726,2026-04-26,Dubois 316,Austria,"205,66",annullato
+103275,2026-01-09,López 37,Italia,59.60, pagato
+107637,16/03/2026,Gruber 65,Germania,68.74,SPEDITO
+103980,2026-06-25T19:25:29,Huber 249,Austria,"103,62",pagato
+105551,2026-04-05,Martin 3,italia,"159,48",SPEDITO
+102483,2026-03-05T18:03:44,Huber 216,Italia,"€ 62,57", pagato
+101539,2026-03-13,Gruber 350,Italia,"256,92", spedito
+103766,2026-03-22,Ferri 319,italia,"44,58",pagato
+100041,15/02/2026,Bianchi 313,Italia ,185.90, pagato
+101892,18/01/2026,Ruiz 134,italia,112.06,ANNULLATO
+107928,2026-03-01T15:08:54,García 234,Spagna,"295,66",Annullato
+101338,2026-02-11,Bianchi 12, ITALIA ,"€ 245,37",spedito
+107217,13/06/2026,Bianchi 345,Germania,4480.96,Spedito
+105779,02/01/2026,Bauer 284,Germania,87.57,Pagato
+102195,2026-05-04,Rossi 392,Germania ,"37,57",spedito
+100820,2026-03-16,López 126,Germania,"48,10",pagato
+104466,2026-05-25,Dubois 365,Italia ,28.27,Rimborsato
+106273,2026-06-28,Gruber 334,Germania,54.35,spedito
+107649,2026-01-21T21:39:04,Dubois 70,Germania ,"24,94",pagato
+106772,2026-01-20T22:16:13,Weber 227,Austria,349.86,spedito
+100197,2026-01-18T12:50:34,López 144,Italia,"31,12", pagato
+105415,04/01/2026,Moreau 227,Spagna,48.64,pagato
+103995,2026-05-01,Müller 326,italia,94.63,pagato
+107563,12/02/2026,Weber 393,Spagna,"186,31",pagato
+100768,2026-02-15,Schmidt 6,Germania,"€ 17,52",rimborsato
+103417,2026-03-05,Ferri 143,Spagna ,72.14,rimborsato
+102517,2026-01-18,Martin 276,Germania,116.66, pagato
+106000,2026-04-10T08:16:55,Huber 108,Italia,"€ 191,39",annullato
+102412,2026-01-02T12:36:27,Gruber 118,Francia,84.55,spedito
+102428,2026-02-20T21:00:24,Dubois 110,Italia,147.61,spedito
+101810,06/06/2026,Ruiz 272,Austria,73.13,SPEDITO
+102271,2026-06-01,Weber 48,Italia,"85,49",Pagato
+100633,2026-01-16,Müller 18,Germania,26.63,pagato
+107334,19/01/2026,Huber 60,Italia,18.48,ANNULLATO
+100960,2026-03-10,Moreau 11,Italia,42.25,spedito
+107605,2026-03-30T10:16:25,Dubois 335,Italia,248.30,pagato
+106478,27/04/2026,Martin 196,Germania,"43,01",PAGATO
+104957,15/06/2026,Gruber 195,Germania,"52,83",PAGATO
+100141,2026-04-07,García 176,Germania,188.10,pagato
+104670,2026-02-16T05:17:36,López 265,Germania,27.76,annullato
+101542,11/05/2026,Martin 167,Germania,87.45,rimborsato
+106431,09/02/2026,Gruber 25,austria,28.07,Pagato
+101103,09/03/2026,Bianchi 269,Spagna,"106,17",pagato
+108011,2026-02-14,Huber 162,Francia,9.03, spedito
+108542,2026-05-08T02:25:51,Bauer 379,Francia,185.33,pagato
+105077,30/06/2026,Müller 186,Germania,20.60, spedito
+106256,2026-02-04,Schmidt 96,Francia,376.84,SPEDITO
+101300,31/05/2026,Huber 225,Austria ,"€ 49,43",PAGATO
+103834,2026-06-01,García 248,Austria,103.30,pagato
+106179,31/05/2026,Müller 185,Francia,"€ 152,35",spedito
+108354,10/04/2026,Ferri 347,Francia,100.53,spedito
+101212,13/03/2026,Weber 274,Germania,"262,01", rimborsato
+104618,2026-04-26,Dubois 79,Germania,98.34,PAGATO
+106214,2026-03-30,García 201,Italia ,"450,29", rimborsato
+101286,2026-03-15,Martin 18,Italia,"€ 71,94",spedito
+106921,2026-06-24,Huber 239,Spagna,"10,93", rimborsato
+101215,22/06/2026,Dubois 136,Germania,147.54, pagato
+105523,2026-05-16T20:11:23,Rossi 380,germania,"90,73",pagato
+105009,2026-02-03,Martin 190,Germania,240.63,pagato
+104406,2026-04-16T19:11:18,Ferri 318,italia,"4.107,93",SPEDITO
+108153,27/01/2026,Müller 362,Germania ,"€ 48,26",PAGATO
+102578,01/02/2026,Dubois 275,Austria,235.48,PAGATO
+106980,2026-06-20,Huber 269,Italia,101.64,annullato
+105829,2026-05-28,López 133,Germania ,238.47,pagato
+105468,2026-01-29,Bauer 67,Germania,"101,58",SPEDITO
+108186,2026-01-10,Moreau 201,germania,"177,70",pagato
+106316,2026-03-16,Bianchi 321,Italia,79.48, pagato
+104829,16/04/2026,Huber 396,Germania,83.96,PAGATO
+104467,2026-03-14,Ruiz 375, ITALIA ,193.50,pagato
+107322,2026-02-09,García 177,Francia,52.23,spedito
+106035,21/06/2026,Schmidt 27,Italia,"630,41",pagato
+100387,18/03/2026,Bianchi 170,Francia,178.48,pagato
+100259,2026-03-01,Huber 190,Francia,535.97,Pagato
+103898,31/03/2026,Bianchi 57,Germania,"130,47", pagato
+100384,2026-04-14,Bauer 275,Italia,"370,88",Spedito
+101793,2026-06-12,Dubois 181,Italia ,4755.48,pagato
+103147,28/04/2026,Gruber 202,Francia,"84,18",SPEDITO
+104863,2026-06-08,Rossi 89,italia,57.90,pagato
+107611,2026-02-20,Ferri 327,francia,"€ 73,41",pagato
+102749,2026-03-07,Ruiz 181,Germania,38.93,RIMBORSATO
+100128,2026-04-10,Dubois 218,Germania ,"143,14",pagato
+108411,2026-04-27,Schmidt 77,Francia,"47,03",rimborsato
+106988,04/06/2026,Weber 48,Italia,"€ 50,28",pagato
+102356,06/02/2026,García 373,Spagna ,97.71,spedito
+101002,2026-03-01,Ruiz 249,Germania,37.37,Annullato
+101638,12/05/2026,Ruiz 330,Italia,68.09,SPEDITO
+104067,2026-02-19,Moreau 175,Italia ,"€ 295,54",spedito
+107208,15/03/2026,Weber 381,Italia,384.88,Pagato
+107506,07/01/2026,Ruiz 225,Germania,"1.836,60",Pagato
+102858,2026-05-20,López 92,Austria,40.28,rimborsato
+106347,2026-05-26,Huber 273,Italia,3903.18, annullato
+103301,2026-01-31,Martin 161,Spagna,"847,26",spedito
+107123,14/06/2026,Bianchi 163,italia,86.89,PAGATO
+107833,05/02/2026,Ruiz 337,Spagna,91.69, pagato
+102318,04/03/2026,Ruiz 332,Italia ,"€ 837,90",pagato
+103093,14/02/2026,Müller 21,francia,761.01,PAGATO
+101661,2026-03-02T11:48:27,Müller 248,francia,175.89,spedito
+100176,2026-02-17,Huber 275,Germania,"97,85",spedito
+100491,2026-05-06T16:10:32,Weber 299,Germania,84.96,annullato
+105860,04/05/2026,Bauer 136,Italia,"68,26", pagato
+106246,2026-04-26,García 337,Germania,283.33,pagato
+104529,2026-02-02,Moreau 306,Italia,"€ 2.883,65",PAGATO
+105727,2026-01-23T15:59:21,Bauer 271,Spagna,"64,48",pagato
+107230,07/02/2026,Rossi 309,Italia,"€ 48,80",pagato
+108401,24/03/2026,Moreau 90,Francia,"22,61",pagato
+105096,16/05/2026,López 264,italia,266.46,annullato
+107901,2026-02-23,Gruber 161,Germania,62.45, annullato
+107022,2026-01-20,Moreau 239,Italia,"€ 60,44",Spedito
+101255,2026-05-11,Rossi 154,Italia,218.36,Spedito
+100965,2026-01-15,Ferri 195,Germania,175.89,Pagato
+101287,2026-04-04,Schmidt 89,Austria,"€ 201,63",spedito
+105662,2026-04-02,Weber 313,Germania ,49.91,spedito
+105793,2026-04-13,Martin 245,Italia ,"43,94",PAGATO
+102773,2026-06-09,Bauer 70,Germania,"249,96",pagato
+107377,2026-03-31,Weber 361,austria,"€ 60,37",Pagato
+105342,2026-06-12,Huber 232,Austria,206.59,pagato
+106519,16/01/2026,Moreau 93,austria,"369,72", spedito
+107191,14/06/2026,Moreau 331, ITALIA ,"100,51",pagato
+100949,14/03/2026,Müller 363,Italia,3258.37,pagato
+104782,10/06/2026,Gruber 360,italia,"282,44",ANNULLATO
+105457,04/02/2026,Bauer 162,Austria,"96,78",pagato
+108105,26/04/2026,Moreau 98,italia,373.85,SPEDITO
+107394,2026-01-15,López 173,Italia,290.26,spedito
+100254,24/04/2026,Bauer 236,Germania,"€ 52,25",pagato
+107723,16/03/2026,Müller 308,Germania,101.50,pagato
+100569,10/01/2026,Rossi 257,Germania,4123.45,pagato
+104830,2026-01-22,Martin 147,Spagna,8.97,Spedito
+102630,2026-01-02,Huber 119,Italia,185.27,spedito
+100884,2026-03-06T18:33:24,Ferri 80,Germania,"124,78",rimborsato
+101958,2026-01-01T22:23:44,Bianchi 366, ITALIA ,80.52,SPEDITO
+102665,2026-05-30T09:26:07,Bauer 102,italia,34.18, spedito
+108349,2026-04-13T02:01:04,Ruiz 99,Italia,37.40, pagato
+100070,28/04/2026,Müller 113, ITALIA ,356.07,rimborsato
+106419,2026-06-10,Ferri 306,italia,"206,66",pagato
+101593,12/04/2026,Bianchi 264,Germania,"142,83", pagato
+101050,2026-01-06,Bianchi 389,Spagna,59.19,PAGATO
+103675,2026-02-21,Ruiz 79,Germania,"€ 85,25",spedito
+104599,2026-03-13T07:07:12,Weber 313,Germania,47.78,Spedito
+103455,2026-02-08,López 100,Francia,167.59,pagato
+101211,2026-04-07,López 22,Italia,"45,96", pagato
+104158,2026-03-19T10:24:56,Schmidt 127,Italia,"302,76",Annullato
+105157,2026-03-16,Schmidt 31,Germania,"79,23",pagato
+106144,2026-01-14,Ferri 283,italia,"39,26",Annullato
+105054,01/03/2026,Müller 172,Austria,"19,35",pagato
+105893,2026-02-20T04:48:07,Gruber 198,Austria,62.79, pagato
+100689,2026-06-13,Bauer 128,italia,"34,08", pagato
+104625,2026-05-30,Gruber 137,Italia,55.33,spedito
+103744,2026-06-08,Dubois 350,Austria,"94,68", spedito
+105207,2026-04-22T13:33:11,Schmidt 153,Germania,114.20,pagato
+102252,03/04/2026,Ruiz 9,Austria,157.09,Pagato
+104573,2026-04-01,Rossi 179,Francia,"45,23",spedito
+107694,2026-02-17T15:00:59,Dubois 260,Austria,"€ 83,92",spedito
+100034,24/05/2026,Schmidt 282,Italia ,"52,47",pagato
+101842,2026-04-10,Schmidt 320,Spagna,42.31,Rimborsato
+103193,2026-01-23T13:28:33,Müller 54,Francia,19.57,pagato
+106471,14/02/2026,Müller 144,Spagna ,61.84,pagato
+103128,07/06/2026,Moreau 342,Germania,"119,78", spedito
+108264,2026-05-20T23:22:34,Rossi 392,Italia,74.41,ANNULLATO
+105533,2026-03-15T06:40:34,García 201,Austria,46.83,PAGATO
+103719,2026-03-11,Rossi 187,germania,"58,00",SPEDITO
+105621,2026-03-17,Rossi 354,germania,209.75, pagato
+104535,08/03/2026,Müller 370,Francia,375.98,Annullato
+108429,2026-03-19,Gruber 324,Italia,"113,96",SPEDITO
+106899,20/03/2026,Rossi 138,Italia,"66,56",Pagato
+107824,05/03/2026,Dubois 41,Germania,40.28,Pagato
+108458,06/03/2026,Schmidt 119,Italia ,"93,74",Pagato
+108139,2026-04-20,García 302,Germania,126.36, spedito
+105400,2026-02-22,Ruiz 358,francia,15.64, pagato
+105149,2026-01-26,Müller 108,Germania,"69,89", pagato
+104595,2026-04-26T18:17:27,Rossi 34,francia,54.67, spedito
+105495,05/06/2026,López 88,Francia,"85,32", rimborsato
+103881,2026-01-22T10:42:20,Schmidt 169,Austria,28.03,SPEDITO
+101353,2026-04-10T10:29:46,Moreau 191,Germania,326.20,ANNULLATO
+100759,29/05/2026,Schmidt 144,Italia,"108,57",RIMBORSATO
+107812,2026-06-27T17:39:34,Weber 35,Francia ,"102,64",PAGATO
+100831,2026-03-29,Ferri 263,italia,"108,83",Pagato
+108361,2026-04-01,Moreau 79,Italia,1071.38,RIMBORSATO
+103062,2026-02-11,Moreau 264,Germania,363.97,pagato
+106409,2026-02-24,Ferri 363, ITALIA ,"31,60", pagato
+100735,2026-06-21,Weber 280,Germania,"58,15",PAGATO
+100226,2026-04-07T12:32:27,Dubois 281,Spagna,114.69, spedito
+103608,24/06/2026,Huber 141, ITALIA ,53.49,Pagato
+103164,21/04/2026,Huber 226,Italia ,"73,86",Pagato
+101711,2026-03-16T10:58:52,Weber 354,italia,"333,14", pagato
+100124,2026-02-22,Schmidt 77,Italia,"€ 66,21",annullato
+104158,2026-03-19T10:24:56,Schmidt 127,Italia,"302,76",Annullato
+105626,2026-03-10,Moreau 350,Germania,64.31,SPEDITO
+106152,16/05/2026,Rossi 304,Italia,"491,12", pagato
+103878,2026-06-20,López 55,italia,"81,19",pagato
+106760,2026-04-15,Weber 102,Germania,24.20,Pagato
+101846,16/03/2026,Bauer 279,Germania,14.73,pagato
+102672,27/01/2026,Moreau 108,italia,192.68,pagato
+103870,18/03/2026,Bauer 119,Germania ,"174,86",PAGATO
+105321,2026-03-26T20:31:24,López 72,Spagna,"293,18",rimborsato
+106363,2026-03-09,Moreau 147, ITALIA ,"24,73",pagato
+107582,14/03/2026,Ruiz 358,Germania ,"128,96",pagato
+101938,11/04/2026,Martin 160,Germania,174.18,PAGATO
+101236,2026-03-12,Moreau 253,italia,"162,00",pagato
+101532,04/02/2026,Ferri 362,Francia,266.75, spedito
+108123,18/02/2026,Rossi 166,Francia,384.34,spedito
+105587,2026-06-11,Bianchi 110,francia,28.25, pagato
+104111,2026-06-07,Moreau 260,Germania,"168,07", pagato
+106331,2026-03-03,Schmidt 318,Italia,35.55,pagato
+103347,2026-06-18,López 77,Italia,59.17,pagato
+103169,20/04/2026,García 3,Spagna,"666,06",annullato
+106193,2026-06-18,Bianchi 321,Italia,94.46, pagato
+104627,2026-02-16,López 97,Austria,"€ 3.190,29",spedito
+100112,2026-05-20,García 383,Italia,141.10,pagato
+106022,27/01/2026,Ferri 152,Italia ,"561,03",spedito
+105839,2026-01-14,Gruber 111,Germania,197.10, spedito
+107009,04/01/2026,Huber 76,spagna,297.29,PAGATO
+107227,2026-05-12T08:25:29,Martin 59,Austria,18.54,rimborsato
+105640,2026-05-06T21:48:41,Gruber 75,Francia ,"€ 205,45",Pagato
+100702,2026-02-20,Weber 92,Francia,127.42,Pagato
+105041,2026-03-28T22:35:26,Bauer 92,Germania,2445.48,Spedito
+108073,2026-03-14T01:39:47,Martin 306,Italia,367.69,pagato
+106615,15/05/2026,Moreau 350,Francia,179.93,ANNULLATO
+104080,2026-01-27,Weber 89,Italia,55.78,Spedito
+101707,23/02/2026,García 38,Germania,94.16,pagato
+105375,2026-04-21T10:21:52,Martin 288,Francia,"98,21",spedito
+104281,08/04/2026,Müller 68,Italia,507.25, pagato
+107915,2026-02-11,Ferri 153,Francia,134.83,pagato
+105743,2026-05-10,Martin 27,Italia,51.75,SPEDITO
+104272,2026-05-28,López 101,Germania,"73,58",Annullato
+104361,2026-03-10,Martin 310,Austria,"131,29",Spedito
+104294,2026-04-06,Bauer 234,germania,3193.49,Rimborsato
+101501,10/05/2026,Weber 22,Francia,"€ 158,28", spedito
+101600,03/04/2026,Schmidt 248,Francia,121.65,pagato
+101840,2026-03-16T14:16:53,Müller 383,Francia,"61,29", spedito
+101276,10/04/2026,Müller 264,Spagna,133.82,PAGATO
+103665,04/03/2026,García 72, ITALIA ,74.26,PAGATO
+100953,2026-06-26T10:04:49,Ruiz 182,Italia,"484,88",spedito
+106114,2026-04-11T07:53:39,Weber 245,italia,"138,72",SPEDITO
+107769,2026-05-23,Ruiz 363,Germania,"€ 80,90",spedito
+106889,2026-06-02,Schmidt 178,Spagna,325.36,Pagato
+101623,2026-02-09T04:45:48,Ruiz 263,Germania,150.67,Rimborsato
+100996,2026-03-28,Bauer 369,germania,"€ 49,16",spedito
+105824,2026-04-02,Bauer 54,Italia ,87.53,PAGATO
+107040,2026-01-28,Dubois 190,Francia,"32,78",pagato
+105124,2026-03-20,Rossi 104,Austria,"124,37",Spedito
+105351,22/05/2026,Weber 380,Germania,"232,89",ANNULLATO
+108171,2026-01-06,Schmidt 244,Italia,"18,25",pagato
+101665,2026-01-25T05:52:41,Weber 68,francia,173.07,spedito
+105143,17/06/2026,López 278,Francia,3947.31,pagato
+106500,2026-03-25,Gruber 116,Austria,"48,76",SPEDITO
+105647,29/06/2026,Rossi 250,Francia,269.62,spedito
+104276,2026-06-13T15:20:02,García 104,Italia,39.46,Pagato
+107383,2026-03-05,Ruiz 302,Italia,89.65,Spedito
+103286,2026-05-17T03:00:17,Bianchi 114,Francia,133.43,Spedito
+102593,2026-05-07,Müller 37,Germania,"167,15",Spedito
+101045,2026-03-27,Martin 109,Francia,439.77, pagato
+102703,2026-04-22,Bianchi 354,Germania,"102,63", spedito
+107279,2026-02-10,García 55,Italia,82.26,pagato
+106689,2026-01-04,Rossi 141,Germania,"73,37",PAGATO
+107387,2026-04-16T10:18:57,García 247,Italia,"187,84",pagato
+100430,20/02/2026,Bianchi 308,Italia,57.64,Pagato
+108206,2026-06-23,Martin 124,italia,656.95, spedito
+102930,2026-04-24,Martin 317,Spagna,116.74,PAGATO
+105384,2026-01-09T20:55:56,Ferri 286,Germania,"280,35",pagato
+105038,2026-02-27,Müller 103,Germania ,61.56,PAGATO
+106822,2026-06-24,Müller 245, ITALIA ,"84,78",pagato
+102079,2026-03-15,Ferri 230,Francia,50.70, pagato
+106637,2026-04-29,Ferri 152,Germania,109.47,pagato
+100076,05/05/2026,Müller 370,Italia,"208,49", spedito
+105385,19/02/2026,Ferri 82,germania,103.56,pagato
+104176,17/01/2026,Huber 279,Francia,32.47,pagato
+107619,2026-06-28,Gruber 91,Germania,154.90,Pagato
+107144,03/05/2026,Bauer 181,Francia,"€ 241,16",pagato
+106569,2026-04-13,Bianchi 7,Spagna,88.27, spedito
+106057,2026-01-03,Martin 256,Spagna,866.54,pagato
+107921,2026-03-15,Müller 93,Francia,"125,12",PAGATO
+103587,2026-05-03T10:51:10,García 210,italia,"17,44",spedito
+102663,27/04/2026,Ruiz 153,italia,134.09,PAGATO
+101586,30/03/2026,Rossi 16,Spagna,58.00,pagato
+108567,2026-03-26,Schmidt 344,Italia,265.69,pagato
+107549,2026-05-25,Ruiz 218,Italia,44.92,pagato
+104029,2026-03-22T15:50:41,Schmidt 231,italia,82.98,SPEDITO
+101458,2026-06-20,Moreau 180,Austria,"4.149,30",Pagato
+104722,2026-02-06T22:21:02,Martin 69,Germania,95.06,pagato
+102580,02/05/2026,Ferri 190,Italia ,24.08,PAGATO
+106184,2026-06-06T19:00:23,Ruiz 123,Francia,372.58,spedito
+105822,2026-05-17,Huber 374,Italia,169.52,spedito
+101881,2026-04-25,Ferri 352,Italia,"€ 250,23",pagato
+102173,08/01/2026,Ruiz 251,italia,1356.34,pagato
+107592,2026-06-02T17:48:19,Müller 22,Spagna,54.62,pagato
+103335,24/02/2026,Bianchi 381,Francia,"34,38",pagato
+104481,2026-01-03T21:34:33,Müller 124,Austria,"92,54",pagato
+104694,27/04/2026,Moreau 5,Germania,"€ 222,64",SPEDITO
+107365,2026-03-06,Martin 286,Francia,"€ 269,81",Spedito
+100221,2026-04-02T16:32:14,Bauer 208,italia,"82,85",spedito
+101657,2026-04-03,Bianchi 177,Italia ,274.75,annullato
+101482,2026-06-29,Bauer 185,Germania,"€ 51,69",pagato
+105811,10/05/2026,Huber 89,Germania,95.90,pagato
+106436,2026-04-06,Martin 83,Italia,"€ 87,62",spedito
+100312,2026-02-27T01:46:56,Martin 127,Francia,"47,70", spedito
+107804,29/05/2026,Moreau 328,Germania,240.82,pagato
+102288,2026-04-14,Ruiz 164,Francia,"11,78",Pagato
+101021,2026-01-17,Martin 7,Spagna,"133,36", spedito
+103023,18/06/2026,López 178,Spagna,30.39,pagato
+101985,2026-02-28T10:49:05,Ruiz 114,italia,"€ 182,68",spedito
+105262,2026-03-13,Weber 141,Italia,29.36,SPEDITO
+106850,25/04/2026,Müller 222,Germania,"€ 132,12",annullato
+108576,2026-03-04,Ferri 322,italia,52.56, spedito
+106986,2026-04-28,Rossi 287,Spagna,44.23,pagato
+102137,2026-06-14,García 195,Italia,69.71, annullato
+100860,2026-01-01T04:31:43,Rossi 126,Germania,1125.08,Spedito
+102163,2026-03-06,Martin 39,Italia ,"339,96",RIMBORSATO
+107898,14/02/2026,Rossi 324,Germania,105.96,pagato
+106133,2026-03-20,Schmidt 102,Germania,"€ 214,38", pagato
+102571,12/01/2026,Huber 39,Italia ,86.60,rimborsato
+106502,18/06/2026,Ruiz 150,Francia,76.14,Pagato
+108045,2026-06-09,Ruiz 358,Francia,"€ 19,40", spedito
+108328,01/05/2026,Ruiz 193,Italia,"€ 122,03",pagato
+100426,2026-06-28,Müller 260,Francia,104.46,rimborsato
+104931,2026-05-16,Weber 44,Italia,"€ 68,15",pagato
+105652,25/04/2026,Gruber 248,Italia,"178,25",PAGATO
+104019,2026-05-31,Dubois 317,spagna,"112,78",spedito
+105166,2026-06-24,Bianchi 294,Italia,422.42,spedito
+104396,15/01/2026,Ferri 12, ITALIA ,"€ 49,66", spedito
+100559,2026-02-18,Bianchi 258, ITALIA ,161.00,spedito
+100511,2026-01-11,Ferri 358,italia,53.61,Pagato
+100328,2026-01-08,Schmidt 348,Austria,"154,57",PAGATO
+107469,2026-06-29,Moreau 18,Germania ,"126,73",pagato
+105160,11/05/2026,Huber 64,Austria,"€ 31,68", spedito
+100976,2026-02-12T00:05:52,Weber 240,Italia,"71,14",PAGATO
+104336,06/06/2026,Schmidt 236,Francia,"69,32",Pagato
+102000,2026-05-20,Huber 45,Italia,49.57,pagato
+103308,15/03/2026,Gruber 18,Francia,"151,64",Annullato
+104351,2026-04-10T15:03:54,Müller 230,Italia ,119.45,pagato
+103201,2026-05-12,Moreau 248, ITALIA ,1065.22,SPEDITO
+105226,2026-05-01T22:31:11,Müller 304,Germania,83.65,pagato
+105395,2026-03-13,Bauer 397,Italia,"€ 45,34", pagato
+103527,19/06/2026,Martin 149, ITALIA ,"54,75",Pagato
+103815,2026-05-10,García 182,Spagna ,135.55,SPEDITO
+103026,2026-01-22,Ferri 99,Francia,86.05,spedito
+101982,2026-06-18T20:53:25,Müller 69,Francia,52.50, pagato
+102898,2026-06-21T14:53:25,Ruiz 222,italia,138.36,Annullato
+104917,2026-05-21,Moreau 263,Austria,"72,66",spedito
+102233,2026-03-19,López 186,Italia,"€ 71,91", spedito
+101246,14/04/2026,Moreau 119,Austria,190.96,spedito
+101372,2026-02-04,Müller 79,Italia ,"3.710,07",Spedito
+103115,2026-03-30,Moreau 202,Francia,"3.079,72",PAGATO
+100540,2026-03-27,Martin 253,Francia,134.21, pagato
+102439,2026-01-27,Ferri 364,germania,46.94,pagato
+108230,14/06/2026,García 326,Austria,"€ 55,26",PAGATO
+102753,2026-06-03,Dubois 3,Italia,"€ 252,47",pagato
+107811,2026-05-29,Moreau 382,Italia,"179,65",pagato
+107353,2026-05-02,Martin 23,Francia,574.50,pagato
+106931,2026-06-17,Martin 47,Germania,"189,38",pagato
+102325,21/05/2026,Martin 256,Francia,"29,39",Pagato
+106541,2026-05-30,Moreau 217,Francia,"51,09",spedito
+103851,07/06/2026,López 238,Germania ,"€ 198,12",rimborsato
+107358,2026-03-20,Schmidt 146,Germania,"261,86", pagato
+101085,15/04/2026,Rossi 123,Germania,"€ 74,91",pagato
+108548,2026-01-17,Ferri 170,Francia,100.31,RIMBORSATO
+108163,2026-01-10T11:46:11,Schmidt 87,italia,"1.089,03",Spedito
+100017,2026-03-12,Bauer 269,Austria ,22.12, pagato
+102502,2026-01-03,Dubois 271, ITALIA ,404.22,Pagato
+105972,2026-03-06,Martin 44,spagna,263.37,Spedito
+108208,2026-06-30T13:51:49,Müller 197,Germania,506.39,spedito
+105010,2026-02-11,García 212, ITALIA ,94.90, pagato
+101405,2026-01-28,Huber 2,italia,175.27,pagato
+102575,2026-02-14,Schmidt 162,Francia,"45,62",Rimborsato
+101066,05/05/2026,Weber 54,Germania,"2.918,17",pagato
+107141,09/04/2026,Dubois 58,Spagna,107.35, rimborsato
+101318,28/04/2026,Dubois 331,italia,"€ 158,88",pagato
+105372,2026-03-22,García 360,Austria,120.45,annullato
+101178,02/03/2026,García 201,francia,255.02,PAGATO
+104885,2026-02-20T19:20:44,Bianchi 284,Francia,87.40,pagato
+101515,2026-03-30T15:48:34,García 1,Austria,42.59,spedito
+102349,2026-06-02T03:39:18,Moreau 277,Italia,128.18,pagato
+102102,2026-01-13T10:18:33,Martin 149,Italia,"€ 114,65", annullato
+108226,2026-02-07T10:09:12,Gruber 158,Italia,240.66,ANNULLATO
+104972,2026-05-05,Martin 6,Spagna,"€ 34,25",RIMBORSATO
+102695,2026-03-27,Gruber 69,spagna,87.12,pagato
+106597,08/03/2026,Schmidt 138,Germania,"24,12", pagato
+104766,2026-02-05,Müller 332,Germania,"€ 202,59",Spedito
+105283,20/04/2026,García 217,Spagna,4082.86,Annullato
+102339,2026-03-09T19:42:41,Müller 265, ITALIA ,"49,73",PAGATO
+105355,2026-02-05,Huber 77,francia,347.50,pagato
+108587,25/02/2026,Weber 100,Germania,"€ 327,82",spedito
+100483,2026-02-08,López 324,Germania,94.03, pagato
+100888,2026-01-12,Dubois 167,italia,"239,35",PAGATO
+100630,2026-04-11T10:24:27,Bianchi 324,Germania,206.69,pagato
+103516,2026-05-19,Bauer 344,Francia,94.19,pagato
+107980,2026-06-02,Huber 298,Spagna ,"25,66",spedito
+105737,2026-01-03,Moreau 214,Germania,257.74,annullato
+105325,2026-03-15,Huber 105,Spagna,4147.80, spedito
+100190,01/04/2026,Müller 243,Germania,"€ 79,35",Pagato
+102112,2026-06-08T03:03:26,Müller 132,italia,"28,62",spedito
+101979,2026-02-03,Moreau 88,italia,148.97,Pagato
+104330,2026-06-18,Bianchi 18,Italia,"134,15",pagato
+104387,2026-01-24,Bauer 16,italia,"160,87",spedito
+105481,2026-03-30T10:54:48,Müller 14,italia,27.20,Pagato
+105062,28/03/2026,Rossi 154,Italia,"108,92", pagato
+100664,28/01/2026,Ruiz 120,Spagna ,"€ 1.285,59", rimborsato
+105391,2026-04-29,Schmidt 348,francia,"€ 56,22", pagato
+100108,2026-03-03T08:34:21,Huber 398,Germania,41.72, spedito
+106219,2026-06-02,Schmidt 208,italia,222.88,pagato
+104345,05/02/2026,Moreau 380,austria,239.95,Pagato
+107569,2026-06-22,Martin 140,Italia ,"370,00",spedito
+105199,17/02/2026,Huber 152,Austria,215.98,PAGATO
+105875,2026-02-11,Dubois 339,italia,"€ 271,50",spedito
+106639,2026-03-09,Dubois 236,italia,"€ 41,02",pagato
+103237,2026-06-22T03:35:47,Martin 19,italia,118.67, pagato
+106936,2026-01-30,Dubois 314,francia,"3.122,22",pagato
+102150,2026-03-09T03:10:35,Ferri 172,Germania,82.06, spedito
+107676,2026-04-27T06:05:13,Schmidt 376,Francia,"119,19",Pagato
+100022,2026-04-05T22:43:59,Bianchi 356,Italia,4.12,spedito
+107873,09/02/2026,Martin 118,Austria,"21,71",spedito
+102128,2026-04-01T09:46:05,Huber 138,Austria,135.08,pagato
+103384,01/02/2026,López 162,Italia ,"158,52",pagato
+101492,2026-02-21,Ferri 163,Italia,"40,27", pagato
+106958,2026-01-20,Bianchi 74, ITALIA ,"34,21",PAGATO
+104048,2026-05-19,Moreau 173,Italia,"189,76",pagato
+104240,15/03/2026,Müller 390,Italia,567.33,pagato
+104977,2026-06-14,Ruiz 156,Germania,"70,85", spedito
+105683,12/03/2026,Müller 326,Francia,55.58, pagato
+108096,2026-02-24T19:09:26,Moreau 295,Germania,"556,86",SPEDITO
+100105,30/06/2026,Schmidt 63,Spagna,42.83,Spedito
+106666,04/01/2026,Bauer 98,italia,"57,18",SPEDITO
+102727,24/04/2026,Huber 163,Germania,195.66, annullato
+105129,2026-05-27,García 47,Germania,"3.233,35",PAGATO
+106991,2026-05-01,Müller 313,Spagna,"68,74",ANNULLATO
+101322,21/05/2026,Ruiz 175,italia,"194,67", pagato
+102707,2026-01-28,Schmidt 330,Italia,112.95, spedito
+108414,2026-01-11,López 194,Germania,21.16,PAGATO
+107048,2026-03-14T08:57:08,López 279,Germania,83.68,pagato
+106646,2026-02-15,Müller 338,Francia,"280,32",SPEDITO
+106691,2026-03-08T15:26:29,Gruber 399,Germania,33.84,PAGATO
+105499,08/02/2026,Huber 246,Germania,110.14, spedito
+102126,2026-04-21T14:13:21,Moreau 173,Germania ,77.02,Pagato
+107053,20/01/2026,Ruiz 270,italia,2426.84, spedito
+105101,2026-06-09,Huber 241,Francia,"€ 283,14",spedito
+100102,2026-02-08T17:17:10,Weber 268,Germania ,171.29,pagato
+108509,2026-02-15,Müller 300,Germania ,342.98,PAGATO
+106903,2026-06-21,López 260,italia,103.69,spedito
+107391,2026-01-23,Huber 230,Germania ,"34,01", pagato
+103863,2026-06-18,López 400,Italia,"183,51",SPEDITO
+106719,2026-03-17T23:30:02,Ruiz 37,spagna,68.08,pagato
+108492,27/06/2026,López 207,Italia ,"€ 207,53",spedito
+107857,2026-03-15T12:15:15,Martin 231,Spagna,"26,23",pagato
+102914,2026-05-04,Müller 264,Italia,"€ 31,76",PAGATO
+105713,2026-06-07,Ruiz 307,Germania,165.55,annullato
+107396,01/06/2026,Ruiz 239,Francia,2374.54, spedito
+101252,2026-05-09T20:39:43,Schmidt 45,italia,831.94,RIMBORSATO
+102638,2026-05-21,Dubois 329,italia,"112,07",pagato
+100629,06/02/2026,Gruber 184,Germania,"61,03", pagato
+105574,2026-01-22,García 72, ITALIA ,99.49, pagato
+105410,2026-02-11,García 233,Francia,87.82,pagato
+102005,2026-06-17,Ruiz 101,Francia ,259.20,pagato
+101171,2026-01-18,Ferri 218,Italia,"326,80",PAGATO
+103668,2026-06-05,Rossi 113,Italia,19.41,Pagato
+101092,2026-05-06T16:46:03,Ruiz 323,Germania,303.10,RIMBORSATO
+100856,04/02/2026,Ferri 351,Francia ,113.19,Pagato
+101689,2026-01-02,Huber 104,Italia,"107,51",pagato
+101166,2026-04-07,Weber 151,Spagna,159.66,spedito
+106726,25/03/2026,Ferri 350,Spagna,"€ 4.760,96",PAGATO
+106088,2026-05-16,Gruber 220,Germania,122.92,SPEDITO
+104695,2026-05-06T06:39:11,Ferri 75,Spagna,"28,16",spedito
+100609,2026-06-22,Moreau 232,Germania,"52,47",spedito
+100368,14/01/2026,Ferri 21,Germania,"€ 36,33",Pagato
+100683,2026-01-16T09:24:34,Weber 322,Italia,"442,78", pagato
+100922,2026-05-12,Schmidt 274,Spagna,"74,33",pagato
+101023,2026-03-03,López 393, ITALIA ,166.64,PAGATO
+101487,2026-02-16,García 289,Germania,"452,17", pagato
+105803,17/05/2026,Bianchi 11,Francia,43.45, rimborsato
+105723,09/02/2026,Ferri 163,Austria,39.95,SPEDITO
+104519,2026-01-13T13:59:52,Dubois 367,Spagna,"€ 221,82",pagato
+103825,2026-06-30,Ferri 151,Germania,141.44, pagato
+105938,2026-06-28T12:34:18,Schmidt 228,Germania,"66,64",spedito
+103865,10/03/2026,Dubois 53,germania,59.79,pagato
+100277,2026-03-15,Huber 64,Francia,90.04,pagato
+101130,2026-03-10T10:04:54,Bianchi 33,spagna,22.20, annullato
+100752,2026-01-13T01:01:10,García 347,Germania,116.56,spedito
+101426,2026-02-10T22:31:07,Moreau 29,Germania,3587.28,Spedito
+101423,16/01/2026,Huber 313,Italia,208.64,PAGATO
+100100,21/01/2026,Gruber 259,Spagna,4397.25,Pagato
+107350,01/03/2026,Moreau 101, ITALIA ,56.84,pagato
+105180,2026-01-14,Rossi 303, ITALIA ,108.58,SPEDITO
+102681,2026-04-25,Dubois 395,Italia,"48,39",SPEDITO
+104905,2026-04-13T09:31:41,Rossi 237,Germania,"398,92",pagato
+100360,2026-02-18T09:37:49,Rossi 317, ITALIA ,71.09,pagato
+106318,17/06/2026,Ferri 357,Spagna,"€ 110,36",pagato
+102032,21/05/2026,Ferri 258,Italia,"€ 115,32",PAGATO
+107884,2026-04-07T20:42:50,Bianchi 10,Francia,76.98,pagato
+101556,11/03/2026,Rossi 347,Germania,36.97,SPEDITO
+102789,2026-01-11,Rossi 261,italia,"€ 2.343,99",pagato
+102632,2026-06-14T17:09:11,Müller 47,italia,"66,25",annullato
+108048,20/01/2026,Schmidt 212,italia,272.55, rimborsato
+107936,2026-03-17,Rossi 262,Germania,"44,20",ANNULLATO
+107798,2026-02-21,Huber 85,Francia,217.99, spedito
+108504,2026-03-24T05:20:58,Rossi 230,Germania,72.70,spedito
+107705,2026-06-22,Ruiz 5,Italia,"97,17",PAGATO
+106278,2026-06-05T05:52:03,Bauer 84,Italia,18.75,annullato
+106532,2026-04-07T23:43:03,Müller 206,Italia,"61,32",pagato
+104227,2026-05-30,Schmidt 300,italia,"25,70",pagato
+101741,2026-01-18T09:31:41,Ruiz 374,Germania,163.18,Pagato
+102964,04/03/2026,Ruiz 306,Austria,"€ 48,19",Pagato
+101772,23/04/2026,Bianchi 82,Spagna,152.29, pagato
+107865,2026-02-26,Huber 276,Italia,29.41,SPEDITO
+101648,2026-06-20,Bianchi 241,spagna,"208,44",Spedito
+106261,2026-04-06,López 219,Spagna ,"425,51",PAGATO
+106037,2026-03-20,Bauer 64,italia,"112,05", pagato
+104116,08/04/2026,Weber 201,Italia ,76.64,pagato
+107808,01/05/2026,Huber 315,austria,109.15,spedito
+101604,06/06/2026,Schmidt 395,Italia,138.99,pagato
+105914,2026-04-16,Huber 208,Italia,20.74,spedito
+106284,16/05/2026,Huber 61,Spagna ,"€ 105,47",spedito
+101451,2026-05-05T11:55:01,Schmidt 156,spagna,170.90,Spedito
+101701,18/06/2026,Martin 44, ITALIA ,69.17, pagato
+102479,28/04/2026,Gruber 50,Germania ,"129,00",Pagato
+100072,2026-04-02T06:43:53,Martin 335, ITALIA ,"55,23",annullato
+101296,2026-01-28,Gruber 153,Italia,37.41, spedito
+100067,2026-02-14,Martin 133,Francia,39.91, rimborsato
+103218,13/01/2026,Gruber 122,Austria,"121,34",spedito
+100245,29/03/2026,Müller 370,Spagna,64.34,pagato
+102872,27/01/2026,López 216,Austria,"643,19",Pagato
+103689,2026-04-11T00:05:12,Bauer 89,Germania,"€ 111,58",pagato
+104310,2026-04-16,Rossi 47, ITALIA ,360.89,pagato
+103560,2026-01-03,Ferri 239,Italia ,4378.58,Spedito
+105106,2026-01-24,Weber 262,Italia ,"49,96",SPEDITO
+101605,14/04/2026,Moreau 234,Francia,32.04,Spedito
+101362,2026-06-24,Moreau 136,Italia,104.02,SPEDITO
+101468,24/04/2026,Bianchi 278,Italia ,4239.69,PAGATO
+106539,2026-03-31,Rossi 251,Spagna,117.43,spedito
+105238,19/02/2026,Müller 349,Austria,121.17, spedito
+106251,2026-03-29T13:54:23,Weber 136,Germania,"€ 32,75",Pagato
+107892,2026-02-11,Ruiz 318, ITALIA ,"123,32",annullato
+104844,2026-06-20,Ferri 180,Spagna,138.65,Annullato
+102895,2026-03-19,Ruiz 66,Italia,"72,82", pagato
+102431,2026-02-03,Dubois 397,Francia,50.71,PAGATO
+101812,2026-06-29,Huber 71,Austria,45.75,Pagato
+106518,2026-05-26,Schmidt 110,Italia,"€ 21,52",RIMBORSATO
+100651,10/04/2026,Bianchi 387,Italia,248.63,Pagato
+100324,10/05/2026,Rossi 105,Francia,"147,02", pagato
+100705,24/01/2026,Schmidt 71,italia,87.26,Pagato
+100211,11/01/2026,Schmidt 262,Italia,"205,07",pagato
+101507,2026-02-12,Weber 161,italia,211.91,SPEDITO
+101987,25/05/2026,López 85,Francia,322.59,Pagato
+102977,2026-03-14,Ruiz 83,Francia,"67,08",Pagato
+104147,2026-04-20,Schmidt 134,Francia,"102,06",pagato
+106609,18/04/2026,Schmidt 190,italia,"228,24", spedito
+101806,2026-05-30,Müller 214,Italia,33.33,Rimborsato
+106027,17/01/2026,Ferri 154,italia,"85,76",PAGATO
+107473,2026-02-09T05:10:47,Bianchi 212,Spagna ,170.73,spedito
+101528,2026-02-22,Müller 148,Austria,"€ 32,84",rimborsato
+102736,2026-02-24T06:28:31,Moreau 43,Italia,322.30, pagato
+103541,2026-06-16T05:05:20,Schmidt 189,Germania,"75,12",Spedito
+100496,2026-03-19,Rossi 319,Italia,241.90, pagato
+101360,30/04/2026,Moreau 100,Spagna,89.45,Pagato
+100311,31/03/2026,Moreau 63,Italia,175.91, spedito
+108437,2026-04-17,Bauer 114,Italia ,413.50, pagato
+101260,2026-06-13,Weber 227,Italia,94.22, rimborsato
+104255,2026-03-01,Huber 299,Germania,36.10,Annullato
+104428,2026-03-24T18:45:22,Gruber 267,Spagna,123.01,annullato
+100699,2026-02-05,Müller 358,Italia,"€ 47,22",Rimborsato
+107585,2026-01-13,Rossi 20,Francia ,83.78, pagato
+100936,2026-01-22,López 235,Germania,132.22,Spedito
+102376,04/01/2026,Rossi 48,Italia,43.86,pagato
+102494,2026-04-18,Ferri 44,Francia,128.31,pagato
+104822,2026-01-07,Weber 386,Germania,3895.70,pagato
+105090,2026-02-24,Schmidt 392,germania,"106,67",pagato
+101395,2026-02-16,Müller 103,Italia ,"162,07",spedito
+103625,2026-05-20T21:36:45,García 76,Italia,137.08,SPEDITO
+107198,2026-06-16,García 300,Germania,"371,55", spedito
+102530,2026-05-22,Martin 238,Germania,31.02,Spedito
+106210,02/06/2026,Weber 358,Italia,107.85,Annullato
+103355,07/01/2026,Schmidt 155,Spagna,165.73,Spedito
+108342,30/04/2026,Moreau 58,Italia,"17,06",pagato
+103999,2026-06-13T05:42:08,Dubois 5,Germania,54.41,PAGATO
+108189,2026-01-17T09:46:50,Rossi 58,Italia ,"41,62", spedito
+105979,2026-01-06,Huber 281,Italia ,"20,60", pagato
+105867,2026-06-10,López 285,Italia,"58,53",pagato
+101945,2026-04-25,Bauer 241,Italia ,"33,33",spedito
+101747,2026-01-25T02:57:22,Dubois 55,italia,34.51, pagato
+108191,2026-01-17,Weber 356,Germania,"€ 88,81",PAGATO
+107998,12/03/2026,Müller 102,Spagna,"69,75",Pagato
+104621,13/05/2026,Müller 345,Francia,588.14,SPEDITO
+103269,2026-05-07,Martin 191, ITALIA ,"141,02",Spedito
+105510,2026-04-14T08:40:29,Weber 274,Germania,114.01,pagato
+104566,2026-04-14,López 299,germania,"57,88",Pagato
+103035,2026-01-23,Weber 162,Germania,"90,97",PAGATO
+100358,11/05/2026,Ferri 216,Spagna,"22,79", spedito
+103271,31/03/2026,Martin 151, ITALIA ,"€ 2.027,80",Annullato
+104442,09/05/2026,García 335,Francia,"64,03",annullato
+100507,2026-03-30,Weber 315,Francia,24.09, spedito
+107349,2026-02-19,Dubois 248,Francia ,471.61,pagato
+100678,21/03/2026,Weber 90,italia,36.06,Pagato
+104709,2026-05-09T07:39:45,Martin 25,Germania,82.91,pagato
+108524,2026-06-08,Huber 192,Italia ,"€ 93,86",SPEDITO
+103079,2026-01-22,Martin 180,Germania,198.26,spedito
+108357,2026-04-18,López 196,Italia,68.78,pagato
+108020,2026-04-10,Dubois 238, ITALIA ,11.34,SPEDITO
+106110,2026-04-12,García 48,Italia,"25,88",Annullato
+101849,2026-01-31,López 291,italia,54.35,Pagato
+105770,01/06/2026,Dubois 20,Italia ,80.92,PAGATO
+106129,2026-02-17,Bauer 243,Spagna,"18,58",pagato
+104115,28/02/2026,López 264,Austria,358.53,pagato
+105233,04/06/2026,Ferri 39,italia,32.05,Spedito
+107504,2026-05-04,Weber 205,Italia,"231,86",PAGATO
+104055,2026-05-31,Martin 195,Germania,"1.102,52",Pagato
+100803,2026-04-11,Martin 240,Italia,"155,79",PAGATO
+104022,2026-05-01,Moreau 325,Italia,"503,75",annullato
+105114,2026-01-18,Weber 49,Francia,"66,25",rimborsato
+102930,24/04/2026,Martin 317,Spagna,116.74,Pagato
+108385,2026-06-26,García 17,Francia,"76,70",Pagato
+103463,13/03/2026,Moreau 132,Italia,82.11, pagato
+101617,2026-02-03,Martin 283,Italia,40.26,PAGATO
+107263,2026-02-10,Rossi 95,spagna,"99,83",pagato
+104543,31/05/2026,Weber 298,italia,"€ 24,54",SPEDITO
+106338,2026-03-07,Weber 129,Francia,"158,91", pagato
+103562,26/01/2026,Bauer 311,Germania,"€ 29,01", spedito
+107907,2026-06-22T06:05:22,Dubois 345,Germania,"184,54",pagato
+106225,2026-03-11T20:16:11,Schmidt 362,Germania,"€ 438,99",PAGATO
+106924,2026-03-25,Gruber 222,Austria,"€ 233,48",pagato
+106018,11/01/2026,Schmidt 236,italia,"115,68",SPEDITO
+105604,2026-04-27,Müller 21,italia,57.83,Pagato
+104339,2026-03-08,Huber 398,italia,"143,10",spedito
+103705,2026-03-09,López 13,germania,"€ 81,34",pagato
+107120,2026-03-04T04:13:25,Ferri 41,Francia,286.27,pagato
+106708,2026-04-19,Ruiz 175,Germania,145.74,pagato
+100648,2026-06-14,Ruiz 25,Italia ,"38,20",annullato
+100881,2026-05-15,Dubois 301,italia,"€ 26,50",PAGATO
+102868,2026-01-28,Rossi 209,Germania,"37,88",Pagato
+103383,2026-01-31,Rossi 39,Germania,118.74, spedito
+101879,2026-01-12,Gruber 230,Italia,100.18,spedito
+106415,2026-03-13,Bauer 264, ITALIA ,70.43,ANNULLATO
+104747,2026-04-17,Martin 350,Germania,"1.446,93",SPEDITO
+101672,2026-01-12,García 168,Germania,"€ 380,71",Spedito
+100851,2026-02-18T05:43:32,Rossi 208,Francia,"63,97",pagato
+105930,2026-04-05,Rossi 270,italia,169.61,pagato
+105446,2026-05-02,Ferri 303,Francia,"€ 100,58",PAGATO
+106819,2026-03-22,Moreau 304,Francia,106.58,PAGATO
+107222,05/04/2026,López 110,Germania,37.26,spedito
+102238,2026-05-04,Martin 33,Spagna,191.54,Pagato
+101835,2026-02-24,López 93,Italia ,2579.82, annullato
+105762,2026-05-20,Bauer 396,italia,198.48,spedito
+100599,03/01/2026,Dubois 250,francia,"211,62",pagato
+107176,11/01/2026,Müller 349,Germania,"€ 257,45",RIMBORSATO
+106965,2026-05-29,Ruiz 214,Italia,75.66,SPEDITO
+101126,2026-01-09,Ferri 312,Germania,3861.76,rimborsato
+105118,2026-01-28,Ruiz 103,Germania,483.11,pagato
+100393,2026-06-18T23:52:33,García 77,francia,147.56,pagato
+106182,2026-05-14,Moreau 265,italia,51.64,Spedito
+101797,2026-06-23,Weber 149,Spagna,211.59,Annullato
+103387,01/04/2026,Rossi 78,Germania,"106,67",Pagato
+108066,15/01/2026,Martin 157,Italia,123.00,RIMBORSATO
+106799,2026-01-20T07:46:03,Bianchi 356,italia,147.29,rimborsato
+100720,2026-01-22,García 72,Italia,"104,70",PAGATO
+103900,2026-01-17,López 45,Italia,"€ 14,38",spedito
+107660,2026-01-09T05:41:30,Moreau 25,Italia ,31.47,Spedito
+104109,2026-01-23T07:27:24,Müller 356,italia,2239.08,pagato
+100673,2026-01-22,Moreau 104,Italia ,138.29,pagato
+103996,2026-03-09,Müller 2,Germania,92.07, spedito
+104548,18/03/2026,Bianchi 243,Spagna ,344.31, pagato
+102364,2026-02-17,Schmidt 215,Spagna,"183,14",PAGATO
+102563,2026-01-05,Dubois 210,Italia,4032.39,spedito
+108257,2026-01-27,Ferri 25,Germania,"€ 89,31",Spedito
+103894,2026-03-12T01:25:49,Bauer 205,Germania,78.49,spedito
+105354,2026-06-09,Huber 47,Francia,112.13,Pagato
+103565,2026-03-20,Bauer 16,Francia ,4174.47,pagato
+105810,2026-04-03,García 65,Germania,137.36,rimborsato
+108466,2026-02-17,Ferri 215,Francia,68.54,pagato
+100129,2026-02-22,Martin 6,Spagna,165.38,Pagato
+102133,2026-02-03T01:39:19,Weber 283,francia,"108,75",PAGATO
+101188,24/02/2026,Martin 139,Italia,"402,31",pagato
+101750,29/04/2026,Bauer 229,Italia,58.54,pagato
+106323,2026-04-18,Bianchi 223,Italia,402.37,Pagato
+104377,26/06/2026,Gruber 334,germania,288.99,rimborsato
+107166,2026-03-03T19:21:05,García 41,italia,"47,24",SPEDITO
+105623,25/05/2026,Ferri 265,italia,"€ 241,74", annullato
+105348,2026-03-27T21:11:53,Huber 119,Germania,"309,46",Spedito
+106344,2026-04-27,García 225,italia,422.95,ANNULLATO
+103178,2026-03-22,Ferri 32,Francia,185.95,Pagato
+103884,2026-01-16,Schmidt 226,Germania,"33,42",Spedito
+102471,2026-03-03,Ferri 81,italia,"18,64",Rimborsato
+102421,2026-04-08,Ruiz 157,Italia,"77,36",spedito
+107399,2026-05-27T09:20:12,Martin 201,Germania,"44,21",pagato
+100865,26/05/2026,Martin 175,Francia,125.03,pagato
+106091,2026-04-17,Martin 252,Italia,384.83, pagato
+103732,14/03/2026,Gruber 231,Italia ,295.43, pagato
+108527,22/02/2026,Moreau 203,Spagna,"550,66",Pagato
+103549,2026-03-08,Gruber 203,Germania,"59,98", pagato
+101380,2026-02-11,Martin 400,Italia,"€ 4.090,17",Rimborsato
+103669,2026-03-29,Moreau 279,Germania,85.76,PAGATO
+103660,16/05/2026,Dubois 9,Italia ,60.92,pagato
+108485,2026-06-30,Moreau 240,Austria ,259.00,spedito
+100711,2026-03-17,Moreau 186,Austria,"209,10",pagato
+104375,2026-05-03,Ferri 77,Austria,"253,70", pagato
+102964,2026-03-04,Ruiz 306,Austria ,48.19,pagato
+100787,2026-06-23,Ferri 81,italia,"61,42", pagato
+106698,2026-01-03T15:48:36,Bianchi 164,Germania,"40,44", spedito
+103524,2026-06-06,López 225,Spagna,"313,97", pagato
+102660,05/04/2026,López 345,spagna,99.86,PAGATO
+106392,14/01/2026,Ruiz 265,Italia,83.19,pagato
+106527,2026-03-21,Huber 32,Germania,37.06, spedito
+107376,17/01/2026,Rossi 49,italia,44.63,PAGATO
+105433,2026-01-28T14:28:09,Huber 326,Italia,"152,13", spedito
+104802,2026-01-07,Müller 368,Austria,"135,79",spedito
+103539,2026-03-17T21:01:21,Müller 108,Germania,148.21,PAGATO
+105858,2026-04-17,López 81,Italia,112.38,pagato
+102925,2026-02-04T06:46:15,Müller 208,Germania,4173.48,pagato
+101202,2026-02-01,Weber 68,Italia,2950.79,pagato
+107563,2026-02-12,Weber 393,Spagna,186.31,PAGATO
+102854,2026-01-12,Ruiz 70,Francia,55.90,pagato
+104985,2026-06-30T13:45:36,Ruiz 342,Germania,"315,81",pagato
+102095,2026-06-08T06:40:50,Martin 129,Francia,"45,38", pagato
+106241,06/06/2026,Martin 181,italia,"670,32",Pagato
+102546,14/03/2026,Rossi 39,Italia ,"47,33", pagato
+100234,2026-03-11,Müller 139,Germania,"31,09",annullato
+103701,04/03/2026,Gruber 202,italia,"€ 206,71", annullato
+101953,2026-06-20T11:39:14,Huber 47,Francia,"30,77",PAGATO
+108493,2026-01-05,Huber 338,Germania,80.36,spedito
+104079,2026-04-04,Dubois 132,Austria,196.34,PAGATO
+106661,2026-05-07,López 162,Italia,"1.330,84",pagato
+104532,2026-06-18,Weber 242,Francia ,"€ 174,83",rimborsato
+104963,2026-05-26,Müller 336,Germania,"171,43",pagato
+100947,2026-03-31T07:41:49,Martin 397,Germania,230.10,rimborsato
+100299,2026-01-26,Moreau 78,Spagna,223.40, spedito
+103787,2026-06-30T10:08:33,Ruiz 340,Germania,108.57,pagato
+101186,2026-04-12,Huber 48,Austria ,"105,35",SPEDITO
+104402,27/06/2026,Rossi 84,italia,"39,10", spedito
+100991,19/06/2026,Huber 247,italia,"113,51",pagato
+104810,09/01/2026,Bauer 244,Spagna,"175,66",SPEDITO
+107560,2026-02-28,Bianchi 260,Francia ,"€ 389,65",Pagato
+104267,02/02/2026,Huber 37,Italia,"94,38",PAGATO
+104204,2026-03-13,Martin 120,Francia,"154,07",spedito
+107134,2026-03-24T23:50:18,Dubois 163,Francia,339.73, pagato
+108445,23/02/2026,López 333,Austria,"40,43",pagato
+108288,2026-06-02,Ruiz 278,italia,"€ 89,65",ANNULLATO
+103189,2026-02-05,Ruiz 7,Francia,97.03, pagato
+100494,2026-05-12,Müller 215,Spagna,"56,74",pagato
+107731,2026-03-01,Ruiz 275,Francia,2921.21,annullato
+100623,2026-02-10T02:45:39,Moreau 182,Germania,2462.90,pagato
+102979,22/05/2026,García 184, ITALIA ,"161,16",pagato
+104897,24/03/2026,Schmidt 208,Austria,"€ 158,75",Annullato
+103049,06/01/2026,Bauer 256,Germania,"€ 10,47", rimborsato
+102832,2026-04-18T18:30:45,Rossi 184,Germania,174.47,annullato
+104587,04/01/2026,Bianchi 84,germania,150.90,spedito
+106942,2026-04-02,Bauer 261,Germania,"1.013,69",spedito
+104616,13/01/2026,García 12,Spagna,12.54,Spedito
+102653,2026-05-14,Dubois 10,Spagna,55.40, pagato
+108097,2026-01-18,Huber 109,Italia ,"202,14",pagato
+102645,2026-06-26,Bianchi 333,germania,640.82,SPEDITO
+101629,2026-05-25,Ruiz 119, ITALIA ,542.48, pagato
+108600,2026-04-01,Bauer 189,Francia,"690,70",pagato
+107148,02/01/2026,Schmidt 274,Germania,118.32,SPEDITO
+101616,2026-05-30T02:47:29,Gruber 209,Italia,"174,09",pagato
+106162,2026-02-19,Bauer 21,Francia,"85,79",pagato
+102768,2026-03-29,Ferri 217, ITALIA ,"237,24",spedito
+104191,18/01/2026,Huber 389,italia,94.70,pagato
+107066,2026-06-29,Martin 380,Spagna,4391.27,RIMBORSATO
+104788,2026-04-03,Gruber 344,Francia,44.45,Pagato
+105124,2026-03-20,Rossi 104,Austria,124.37, spedito
+102017,28/06/2026,Bauer 179, ITALIA ,136.44,annullato
+103909,2026-02-27,López 318,Italia ,65.02,SPEDITO
+105956,07/01/2026,Müller 7,Italia ,78.95, pagato
+104462,15/02/2026,Weber 341,Italia,153.42,SPEDITO
+105026,2026-06-22,Ferri 156,Francia,"107,57", annullato
+106505,2026-04-04,Ruiz 290,Austria,116.97,Annullato
+104495,2026-06-01,Huber 276,Austria ,"67,53",Pagato
+104477,2026-05-23T16:02:25,Ruiz 93,Germania,777.66,rimborsato
+103253,13/04/2026,Schmidt 316,Germania,"140,49",Spedito
+100874,2026-06-01,Bianchi 211,Germania,"158,47",pagato
+108306,2026-06-06,Müller 65,Italia,71.12,ANNULLATO
+100902,2026-01-16,Dubois 53,francia,67.61,SPEDITO
+106792,2026-03-07T17:16:40,Gruber 182,italia,266.20,spedito
+102219,2026-01-26T03:00:26,Gruber 230,Austria,256.43, spedito
+101865,2026-06-30T21:10:25,Weber 81,germania,"1.465,20", spedito
+104347,2026-05-31T03:12:21,Gruber 137,Francia,"24,90",Pagato
+100776,2026-04-11T10:37:57,Bianchi 232,Germania,184.06,PAGATO
+107233,13/02/2026,Schmidt 316,Spagna,214.34, pagato
+104557,01/04/2026,Gruber 118,Germania,"174,35", spedito
+100354,2026-02-12T08:35:29,Rossi 288,italia,"43,48",RIMBORSATO
+105214,08/03/2026,Ferri 144,Germania,211.14, pagato
+100231,2026-03-22,Martin 143,Francia,"48,83", pagato
+103325,2026-03-17,Bianchi 176,Austria,"25,44", spedito
+105911,04/06/2026,Martin 340,Germania,3519.63, pagato
+106659,2026-04-06,Moreau 257,spagna,130.71, pagato
+103019,2026-04-01T18:34:39,Moreau 306,Italia,"€ 38,55",pagato
+105741,2026-05-23T01:16:46,Müller 7,Italia ,25.59,annullato
+100940,2026-04-22T05:00:29,Ferri 38,Italia,313.79,SPEDITO
+106840,2026-01-09T06:40:08,Rossi 315,Germania,134.78,pagato
+103443,2026-03-06,López 330,Germania,155.20,pagato
+102304,2026-06-14T06:55:13,Bauer 204,Francia,"37,47", spedito
+104500,30/05/2026,Huber 79,Italia,"17,61",spedito
+104316,2026-02-17,Bauer 265,Germania ,"618,20",spedito
+100382,05/02/2026,Dubois 136,italia,"€ 66,02",PAGATO
+107194,27/04/2026,Rossi 191,Germania,72.13,Spedito
+102636,2026-03-02,Gruber 17,Italia,112.66,pagato
+108157,2026-04-08,Müller 272,Italia ,99.02,SPEDITO
+108472,09/04/2026,Gruber 226,Germania,"376,87", spedito
+104954,2026-03-14,Weber 344,Germania,56.97,Annullato
+104427,23/01/2026,Bauer 34,Austria,172.43,PAGATO
+104145,28/06/2026,Ruiz 353,austria,78.00,Spedito
+104162,12/06/2026,López 197,Germania,"57,35",pagato
+104781,2026-06-15T04:51:29,García 344,Italia,"€ 93,26",Pagato
+105612,2026-06-12,Moreau 373,Germania ,230.64,pagato
+104892,2026-03-12,Martin 109, ITALIA ,149.35,SPEDITO
+102972,2026-02-05T04:32:57,Weber 78,Spagna,"497,51",pagato
+106721,20/06/2026,Ruiz 243,Germania,196.59,Pagato
+108595,2026-01-04T16:57:52,Schmidt 317,italia,39.90,Spedito
+102505,2026-05-28,Ferri 162,Spagna,187.66, pagato
+100841,27/06/2026,Müller 116,italia,64.84,pagato
+107406,2026-05-31,Moreau 1,Germania,128.92,PAGATO
+106973,2026-04-11,García 39,Italia ,218.82,SPEDITO
+105695,2026-02-28,Müller 80,Italia,71.47,spedito
+102907,2026-02-27T01:57:41,López 395,Spagna,1282.42, spedito
+102263,01/03/2026,Ferri 180, ITALIA ,106.68,rimborsato
+106061,2026-05-21,Ruiz 60,germania,"128,61",spedito
+104736,2026-02-15,López 291,Italia,367.93, spedito
+102723,2026-04-04,Bauer 55,Italia ,"56,26",pagato
+101193,2026-05-29,Müller 1,Francia,"€ 198,36",pagato
+104285,2026-02-16,Dubois 297, ITALIA ,69.10,annullato
+106555,2026-03-22,García 112, ITALIA ,"€ 46,52",PAGATO
+104051,2026-04-23T22:50:12,Huber 169,Italia,"€ 216,64",pagato
+108593,2026-04-20,Ferri 169,Austria,"53,80",Annullato
+101473,2026-02-02,Huber 113,Spagna,58.24,pagato
+102323,04/02/2026,López 265,italia,"87,97",pagato
+102019,04/04/2026,Ruiz 155,Francia,43.47,PAGATO
+106650,2026-03-15,López 32,Francia,39.77,pagato
+103156,20/06/2026,Rossi 97,Italia,"€ 301,38",pagato
+103227,25/03/2026,Ferri 111,Germania ,53.08, pagato
+107595,2026-02-17,Rossi 345,Germania,"133,36",ANNULLATO
+106828,2026-04-11,Martin 28,Italia,"€ 100,95",spedito
+106389,2026-01-19,Moreau 174,Germania,85.64,spedito
+105864,14/03/2026,Huber 331,Francia,"74,94",rimborsato
+108249,2026-02-15,Bianchi 274,Austria,19.93,PAGATO
+101776,22/04/2026,Müller 302,Francia,"82,49",SPEDITO
+101974,2026-03-15,López 89, ITALIA ,"236,99",PAGATO
+100872,10/04/2026,Bauer 90,Germania,97.52,spedito
+103782,2026-02-02T02:20:24,Gruber 312,Germania,41.45,pagato
+108393,2026-06-23T06:04:13,Rossi 141, ITALIA ,84.42, pagato
+101583,2026-06-10,García 56,Francia,177.72,pagato
+106785,04/02/2026,Ruiz 298,Francia ,31.11,pagato
+100506,2026-02-09,Bianchi 211,Germania,"€ 197,90",spedito
+108321,2026-05-20,Schmidt 378,Francia,478.05, pagato
+105123,2026-04-02,Schmidt 284,Germania,6.72,PAGATO
+105816,2026-03-30T21:08:22,Rossi 191,Italia,"€ 251,43", spedito
+104738,2026-02-02,Weber 262,Italia ,2143.88,pagato
+102484,21/06/2026,Bianchi 178,Spagna,67.20,PAGATO
+104711,2026-02-12T13:12:22,Müller 385,Germania,88.45, pagato
+101898,03/03/2026,López 101,Austria,"399,46",rimborsato
+105572,2026-01-11,Huber 61,italia,"1.339,33", rimborsato
+107462,03/06/2026,Weber 369,Italia,55.92,Spedito
+108426,10/06/2026,Bauer 395,Austria,94.00, pagato
+101926,2026-02-24,Huber 140,Italia,"86,63",pagato
+105746,2026-06-04,Weber 210,Germania,60.11, spedito
+104867,07/04/2026,Martin 398,spagna,67.60,PAGATO
+101744,19/01/2026,Rossi 44,Germania,197.78,Pagato
+108507,2026-04-14,Schmidt 13,Spagna,362.80,spedito
+106902,2026-06-28T13:09:00,Rossi 34,Germania,391.34,PAGATO
+105390,2026-03-09,Bauer 24,Italia,"213,20", rimborsato
+102199,28/04/2026,García 225,Francia,293.04,SPEDITO
+107535,2026-03-06T12:02:24,Gruber 286,Francia,"208,45", spedito
+101907,2026-04-11T11:13:41,Bauer 151,Spagna,"87,93",pagato
+108456,2026-02-22,Ruiz 232,italia,65.30, pagato
+103657,2026-04-12T12:00:23,Bauer 122,Austria,"€ 73,94", pagato
+106209,03/03/2026,Huber 97,francia,218.20, spedito
+104630,2026-01-05,Bianchi 381,Spagna,123.96, annullato
+108470,2026-04-02T15:56:29,Martin 122,Italia,"253,81",SPEDITO
+105109,10/01/2026,Martin 351,germania,29.95,pagato
+107758,05/04/2026,Moreau 202,Francia,"1.079,16",ANNULLATO
+103693,2026-05-10,Bianchi 313, ITALIA ,112.80, spedito
+102956,2026-04-10,García 248,italia,"€ 46,17",PAGATO
+104094,24/01/2026,Gruber 273,Italia,753.68,spedito
+102797,2026-06-13,Bianchi 346,italia,318.59, pagato
+103816,2026-06-18,Rossi 323,Italia,48.26,spedito
+106812,2026-03-10,Bianchi 71,Italia,"€ 3.920,57", spedito
+103493,2026-02-11,Martin 207,Italia ,2091.89,Annullato
+106289,25/02/2026,Dubois 369,Germania,"51,72",pagato
+100138,06/06/2026,Ferri 333,Italia,109.64,annullato
+100822,2026-04-01T16:26:32,García 362,Germania,"3.524,24",PAGATO
+105699,12/06/2026,Ferri 78,Italia,"€ 4.401,09",PAGATO
+104089,2026-01-01,Dubois 334,Italia,"€ 27,73",Pagato
+102951,2026-03-27T23:42:38,Moreau 355,Francia,"110,24",Pagato
+101650,01/06/2026,Müller 61,Spagna,"1.056,70",Pagato
+107848,2026-05-06,Rossi 119,Germania,102.71,pagato
+105788,24/02/2026,Dubois 395,Italia,"€ 431,10",spedito
+106701,15/03/2026,Weber 79,Germania,52.15,annullato
+100588,02/05/2026,Dubois 242,Spagna,"€ 137,42",Pagato
+101472,27/01/2026,Müller 128,Francia,"€ 46,18",pagato
+103570,2026-02-16,Ferri 144,Italia,"70,02",Pagato
+103277,2026-01-04,Martin 373,Francia,41.77,pagato
+103937,2026-03-30T09:52:22,Rossi 265,Austria,240.09,Annullato
+101376,21/06/2026,Bauer 261,Germania,80.97,pagato
+101048,2026-06-25,Ferri 322,italia,73.80,Annullato
+107755,2026-06-08,Gruber 380, ITALIA ,"308,45",Spedito
+107154,2026-02-10,Ruiz 308,Francia,"€ 77,18",Spedito
+106801,2026-03-18T10:21:42,Ruiz 341,Austria,158.58,pagato
+108281,17/01/2026,Müller 242,Germania,25.12, pagato
+106632,2026-05-22,López 2,Spagna,"160,18", pagato
+104777,2026-03-15,Moreau 308,italia,73.97,pagato
+100472,2026-01-31,Martin 353,Italia ,279.68, pagato
+104579,2026-02-01,Moreau 193,germania,"€ 1.234,13",PAGATO
+104195,2026-03-01,Dubois 93,Francia,"271,69",PAGATO
+102508,2026-05-23,Gruber 307,Italia ,27.83,spedito
+105503,2026-05-20,López 60,italia,"99,49",Pagato
+106981,17/02/2026,Gruber 373,Austria,"31,75",spedito
+102557,2026-01-28,Huber 266, ITALIA ,89.80, spedito
+105935,2026-02-25,Weber 91,Francia,"€ 97,62",spedito
+105497,2026-03-04,Moreau 274,Germania,159.59,annullato
+107518,2026-04-15,López 239,italia,110.89,PAGATO
+101457,29/03/2026,Dubois 228,Austria,57.25,pagato
+102256,2026-05-16,Bauer 193,Francia,"556,64",rimborsato
+105489,2026-04-07T18:58:51,Bauer 210,Francia,"172,31",pagato
+104911,16/01/2026,Dubois 360,Italia,46.61,PAGATO
+106165,2026-01-11,Bianchi 205,Germania,"€ 60,20",Pagato
+102167,2026-01-06,García 71,italia,"23,72",rimborsato
+103416,2026-03-16T00:47:10,López 178, ITALIA ,"€ 187,16",pagato
+102082,2026-06-29,Gruber 266,italia,"43,84",pagato
+101012,2026-01-26T01:15:00,Weber 70,italia,"€ 117,85",annullato
+104585,2026-04-25T13:12:48,Martin 301,Spagna,90.69,Spedito
+100686,2026-04-24T04:39:54,Moreau 178,Spagna,"€ 184,53",annullato
+108115,2026-05-06,Schmidt 298,Spagna,54.41,SPEDITO
+107399,2026-05-27T09:20:12,Martin 201,Germania,"44,21",pagato
+101482,2026-06-29T05:53:07,Bauer 185,germania,51.69,pagato
+105716,2026-05-23,Ruiz 320,Austria,48.46,Spedito
+103769,2026-04-17T13:42:50,Rossi 341,Italia ,"163,03",annullato
+107249,2026-05-06T16:14:00,Ruiz 11,Francia,"33,33",ANNULLATO
+107578,13/06/2026,García 42,Germania,308.68, pagato
+100241,29/05/2026,Huber 271,germania,317.31,pagato
+105889,2026-04-11T06:01:07,Ruiz 331,italia,42.80,Pagato
+103275,2026-01-09,López 37,Italia,59.60, pagato
+103748,2026-03-29T14:04:24,Moreau 359, ITALIA ,223.56,Pagato
+107096,14/02/2026,López 48,Italia,100.87,pagato
+100547,2026-06-13,Bianchi 219,italia,"40,03", pagato
+101901,2026-02-09,García 318, ITALIA ,95.61,Pagato
+105380,2026-04-24,Martin 178,Germania,"319,48",spedito
+103802,20/02/2026,Müller 170,Germania,58.77,spedito
+106025,2026-02-28,Martin 393,Austria ,"4.581,38",PAGATO
+102816,2026-03-15,Bauer 55,Germania,39.71,pagato
+106350,2026-03-28,López 368,Spagna,69.28,Annullato
+107183,2026-05-18T21:22:21,Rossi 64,Francia,"62,95",Pagato
+107443,12/05/2026,Ruiz 9, ITALIA ,46.61, spedito
+101343,2026-01-15T00:23:06,Rossi 229,Francia ,44.62, pagato
+102077,2026-04-01,Martin 331,Italia ,72.27,rimborsato
+106674,2026-04-27,Ruiz 397,Spagna ,49.15, spedito
+108382,2026-01-09T00:05:19,Müller 59, ITALIA ,"496,47",Pagato
+108091,2026-04-27,Rossi 344,Germania,42.27,RIMBORSATO
+105429,29/06/2026,Moreau 19,Italia,309.81,pagato
+104172,2026-05-13,Ferri 364,Germania,111.41,spedito
+107161,18/03/2026,Moreau 197,Francia,273.78,SPEDITO
+101244,2026-06-05,Bauer 383,Spagna,138.78,spedito
+101822,2026-03-30,Martin 325,Austria,157.20, spedito
+108423,2026-05-30,Ferri 132,Italia,60.45,Spedito
+102462,06/02/2026,Ferri 265,italia,"142,70",SPEDITO
+105660,17/04/2026,Bianchi 179,spagna,194.72,spedito
+108546,06/06/2026,García 244,Spagna ,"1.001,25",pagato
+102685,2026-03-27,Martin 219,Germania,"301,21",spedito
+101632,03/01/2026,Ruiz 163,Germania,"1.142,59", rimborsato
+103173,2026-03-02,Bianchi 215,Germania,"24,78",Annullato
+100829,2026-05-21,López 105, ITALIA ,67.01,PAGATO
+104125,2026-02-20T00:05:54,Müller 400, ITALIA ,"31,65",spedito
+107481,12/04/2026,Ruiz 307,Italia,"35,18",PAGATO
+102994,2026-01-16T23:55:53,López 80,Italia,60.04, spedito
+105839,2026-01-14,Gruber 111,Germania,197.10,SPEDITO
+103119,16/06/2026,Dubois 44,Italia,"31,56",Pagato
+106272,2026-04-15T06:39:20,Ferri 270,italia,170.02,PAGATO
+100187,12/01/2026,Bauer 363,italia,44.81,pagato
+103808,2026-06-22,Bianchi 13,Italia,105.98,SPEDITO
+107023,2026-03-08,Gruber 236,Francia,403.37, spedito
+101111,14/03/2026,Ferri 46,Francia ,"€ 38,35",Pagato
+102830,2026-02-27,Rossi 211,Francia,307.38,Spedito
+104364,2026-03-25T08:11:32,Schmidt 117,Italia,"€ 52,58", pagato
+106879,2026-05-05,García 144,italia,"€ 98,81",rimborsato
+104839,10/03/2026,Dubois 142, ITALIA ,104.62, pagato
+106726,2026-03-25,Ferri 350,Spagna ,"4.760,96",Pagato
+102253,04/06/2026,Martin 211,Germania,"218,82",pagato
+102622,2026-05-31,Bianchi 175,Austria,"1.669,58",PAGATO
+107621,2026-01-13,Weber 339,Germania ,485.06, spedito
+103973,2026-05-21,Gruber 95,Germania,"128,28", pagato
+101697,11/01/2026,Ferri 213,Austria ,"€ 97,72",annullato
+106031,2026-04-27,Dubois 252,Francia,162.50, pagato
+108136,2026-04-11,Ferri 115,Austria,20.37, annullato
+100376,2026-05-21,Huber 234,Francia,38.70,annullato
+104798,2026-06-04,Dubois 163,Italia,"€ 168,49",PAGATO
+100779,2026-05-12T08:36:44,López 294,Austria,"41,89",pagato
+106894,31/03/2026,Schmidt 162,Italia ,"€ 728,55", spedito
+106543,09/05/2026,Bauer 166,Austria,"63,32",spedito
+105887,30/05/2026,Gruber 173,Germania,"221,09", rimborsato
+101007,2026-02-04,Rossi 112,Italia ,"€ 1.625,35",pagato
+105983,2026-03-22,Gruber 300,Germania,16.32,pagato
+104904,2026-02-28T18:58:35,Moreau 113,Francia,"399,27",PAGATO
+102922,2026-01-07,López 338, ITALIA ,35.55,Rimborsato
+100595,16/06/2026,Huber 27,Francia,"€ 48,34",Spedito
+102845,14/01/2026,Gruber 190,Spagna,"€ 247,61",Rimborsato
+103672,2026-03-30,Gruber 22,Germania,18.38,pagato
+101041,2026-06-25,Bianchi 399,Francia,14.89,pagato
+105438,2026-06-23,Moreau 205,Spagna,"54,62",PAGATO
+101750,2026-04-29,Bauer 229,italia,58.54,pagato
+106428,30/05/2026,Gruber 238,Italia,"309,72",rimborsato
+107934,17/03/2026,Huber 206,Italia,151.78,spedito
+106920,2026-02-15T15:28:34,Ruiz 363,Italia,2614.94, pagato
+105067,2026-04-25,Rossi 82,Italia,375.02,RIMBORSATO
+105286,30/04/2026,Schmidt 400,Italia,"€ 24,33",rimborsato
+100307,2026-02-21,Dubois 120,Austria,126.85,RIMBORSATO
+106765,2026-03-08,Huber 305,Francia,116.09,Spedito
+105359,2026-05-15T21:57:11,Bauer 158,Germania,228.79,pagato
+100150,2026-02-24,Bauer 187,Francia,"1.704,34",Pagato
+106040,2026-06-05T19:29:23,Weber 399,Francia,206.37,ANNULLATO
+108006,27/06/2026,Schmidt 337, ITALIA ,"23,42",Spedito
+107442,13/06/2026,Martin 30,Germania,"2.987,82", spedito
+101421,2026-06-14T17:28:29,Bianchi 394,Spagna ,"60,03",Pagato
+107650,2026-02-01,Weber 263,Germania,349.07,Spedito
+107050,14/05/2026,López 221,Italia ,"593,21",SPEDITO
+101120,01/01/2026,Huber 166,Germania,111.68,Spedito
+106969,21/01/2026,Ruiz 178,Germania ,22.45,Rimborsato
+103580,06/02/2026,Dubois 259,Germania ,"94,48",pagato
+108558,29/01/2026,Bauer 49,Germania ,"€ 145,10",pagato
+100112,2026-05-20,García 383, ITALIA ,"141,10",pagato
+107839,02/04/2026,Huber 245,italia,"118,62",SPEDITO
+100993,2026-06-23T15:16:31,Huber 344,germania,59.28,pagato
+104098,2026-02-22,García 240,Spagna ,"379,79",Annullato
+105051,2026-01-26,López 306,Italia,2891.01, spedito
+100271,2026-03-18,Huber 365, ITALIA ,128.24, pagato
+107643,2026-01-15,Weber 281,Germania,151.33,Pagato
+105398,2026-03-02T06:35:09,Bianchi 110,Francia,102.71,pagato
+108290,28/03/2026,Müller 13,Italia ,195.37, annullato
+106445,2026-02-20,Bauer 155,Austria,"62,64",pagato
+104102,12/02/2026,Ruiz 387, ITALIA ,399.94, spedito
+107420,2026-05-01,Gruber 400,Austria,"29,18",annullato
+101293,2026-04-06,Moreau 273,Francia,149.58, spedito
+101765,2026-03-12,Bianchi 246,spagna,66.62,spedito
+106994,2026-06-24,Rossi 123,Germania,33.97,pagato
+105404,2026-06-09,Bauer 358,Italia,"€ 205,04",annullato
+102902,2026-01-26,Schmidt 71,Italia,"46,49",pagato
+108285,2026-02-15,Dubois 75,Germania,"280,30",PAGATO
+104633,2026-02-11T20:25:49,Martin 82,Spagna,"97,97",PAGATO
+106480,28/01/2026,Moreau 151,Italia ,52.75,Rimborsato
+102763,2026-02-18T17:08:48,Gruber 123,Italia,"€ 177,14",PAGATO
+107633,2026-06-28,Huber 248,Germania,190.98,Spedito
+106295,2026-02-12,Huber 260,Spagna,"91,32",Spedito
+106779,13/05/2026,Bianchi 96,italia,"€ 304,25", spedito
+103520,2026-04-05,Martin 159,Francia,53.56, pagato
+102160,2026-02-18,Martin 342,Spagna,318.29,pagato
+105195,2026-01-02,Schmidt 48,Francia ,87.03,pagato
+102740,2026-06-29T16:46:13,Müller 335,Germania ,"13,19", pagato
+100167,2026-06-10T04:06:46,Moreau 259,Italia,208.24, pagato
+107690,30/06/2026,Huber 239,Italia ,"53,00",Pagato
+107567,23/03/2026,Bauer 301,Germania,"83,43", pagato
+100929,08/05/2026,Dubois 154,italia,47.91,pagato
+108366,11/06/2026,Weber 383,Francia,13.83, pagato
+101803,2026-02-01,Dubois 314, ITALIA ,82.41, annullato
+103289,20/05/2026,García 49,italia,81.41, spedito
+100708,2026-02-14T03:54:54,Ruiz 10,Germania,"€ 191,28",spedito
+104745,2026-05-23,Müller 17,Spagna,705.74, pagato
+105707,2026-03-09T14:13:41,López 269,Italia,51.13,RIMBORSATO
+108267,2026-01-10T08:14:59,Huber 197,Germania,76.14,SPEDITO
+105585,17/01/2026,Huber 373,Spagna,170.11,pagato
+102890,2026-06-12,Müller 38,Spagna,56.14,spedito
+100063,2026-02-13T07:26:58,Ruiz 206,italia,227.28,Pagato
+106836,2026-02-15,Dubois 54,Francia,145.65,spedito
+106886,2026-05-26,Müller 51,Italia,66.25, annullato
+100330,01/05/2026,Schmidt 52,Germania,69.13,pagato
+100237,2026-03-16,Dubois 17,Spagna,75.24,spedito
+102999,2026-04-25,Bianchi 383, ITALIA ,181.80,pagato
+106471,14/02/2026,Müller 144,Spagna ,61.84,pagato
+106693,2026-03-24,Gruber 48, ITALIA ,25.26, rimborsato
+106202,24/04/2026,Dubois 97,Germania,22.98,pagato
+104817,2026-06-11,Weber 300,Spagna,62.07,pagato
+108331,2026-03-01T20:19:08,Ferri 286,Spagna,"€ 12,46",Pagato
+101904,2026-04-08,Weber 229,Italia,2113.99,pagato
+103338,2026-05-05,Schmidt 351,italia,81.58,Spedito
+104869,2026-05-02,Huber 24,Italia,458.94,SPEDITO
+103839,2026-06-23,Huber 178,Francia,304.54,spedito
+108070,2026-03-08,Gruber 180,Spagna,"1.069,83",Pagato
+102919,09/03/2026,López 342,Germania,340.56,annullato
+103161,2026-05-06,Ferri 215,Spagna,"€ 1.045,30",Pagato
+100773,2026-02-19,Gruber 224,Italia,"€ 121,44",Spedito
+106204,2026-02-15,López 238,Austria,"€ 116,63", pagato
+105325,2026-03-15,Huber 105,Spagna,4147.80,SPEDITO
+100732,28/06/2026,Martin 64,Italia,"102,42", pagato
+105014,2026-02-06,Martin 30,italia,"1.069,25",PAGATO
+107272,2026-05-16T03:49:46,Ruiz 96,Austria,147.04,Spedito
+101794,2026-03-15,Müller 42,Francia,209.86,Pagato
+106198,2026-04-11T03:32:14,Gruber 303,Italia,13.84, annullato
+104796,14/03/2026,Bauer 123,Italia,60.60,Spedito
+106368,08/04/2026,Rossi 289,Francia,217.96,Pagato
+106463,11/04/2026,Dubois 222,italia,95.15,annullato
+103653,2026-04-18,García 315,Italia,"€ 256,80",pagato
+103041,2026-06-29,Bianchi 372,Francia,199.65, pagato
+106359,07/02/2026,Schmidt 76,italia,25.53,pagato
+103012,2026-05-11,Ruiz 174,Francia,"105,59",pagato
+106558,2026-05-09T11:10:01,Gruber 197,Italia,"€ 50,45", pagato
+104751,04/02/2026,Gruber 143,Spagna ,64.71,SPEDITO
+106852,2026-03-23T05:25:00,Martin 194,Italia,95.71,pagato
+107625,2026-03-13,López 143,Austria,101.26,Pagato
+101369,21/02/2026,Bauer 54,Francia,"126,40",pagato
+100696,26/02/2026,García 46,Spagna,"€ 97,86",Pagato
+107087,2026-01-21T08:22:28,Ferri 197,Germania,48.06,pagato
+107930,2026-02-17T23:08:04,Dubois 313,Austria,133.82,SPEDITO
+105491,17/01/2026,Schmidt 112,italia,86.44,PAGATO
+103043,2026-05-11T16:10:28,Bianchi 234,Francia,158.57,Spedito
+103125,05/02/2026,Gruber 386,Italia,"26,08",Spedito
+100537,01/06/2026,López 41,Germania,122.25,pagato
+101677,2026-03-15,Ruiz 292,Germania,173.84,spedito
+106285,2026-04-05,López 278,Italia,1953.88, spedito
+102012,2026-01-19,Moreau 363,Italia,65.68,pagato
+103112,2026-06-12,Huber 333,Italia,287.09, pagato
+103351,2026-01-31,Ruiz 181,Italia ,141.25,PAGATO
+102260,2026-03-14,Schmidt 56,Italia,"291,92", spedito
+103364,2026-05-06T12:40:34,Huber 144,Italia,372.54, spedito
+100551,2026-05-12,Rossi 350,germania,"€ 16,34",pagato
+107126,2026-06-27,Schmidt 348,Spagna,"€ 218,80", annullato
+101079,10/01/2026,Rossi 335,Italia,"€ 72,24", pagato
+103242,2026-04-29,Moreau 74,Germania,162.23,Spedito
+104630,2026-01-05,Bianchi 381,Spagna,123.96, annullato
+104650,2026-03-19T12:44:56,Martin 230,Germania,"€ 84,80",PAGATO
+102146,2026-01-07T04:27:36,Dubois 277,Germania,550.64,PAGATO
+107381,2026-05-22,Martin 351,Italia,63.15,Pagato
+105599,28/06/2026,Ferri 61,Germania,"237,88",PAGATO
+106307,2026-03-11,Gruber 106,Spagna,224.35,ANNULLATO
+103966,2026-03-22,Schmidt 89,Francia,"48,74",spedito
+103794,2026-06-30,Müller 53,Francia,81.43,pagato
+104877,2026-04-18,Ferri 118,austria,160.71,Pagato
+101197,22/01/2026,Weber 283,Germania,187.36,spedito
+108135,2026-06-29,Gruber 389,francia,"88,17",pagato
+102404,19/02/2026,Müller 179,Italia,305.00,PAGATO
+104223,2026-04-12,Ferri 283,Germania,190.44,pagato
+105781,2026-05-29T04:32:32,Rossi 155,Germania,"144,36", spedito
+106252,2026-06-12T03:39:26,Rossi 156,francia,"363,37",spedito
+103244,2026-06-27T17:09:36,Moreau 357,Francia,87.98,Pagato
+107961,2026-01-06T04:18:53,Gruber 267,Austria,"157,63",Pagato
+106869,2026-05-28,Dubois 293,Italia,"58,67",Spedito
+108182,2026-03-17T07:42:29,Huber 150,Francia,27.03, pagato
+107341,2026-02-28T12:47:51,Gruber 376,italia,4167.11,SPEDITO
+106670,04/01/2026,Müller 180,Italia,25.77,rimborsato
+101737,12/01/2026,Dubois 283,Italia ,88.99, annullato
+104554,2026-02-19,López 218,Spagna,"496,81",spedito
+108493,2026-01-05,Huber 338,Germania,80.36,spedito
+104645,16/03/2026,Martin 214,Germania,118.64,Rimborsato
+101769,2026-06-30,Moreau 315,austria,211.41,Pagato
+108318,31/01/2026,Dubois 292,Germania,"142,92",rimborsato
+102875,2026-03-31,Rossi 263, ITALIA ,83.76, pagato
+100005,2026-01-17,Müller 115, ITALIA ,89.11,PAGATO
+103501,07/01/2026,Müller 284,Germania,77.00,pagato
+108063,2026-05-16T06:01:07,Bianchi 106,Francia ,"22,59",PAGATO
+105484,2026-03-17T12:39:20,Bauer 66,Austria,80.87, pagato
+101054,2026-02-24T02:45:05,Moreau 70,Germania,36.00, annullato
+106413,2026-03-10,Gruber 138,Italia,42.38,annullato
+108086,2026-05-28,Gruber 141,Spagna ,11.22,pagato
+103445,29/05/2026,Schmidt 317,Italia ,153.77, pagato
+102293,2026-02-27T23:50:07,Ruiz 357,Francia ,29.12,pagato
+100794,2026-04-21,López 3,Italia,29.95,pagato
+102521,19/04/2026,Ruiz 373,Spagna,"486,60", pagato
+105961,2026-06-05,Ruiz 215,Francia,"260,28",Pagato
+102991,2026-04-09,Ferri 280,Spagna,61.92,spedito
+100647,29/06/2026,López 202,Francia,42.07,rimborsato
+101643,22/06/2026,Bianchi 195,Spagna,"€ 418,34",pagato
+107869,2026-04-19,García 160,Francia,26.91,PAGATO
+107484,06/02/2026,Moreau 325,Austria,286.20, pagato
+101309,2026-04-15,Schmidt 186,Italia,89.64,Spedito
+103405,15/01/2026,Bianchi 286,Spagna ,"€ 2.382,78",SPEDITO
+100479,17/05/2026,Bianchi 309,Italia ,"371,46",rimborsato
+101206,2026-06-13,Huber 123,italia,"391,26",PAGATO
+103708,2026-04-30,Huber 212,Germania,111.94,SPEDITO
+101117,2026-04-05,Bauer 10,Italia,103.74,pagato
+103236,2026-01-30,Huber 356,francia,105.59,spedito
+107319,20/01/2026,Rossi 341,Francia,422.34,pagato
+101876,09/05/2026,Müller 80,Italia,139.62,Spedito
+107665,2026-03-18,Rossi 391,Spagna ,"191,52",pagato
+102449,2026-02-01,García 124,Italia,"213,32", spedito
+103138,2026-01-01T00:41:45,Ferri 100,Francia,117.87,Pagato
+103175,29/01/2026,Bianchi 391,Austria,"109,12",spedito
+101334,2026-05-27T10:25:50,Schmidt 148,Francia,62.74,pagato
+107532,2026-03-30,Weber 184,Italia,"4.160,58",Pagato
+103096,21/05/2026,Bauer 79,Spagna,44.84, annullato
+100856,04/02/2026,Ferri 351,Francia ,113.19,Pagato
+104458,2026-03-06,Bianchi 164,Italia ,23.26,Spedito
+105905,2026-05-13,García 31,Italia,199.83,PAGATO
+107638,2026-04-12,Martin 71,Italia ,"52,18",annullato
+102108,2026-06-05,Bauer 369,Italia,103.37,Pagato
+104873,2026-01-11,Ferri 116,Italia,329.66,PAGATO
+104217,2026-04-10,López 112, ITALIA ,"108,24",Spedito
+100215,2026-05-31T03:17:48,Müller 26,Italia,1026.96,Pagato
+106564,2026-05-25T20:59:07,Weber 114,Austria,"€ 3.750,25",PAGATO
+101105,02/02/2026,Dubois 328,italia,"€ 187,81",Spedito
+100587,2026-05-09,Martin 109,austria,"409,59",pagato
+108222,2026-01-16,Weber 280,Germania,269.87,Pagato
+104932,13/02/2026,Ferri 80,Austria,"118,99",SPEDITO
+100030,09/03/2026,García 394,Spagna,25.29,pagato
+102297,15/03/2026,Moreau 332,Austria,159.09,SPEDITO
+100605,2026-05-06,Bianchi 150,Germania,84.75,pagato
+106069,2026-03-23T15:01:00,López 33,Germania,3683.39,Pagato
+100982,2026-04-29,Bianchi 292,spagna,143.01,PAGATO
+103755,2026-03-03,Schmidt 181,Spagna,"€ 302,58",pagato
+106951,2026-02-25,Ferri 61,Germania ,54.87,pagato
+103429,2026-03-09T09:05:26,Ferri 312,Francia,39.36,PAGATO
+104733,2026-03-03T16:52:48,Weber 158,italia,"€ 300,35",PAGATO
+100036,2026-01-27,Dubois 43,Italia,"€ 55,42",annullato
+108464,2026-06-21,Ruiz 255,Francia,25.39,PAGATO
+102802,2026-03-05T15:38:16,Huber 337,Germania,47.67,PAGATO
+105844,2026-06-09,Bauer 243,Francia,"205,44",annullato
+103065,2026-04-26T18:03:35,Moreau 110,italia,"€ 94,75", pagato
+100814,2026-04-28,Huber 365,Italia,"€ 230,90",PAGATO
+103726,2026-04-27,Gruber 60,Italia,"163,11",PAGATO
+102196,2026-01-06T23:56:59,Weber 361,Spagna ,212.41,spedito
+107860,2026-01-27,Gruber 12,Germania,228.14,Spedito
+103796,2026-06-03,Rossi 346,Austria,148.87,pagato
+106595,2026-05-31T04:15:09,Gruber 17,Italia,"106,93", pagato
+102360,2026-05-10T23:06:49,Ferri 130,austria,4510.71, pagato
+102328,2026-01-27T00:59:40,Huber 127,Italia,"58,43",pagato
+104454,2026-01-22T03:16:51,López 95,italia,101.03,PAGATO
+100562,19/06/2026,García 163,Austria,147.92,spedito
+108449,08/05/2026,Weber 194,Italia,696.13,PAGATO
+107325,2026-06-24,Bianchi 148,Germania,"41,16",pagato
+108370,2026-02-01,Weber 81,Italia,49.19,Pagato
+102385,2026-06-06,Weber 383,Spagna,6.77,pagato
+106665,2026-01-20,Schmidt 278,Austria,116.78,pagato
+106052,2026-05-03T09:21:00,Martin 161,italia,329.43,PAGATO
+103933,20/02/2026,Ruiz 293,Germania,41.87,SPEDITO
+103752,2026-04-11,Schmidt 174,Italia ,46.08,PAGATO
+101280,2026-03-28,Schmidt 268,francia,59.60, spedito
+107070,28/04/2026,López 188,Germania,"€ 91,83",annullato
+103303,2026-04-05,Schmidt 349,Germania,1366.28, spedito
+104488,22/05/2026,López 216,Spagna,"€ 57,81",pagato
+107190,01/06/2026,Weber 229,Italia,"€ 43,37",spedito
+103553,2026-01-28T04:11:34,Moreau 120,francia,16.70, pagato
+101434,2026-03-05T19:53:25,Ruiz 161,austria,53.87, pagato
+105735,2026-03-27,Rossi 167, ITALIA ,"€ 74,22", pagato
+103573,25/05/2026,Ruiz 238,Italia,"94,03",Spedito
+103599,2026-04-17,García 149,Francia,"€ 88,57",annullato
+103103,2026-03-07,Bauer 353,spagna,108.69,rimborsato
+107765,2026-05-05,Martin 183,Austria,156.75, pagato
+100606,2026-05-01,Gruber 159, ITALIA ,212.04,Rimborsato
+107183,18/05/2026,Rossi 64,Francia,62.95,Pagato
+102626,2026-06-17T00:42:57,García 360,Germania,29.92,Rimborsato
+100337,2026-05-10,Ferri 101,Austria,"50,99", pagato
+105244,2026-06-04T13:26:17,García 34,Francia,"113,54",annullato
+104444,2026-01-07,Martin 355,Spagna,167.70,pagato
+105756,2026-06-18,Bianchi 62,germania,"€ 1.763,83",Spedito
+102190,2026-05-09,Gruber 376,Spagna ,25.89,spedito
+102169,24/04/2026,Ferri 259,Francia ,80.78,pagato
+107688,17/05/2026,Dubois 229, ITALIA ,"73,18",pagato
+100418,22/06/2026,Weber 239,Italia,"193,13",PAGATO
+106439,19/04/2026,Bauer 63,Italia,"75,80",spedito
+108489,07/06/2026,Rossi 141,Francia,"399,65",pagato
+105369,2026-04-12T11:17:58,Weber 288,italia,220.66,Pagato
+100617,2026-06-18,López 249,Spagna,"138,57",pagato
+107555,2026-02-16,López 197,Italia,141.85, spedito
+104326,2026-01-23,Schmidt 326,Austria,172.41,PAGATO
+104717,2026-04-22,Moreau 21,Spagna,61.08,PAGATO
+100134,2026-04-18T09:27:56,García 57,italia,22.17, pagato
+105154,2026-05-25T23:12:34,Schmidt 208,Francia,"€ 133,67",pagato
+103638,23/04/2026,López 268,Germania,46.43, spedito
+100583,2026-06-10T03:38:33,Gruber 304,Germania,415.38, pagato
+107413,2026-03-30,Gruber 352,Spagna,607.32, pagato
+106844,2026-03-31T22:27:46,Schmidt 59,Austria,163.94, spedito
+105986,2026-01-10,García 378,Austria,"€ 41,48",pagato
+107989,19/02/2026,Schmidt 193,Spagna,63.19,Annullato
+102515,2026-01-29,Rossi 64,Spagna,230.77,pagato
+102226,2026-05-30,Bianchi 206, ITALIA ,412.48,PAGATO
+105854,2026-03-03,Bauer 299,Italia,"€ 444,75", spedito
+108553,2026-01-25,Weber 271,Germania,"€ 70,95",Pagato
+107314,2026-05-09,Moreau 41,Italia,25.08,pagato
+102400,2026-06-19,Ruiz 343,Italia ,"573,01", annullato
+106324,2026-06-03,Martin 320,Italia,113.71,PAGATO
+101513,25/05/2026,García 159,Spagna,22.28,pagato
+102067,2026-05-08,Bianchi 35,Francia ,"€ 59,81",pagato
+105171,2026-02-14,Weber 308,Germania,67.47,SPEDITO
+105877,15/06/2026,Rossi 332,italia,250.18,annullato
+106066,01/04/2026,Ferri 283,Francia,66.41,Spedito
+107176,11/01/2026,Müller 349,Germania,257.45,rimborsato
+101458,2026-06-20,Moreau 180,Austria,"4.149,30",Pagato
+107965,2026-05-29T01:26:55,Schmidt 301,Francia,154.92,PAGATO
+107268,2026-05-22,López 255,italia,59.00,spedito
+103898,31/03/2026,Bianchi 57,Germania,"130,47", pagato
+105567,09/05/2026,García 57,italia,392.84,annullato
+104503,07/02/2026,Huber 136,austria,1613.18,RIMBORSATO
+104433,2026-06-01,Weber 300,Germania,"78,03",spedito
+107720,06/04/2026,Ruiz 259,Spagna,"4.643,98",Pagato
+101357,2026-03-05T23:13:57,Martin 350,Austria ,137.78,SPEDITO
+101521,2026-02-23,Dubois 120,Germania,30.79, annullato
+103393,2026-05-12T11:08:57,Huber 170,Spagna,"€ 78,16",spedito
+106590,15/06/2026,Gruber 62,francia,"€ 26,12",spedito
+101754,2026-01-05,Ferri 31,italia,53.96,pagato
+103143,2026-01-18T21:50:07,Dubois 41,Germania,"152,51", spedito
+101570,2026-06-24T21:09:36,Weber 246,italia,43.98,PAGATO
+104129,19/01/2026,Moreau 303,Italia ,"€ 223,85",pagato
+102353,02/05/2026,Ruiz 280,Italia,"€ 40,18",spedito
+104332,2026-02-13,Huber 268, ITALIA ,"€ 98,48",Pagato
+100974,2026-03-18,Müller 185,Francia ,170.75,Rimborsato
+105549,2026-04-02,García 221,Germania,201.47,pagato
+106769,2026-03-04,Rossi 278,italia,81.16, pagato
+102070,2026-05-11,Weber 329, ITALIA ,21.21, pagato
+101314,2026-04-20,Huber 281,Spagna,46.78,rimborsato
+107402,29/01/2026,Weber 115,Italia,"€ 171,14",Spedito
+107117,2026-01-24,Moreau 189,Germania,"€ 89,59",PAGATO
+101401,28/06/2026,Moreau 364,Francia,"86,58",Pagato
+100894,24/05/2026,Moreau 279,Francia,"111,08", pagato
+106273,28/06/2026,Gruber 334,Germania,54.35, spedito
+103232,2026-05-21,Ferri 194,francia,184.45,PAGATO
+104168,2026-06-30,Bauer 68,Francia,"€ 1.226,29",SPEDITO
+102024,2026-06-11,Moreau 88, ITALIA ,"28,51",ANNULLATO
+107528,2026-01-03,Martin 358,Francia ,252.51,Spedito
+105988,2026-05-21,Ferri 121,Germania,51.55, spedito
+105471,2026-05-02T18:36:34,Müller 284,Germania,"€ 152,24", pagato
+107159,19/01/2026,Ruiz 119,italia,211.20,Spedito
+105279,2026-05-29,Ruiz 103,Germania,2180.22,Pagato
+100854,01/02/2026,Bauer 323, ITALIA ,64.06,spedito
+101827,2026-04-24T21:34:38,Ferri 57,Francia,"110,32",Pagato
+102618,2026-01-24,López 121,Spagna,55.45,Pagato
+104390,2026-01-08T15:10:35,Rossi 193,Germania,140.56,pagato
+101349,12/02/2026,López 366,Germania,"€ 161,87",rimborsato
+101239,25/05/2026,Weber 239,Francia,"98,70", pagato
+107820,2026-05-30,Bauer 239,Austria,"62,72",Spedito
+100120,16/03/2026,Huber 54,Francia,49.81,pagato
+100177,2026-04-13,García 379,Italia,"€ 65,80", spedito
+108520,2026-02-26,Müller 56,Spagna,267.93,spedito
+105314,23/06/2026,Rossi 184,Germania,"36,23",annullato
+102143,31/03/2026,García 30,Germania,215.91, pagato
+103396,2026-03-26,Rossi 131,spagna,"24,25",pagato
+105773,26/04/2026,Rossi 318,Germania,281.51,SPEDITO
+103085,2026-05-19T10:47:47,Bauer 13,Germania,148.59,spedito
+106628,28/04/2026,Rossi 189,Spagna ,134.70,pagato
+101160,2026-01-10,Gruber 233,germania,"45,99",pagato
+104791,2026-02-06,Huber 382,Italia,"103,79", spedito
+104414,2026-02-10,Huber 270,Spagna,"€ 14,32",pagato
+105691,2026-06-07,López 21, ITALIA ,"€ 23,00", pagato
+101726,06/06/2026,López 273,Francia ,"93,47",Annullato
+103848,2026-03-06,Bianchi 153,Francia,66.74,Spedito
+108397,2026-03-08T07:00:46,Bauer 204,Francia,172.99, pagato
+103010,2026-06-05T16:56:04,Gruber 86,Italia,"107,42",rimborsato
+107295,2026-01-28T01:19:54,Weber 49,Italia,8.76,pagato
+101028,11/03/2026,Dubois 337,Spagna,"€ 230,58",spedito
+108538,02/02/2026,Moreau 328,Spagna,"26,35",Spedito
+102035,2026-01-20,Ferri 373,Germania,259.96,PAGATO
+100446,2026-03-16,Müller 385,Austria,"46,35",Pagato
+100468,2026-04-08,Bianchi 298,Spagna,24.06,Spedito
+101758,05/01/2026,Huber 288,Germania,125.87,rimborsato
+104080,2026-01-27,Weber 89,Italia,55.78,Spedito
+103907,2026-01-18T09:30:11,Huber 97,Italia,91.74,Pagato
+102948,2026-05-23,Weber 58,Germania,102.04,Pagato
+104605,06/05/2026,Rossi 324,Italia,"80,51",Spedito
+101932,2026-03-06,Bauer 51,Francia,151.64,spedito
+108107,11/04/2026,Moreau 126,Germania,"€ 32,18",spedito
+103319,2026-03-05T10:54:06,Gruber 330,Francia,38.28,Spedito
+104325,2026-05-13,Schmidt 261,Italia,"91,96",rimborsato
+103655,2026-01-21,Schmidt 55,Spagna,"344,37",PAGATO
+101888,2026-05-16,Martin 92,italia,234.72,pagato
+101532,04/02/2026,Ferri 362,Francia,266.75, spedito
+105006,2026-02-27,Ferri 319,Spagna,"145,47",Annullato
+108440,2026-05-19,López 241, ITALIA ,213.41,ANNULLATO
+101860,2026-05-27,Dubois 157,Italia,54.27, pagato
+101393,2026-05-20,Gruber 196,Austria,210.54,pagato
+102236,25/01/2026,Bauer 97,Francia,83.30,PAGATO
+102961,2026-02-02,Ferri 140, ITALIA ,58.15,pagato
+106529,2026-05-21,López 121,Spagna,53.85, annullato
+100144,21/06/2026,Ruiz 67, ITALIA ,239.08,PAGATO
+104174,2026-04-10,Martin 37,Italia,62.06,SPEDITO
+100872,10/04/2026,Bauer 90,Germania,97.52,spedito
+103230,2026-02-03,Weber 165,Italia ,357.17,RIMBORSATO
+105592,2026-04-19T02:28:27,Martin 60,Italia,30.00, spedito
+104232,15/01/2026,Schmidt 205,Germania ,85.84,pagato
+100084,2026-01-05,Ruiz 109,Germania,162.09,pagato
+102362,2026-01-06,García 379,Italia,72.38,pagato
+104454,2026-01-22T03:16:51,López 95,italia,101.03,PAGATO
+108202,2026-05-22T11:18:43,Rossi 317,Italia,34.81,Pagato
+103823,2026-04-06T00:50:49,Moreau 146,Spagna,101.49,pagato
+103460,2026-01-11,Müller 7,Italia,172.79,pagato
+105137,2026-02-08,Müller 399,Spagna,"14,94",pagato
+107521,2026-02-09T09:14:43,Ferri 288,Spagna ,56.47,ANNULLATO
+105085,2026-04-10,Moreau 229,Germania,"€ 64,96",Pagato
+101721,2026-05-14T07:17:22,Gruber 347,italia,"41,95",spedito
+102786,05/04/2026,Bianchi 145,Francia,432.73,PAGATO
+100148,2026-05-02,Ruiz 260,Italia,"163,96",pagato
+103761,2026-05-31,Martin 338,Germania,467.55,PAGATO
+105952,2026-03-28,Bauer 238,Francia,"€ 47,58", rimborsato
+102676,18/01/2026,Moreau 190,Francia,187.09,SPEDITO
+104539,2026-05-19,Martin 117,italia,384.90,Annullato
+105940,21/06/2026,López 255,germania,"23,62",pagato
+103330,2026-05-29,Moreau 183,Spagna,"147,98",Pagato
+105019,31/01/2026,Schmidt 49,Italia,"372,53",spedito
+104317,04/01/2026,Bianchi 300,Austria,"124,52",pagato
+102185,2026-05-10T03:12:28,Gruber 240,Spagna,"2.803,30",annullato
+104408,23/02/2026,Weber 184,Germania,"69,65", spedito
+105203,14/02/2026,Dubois 376,italia,4212.47, pagato
+106643,2026-04-30,Dubois 253,Italia ,34.82,SPEDITO
+101672,2026-01-12,García 168,Germania,"€ 380,71",Spedito
+108002,06/01/2026,Gruber 97,italia,110.33,PAGATO
+100572,29/04/2026,Müller 109,Spagna,79.49, spedito
+108177,2026-01-17,García 225,Italia,"€ 5,24",Spedito
+101048,2026-06-25T10:37:05,Ferri 322,Italia,"€ 73,80",ANNULLATO
+108560,2026-04-23T18:23:40,Rossi 314,Germania,434.20,Rimborsato
+105670,2026-06-03,Weber 32,Austria,"91,54", pagato
+103820,20/05/2026,Schmidt 262, ITALIA ,305.19, pagato
+106190,18/02/2026,Ferri 158,Spagna,"€ 55,11",SPEDITO
+101463,2026-02-23T21:56:18,Ferri 301,Francia,"346,99",pagato
+104613,2026-05-29T00:28:51,Schmidt 205,Francia,108.41,SPEDITO
+107708,2026-02-18,Huber 111,italia,"3.595,53",SPEDITO
+100481,2026-02-01,Weber 153,Germania,"€ 134,69",PAGATO
+103401,2026-01-28,Müller 381,italia,26.83,Pagato
+107252,24/02/2026,Gruber 112,Spagna,196.91,Spedito
+100723,19/03/2026,Ruiz 329,Germania,"€ 292,47", annullato
+104579,2026-02-01T10:11:23,Moreau 193,Germania,1234.13, pagato
+108407,04/04/2026,Bianchi 91,Francia,"€ 2.975,87",pagato
+107093,2026-03-24,Bianchi 339,Francia,"€ 301,19",Annullato
+100098,2026-04-02,López 248,Italia,122.61, spedito
+100025,2026-04-07,Weber 341,italia,"€ 124,82", rimborsato
+101726,2026-06-06,López 273,Francia,93.47,annullato
+107447,2026-01-12,Ruiz 332,francia,133.16,pagato
+107714,01/04/2026,García 225,Germania,275.10, pagato
+102159,28/03/2026,Gruber 90,Francia,85.94,ANNULLATO
+102074,2026-02-28,Huber 63,italia,"77,70",Pagato
+107953,2026-04-27,Martin 133,Italia,"415,27",SPEDITO
+101538,2026-02-07T09:58:37,Bauer 330,Austria,78.08,Pagato
+106713,08/03/2026,García 345,Germania,122.72, pagato
+108201,15/06/2026,Bauer 22,Francia,"11,77",Spedito
+100105,2026-06-30,Schmidt 63,Spagna ,"42,83",Spedito
+107489,2026-03-16,Schmidt 184,italia,"155,86",SPEDITO
+101613,2026-03-08,Rossi 17,Francia,89.50, pagato
+107577,2026-03-17,Müller 12,Italia,228.20, spedito
+108378,2026-05-06,Ruiz 32,Austria,66.24,spedito
+102308,2026-01-19,Moreau 302,Italia,"57,10",pagato
+105407,2026-05-29,Rossi 152,Spagna,324.09,pagato
+103528,2026-03-27,García 6,Germania,198.46,RIMBORSATO
+101920,05/04/2026,Huber 174,Francia,46.29, pagato
+101090,15/05/2026,Gruber 1,Italia,132.52,Spedito
+105180,2026-01-14,Rossi 303, ITALIA ,108.58,SPEDITO
+101688,2026-04-27,Martin 28,Germania,206.77,Pagato
+104592,2026-05-09,Weber 22,Germania,282.05, pagato
+104683,2026-04-10,Ruiz 251,Austria,480.90,annullato
+105677,2026-01-18,Schmidt 111,Germania,83.99,pagato
+103514,05/05/2026,Bauer 269, ITALIA ,"198,60",Pagato
+104007,2026-06-27T05:19:32,Weber 40,Italia,"82,49",Spedito
+105868,2026-04-13,Moreau 339,Italia ,56.85,PAGATO
+102959,2026-04-02,Bauer 280,Germania,"52,89",pagato
+101674,05/03/2026,Ferri 74,Italia,"€ 238,00",SPEDITO
+102523,2026-03-25,García 114,Italia,75.73,Rimborsato
+107150,13/02/2026,Bianchi 351,Germania,173.97,Rimborsato
+101949,04/04/2026,Gruber 90,Francia,"94,59",pagato
+105226,2026-05-01T22:31:11,Müller 304,Germania,83.65,pagato
+108060,23/05/2026,Gruber 159, ITALIA ,"35,41",Pagato
+106613,2026-06-27,Weber 222,Austria,"126,03",Pagato
+103051,2026-02-18T11:26:41,López 170,Italia,"263,40", spedito
+107007,26/06/2026,Bianchi 340,Germania,"39,06",spedito
+100425,29/06/2026,Ferri 224,Spagna,697.64,pagato
+102934,2026-04-27T12:06:03,Bianchi 272,Francia,44.81,pagato
+100340,20/03/2026,Martin 396,Germania,"291,81", pagato
+105935,2026-02-25,Weber 91,Francia,97.62,spedito
+108307,2026-01-03,Bianchi 155,Francia,"272,43",Pagato
+102205,2026-04-06,Dubois 195,italia,505.95,Pagato
+106362,2026-04-14,Weber 317,italia,"€ 93,81",annullato
+108127,2026-02-03,Gruber 392,italia,"37,80",Pagato
+106941,04/06/2026,García 159,Germania,"€ 3.152,87", pagato
+100443,2026-05-04,Müller 387,Francia,"€ 164,81",pagato
+108042,2026-06-20,Moreau 253,Francia,48.98, rimborsato
+102396,2026-03-12,Müller 226,Germania,"€ 102,65",Pagato
+105237,2026-03-30,Huber 18,Austria ,"€ 94,23",annullato
+105259,22/04/2026,Dubois 221,Italia,"€ 224,62",PAGATO
+105332,26/06/2026,Dubois 148,Italia,"38,68",PAGATO
+101303,13/05/2026,Müller 105,Germania,54.01,rimborsato
+100922,2026-05-12,Schmidt 274,Spagna,"74,33",pagato
+104064,2026-04-28,Dubois 130,Francia,23.05, spedito
+103919,2026-03-27,Rossi 369,Germania,3191.41,Rimborsato
+103779,2026-05-01T10:44:00,Schmidt 205,Italia,"€ 51,88",pagato
+103703,2026-04-17,Huber 299,Spagna,"25,10",pagato
+105847,14/04/2026,Ruiz 378, ITALIA ,201.82,Pagato
+103373,2026-04-07,Ruiz 186,Spagna,4560.11,Spedito
+103495,2026-04-25,Moreau 220,italia,"€ 156,08",PAGATO
+106222,2026-02-05,Bianchi 43, ITALIA ,"€ 41,39", pagato
+108496,2026-04-01,Bianchi 212,Austria,27.07,pagato
+107741,2026-02-22T09:07:32,Schmidt 274,Germania,186.03, rimborsato
+101345,26/04/2026,Bianchi 272,Germania,"€ 175,62",spedito
+104055,2026-05-31,Martin 195,Germania,"1.102,52",Pagato
+106048,2026-05-06,Rossi 108,Germania,"€ 110,95",spedito
+105316,17/05/2026,Martin 46,Germania,"3.285,30",spedito
+105776,14/03/2026,Weber 212,Italia ,"€ 171,73",PAGATO
+101550,11/03/2026,García 137,Francia,"68,98", rimborsato
+105324,2026-03-15T01:19:37,Ruiz 271, ITALIA ,"3.256,41",spedito
+106582,06/05/2026,Huber 283,Austria,"158,35",spedito
+102268,08/04/2026,Huber 111,Germania,1604.85,pagato
+106781,2026-04-18,Dubois 164,Austria,168.11,pagato
+103650,2026-04-25,García 72,germania,"€ 42,49",pagato
+105603,17/04/2026,Dubois 121,Germania,2673.19, pagato
+104419,2026-06-04T14:16:35,Martin 229,Italia,"€ 137,68",SPEDITO
+108260,10/06/2026,Ferri 199,germania,207.51,Pagato
+104786,26/06/2026,Martin 209,italia,89.61,pagato
+107331,2026-02-25,Ferri 177,Francia,1814.57,pagato
+103930,11/04/2026,Moreau 108, ITALIA ,70.55,annullato
+104916,2026-01-21,Gruber 182,Germania,299.63,pagato
+105431,2026-06-30T13:07:05,García 201,italia,"€ 63,91",pagato
+104026,2026-02-09,Schmidt 183,italia,148.23,Annullato
+104560,19/02/2026,Müller 175,Italia,"89,67",annullato
+103635,2026-02-12,Bianchi 380,Germania,"€ 80,58",spedito
+100047,2026-05-13T03:42:35,Schmidt 32,Austria,212.07,pagato
+106101,2026-03-13T05:35:29,Bauer 164,Italia,68.04,Pagato
+105555,13/06/2026,Dubois 62,germania,37.83,pagato
+106466,2026-05-12,Dubois 122,italia,"3.355,23",spedito
+102046,2026-02-17T02:49:30,Müller 169,Italia,"495,90",PAGATO
+105174,2026-01-30,Moreau 76,Italia ,50.37,SPEDITO
+102056,2026-04-24T13:43:08,García 339,Francia,95.10,annullato
+104923,2026-01-02,Bianchi 359,Spagna,"495,79",pagato
+107842,2026-02-20,Müller 280,Spagna,"468,14",Pagato
+102375,2026-06-30,Dubois 266, ITALIA ,"168,91",pagato
+105908,2026-02-13,Gruber 269,italia,1959.45,pagato
+100529,2026-06-10,Ferri 299,Italia,"115,32",pagato
+107868,2026-04-14,García 233,Italia,"€ 2.074,87",pagato
+103089,10/02/2026,Rossi 281,spagna,"64,56", pagato
+105903,06/02/2026,Huber 176,Italia ,519.85,PAGATO
+105147,2026-04-08,Müller 358,Germania,"97,71",annullato
+100657,17/03/2026,Huber 347,Germania,32.50,pagato
+102155,2026-03-06T17:13:25,Huber 221,italia,"€ 22,64", pagato
+101589,05/01/2026,García 95,Italia,54.19,SPEDITO
+104223,2026-04-12,Ferri 283,Germania,190.44,pagato
+100552,06/03/2026,Rossi 110,Francia ,"168,32",spedito
+107270,04/03/2026,López 40,Austria,196.01,Pagato
+103812,2026-02-02,Moreau 275, ITALIA ,"3.170,48", annullato
+107512,09/05/2026,Huber 129,Italia,126.86,pagato
+107360,2026-02-09T20:10:29,Rossi 195,Germania,44.63,pagato
+108051,03/05/2026,Gruber 343,italia,83.58,Spedito
+104570,07/06/2026,Ruiz 367,germania,192.80,RIMBORSATO
+100876,04/05/2026,Weber 124,Italia,"70,90",Spedito
+102029,2026-02-03T10:59:17,Bauer 77,italia,"101,23",annullato
+100708,2026-02-14T03:54:54,Ruiz 10,Germania,"€ 191,28",spedito
+108082,26/03/2026,Ferri 339,Spagna,"41,92",PAGATO
+107924,2026-04-30,Schmidt 329,Francia,"383,34",pagato
+103079,2026-01-22,Martin 180,Germania,198.26,spedito
+105581,2026-03-11T23:32:28,Bianchi 296, ITALIA ,50.81,pagato
+102049,2026-03-29T19:37:10,Bianchi 388,Francia,397.73,pagato
+103150,2026-03-23,Schmidt 30, ITALIA ,"€ 316,70",pagato
+105748,2026-04-19,Bianchi 175,Spagna,190.21,Pagato
+105272,2026-05-22,Martin 262,francia,"€ 33,33",spedito
+104168,30/06/2026,Bauer 68,Francia,1226.29,SPEDITO
+102910,2026-01-16,Moreau 25,Italia,313.27, pagato
+104083,22/04/2026,Huber 255,Spagna,352.75,SPEDITO
+108216,17/05/2026,Ferri 156,Italia,"49,79",annullato
+100924,2026-06-18,Weber 347,Spagna,40.79,pagato
+103166,2026-04-01,Bianchi 282,Austria,"127,55",SPEDITO
+107242,23/03/2026,Dubois 180,francia,"34,51",pagato
+102447,26/02/2026,Müller 294,Germania,3831.31,Spedito
+103623,2026-01-21,Bianchi 216,Austria,51.99,pagato
+106142,22/04/2026,Ferri 381,Germania,30.79,pagato
+105758,2026-02-16T04:56:54,López 78,italia,139.21,PAGATO
+101086,29/06/2026,Huber 367,Germania,442.94,spedito
+103059,12/03/2026,Martin 119,Italia,"€ 16,94",SPEDITO
+105807,02/04/2026,Gruber 361,Italia,34.44,pagato
+100625,15/02/2026,Martin 260,Francia,"71,65",Spedito
+103940,2026-03-04,García 230,Francia,34.95,Pagato
+104506,2026-04-07,Ferri 259,Germania,98.44,pagato
+101855,2026-05-27,Bianchi 244, ITALIA ,"€ 37,62",spedito
+104157,2026-06-03,Weber 268,Germania,"117,43",Spedito
+102140,2026-03-27,García 13,Germania,"€ 4.649,39",pagato
+107297,23/04/2026,Moreau 272,Francia,1031.41,PAGATO
+108478,2026-01-26T20:24:26,Moreau 239,Austria ,92.42,spedito
+106196,2026-06-30T21:02:38,Martin 7,Austria,45.00,pagato
+100929,08/05/2026,Dubois 154,italia,47.91,pagato
+105917,30/04/2026,Ruiz 397, ITALIA ,"353,14", pagato
+105298,26/06/2026,Weber 246,Germania,29.73,pagato
+107258,2026-06-08T08:20:46,Weber 135, ITALIA ,158.91,pagato
+103199,2026-02-04,Rossi 122,Germania,"€ 46,50",pagato
+102444,06/02/2026,Martin 168,Francia,40.48, spedito
+100002,2026-01-30,Rossi 260, ITALIA ,83.88,pagato
+104662,2026-03-01,Moreau 48,italia,"€ 231,59",pagato
+105303,30/03/2026,Bauer 292,Germania,"294,65",SPEDITO
+105766,2026-04-07,Dubois 89,Italia,"241,26",rimborsato
+106847,25/02/2026,Schmidt 332,Francia,128.36, pagato
+104661,2026-05-13T01:51:31,Rossi 137,Italia,103.29,Pagato
+102382,2026-02-10,Bianchi 285,Francia,17.66,pagato
+102336,2026-05-10,Bianchi 22,Italia,139.73,pagato
+107792,2026-06-11,Schmidt 16,Germania ,"224,25",SPEDITO
+107855,2026-03-07,Moreau 287,germania,151.76,SPEDITO
+105517,2026-06-03T23:52:43,Dubois 158,germania,"32,01",spedito
+104013,2026-01-18,Schmidt 393,spagna,"€ 28,48",spedito
+102720,2026-06-15T10:20:24,Martin 309,Germania,"1.623,29",ANNULLATO
+107958,29/05/2026,Ferri 224,Germania,"€ 197,53",pagato
+101576,2026-01-28T09:24:36,Bauer 368,Germania,"€ 109,76",SPEDITO
+100745,2026-04-24T17:28:55,López 167,Germania,12.07,rimborsato
+103790,2026-02-15,Bauer 92,Spagna,"70,82", spedito
+107307,2026-06-14,López 222,Spagna,"84,26",SPEDITO
+103783,2026-02-25T19:45:12,Ferri 129,Italia ,35.06,Pagato
+100533,03/01/2026,Dubois 120,italia,"61,38",Spedito
+101071,2026-02-04,López 182,Germania,39.35,pagato
+102230,2026-02-01,Ferri 231,Spagna,"83,56",Pagato
+105220,2026-05-14T06:10:45,Huber 196,Italia,"67,42", annullato
+107168,2026-01-29,Bauer 22,Austria,"36,77",PAGATO
+104753,28/05/2026,García 59,Spagna,"€ 340,04",spedito
+106916,2026-05-20T14:04:35,Bianchi 248, ITALIA ,14.59,PAGATO
+102779,2026-05-12,Bianchi 118,Spagna,44.40,pagato
+107132,2026-03-21T01:44:15,Schmidt 174,Italia ,"151,25",spedito
+100515,2026-04-23T15:48:45,García 201,Francia,62.33,Annullato
+102467,2026-04-18,Ruiz 45,Germania,"330,00",pagato
+100731,2026-01-03,Dubois 62,Italia,"12,38",pagato
+107800,2026-06-05,Schmidt 373, ITALIA ,"98,51",pagato
+104597,2026-06-19T03:02:21,Bianchi 369,Italia,103.53,Pagato
+103888,20/04/2026,López 343,germania,"€ 91,52",spedito
+103841,2026-01-08,Weber 164,italia,514.33,Spedito
+102380,2026-04-05T01:16:16,Bauer 385,Austria,523.20,pagato
+107968,30/03/2026,Martin 226,germania,"161,40", pagato
+100942,2026-01-27,Ferri 370,Spagna,"346,77", spedito
+105336,2026-05-28,Schmidt 203,Spagna,"40,73",ANNULLATO
+103644,2026-04-13T18:51:05,Dubois 380,italia,299.62, pagato
+107369,2026-01-23,Martin 130,Italia,"35,93",PAGATO
+107285,2026-01-29,Martin 372,Italia ,"70,18", annullato
+106162,2026-02-19,Bauer 21,Francia,"85,79",pagato
+100728,2026-06-28,Müller 129,Francia,"145,36",annullato
+106743,11/04/2026,Müller 270,Francia,188.94,pagato
+102371,2026-03-20,Müller 123,Francia,"170,19",Pagato
+107603,2026-03-01,Bauer 42,Francia,"€ 34,33",spedito
+108126,22/03/2026,Gruber 214,Spagna ,"€ 226,43",SPEDITO
+102754,2026-05-02,Bauer 294,Francia,378.89,Pagato
+108279,26/02/2026,Moreau 168,Francia,39.13,Annullato
+107697,01/02/2026,Bauer 284,Spagna,48.54,spedito
+102984,2026-04-09,Ruiz 38,italia,92.93, pagato
+104848,11/03/2026,Müller 342,Francia,68.39,pagato
+101343,2026-01-15,Rossi 229,Francia,"44,62",pagato
+102781,13/05/2026,Bauer 328,Spagna,"74,60",pagato
+101993,2026-06-10,López 123,Italia,126.18, spedito
+104602,2026-06-27T05:38:54,Weber 384,italia,"49,56",Rimborsato
+100732,28/06/2026,Martin 64,Italia,"102,42", pagato
+102476,2026-01-25T15:24:06,Moreau 45,germania,"69,98",pagato
+103465,09/03/2026,Ruiz 307,Italia,164.77, pagato
+104521,2026-02-02T12:28:38,López 41, ITALIA ,73.98,pagato
+100566,25/01/2026,López 208,francia,"€ 143,38",Pagato
+107747,2026-06-19T13:28:55,Müller 177,Austria,299.66,spedito
+100345,2026-02-25,Bauer 65,Italia ,52.96,PAGATO
+102877,26/01/2026,Huber 154,Italia,48.17, spedito
+101034,2026-05-31,Bauer 68,Italia,"129,06",pagato
+101329,2026-03-20,Dubois 114,Germania,"19,52",SPEDITO
+107833,05/02/2026,Ruiz 337,Spagna,91.69, pagato
+100836,15/06/2026,Dubois 160,Italia,21.05,spedito
+103991,11/05/2026,Dubois 225,Spagna,"€ 20,94",spedito
+107918,29/04/2026,García 330,Francia,52.60,pagato
+100957,28/04/2026,Huber 346,Italia ,70.02,Spedito
+104292,2026-03-21,Schmidt 196,Germania,"358,77",annullato
+106281,01/01/2026,Müller 275,Spagna ,484.90,pagato
+101290,2026-05-05,Moreau 347,Francia,3083.20,pagato
+106449,2026-01-27T02:04:58,Moreau 323,Austria,"€ 16,30",rimborsato
+100899,2026-03-11T18:26:18,Weber 129,Italia ,615.36,annullato
+104289,2026-06-16,Ferri 44, ITALIA ,"1.971,88",SPEDITO
+107261,2026-05-01,López 215,Italia,"163,07", rimborsato
+105638,2026-05-02,Moreau 35,Germania,63.52,Pagato
+107785,10/02/2026,Ruiz 124,Germania,65.48,pagato
+108218,2026-01-23T18:22:33,Ferri 295,Italia,"€ 42,32",pagato
+101790,06/05/2026,Martin 61,Francia,207.28,pagato
+108025,2026-01-11,Bianchi 94,Italia ,47.08,PAGATO
+106935,2026-06-01T05:03:20,Schmidt 275,Italia,"€ 260,37",pagato
+103438,2026-03-21,López 243,Germania,163.46, pagato
+104994,22/05/2026,Bauer 88,Italia,"14,89",spedito
+103255,2026-01-30,Bauer 198,Francia,72.62,pagato
+105597,2026-06-24,Martin 162,Italia ,"71,46",PAGATO
+100230,2026-01-18,García 11,Italia,32.11,pagato
+101194,2026-01-30,Bianchi 381, ITALIA ,128.31,Pagato
+107913,2026-02-24,Ferri 172,Germania,187.85, pagato
+108254,2026-01-09,Rossi 169,italia,95.08,PAGATO
+101608,29/06/2026,Ruiz 385,italia,"34,04", pagato
+104976,2026-02-06T03:15:34,Weber 340,Spagna,128.00,pagato
+101311,18/03/2026,Rossi 273,Francia,106.02,PAGATO
+106352,17/03/2026,Bianchi 360,Francia,94.57,spedito
+107730,2026-03-01,García 391,Germania,"€ 48,91", spedito
+107521,2026-02-09T09:14:43,Ferri 288,Spagna ,56.47,ANNULLATO
+107115,15/03/2026,López 182,Germania,46.37,Pagato
+106859,27/05/2026,Rossi 29, ITALIA ,29.17, spedito
+100050,2026-02-10,Dubois 275,Italia,89.75,PAGATO
+100274,2026-05-23,Rossi 160,Spagna,52.57, pagato
+102773,2026-06-09T08:37:15,Bauer 70,Germania,"249,96",Pagato
+103914,05/03/2026,Weber 74,Spagna,"122,21",Pagato
+107287,2026-06-09T01:31:44,Schmidt 35,Germania,"426,89",SPEDITO
+100322,10/01/2026,Gruber 134,italia,626.13,annullato
+104940,2026-01-26,López 358,Germania,86.12, pagato
+103281,13/05/2026,Dubois 11,francia,355.09,pagato
+106161,17/01/2026,Bauer 131,Italia ,51.05,Spedito
+102656,2026-03-01T22:18:56,Ferri 106,Germania ,1886.45,Annullato
+104152,2026-04-01T08:10:12,Rossi 324,Italia ,"60,21",pagato
+106382,2026-06-12T01:39:09,Schmidt 12,Italia,"381,95",PAGATO
+101907,2026-04-11T11:13:41,Bauer 151,Spagna,"87,93",pagato
+106340,2026-03-16,Moreau 274,Austria,"112,79", annullato
+105451,02/05/2026,García 283, ITALIA ,34.91,pagato
+101915,2026-05-12T07:11:06,Rossi 224,Francia,3083.97,PAGATO
+107996,23/04/2026,Martin 341,Italia,54.74,pagato
+101718,12/05/2026,Weber 377,Francia,"76,13",spedito
+100799,19/06/2026,Gruber 63,germania,161.39, spedito
+100137,2026-02-20,Ferri 92,austria,"65,52",pagato
+103857,2026-03-19,Bauer 197,Germania,"€ 57,39",Rimborsato
+106815,2026-04-22T02:25:32,Weber 96,austria,"30,34",PAGATO
+100502,16/04/2026,Müller 295,Italia,21.44,pagato
+107240,2026-06-01T17:11:18,Schmidt 152,Germania,167.06,PAGATO
+104044,2026-06-03,Bianchi 156,Spagna,"€ 37,09",Rimborsato
+106875,2026-02-27,Huber 383,Italia,118.68,Pagato
+107644,2026-02-12T17:06:02,Weber 188,Francia,35.34,pagato
+105615,2026-06-22,Schmidt 290,francia,34.26,spedito
+100787,23/06/2026,Ferri 81,Italia,61.42,pagato
+104371,2026-03-11,Huber 221,italia,162.50,SPEDITO
+101628,2026-02-18T03:24:20,Bianchi 161,Italia ,"22,27",spedito
+103680,2026-02-17T18:40:04,Weber 281,Italia,29.91,Pagato
+105131,2026-06-02,García 30,Spagna,51.62, pagato
+104813,02/01/2026,Bauer 45,Spagna,36.86,Spedito
+101518,2026-06-07T14:55:19,Bauer 124,Italia,"50,15",spedito
+102735,2026-02-12T01:19:44,Schmidt 93,Germania,"296,76",pagato
+105919,01/03/2026,López 113,Germania,20.72,pagato
+100246,2026-06-14T09:00:56,García 292,Francia,211.32,pagato
+107458,08/01/2026,Schmidt 115,Italia ,4618.36,PAGATO
+104682,2026-01-23,García 60,Germania,174.51,PAGATO
+102415,12/02/2026,Weber 369,Germania,117.54, spedito
+103311,2026-02-25,Rossi 386,Francia,"€ 408,37",spedito
+105115,2026-06-16T03:18:32,Müller 280,Italia,234.85, pagato
+102130,2026-03-31,Ruiz 280,spagna,94.12,SPEDITO
+108375,2026-02-21,García 285,Germania,"77,01",Spedito
+107104,2026-01-04,Dubois 76,Austria,20.37,pagato
+103615,2026-02-16,López 240,Germania,32.87,PAGATO
+102567,25/04/2026,Dubois 66,germania,67.34,spedito
+103618,06/05/2026,Bauer 230,Spagna,"64,94",pagato
+102555,2026-05-18,Weber 131,Italia ,108.09,pagato
+101250,2026-04-25T02:32:04,Huber 364,Italia,"€ 91,36",ANNULLATO
+103006,2026-06-21T18:25:05,Müller 131,Spagna,"45,84",pagato
+101838,2026-02-09,López 166,Italia,58.00,spedito
+107739,31/05/2026,Martin 42,Austria,99.47,pagato
+106796,2026-03-05,García 368,Italia ,1479.25,pagato
+107408,2026-03-15T04:32:16,Rossi 88,Austria,104.45,pagato
+104529,02/02/2026,Moreau 306, ITALIA ,"2.883,65",Pagato
+106378,21/04/2026,Gruber 136,francia,"€ 138,50",pagato
+104900,22/04/2026,Martin 222,italia,152.53,pagato
+108113,2026-05-07,García 249,Italia,21.71, spedito
+104457,2026-03-27,Huber 115,Austria ,"204,46", spedito
+103859,2026-06-24T02:28:31,Müller 381,francia,2881.95,annullato
+108024,2026-03-13,Bianchi 289,Italia,"652,76",Annullato
+106489,2026-06-26T09:23:25,Müller 184,italia,"€ 171,34",PAGATO
+103845,21/06/2026,Huber 46,Spagna ,"€ 71,41",pagato
+103489,2026-01-04,García 7,italia,69.32,pagato
+105847,14/04/2026,Ruiz 378, ITALIA ,201.82,Pagato
+102182,2026-06-05,Rossi 311,francia,"€ 100,22", pagato
+108233,07/04/2026,Ferri 179,italia,180.29,PAGATO
+105958,2026-03-02,Ferri 228,Spagna,62.13,PAGATO
+107589,26/06/2026,Bianchi 9,Italia ,14.44,pagato
+107101,04/03/2026,Martin 12,Italia,116.56,Pagato
+104259,2026-03-14,Huber 285,Germania,48.35,Pagato
+104853,2026-03-25,Moreau 364,Francia ,49.29,pagato
+105033,2026-06-21,Müller 317, ITALIA ,"39,71",spedito
+105629,2026-04-14,Weber 159,Italia ,131.27, pagato
+100058,2026-01-05,Ferri 47,italia,49.96,spedito
+104887,2026-03-06,Bauer 212,Francia,27.37, pagato
+108529,2026-02-27,Bianchi 331,Germania,"20,43",pagato
+100499,2026-04-11,Huber 55,Spagna,24.14,pagato
+105885,2026-03-19,Moreau 75,Francia,191.80,Annullato
+105933,2026-06-07,Müller 49,Germania,380.08,pagato
+103477,2026-04-12,Martin 169,Italia,93.56, spedito
+100618,2026-02-08,Ferri 203,Spagna,"492,20",Pagato
+100740,2026-03-30,Bianchi 236,italia,147.67,pagato
+106046,2026-03-13T16:01:02,Müller 341,Germania,"329,99", pagato
+107596,04/06/2026,Gruber 238,Francia,"129,50",spedito
+103833,2026-02-16T23:43:38,Moreau 37,Italia ,231.93,pagato
+100967,2026-04-25,Rossi 13,Spagna,349.24,spedito
+105290,04/05/2026,Müller 338,francia,122.02,rimborsato
+107159,2026-01-19,Ruiz 119,Italia,"211,20",spedito
+100932,2026-04-13,Gruber 191,Spagna,22.31, pagato
+105604,2026-04-27,Müller 21,italia,57.83,Pagato
+100402,2026-01-26,Weber 77,italia,"29,53",Pagato
+103424,2026-04-05,Gruber 153,italia,4034.17,ANNULLATO
+103342,2026-04-22,Bauer 138,Italia,95.70,pagato
+107326,2026-06-03T18:49:45,Dubois 259,Germania,46.53,annullato
+101306,2026-05-01,Rossi 78,Austria,"€ 62,07",spedito
+106515,2026-04-18T09:01:53,Müller 160,Germania ,328.03,PAGATO
+104069,06/01/2026,Müller 329,Italia,"79,80",PAGATO
+107137,2026-05-28T20:16:04,Huber 388,Germania,"66,87",spedito
+104894,2026-05-11,Müller 103, ITALIA ,60.25,PAGATO
+104686,2026-02-06,Bauer 359,Spagna,1699.80,rimborsato
+102061,2026-06-21,Ruiz 99,Germania,"89,33",PAGATO
+100516,2026-02-01,Ruiz 75,Germania,"367,60",Spedito
+105562,01/05/2026,Bianchi 140,Austria,44.50,spedito
+102290,28/03/2026,García 294, ITALIA ,"166,87",pagato
+105414,2026-05-15,Dubois 60,germania,15.63,pagato
+108315,2026-03-24,Müller 302,Italia,156.83,SPEDITO
+105709,2026-01-21,López 342,Italia,102.80,Spedito
+106405,2026-05-07,Rossi 277,Germania,40.22,PAGATO
+101941,27/06/2026,Ferri 217,Austria,"11,45",RIMBORSATO
+105258,2026-04-06,Müller 26,Germania,60.89,pagato
+106946,2026-01-15T05:05:07,Ruiz 68,Germania,"€ 89,37",rimborsato
+105841,2026-03-13,Ferri 318,Francia,344.82,pagato
+108602,2026-05-02T08:14:28,García 135,Spagna,45.80,Pagato
+100435,2026-06-21,Dubois 17, ITALIA ,"68,26",Pagato
+101069,2026-01-10T09:10:52,Dubois 270,Francia,301.45, pagato
+104968,15/03/2026,Martin 339,germania,"€ 33,43",Annullato
+105046,2026-06-28T11:11:42,Bauer 156,Germania,31.54, pagato
+108535,2026-04-01,Gruber 252,Spagna,141.36,pagato
+102863,2026-03-05,Ruiz 36, ITALIA ,229.85, rimborsato
+101693,21/05/2026,Ruiz 218,Austria,387.35,spedito
+107247,16/01/2026,Moreau 281,Francia ,23.16,pagato
+100999,2026-05-22,Gruber 41,Italia,137.75,Pagato
+108546,06/06/2026,García 244,Spagna ,"1.001,25",pagato
+107080,2026-01-06,Martin 298,Spagna,"81,23",pagato
+106136,2026-03-09,Dubois 397,Austria ,84.79,RIMBORSATO
+103924,2026-01-06,López 340,Francia,583.91,Pagato
+101510,2026-01-13T20:39:45,Bianchi 262,Germania,4603.91,pagato
+105018,2026-01-29T08:06:04,Schmidt 165,Italia,46.53,Spedito
+100116,2026-03-19,Schmidt 264,Austria,202.33, pagato
+107829,2026-01-30,Weber 230,Italia,"22,36",spedito
+103681,2026-03-23,Bauer 143,Spagna,174.03, spedito
+104987,2026-03-08,Schmidt 373,italia,"55,32",pagato
+107992,29/04/2026,Weber 183,italia,81.36,pagato
+101951,2026-06-13T12:45:40,Moreau 386,Francia,33.92,RIMBORSATO
+107711,17/01/2026,Dubois 363,Francia,456.21,annullato
+107044,2026-01-21,Rossi 127,Italia,"160,67", rimborsato
+101014,2026-02-22T13:14:22,Bianchi 168,italia,157.26,ANNULLATO
+100916,2026-03-14T07:55:35,Huber 174, ITALIA ,"84,72",pagato
+107516,13/06/2026,García 258,Italia,112.16,Spedito
+102346,2026-01-23,Bianchi 77,Austria,170.94,PAGATO
+101272,2026-06-15,López 377,Italia,68.86,pagato
+105275,2026-05-08,García 75,Italia,68.88, spedito
+108442,30/06/2026,Schmidt 312,Italia,18.52,spedito
+103971,14/03/2026,Bauer 151,Francia,"38,99",pagato
+107083,2026-01-12,Martin 20,francia,"281,94",SPEDITO
+105924,2026-01-30,Ruiz 174,Austria,81.80,Annullato
+104671,2026-02-09,Martin 187,Spagna,"37,17",Rimborsato
+104086,22/05/2026,Martin 227,Francia,"56,17", spedito
+103549,2026-03-08T05:40:16,Gruber 203,Germania,59.98, pagato
+106495,2026-06-15T06:45:37,Dubois 237,Germania,"€ 79,90", pagato
+102822,2026-01-26T00:42:21,Martin 253,Francia,142.01,SPEDITO
+106230,2026-06-28,Huber 39,Austria,"€ 63,32",spedito
+107663,2026-01-13,Schmidt 45,Spagna,45.98, pagato
+107454,2026-03-23,Bianchi 364,italia,167.30, pagato
+106126,2026-06-06,Ruiz 383, ITALIA ,145.25,annullato
+108578,05/01/2026,Weber 300,Germania,403.23,spedito
+108270,2026-02-15T13:38:52,Huber 306,germania,61.83,Pagato
+107971,12/04/2026,García 279,Austria ,"56,92", pagato
+104847,13/06/2026,Ferri 389,Italia ,"1.878,52",PAGATO
+104536,2026-01-20,Bianchi 113,Spagna,"593,75", pagato
+105177,2026-03-04T08:27:52,García 110,Germania,1343.07,Pagato
+100185,16/01/2026,Gruber 69,Francia,"125,26",Spedito
+100119,2026-03-23,Martin 226,Germania,"€ 49,93",Pagato
+100694,2026-05-19T18:13:49,Gruber 385,italia,9.79,Spedito
+100718,2026-01-11T09:34:33,Ferri 324,Spagna,"72,47",Pagato
+101133,05/03/2026,Moreau 14,Francia,"86,61",annullato
+107774,04/05/2026,Müller 311,Francia,"80,98", pagato
+107903,2026-05-16,Weber 7,Spagna,"€ 89,66",pagato
+103867,2026-06-21,Moreau 214,italia,632.11,Spedito
+104499,2026-05-31T09:10:31,Rossi 25,germania,206.32, rimborsato
+100028,2026-05-22T23:26:58,Weber 198,Italia,240.24,spedito
+106732,2026-05-03,Weber 321,italia,"€ 43,38",PAGATO
+101421,2026-06-14T17:28:29,Bianchi 394,Spagna,60.03,Pagato
+100715,2026-02-16,Ruiz 206,italia,"€ 624,90", spedito
+103185,2026-04-25,Moreau 299,italia,"29,92",Pagato
+101064,2026-06-06,Schmidt 47,Francia,"12,91",pagato
+102099,2026-03-02,Rossi 58,Germania,"150,56", pagato
+105966,14/05/2026,Ruiz 131,Germania,"93,88",annullato
+102099,02/03/2026,Rossi 58,Germania,"150,56", pagato
+105254,2026-01-06,López 367,spagna,87.70,pagato
+104565,2026-06-22,Gruber 92, ITALIA ,140.25,rimborsato
+106081,2026-03-31,Weber 179,Francia,"114,89",pagato
+104104,2026-01-15T06:09:50,Bianchi 20,Spagna,15.17,pagato
+107256,2026-01-18T00:58:34,Schmidt 360,Austria,90.07, pagato
+105790,2026-05-29T01:22:17,Martin 221,Austria ,"€ 120,21",spedito
+102115,04/02/2026,Weber 334,Spagna,49.64, pagato
+106057,2026-01-03,Martin 256,Spagna,866.54,pagato
+107699,22/04/2026,Dubois 33,Germania ,39.00,rimborsato
+106634,03/06/2026,Schmidt 148,italia,"104,48",PAGATO
+100058,2026-01-05T11:38:01,Ferri 47,italia,49.96, spedito
+100971,2026-01-30,Ruiz 331,italia,"4.181,20",PAGATO
+102989,2026-02-08,Müller 185,Italia,"76,50",pagato
+105268,04/04/2026,Dubois 280,spagna,"€ 197,35",Spedito
+105024,10/02/2026,Dubois 120,Francia,"115,26",pagato
+103981,2026-06-25,Bianchi 381,Germania,"94,81",Spedito
+101218,2026-03-24,Ferri 297,Austria,"70,67",annullato
+106948,2026-04-20T17:22:35,Martin 70,Germania,"€ 146,47",pagato
+103291,2026-03-23T23:00:48,Huber 374,Germania,"804,94",pagato
+102675,2026-02-02T21:26:27,Huber 164,Germania,57.09, pagato
+101446,2026-05-15,Müller 354,Francia,261.55,pagato
+103434,2026-04-20,Müller 85,Spagna,"17,58", spedito
+108489,07/06/2026,Rossi 141,Francia,"399,65",pagato
+100670,2026-01-30,Bianchi 86,Germania ,53.88,PAGATO
+105209,2026-05-31,Rossi 387,Italia,"155,08",spedito
+107061,2026-02-28T23:59:17,García 89,Francia,122.30,Rimborsato
+106475,2026-03-22,Rossi 198,Francia,291.63,Pagato
+102435,2026-01-10,Bianchi 350,Germania,23.07,RIMBORSATO
+103761,2026-05-31,Martin 338,Germania,467.55,Pagato
+107851,18/01/2026,Bianchi 50,Germania ,71.33,pagato
+100042,2026-01-25,Martin 400,Germania,182.55,Spedito
+105419,20/02/2026,Weber 358,Francia,228.05, spedito
+100246,2026-06-14T09:00:56,García 292,Francia,211.32,Pagato
+107744,2026-02-15,Ruiz 191,Austria,"83,74",Rimborsato
+106153,2026-06-03,García 247,italia,"119,28", spedito
+108404,2026-01-14,Martin 270,italia,81.00,Spedito
+101367,2026-05-27,Weber 383, ITALIA ,"142,82",Pagato
+107200,2026-01-08,López 360,italia,247.90,pagato
+104665,12/06/2026,Gruber 174,Austria,"96,66",RIMBORSATO
+100159,2026-04-24,Ferri 367,italia,"€ 67,09", pagato
+100264,2026-04-09,García 239,Francia,26.46,Spedito
+106314,2026-06-10,López 395,Germania,"227,76",spedito
+108456,22/02/2026,Ruiz 232,italia,65.30,Pagato
+101350,2026-06-01,Gruber 58, ITALIA ,"€ 56,12", pagato
+102714,25/05/2026,Weber 131,italia,11.14,pagato
+106781,2026-04-18T08:42:18,Dubois 164,Austria ,"168,11",PAGATO
+105612,12/06/2026,Moreau 373,Germania,230.64,pagato
+106453,2026-05-24T00:21:29,Gruber 367,Italia,"€ 129,55",PAGATO
+102248,2026-05-09,Bauer 397,Austria,40.43,Pagato
+100091,2026-05-24,Ruiz 257,italia,65.59, annullato
+100180,2026-03-31,Gruber 324,Francia,97.99, spedito
+108174,23/01/2026,Weber 144,Germania,"71,98", pagato
+101155,08/05/2026,Martin 362,austria,95.50, spedito
+107449,22/06/2026,Martin 30,Germania,16.48,spedito
+105097,2026-06-03,López 12,francia,88.83,spedito
+106404,31/01/2026,Huber 190,germania,"€ 177,52",pagato
+107062,12/02/2026,Rossi 123,Spagna,458.91,RIMBORSATO
+101566,2026-04-19,Dubois 118,germania,1658.23,spedito
+104941,10/02/2026,Schmidt 98,Francia,"84,91",PAGATO
+102621,2026-02-13,Gruber 85,Germania ,4734.90,PAGATO
+100295,2026-01-21T19:52:27,Huber 221,Spagna ,41.01, pagato
+101763,2026-04-07,López 3,Germania ,44.10, pagato
+104892,2026-03-12,Martin 109, ITALIA ,149.35,SPEDITO
+102615,2026-06-25,Martin 47,Austria,"65,42",ANNULLATO
+104305,2026-02-13,Moreau 109,Francia,"€ 140,42", spedito
+107056,2026-01-30,García 46,Austria,174.46,spedito
+107654,2026-01-19,Bianchi 243,Francia,"167,40", pagato
+102315,2026-05-12,Rossi 114,Francia,197.98,rimborsato
+100892,2026-04-21,Müller 383,Germania,"77,15",PAGATO
+105312,2026-05-28,García 197,Germania,"€ 184,44",spedito
+100378,08/04/2026,Bianchi 191,italia,"395,03",spedito
+108516,2026-05-26,Martin 50,Germania,42.71,pagato
+108180,2026-06-19,López 338,Austria,26.75,PAGATO
+104131,2026-02-03T02:49:11,Schmidt 359,Francia,"€ 90,85", pagato
+102917,2026-03-17T22:56:25,Huber 364,Germania,"137,91", spedito
+106893,2026-05-27,García 399,Francia,"€ 41,35",Annullato
+104485,2026-03-15,Huber 186,Italia,17.96,Annullato
+106393,2026-02-25,Müller 285,Francia ,536.90, pagato
+102397,21/05/2026,García 290,italia,30.52,PAGATO
+106267,11/01/2026,López 15, ITALIA ,335.84, pagato
+102457,24/02/2026,Gruber 196,francia,40.67, spedito
+101925,18/06/2026,Dubois 365,Spagna,268.71,Pagato
+106653,11/02/2026,Bauer 34,italia,86.36,rimborsato
+102275,2026-06-28,Ferri 220,germania,"117,76",PAGATO
+101113,26/02/2026,Rossi 349,Italia,"85,63",SPEDITO
+105974,2026-03-07,Huber 266,Germania,"166,05",spedito
+102893,2026-03-25,Müller 328,Francia,129.11,pagato
+101894,23/01/2026,Müller 157,Francia,167.89, pagato
+103317,2026-04-05T11:19:52,Moreau 289,Germania,"214,12",pagato
+106044,22/06/2026,Dubois 79,Germania,78.33,annullato
+103596,2026-05-24,Müller 72,Francia ,"€ 153,32", pagato
+102119,2026-05-09,Rossi 98,italia,"€ 175,91",pagato
+102849,2026-06-18,Ferri 374,Germania,"62,88",spedito
+108396,13/06/2026,Müller 242,Spagna,"71,03",Pagato
+108312,26/05/2026,Dubois 236,Germania,87.74,annullato
+102819,2026-04-05,Dubois 38,italia,"335,66",pagato
+101037,19/04/2026,García 206,italia,"89,25", pagato
+100642,2026-01-06T08:14:56,Ruiz 307,germania,"20,78",Pagato
+106600,2026-03-27,Ruiz 360, ITALIA ,"288,20",SPEDITO
+103004,2026-04-07,Müller 88,Francia,81.97,spedito
+107784,2026-03-19,Bianchi 318,Italia,115.54, annullato
+108349,2026-04-13,Ruiz 99,Italia,"€ 37,40",pagato
+100202,20/03/2026,Rossi 167,Francia,"69,70",Pagato
+104058,2026-01-06,Schmidt 31,Francia,597.95,PAGATO
+103371,2026-05-16,Martin 382,Francia,3624.26,pagato
+106590,15/06/2026,Gruber 62,francia,"€ 26,12",spedito
+106097,2026-06-24,Bianchi 111,Italia,"106,72", pagato
+107478,2026-02-06,López 81,Germania ,179.89,SPEDITO
+103248,17/03/2026,Gruber 17,Francia,"€ 41,15",Pagato
+105666,2026-04-24T08:38:07,Dubois 172,Italia,172.74, pagato
+100989,2026-01-28,Ruiz 326,Spagna,148.75,spedito
+103547,2026-03-13,López 85,Spagna,217.95,Pagato
+101138,2026-04-06,Moreau 199,Germania,36.24,Pagato
+101886,05/02/2026,Weber 138,Italia,"€ 167,95",PAGATO
+104002,2026-03-21,García 346,italia,49.89,Annullato
+107795,2026-05-11T09:55:30,Moreau 124,Italia,"52,35",PAGATO
+102975,22/03/2026,Bauer 36,Italia ,"229,27",pagato
+107438,12/03/2026,Bauer 177,Italia ,"€ 240,76", spedito
+106535,2026-04-05T10:51:13,Rossi 182,Italia,"194,14",pagato
+108120,13/02/2026,Gruber 213,Germania,242.69, pagato
+100303,18/02/2026,Schmidt 54,Francia,66.26,pagato
+103081,2026-05-28T17:49:34,Ferri 244,Germania,"1.762,36",pagato
+108236,23/02/2026,López 191,Francia,"49,35",SPEDITO
+102209,2026-02-28T22:53:50,López 385,Italia,"106,40",annullato
+105704,2026-02-27T11:49:12,García 166,Germania ,117.23,Annullato
+105361,2026-04-05,Moreau 70,Italia,"€ 198,98", pagato
+107986,2026-05-28,Weber 345,germania,33.99,pagato
+102419,2026-05-22,Huber 320,Germania,280.67,pagato
+101534,2026-01-23,Huber 268,Germania,84.29,SPEDITO
+106562,2026-03-28,Moreau 372,Germania,"167,66",SPEDITO
+107004,2026-05-07,Ferri 345,Spagna,111.68, spedito
+108470,2026-04-02T15:56:29,Martin 122,Italia,"253,81",SPEDITO
+101563,2026-04-27,Gruber 274,Spagna,80.78,pagato
+105673,2026-04-03T10:22:05,Schmidt 158,francia,49.74, spedito
+101682,2026-06-29,Huber 365,Germania,"24,87",ANNULLATO
+104032,2026-02-13,Ruiz 266,Italia,"155,25",PAGATO
+104354,24/04/2026,Weber 270,Francia,"€ 45,34",pagato
+105784,2026-02-12,Müller 273,italia,"21,69",Pagato
+104016,10/06/2026,Gruber 260,Italia ,671.75,pagato
+107553,2026-06-18,Moreau 306,Spagna,"198,79", annullato
+100457,2026-01-01T06:03:14,Martin 49,Italia,"104,70",PAGATO
+101221,2026-02-17,Müller 307,Italia,196.61, pagato
+103413,2026-03-19T03:31:14,Ruiz 55,Spagna ,164.21,Pagato
+106833,2026-05-13,Ferri 335,Francia ,115.35,rimborsato
+107777,2026-04-25,Dubois 278,Spagna,"€ 35,64", pagato
+101107,16/06/2026,Schmidt 79,Austria,31.83, spedito
+104855,2026-02-28T03:56:42,Dubois 75,Spagna,"81,04",spedito
+100466,19/03/2026,Bauer 220,Italia,191.56,PAGATO
+102585,2026-01-17,Dubois 313,Spagna,203.25,PAGATO
+106458,2026-03-12T22:39:01,Rossi 129,Austria,"€ 46,02",spedito
+105001,2026-01-18,Huber 177,Germania,"€ 395,47",spedito
+102040,2026-02-19,García 128,Italia ,133.37,SPEDITO
+108301,15/01/2026,Schmidt 330,Italia,"135,43",pagato
+106680,2026-03-15,Moreau 146,Italia,219.54,spedito
+107673,2026-04-06,Bianchi 338,spagna,104.11, spedito
+102568,06/06/2026,Gruber 187,Italia,"€ 155,26",spedito
+102464,2026-02-04,López 264,Germania ,"312,25",Pagato
+103915,2026-06-07T16:50:42,Müller 64,Germania,"307,58",pagato
+107750,2026-03-12T07:37:27,Huber 309,Francia ,"3.027,13",pagato
+106758,2026-02-05,Rossi 304,Germania,"€ 86,56",Pagato
+100955,25/05/2026,Weber 251, ITALIA ,60.58,pagato
+104439,2026-06-21,López 205,Italia,"€ 25,93",spedito
+103076,2026-03-14,Ruiz 193,Francia,"110,91",spedito
+108167,29/05/2026,Dubois 229,Francia,"€ 224,99",pagato
+103068,2026-03-18T00:03:21,Weber 299,Germania,"€ 127,49",PAGATO
+104142,2026-04-28T14:15:34,Huber 205,italia,"146,61", pagato
+100055,2026-04-03,Martin 355,Germania,96.80,pagato
+103339,12/05/2026,Ruiz 320,Francia,21.26, spedito
+100451,05/01/2026,Rossi 224,Germania,"134,37",spedito
+106384,2026-01-12T08:26:08,Weber 50,Italia,35.39,pagato
+102590,2026-04-26,López 254,Germania,"214,89",Spedito
+103498,18/05/2026,Ruiz 199,Italia,"100,24",SPEDITO
+106453,2026-05-24,Gruber 367, ITALIA ,"€ 129,55",PAGATO
+103944,2026-06-15T16:25:23,García 175,Francia ,"34,11",PAGATO
+103456,2026-05-20,Schmidt 387,Spagna,"€ 110,92",Spedito
+107668,2026-01-23,Dubois 62,italia,14.86,pagato
+101592,2026-03-02,Moreau 159,Italia,91.23,spedito
+103146,2026-04-18T01:02:41,Bianchi 130,Italia,107.99, pagato
+102819,05/04/2026,Dubois 38,Italia,335.66, pagato
+108591,21/02/2026,Martin 281,italia,"€ 101,21",PAGATO
+106866,2026-03-15,Gruber 38,Germania,185.19, pagato
+106682,2026-03-03,Moreau 296,Italia,"€ 127,19",pagato
+104187,2026-02-05,Dubois 325,Italia,"186,81",RIMBORSATO
+108039,2026-04-07,López 342,Germania,1096.87,Pagato
+107309,2026-06-25,Rossi 95,Italia,"3.008,14",Pagato
+104137,2026-02-05T10:48:33,Bianchi 274,Italia,17.99,pagato
+104365,2026-04-07T02:54:49,Gruber 360,Germania,"€ 96,35",spedito
+107424,2026-01-15T09:04:12,Ruiz 263,Germania,483.46,pagato
+102770,2026-04-24,Bianchi 274,Italia,"1.571,46", annullato
+106786,2026-01-27,Ferri 161,Austria,"45,93",Pagato
+108008,2026-06-30,Martin 312,italia,"105,27",pagato
+102009,2026-02-12T19:23:40,Bauer 203,Austria,"€ 26,46",Pagato
+102039,2026-04-22,Dubois 354,Germania,45.82,spedito
+108357,2026-04-18,López 196,Italia,68.78,Pagato
+108381,08/05/2026,Martin 182,Germania ,"127,23",spedito
+108584,2026-01-17,Weber 187,Francia,"61,23",Pagato
+107004,07/05/2026,Ferri 345,Spagna,111.68,SPEDITO
+108582,2026-03-09T18:00:12,Ruiz 168,italia,"161,99",pagato
+103073,2026-01-24T05:15:20,Martin 126,Francia,188.57, pagato
+103975,13/03/2026,Bauer 68,Austria,18.68,Rimborsato
+101600,03/04/2026,Schmidt 248,Francia,121.65,pagato
+100317,2026-02-15,López 119,Italia,119.03, rimborsato
+101167,2026-04-14,Martin 49,Spagna,183.36,pagato
+107682,2026-04-01,Bauer 222, ITALIA ,49.26,pagato
+108036,2026-06-23,Huber 37,Germania,54.00,Spedito
+106911,2026-04-02,Ferri 222,Germania,37.39,pagato
+108345,2026-03-31,Dubois 81,Spagna,"156,83",pagato
+101325,2026-04-08T01:17:22,Weber 267,Germania,205.60,annullato
+106704,2026-05-13T04:31:32,García 375, ITALIA ,124.23, spedito
+101008,2026-03-28,García 376, ITALIA ,"€ 31,03", spedito
+105567,09/05/2026,García 57, ITALIA ,"392,84", annullato
+104076,2026-01-26,Dubois 99,Francia ,"115,37",pagato
+101154,2026-02-18T06:11:55,Ferri 192,italia,208.76,PAGATO
+101869,20/03/2026,García 240,Italia ,"21,09", spedito
+100782,2026-02-06,Bianchi 355,Italia,402.28,SPEDITO
+104770,2026-03-03,López 377, ITALIA ,46.86,Pagato
+104690,2026-05-04T06:22:41,Weber 71,Italia,65.36, spedito
+106928,2026-06-27,Bianchi 86,Spagna,"387,21", pagato
+102536,2026-06-08,Rossi 298,Spagna,51.50,spedito
+101757,2026-05-01T19:41:16,Rossi 232,Germania,132.78,spedito
+105925,2026-03-19T22:32:18,García 161,Germania,60.92,PAGATO
+106763,27/05/2026,Martin 12,Francia,"154,63",annullato
+100208,2026-03-18,Ruiz 25,Germania,"€ 27,00",Annullato
+106076,2026-01-07,Weber 63,germania,478.99,SPEDITO
+102246,25/03/2026,Weber 44,Italia,"296,19",SPEDITO
+105265,2026-01-15,Ferri 206,francia,79.59,pagato
+101479,2026-03-13,Schmidt 61,germania,"89,33", spedito
+106483,2026-02-06T20:28:58,Müller 14,Francia,"€ 388,96", spedito
+106735,11/01/2026,Bianchi 370,Spagna,"126,32",pagato
+106748,2026-01-14,Dubois 76,italia,200.61,pagato
+102588,07/04/2026,Dubois 169,Spagna,40.30,annullato
+102795,2026-01-04,Moreau 85,Germania,"€ 117,28",Annullato
+101730,05/03/2026,Gruber 134,Spagna,"150,02",pagato
+102176,2026-03-14,Ferri 134,Francia ,349.41, pagato
+105190,23/01/2026,Rossi 332, ITALIA ,"53,11",spedito
+108146,27/05/2026,Huber 256,Germania,"€ 149,05",Rimborsato
+100369,26/01/2026,Rossi 34,Italia,2914.91, pagato
+100566,2026-01-25,López 208,Francia,143.38,pagato
+103557,04/03/2026,Rossi 197,Germania,66.15,PAGATO
+101174,12/01/2026,Weber 288,Italia,38.56,annullato
+106327,2026-06-22T03:31:03,García 75,Francia ,"101,81",pagato
+105440,2026-06-11,Moreau 46,Francia,"44,47",annullato
+104206,2026-06-13,Gruber 239,Spagna,89.03, spedito
+102777,2026-06-25,Rossi 14,Spagna ,"154,59",spedito
+105645,2026-06-04T01:48:42,Huber 322,Germania,"101,24",pagato
+106684,2026-02-04T04:14:09,Schmidt 150, ITALIA ,"148,64",spedito
+101445,2026-02-25,Martin 315,Italia ,178.02,rimborsato
+103534,2026-06-22,Ruiz 145,Germania,148.70,Pagato
+107416,2026-03-11,Schmidt 52,Italia,98.88,PAGATO
+105249,2026-01-03T02:32:53,Schmidt 301,Italia,46.13,spedito
+100637,2026-06-19,Schmidt 50,Italia,"298,97",pagato
+103757,2026-04-11,Müller 191,Germania ,24.95,PAGATO
+107072,2026-04-26T08:38:26,Martin 377,Italia,53.16, pagato
+107823,2026-03-16,Huber 303,Italia ,144.86,PAGATO
+102760,30/05/2026,Müller 380,Francia,100.62, pagato
+104219,2026-04-21T19:53:49,Weber 250,Austria,70.05,spedito
+101360,30/04/2026,Moreau 100,Spagna,89.45,Pagato
+106966,2026-01-01,García 209, ITALIA ,"252,65",annullato
+100354,2026-02-12T08:35:29,Rossi 288,italia,"43,48",RIMBORSATO
+106675,2026-04-12T03:14:16,Martin 9,italia,466.06,spedito
+107098,08/04/2026,Müller 269,Germania,"61,57",rimborsato
+108475,18/01/2026,García 252,Germania,"106,70",pagato
+106305,17/06/2026,Bianchi 17,Italia,"€ 128,59",pagato
+105472,2026-01-18T23:08:56,Gruber 364,Germania,"238,55",Pagato
+103220,2026-04-26,Müller 5,Francia,76.76,PAGATO
+107110,03/03/2026,Ferri 150,Italia,90.54, rimborsato
+102473,21/03/2026,Dubois 229,Spagna ,"€ 164,38",pagato
+107270,2026-03-04T22:49:03,López 40,Austria,196.01,PAGATO
+102501,2026-01-26,Rossi 122,Germania,18.12,Spedito
+107012,2026-02-22T04:01:47,Müller 387,Austria,"211,80", spedito
+104658,2026-01-22,García 306,Francia,"2.783,36",pagato
+100156,2026-04-03T03:59:58,Bauer 46,Germania,"€ 36,88", spedito
+108088,14/06/2026,Müller 109,Francia,497.91, pagato
+107878,2026-06-08,Dubois 375,Spagna,46.78,pagato
+100078,2026-03-19,Dubois 303,Germania,149.99, rimborsato
+107559,2026-02-03,Martin 258,italia,76.41,Pagato
+101668,18/01/2026,García 382,Germania,"€ 49,97",spedito
+104998,2026-03-12,Bianchi 215,Francia,167.72,Rimborsato
+104946,21/05/2026,Bianchi 38, ITALIA ,122.58,spedito
+106604,2026-05-15T06:12:14,Ruiz 340,Germania,191.84,annullato
+102606,18/02/2026,Weber 319,Spagna,179.51,PAGATO
+100420,2026-05-08,Müller 172,Italia,90.49, pagato
+103852,2026-04-21,Bauer 352,Germania,"190,14",Pagato
+104201,2026-04-07,Rossi 82,Francia,"192,88",Pagato
+102598,2026-01-08,García 387,Italia,103.60,Annullato
+101385,2026-06-22,Huber 237,italia,"€ 367,15",Pagato
+105528,2026-04-11,Weber 199,Germania,531.61, pagato
+101965,2026-03-13,Bianchi 83,Spagna,166.72,PAGATO
+102698,2026-05-02,Bianchi 381,germania,"2.146,61",pagato
+103266,2026-05-08,Ruiz 11,italia,"€ 198,44", pagato
+105690,2026-06-08,Müller 219,Germania,"166,55", rimborsato
+107815,07/02/2026,López 350,Germania,24.51, pagato
+101161,2026-05-22,Dubois 37,Germania,"2.648,14",SPEDITO
+106293,2026-01-09,Rossi 116,Italia,68.38,annullato
+104729,22/06/2026,Ferri 109,Italia,"53,28",Spedito
+106334,2026-05-02,Gruber 374,Italia,66.92,RIMBORSATO
+106856,2026-04-07,Bauer 345,Francia ,"275,86", pagato
+104123,2026-04-04,Martin 32,austria,"322,16",SPEDITO
+106906,19/01/2026,Weber 301,Francia,"321,22",SPEDITO
+104545,2026-03-22,Ruiz 120,italia,"116,87", spedito
+104511,15/05/2026,Dubois 296, ITALIA ,150.01,Pagato
+104863,08/06/2026,Rossi 89,Italia,57.90, pagato
+107510,2026-03-17T22:06:53,Schmidt 299,Germania,"33,64",pagato
+105763,27/05/2026,Huber 243,Francia,"€ 992,33",spedito
+101782,29/03/2026,Müller 336,Italia,"128,31",spedito
+107888,2026-01-25T06:35:37,Gruber 340,Spagna,104.18,SPEDITO
+105530,2026-04-28T13:17:42,Ruiz 7,Spagna,231.05,Pagato
+101936,16/06/2026,Müller 19,italia,202.25, spedito
+101412,11/01/2026,Weber 107,Italia ,"190,11",spedito
+105852,2026-03-26,Müller 18,Spagna,"53,05",SPEDITO
+107524,2026-06-13T02:21:41,López 175,Italia,"€ 526,02",Rimborsato
+104414,2026-02-10,Huber 270,Spagna,"€ 14,32",pagato
+105293,2026-02-13,Martin 143, ITALIA ,610.61, pagato
+107501,2026-06-05,López 130,spagna,132.65,pagato
+100009,2026-01-29T00:16:38,Gruber 293,italia,115.17, spedito
+103045,07/06/2026,Ferri 58,italia,344.94,pagato
+101526,16/01/2026,García 78,Germania,"126,64",ANNULLATO
+105105,09/06/2026,Gruber 274,Germania,"104,25",Spedito
+104653,01/04/2026,Ruiz 11,germania,"€ 335,71", pagato
+104226,2026-05-15,López 4,spagna,"46,91",Spedito
+107948,07/04/2026,Rossi 40,italia,113.09, annullato
+101786,01/06/2026,Moreau 293,Italia,"€ 8,19", rimborsato
+101233,2026-06-03T17:04:19,García 321,Austria,105.52,Spedito
+104039,2026-03-17,Ferri 280,Italia,"100,09",Pagato
+102968,2026-05-09T08:09:10,López 382,Italia,"108,58",pagato
+107336,2026-03-28,Bianchi 356,Germania,240.86,spedito
+107789,2026-04-23,López 196, ITALIA ,160.49,PAGATO
+106063,2026-06-03,Martin 125,Francia,220.44,pagato
+104447,2026-04-09,López 80,Italia,"18,87", pagato
+105479,2026-03-08T14:42:50,Dubois 132,Germania,2832.05,pagato
+105834,2026-02-07,Huber 168,Germania ,32.48,pagato
+101378,10/03/2026,Dubois 71,Germania,69.06,SPEDITO
+106707,2026-01-05,Gruber 113,francia,18.54,Spedito
+106576,2026-03-10,Ferri 11,Italia,312.20, pagato
+105464,2026-03-15,García 116,Germania,50.68,spedito
+104641,2026-05-13,Rossi 376,Francia,"€ 155,78", pagato
+103509,27/04/2026,Gruber 123,Italia,"144,56",SPEDITO
+100817,03/06/2026,Müller 172,Germania,4352.75,Pagato
+105336,28/05/2026,Schmidt 203,Spagna,"40,73",Annullato
+106751,05/06/2026,Bauer 45,Germania,57.49, spedito
+103829,2026-06-09,López 263,austria,"71,06",spedito
+101029,22/04/2026,Moreau 332,Austria ,"€ 36,28",SPEDITO
+107238,2026-01-22T04:50:42,Rossi 131,Germania ,100.22,SPEDITO
+107702,15/02/2026,Weber 371,Spagna,91.30,pagato
+100810,2026-02-18,Huber 234,Francia,59.80, pagato
+101608,29/06/2026,Ruiz 385,italia,"34,04", pagato
+105632,30/01/2026,Moreau 366,Austria,101.56,spedito
+101409,2026-01-06,Moreau 276,Italia ,"€ 161,27", spedito
+104471,2026-02-03,Weber 217,italia,115.40,Spedito
+104967,2026-01-25T16:41:20,Weber 147,italia,46.62,PAGATO
+105345,2026-06-29,Ruiz 96,Italia,"70,41",spedito
+103129,05/04/2026,Bauer 215,Germania,71.55,Pagato
+103210,2026-04-26,Ferri 130,Francia,"€ 20,26",pagato
+107209,05/01/2026,Müller 350,Germania,"3.630,93",PAGATO
+100053,2026-03-12,Bauer 178,Italia ,120.17, pagato
+105444,2026-01-22,Rossi 391,Germania,4175.27, annullato
+107226,2026-03-10,Dubois 151,Spagna,66.89,pagato
+103775,01/06/2026,Rossi 271,Francia,"47,08", pagato
+106434,15/04/2026,Gruber 98,Austria ,"€ 117,58",spedito
+100885,2026-03-31T13:14:56,Bianchi 250,Germania,"€ 240,46", spedito
+104410,17/05/2026,Weber 58,Francia,"58,33",pagato
+100555,2026-05-02,Bauer 223,Francia,144.42,spedito
+105801,2026-01-02,Martin 247,Germania,"107,22",Annullato
+101559,2026-02-01,Ferri 105,Francia,"€ 82,65",pagato
+105211,2026-01-08,Dubois 243,Germania ,386.46,PAGATO
+102692,07/05/2026,Müller 37,Germania,90.14,pagato
+108572,2026-02-20T20:01:25,García 167,Germania,153.70,SPEDITO
+107846,2026-01-08,Dubois 343,Italia ,143.46,pagato
+104197,10/02/2026,López 247, ITALIA ,79.85,Pagato
+101873,2026-02-13,Bianchi 172, ITALIA ,"€ 131,37",Pagato
+106511,2026-04-02,Gruber 201,Francia,43.29, spedito
+103545,29/06/2026,Bianchi 268,italia,"€ 410,76",pagato
+107496,2026-03-14,Martin 32,Germania,"119,44",Pagato
+104526,2026-04-03T06:49:34,Bauer 77,Spagna,71.72,spedito
+104398,2026-04-12,Bauer 349,italia,"€ 1.488,73",Rimborsato
+100904,2026-06-11T05:54:57,Bianchi 118,Spagna,46.33,spedito
+103641,20/04/2026,Weber 145,italia,1007.97,pagato
+104959,2026-06-08,Ferri 197,italia,349.92,pagato
+108257,2026-01-27,Ferri 25,Germania ,"€ 89,31",spedito
+103720,2026-01-18T23:50:04,Müller 24,Francia,"124,27",spedito
+104435,2026-03-16T14:47:42,Bauer 321,Austria,3257.64,annullato
+105198,2026-04-26,Ruiz 179,Italia ,182.36,annullato
+106999,2026-06-04,López 106,Austria ,76.26,pagato
+107836,2026-06-24,Ferri 205,Spagna,67.88, pagato
+101722,2026-06-05T13:11:38,Dubois 14, ITALIA ,456.77, pagato
+107893,2026-05-27T12:30:15,Weber 164,italia,"€ 94,60",spedito
+107033,2026-02-07,Dubois 319,italia,"€ 93,23",pagato
+100524,19/02/2026,Bauer 165,Germania,"85,95",pagato
+106714,2026-03-17,Schmidt 42,Spagna,130.00,spedito
+106654,2026-05-06T02:13:26,Martin 20,Francia,"€ 177,67",spedito
+101057,2026-02-24T20:51:09,García 297,Spagna,213.95,spedito
+104394,2026-06-04T00:27:25,Bauer 237,Francia,"125,56",pagato
+108160,2026-03-06,Gruber 167,austria,77.00,Pagato
+106237,2026-03-12,García 269,Francia,81.01,rimborsato
+108481,2026-01-23,Bauer 159,Germania,231.87, pagato
+104312,2026-02-12,Bauer 256,Austria,82.24,annullato
+101337,17/05/2026,Gruber 261,Italia ,255.11,spedito
+101476,2026-06-15,Müller 340,Francia ,"55,71",Annullato
+100861,2026-01-08,Schmidt 356,Francia ,175.86,SPEDITO
+101705,2026-04-25,Moreau 304,Italia ,"56,03",Pagato
+103224,2026-02-21,Schmidt 131,Germania,88.61,SPEDITO
+100691,2026-06-11,López 37,Italia,"207,40", pagato
+100592,2026-05-20,Moreau 383,Italia,"€ 120,78",Annullato
+100013,2026-03-14,Martin 300,Francia,129.13,pagato
+108131,2026-04-10,Weber 74,Italia ,192.35, pagato
+107037,2026-01-26T11:30:09,Ruiz 81,Germania,17.51,Spedito
+102884,2026-02-13,Schmidt 44,italia,85.51,Spedito
+105106,2026-01-24,Weber 262,italia,49.96,spedito
+103484,05/04/2026,Müller 130,Germania,174.44, pagato
+103031,2026-03-08T00:03:25,Müller 8,Francia,230.11,pagato
+103092,2026-01-16,Ferri 40,Italia,"55,69",pagato
+104237,20/02/2026,Gruber 292,italia,4607.70, annullato
+108028,17/05/2026,Gruber 218,Spagna,120.94, pagato
+103404,26/02/2026,Rossi 323,germania,"158,34", pagato
+100718,2026-01-11,Ferri 324,Spagna,72.47,pagato
+103984,2026-06-07T19:56:04,Martin 330,Germania,"326,77",spedito
+100410,2026-04-20,Weber 253,Francia,444.07, spedito
+107628,2026-01-16,Rossi 45,Italia ,151.73,PAGATO
+105242,2026-03-27,López 373, ITALIA ,"€ 236,42",rimborsato
+105251,2026-03-31,Bauer 96,germania,"336,12", pagato
+101857,13/02/2026,Bianchi 333,Francia,225.57,spedito
+105511,2026-04-25,Ruiz 145,Italia,3172.28,PAGATO
+101654,2026-01-06T01:07:01,Ferri 206,Italia,59.07,pagato
+102180,2026-01-13,Müller 255,Germania,99.38, pagato
+102826,2026-01-31,Gruber 380,Francia ,"97,27",pagato
+100675,25/03/2026,Bianchi 223,Austria,4162.53,Pagato
+106804,08/01/2026,Moreau 380,Austria,"€ 221,77",rimborsato
+101150,2026-03-02,Ferri 27,italia,58.31,pagato
+105652,25/04/2026,Gruber 248,Italia,"178,25",PAGATO
+103378,2026-05-08,García 97,Italia ,"46,04",Spedito
+104166,07/01/2026,Huber 225,Spagna,206.43,pagato
+105836,2026-05-17T09:03:24,Schmidt 227,Austria,202.52,rimborsato
+107770,30/05/2026,García 166,Francia,"115,01",Rimborsato
+105297,2026-05-26,Dubois 177,Italia,1361.26,spedito
+107497,02/02/2026,Schmidt 275,Austria,"28,13",pagato
+100640,2026-05-29,García 93,Austria,"€ 143,66",spedito
+102203,2026-03-16T21:26:44,Rossi 271,Germania,"59,60",PAGATO
+104713,2026-04-18T14:34:30,Ferri 114,Francia,18.95,spedito
+100164,2026-04-26T20:10:04,Gruber 330,Spagna,77.24,Pagato
+100911,2026-04-06T23:58:37,Müller 73,Austria,63.96,spedito
+104679,28/02/2026,Bianchi 231,Italia,34.98,Annullato
+102841,01/04/2026,Weber 308,Italia,188.09, annullato
+102408,17/05/2026,García 36,Germania,"183,89",Pagato
+104648,2026-02-21,Huber 186,Francia,200.29,pagato
+105456,2026-05-12T00:50:54,García 79,francia,"€ 473,39",PAGATO
+104246,2026-02-24,Gruber 352,Spagna,35.49,Pagato
+105756,2026-06-18,Bianchi 62,germania,"€ 1.763,83",Spedito
+100193,31/03/2026,García 108,Italia ,26.43,RIMBORSATO
+108433,28/05/2026,Bianchi 239,Francia,"€ 290,93",PAGATO
+105065,2026-02-13T11:18:22,Martin 24,Francia ,"€ 73,03",PAGATO
+102497,2026-05-08T13:16:32,Huber 286,Francia,274.79,PAGATO
+107539,2026-05-04,Müller 44,Germania ,"413,44", rimborsato
+103741,2026-06-15T20:50:19,Martin 235,Austria,25.02,Pagato
+102838,2026-05-02T05:29:46,López 257, ITALIA ,"48,89",PAGATO
+106956,08/01/2026,Martin 386,Germania,68.93,pagato
+103956,2026-02-23T03:09:38,García 340,Francia ,"78,24", pagato
+102561,2026-06-09,Gruber 102,italia,291.93,Pagato
+105679,2026-05-28T08:03:20,García 13,Italia,"1.132,50",spedito
+104694,27/04/2026,Moreau 5,Germania,"€ 222,64",SPEDITO
+107777,2026-04-25,Dubois 278,Spagna,"€ 35,64", pagato
+104096,04/03/2026,Gruber 221,Austria,"€ 63,72",Pagato
+106861,2026-04-19,Weber 162, ITALIA ,507.07,Spedito
+104894,2026-05-11,Müller 103, ITALIA ,60.25,PAGATO
+101851,2026-04-19,Schmidt 72,Germania,"€ 98,51",spedito
+101386,2026-05-05T04:08:00,García 226,Germania,"€ 49,06", pagato
+103724,2026-02-23,Müller 4, ITALIA ,47.21,PAGATO
+101773,2026-04-17T00:39:47,Dubois 220,Germania,97.13,pagato
+107435,2026-02-14,López 13, ITALIA ,90.54,PAGATO
+102321,03/01/2026,Bianchi 176,italia,"€ 153,13",PAGATO
+107492,2026-02-06,Weber 238,Germania,"48,54", spedito
+100461,2026-06-04T17:13:34,García 256,Germania,105.15, spedito
+107186,2026-01-12T08:33:54,Müller 262,Francia,12.09, spedito
+108100,2026-06-14,Müller 149,Italia ,"32,66",spedito
+102153,2026-06-29,Bianchi 260,Germania,"51,13", pagato
+108223,2026-02-11,Gruber 288,Germania,47.71,PAGATO
+101179,05/03/2026,García 238,Austria,"59,39",Pagato
+105999,2026-06-30T09:10:27,Weber 115,italia,177.42,pagato
+103071,2026-01-12,Rossi 23,Francia,87.73, annullato
+108604,16/01/2026,Bianchi 383,Italia,39.62,PAGATO
+100222,2026-02-28T09:59:55,García 257,Francia,"€ 91,98",spedito
+104179,2026-05-07,Müller 76, ITALIA ,"415,93",Pagato
+108274,2026-06-19,Martin 116,italia,544.24,Pagato
+105895,07/05/2026,Gruber 172,Francia,103.14,Spedito
+100319,20/01/2026,Rossi 151,Francia,"30,91",SPEDITO
+100741,2026-02-28,García 263,Spagna,"138,10", pagato
+102425,29/01/2026,Martin 372,Germania,356.53,Spedito
+104303,2026-02-07,Weber 123,Italia,2891.62,spedito
+107974,2026-04-08,Rossi 342,italia,128.35, pagato
+103691,2026-04-02,Weber 54,italia,"268,04",spedito
+108238,2026-04-30,Dubois 13,Italia,125.42,PAGATO
+106808,2026-05-25,Bauer 202,Germania,"164,09",spedito
+101959,10/04/2026,Huber 199,italia,"104,44",PAGATO
+103427,2026-05-26,Müller 78,Spagna,164.62, pagato
+106172,2026-03-17,Bauer 266,Italia,"€ 141,04", pagato
+107677,2026-06-07T11:44:43,Dubois 162,Francia,49.23,pagato
+101188,24/02/2026,Martin 139,Italia,"402,31",pagato
+101203,2026-06-12,Ferri 47,Germania,69.18,pagato
+103604,2026-06-02,Moreau 147, ITALIA ,"€ 88,60",PAGATO
+108154,21/06/2026,Bianchi 302,Italia,140.67,pagato
+101378,10/03/2026,Dubois 71,Germania,69.06,SPEDITO
+102541,2026-03-01,Huber 257,Italia,"279,17",Pagato
+106746,2026-01-17,Weber 126,Austria ,182.02,Spedito
+106754,09/01/2026,Bauer 348,italia,142.26,pagato
+105590,2026-01-29,Ferri 289,Austria,125.04,ANNULLATO
+100283,2026-02-08T00:06:06,Rossi 324,Francia,8.66,PAGATO
+102811,2026-04-20T11:25:53,Bauer 248,Italia ,54.72,PAGATO
+100985,2026-04-24,Moreau 122,Germania,315.54,pagato
+102850,2026-01-15,García 296,Francia,"98,02",Pagato
+104473,2026-02-09T13:52:18,Müller 103,Germania,"121,55",Spedito
+102302,05/03/2026,Moreau 376,Spagna,32.69,spedito
+106086,2026-05-25,Müller 136,Germania,91.38,Pagato
+103697,2026-02-12,Gruber 321,Germania,333.45,spedito
+107203,2026-05-05T09:17:11,López 29,Francia,136.18,pagato
+103987,2026-05-29,Ruiz 127,Italia,"235,70",pagato
+106140,2026-02-27,Moreau 60,Italia,198.00,PAGATO
+103294,17/03/2026,Rossi 158,Germania ,"46,98",Spedito
+102807,2026-02-11,Huber 89,Spagna,"281,05", pagato
+107075,2026-05-21,Moreau 322,Germania,164.25,Pagato
+104182,2026-04-13,García 274,Spagna,"142,08", spedito
+104516,15/05/2026,Rossi 159,Spagna,"€ 1.158,10", annullato
+103099,2026-01-31,López 147,Austria,131.56, pagato
+102528,08/03/2026,Moreau 288,Italia,"3.006,95",Pagato
+103772,2026-01-24,Schmidt 163,austria,321.83,annullato
+105219,2026-05-22T11:28:57,García 92,Germania,"116,82",SPEDITO
+102189,2026-02-27,Schmidt 290,Germania,2166.28,pagato
+106625,14/01/2026,Müller 374,Germania,190.45,spedito
+106961,2026-03-30T05:33:39,Dubois 377,Italia,"€ 905,98",spedito
+106580,2026-01-21T17:49:31,García 22,Germania,"€ 147,71",rimborsato
+106486,2026-06-19,García 57,Francia,36.80,spedito
+100350,2026-01-09,Gruber 353,Spagna,4519.44,PAGATO
+104064,2026-04-28,Dubois 130,Francia,23.05,spedito
+100062,2026-02-20T16:53:06,Moreau 258,Francia,135.59, pagato
+101547,2026-02-15,García 190,Spagna,487.63,PAGATO
+104491,19/02/2026,Weber 287,Austria,"71,88", pagato
+102013,2026-02-10,López 392,italia,35.09,Annullato
+105462,2026-03-08,Bauer 69, ITALIA ,169.33,annullato
+104061,2026-02-25,Weber 84,Spagna,"167,68",pagato
+104024,2026-06-26,Moreau 136, ITALIA ,"238,24",pagato
+105101,2026-06-09,Huber 241,Francia,"€ 283,14",spedito
+103567,2026-05-20,Weber 331,Austria,"35,50",spedito
+101391,2026-04-24,Ferri 366,Germania ,146.31,pagato
+102989,2026-02-08,Müller 185,Italia,"76,50",pagato
+100839,2026-05-19,Huber 56, ITALIA ,45.76, pagato
+103963,2026-06-27,García 118,italia,140.33,PAGATO
+103589,04/06/2026,Bianchi 368,Spagna,83.18,pagato
+101229,2026-06-30,López 348,Italia,79.10,Pagato
+104758,2026-05-18,Martin 227,Germania,"€ 26,85",annullato
+108348,2026-03-14,Bianchi 300, ITALIA ,"26,70",PAGATO
+106546,29/05/2026,López 352,Italia,52.07,spedito
+103283,2026-01-28T05:03:19,Rossi 150,Spagna,"69,79",rimborsato
+106074,14/05/2026,Bauer 5,Italia,240.64,Spedito
+106553,2026-06-20,López 67,Germania,84.32,SPEDITO
+102298,2026-02-10,Martin 395,italia,74.85,Pagato
+108513,2026-06-11,Ferri 356,Francia,98.43, spedito
+104705,21/04/2026,Ferri 311,Austria ,3624.02,Pagato
+104818,2026-03-27,Martin 308,Germania,"€ 7,23",Pagato
+103109,2026-05-29,Weber 232, ITALIA ,"1.964,32",pagato
+107212,2026-04-29T00:43:49,Ferri 329,Spagna,74.21, annullato
+107608,2026-05-14,Ferri 5,Italia,"€ 136,41",PAGATO
+100476,2026-04-23,García 137,Francia,"53,32",SPEDITO
+107465,2026-04-12,Gruber 241,Spagna,"85,38",PAGATO
+104826,20/04/2026,Dubois 174,Francia,26.31,pagato
+104805,2026-05-28,Weber 253,Spagna ,62.90, spedito
+100573,2026-05-04T00:44:58,Schmidt 397, ITALIA ,"75,64",Pagato
+107290,2026-05-23,García 108,Germania,"128,12", pagato
+106054,28/04/2026,Dubois 144,Italia,29.45, spedito
+104356,07/02/2026,García 243,Italia ,"€ 2.968,46",pagato
+101269,2026-06-20,Schmidt 270,Italia,247.35, spedito
+102064,2026-01-26,Ferri 202,germania,276.53,Annullato
+106878,2026-02-03,Müller 366,Germania,120.88,Spedito
+102881,11/02/2026,Ferri 363,Austria,54.38,SPEDITO
+103739,2026-03-07T18:29:17,Huber 111,Francia,"€ 51,18",Spedito
+107299,2026-04-30,Bauer 374,Germania,204.36, pagato
+103134,17/01/2026,Bianchi 270,Francia,107.00,annullato
+100198,17/05/2026,Rossi 252,Spagna,65.72,PAGATO
+105700,2026-02-03,Gruber 250,Austria,68.93,Pagato
+101621,2026-02-20T09:40:43,Moreau 239,italia,"173,18", pagato
+103204,05/02/2026,Müller 147,Germania,46.01,spedito
+108069,2026-01-01,Gruber 271,Italia,"433,54",pagato
+103650,25/04/2026,García 72,Germania ,42.49,pagato
+102905,2026-01-29,Gruber 299,Germania,"165,80",Pagato
+104861,2026-05-24,Schmidt 75,Germania,108.47, spedito
+102224,2026-05-11T17:19:01,Müller 380,Francia,"204,71",PAGATO
+102945,2026-01-18T02:48:41,Rossi 284,Spagna,36.40, annullato
+102437,22/02/2026,López 270,italia,"177,23",rimborsato
+100519,2026-05-05,Bauer 361,italia,312.68,PAGATO
+107042,2026-04-22,Martin 71, ITALIA ,181.03,Pagato
+107951,2026-01-15T02:17:20,Bianchi 58,Italia,23.53,Spedito
+105378,2026-03-02T03:59:33,López 163, ITALIA ,699.82, spedito
+101781,20/01/2026,Moreau 132,Francia,21.23,Pagato
+101817,02/04/2026,Bianchi 84,Spagna,"98,06",spedito
+105044,2026-05-12T02:47:21,Schmidt 4,Italia ,226.47, spedito
+103737,2026-01-04,Bauer 147,Austria,"85,98",Spedito
+107578,13/06/2026,García 42,Germania,"€ 308,68",PAGATO
+106266,2026-05-08,Bianchi 303,Francia,"245,77",Pagato
+103875,16/03/2026,Schmidt 370,Italia ,"€ 145,67",spedito
+103903,28/02/2026,Dubois 362, ITALIA ,"€ 103,90",spedito
+103367,2026-03-30,López 101,Germania,"349,30",PAGATO
+103730,30/05/2026,Bianchi 230,Italia,404.16,pagato
+102089,2026-03-27T09:48:27,López 367,Austria,140.70,pagato
+108180,2026-06-19,López 338,Austria,26.75, pagato
+101825,17/06/2026,Weber 126,italia,"135,44",pagato
+108077,05/06/2026,Rossi 382,Spagna,10.21, annullato
+107282,2026-04-30T08:21:22,Ruiz 251,Spagna,"€ 117,47",spedito
+105650,2026-02-08,Weber 107,Austria,"158,25",PAGATO
+101700,2026-03-31,García 102,Italia ,"52,09",pagato
+102086,2026-01-29,Ferri 156, ITALIA ,39.61,pagato
+105081,20/02/2026,Moreau 255,germania,9.21,spedito
+108297,2026-01-27,Dubois 284, ITALIA ,90.38, pagato
+104991,19/06/2026,Rossi 152,germania,"€ 4.783,74",pagato
+108552,2026-02-12T12:02:08,Moreau 243,italia,91.60,PAGATO
+107276,01/03/2026,Rossi 185,Francia,"71,37",pagato
+102058,2026-02-11T21:16:21,Müller 351,Italia ,86.46,Spedito
+107601,2026-01-16,López 172,Germania ,40.73,pagato
+104741,2026-05-15,Bianchi 337,germania,"29,69",PAGATO
+102747,2026-04-02,Müller 62,Germania,124.28,SPEDITO
+105994,2026-05-19,Weber 150,Germania,"44,77",Annullato
+104674,17/05/2026,Martin 53,Spagna,"194,80",Spedito
+101135,2026-04-20T10:03:04,Dubois 34, ITALIA ,89.34,pagato
+105726,2026-04-22T14:24:13,Schmidt 331,Germania,70.18,rimborsato
+107543,16/03/2026,Bianchi 346,Spagna,"€ 67,79", pagato
+104768,2026-06-14T17:34:59,Gruber 77,Italia,206.39,pagato
+104774,2026-03-22,Weber 87,Italia,144.39,spedito
+103475,2026-06-16,Dubois 94,Italia ,68.80, spedito
+101989,2026-05-07,Bauer 36,Spagna,159.45,pagato
+106244,2026-04-04,Weber 90,Spagna,"66,28", spedito
+100534,29/03/2026,Gruber 353,italia,"€ 75,20", spedito
+100526,2026-03-25,Ruiz 198,Germania,"€ 122,52", pagato
+105329,2026-01-21T11:48:32,Schmidt 36,austria,49.51, rimborsato
+106004,11/02/2026,Ruiz 132,Francia,"€ 77,77",pagato
+101495,2026-02-24T11:49:32,Bauer 93, ITALIA ,147.50,Rimborsato
+100784,2026-06-08T10:18:16,López 90,germania,"37,04",pagato
+105655,23/06/2026,García 90,Germania,"€ 26,58", pagato
+104134,2026-02-18,Rossi 295,Francia,"€ 62,20",Pagato
+107547,2026-01-27,Gruber 311,Spagna,"€ 71,37",annullato
+108077,05/06/2026,Rossi 382,Spagna,10.21, annullato
+103533,2026-03-12,Bianchi 35,Italia,"€ 76,11",spedito
+101868,2026-06-03T10:31:01,Weber 367,Spagna,"24,96",pagato
+106423,2026-02-28,Huber 265, ITALIA ,156.34,SPEDITO
+107727,16/02/2026,Gruber 400,Spagna,"125,86",Pagato
+100448,2026-02-25,Bianchi 173,Francia,95.51,Spedito
+101442,2026-02-17T13:34:45,Müller 332,Francia,"311,45",spedito
+108420,17/04/2026,García 90,Germania,"155,43",PAGATO
+101140,2026-01-23T22:28:31,Gruber 233,Francia,"111,21", spedito
+102243,2026-06-17,Moreau 329,Germania,"€ 79,74",pagato
+104761,2026-04-14T19:36:17,Huber 42,Germania,182.82,pagato
+103299,2026-02-26,Bianchi 250,Germania,30.94,Spedito
+103980,2026-06-25T19:25:29,Huber 249,Austria,"103,62",pagato
+104997,04/06/2026,Moreau 19,Spagna,266.33,spedito
+100654,2026-02-08,Martin 166,italia,146.86, spedito
+101489,2026-06-30,García 52,Francia,420.62,PAGATO
+105093,20/03/2026,Bianchi 10,Germania,76.73,pagato
+107685,2026-04-05,Martin 61,Germania,171.90,ANNULLATO
+108338,2026-05-19,Rossi 72,Francia,638.83,SPEDITO
+107938,2026-04-17T11:10:48,García 394,Germania,25.14, annullato
+103886,2026-04-15,Martin 313,Germania,172.42,RIMBORSATO
+105719,14/01/2026,Dubois 293,Germania,"€ 164,91",PAGATO
+105229,2026-04-04T20:58:22,Schmidt 190,Spagna,"50,12",Spedito
+102456,2026-06-01T22:05:48,Ferri 364,Francia,"233,75",Pagato
+102715,2026-01-23,Huber 245,Spagna ,"€ 157,08",PAGATO
+104210,2026-01-18,Bauer 92,Italia,"175,25",Pagato
+106775,26/03/2026,Gruber 202,Germania,"135,19", pagato
+102411,28/03/2026,Dubois 52,Francia,"€ 161,70", annullato
+102861,2026-01-14,Rossi 27,Spagna,"14,74",pagato
+106217,2026-02-12T09:20:02,Huber 325,germania,"32,81",ANNULLATO
+103260,2026-06-08,Dubois 90,Francia,1936.79, pagato
+105058,2026-01-14T15:59:11,Ferri 127, ITALIA ,132.85,pagato
+105337,2026-06-18,Bianchi 65,Germania,"€ 39,63",pagato
+102026,2026-06-17,García 52,Italia,"82,49",Spedito
+100269,2026-05-28T16:03:01,Rossi 305,italia,162.30,Pagato
+105507,2026-01-07,García 214,Germania ,"160,34",pagato
+103421,2026-05-17,Huber 318,Italia ,132.13,Spedito
+106921,24/06/2026,Huber 239,Spagna,"€ 10,93",rimborsato
+106371,2026-05-22,García 331,Spagna,24.68,pagato
+108432,2026-03-20,Schmidt 287, ITALIA ,55.94,Spedito
+104756,2026-05-11,López 381,Germania,"€ 162,76",SPEDITO
+106914,14/02/2026,López 252,Germania ,35.17, pagato
+105072,2026-03-14,Moreau 241,Francia,82.02,spedito
+103313,01/05/2026,Moreau 235,Germania,"€ 41,64",Pagato
+107391,2026-01-23,Huber 230,Germania ,"34,01", pagato
+100153,17/04/2026,Rossi 172,Austria,75.02,Pagato
+107410,2026-05-29,Ferri 258,Austria,34.62,spedito
+103002,2026-05-23T19:10:09,Ferri 58,Spagna,266.00,rimborsato
+101123,2026-02-21T12:52:20,Gruber 400, ITALIA ,441.26,pagato
+102730,2026-01-14T09:14:23,Dubois 127,Austria,"56,92",spedito
+108415,2026-06-19,Müller 13,Italia,97.66,Pagato
+103928,2026-01-11,Ferri 149,Italia ,50.60,Spedito
+100351,2026-02-01T02:56:27,Ruiz 243,Spagna,"€ 450,67",SPEDITO
+107109,03/04/2026,López 161,italia,"€ 152,35", spedito
+107536,2026-02-19,Gruber 390,Spagna,"€ 3.955,24",Pagato
+106825,2026-06-28,Bauer 26,Italia ,"122,99",annullato
+106310,04/02/2026,Dubois 400,Spagna,"70,58",PAGATO
+105224,2026-06-11,Gruber 44,Germania,145.84,PAGATO
+102640,03/05/2026,López 117,spagna,12.07,Annullato
+108368,2026-03-07T01:21:01,Huber 301,italia,"211,81",pagato
+106299,2026-05-05,Martin 122,Germania,"135,29", pagato
+101970,2026-06-24,López 229,Germania,69.46,SPEDITO
+106469,2026-02-26T02:30:54,Martin 260,Spagna,208.67,pagato
+103948,13/05/2026,Moreau 45,Francia,"148,33",SPEDITO
+101919,2026-04-12,Moreau 378,Austria,"€ 22,97",pagato
+100791,2026-06-08,Gruber 309,Germania,"€ 103,15",PAGATO
+106356,08/03/2026,Rossi 353,Italia,"€ 141,16",Spedito
+107883,25/04/2026,Weber 382,Francia,"€ 3.436,42",PAGATO
+107876,12/05/2026,Ruiz 86,Italia,404.79,SPEDITO
+105543,02/01/2026,Huber 395,austria,137.46,spedito
+107129,2026-01-29,Weber 95,Austria,"€ 29,81",pagato
+101416,2026-01-22,Weber 123,Germania,120.35, spedito
+103715,2026-06-02,Gruber 355,Italia,"68,05", annullato
+101931,2026-03-19T04:23:03,Bianchi 59,Germania,"€ 342,44", spedito
+106838,2026-04-04,Gruber 213,Italia ,4544.21,Annullato
+105477,2026-04-05T15:21:42,Martin 115,Germania,534.48,pagato
+102602,2026-03-22T07:32:33,García 400,Spagna,"70,73",pagato
+107027,2026-04-29,Weber 45,Germania ,25.15,spedito
+104879,14/01/2026,García 381,Germania,113.09,Pagato
+101574,2026-03-06,Bianchi 175,spagna,"187,05",Spedito
+100173,2026-05-04,Rossi 321,Italia ,78.24,SPEDITO
+102985,2026-06-28T03:10:52,Bianchi 64,Italia,"41,34",pagato
+102220,2026-02-18,García 356, ITALIA ,"121,30",pagato
+103016,2026-05-14T16:54:02,Bauer 224,francia,16.38, pagato
+105030,2026-01-25,Ruiz 98,Francia,484.68,spedito
+105422,16/03/2026,Rossi 313,Austria,"80,82",pagato
+107364,2026-01-22,Ruiz 10,Italia ,"€ 2.648,29",Spedito
+105545,2026-01-29,Rossi 222,spagna,354.31, spedito
+100088,11/02/2026,Ruiz 68,italia,65.31, pagato
+101806,2026-05-30T17:53:44,Müller 214,Italia ,33.33,rimborsato
+104639,2026-04-30,Dubois 111,Spagna,"€ 182,70", spedito
+108250,2026-06-05,Ruiz 93,Italia,"24,33",pagato
+107431,2026-01-08,Weber 333,Germania,"105,61",PAGATO
+104249,2026-04-14,García 157,Germania,"30,60",pagato
+102451,16/04/2026,Schmidt 335,germania,4731.24,Pagato
+105281,2026-03-23,Schmidt 328,Austria,34.86,SPEDITO
+108542,08/05/2026,Bauer 379,francia,185.33,Pagato
+102701,28/04/2026,Dubois 289,Germania,"48,70",PAGATO
+106113,14/05/2026,Martin 112,Italia,"113,49",PAGATO
+106236,07/03/2026,Ferri 36,Italia,"4.038,95",pagato
+105535,2026-06-07,Schmidt 33,Italia,"98,92",Spedito
+101439,2026-03-07,Rossi 333,Germania,"63,86",pagato
+106725,25/02/2026,Martin 3,Germania,"€ 89,24",PAGATO
+107429,2026-04-08,Schmidt 327,Germania ,64.33, pagato
+102283,2026-01-27,Bauer 186,Francia,152.59,spedito
+106460,2026-06-10,García 248,Francia,133.03,pagato
+105187,10/04/2026,Weber 9,Francia,"124,56",spedito
+101553,2026-04-10,Martin 171,italia,38.61,pagato
+108032,28/01/2026,Ferri 110,Spagna ,31.57, spedito
+100933,2026-03-22,Dubois 104,Germania,"74,85",Pagato
+105826,2026-05-29,Weber 17,Spagna ,106.46,ANNULLATO
+105314,23/06/2026,Rossi 184,Germania,"36,23", annullato
+103922,2026-02-23T14:16:40,Schmidt 156,italia,45.15,Spedito
+103470,2026-03-23,Ferri 289,Germania,"395,83",PAGATO
+104609,18/05/2026,Martin 74,germania,130.70,Rimborsato
+100261,2026-01-07,Moreau 150, ITALIA ,"€ 291,03", pagato
+100908,2026-04-18,Schmidt 26,Germania ,66.43,Spedito
+106882,2026-03-24T18:31:13,Gruber 172, ITALIA ,638.12,rimborsato
+106585,2026-06-07,Müller 365,Germania ,"180,24",pagato
+102549,2026-02-21,Schmidt 295,Austria ,231.27,SPEDITO
+102513,2026-04-13,Martin 283,Spagna,47.16, rimborsato
+104010,2026-05-09,Ferri 376,Italia ,34.16,PAGATO
+102340,17/06/2026,Huber 246,Francia,"75,58",PAGATO
+105134,2026-05-07,López 392,Francia,59.57,pagato
+103480,2026-05-31,Gruber 103,Austria ,"€ 24,70",Spedito
+103591,29/01/2026,García 359,Spagna ,18.93, pagato
+102266,03/05/2026,Martin 375,Germania,"€ 135,26",pagato
+100249,06/05/2026,Müller 154,Austria,"150,50",SPEDITO
+102744,2026-03-17,Dubois 277,Italia,444.98,spedito
+100206,2026-06-12,Bauer 130,francia,"7,29",PAGATO
+106507,2026-05-30T05:34:14,Dubois 397,Germania,"28,44",spedito
+101345,26/04/2026,Bianchi 272,Germania,"€ 175,62",spedito
+104690,2026-05-04T06:22:41,Weber 71,Italia,65.36,spedito
+105183,2026-02-13,López 374, ITALIA ,"197,78", pagato
+106014,2026-03-23,Martin 41,Italia ,131.77,annullato
+103959,2026-06-28,Dubois 240,Italia,171.98,Pagato
+101281,2026-01-12T14:09:32,Huber 350,Spagna ,348.16,Rimborsato
+107015,17/05/2026,Gruber 283,italia,"77,33",SPEDITO
+103646,2026-03-21,Weber 385,Germania,41.96,Pagato
+102744,2026-03-17,Dubois 277,Italia,444.98,spedito
+107156,2026-01-27T10:44:02,Martin 120,Italia,143.29,Spedito
+102689,22/02/2026,Martin 184,Germania,33.05,rimborsato
+102343,2026-03-19T06:43:12,López 258,Italia,2867.36,Pagato
+105516,24/01/2026,Gruber 328,Italia ,32.66,pagato
+103961,14/02/2026,Rossi 76,Francia,"55,79",PAGATO
+103893,13/04/2026,Gruber 357,Francia,224.73,Pagato
+106327,2026-06-22T03:31:03,García 75,Francia ,"101,81",pagato
+100216,21/03/2026,Huber 282,Austria,"73,20",PAGATO
+106870,24/04/2026,Bianchi 314,Italia,289.76,Rimborsato
+106375,2026-03-18T00:15:59,Ferri 177,Italia,"€ 353,04", pagato
+101263,2026-04-15,Schmidt 139,Germania,170.60, pagato
+100755,2026-01-31,Ruiz 142,francia,"67,53",PAGATO
+104384,2026-03-13T23:04:17,Dubois 271,Francia,121.75,PAGATO
+102391,2026-04-25,Schmidt 123,Francia,87.46, spedito
+103437,2026-05-10T09:32:19,Ferri 43,Italia ,240.48,annullato
+103323,2026-01-21,Schmidt 250,Francia,359.82,spedito
+107402,29/01/2026,Weber 115,Italia,"€ 171,14",Spedito
+100351,2026-02-01,Ruiz 243,spagna,450.67,spedito
+100869,2026-05-24,Weber 106,francia,605.23,pagato
+104922,2026-01-28,Martin 135,italia,108.16,Pagato
+108323,07/06/2026,Dubois 51,Italia,323.26, spedito
+103504,07/02/2026,Bianchi 103,Austria,"68,47", pagato
+108196,2026-02-09,López 388,Italia ,68.49, pagato
+102682,2026-06-26,García 85,Francia,"€ 250,96",rimborsato
+100545,2026-04-05T01:19:50,Gruber 377,Germania,"93,75", pagato
+106608,2026-03-11T11:38:24,Dubois 196,Francia,149.88,Spedito
+106016,13/06/2026,Ferri 24, ITALIA ,"€ 151,60",Rimborsato
+106156,2026-05-17,García 145,Germania,"93,26",ANNULLATO
+104251,2026-03-01,Ruiz 34,italia,"157,26",SPEDITO
+107716,2026-03-24,García 200,germania,"24,13",Pagato

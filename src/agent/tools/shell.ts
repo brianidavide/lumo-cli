@@ -28,7 +28,7 @@ let nextJob = 1;
 function shellCommand(command: string): [string, string[]] {
     return process.platform === 'win32'
         ? ['powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', command]]
-        : [process.env.SHELL?.endsWith('zsh') ? process.env.SHELL : 'bash', ['-c', command]];
+        : [process.env.SHELL?.endsWith('zsh') ? process.env.SHELL : 'bash', ['-o', 'pipefail', '-c', command]];
 }
 
 function killGroup(child: ReturnType<typeof spawn>): void {
@@ -149,8 +149,9 @@ export const shellTool: LocalTool = {
         const isWin = process.platform === 'win32';
         const [cmd, argv] = isWin
             ? ['powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', command]]
-            : [process.env.SHELL?.endsWith('zsh') ? process.env.SHELL : 'bash', ['-c', command]];
+            : [process.env.SHELL?.endsWith('zsh') ? process.env.SHELL : 'bash', ['-o', 'pipefail', '-c', command]];
 
+        const started = Date.now();
         return new Promise((resolve) => {
             const child = spawn(cmd, argv as string[], {
                 cwd: ctx.cwd,
@@ -185,10 +186,13 @@ export const shellTool: LocalTool = {
             });
             child.on('close', (code) => {
                 clearTimeout(timer);
-                const parts = [`exit code: ${timedOut ? `killed after ${timeout} ms timeout` : code}`];
+                const secs = ((Date.now() - started) / 1000).toFixed(1);
+                // With pipefail, a reader like `head` that stops early makes the writer exit with SIGPIPE.
+                const sigpipe = code === 141 ? ' (a later command in the pipe, such as head, stopped reading early: usually harmless)' : '';
+                const parts = [`exit code: ${timedOut ? `killed after ${timeout} ms timeout` : `${code}${sigpipe}`} (${secs}s)`];
                 if (stdout.trim()) parts.push(`stdout:\n${truncate(stdout, 20_000)}`);
                 if (stderr.trim()) parts.push(`stderr:\n${truncate(stderr, 10_000)}`);
-                resolve({ content: parts.join('\n'), isError: timedOut || code !== 0 });
+                resolve({ content: parts.join('\n'), isError: timedOut || (code !== 0 && code !== 141) });
             });
         });
     },

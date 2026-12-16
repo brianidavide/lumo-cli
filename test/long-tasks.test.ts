@@ -97,8 +97,8 @@ describe('images and context', () => {
     it('only the newest two turns keep image bytes; older ones keep a note', async () => {
         mock = installMockLumo([
             call('c1', 'read_file', { file_path: 'shot.png' }),
-            call('c2', 'read_file', { file_path: 'shot.png' }),
-            call('c3', 'read_file', { file_path: 'shot.png' }),
+            call('c2', 'read_file', { file_path: './shot.png' }),
+            call('c3', 'read_file', { file_path: join(cwd, 'shot.png') }),
             say('ok'),
         ]);
         const a = await agent();

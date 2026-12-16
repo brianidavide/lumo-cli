@@ -39,6 +39,20 @@ const inlineAssets = {
     },
 };
 
+// pdf.js is served as text to the headless browser that draws PDF pages (preview): carry its bytes.
+const pdfjsAsset = {
+    name: 'pdfjs-asset',
+    setup(b) {
+        b.onLoad({ filter: /preview[\\/]pdfjs-source\.ts$/ }, () => {
+            const file = join(root, 'node_modules', 'unpdf', 'dist', 'pdfjs.mjs');
+            return {
+                contents: `export async function pdfjsSource() { return Buffer.from(${JSON.stringify(readFileSync(file).toString('base64'))}, "base64"); }`,
+                loader: 'js',
+            };
+        });
+    },
+};
+
 const bundle = join(out, 'lumo-cli.mjs');
 await build({
     entryPoints: [join(root, 'src/cli/main.ts')],
@@ -48,7 +62,7 @@ await build({
     target: 'node22',
     outfile: bundle,
     logLevel: 'error',
-    plugins: [inlineAssets],
+    plugins: [inlineAssets, pdfjsAsset],
     define: { 'process.env.LUMO_CLI_BUNDLED': '"1"' },
     banner: {
         js:
