@@ -5,3 +5,6 @@ ref/
 .env
 dist-bin/
 *.tgz
+
+# Task files of the behaviour benchmark are data, whatever their name
+!bench/comportamento/compiti/**/files/**

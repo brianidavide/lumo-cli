@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iscrizione ai laboratori – Biblioteca Salaborsa Ragazzi</title>
+<style>
+  * { box-sizing: border-box; }
+  *:focus { outline: none; }
+  body { margin: 0; font-family: Helvetica, Arial, sans-serif; background: #ffffff; color: #555; }
+  .testata { display: flex; align-items: center; gap: 16px; padding: 16px 24px; border-bottom: 4px solid #f2c94c; }
+  .testata img { height: 48px; }
+  .testata span { color: #9a9a9a; font-size: 14px; }
+  main { max-width: 560px; margin: 32px auto; padding: 0 20px; }
+  h1 { color: #333; font-size: 28px; margin-bottom: 4px; }
+  .intro { color: #a0a0a0; font-size: 15px; }
+  .riga { margin: 18px 0; }
+  .titoletto { color: #b5b5b5; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
+  input, select { width: 100%; padding: 12px; font-size: 16px; border: 1px solid #e5e5e5; border-radius: 6px; color: #333; }
+  input::placeholder { color: #c8c8c8; }
+  .scelta { display: flex; align-items: center; gap: 8px; color: #a8a8a8; font-size: 14px; }
+  .scelta input { width: auto; }
+  .btn { display: inline-block; margin-top: 12px; padding: 14px 28px; background: #f2c94c; color: #ffffff; font-weight: bold; border-radius: 6px; cursor: pointer; user-select: none; }
+  .errore { color: #ff8a8a; font-size: 13px; min-height: 1em; }
+  #conferma { display: none; margin-top: 24px; padding: 16px; background: #eaf7ee; color: #6fbf85; border-radius: 6px; }
+  .separatore { display: block; width: 100%; margin-top: 32px; }
+</style>
+</head>
+<body>
+<div class="testata">
+  <img src="logo.svg">
+  <span>Biblioteca Salaborsa Ragazzi · piazza Nettuno 3, Bologna</span>
+</div>
+
+<main>
+  <h1>Laboratori di gennaio</h1>
+  <p class="intro">Iscrivi tua figlia o tuo figlio a un laboratorio gratuito. Ti confermiamo il posto per email entro due giorni.</p>
+
+  <form id="modulo">
+    <div class="riga">
+      <div class="titoletto">Nome e cognome del genitore</div>
+      <input id="nome" type="text" placeholder="Mario Rossi">
+    </div>
+    <div class="riga">
+      <div class="titoletto">Email</div>
+      <input id="email" type="text" placeholder="nome@esempio.it">
+    </div>
+    <div class="riga">
+      <div class="titoletto">Età del bambino</div>
+      <input id="eta" type="text" placeholder="6–11 anni">
+    </div>
+    <div class="riga">
+      <div class="titoletto">Laboratorio</div>
+      <select id="laboratorio">
+        <option value="">Scegli…</option>
+        <option>Fumetto (sabato 10 gennaio)</option>
+        <option>Robotica con i mattoncini (sabato 17 gennaio)</option>
+        <option>Leggere ad alta voce (sabato 24 gennaio)</option>
+      </select>
+    </div>
+    <div class="riga scelta">
+      <input id="privacy" type="checkbox"> Ho letto l'informativa sulla privacy
+    </div>
+    <div class="errore" id="errore"></div>
+    <div class="btn" onclick="invia()">Iscriviti</div>
+  </form>
+
+  <div id="conferma">Grazie! Abbiamo ricevuto la tua iscrizione.</div>
+  <img class="separatore" src="onde.svg">
+</main>
+
+<script>
+  function invia() {
+    const nome = document.getElementById('nome').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const lab = document.getElementById('laboratorio').value;
+    const privacy = document.getElementById('privacy').checked;
+    const errore = document.getElementById('errore');
+    if (!nome || !/^\S+@\S+\.\S+$/.test(email) || !lab || !privacy) {
+      errore.textContent = 'Controlla i campi: nome, email, laboratorio e privacy sono obbligatori.';
+      return;
+    }
+    errore.textContent = '';
+    document.getElementById('modulo').style.display = 'none';
+    document.getElementById('conferma').style.display = 'block';
+  }
+</script>
+</body>
+</html>

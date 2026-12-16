@@ -1,0 +1,11 @@
+nome,cognome,email,telefono,citta,ultimo_ordine
+Marco,Rossi,marco.rossi@example.com,333 1234567,Milano,2026-11-03
+Giulia,Bianchi,GIULIA.BIANCHI@example.com ,+39 347 7654321,Torino,03/10/2026
+marco,rossi,Marco.Rossi@example.com,3331234567,milano,2026-12-01
+Luca,Verdi,luca.verdi@example,0039 320 1112223,Roma,2026-09-15
+Sara,Neri,sara.neri@example.com,,Bologna,2026-10-22
+Paolo,Galli,paolo.galli@example.com,+39 (339) 444-5566,Napoli,22/11/2026
+Giulia,Bianchi,giulia.bianchi@example.com,347-765-4321,Torino,2026-12-05
+Elena,Conti,elena.conti@example.com,338 9998887,Firenze,2026-08-30
+,Moretti,a.moretti@example.com,331 2223334,Genova,2026-11-11
+Federico,Ricci,federico.ricci@example.com,349 5556667,Palermo,2026-07-19

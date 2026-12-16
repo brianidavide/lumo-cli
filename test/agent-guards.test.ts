@@ -1,4 +1,4 @@
-import { mkdtemp } from 'node:fs/promises';
+import { mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -50,17 +50,19 @@ describe('no fixed step limit', () => {
 });
 
 describe('going round in circles', () => {
-    it('tells Lumo at the third identical call and result, and stops at the fifth with nobody to ask', async () => {
-        mock = installMockLumo([...Array.from({ length: 6 }, (_, i) => call(`c${i}`, 'list_directory', { path: '.' })), say('mai')]);
+    it('does not run the third identical call, and after a loop answers without tools', async () => {
+        mock = installMockLumo([...Array.from({ length: 4 }, (_, i) => call(`c${i}`, 'list_directory', { path: '.' })), say('Non riesco a leggere la cartella.')]);
         const notices: string[] = [];
         const a = await agent();
         const text = await a.run('lavora', (e) => e.type === 'notice' && notices.push(e.message));
         expect(chats()).toHaveLength(5);
-        expect(text).toMatch(/^Stopped: Lumo repeated the same list_directory call 5 times/);
+        expect(text).toBe('Non riesco a leggere la cartella.');
         const results = a.turns.filter((t) => t.role === 'tool_result').map((t) => t.content);
         expect(results[1]).not.toContain('[lumo-cli:');
-        expect(results[2]).toContain('this exact result 3 times');
-        expect(notices.some((n) => n.includes('repeated the same'))).toBe(true);
+        expect(results[2]).toMatch(/^\[lumo-cli: not run: this exact call already gave the same result 2 times/);
+        expect(notices.some((n) => n.includes('writes its answer without tools'))).toBe(true);
+        expect(chats()[4]!.body.tools ?? []).toEqual([]);
+        expect(a.turns.some((t) => t.role === 'user' && t.content.includes('tools are now off'))).toBe(true);
     });
 
     it('asks, and goes on when the user says yes', async () => {
@@ -133,5 +135,74 @@ describe('task list', () => {
         expect(r.content).toBe('☑ Leggere\n◐ Scrivere\n☐ Provare');
         const two = await todoTool.run({ todos: [{ content: 'a', status: 'in_progress' }, { content: 'b', status: 'in_progress' }] }, { cwd });
         expect(two.content).toContain('keep exactly one');
+    });
+});
+
+describe('before the final answer', () => {
+    const notes = (a: Agent) => a.turns.filter((t) => t.role === 'user' && t.content.startsWith('[lumo-cli: before this answer')).map((t) => t.content);
+
+    it('asks once to look at a visual file made in the turn and not looked at', async () => {
+        await writeFile(join(cwd, 'old.html'), '<p>old</p>');
+        mock = installMockLumo([call('c1', 'write_file', { file_path: 'chart.svg', content: '<svg xmlns="http://www.w3.org/2000/svg"/>' }), say('Fatto, il grafico è perfetto.'), say('Fatto: chart.svg (non controllato a vista).')]);
+        const a = await agent();
+        expect(await a.run('fai un grafico', () => {})).toBe('Fatto: chart.svg (non controllato a vista).');
+        const [note] = notes(a);
+        expect(note).toContain('chart.svg');
+        expect(note).not.toContain('old.html');
+        expect(notes(a)).toHaveLength(1);
+    });
+
+    it('names files the answer mentions that were not written, only when the turn wrote files', async () => {
+        mock = installMockLumo([call('c1', 'write_file', { file_path: 'note.txt', content: 'x' }), say('Ho salvato report.pdf e note.txt.'), say('Ho salvato note.txt.')]);
+        const a = await agent();
+        await a.run('scrivi', () => {});
+        expect(notes(a)[0]).toMatch(/names files that do not exist: report\.pdf\./);
+        mock.restore();
+        mock = installMockLumo([say('Apri index.html nel browser.')]);
+        const b = await agent();
+        expect(await b.run('come apro un sito?', () => {})).toBe('Apri index.html nel browser.');
+        expect(notes(b)).toHaveLength(0);
+    });
+
+    it('asks to fix what the last preview measured when the file was not changed after it', async () => {
+        await writeFile(join(cwd, 'dash.html'), '<p>x</p>');
+        await writeFile(join(cwd, 'ok.html'), '<p>x</p>');
+        const a = await agent();
+        // What the preview tool reports (it needs Chrome, so its result is given here as it comes back).
+        const note = (a as unknown as { noteCall: (n: string, i: Record<string, unknown>, o: { content: string }) => void }).noteCall.bind(a);
+        mock = installMockLumo([say('Fatto.'), say('Fatto: le etichette restano piccole.')]);
+        const run = a.run('fai una dashboard', () => {});
+        note('preview', { path: 'dash.html' }, { content: 'dash.html\nphone (390px): page height 800px; PROBLEMS TO FIX: 3 text element(s) shown under 12px (smallest 5px)' });
+        note('preview', { path: 'ok.html' }, { content: 'ok.html\nphone (390px): page height 800px; PROBLEMS TO FIX: page too wide' });
+        note('preview', { path: 'ok.html' }, { content: 'ok.html\nphone (390px): page height 800px; no width, text-size or image problem measured' });
+        expect(await run).toBe('Fatto: le etichette restano piccole.');
+        expect(notes(a)).toHaveLength(1);
+        expect(notes(a)[0]).toMatch(/measured problems you have not fixed: dash\.html \(3 text element\(s\) shown under 12px/);
+        expect(notes(a)[0]).not.toContain('ok.html');
+    });
+
+    it('can be turned off', async () => {
+        mock = installMockLumo([call('c1', 'write_file', { file_path: 'p.html', content: '<p>x</p>' }), say('fatto')]);
+        const a = await agent({ lookCheck: false });
+        expect(await a.run('pagina', () => {})).toBe('fatto');
+    });
+});
+
+describe('browser guide', () => {
+    it('comes with the first browser call only', async () => {
+        const tool = (name: string) => ({
+            readOnly: true,
+            definition: { type: 'function' as const, function: { name, description: '', parameters: { type: 'object', properties: {} } } },
+            describe: () => name,
+            run: async () => ({ content: `${name} ok` }),
+        });
+        const extraTools = ['mcp__chrome__take_snapshot', 'mcp__chrome__click', 'mcp__chrome__navigate_page', 'mcp__notes__click'].map(tool);
+        mock = installMockLumo([call('c1', 'mcp__notes__click', {}), call('c2', 'mcp__chrome__take_snapshot', {}), call('c3', 'mcp__chrome__click', {}), say('ok')]);
+        const a = await agent({ extraTools, lookCheck: false });
+        await a.run('apri', () => {});
+        const results = a.turns.filter((t) => t.role === 'tool_result').map((t) => t.content);
+        expect(results[0]).not.toContain('how to use this browser');
+        expect(results[1]).toContain('how to use this browser');
+        expect(results[2]).not.toContain('how to use this browser');
     });
 });

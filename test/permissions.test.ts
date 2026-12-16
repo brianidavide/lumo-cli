@@ -98,10 +98,12 @@ describe('permission modes', () => {
 
         const yolo = await agent('yolo');
         expect(yolo.decide('run_shell_command', cmd).action).toBe('allow');
-        // yolo never asks, not even for the always-checked actions; auto-edit still does.
-        expect(yolo.decide('run_shell_command', { command: 'sudo rm -rf /' })).toEqual({ action: 'allow' });
+        // yolo never asks, not even for the always-checked actions; auto-edit still does. Commands that can
+        // damage the machine are refused in every mode.
+        expect(yolo.decide('run_shell_command', { command: 'sudo rm -rf /' })).toMatchObject({ action: 'deny' });
+        expect(yolo.decide('run_shell_command', { command: 'git push --force' })).toEqual({ action: 'allow' });
         expect(yolo.decide('run_shell_command', { command: 'curl -X POST https://example.org' })).toEqual({ action: 'allow' });
-        expect(ae.decide('run_shell_command', { command: 'sudo rm -rf /' })).toMatchObject({ action: 'ask', reason: expect.any(String) });
+        expect(ae.decide('run_shell_command', { command: 'git push --force' })).toMatchObject({ action: 'ask', reason: expect.any(String) });
 
         const plan = await agent('plan');
         expect(plan.decide('write_file', write).action).toBe('deny');

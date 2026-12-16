@@ -1,0 +1,17 @@
+2026-12-01 06:00:01,114 INFO bonifici: elaboro /srv/banca/export/bonifici_2026-11-28.csv
+2026-12-01 06:00:01,131 INFO bonifici.importa: letti 214 bonifici da /srv/banca/export/bonifici_2026-11-28.csv
+2026-12-01 06:00:01,140 INFO bonifici: elaboro /srv/banca/export/bonifici_2026-11-29.csv
+2026-12-01 06:00:01,152 INFO bonifici.importa: letti 37 bonifici da /srv/banca/export/bonifici_2026-11-29.csv
+2026-12-01 06:00:01,153 INFO bonifici: elaboro /srv/banca/export/bonifici_2026-11-30.csv
+2026-12-01 06:00:01,171 WARNING bonifici.importa: importo non riconosciuto: '1.250,00'
+2026-12-01 06:00:01,178 INFO bonifici.importa: letti 198 bonifici da /srv/banca/export/bonifici_2026-11-30.csv
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/srv/bonifici/bonifici/__main__.py", line 11, in <module>
+    for cliente, totale in totali_per_cliente(leggi_bonifici(percorso)).items():
+                           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/bonifici/bonifici/importa.py", line 39, in totali_per_cliente
+    totali[b["cliente"]] = totali.get(b["cliente"], Decimal("0")) + b["importo"]
+                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'decimal.Decimal' and 'NoneType'

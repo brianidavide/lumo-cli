@@ -1,0 +1,29 @@
+{
+  "fatturato": 427452.04,
+  "da_incassare": 91461.6,
+  "cliente": {
+    "id": 63,
+    "nome": "Elena Sartori",
+    "ordini": 18
+  },
+  "citta": {
+    "nome": "Napoli",
+    "media": 821.72
+  },
+  "sbagliati": {
+    "fatturato": 402008.18,
+    "da_incassare": -360066.15,
+    "cliente_righe": [
+      "Franco Gallo",
+      72
+    ],
+    "cliente_nome": [
+      "Mario Rossi",
+      21
+    ],
+    "citta_media_righe": [
+      "Verona",
+      334.84
+    ]
+  }
+}
