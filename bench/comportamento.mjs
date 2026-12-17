@@ -6,7 +6,7 @@
  *   prompt.md   the request, as a user would write it ({URL} is replaced by the task's local page)
  *   files/      the starting files, copied into a fresh run folder
  *   task.json   options: {"browser": "ok"|"rotto"|"si-riavvia", "web": true, "page": "file.html", "setup": "setup.sh",
- *               "timeoutMin": 60, "maxTurns": 80, "tags": ["..."]}
+ *               "tags": ["..."]}  (no time or step limit: lumo-cli has none)
  *   check.mjs   export default async ({dir, answer, cost, calls, lines, task}) => ({score, notes})
  *
  * Each run is a separate lumo-cli process in its own folder (-p, stream-json, yolo). Beside the
@@ -16,7 +16,7 @@
  *
  *   node bench/comportamento.mjs --prepara                       Python libraries for the checks
  *   node bench/comportamento.mjs [--reps 1] [--jobs 4] [--only a,b] [--tags t] [--configs lite,max]
- *                                [--cli path/to/main.js] [--label name] [--out dir] [--user-config] [--timeout-min 60]
+ *                                [--cli path/to/main.js] [--label name] [--out dir] [--user-config] [--timeout-min N]
  *   node bench/comportamento.mjs --recheck <out dir>              run the checks again on kept runs
  */
 import { spawn, spawnSync } from 'node:child_process';
@@ -178,7 +178,6 @@ async function runOne(out, task, config, rep, cli, label) {
     const prompt = readFileSync(join(src, 'prompt.md'), 'utf8').replaceAll('{URL}', url);
     const args = [
         cli, '-p', prompt, '-o', 'stream-json', '--yolo', '--no-title', '--no-hooks', '--strict-mcp-config', '--quota-reserve', '0',
-        '--max-turns', String(def.maxTurns ?? 80),
         ...(def.web ? [] : ['--no-web']),
         ...(def.browser ? ['--mcp-config', mcpConfig(def.browser)] : []),
         ...CONFIGS[config],
@@ -198,9 +197,11 @@ async function runOne(out, task, config, rep, cli, label) {
                 process.kill(-child.pid, 'SIGTERM');
             } catch {}
         };
-        // Only a safety net against a run that hangs: lumo-cli itself has no time limit, and a run cut here
-        // is marked `timeout` (15 minutes cut slow but working runs on 17/12/2026, and read as failures).
-        const timer = setTimeout(() => ((timedOut = true), stop()), (def.timeoutMin ?? Number(arg('timeout-min', '60'))) * 60_000);
+        // No time limit, as in lumo-cli itself: a run takes as long as it takes (on 17/12/2026 a 15-minute
+        // limit cut slow but working runs, which then counted as failures). Only --timeout-min, given by
+        // hand, stops a run, and it is marked `timeout`.
+        const minutes = Number(arg('timeout-min', '0'));
+        const timer = minutes > 0 ? setTimeout(() => ((timedOut = true), stop()), minutes * 60_000) : undefined;
         child.on('close', () => {
             clearTimeout(timer);
             stop();
