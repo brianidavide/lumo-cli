@@ -17,6 +17,7 @@ import { answerNow, newJob, runCompletion, type CompletionResult } from '../lumo
 import type { ModelChoice, ServerToolName, StreamUsage, Turn, TurnImage } from '../lumo/types.js';
 import { EXTERNAL_SERVER_TOOLS, harmfulCall, harmfulRefusal, isOutsideProject, riskyCall } from './guard.js';
 import { claudeToolName, type HookOutcome, type HookRunner } from './hooks.js';
+import { wrongLanguage } from './lang.js';
 import { lookNote, missingNamed, notLookedAt, scanProject, stillFlagged, VISUAL_EXTENSIONS } from './look.js';
 import { BROWSER_GUIDE, browserGuideMode, isBrowserTool } from './browser-guide.js';
 import { memoryPrompt } from './memory.js';
@@ -240,6 +241,8 @@ export class Agent {
     tainted = false;
     /** Files Lumo looked at (preview, or the preview create_artifact returns), with the time it did. */
     private looked = new Map<string, number>();
+    /** The local file the browser shows (last file:// URL Lumo opened), for screenshots. */
+    private browserFile?: string;
     /** Files whose last preview in this turn measured problems, with what it measured. */
     private flagged = new Map<string, { at: number; problems: string }>();
     /** The browser guide was given in this session. */
@@ -779,6 +782,9 @@ export class Agent {
         let stopBlocks = 0;
         const maxRounds = this.opts.maxRounds ?? Number.POSITIVE_INFINITY;
         const recentCalls: string[] = [];
+        /** The last real result of each recent call, quoted when the same call is blocked; calls blocked once. */
+        const lastResults = new Map<string, string>();
+        const blocked = new Set<string>();
         let recoveries = 0;
         this.roomFloor = 0;
         let overflowRetries = 0;
@@ -791,8 +797,8 @@ export class Agent {
         let isError = false;
         const pendingImages: Promise<void>[] = [];
         const serverCalls = new Map<string, string>();
-        this.flagged.clear();
         let lookChecked = this.opts.lookCheck === false;
+        let langChecked = false;
         // The visual files as they were before this turn: what changes from here is this turn's work.
         const before = lookChecked ? undefined : (await scanProject(this.opts.cwd).catch(() => undefined))?.changed;
         if (!before) lookChecked = true;
@@ -988,6 +994,23 @@ export class Agent {
                         }
                     }
                 }
+                if (calls.length === 0 && !langChecked && !lastWord && !signal?.aborted && !this.opts.jsonSchema) {
+                    // Once per turn: an answer in another language than the request is usually the model
+                    // going astray (seen in the benchmark: a tool-like English line after an Italian request).
+                    langChecked = true;
+                    const off = wrongLanguage(prompt, result.text);
+                    if (off) {
+                        emit({ type: 'notice', message: 'the answer is not in the language of the request: Lumo is asked to write it again' });
+                        this.turns.push({
+                            role: 'user',
+                            content:
+                                `${NOTE_PREFIX} your final answer is not in the language the user writes in. Write it again, complete, in the user's ` +
+                                'language: it replaces the previous one, which the user will not see. Say what you did and what you found, from the tool results above.]',
+                        });
+                        this.turns.push({ role: 'assistant', content: '' });
+                        continue;
+                    }
+                }
                 if (calls.length === 0) {
                     finalText = result.text;
                     if (lastWord) {
@@ -1033,11 +1056,15 @@ export class Agent {
                     if (!started) emit({ type: 'tool_use', id: call.id, name: call.name, input, local: true });
                     // The same call that already gave the same result twice is not run a third time.
                     const same = LOOP_EXEMPT.has(call.name) ? undefined : repeatedResult(recentCalls, call.name, input);
+                    const callId = `${call.name}\u0000${JSON.stringify(input)}`;
+                    const before = lastResults.get(callId);
                     const outcome: ToolResult = same
                         ? {
                               content:
-                                  `${NOTE_PREFIX} not run: this exact call already gave the same result ${same} times in the last steps. ` +
-                                  'Running it again will not change it. Find the cause in what you already have, take a different approach, ' +
+                                  `${NOTE_PREFIX} not run: this exact call already gave the same result ${same} times in the last steps` +
+                                  (before ? `, which was:\n${before.slice(0, 600)}\n` : '. ') +
+                                  'Running it again will not change it. Read that result again: it is the fact to start from, not what you ' +
+                                  'expected or remember. Then take a different approach (another command, the missing step first), ' +
                                   'or, if something outside your reach blocks you, stop and tell the user what it is.]',
                               isError: true,
                           }
@@ -1048,6 +1075,10 @@ export class Agent {
                         outcome.content += `\n\n${BROWSER_GUIDE}`;
                     }
                     if (!same && !outcome.isError && !this.tool(call.name)?.readOnly) wrote = true;
+                    if (!same) {
+                        lastResults.set(callId, outcome.content);
+                        if (lastResults.size > LOOP_WINDOW) lastResults.delete(lastResults.keys().next().value!);
+                    }
                     if (!LOOP_EXEMPT.has(call.name)) {
                         const key = callKey(call.name, input, outcome.content);
                         recentCalls.push(key);
@@ -1058,7 +1089,10 @@ export class Agent {
                                 `\n\n[lumo-cli: this exact call has now given this exact result ${seen} times. ` +
                                 'Repeating it will not change anything: find the cause, try a different approach, or tell the user what blocks you.]';
                         }
-                        if (seen >= LOOP_STOP || (same && seen >= 2)) loopName = call.name;
+                        // A blocked call gets one chance to change approach with the tools on (seen on 17/12/2026: tools
+                        // off at the first block left a report unfinished that one other command would have made).
+                        if (seen >= LOOP_STOP || (same && blocked.has(callId))) loopName = call.name;
+                        if (same) blocked.add(callId);
                     }
                     emit({ type: 'tool_result', id: call.id, content: outcome.content, isError: Boolean(outcome.isError), ...(outcome.denied ? { denied: true } : {}) });
                     this.turns.push({
@@ -1138,6 +1172,8 @@ export class Agent {
             if (!signal?.aborted) emit({ type: 'error', code: 'exception', message: finalText });
         }
         this.stripTrailingEmptyAssistant();
+        // Preview problems count for the turn they were measured in.
+        this.flagged.clear();
         emit({ type: 'turn_end', text: finalText, rounds: Math.min(rounds, maxRounds), ...(lastUsage ? { usage: lastUsage } : {}), isError });
         return finalText;
     }
@@ -1169,6 +1205,9 @@ export class Agent {
     /** Remember what Lumo looked at, for the check before its answer. */
     private noteCall(name: string, input: Record<string, unknown>, outcome: ToolResult): void {
         const at = Date.now();
+        // A local page opened in the browser (file://) and then shot counts as looked at, like preview.
+        const url = typeof input.url === 'string' ? input.url : undefined;
+        if (url && !outcome.isError) this.browserFile = url.startsWith('file://') ? decodeURI(url.slice(7)).replace(/[?#].*$/, '') : undefined;
         const mark = (p: unknown) => {
             if (typeof p !== 'string' || !p) return;
             this.looked.set(isAbsolute(p) ? p : resolve(this.opts.cwd, p), at);
@@ -1182,6 +1221,7 @@ export class Agent {
                 else this.flagged.delete(file);
             }
         }
+        else if (/screenshot/i.test(name) && this.browserFile && !outcome.isError) mark(this.browserFile);
         else if (name === 'read_file' && VISUAL_EXTENSIONS.has(extname(String(input.file_path ?? '')).toLowerCase()) && outcome.images?.length) mark(input.file_path);
         else if (name === 'create_artifact' && /Preview of /.test(outcome.content)) {
             try {

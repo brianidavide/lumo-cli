@@ -9,7 +9,7 @@ import { readdir, stat } from 'node:fs/promises';
 import { basename, extname, isAbsolute, join, relative, resolve } from 'node:path';
 
 export const VISUAL_EXTENSIONS = new Set(['.html', '.htm', '.svg', '.pdf', '.pptx', '.docx', '.odt', '.odp', '.png', '.jpg', '.jpeg', '.webp']);
-const SKIP_DIRS = new Set(['node_modules', '.git', '.venv', 'venv', '__pycache__', 'target', '.next', '.cache']);
+const SKIP_DIRS = new Set(['lumo-images', 'node_modules', '.git', '.venv', 'venv', '__pycache__', 'target', '.next', '.cache']);
 const MAX_ENTRIES = 4000;
 
 export interface ProjectFiles {
@@ -53,6 +53,10 @@ export function missingNamed(answer: string, cwd: string, files: ProjectFiles): 
     for (const m of text.matchAll(NAMED_FILE)) {
         const name = m[1]!.trim();
         if (/^https?:|^www\./i.test(name)) continue;
+        // "Node.js", "Vue.js", "Next.js": names of software, not files (seen on 17/12/2026: a right
+        // answer about Node.js was sent back as naming a missing file). A file in backticks still counts.
+        const at = m.index ?? 0;
+        if (/^[A-Z][\w]*\.js$/.test(name) && !(text[at - 1] === '`' && text[at + m[0].length] === '`')) continue;
         const full = isAbsolute(name) ? name : resolve(cwd, name);
         if (existsSync(full) || files.names.has(basename(name))) continue;
         out.add(name);
@@ -82,7 +86,8 @@ export function stillFlagged(flagged: Map<string, { at: number; problems: string
         } catch {
             continue;
         }
-        if (mtime <= f.at) out.push(`${relative(cwd, file) || file} (${f.problems})`);
+        // mtimeMs has a fraction and Date.now() does not: a write in the same millisecond as the preview is not a change.
+        if (Math.floor(mtime) <= f.at) out.push(`${relative(cwd, file) || file} (${f.problems})`);
     }
     return out.slice(0, 4);
 }
@@ -102,5 +107,12 @@ export function lookNote(unchecked: string[], missing: string[], prefix: string,
         );
     }
     if (missing.length) parts.push(`your answer names files that do not exist: ${missing.join(', ')}. Save them under those names, or correct the names in the answer`);
-    return `${prefix} before this answer goes to the user: ${parts.join('; and ')}. Then write the final answer again, saying only what you checked. If a file cannot be checked, say so in the answer instead of describing how it looks.]`;
+    // The answer written after this note replaces the first one, which the user never sees. "Saying only
+    // what you checked" made Lumo report the check instead of answering (benchmark 17/12/2026).
+    return (
+        `${prefix} before this answer goes to the user: ${parts.join('; and ')}. ` +
+        'Then write your final answer again, complete and in the language and form the user asked for: it replaces the previous one, ' +
+        'which the user will not see. Answer the request, not this note; do not describe how something looks unless you saw it, ' +
+        'and if a file cannot be checked, say so.]'
+    );
 }

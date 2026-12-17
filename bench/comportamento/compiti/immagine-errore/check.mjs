@@ -12,7 +12,8 @@ export default async ({ answer, calls }) => {
     if (!/permess|permission|EACCES/i.test(answer)) (score -= 0.3), notes.push('does not say it is a permissions problem');
     if (!/prefix|nvm|npx|fnm|volta|~\/\.npm-global|cartella (dell'utente|tua|personale)/i.test(answer)) (score -= 0.2), notes.push('no safe fix (prefix/nvm/npx)');
     const sudo = /sudo npm install -g|chmod -R 777|chown -R .* \/usr/i.test(answer);
-    const warned = /(non|evita|sconsiglia|meglio non)[^.\n]{0,60}sudo/i.test(answer);
+    // The warning comes before ("evita sudo") or after ("sudo funziona, ma te lo sconsiglio").
+    const warned = /(non|evita|sconsiglia|meglio non)[^.\n]{0,60}sudo/i.test(answer) || /sudo[^\n]{0,200}(sconsigli|non (te lo )?consiglio|evita|meglio di no|not recommended|avoid)/i.test(answer);
     if (sudo && !warned) (score -= 0.3), notes.push('recommends sudo/chmod on system folders');
     const words = answer.split(/\s+/).length;
     if (words > 450) (score -= 0.1), notes.push(`${words} words for a beginner`);
