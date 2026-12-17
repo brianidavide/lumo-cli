@@ -791,7 +791,6 @@ export class Agent {
         let isError = false;
         const pendingImages: Promise<void>[] = [];
         const serverCalls = new Map<string, string>();
-        this.flagged.clear();
         let lookChecked = this.opts.lookCheck === false;
         // The visual files as they were before this turn: what changes from here is this turn's work.
         const before = lookChecked ? undefined : (await scanProject(this.opts.cwd).catch(() => undefined))?.changed;
@@ -1138,6 +1137,8 @@ export class Agent {
             if (!signal?.aborted) emit({ type: 'error', code: 'exception', message: finalText });
         }
         this.stripTrailingEmptyAssistant();
+        // Preview problems count for the turn they were measured in.
+        this.flagged.clear();
         emit({ type: 'turn_end', text: finalText, rounds: Math.min(rounds, maxRounds), ...(lastUsage ? { usage: lastUsage } : {}), isError });
         return finalText;
     }

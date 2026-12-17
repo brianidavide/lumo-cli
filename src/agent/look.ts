@@ -82,7 +82,8 @@ export function stillFlagged(flagged: Map<string, { at: number; problems: string
         } catch {
             continue;
         }
-        if (mtime <= f.at) out.push(`${relative(cwd, file) || file} (${f.problems})`);
+        // mtimeMs has a fraction and Date.now() does not: a write in the same millisecond as the preview is not a change.
+        if (Math.floor(mtime) <= f.at) out.push(`${relative(cwd, file) || file} (${f.problems})`);
     }
     return out.slice(0, 4);
 }
