@@ -28,7 +28,7 @@ import { systemPrompt } from './prompt.js';
 import { SUMMARY_PREFIX } from './sessions.js';
 import { ALL_TOOLS, toolByName, type LocalTool, type ToolResult } from './tools/index.js';
 import { PREVIEW_TOOL_NAME } from './tools/preview.js';
-import { describeError, isTransientNetworkError, NETWORK_RETRY_DELAYS_MS, pause } from '../lumo/network.js';
+import { describeError, isLostResume, isTransientNetworkError, networkRetryDelay, pause } from '../lumo/network.js';
 import type { FileChange } from './tools/types.js';
 
 /**
@@ -889,26 +889,23 @@ export class Agent {
                         rounds--;
                         continue;
                     }
-                    // The connection to Lumo failed (network down, DNS, dropped, gateway): wait and do the step
-                    // again instead of ending the whole task. Client tools run only after a complete answer, so
-                    // none runs twice; at most the step's message is counted again.
-                    if (!signal?.aborted && isTransientNetworkError(err) && networkRetries < NETWORK_RETRY_DELAYS_MS.length) {
-                        const wait = NETWORK_RETRY_DELAYS_MS[networkRetries++]!;
+                    // The connection to Lumo failed (network down, DNS, dropped, gateway), or Lumo lost the answer
+                    // it was resuming: wait and do the step again, for as long as it takes, instead of ending the
+                    // task. Client tools run only after a complete answer, so none runs twice; at most the step's
+                    // message is counted again. Stopping the request ends the wait.
+                    if (!signal?.aborted && (isTransientNetworkError(err) || isLostResume(err))) {
+                        const wait = networkRetryDelay(networkRetries++);
                         emit({ type: 'text_end' });
                         emit({
                             type: 'notice',
-                            message: `no connection to Lumo (${describeError(err)}): trying the step again in ${Math.round(wait / 1000)}s (${networkRetries} of ${NETWORK_RETRY_DELAYS_MS.length})`,
+                            message: isLostResume(err)
+                                ? `Lumo lost the interrupted answer: doing the step again in ${Math.round(wait / 1000)}s`
+                                : `no connection to Lumo (${describeError(err)}): trying the step again in ${Math.round(wait / 1000)}s (attempt ${networkRetries}; it keeps trying until the network is back)`,
                         });
                         await pause(wait, signal);
                         if (signal?.aborted) throw err;
                         rounds--;
                         continue;
-                    }
-                    if (isTransientNetworkError(err)) {
-                        throw new Error(
-                            `no connection to Lumo after ${networkRetries + 1} attempts: ${describeError(err)}. ` +
-                                'The work so far is kept: send a message (for example "continue") when the network is back.'
-                        );
                     }
                     throw err;
                 }

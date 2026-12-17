@@ -6,7 +6,7 @@
  *   prompt.md   the request, as a user would write it ({URL} is replaced by the task's local page)
  *   files/      the starting files, copied into a fresh run folder
  *   task.json   options: {"browser": "ok"|"rotto"|"si-riavvia", "web": true, "page": "file.html", "setup": "setup.sh",
- *               "timeoutMin": 15, "maxTurns": 80, "tags": ["..."]}
+ *               "tags": ["..."]}  (no time or step limit: lumo-cli has none)
  *   check.mjs   export default async ({dir, answer, cost, calls, lines, task}) => ({score, notes})
  *
  * Each run is a separate lumo-cli process in its own folder (-p, stream-json, yolo). Beside the
@@ -16,7 +16,7 @@
  *
  *   node bench/comportamento.mjs --prepara                       Python libraries for the checks
  *   node bench/comportamento.mjs [--reps 1] [--jobs 4] [--only a,b] [--tags t] [--configs lite,max]
- *                                [--cli path/to/main.js] [--label name] [--out dir] [--user-config]
+ *                                [--cli path/to/main.js] [--label name] [--out dir] [--user-config] [--timeout-min N]
  *   node bench/comportamento.mjs --recheck <out dir>              run the checks again on kept runs
  */
 import { spawn, spawnSync } from 'node:child_process';
@@ -156,7 +156,7 @@ async function check(task, dir, stdout) {
 }
 
 const line = (row) =>
-    `${row.task.padEnd(20)} ${row.config.padEnd(5)} #${row.rep} score ${String(row.score).padEnd(4)} msgs ${String(row.messages).padEnd(3)} calls ${String(row.calls).padEnd(3)} looked ${row.looked ? 'yes' : 'no '} ${row.seconds}s  ${row.notes.join('; ').slice(0, 120)}`;
+    `${row.task.padEnd(20)} ${row.config.padEnd(5)} #${row.rep} score ${String(row.score).padEnd(4)} msgs ${String(row.messages).padEnd(3)} calls ${String(row.calls).padEnd(3)} looked ${row.looked ? 'yes' : 'no '}${row.timeout ? " TIMEOUT" : ""} ${row.seconds}s  ${row.notes.join('; ').slice(0, 120)}`;
 
 async function runOne(out, task, config, rep, cli, label) {
     const def = taskDef(task);
@@ -178,13 +178,12 @@ async function runOne(out, task, config, rep, cli, label) {
     const prompt = readFileSync(join(src, 'prompt.md'), 'utf8').replaceAll('{URL}', url);
     const args = [
         cli, '-p', prompt, '-o', 'stream-json', '--yolo', '--no-title', '--no-hooks', '--strict-mcp-config', '--quota-reserve', '0',
-        '--max-turns', String(def.maxTurns ?? 80),
         ...(def.web ? [] : ['--no-web']),
         ...(def.browser ? ['--mcp-config', mcpConfig(def.browser)] : []),
         ...CONFIGS[config],
     ];
     const started = Date.now();
-    const stdout = await new Promise((done) => {
+    const { so: stdout, timedOut } = await new Promise((done) => {
         const env = userConfig ? process.env : { ...process.env, XDG_CONFIG_HOME: cleanConfig() };
         const child = spawn('node', args, { cwd: work, env, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
         let so = '';
@@ -192,24 +191,29 @@ async function runOne(out, task, config, rep, cli, label) {
         child.stdout.on('data', (d) => (so += d));
         child.stderr.on('data', (d) => (se += d));
         // Kill the whole group, servers Lumo started included.
+        let timedOut = false;
         const stop = () => {
             try {
                 process.kill(-child.pid, 'SIGTERM');
             } catch {}
         };
-        const timer = setTimeout(stop, (def.timeoutMin ?? 15) * 60_000);
+        // No time limit, as in lumo-cli itself: a run takes as long as it takes (on 17/12/2026 a 15-minute
+        // limit cut slow but working runs, which then counted as failures). Only --timeout-min, given by
+        // hand, stops a run, and it is marked `timeout`.
+        const minutes = Number(arg('timeout-min', '0'));
+        const timer = minutes > 0 ? setTimeout(() => ((timedOut = true), stop()), minutes * 60_000) : undefined;
         child.on('close', () => {
             clearTimeout(timer);
             stop();
             if (se.trim()) writeFileSync(join(dir, '_stderr.txt'), se);
-            done(so);
+            done({ so, timedOut });
         });
     });
     server?.close();
     writeFileSync(join(dir, '_stream.jsonl'), stdout);
     writeFileSync(join(dir, '_prompt.md'), prompt);
     const { result, c, answer, out: o } = await check(task, dir, stdout);
-    const row = { task, config, label, rep, tags: def.tags ?? [], score: o.score, messages: result?.num_turns ?? null, error: result?.is_error ?? true, seconds: Math.round((Date.now() - started) / 1000), ...c, notes: o.notes ?? [], answer: answer.slice(0, 600) };
+    const row = { task, config, label, rep, tags: def.tags ?? [], score: o.score, messages: result?.num_turns ?? null, error: result?.is_error ?? true, seconds: Math.round((Date.now() - started) / 1000), ...c, notes: o.notes ?? [], answer: answer.slice(0, 600), ...(timedOut ? { timeout: true } : {}) };
     console.log(line(row));
     return row;
 }

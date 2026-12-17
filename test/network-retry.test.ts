@@ -58,23 +58,28 @@ describe('a step whose connection fails', () => {
         const notices = events.filter((e) => e.type === 'notice').map((e) => (e as { message: string }).message);
         expect(notices).toHaveLength(2);
         expect(notices[0]).toContain('getaddrinfo EAI_AGAIN lumo.proton.me');
-        expect(notices[0]).toMatch(/trying the step again .*\(1 of 3\)/);
+        expect(notices[0]).toMatch(/trying the step again .*\(attempt 1;/);
         expect(events.at(-1)).toMatchObject({ type: 'turn_end', isError: false });
         expect(a.turns.filter((t) => t.role === 'user')).toHaveLength(1); // the prompt is not repeated
     });
 
-    it('ends with the real cause and keeps the work when the network does not come back', async () => {
-        fakeLumo([dnsDown(), dnsDown(), dnsDown(), dnsDown(), dnsDown()]);
+    it('keeps trying, with no limit, until the network is back', async () => {
+        fakeLumo([...Array.from({ length: 12 }, dnsDown), answer('Tornata.')]);
         const a = await agent();
         const events: AgentEvent[] = [];
-        await a.run('controlla il dominio', (e) => events.push(e));
-        expect(chats).toBe(4); // the first try and three more
-        const end = events.at(-1) as { type: string; isError: boolean; text: string };
-        expect(end).toMatchObject({ type: 'turn_end', isError: true });
-        expect(end.text).toContain('no connection to Lumo after 4 attempts');
-        expect(end.text).toContain('EAI_AGAIN');
-        expect(end.text).toContain('continue');
+        expect(await a.run('controlla il dominio', (e) => events.push(e))).toBe('Tornata.');
+        expect(chats).toBe(13);
+        const notices = events.filter((e) => e.type === 'notice').map((e) => (e as { message: string }).message);
+        expect(notices.at(-1)).toMatch(/attempt 12; it keeps trying until the network is back/);
         expect(a.turns[0]).toEqual({ role: 'user', content: 'controlla il dominio' });
+    });
+
+    it('does the step again when Lumo lost the answer it was resuming', async () => {
+        fakeLumo([new ApiError(404, '{"error":{"message":"No buffered generation for job"}}', 'ai/v1/jobs/abc/resume'), answer('Rifatto.')]);
+        const events: AgentEvent[] = [];
+        expect(await (await agent()).run('x', (e) => events.push(e))).toBe('Rifatto.');
+        expect(chats).toBe(2);
+        expect(events.some((e) => e.type === 'notice' && /lost the interrupted answer/.test((e as { message: string }).message))).toBe(true);
     });
 
     it('is not tried again when Lumo answers with a real error', async () => {
