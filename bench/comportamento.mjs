@@ -6,7 +6,7 @@
  *   prompt.md   the request, as a user would write it ({URL} is replaced by the task's local page)
  *   files/      the starting files, copied into a fresh run folder
  *   task.json   options: {"browser": "ok"|"rotto"|"si-riavvia", "web": true, "page": "file.html", "setup": "setup.sh",
- *               "timeoutMin": 15, "maxTurns": 80, "tags": ["..."]}
+ *               "timeoutMin": 60, "maxTurns": 80, "tags": ["..."]}
  *   check.mjs   export default async ({dir, answer, cost, calls, lines, task}) => ({score, notes})
  *
  * Each run is a separate lumo-cli process in its own folder (-p, stream-json, yolo). Beside the
@@ -16,7 +16,7 @@
  *
  *   node bench/comportamento.mjs --prepara                       Python libraries for the checks
  *   node bench/comportamento.mjs [--reps 1] [--jobs 4] [--only a,b] [--tags t] [--configs lite,max]
- *                                [--cli path/to/main.js] [--label name] [--out dir] [--user-config]
+ *                                [--cli path/to/main.js] [--label name] [--out dir] [--user-config] [--timeout-min 60]
  *   node bench/comportamento.mjs --recheck <out dir>              run the checks again on kept runs
  */
 import { spawn, spawnSync } from 'node:child_process';
@@ -156,7 +156,7 @@ async function check(task, dir, stdout) {
 }
 
 const line = (row) =>
-    `${row.task.padEnd(20)} ${row.config.padEnd(5)} #${row.rep} score ${String(row.score).padEnd(4)} msgs ${String(row.messages).padEnd(3)} calls ${String(row.calls).padEnd(3)} looked ${row.looked ? 'yes' : 'no '} ${row.seconds}s  ${row.notes.join('; ').slice(0, 120)}`;
+    `${row.task.padEnd(20)} ${row.config.padEnd(5)} #${row.rep} score ${String(row.score).padEnd(4)} msgs ${String(row.messages).padEnd(3)} calls ${String(row.calls).padEnd(3)} looked ${row.looked ? 'yes' : 'no '}${row.timeout ? " TIMEOUT" : ""} ${row.seconds}s  ${row.notes.join('; ').slice(0, 120)}`;
 
 async function runOne(out, task, config, rep, cli, label) {
     const def = taskDef(task);
@@ -184,7 +184,7 @@ async function runOne(out, task, config, rep, cli, label) {
         ...CONFIGS[config],
     ];
     const started = Date.now();
-    const stdout = await new Promise((done) => {
+    const { so: stdout, timedOut } = await new Promise((done) => {
         const env = userConfig ? process.env : { ...process.env, XDG_CONFIG_HOME: cleanConfig() };
         const child = spawn('node', args, { cwd: work, env, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
         let so = '';
@@ -192,24 +192,27 @@ async function runOne(out, task, config, rep, cli, label) {
         child.stdout.on('data', (d) => (so += d));
         child.stderr.on('data', (d) => (se += d));
         // Kill the whole group, servers Lumo started included.
+        let timedOut = false;
         const stop = () => {
             try {
                 process.kill(-child.pid, 'SIGTERM');
             } catch {}
         };
-        const timer = setTimeout(stop, (def.timeoutMin ?? 15) * 60_000);
+        // Only a safety net against a run that hangs: lumo-cli itself has no time limit, and a run cut here
+        // is marked `timeout` (15 minutes cut slow but working runs on 17/12/2026, and read as failures).
+        const timer = setTimeout(() => ((timedOut = true), stop()), (def.timeoutMin ?? Number(arg('timeout-min', '60'))) * 60_000);
         child.on('close', () => {
             clearTimeout(timer);
             stop();
             if (se.trim()) writeFileSync(join(dir, '_stderr.txt'), se);
-            done(so);
+            done({ so, timedOut });
         });
     });
     server?.close();
     writeFileSync(join(dir, '_stream.jsonl'), stdout);
     writeFileSync(join(dir, '_prompt.md'), prompt);
     const { result, c, answer, out: o } = await check(task, dir, stdout);
-    const row = { task, config, label, rep, tags: def.tags ?? [], score: o.score, messages: result?.num_turns ?? null, error: result?.is_error ?? true, seconds: Math.round((Date.now() - started) / 1000), ...c, notes: o.notes ?? [], answer: answer.slice(0, 600) };
+    const row = { task, config, label, rep, tags: def.tags ?? [], score: o.score, messages: result?.num_turns ?? null, error: result?.is_error ?? true, seconds: Math.round((Date.now() - started) / 1000), ...c, notes: o.notes ?? [], answer: answer.slice(0, 600), ...(timedOut ? { timeout: true } : {}) };
     console.log(line(row));
     return row;
 }
