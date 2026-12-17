@@ -65,6 +65,21 @@ describe('going round in circles', () => {
         expect(a.turns.some((t) => t.role === 'user' && t.content.includes('tools are now off'))).toBe(true);
     });
 
+    it('after the first blocked call the tools stay on, and the block quotes the earlier result', async () => {
+        await writeFile(join(cwd, 'x.txt'), 'x');
+        mock = installMockLumo([
+            ...Array.from({ length: 3 }, (_, i) => call(`c${i}`, 'list_directory', { path: '.' })),
+            call('c3', 'read_file', { file_path: 'x.txt' }),
+            say('Fatto.'),
+        ]);
+        const a = await agent({ lookCheck: false });
+        expect(await a.run('lavora', () => {})).toBe('Fatto.');
+        const results = a.turns.filter((t) => t.role === 'tool_result').map((t) => t.content);
+        expect(results[2]).toMatch(/same result 2 times in the last steps, which was:\n.*x\.txt/);
+        expect(results[3]).toContain('x');
+        expect(a.turns.some((t) => t.role === 'user' && t.content.includes('tools are now off'))).toBe(false);
+    });
+
     it('asks, and goes on when the user says yes', async () => {
         mock = installMockLumo([...Array.from({ length: 6 }, (_, i) => call(`c${i}`, 'list_directory', { path: '.' })), say('finito')]);
         const asked: string[] = [];
@@ -164,6 +179,39 @@ describe('before the final answer', () => {
         expect(notes(b)).toHaveLength(0);
     });
 
+    it('does not take names of software such as Node.js for missing files', async () => {
+        mock = installMockLumo([call('c1', 'write_file', { file_path: 'node-lts.md', content: 'x' }), say('Scritto node-lts.md: consiglio Node.js 26, non Vue.js.')]);
+        const a = await agent();
+        expect(await a.run('scrivi', () => {})).toBe('Scritto node-lts.md: consiglio Node.js 26, non Vue.js.');
+        expect(notes(a)).toHaveLength(0);
+        mock.restore();
+        mock = installMockLumo([call('c1', 'write_file', { file_path: 'a.txt', content: 'x' }), say('Ho scritto `Server.js`.'), say('Ho scritto a.txt.')]);
+        const b = await agent();
+        await b.run('scrivi', () => {});
+        expect(notes(b)[0]).toMatch(/do not exist: Server\.js/);
+        expect(notes(b)[0]).toMatch(/replaces the previous one/);
+    });
+
+    it('a local page shot in the browser counts as looked at', async () => {
+        const tool = (name: string) => ({
+            readOnly: true,
+            definition: { type: 'function' as const, function: { name, description: '', parameters: { type: 'object', properties: {} } } },
+            describe: () => name,
+            run: async () => ({ content: `${name} ok` }),
+        });
+        const extraTools = ['mcp__browser__new_page', 'mcp__browser__take_screenshot'].map(tool);
+        const page = { file_path: 'p.html', content: '<p>x</p>' };
+        mock = installMockLumo([call('c1', 'write_file', page), call('c2', 'mcp__browser__new_page', { url: `file://${join(cwd, 'p.html')}` }), call('c3', 'mcp__browser__take_screenshot', {}), say('Fatto.')]);
+        const a = await agent({ extraTools });
+        expect(await a.run('fai una pagina', () => {})).toBe('Fatto.');
+        expect(notes(a)).toHaveLength(0);
+        mock.restore();
+        mock = installMockLumo([call('c1', 'write_file', { ...page, content: '<p>y</p>' }), call('c2', 'mcp__browser__take_screenshot', {}), say('Fatto.'), say('Fatto, guardata.')]);
+        const b = await agent({ extraTools });
+        await b.run('fai una pagina', () => {});
+        expect(notes(b)[0]).toContain('p.html');
+    });
+
     it('asks to fix what the last preview measured when the file was not changed after it', async () => {
         await writeFile(join(cwd, 'dash.html'), '<p>x</p>');
         await writeFile(join(cwd, 'ok.html'), '<p>x</p>');
@@ -179,6 +227,18 @@ describe('before the final answer', () => {
         expect(notes(a)).toHaveLength(1);
         expect(notes(a)[0]).toMatch(/measured problems you have not fixed: dash\.html \(3 text element\(s\) shown under 12px/);
         expect(notes(a)[0]).not.toContain('ok.html');
+    });
+
+    it('asks once to write again an answer in another language than the request', async () => {
+        mock = installMockLumo([say('Fix the file in place of a new call, as it does not exist. Please reference the tool documentation for further details.'), say('Ho sistemato il file e la pagina adesso funziona anche sul telefono.')]);
+        const a = await agent();
+        expect(await a.run('sistema la pagina che non si vede bene sul telefono e dimmi cosa hai fatto', () => {})).toBe('Ho sistemato il file e la pagina adesso funziona anche sul telefono.');
+        expect(a.turns.some((t) => t.role === 'user' && t.content.includes('not in the language the user writes in'))).toBe(true);
+        mock.restore();
+        mock = installMockLumo([say('This is the translation of the text and it is in English for the reader.')]);
+        const b = await agent();
+        expect(await b.run('traduci in inglese questo testo per il lettore che non è italiano', () => {})).toMatch(/^This is/);
+        expect(b.turns.some((t) => t.role === 'user' && t.content.includes('not in the language'))).toBe(false);
     });
 
     it('can be turned off', async () => {
