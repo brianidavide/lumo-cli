@@ -51,8 +51,25 @@ export function describeError(err: unknown): string {
     return parts.length > 1 ? `${parts[0]} (${parts.slice(1).join(': ')})` : (parts[0] ?? 'unknown error');
 }
 
-/** Waits before each new try of a step whose connection failed: about two minutes in all. */
+/**
+ * Waits before each new try of a step whose connection failed; after the last, the last again, with no
+ * end: lumo-cli waits for the network as long as it takes (it gave up after about two minutes before
+ * 17/12/2026, and a DNS outage of a few minutes ended long tasks). Stopping the request ends the wait.
+ */
 export let NETWORK_RETRY_DELAYS_MS = [2000, 5000, 10_000, 20_000, 30_000, 60_000];
+
+/** The wait before try number `n` (0-based). */
+export function networkRetryDelay(n: number): number {
+    return NETWORK_RETRY_DELAYS_MS[Math.min(n, NETWORK_RETRY_DELAYS_MS.length - 1)]!;
+}
+
+/**
+ * Lumo no longer has the answer an interrupted stream was resuming ("No buffered generation", HTTP 404,
+ * seen on 17/12/2026): the step is done again from the start instead of ending the task.
+ */
+export function isLostResume(err: unknown): boolean {
+    return err instanceof ApiError && err.status === 404 && /\/jobs\/[^/]+\/resume/.test(err.path);
+}
 
 /** For tests. */
 export function setNetworkRetryDelays(ms: number[]): void {

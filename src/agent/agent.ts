@@ -8,7 +8,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { extname, isAbsolute, join, resolve } from 'node:path';
 
-import type { LumoApi } from '../auth/api.js';
+import { isPlanQuotaError, type LumoApi } from '../auth/api.js';
 import type { ClientType, ImageAspectRatio } from '../lumo/body.js';
 import { cleanExternal } from './hidden-text.js';
 import type { PermissionRules } from './rules.js';
@@ -28,7 +28,7 @@ import { systemPrompt } from './prompt.js';
 import { SUMMARY_PREFIX } from './sessions.js';
 import { ALL_TOOLS, toolByName, type LocalTool, type ToolResult } from './tools/index.js';
 import { PREVIEW_TOOL_NAME } from './tools/preview.js';
-import { describeError, isTransientNetworkError, NETWORK_RETRY_DELAYS_MS, pause } from '../lumo/network.js';
+import { describeError, isLostResume, isTransientNetworkError, networkRetryDelay, pause } from '../lumo/network.js';
 import type { FileChange } from './tools/types.js';
 
 /**
@@ -798,7 +798,8 @@ export class Agent {
         const pendingImages: Promise<void>[] = [];
         const serverCalls = new Map<string, string>();
         let lookChecked = this.opts.lookCheck === false;
-        let langChecked = false;
+        // Every final answer is checked, not only the first: after the other checks Lumo may write it again in another language.
+        let langRewrites = 0;
         // The visual files as they were before this turn: what changes from here is this turn's work.
         const before = lookChecked ? undefined : (await scanProject(this.opts.cwd).catch(() => undefined))?.changed;
         if (!before) lookChecked = true;
@@ -812,6 +813,7 @@ export class Agent {
                 emit({ type: 'round_start', round: rounds });
                 this.expireImages();
                 const roundModel = await this.roundModel(emit, signal);
+                const planStep = this.onPlan;
                 let result: CompletionResult;
                 try {
                     result = await this.complete(
@@ -889,26 +891,39 @@ export class Agent {
                         rounds--;
                         continue;
                     }
-                    // The connection to Lumo failed (network down, DNS, dropped, gateway): wait and do the step
-                    // again instead of ending the whole task. Client tools run only after a complete answer, so
-                    // none runs twice; at most the step's message is counted again.
-                    if (!signal?.aborted && isTransientNetworkError(err) && networkRetries < NETWORK_RETRY_DELAYS_MS.length) {
-                        const wait = NETWORK_RETRY_DELAYS_MS[networkRetries++]!;
+                    // The plan's daily quota is used up: with an API key at hand, ask whether to go on in API
+                    // credits (once per session) and do the step again on the key.
+                    if (!signal?.aborted && planStep && isPlanQuotaError(err)) {
+                        emit({ type: 'text_end' });
+                        const why = "Your plan's daily Lumo quota is used up. Your Lumo API key can carry on, billed in API credits (not your plan) until the end of this session.";
+                        if (await this.opts.api.fallBackToKey((w) => this.goOn(w, emit), why)) {
+                            emit({ type: 'notice', message: 'Going on with the API key: billed in API credits.' });
+                            rounds--;
+                            continue;
+                        }
+                        throw new Error(
+                            (await this.opts.api.keyAvailable())
+                                ? "Your plan's daily Lumo quota is used up, and API credits were not used. It resets daily; to go on now in API credits, run with --auth api-key."
+                                : "Your plan's daily Lumo quota is used up (it resets daily). To go on now in API credits, save a Lumo API key: lumo-cli login --with-api-key"
+                        );
+                    }
+                    // The connection to Lumo failed (network down, DNS, dropped, gateway), or Lumo lost the answer
+                    // it was resuming: wait and do the step again, for as long as it takes, instead of ending the
+                    // task. Client tools run only after a complete answer, so none runs twice; at most the step's
+                    // message is counted again. Stopping the request ends the wait.
+                    if (!signal?.aborted && (isTransientNetworkError(err) || isLostResume(err))) {
+                        const wait = networkRetryDelay(networkRetries++);
                         emit({ type: 'text_end' });
                         emit({
                             type: 'notice',
-                            message: `no connection to Lumo (${describeError(err)}): trying the step again in ${Math.round(wait / 1000)}s (${networkRetries} of ${NETWORK_RETRY_DELAYS_MS.length})`,
+                            message: isLostResume(err)
+                                ? `Lumo lost the interrupted answer: doing the step again in ${Math.round(wait / 1000)}s`
+                                : `no connection to Lumo (${describeError(err)}): trying the step again in ${Math.round(wait / 1000)}s (attempt ${networkRetries}; it keeps trying until the network is back)`,
                         });
                         await pause(wait, signal);
                         if (signal?.aborted) throw err;
                         rounds--;
                         continue;
-                    }
-                    if (isTransientNetworkError(err)) {
-                        throw new Error(
-                            `no connection to Lumo after ${networkRetries + 1} attempts: ${describeError(err)}. ` +
-                                'The work so far is kept: send a message (for example "continue") when the network is back.'
-                        );
                     }
                     throw err;
                 }
@@ -994,12 +1009,12 @@ export class Agent {
                         }
                     }
                 }
-                if (calls.length === 0 && !langChecked && !lastWord && !signal?.aborted && !this.opts.jsonSchema) {
-                    // Once per turn: an answer in another language than the request is usually the model
-                    // going astray (seen in the benchmark: a tool-like English line after an Italian request).
-                    langChecked = true;
+                if (calls.length === 0 && langRewrites < 2 && !lastWord && !signal?.aborted && !this.opts.jsonSchema) {
+                    // An answer in another language than the request is usually the model going astray (seen in the
+                    // benchmark: a tool-like English line after an Italian request).
                     const off = wrongLanguage(prompt, result.text);
                     if (off) {
+                        langRewrites++;
                         emit({ type: 'notice', message: 'the answer is not in the language of the request: Lumo is asked to write it again' });
                         this.turns.push({
                             role: 'user',
@@ -1151,7 +1166,9 @@ export class Agent {
                 const reserve = this.opts.quotaReserve ?? LOW_QUOTA_RESERVE;
                 if (!quotaAsked && left !== undefined && reserve > 0 && left.count <= reserve) {
                     quotaAsked = true;
-                    const why = `Only ${left.count} ${left.category} messages are left in your plan, and this task is still going.`;
+                    const why =
+                        `Only ${left.count} ${left.category} messages are left in your plan, and this task is still going.` +
+                        ((await this.opts.api.hasKeyFallback()) ? ' When they run out, you will be asked whether to go on with your API key (API credits).' : '');
                     if (!(await this.goOn(why, emit))) {
                         finalText = `Stopped: ${why}`;
                         isError = true;

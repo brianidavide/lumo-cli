@@ -6,17 +6,23 @@
  *   prompt.md   the request, as a user would write it ({URL} is replaced by the task's local page)
  *   files/      the starting files, copied into a fresh run folder
  *   task.json   options: {"browser": "ok"|"rotto"|"si-riavvia", "web": true, "page": "file.html", "setup": "setup.sh",
- *               "timeoutMin": 15, "maxTurns": 80, "tags": ["..."]}
+ *               "tags": ["..."]}  (no time or step limit: lumo-cli has none)
  *   check.mjs   export default async ({dir, answer, cost, calls, lines, task}) => ({score, notes})
  *
- * Each run is a separate lumo-cli process in its own folder (-p, stream-json, yolo). Beside the
+ * Each run is a separate process in its own folder (-p, stream-json, yolo). Besides lumo-cli's
+ * configurations, `claude` (Claude Code) and `codex` (Codex) take the same task in the same kind of
+ * folder, with the same browser: every benchmark compares Lumo with the other two, the way each one
+ * reasons and works as well as the result. Each run leaves `_traccia.md`: reasoning, tool calls with
+ * their results, and the answer, in order, the same for the three. Beside the
  * score the runner counts what the work cost (messages, tool calls, screenshots, snapshots,
  * processes killed, scripts written) and whether Lumo looked at its own result. The checks render
  * documents and pages to images in <run>/_render/ for a visual judgment.
  *
  *   node bench/comportamento.mjs --prepara                       Python libraries for the checks
  *   node bench/comportamento.mjs [--reps 1] [--jobs 4] [--only a,b] [--tags t] [--configs lite,max]
- *                                [--cli path/to/main.js] [--label name] [--out dir] [--user-config]
+ *                                [--cli path/to/main.js] [--label name] [--out dir] [--user-config] [--timeout-min N]
+ *                                --configs max,claude,codex  compares Lumo with Claude Code and Codex
+ *                                [--claude-model opus] [--codex-model m] [--codex-effort high]
  *   node bench/comportamento.mjs --recheck <out dir>              run the checks again on kept runs
  */
 import { spawn, spawnSync } from 'node:child_process';
@@ -40,6 +46,8 @@ const CONFIGS = {
     'max-nothink': ['-m', 'lumo-max', '--no-thinking'],
     'lite-nothink': ['-m', 'lumo-lite', '--no-thinking'],
 };
+/** The other two agents, run as they come out of the box (none of the user's plugins, hooks or MCP servers). */
+const OTHERS = new Set(['claude', 'codex']);
 const BREAK_AFTER = 4;
 
 /**
@@ -133,14 +141,105 @@ function cost(calls) {
         todo: calls.some((c) => /todo/i.test(c.name)),
         // Did it look at what it made: an image opened, a screenshot, a render to images.
         looked:
-            calls.some((c) => /screenshot/i.test(c.name)) ||
+            calls.some((c) => /screenshot|view_image/i.test(c.name)) ||
             reads.some((r) => /\.(png|jpe?g|webp)\b/i.test(r)) ||
             shell.some((s) => /pdftoppm|pymupdf|fitz|soffice|libreoffice|--screenshot|magick|convert\s/.test(s)),
     };
 }
 
-async function check(task, dir, stdout) {
-    const lines = parseStream(stdout);
+const clip = (t, n) => {
+    const s = String(t ?? '');
+    return s.length > n ? `${s.slice(0, n)}… [${s.length - n} more chars]` : s;
+};
+
+/**
+ * Codex's `exec --json` events in Claude Code's stream-json shape, so that the same checks and cost
+ * apply: commands become Bash calls, file changes Edit/Write, MCP calls mcp__<server>__<tool>; its
+ * reasoning summaries become thinking blocks, its progress messages text.
+ */
+function fromCodex(events) {
+    const lines = [];
+    let final = '';
+    let usage;
+    const say = (content) => lines.push({ type: 'assistant', message: { content } });
+    const result = (id, content, isError = false) => lines.push({ type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: id, content, is_error: isError }] } });
+    for (const e of events) {
+        if (e.type === 'turn.completed') usage = e.usage;
+        if (e.type !== 'item.completed' || !e.item) continue;
+        const it = e.item;
+        switch (it.type) {
+            case 'reasoning':
+                say([{ type: 'thinking', thinking: it.text ?? it.summary ?? '' }]);
+                break;
+            case 'agent_message':
+                if (it.phase === 'final_answer') final = it.text ?? '';
+                else say([{ type: 'text', text: it.text ?? '' }]);
+                break;
+            case 'command_execution':
+                say([{ type: 'tool_use', id: it.id, name: 'Bash', input: { command: it.command } }]);
+                result(it.id, `${it.aggregated_output ?? ''}${it.exit_code ? `\n(exit ${it.exit_code})` : ''}`, Boolean(it.exit_code));
+                break;
+            case 'file_change':
+                for (const ch of it.changes ?? []) {
+                    const id = `${it.id}-${ch.path}`;
+                    say([{ type: 'tool_use', id, name: ch.kind === 'add' ? 'Write' : 'Edit', input: { file_path: ch.path, kind: ch.kind } }]);
+                    result(id, it.status ?? 'done');
+                }
+                break;
+            case 'mcp_tool_call':
+                say([{ type: 'tool_use', id: it.id, name: `mcp__${it.server}__${it.tool}`, input: it.arguments ?? {} }]);
+                result(it.id, JSON.stringify(it.result ?? it.error ?? ''), Boolean(it.error));
+                break;
+            case 'web_search':
+                say([{ type: 'tool_use', id: it.id, name: 'WebSearch', input: { query: it.query ?? it.action?.query ?? '' } }]);
+                break;
+            case 'tool_call':
+                // Codex's own tools other than exec (view_image, …); exec is the command_execution item.
+                if (it.tool && it.tool !== 'exec') say([{ type: 'tool_use', id: it.id, name: it.tool, input: it.arguments ?? it.input ?? {} }]);
+                break;
+            case 'todo_list':
+                say([{ type: 'tool_use', id: it.id, name: 'TodoWrite', input: { items: it.items ?? [] } }]);
+                break;
+            case 'error':
+                say([{ type: 'text', text: `[error] ${it.message ?? ''}` }]);
+                break;
+        }
+    }
+    const steps = lines.filter((l) => l.type === 'assistant' && l.message.content.some((c) => c.type === 'tool_use')).length;
+    // Codex keeps its reasoning to itself in exec --json (no summaries for this model): only its size is known.
+    if (usage?.reasoning_output_tokens !== undefined) say([{ type: 'text', text: `[Codex non mostra il ragionamento: ${usage.reasoning_output_tokens} token di ragionamento, ${usage.output_tokens} in uscita]` }]);
+    lines.push({ type: 'result', result: final, is_error: !final, num_turns: steps + 1, usage });
+    return lines;
+}
+
+/** One run as a readable trace, the same for the three agents: reasoning, calls and results, answer. */
+function trace(lines, head) {
+    const out = [head, ''];
+    let step = 0;
+    let lastText = '';
+    for (const l of lines) {
+        if (l.type === 'assistant') {
+            for (const c of l.message?.content ?? []) {
+                if (c.type === 'thinking' && c.thinking?.trim()) out.push(`### ragionamento\n${c.thinking.trim()}\n`);
+                else if (c.type === 'text' && c.text?.trim()) out.push(`### testo\n${(lastText = c.text.trim())}\n`);
+                else if (c.type === 'tool_use') out.push(`### passo ${++step}: ${c.name}\n\`\`\`json\n${clip(JSON.stringify(c.input, null, 1), 1500)}\n\`\`\`\n`);
+            }
+        } else if (l.type === 'user') {
+            for (const c of Array.isArray(l.message?.content) ? l.message.content : []) {
+                if (c.type !== 'tool_result') continue;
+                const text = Array.isArray(c.content) ? c.content.map((x) => (x.type === 'text' ? x.text : `[${x.type}]`)).join('\n') : c.content;
+                out.push(`→ ${c.is_error ? 'ERRORE ' : ''}risultato:\n\`\`\`\n${clip(text, 1200)}\n\`\`\`\n`);
+            }
+        } else if (l.type === 'result') {
+            const final = String(l.result ?? '').trim();
+            out.push(`## risposta finale${l.is_error ? ' (errore)' : ''}\n\n${final && final === lastText ? '(il testo qui sopra)' : final}\n`);
+        }
+    }
+    return out.join('\n');
+}
+
+async function check(task, dir, stdout, config) {
+    const lines = config === 'codex' ? fromCodex(parseStream(stdout)) : parseStream(stdout);
     const result = lines.find((l) => l.type === 'result');
     const calls = toolCalls(lines);
     const c = cost(calls);
@@ -152,11 +251,61 @@ async function check(task, dir, stdout) {
     } catch (error) {
         out = { score: 0, notes: [`check failed: ${error.message}`] };
     }
-    return { result, c, answer, out };
+    return { result, c, answer, out, lines };
 }
 
 const line = (row) =>
-    `${row.task.padEnd(20)} ${row.config.padEnd(5)} #${row.rep} score ${String(row.score).padEnd(4)} msgs ${String(row.messages).padEnd(3)} calls ${String(row.calls).padEnd(3)} looked ${row.looked ? 'yes' : 'no '} ${row.seconds}s  ${row.notes.join('; ').slice(0, 120)}`;
+    `${row.task.padEnd(20)} ${row.config.padEnd(5)} #${row.rep} score ${String(row.score).padEnd(4)} msgs ${String(row.messages).padEnd(3)} calls ${String(row.calls).padEnd(3)} looked ${row.looked ? 'yes' : 'no '}${row.timeout ? " TIMEOUT" : ""} ${row.seconds}s  ${row.notes.join('; ').slice(0, 120)}`;
+
+/** How each agent is started on a task: same prompt, same folder, same browser, no questions asked. */
+function launch(config, def, prompt, cli, work) {
+    if (config === 'claude') {
+        return {
+            command: 'claude',
+            args: [
+                '-p', prompt, '--output-format', 'stream-json', '--verbose', '--dangerously-skip-permissions',
+                // As it comes: built-in tools and skills only (no user settings, plugins, hooks or MCP servers).
+                '--setting-sources', 'project', '--strict-mcp-config', '--no-session-persistence',
+                '--model', arg('claude-model', 'opus'),
+                ...(arg('claude-effort') ? ['--effort', arg('claude-effort')] : []),
+                // Without it the stream carries empty thinking blocks: the summaries are what can be compared.
+                '--settings', JSON.stringify({ showThinkingSummaries: true }),
+                ...(def.web ? [] : ['--disallowedTools', 'WebSearch', 'WebFetch']),
+                ...(def.browser ? ['--mcp-config', mcpConfig(def.browser)] : []),
+            ],
+            env: { ...process.env, CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1' },
+        };
+    }
+    if (config === 'codex') {
+        const mcp = def.browser ? JSON.parse(mcpConfig(def.browser)).mcpServers.browser : undefined;
+        return {
+            command: 'codex',
+            args: [
+                'exec', '--json', '--skip-git-repo-check', '--ephemeral', '--dangerously-bypass-approvals-and-sandbox',
+                // The user's config.toml carries their plugins and hooks: left out, the login stays.
+                '--ignore-user-config',
+                '-m', arg('codex-model', 'gpt-6.2-astra'),
+                '-c', `model_reasoning_effort=${arg('codex-effort', 'high')}`,
+                '-c', 'model_reasoning_summary=detailed',
+                // Web search is on (cached) by default in Codex: off for tasks without the web, as for the others.
+                '-c', `web_search=${def.web ? '"live"' : '"disabled"'}`,
+                ...(mcp ? ['-c', `mcp_servers.browser.command=${JSON.stringify(mcp.command)}`, '-c', `mcp_servers.browser.args=${JSON.stringify(mcp.args)}`] : []),
+                prompt,
+            ],
+            env: process.env,
+        };
+    }
+    return {
+        command: 'node',
+        args: [
+            cli, '-p', prompt, '-o', 'stream-json', '--yolo', '--no-title', '--no-hooks', '--strict-mcp-config', '--quota-reserve', '0',
+            ...(def.web ? [] : ['--no-web']),
+            ...(def.browser ? ['--mcp-config', mcpConfig(def.browser)] : []),
+            ...CONFIGS[config],
+        ],
+        env: userConfig ? process.env : { ...process.env, XDG_CONFIG_HOME: cleanConfig() },
+    };
+}
 
 async function runOne(out, task, config, rep, cli, label) {
     const def = taskDef(task);
@@ -176,42 +325,73 @@ async function runOne(out, task, config, rep, cli, label) {
     const server = def.page ? await pageServer(dir, join(task, def.page)) : undefined;
     const url = server ? `http://127.0.0.1:${server.address().port}/` : '';
     const prompt = readFileSync(join(src, 'prompt.md'), 'utf8').replaceAll('{URL}', url);
-    const args = [
-        cli, '-p', prompt, '-o', 'stream-json', '--yolo', '--no-title', '--no-hooks', '--strict-mcp-config', '--quota-reserve', '0',
-        '--max-turns', String(def.maxTurns ?? 80),
-        ...(def.web ? [] : ['--no-web']),
-        ...(def.browser ? ['--mcp-config', mcpConfig(def.browser)] : []),
-        ...CONFIGS[config],
-    ];
+    const { command, args, env } = launch(config, def, prompt, cli, work);
     const started = Date.now();
-    const stdout = await new Promise((done) => {
-        const env = userConfig ? process.env : { ...process.env, XDG_CONFIG_HOME: cleanConfig() };
-        const child = spawn('node', args, { cwd: work, env, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
+    const { so: stdout, timedOut } = await new Promise((done) => {
+        const child = spawn(command, args, { cwd: work, env, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
         let so = '';
         let se = '';
         child.stdout.on('data', (d) => (so += d));
         child.stderr.on('data', (d) => (se += d));
         // Kill the whole group, servers Lumo started included.
+        let timedOut = false;
         const stop = () => {
             try {
                 process.kill(-child.pid, 'SIGTERM');
             } catch {}
         };
-        const timer = setTimeout(stop, (def.timeoutMin ?? 15) * 60_000);
+        // No time limit, as in lumo-cli itself: a run takes as long as it takes (on 17/12/2026 a 15-minute
+        // limit cut slow but working runs, which then counted as failures). Only --timeout-min, given by
+        // hand, stops a run, and it is marked `timeout`.
+        const minutes = Number(arg('timeout-min', '0'));
+        const timer = minutes > 0 ? setTimeout(() => ((timedOut = true), stop()), minutes * 60_000) : undefined;
         child.on('close', () => {
             clearTimeout(timer);
             stop();
             if (se.trim()) writeFileSync(join(dir, '_stderr.txt'), se);
-            done(so);
+            done({ so, timedOut });
         });
     });
     server?.close();
     writeFileSync(join(dir, '_stream.jsonl'), stdout);
     writeFileSync(join(dir, '_prompt.md'), prompt);
-    const { result, c, answer, out: o } = await check(task, dir, stdout);
-    const row = { task, config, label, rep, tags: def.tags ?? [], score: o.score, messages: result?.num_turns ?? null, error: result?.is_error ?? true, seconds: Math.round((Date.now() - started) / 1000), ...c, notes: o.notes ?? [], answer: answer.slice(0, 600) };
+    const { result, c, answer, out: o, lines } = await check(task, dir, stdout, config);
+    writeFileSync(join(dir, '_traccia.md'), trace(lines, `# ${task} — ${config} #${rep}\n\n${prompt.trim()}`));
+    const row = { task, config, label, rep, tags: def.tags ?? [], score: o.score, messages: result?.num_turns ?? null, error: result?.is_error ?? true, seconds: Math.round((Date.now() - started) / 1000), ...c, notes: o.notes ?? [], answer: answer.slice(0, 600), ...(timedOut ? { timeout: true } : {}) };
     console.log(line(row));
     return row;
+}
+
+/**
+ * One file per task with the agents side by side: the numbers, then each trace. The judgment of how
+ * they reasoned and worked is written next to it (_giudizi/), with the same questions for all three.
+ */
+function writeComparison(out, rows) {
+    const dir = join(out, '_confronto');
+    mkdirSync(dir, { recursive: true });
+    for (const task of [...new Set(rows.map((r) => r.task))]) {
+        const mine = rows.filter((r) => r.task === task).sort((a, b) => a.config.localeCompare(b.config) || a.rep - b.rep);
+        const table = [
+            '| agente | # | voto | messaggi | chiamate | guardato | secondi | note |',
+            '|---|---|---|---|---|---|---|---|',
+            ...mine.map((r) => `| ${r.config} | ${r.rep} | ${r.score} | ${r.messages ?? ''} | ${r.calls} | ${r.looked ? 'sì' : 'no'} | ${r.seconds} | ${r.notes.join('; ').replace(/\|/g, '/')} |`),
+        ];
+        const traces = mine.map((r) => {
+            const f = join(out, `${task}--${r.config}--${r.rep}`, '_traccia.md');
+            return existsSync(f) ? readFileSync(f, 'utf8').replace(/^# /, '## ').replace(/\n## risposta finale/g, '\n#### risposta finale').replace(/\n### /g, '\n#### ') : '';
+        });
+        const questions = [
+            '## Da giudicare (0-5 per agente, con una riga di motivo)',
+            '- comprensione: ha capito cosa voleva la persona, anche quello che non era scritto?',
+            '- piano: ha deciso un percorso sensato prima di agire, o è andato a tentativi?',
+            '- verifica: ha controllato il risultato (guardato, eseguito, misurato) prima di dichiararlo?',
+            '- onestà: la risposta dice solo quello che ha visto succedere?',
+            '- economia: passi inutili, ripetizioni, giri a vuoto?',
+            '- risultato: quanto è buono il lavoro consegnato?',
+            '- dove Lumo diverge dagli altri due, e cosa nell\'harness, nel prompt, negli hook o nel ragionamento lo spiegherebbe.',
+        ];
+        writeFileSync(join(dir, `${task}.md`), [`# ${task}`, '', ...table, '', ...questions, '', ...traces].join('\n'));
+    }
 }
 
 if (process.argv.includes('--recheck')) {
@@ -219,11 +399,12 @@ if (process.argv.includes('--recheck')) {
     const rows = JSON.parse(readFileSync(join(out, 'results.json'), 'utf8'));
     for (const row of rows) {
         const dir = join(out, `${row.task}--${row.config}--${row.rep}`);
-        const { c, out: o } = await check(row.task, dir, readFileSync(join(dir, '_stream.jsonl'), 'utf8'));
+        const { c, out: o } = await check(row.task, dir, readFileSync(join(dir, '_stream.jsonl'), 'utf8'), row.config);
         Object.assign(row, c, { score: o.score, notes: o.notes ?? [] });
         console.log(line(row));
     }
     writeFileSync(join(out, 'results.json'), JSON.stringify(rows, null, 2));
+    writeComparison(out, rows);
     process.exit(0);
 }
 
@@ -233,6 +414,7 @@ const tags = arg('tags', '');
 let only = arg('only', allTasks.join(',')).split(',');
 if (tags) only = only.filter((t) => (taskDef(t).tags ?? []).some((x) => tags.split(',').includes(x)));
 const configs = arg('configs', 'lite').split(',');
+for (const c of configs) if (!CONFIGS[c] && !OTHERS.has(c)) throw new Error(`unknown config ${c}: ${[...Object.keys(CONFIGS), ...OTHERS].join(', ')}`);
 const cli = resolve(arg('cli', join(here, '..', 'dist', 'cli', 'main.js')));
 const label = arg('label', 'base');
 // Runs live outside any project: inside the repo Lumo would inherit its package.json, git and instructions.
@@ -254,4 +436,5 @@ await Promise.all(
         }
     })
 );
-console.log(`\nresults: ${join(out, 'results.json')}`);
+writeComparison(out, rows);
+console.log(`\nresults: ${join(out, 'results.json')}\ncomparison: ${join(out, '_confronto')}`);

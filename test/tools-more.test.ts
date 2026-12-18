@@ -26,10 +26,18 @@ describe('edit', () => {
         expect(await readFile(join(cwd, 'a.ts'), 'utf8')).toBe('const a = 10;\nconst b = a;\n');
         const bad = await editFileTool.run({ file_path: 'a.ts', edits: [{ old_string: 'a = 10', new_string: 'a = 0' }, { old_string: 'zzz', new_string: 'y' }] }, ctx());
         expect(bad.isError).toBe(true);
-        expect(bad.content).toContain('edits[1]: old_string not found. No change was made.');
+        expect(bad.content).toContain('edits[1] failed: old_string not found. NONE of the 2 edits was applied: the file is unchanged.');
         expect(await readFile(join(cwd, 'a.ts'), 'utf8')).toBe('const a = 10;\nconst b = a;\n');
         const plan = await editFileTool.plan!({ file_path: 'a.ts', edits: [{ old_string: 'b = a', new_string: 'b = 3' }] }, ctx());
         expect(plan?.after).toBe('const a = 10;\nconst b = 3;\n');
+    });
+
+    it('when the text is not there, shows the closest lines of the file to copy from', async () => {
+        await writeFile(join(cwd, 'r.html'), '<h1>Report</h1>\n<p>La barra tratteggiata indica la media mensile.</p>\n<p>Fine</p>\n');
+        const bad = await editFileTool.run({ file_path: 'r.html', old_string: '<p>La linea tratteggiata indica la media.</p>', new_string: 'x' }, ctx());
+        expect(bad.isError).toBe(true);
+        expect(bad.content).toMatch(/old_string not found: the file is unchanged/);
+        expect(bad.content).toContain('2\t<p>La barra tratteggiata indica la media mensile.</p>');
     });
 
     it('matches ignoring indentation when the exact text is not there, and keeps the file indentation', () => {

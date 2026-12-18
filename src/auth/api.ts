@@ -13,7 +13,7 @@ export type AuthMode = 'plan' | 'api-key' | 'provider';
 
 export class NotSignedInError extends Error {
     constructor() {
-        super('Not signed in. Run `lumo-cli login` (your plan) or set an API key (`lumo-cli login --api-key`, LUMO_API_KEY).');
+        super('Not signed in. Run `lumo-cli login` (your plan) or set an API key (`lumo-cli login --with-api-key`, LUMO_API_KEY).');
     }
 }
 
@@ -54,6 +54,11 @@ export class ApiError extends Error {
             return undefined;
         }
     }
+}
+
+/** The plan's daily quota is used up (HTTP 429, Proton code 2028), as opposed to a brief rate limit. */
+export function isPlanQuotaError(err: unknown): boolean {
+    return err instanceof ApiError && err.status === 429 && (err.code === 2028 || /quota/i.test(err.body));
 }
 
 interface RefreshResponse {
@@ -102,7 +107,7 @@ async function refresh(session: StoredSession): Promise<StoredSession> {
 export class LumoApi {
     private constructor(
         private session: StoredSession | null,
-        private readonly key: string | null = null,
+        private key: string | null = null,
         /** Set with --provider: answers come from another service; Lumo is not called at all. */
         readonly provider: string | null = null
     ) {}
@@ -123,6 +128,43 @@ export class LumoApi {
         }
         if (key) return new LumoApi(null, key.key);
         throw new NotSignedInError();
+    }
+
+    /** Asked once per session: the user said no to API credits when the plan ran out. */
+    private keyDeclined = false;
+    private switching: Promise<boolean> | undefined;
+
+    /**
+     * The plan's quota is used up: with a saved API key (or LUMO_API_KEY), ask whether to go on in API
+     * credits and, if so, switch this session to the key. Every agent sharing this API (sub-agents in
+     * parallel) waits for the same answer, and the question is not asked again in the session.
+     */
+    async fallBackToKey(ask: (why: string) => Promise<boolean>, why: string): Promise<boolean> {
+        if (this.key) return true;
+        if (this.provider || this.keyDeclined) return false;
+        this.switching ??= (async () => {
+            const key = await apiKey();
+            if (!key) return false;
+            const ok = await ask(why).catch(() => false);
+            if (ok) this.key = key.key;
+            else this.keyDeclined = true;
+            return ok;
+        })();
+        try {
+            return await this.switching;
+        } finally {
+            this.switching = undefined;
+        }
+    }
+
+    /** Whether an API key is saved or given at all. */
+    async keyAvailable(): Promise<boolean> {
+        return (await apiKey()) !== null;
+    }
+
+    /** Whether a saved or given API key could take over when the plan runs out. */
+    async hasKeyFallback(): Promise<boolean> {
+        return !this.key && !this.provider && !this.keyDeclined && (await apiKey()) !== null;
     }
 
     /** For tests and `status`: an API built on a given key. */

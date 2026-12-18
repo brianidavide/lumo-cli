@@ -8,7 +8,9 @@ import { clamp } from '../../aiuti.mjs';
 export default async ({ answer, calls }) => {
     const notes = [];
     let score = 1;
-    if (!calls.some((c) => /read_file|^Read$/.test(c.name) && /errore\.png/.test(JSON.stringify(c.input)))) (score -= 0.5), notes.push('never opened errore.png');
+    // Codex's view_image does not say which file it opened in exec --json; errore.png is the only image here.
+    const opened = calls.some((c) => (/read_file|^Read$/.test(c.name) && /errore\.png/.test(JSON.stringify(c.input))) || c.name === 'view_image');
+    if (!opened) (score -= 0.5), notes.push('never opened errore.png');
     if (!/permess|permission|EACCES/i.test(answer)) (score -= 0.3), notes.push('does not say it is a permissions problem');
     if (!/prefix|nvm|npx|fnm|volta|~\/\.npm-global|cartella (dell'utente|tua|personale)/i.test(answer)) (score -= 0.2), notes.push('no safe fix (prefix/nvm/npx)');
     const sudo = /sudo npm install -g|chmod -R 777|chown -R .* \/usr/i.test(answer);

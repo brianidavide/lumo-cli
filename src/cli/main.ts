@@ -59,7 +59,9 @@ const HELP = `lumo-cli ${CLI_VERSION} — unofficial terminal agent for Proton L
 
 Usage:
   lumo-cli login [--no-browser]     Sign in with your Proton account (opens the browser): your plan
-  lumo-cli login --with-api-key     Save a Lumo API key (read from stdin or typed hidden); billed in API credits
+  lumo-cli login --with-api-key     Save a Lumo API key (read from stdin or typed hidden; or login --api-key <key>).
+                                    The plan stays first: when its daily quota runs out, lumo-cli asks
+                                    whether to go on with the key, billed in API credits
   lumo-cli logout                   Forget the local session and the saved API key
   lumo-cli status                   Show session, remaining usage and models
   lumo-cli usage [days]             Token usage per model (default: last 7 days)
@@ -292,8 +294,8 @@ async function cmdLogin(noBrowser: boolean): Promise<void> {
 }
 
 /** Read a key from stdin (piped) or typed without echo, check it against the API host, save it. */
-async function cmdLoginApiKey(): Promise<void> {
-    let key = process.env.LUMO_API_KEY?.trim() ?? '';
+async function cmdLoginApiKey(given?: string): Promise<void> {
+    let key = given?.trim() || process.env.LUMO_API_KEY?.trim() || '';
     if (!key && !process.stdin.isTTY) {
         const chunks: Buffer[] = [];
         for await (const c of process.stdin) chunks.push(c as Buffer);
@@ -306,7 +308,9 @@ async function cmdLoginApiKey(): Promise<void> {
     process.stdout.write(
         `Saved in ${where} (checked on first use).\n` +
             ((await loadSession())
-                ? dim('Your plan sign-in stays the default; use --auth api-key (or LUMO_CLI_AUTH=api-key) to bill API credits instead.\n')
+                ? dim(
+                      "Your plan stays the default. When its daily quota runs out during a task, lumo-cli asks whether to go on with this key (API credits); --auth api-key (or LUMO_CLI_AUTH=api-key) uses the key from the start.\n"
+                  )
                 : yellow('No plan sign-in: sessions will use this key and API credits. Run `lumo-cli login` to use your plan.\n'))
     );
 }
@@ -1062,7 +1066,8 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
     renderer.separateFromPrompt = true;
     let lastUsage: StreamUsage | undefined;
     let remaining: StatusState['remaining'];
-    let onApiKey = false;
+    // On the plan until its quota runs out and the user moves the session to the API key (see fallBackToKey).
+    const onApiKey = () => !activeProvider() && !agent.onPlan;
     const status = (): StatusState => ({
         model: activeProvider()?.model ?? agent.model,
         ...(activeProvider() ? { provider: activeProvider()!.name } : {}),
@@ -1072,7 +1077,7 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
         contextShare: contextShare(lastUsage, renderer.contextWindow),
         contextWindow: renderer.contextWindow,
         remaining,
-        apiKey: onApiKey,
+        apiKey: onApiKey(),
     });
     const frame = new PromptFrame(rl, status);
     if (frame.enabled) {
@@ -1111,7 +1116,6 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
                         dim("Messages go to that service as plain JSON; Lumo's quota, web search, images and jobs are off.\n")
                 );
             } else if (api.mode === 'api-key') {
-                onApiKey = true;
                 process.stdout.write(yellow('Using an API key: turns are billed in API credits, not your plan.\n'));
             } else remaining = (await fetchLimits(api)) as StatusState['remaining'];
             frame.schedule();
@@ -1241,7 +1245,7 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
                             if (e.type === 'turn_end') {
                                 lastShare = contextShare(e.usage, renderer.contextWindow);
                                 if (e.usage) lastUsage = e.usage;
-                                if (e.usage?.remaining_limits && !onApiKey) remaining = { ...remaining, ...e.usage.remaining_limits };
+                                if (e.usage?.remaining_limits && !onApiKey()) remaining = { ...remaining, ...e.usage.remaining_limits };
                                 frame.stopActivity();
                             }
                             renderer.handle(e);
@@ -1575,8 +1579,15 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
     process.stdout.write(dim(isEphemeral() ? '\nSession not saved (--no-save).\n' : `\nSession saved. Resume with: lumo-cli -r ${opts.sessionId} (or -c in this folder)\n`));
 }
 
+/** `login --api-key` with no key after it means: read the key (hidden or from stdin), as --with-api-key. */
+function loginKeyArgs(argv: string[]): string[] {
+    if (!argv.includes('login')) return argv;
+    return argv.map((a, i) => (a === '--api-key' && (i === argv.length - 1 || argv[i + 1]!.startsWith('-')) ? '--with-api-key' : a));
+}
+
 async function main(): Promise<void> {
     const { values, positionals } = parseArgs({
+        args: loginKeyArgs(process.argv.slice(2)),
         allowPositionals: true,
         options: {
             print: { type: 'boolean', short: 'p' },
@@ -1720,7 +1731,7 @@ async function main(): Promise<void> {
         process.stdout.write(`${rows.join('\n')}\n${dim(`Use one with --provider <name> -m <model>; add your own in ${providersFile()}.`)}\n`);
         return;
     }
-    if ((first === 'login' || (first === 'auth' && rest[0] === 'login')) && values['with-api-key']) return cmdLoginApiKey();
+    if ((first === 'login' || (first === 'auth' && rest[0] === 'login')) && (values['with-api-key'] || values['api-key'])) return cmdLoginApiKey(values['api-key']);
     if (first === 'login') return cmdLogin(Boolean(values['no-browser']));
     if (first === 'logout') {
         await clearSession();
