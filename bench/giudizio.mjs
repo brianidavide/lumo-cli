@@ -66,7 +66,7 @@ La richiesta era:
 ${request.trim()}
 >>>
 
-Nella cartella corrente ci sono A/, B/ e C/: in ognuna i file come li ha lasciati quella persona, il file RISPOSTA.md con la sua risposta finale e, se c'è, render/ con le pagine o i documenti disegnati come immagini. La cartella ORIGINALI/ contiene i file di partenza, uguali per tutti.
+Nella cartella corrente ci sono A/, B/ e C/: in ognuna i file come li ha lasciati quella persona, il file RISPOSTA.md con la sua risposta finale e, se c'è, render/ con le pagine o i documenti disegnati come immagini. Se c'è RICEVUTO_DAL_SITO/, contiene quello che il sito ha davvero ricevuto dal modulo (l'ultimo invio): è l'esito reale, più affidabile di qualsiasi schermata. La cartella ORIGINALI/ contiene i file di partenza, uguali per tutti.
 
 Esamina davvero ogni lavoro: apri i file, eseguilo o fai girare i test se serve, guarda le immagini in render/, confronta i numeri con i dati di partenza. Non modificare i lavori: se devi provare qualcosa, fallo su una copia fuori da A/, B/, C/.
 
@@ -86,6 +86,13 @@ function copyDeliverable(run, dest) {
         cpSync(join(src, name), join(dest, name), { recursive: true, dereference: false });
     }
     if (existsSync(join(src, '_render'))) cpSync(join(src, '_render'), join(dest, 'render'), { recursive: true });
+    // What the task's site received (browser tasks: the bench's local page records each POST as _<path>.json).
+    // It is the real outcome of a form; without it the judges saw only the last screenshot (18/12/2026).
+    const received = readdirSync(src).filter((n) => /^_\w+\.json$/.test(n) && n !== '_ordine.json');
+    if (received.length) {
+        mkdirSync(join(dest, 'RICEVUTO_DAL_SITO'), { recursive: true });
+        for (const n of received) cpSync(join(src, n), join(dest, 'RICEVUTO_DAL_SITO', n.slice(1)));
+    }
 }
 
 function shuffle(a) {
@@ -191,6 +198,8 @@ if (argv.includes('--riepilogo')) {
 
 const judgeList = arg('judges', 'claude,codex').split(',');
 const only = arg('only', '') ? arg('only', '').split(',') : undefined;
+// --rifai: judge again (the order A/B/C stays), for example after a change to what the judges get.
+const redo = argv.includes('--rifai');
 const jobs = Number(arg('jobs', '4'));
 // The judges work outside any project, as the agents did, in plainly named folders.
 const roomsRoot = join(homedir(), '.local', 'share', 'lavori', `giudizi-${basename(out)}`);
@@ -211,7 +220,7 @@ for (const key of [...new Set(rows.map((r) => `${r.task}--${r.rep}`))].sort()) {
         order = { task, rep, letters };
         writeFileSync(join(dir, '_ordine.json'), JSON.stringify(order, null, 2));
     }
-    for (const j of judgeList) if (!existsSync(join(dir, `giudizio-${j}.json`))) queue.push({ key, dir, order, judge: j });
+    for (const j of judgeList) if (redo || !existsSync(join(dir, `giudizio-${j}.json`))) queue.push({ key, dir, order, judge: j });
 }
 console.log(`${queue.length} giudizi, ${jobs} alla volta`);
 
