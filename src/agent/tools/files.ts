@@ -176,12 +176,50 @@ function applyAll(text: string, list: Replacement[]): { text: string; count: num
     let loose = 0;
     for (const [i, r] of list.entries()) {
         const res = applyReplacement(cur, r);
-        if ('error' in res) return { error: list.length > 1 ? `edits[${i}]: ${res.error}. No change was made.` : res.error };
+        if ('error' in res) {
+            // Seen in the benchmark (18/12/2026): after "edits[0]: ... No change was made." Lumo took the other
+            // edits for done and rebuilt the document without them. Say it so it cannot be read otherwise.
+            const where = /not found/.test(res.error) ? nearest(text, r.old_string) : undefined;
+            const what =
+                list.length > 1
+                    ? `edits[${i}] failed: ${res.error}. NONE of the ${list.length} edits was applied: the file is unchanged. ` +
+                      `Send all ${list.length} again with edits[${i}] fixed.`
+                    : `${res.error}: the file is unchanged.`;
+            return { error: where ? `${what} Copy old_string from the file as it is now; the closest text in it is:\n${where}` : `${what} Read the file and copy old_string from it.` };
+        }
         cur = res.text;
         count += res.count;
         if (res.loose) loose++;
     }
     return { text: cur, count, loose };
+}
+
+/**
+ * The lines of `text` closest to the first line of `wanted`, with line numbers, so that a failed edit
+ * shows what is really there instead of leaving Lumo to retype it from memory once more.
+ */
+export function nearest(text: string, wanted: string): string | undefined {
+    const first = wanted.split('\n').map((l) => l.trim()).find(Boolean);
+    if (!first) return undefined;
+    const words = (s: string) => new Set(s.toLowerCase().match(/[\p{L}\p{N}_]+/gu) ?? []);
+    const want = words(first);
+    if (!want.size) return undefined;
+    const lines = text.split('\n');
+    let best = -1;
+    let score = 0;
+    for (const [i, line] of lines.entries()) {
+        const have = words(line);
+        let common = 0;
+        for (const w of want) if (have.has(w)) common++;
+        const s = common / Math.max(want.size, have.size);
+        if (s > score) [best, score] = [i, s];
+    }
+    if (best < 0 || score < 0.3) return undefined;
+    const span = Math.max(1, wanted.split('\n').length);
+    return lines
+        .slice(Math.max(0, best - 1), Math.min(lines.length, best + span + 1))
+        .map((l, k) => `${Math.max(0, best - 1) + k + 1}\t${l.length > 300 ? `${l.slice(0, 300)}…` : l}`)
+        .join('\n');
 }
 
 export const editFileTool: LocalTool = {

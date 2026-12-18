@@ -798,7 +798,8 @@ export class Agent {
         const pendingImages: Promise<void>[] = [];
         const serverCalls = new Map<string, string>();
         let lookChecked = this.opts.lookCheck === false;
-        let langChecked = false;
+        // Every final answer is checked, not only the first: after the other checks Lumo may write it again in another language.
+        let langRewrites = 0;
         // The visual files as they were before this turn: what changes from here is this turn's work.
         const before = lookChecked ? undefined : (await scanProject(this.opts.cwd).catch(() => undefined))?.changed;
         if (!before) lookChecked = true;
@@ -1008,12 +1009,12 @@ export class Agent {
                         }
                     }
                 }
-                if (calls.length === 0 && !langChecked && !lastWord && !signal?.aborted && !this.opts.jsonSchema) {
-                    // Once per turn: an answer in another language than the request is usually the model
-                    // going astray (seen in the benchmark: a tool-like English line after an Italian request).
-                    langChecked = true;
+                if (calls.length === 0 && langRewrites < 2 && !lastWord && !signal?.aborted && !this.opts.jsonSchema) {
+                    // An answer in another language than the request is usually the model going astray (seen in the
+                    // benchmark: a tool-like English line after an Italian request).
                     const off = wrongLanguage(prompt, result.text);
                     if (off) {
+                        langRewrites++;
                         emit({ type: 'notice', message: 'the answer is not in the language of the request: Lumo is asked to write it again' });
                         this.turns.push({
                             role: 'user',

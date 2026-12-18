@@ -89,10 +89,36 @@ async function previewPage(h: Headless, file: string): Promise<{ text: string; i
         if (mobile) await h.viewport(w, hgt, true);
         images.push({ data: await h.screenshot(true, mobile ? 3000 : 2400), mimeType: 'image/png' });
     }
+    // The two shots miss the widths in between (seen 18/12/2026: a fix checked at 390 and 1440 px still
+    // scrolled sideways at 320 px and from 701 to 1099 px). Measured, without pictures.
+    const sweep: string[] = [];
+    for (const [w, hgt, mobile] of SWEEP) {
+        await h.viewport(w, hgt, mobile);
+        await h.open(pathToFileURL(file).href);
+        const f = await h.eval<{ width: number; wide: string[] }>(PAGE_FACTS(w));
+        if (f.width > w + 1) sweep.push(`${w}px: page ${f.width}px wide (widest: ${f.wide.join(', ')})`);
+    }
+    lines.push(
+        sweep.length
+            ? `other widths (${SWEEP.map((x) => x[0]).join(', ')} px): PROBLEMS TO FIX: sideways scrolling at ${sweep.join('; ')}`
+            : `other widths (${SWEEP.map((x) => x[0]).join(', ')} px): no sideways scrolling`
+    );
     const errors = [...new Set(h.console)].slice(0, 6);
     lines.push(errors.length ? `console errors: ${errors.join(' | ')}` : 'console: no errors');
     return { text: lines.join('\n'), images };
 }
+
+/** Widths between and around the two pictured ones: small phones, a phone held sideways, tablets. */
+const SWEEP: [number, number, boolean][] = [
+    [320, 640, true],
+    [360, 740, true],
+    [375, 812, true],
+    [412, 915, true],
+    [600, 960, true],
+    [768, 1024, true],
+    [844, 390, true],
+    [1024, 768, false],
+];
 
 async function previewSvg(h: Headless, file: string): Promise<{ text: string; images: Image[] }> {
     await h.viewport(1600, 1200);
