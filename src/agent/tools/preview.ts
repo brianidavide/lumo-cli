@@ -118,6 +118,9 @@ async function previewPage(h: Headless, file: string): Promise<{ text: string; i
 const SWEEP: [number, number, boolean][] = [
     [320, 640, true],
     [360, 740, true],
+    [375, 812, true],
+    [412, 915, true],
+    [600, 960, true],
     [768, 1024, true],
     [844, 390, true],
     [1024, 768, false],
