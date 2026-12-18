@@ -8,7 +8,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { extname, isAbsolute, join, resolve } from 'node:path';
 
-import type { LumoApi } from '../auth/api.js';
+import { isPlanQuotaError, type LumoApi } from '../auth/api.js';
 import type { ClientType, ImageAspectRatio } from '../lumo/body.js';
 import { cleanExternal } from './hidden-text.js';
 import type { PermissionRules } from './rules.js';
@@ -812,6 +812,7 @@ export class Agent {
                 emit({ type: 'round_start', round: rounds });
                 this.expireImages();
                 const roundModel = await this.roundModel(emit, signal);
+                const planStep = this.onPlan;
                 let result: CompletionResult;
                 try {
                     result = await this.complete(
@@ -888,6 +889,22 @@ export class Agent {
                         this.turns.push({ role: 'assistant', content: '' });
                         rounds--;
                         continue;
+                    }
+                    // The plan's daily quota is used up: with an API key at hand, ask whether to go on in API
+                    // credits (once per session) and do the step again on the key.
+                    if (!signal?.aborted && planStep && isPlanQuotaError(err)) {
+                        emit({ type: 'text_end' });
+                        const why = "Your plan's daily Lumo quota is used up. Your Lumo API key can carry on, billed in API credits (not your plan) until the end of this session.";
+                        if (await this.opts.api.fallBackToKey((w) => this.goOn(w, emit), why)) {
+                            emit({ type: 'notice', message: 'Going on with the API key: billed in API credits.' });
+                            rounds--;
+                            continue;
+                        }
+                        throw new Error(
+                            (await this.opts.api.keyAvailable())
+                                ? "Your plan's daily Lumo quota is used up, and API credits were not used. It resets daily; to go on now in API credits, run with --auth api-key."
+                                : "Your plan's daily Lumo quota is used up (it resets daily). To go on now in API credits, save a Lumo API key: lumo-cli login --with-api-key"
+                        );
                     }
                     // The connection to Lumo failed (network down, DNS, dropped, gateway), or Lumo lost the answer
                     // it was resuming: wait and do the step again, for as long as it takes, instead of ending the
@@ -1148,7 +1165,9 @@ export class Agent {
                 const reserve = this.opts.quotaReserve ?? LOW_QUOTA_RESERVE;
                 if (!quotaAsked && left !== undefined && reserve > 0 && left.count <= reserve) {
                     quotaAsked = true;
-                    const why = `Only ${left.count} ${left.category} messages are left in your plan, and this task is still going.`;
+                    const why =
+                        `Only ${left.count} ${left.category} messages are left in your plan, and this task is still going.` +
+                        ((await this.opts.api.hasKeyFallback()) ? ' When they run out, you will be asked whether to go on with your API key (API credits).' : '');
                     if (!(await this.goOn(why, emit))) {
                         finalText = `Stopped: ${why}`;
                         isError = true;
