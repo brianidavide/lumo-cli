@@ -103,12 +103,6 @@ async function previewPage(h: Headless, file: string): Promise<{ text: string; i
             ? `other widths (${SWEEP.map((x) => x[0]).join(', ')} px): PROBLEMS TO FIX: sideways scrolling at ${sweep.join('; ')}`
             : `other widths (${SWEEP.map((x) => x[0]).join(', ')} px): no sideways scrolling`
     );
-    const numbers = await h.eval<string[]>(UNGROUPED_NUMBERS);
-    if (numbers.length) {
-        lines.push(
-            `PROBLEMS TO FIX: numbers without the thousands separator in an Italian page: ${numbers.join(', ')} (Intl.NumberFormat('it-IT') does not group 4-digit numbers: use useGrouping: 'always' or format them yourself)`
-        );
-    }
     const errors = [...new Set(h.console)].slice(0, 6);
     lines.push(errors.length ? `console errors: ${errors.join(' | ')}` : 'console: no errors');
     return { text: lines.join('\n'), images };
@@ -125,15 +119,6 @@ const SWEEP: [number, number, boolean][] = [
     [844, 390, true],
     [1024, 768, false],
 ];
-
-/** In a page in Italian, amounts of 4 digits or more written without the thousands separator (7807,00 €). */
-const UNGROUPED_NUMBERS = `(() => {
-  const lang = (document.documentElement.lang || '').toLowerCase();
-  const text = document.body ? document.body.innerText : '';
-  if (!lang.startsWith('it') && !/\\d,\\d{2}\\s?€/.test(text)) return [];
-  const hits = text.match(/(?<![\\d.,])\\d{4,}(?:,\\d+)?\\s?(?:€|EUR\\b)|€\\s?\\d{4,}(?:,\\d+)?(?![\\d.,])/g) || [];
-  return [...new Set(hits)].slice(0, 5);
-})()`;
 
 async function previewSvg(h: Headless, file: string): Promise<{ text: string; images: Image[] }> {
     await h.viewport(1600, 1200);

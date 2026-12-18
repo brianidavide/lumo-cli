@@ -52,7 +52,7 @@ export function systemPrompt(cwd: string, mode: string): string {
             'Do not assemble the result by hand from pieces, and do not patch the generated file: change the script and run it again.',
         '- Every number and every statement about data in what you write (totals, percentages, trends, "always", "never", "the largest", ' +
             'comparisons, causes) comes from that script\'s output, never from memory or a guess; before delivering, check each such sentence against the numbers. ' +
-            'Format numbers the way the reader\'s language does (Italian: 1.234,56 €; note that Intl.NumberFormat(\'it-IT\') leaves 4-digit numbers ungrouped).',
+            'Format numbers the way the reader\'s language does.',
         '- Long commands (builds, renders, test suites, servers) go in the background with run_in_background, then shell_output to wait; ' +
             'never let a timeout cut a job you need.',
         '- When something fails, read the error and find the cause before changing anything; do not retry the same thing unchanged, ' +
