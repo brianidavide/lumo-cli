@@ -63,6 +63,13 @@ describe('CircleWatch', () => {
         expect(notes.every((n) => n === undefined)).toBe(true);
     });
 
+    it('leaves out tools that are used again and again while fixing a page', () => {
+        const w = new CircleWatch();
+        const notes = [1, 2, 3, 4, 5].map((n) => w.add('preview', { path: 'index.html', width: 390 + n }));
+        expect(notes.every((n) => n === undefined)).toBe(true);
+        expect([1, 2, 3, 4, 5].map((n) => w.add('mcp__browser__click', { uid: `1_${n}` })).every((n) => n === undefined)).toBe(true);
+    });
+
     it('measures likeness on words', () => {
         expect(likeness(['a', 'b'], ['a', 'b'])).toBe(1);
         expect(likeness(['a', 'b'], ['c', 'd'])).toBe(0);

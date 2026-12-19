@@ -15,6 +15,8 @@ export type ClientType = 'frontend' | 'lumo_desktop' | 'api';
 export interface BodyOptions {
     model: ModelChoice;
     reasoning: boolean;
+    /** How hard to think when reasoning is on (default high: max tripled the time per step for little gain, 17/12/2026). */
+    effort?: ReasoningEffort;
     serverTools: ServerToolName[];
     clientTools: FunctionTool[];
     clientType: ClientType;
@@ -28,6 +30,15 @@ export interface BodyOptions {
     answerNow?: boolean;
     /** Resumable generation: the job can be picked up again with `ai/v1/jobs/{id}/resume`. */
     job?: { id: string; token: string };
+}
+
+export const REASONING_EFFORTS = ['medium', 'high', 'max'] as const;
+export type ReasoningEffort = (typeof REASONING_EFFORTS)[number];
+
+/** The effort for this run: LUMO_CLI_EFFORT (medium, high, max), else the option, else high. */
+export function reasoningEffort(option?: ReasoningEffort): ReasoningEffort {
+    const env = process.env.LUMO_CLI_EFFORT as ReasoningEffort | undefined;
+    return env && REASONING_EFFORTS.includes(env) ? env : (option ?? 'high');
 }
 
 export const IMAGE_ASPECT_RATIOS = ['1:1', '2:3', '3:2', '9:16', '16:9'] as const;
@@ -97,7 +108,7 @@ export async function buildBody(turns: Turn[], opts: BodyOptions, encryption: Re
         messages,
         stream: true,
         stream_options: { include_usage: true },
-        reasoning_effort: opts.reasoning ? 'high' : 'none',
+        reasoning_effort: opts.reasoning ? reasoningEffort(opts.effort) : 'none',
         ...(tools.length > 0 ? { tools, tool_choice: 'auto' } : {}),
         ...(opts.jsonSchema
             ? { response_format: { type: 'json_schema', json_schema: { name: opts.jsonSchema.name, schema: opts.jsonSchema.schema, strict: true } } }

@@ -119,6 +119,49 @@ const LOOP_WINDOW = 12;
 /** Calls that legitimately repeat with the same result (waiting on a job, rewriting the task list). */
 const LOOP_EXEMPT = new Set(['shell_output', 'todo_write']);
 
+/**
+ * Working notes: GLM (the model family behind Lumo) works best when the reasoning of every step is given
+ * back to it with the tool results ("preserved thinking", Z.ai's docs), but Lumo's API drops reasoning
+ * fields (tried live on 17/12/2026). So each assistant step carries its reasoning inside its content. The
+ * newest steps keep it almost whole, older ones only its end. LUMO_CLI_NOTES: plain (default), think
+ * (GLM's own <think> tags), off.
+ */
+type NotesMode = 'plain' | 'think' | 'off';
+function notesMode(): NotesMode {
+    const v = process.env.LUMO_CLI_NOTES;
+    return v === 'off' || v === 'think' ? v : 'plain';
+}
+const NOTES_RECENT_STEPS = 6;
+const NOTES_RECENT_CHARS = 6000;
+const NOTES_OLD_CHARS = 600;
+const NOTES_OPEN = '[my working notes]';
+const NOTES_CLOSE = '[/my working notes]';
+const NOTES_PROMPT =
+    'Your earlier messages in this conversation may start with your own reasoning from that step, between ' +
+    `${NOTES_OPEN} and ${NOTES_CLOSE} (or <think> tags): lumo-cli keeps it for you because reasoning is not carried over otherwise. ` +
+    'Use it to stay consistent with what you found, decided and planned; trust tool results over it when they disagree. ' +
+    'Never write such a block yourself: think as usual, and write only your message.';
+
+function cutNotes(text: string, max: number): string {
+    if (text.length <= max) return text;
+    if (max <= NOTES_OLD_CHARS) return `…${text.slice(-max)}`;
+    const head = Math.round(max / 4);
+    return `${text.slice(0, head)}\n…\n${text.slice(-(max - head))}`;
+}
+
+export function workingNotes(turns: Turn[], mode: Exclude<NotesMode, 'off'>): Turn[] {
+    let recent = 0;
+    const out = [...turns];
+    for (let i = out.length - 1; i >= 0; i--) {
+        const t = out[i]!;
+        if (t.role !== 'assistant' || !t.reasoning) continue;
+        const notes = cutNotes(t.reasoning, recent++ < NOTES_RECENT_STEPS ? NOTES_RECENT_CHARS : NOTES_OLD_CHARS);
+        const block = mode === 'think' ? `<think>\n${notes}\n</think>` : `${NOTES_OPEN}\n${notes}\n${NOTES_CLOSE}`;
+        out[i] = { role: t.role, content: t.content.trim() ? `${block}\n\n${t.content}` : block, ...(t.images ? { images: t.images } : {}) };
+    }
+    return out;
+}
+
 /** How many times the same call already gave one same result in the recent steps (2 or more), else undefined. */
 function repeatedResult(recent: string[], name: string, input: unknown): number | undefined {
     const prefix = `${name}\u0000${JSON.stringify(input)}\u0000`;
@@ -516,6 +559,14 @@ export class Agent {
                     : t
             );
         }
+        const mode = notesMode();
+        if (mode !== 'off') {
+            parts.push(NOTES_PROMPT);
+            turns = workingNotes(turns, mode);
+        } else {
+            // A step kept only for its reasoning (no text) would go out as an empty message.
+            turns = turns.filter((t) => !(t.role === 'assistant' && t.reasoning && !t.content.trim()));
+        }
         return [{ role: 'system', content: parts.join('\n\n') }, ...turns];
     }
 
@@ -760,7 +811,7 @@ export class Agent {
 
     private stripTrailingEmptyAssistant(): void {
         const last = this.turns[this.turns.length - 1];
-        if (last && last.role === 'assistant' && !last.content.trim()) this.turns.pop();
+        if (last && last.role === 'assistant' && !last.content.trim() && !last.reasoning) this.turns.pop();
     }
 
     private hookNotices(o: HookOutcome): void {
@@ -955,7 +1006,10 @@ export class Agent {
                 }
 
                 this.stripTrailingEmptyAssistant();
-                if (result.text.trim()) this.turns.push({ role: 'assistant', content: result.text });
+                // The step's reasoning stays with it: Lumo's API drops reasoning fields, so without this the
+                // model sees what it did at each step but not why (see workingNotes).
+                const thought = notesMode() === 'off' ? '' : result.reasoning.trim();
+                if (result.text.trim() || thought) this.turns.push({ role: 'assistant', content: result.text, ...(thought ? { reasoning: thought } : {}) });
 
                 const calls = lastWord ? [] : result.toolCalls.filter(
                     (c) =>

@@ -11,6 +11,9 @@ export interface Turn {
     role: TurnRole;
     content: string;
     images?: TurnImage[];
+    /** Lumo's reasoning for this step (assistant turns). Lumo's API drops reasoning fields, so it is sent
+     * back inside the content as working notes (see agent.ts, workingNotes). */
+    reasoning?: string;
 }
 
 /** OpenAI function tool, executed on this machine. */
