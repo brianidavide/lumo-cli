@@ -1,0 +1,68 @@
+{
+ "video": "03-menu-chiusura-desktop.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 10,
+ "durata": 6120,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 522,
+   "fine": 888,
+   "durata": 366,
+   "fotogrammi": 4,
+   "intervallo": 150,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.233,
+   "quota_finale": 0.233,
+   "transitorio": 0.0069,
+   "come": {
+    "salta": 0.778,
+    "sfuma": 0.053,
+    "altro": 0.169
+   },
+   "meta": 300,
+   "novanta": 300,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 300
+   },
+   "rettangolo": {
+    "x": 0.3770833333333333,
+    "y": 0.013333333333333334,
+    "l": 0.6208333333333333,
+    "a": 0.9233333333333333
+   },
+   "celle": [
+    {
+     "ms": 338,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 522,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 672,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 822,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 888,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "video/m-03-menu-chiusura-desktop/tratto-1.jpg"
+  }
+ ]
+}

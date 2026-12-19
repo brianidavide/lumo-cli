@@ -1,0 +1,12 @@
+d-arrivo.mp4: 1440×900, 24 fotogrammi in 9,26 s (un fotogramma quando lo schermo cambia)
+Tratto 1: da 3,02 s a 3,02 s, un fotogramma solo: un cambio istantaneo
+  quanto cambia: fino al 84% dello schermo, alla fine il 84%; nel rettangolo 12,54 1416×825
+  come cambia ciò che c'era: salta di colpo 100%, sfuma 0%, coperto o spostato da altro 0%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 0 ms)
+  striscia: movimento-d-arrivo/tratto-1.jpg (prima, posato)
+Tratto 2: da 3,78 s a 4,32 s, 533 ms visibili (16 fotogrammi, uno ogni 33 ms)
+  quanto cambia: fino al 99% dello schermo, alla fine il 85%; nel rettangolo 12,57 1416×837
+  come cambia ciò che c'era: salta di colpo 92%, sfuma 2%, coperto o spostato da altro 6%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 34 ms)
+  cambia e torna com'era: il 15%
+  ritmo: metà del cambiamento entro 133 ms, nove decimi entro 466 ms
+  striscia: movimento-d-arrivo/tratto-2.jpg (prima, 3,78 s, 3,88 s, 3,98 s, 4,12 s, 4,22 s, posato)
+Misure: movimento-d-arrivo/misure.json

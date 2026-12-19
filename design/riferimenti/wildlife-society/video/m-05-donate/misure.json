@@ -1,0 +1,76 @@
+{
+ "video": "05-donate-pannello.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 15,
+ "durata": 3437,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 435,
+   "fine": 734,
+   "durata": 299,
+   "fotogrammi": 10,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.1082,
+   "quota_finale": 0.1082,
+   "transitorio": 0.0028,
+   "come": {
+    "salta": 0.722,
+    "sfuma": 0.09,
+    "altro": 0.187
+   },
+   "meta": 133,
+   "novanta": 233,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 134
+   },
+   "rettangolo": {
+    "x": 0.8020833333333334,
+    "y": 0.16666666666666666,
+    "l": 0.1875,
+    "a": 0.6333333333333333
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 435,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 501,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 568,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 601,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 668,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 734,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/wildlife-society/video/m-05-donate/tratto-1.jpg"
+  }
+ ]
+}

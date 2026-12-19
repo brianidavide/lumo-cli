@@ -2,7 +2,7 @@
 <html lang="fi" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="lumo-cli-version" content="0.16.1">
+<meta name="lumo-cli-version" content="0.18.0">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="text-scale" content="scale">
 <title>lumo-cli | Epävirallinen pääteagentti Proton Lumolle</title>
@@ -78,22 +78,22 @@
 <meta name="twitter:description" content="Lue ja muokkaa paikallisia tiedostoja Proton Lumolla (Linux, macOS, Windows). Itsenäinen CLI käyttää oletuksena Lumo-tilausta, API-avaimella krediittejä.">
 <meta name="twitter:image" content="https://brianidavide.github.io/lumo-cli/assets/og.png">
 <meta name="twitter:image:alt" content="lumo-cli. Epävirallinen pääteagentti Proton Lumolle.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.16.1","description":"Proton Lumon epävirallinen pääteagentti. Lue ja muokkaa tiedostoja, hae koodista ja verkosta, aja komentoja. Kirjoita, tutki, kehitä. Tilaus tai API-avain.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"lumo-cli-ohjelman lataus","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/fi/","inLanguage":"fi","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.18.0","description":"Proton Lumon epävirallinen pääteagentti. Lue ja muokkaa tiedostoja, hae koodista ja verkosta, aja komentoja. Kirjoita, tutki, kehitä. Tilaus tai API-avain.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"lumo-cli-ohjelman lataus","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/fi/","inLanguage":"fi","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Maksaako lumo-cli tai tarvitaanko siihen API-krediittejä?","acceptedAnswer":{"@type":"Answer","text":"Komentorivityökalu on ilmainen ja sen lähdekoodi on avoin. Se käyttää oletusarvoisesti samaa tilauskiintiötä kuin Lumon verkkosovellus. Lumon API-avaimen käyttö kuluttaa API-krediittejä."}},{"@type":"Question","name":"Kuka käsittelee Proton-salasanani?","acceptedAnswer":{"@type":"Answer","text":"Kirjaudut Proton-tilillesi selaimessa. Proton käsittelee salasanasi, kaksivaiheisen tunnistautumisen ja pääsyavaimet. Komentorivityökalu saa istuntotunnisteet."}},{"@type":"Question","name":"Missä komentorivityökalu säilyttää kirjautumistunnisteeni?","acceptedAnswer":{"@type":"Answer","text":"Komentorivityökalu käyttää macOS Keychain- tai Linux Secret Service -säilöä, jos sellainen on saatavilla. Windowsissa tai ilman avainnippua se tallentaa tunnisteet tiedostoon ~/.config/lumo-cli/session.json. Lumon API-avain tallentuu samaan säilöön. Tiedostoon tallennettaessa sen nimi on api-key.json. Tarkista käytössä oleva säilö komennolla lumo-cli status."}}],"url":"https://brianidavide.github.io/lumo-cli/fi/","inLanguage":"fi"}</script>
 <link rel="stylesheet" href="../assets/fonts.css?v=2b8a0a0f">
 <link rel="stylesheet" href="../assets/tokens.css?v=a325ab0b">
 <link rel="stylesheet" href="../assets/componenti.css?v=0019e607">
-<link rel="stylesheet" href="../assets/pagina.css?v=38f6021a">
+<link rel="stylesheet" href="../assets/pagina.css?v=43b53a65">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-copia-fatta="Kopioitu leikepöydälle" data-copia-fallita="Kopiointi epäonnistui. Valitse teksti ja kopioi se itse.">
 <a class="salta" href="#principale">Siirry sisältöön</a>
 
 <header class="testata entra" style="--i:0">
-  <a class="marchio" href="./" aria-label="lumo-cli v0.16.1">
+  <a class="marchio" href="./" aria-label="lumo-cli v0.18.0">
     <span class="marchio__gatto" aria-hidden="true"> /\_/\
 ( •ᴥ• )</span>
-    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.16.1</span></span>
+    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.18.0</span></span>
   </a>
   <div class="testata__voci">
     <nav class="menu" aria-label="Sivun osiot" data-aperto="false">
@@ -106,7 +106,7 @@
         <li><a href="#datatitle">Tiedot ja tallennus</a></li>
         <li class="testata__voce--menu"><a href="#integrationstitle">Integraatiot</a></li>
         <li class="testata__voce--menu"><a href="#quotatitle">Mallit ja kiintiö</a></li>
-        <li class="testata__voce--menu"><a href="#benchmarktitle">Mallivertailu</a></li>
+        <li class="testata__voce--menu"><a href="#benchmarktitle">Agenttien vertailu</a></li>
         <li><a href="#faqtitle">UKK</a></li>
       </ul>
     </nav>
@@ -151,7 +151,7 @@
 <section class="eroe" aria-labelledby="titolo">
   <div class="eroe__testo">
     <h1 class="titolo entra" id="titolo" style="--i:1"><span class="titolo__nome">lumo-cli</span>, epävirallinen pääteagentti Proton Lumolle</h1>
-    <p class="guida entra" style="--i:2"><span class="intero">lumo-cli</span> on itsenäinen projekti, jolla ei ole sidoksia Protoniin. <span class="intero">Lumo-tilauksella</span> tai Lumon <span class="intero">API-avaimella</span> voit lukea ja muokata projektin tiedostoja, hakea koodista ja suorittaa komentoja. Tämä opas koskee versiota v0.16.1.</p>
+    <p class="guida entra" style="--i:2"><span class="intero">lumo-cli</span> on itsenäinen projekti, jolla ei ole sidoksia Protoniin. <span class="intero">Lumo-tilauksella</span> tai Lumon <span class="intero">API-avaimella</span> voit lukea ja muokata projektin tiedostoja, hakea koodista ja suorittaa komentoja. Tämä opas koskee versiota v0.18.0.</p>
     <div class="azioni entra" style="--i:3">
       <a class="comando" href="#installtitle">Asenna Linuxiin, macOS:ään tai Windowsiin <span class="comando__freccia" aria-hidden="true">↓</span></a>
       <div class="riga-comando"><code class="riga-comando__testo" id="cmd-npm">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm" aria-label="Kopioi leikepöydälle"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
@@ -169,8 +169,8 @@
           <span class="banner__largo banner__gatto"><span class="t-violetto">  /\_/\  </span>
 <span class="t-viola"> ( •ᴥ• ) </span>
 <span class="t-viola"> ╰─────╯ </span></span>
-          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.16.1</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
-          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.16.1</span>
+          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.0</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
+          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.0</span>
 lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span>
         </div>
         <div data-righe>
@@ -244,7 +244,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
         </div>
         <div class="schede__pannello" role="tabpanel" id="p-src" aria-labelledby="s-src" tabindex="0">
           <p>Käännä tämä versio lähdekoodista Node.<span class="intero">js-versiolla</span> 22 tai uudemmalla.</p>
-          <div class="blocco-comandi"><pre><code id="cmd-src">git clone --branch v0.16.1 https://github.com/brianidavide/lumo-cli.git
+          <div class="blocco-comandi"><pre><code id="cmd-src">git clone --branch v0.18.0 https://github.com/brianidavide/lumo-cli.git
 cd lumo-cli
 npm install
 npm run build
@@ -298,7 +298,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
           <p class="riga"><span class="t-debole">$</span> lumo-cli status</p>
           <p class="riga">Session: <span class="t-debole">…</span> · stored in <span class="t-debole">…</span></p>
           <p class="riga"><span class="t-debole">$</span> lumo-cli</p>
-          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.16.1</span></p>
+          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.0</span></p>
           <p class="riga">lumo-max <span class="t-debole">·</span> ask <span class="t-debole">·</span> <span class="t-debole">~/project</span></p>
         </div>
       </div>
@@ -377,7 +377,7 @@ lumo-cli export --json</code></pre><button class="copia" type="button" data-copi
       <div class="viaggio__lato viaggio__lato--la">
         <p class="viaggio__dove">Lumolle lähetettävät tiedot <code>lumo.proton.me</code></p>
         <p><span class="intero">Lumo-istunnossa</span> tiedosto- ja komentotulkkityökalut toimivat paikallisesti ja palauttavat tulokset Lumolle. Komentorivityökalu salaa jokaisen keskustelupyynnön viestisisällön uudella <span class="intero">AES-GCM-avaimella</span> ja salaa myös avaimen Lumoa varten.</p>
-        <p>Työkalujen määritykset, myös <span class="intero">MCP-määritykset</span>, kulkevat salatun sisällön ulkopuolella. Älä sisällytä niihin salaisia tietoja. Koukut ja <span class="intero">MCP-palvelimet</span> voivat ottaa yhteyttä muihin palveluihin. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/protocollo-lumo.md">Protokollan kuvaus (italiaksi)</a></p>
+        <p>Työkalujen määritykset, myös <span class="intero">MCP-määritykset</span>, kulkevat salatun sisällön ulkopuolella. Älä sisällytä niihin salaisia tietoja. Koukut ja <span class="intero">MCP-palvelimet</span> voivat ottaa yhteyttä muihin palveluihin. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.0/docs/protocollo-lumo.md">Protokollan kuvaus (italiaksi)</a></p>
         <p>Kun käytät valitsinta <code>--provider</code>, valitsemasi <span class="intero">OpenAI-yhteensopiva</span> palvelu saa viestit ja työkalujen tulokset <span class="intero">JSON-muodossa</span> ilman Lumon viestisalausta. Voit esimerkiksi listata Ollaman mallit ja aloittaa istunnon.</p>
         <div class="blocco-comandi"><pre><code id="cmd-providers">lumo-cli models --provider ollama
 lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="button" data-copia="cmd-providers" aria-label="Kopioi leikepöydälle"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
@@ -411,7 +411,7 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
       </div>
       <p>Ohjelmat, jotka käyttävät Claude Coden rivinvaihdoilla eroteltua <span class="intero">JSON-muotoa</span>, voivat käynnistää komentorivityökalun näillä valitsimilla.</p>
       <div class="riga-comando"><code class="riga-comando__testo" id="cmd-stream">lumo-cli --input-format stream-json --output-format stream-json</code><button class="copia" type="button" data-copia="cmd-stream" aria-label="Kopioi leikepöydälle"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.16.1/integrations/reasonance/lumo.json">Reasonancen määritysesimerkki</a></p>
+      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.0/integrations/reasonance/lumo.json">Reasonancen määritysesimerkki</a></p>
     </div>
   </div>
 </section>
@@ -445,11 +445,11 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
     </div>
     <div class="quota__testo">
       <p>Oletusmalli on <code>lumo-max</code>. Tilausta käytettäessä tilarivi näyttää Maxin ja Liten viestisaldot erikseen. Mallit <code>lumo-lite</code>, <code>apertus-15</code> ja <code>lumo-preview</code> sekä valinta <code>auto</code> käyttävät Liten kiintiötä. <span class="intero">Preview-mallin</span> saatavuus voi vaihdella. Lite kuvailee uudet kuvat Maxille. Siihen kuluu yksi <span class="intero">Lite-viesti</span> jokaisessa vaiheessa, jossa on uusia kuvia. Kuvien luonnilla on oma kiintiönsä.</p>
-      <p>Kun kirjaudut sisään tilauksellasi, <code>lumo-cli keys</code> näyttää avaimet ja niiden vanhenemispäivät. Komento <code>lumo-cli keys create &quot;laptop&quot;</code> näyttää uuden avaimen kerran. Komento <code>lumo-cli keys delete laptop</code> poistaa sen. Jos haluat käyttää oletusarvoisen tilauksen sijaan <span class="intero">API-krediittejä</span>, tallenna avain komennolla <code>lumo-cli login --with-api-key</code> ja valitse se komennolla <code>lumo-cli --auth api-key</code>.</p>
+      <p>Kun kirjaudut sisään tilauksellasi, <code>lumo-cli keys</code> näyttää avaimet ja niiden vanhenemispäivät. Komento <code>lumo-cli keys create &quot;laptop&quot;</code> näyttää uuden avaimen kerran. Komento <code>lumo-cli keys delete laptop</code> poistaa sen. Jos haluat käyttää oletusarvoisen tilauksen sijaan <span class="intero">API-krediittejä</span>, tallenna avain komennolla <code>lumo-cli keys add</code> ja valitse se komennolla <code>lumo-cli --auth api-key</code>. Avain ei näy näytöllä, kun syötät sen. Voit myös välittää avaimen komennolle putken kautta. Komento <code>lumo-cli keys forget</code> poistaa tallennetun avaimen tältä tietokoneelta.</p>
       <p>Tilauksen kiintiöstä kuluu yksi viesti joka kierroksella, myös jokaisessa aliagentin vaiheessa. Otsikon luominen automaattisesti maksaa yhden <span class="intero">Lite-viestin</span>. Voit ohittaa otsikon luonnin valitsimella <code>--no-title</code>. Tarkista tilauksen jäljellä oleva kiintiö komennolla <code>/limits</code>.</p>
         <p>Lumo käyttää työkaluja, kunnes se pystyy vastaamaan. Vaiheiden määrää ei oletusarvoisesti rajoiteta. Lumo pysähtyy, kun viides samanlainen työkalukutsu antaa saman tuloksen tai kun tilauksen viestejä on jäljellä enintään varalle jätetty määrä (oletuksena 50). Vuorovaikutteisessa istunnossa Lumo kysyy, jatketaanko. Aseta varalle jätettävien viestien määrä valitsimella <code>--quota-reserve &lt;n&gt;</code> tai vaiheiden enimmäismäärä valitsimella <code>--max-turns &lt;n&gt;</code>.</p>
         <p>Lumo jatkaa pituusrajan vuoksi kesken jäänyttä vastausta. Tilarivi näyttää, kuinka suuri osa kontekstista on käytössä, kuvat mukaan lukien. Kun käyttö saavuttaa oletusrajan 85 %, komentorivityökalu poistaa vanhat kuvat ja työkalujen aiemmat tulosteet viestejä kuluttamatta. Tarvittaessa se tiivistää keskustelun aiempia osia ja säilyttää pyynnön sekä viimeisimmät vaiheet. Tiivistämiseen kuluu tilauksen kiintiöstä yksi viesti. Jos vaihe ei vieläkään mahdu <span class="intero">konteksti-ikkunaan</span>, työkalu tekee tilaa ja yrittää uudelleen. Istunnon aikana <code>read_output</code> hakee pitkistä tuloksista pois jätetyt osat.</p>
-      <p>Projektin mukaan tavanomaisen käytön huomattava ylittäminen voidaan katsoa liialliseksi käytöksi. Palvelun muutokset voivat keskeyttää komentorivityökalun toiminnan. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/ROADMAP.md">Projektin etenemissuunnitelma</a></p>
+      <p>Projektin mukaan tavanomaisen käytön huomattava ylittäminen voidaan katsoa liialliseksi käytöksi. Palvelun muutokset voivat keskeyttää komentorivityökalun toiminnan. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.0/docs/ROADMAP.md">Projektin etenemissuunnitelma</a></p>
         <p>Tilausta käyttäessäsi voit arvioida viimeisen vastauksen komennolla <code>/feedback up</code> tai <code>/feedback down</code>. Proton saa kehotteen ja vastauksen vain suostumuksellasi. Komento <code>/sign on</code> lisää Lumon toiseksi tekijäksi tavallisiin <code>git commit</code> -komentoihin.</p>
     </div>
   </div>
@@ -458,23 +458,26 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
 <!-- 7. Benchmark: la tabella vera, con le barre del terminale -->
 <section class="tratto tratto--superficie" aria-labelledby="benchmarktitle" data-tratto>
   <div class="tratto__dentro banco">
-    <h2 class="tratto__titolo" id="benchmarktitle">Mallien vertailu</h2>
-    <p class="banco__guida">Projekti arvioi <span class="intero">12. joulukuuta 2026</span> viisi tehtävää automaattisilla tarkistuksilla asteikolla 0–1. Kukin kokoonpano suoritti ohjelmointitehtävän kerran 20 viestin rajalla ja muut tehtävät kahdesti. Pieni otos rajoittaa vertailua.</p>
+    <h2 class="tratto__titolo" id="benchmarktitle">Agenttien vertailu</h2>
+    <p class="banco__guida">Kukin agentti saa saman pyynnön ja samat tiedostot uuteen kansioon. Aikaa tai vaiheiden määrää ei rajoiteta. Automaattiset tarkistukset vaihtelevat tehtävän mukaan. Niihin kuuluu esimerkiksi piilotestien suorittaminen ja sivujen mittaaminen puhelimen näytön leveydellä. Claude Code ja Codex käyvät kumpikin nimettömät tulokset läpi satunnaisessa järjestyksessä, antavat niille arvosanat asteikolla 0–10 ja asettavat ne paremmuusjärjestykseen. Jokaisesta ajosta tallennetaan myös agentin päättely, työkalukutsut ja niiden tulokset.</p>
     <div class="banco__tabella" tabindex="0" role="region" aria-labelledby="benchmarktitle">
-      <table class="tabella-banco" role="table" data-banco>
-        <caption class="solo-lettori">Vertailussa tarkastellaan kuuden kokoonpanon pisteitä, viestimääriä ja keskimääräisiä suoritusaikoja viidessä tehtävässä.</caption>
-        <thead role="rowgroup"><tr role="row" style="--r:1"><th scope="col" role="columnheader">Kokoonpano</th><th scope="col" role="columnheader">Tiedonhaku</th><th scope="col" role="columnheader">Muokkaus</th><th scope="col" role="columnheader">Kirjoittaminen</th><th scope="col" role="columnheader">Ohjelmointi</th><th scope="col" role="columnheader">Harkinta</th><th scope="col" role="columnheader" data-col="media">Pisteiden keskiarvo</th><th scope="col" role="columnheader">Viestejä yhteensä</th><th scope="col" role="columnheader">Aika keskimäärin</th></tr></thead>
+      <table class="tabella-banco" role="table" data-banco style="--colonne:4">
+        <caption class="solo-lettori">Taulukossa näkyvät neljän agentin keskimääräiset sokkoarvosanat ja sijoitukset kymmenessä tehtävässä sekä kunkin käyttämä malli ja sen käyttötapa.</caption>
+        <thead role="rowgroup"><tr role="row" style="--r:1"><th scope="col" role="columnheader">Agentti</th><th scope="col" role="columnheader" data-col="media">Sokkoarvosana (0–10)</th><th scope="col" role="columnheader">Keskimääräinen sijoitus</th><th scope="col" role="columnheader">Malli ja käyttötapa</th></tr></thead>
         <tbody role="rowgroup">
-          <tr role="row" style="--r:2"><th scope="row" role="rowheader">Max</th><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell" data-col="media" data-barra="1">1.00</td><td role="cell">34</td><td role="cell" data-tempo="52">52 s</td></tr>
-          <tr role="row" style="--r:3"><th scope="row" role="rowheader">Max, päättely käytössä</th><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell" data-col="media" data-barra="1">1.00</td><td role="cell">35</td><td role="cell" data-tempo="84">84 s</td></tr>
-          <tr role="row" style="--r:4"><th scope="row" role="rowheader">Lite</th><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">0.80</td><td role="cell" data-col="media" data-barra="0.96">0.96</td><td role="cell">40</td><td role="cell" data-tempo="27">27 s</td></tr>
-          <tr role="row" style="--r:5"><th scope="row" role="rowheader">Lite, päättely käytössä</th><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell" data-col="media" data-barra="1">1.00</td><td role="cell">33</td><td role="cell" data-tempo="35">35 s</td></tr>
-          <tr role="row" style="--r:6"><th scope="row" role="rowheader">Preview</th><td role="cell">1.00</td><td role="cell">0.90</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell" data-col="media" data-barra="0.98">0.98</td><td role="cell">31</td><td role="cell" data-tempo="22">22 s</td></tr>
-          <tr role="row" style="--r:7"><th scope="row" role="rowheader">Apertus</th><td role="cell">0.44</td><td role="cell">0.00</td><td role="cell">0.75</td><td role="cell">0.00</td><td role="cell">0.00</td><td role="cell" data-col="media" data-barra="0.24">0.24</td><td role="cell">20</td><td role="cell" data-tempo="27">27 s</td></tr>
+          <tr role="row" style="--r:2"><th scope="row" role="rowheader">Claude Code 2.1.353</th><td role="cell" data-col="media" data-barra="0.89">8,9</td><td role="cell">1,6</td><td role="cell">Opus</td></tr>
+          <tr role="row" style="--r:3"><th scope="row" role="rowheader">Codex CLI 0.179.0</th><td role="cell" data-col="media" data-barra="0.8400000000000001">8,4</td><td role="cell">2,4</td><td role="cell"><span class="intero">gpt-6</span>.<span class="intero">2-astra</span>, effort high</td></tr>
+          <tr role="row" style="--r:4"><th scope="row" role="rowheader"><span class="intero">lumo-cli</span> 0.17.2</th><td role="cell" data-col="media" data-barra="0.8099999999999999">8,1</td><td role="cell">2,5</td><td role="cell"><code>lumo-max</code>, Lumo plan</td></tr>
+          <tr role="row" style="--r:5"><th scope="row" role="rowheader">Lumo Code 0.6.10 (Proton)</th><td role="cell" data-col="media" data-barra="0.73">7,3</td><td role="cell">3,5</td><td role="cell"><code>lumo-max</code>, Lumo API key</td></tr>
         </tbody>
       </table>
     </div>
-    <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/benchmark-modelli.md">Vertailun tehtävät, tulokset ja rajoitukset (italiaksi)</a></p>
+    <p>Joulukuun <span class="intero">19. päivänä 2026</span> <span class="intero">lumo-cli</span> sijoittui näissä kymmenessä tehtävässä Claude Coden ja Codexin jälkeen mutta Lumo Coden edelle. Kolmen agentin vertailussa <span class="intero">lumo-cli</span> 0.17.1 sai kahden ajon keskiarvoksi 7,9. Version 0.17.2 korjausten jälkeen arvosana oli 8,0 ja <span class="intero">uusinta-ajossa</span> 8,3. Neljän agentin vertailussa versio 0.17.2 sai arvosanan 8,1.</p>
+    <p>Arvioijat löysivät väitteitä, jotka olivat ristiriidassa <span class="intero">CSV-tiedoston</span> tietojen kanssa, sekä virheellisiä lukuja koontinäytöstä. Lisäksi <span class="intero">lumo-cli</span> kadotti yhden havaintonsa vaiheiden välillä. Kussakin koesarjassa oli yksi tai kaksi ajoa. Arvioijat olivat eri mieltä, ja saman työn arvosana vaihteli vertailusta toiseen enimmillään 0,2 pistettä. Joulukuun 19. päivän vertailussa käytettiin uudelleen Claude Coden ja Codexin edellisen päivän ajoja.</p>
+    <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md#benchmark">Vertailumenetelmät ja kaikki tulokset</a></p>
+    <h3 class="banco__sottotitolo">Kehityssuunnitelma</h3>
+    <p>Versiosta 0.17.2 alkaen <span class="intero">lumo-cli</span> tarkistaa työn ennen kuin ilmoittaa sen valmistuneen ja mittaa sivuja 320 pikselin leveydestä alkaen. Versio 0.18.0 säilyttää muistiinpanot vaiheiden välillä, kokoaa toisistaan riippumattomat työkalukutsut samaan vastaukseen ja varoittaa toistuvista kutsuista.</p>
+        <p>Kun tilauksen kiintiö uusiutuu, tarkoituksena on tehdä kaksi ajoa kustakin version 0.18 muunnelmasta. Suunnitelmissa on myös tarkistaa väitteet aineiston luvuista, vähentää vaiheita pitkissä tehtävissä ja parantaa Lumon kykyä tulkita kuvia. Projekti tekee vain yleiskäyttöisiä muutoksia eikä sovita niitä vertailutehtäviin. Muutos pidetään vain, jos sokkoarvosanat pysyvät ennallaan tai paranevat.</p>
   </div>
 </section>
 
@@ -515,7 +518,7 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
     </div>
     <ul class="piede__collegamenti">
       <li><a href="https://github.com/brianidavide/lumo-cli">Lähdekoodi</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.16.1/README.md">Version v0.16.1 komento-ohje</a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md">Version v0.18.0 komento-ohje</a></li>
       <li><a href="https://github.com/brianidavide/lumo-cli/releases">Julkaisut</a></li>
       <li><a href="https://github.com/brianidavide/lumo-cli/issues">Ilmoita ongelmasta</a></li>
       <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md">Osallistumisohje</a></li>

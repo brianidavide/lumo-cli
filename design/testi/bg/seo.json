@@ -1,0 +1,60 @@
+{
+  "title": "lumo-cli | Неофициален терминален агент за Proton Lumo",
+  "description": "С Proton Lumo редактирате файлове и изпълнявате команди в терминала. Неофициалният lumo-cli използва плана ви по подразбиране или API ключ с кредити.",
+  "og_title": "lumo-cli | Неофициален терминален агент за Proton Lumo",
+  "og_description": "Четете и редактирайте локални файлове с Proton Lumo в Linux, macOS или Windows. Независимият CLI ползва плана ви по подразбиране или API ключ с кредити.",
+  "og_image_alt": "lumo-cli. Неофициален терминален агент за Proton Lumo.",
+  "twitter_title": "lumo-cli | Неофициален терминален агент за Proton Lumo",
+  "twitter_description": "Четете и редактирайте локални файлове с Proton Lumo в Linux, macOS или Windows. Независимият CLI ползва плана ви по подразбиране или API ключ с кредити.",
+  "SoftwareApplication": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "lumo-cli",
+    "softwareVersion": "0.12.0",
+    "description": "Неофициален терминален агент за Proton Lumo. Чете и редактира файлове, търси в кода и в интернет и изпълнява команди на обвивката при писане, проучвания и разработка на софтуер. Използвайте план за Lumo или API ключ за Lumo.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "https://github.com/brianidavide/lumo-cli/blob/main/LICENSE",
+    "offers": {
+      "@type": "Offer",
+      "name": "Изтегляне на lumo-cli",
+      "price": "0",
+      "priceCurrency": "USD",
+      "url": "https://github.com/brianidavide/lumo-cli/releases"
+    }
+  },
+  "faq": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Платен ли е lumo-cli или са необходими API кредити?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Програмата е безплатна и с отворен код. По подразбиране тя използва същата квота по плана като уеб приложението на Lumo. При използване на API ключ за Lumo се изразходват API кредити."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Кой обработва паролата ми за Proton?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Влизате в Proton през браузър. Proton обработва паролата, двуфакторното удостоверяване и ключовете ви за достъп. Програмата получава токени за сесията."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Къде се съхраняват токените ми за вход?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Програмата използва macOS Keychain или Linux Secret Service, когато са налични. При Windows или без хранилище за ключове записва токените в ~/.config/lumo-cli/session.json. За записан API ключ за Lumo се използва същото хранилище, а при запис във файл — api-key.json. С lumo-cli status можете да проверите кое хранилище се използва."
+        }
+      }
+    ]
+  }
+}

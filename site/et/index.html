@@ -2,7 +2,7 @@
 <html lang="et" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="lumo-cli-version" content="0.16.1">
+<meta name="lumo-cli-version" content="0.18.0">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="text-scale" content="scale">
 <title>lumo-cli | Proton Lumo mitteametlik terminaliagent</title>
@@ -78,22 +78,22 @@
 <meta name="twitter:description" content="Loe ja muuda kohalikke faile Proton Lumoga Linuxis, macOS-is või Windowsis. Sõltumatu CLI kasutab vaikimisi Lumo paketti. API-võtmega kulub API-krediiti.">
 <meta name="twitter:image" content="https://brianidavide.github.io/lumo-cli/assets/og.png">
 <meta name="twitter:image:alt" content="lumo-cli. Proton Lumo mitteametlik terminaliagent.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.16.1","description":"Proton Lumo mitteametlik terminaliagent. Kirjuta, uuri ja arenda paketi või API-võtmega. Loe ja muuda faile, otsi koodist ja veebist, täida shellikäske.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"Programmi lumo-cli allalaadimine","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/et/","inLanguage":"et","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.18.0","description":"Proton Lumo mitteametlik terminaliagent. Kirjuta, uuri ja arenda paketi või API-võtmega. Loe ja muuda faile, otsi koodist ja veebist, täida shellikäske.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"Programmi lumo-cli allalaadimine","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/et/","inLanguage":"et","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kas lumo-cli on tasuline või vajab API-krediiti?","acceptedAnswer":{"@type":"Answer","text":"Käsureaprogramm on tasuta ja avatud lähtekoodiga. Vaikimisi kasutab see Lumo veebirakendusega sama paketikvooti. Lumo API-võtmega kulub API-krediiti."}},{"@type":"Question","name":"Kes töötleb minu Protoni parooli?","acceptedAnswer":{"@type":"Answer","text":"Logid brauseris oma Protoni kontole sisse. Parooli, kaheastmelise autentimise ja pääsuvõtmetega tegeleb Proton. Käsureaprogramm saab seansitõendid."}},{"@type":"Question","name":"Kus hoiab käsureaprogramm minu sisselogimistõendeid?","acceptedAnswer":{"@type":"Answer","text":"Võimaluse korral kasutab käsureaprogramm teenust macOS Keychain või Linux Secret Service. Windowsis või võtmehoidla puudumisel salvestab programm tõendid faili ~/.config/lumo-cli/session.json. Salvestatud Lumo API-võtit hoitakse samas hoidlas, faili salvestamisel on kasutusel api-key.json. Hoidlat saad kontrollida käsuga lumo-cli status."}}],"url":"https://brianidavide.github.io/lumo-cli/et/","inLanguage":"et"}</script>
 <link rel="stylesheet" href="../assets/fonts.css?v=2b8a0a0f">
 <link rel="stylesheet" href="../assets/tokens.css?v=a325ab0b">
 <link rel="stylesheet" href="../assets/componenti.css?v=0019e607">
-<link rel="stylesheet" href="../assets/pagina.css?v=38f6021a">
+<link rel="stylesheet" href="../assets/pagina.css?v=43b53a65">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-copia-fatta="Lõikelauale kopeeritud" data-copia-fallita="Kopeerimine ebaõnnestus. Vali tekst ja kopeeri see käsitsi.">
 <a class="salta" href="#principale">Liigu sisu juurde</a>
 
 <header class="testata entra" style="--i:0">
-  <a class="marchio" href="./" aria-label="lumo-cli v0.16.1">
+  <a class="marchio" href="./" aria-label="lumo-cli v0.18.0">
     <span class="marchio__gatto" aria-hidden="true"> /\_/\
 ( •ᴥ• )</span>
-    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.16.1</span></span>
+    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.18.0</span></span>
   </a>
   <div class="testata__voci">
     <nav class="menu" aria-label="Lehe jaotised" data-aperto="false">
@@ -106,7 +106,7 @@
         <li><a href="#datatitle">Andmed ja salvestamine</a></li>
         <li class="testata__voce--menu"><a href="#integrationstitle">Integratsioonid</a></li>
         <li class="testata__voce--menu"><a href="#quotatitle">Mudelid ja kvoot</a></li>
-        <li class="testata__voce--menu"><a href="#benchmarktitle">Võrdlustest</a></li>
+        <li class="testata__voce--menu"><a href="#benchmarktitle">Agentide võrdlus</a></li>
         <li><a href="#faqtitle">KKK</a></li>
       </ul>
     </nav>
@@ -151,7 +151,7 @@
 <section class="eroe" aria-labelledby="titolo">
   <div class="eroe__testo">
     <h1 class="titolo entra" id="titolo" style="--i:1"><span class="titolo__nome">lumo-cli</span>, Proton Lumo mitteametlik terminaliagent</h1>
-    <p class="guida entra" style="--i:2"><span class="intero">lumo-cli</span> on sõltumatu projekt, mis ei ole Protoniga seotud. Lumo paketi või Lumo <span class="intero">API-võtmega</span> saad lugeda ja muuta projektifaile, otsida koodist ja käivitada käske. Juhend käsitleb versiooni v0.16.1.</p>
+    <p class="guida entra" style="--i:2"><span class="intero">lumo-cli</span> on sõltumatu projekt, mis ei ole Protoniga seotud. Lumo paketi või Lumo <span class="intero">API-võtmega</span> saad lugeda ja muuta projektifaile, otsida koodist ja käivitada käske. Juhend käsitleb versiooni v0.18.0.</p>
     <div class="azioni entra" style="--i:3">
       <a class="comando" href="#installtitle">Paigalda Linuxile, macOS-ile või Windowsile <span class="comando__freccia" aria-hidden="true">↓</span></a>
       <div class="riga-comando"><code class="riga-comando__testo" id="cmd-npm">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm" aria-label="Kopeeri lõikelauale"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
@@ -169,8 +169,8 @@
           <span class="banner__largo banner__gatto"><span class="t-violetto">  /\_/\  </span>
 <span class="t-viola"> ( •ᴥ• ) </span>
 <span class="t-viola"> ╰─────╯ </span></span>
-          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.16.1</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
-          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.16.1</span>
+          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.0</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
+          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.0</span>
 lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span>
         </div>
         <div data-righe>
@@ -229,7 +229,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
           <div class="riga-comando riga-comando--largo"><code class="riga-comando__testo" id="cmd-npm-2">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm-2" aria-label="Kopeeri lõikelauale"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
         </div>
         <div class="schede__pannello" role="tabpanel" id="p-arch" aria-labelledby="s-arch" tabindex="0">
-          <p>Ilma Node.<span class="intero">js-ita</span> paigaldamiseks <a href="https://github.com/brianidavide/lumo-cli/releases/latest">laadi alla oma süsteemile sobiv versiooni v0.16.1 arhiiv</a>.</p>
+          <p>Ilma Node.<span class="intero">js-ita</span> paigaldamiseks <a href="https://github.com/brianidavide/lumo-cli/releases/latest">laadi alla oma süsteemile sobiv versiooni v0.18.0 arhiiv</a>.</p>
           <table class="archivi">
             <thead><tr><th scope="col">Süsteem</th><th scope="col">Arhiivi failinime lõpp</th></tr></thead>
             <tbody>
@@ -244,7 +244,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
         </div>
         <div class="schede__pannello" role="tabpanel" id="p-src" aria-labelledby="s-src" tabindex="0">
           <p>Selle versiooni ehitamiseks lähtekoodist kasuta Node.<span class="intero">js-i</span> versiooni 22 või uuemat.</p>
-          <div class="blocco-comandi"><pre><code id="cmd-src">git clone --branch v0.16.1 https://github.com/brianidavide/lumo-cli.git
+          <div class="blocco-comandi"><pre><code id="cmd-src">git clone --branch v0.18.0 https://github.com/brianidavide/lumo-cli.git
 cd lumo-cli
 npm install
 npm run build
@@ -298,7 +298,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
           <p class="riga"><span class="t-debole">$</span> lumo-cli status</p>
           <p class="riga">Session: <span class="t-debole">…</span> · stored in <span class="t-debole">…</span></p>
           <p class="riga"><span class="t-debole">$</span> lumo-cli</p>
-          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.16.1</span></p>
+          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.0</span></p>
           <p class="riga">lumo-max <span class="t-debole">·</span> ask <span class="t-debole">·</span> <span class="t-debole">~/project</span></p>
         </div>
       </div>
@@ -377,7 +377,7 @@ lumo-cli export --json</code></pre><button class="copia" type="button" data-copi
       <div class="viaggio__lato viaggio__lato--la">
         <p class="viaggio__dove">Lumosse saadetud <code>lumo.proton.me</code></p>
         <p>Lumo seansis töötavad faili- ja shellitööriistad kohalikus arvutis ning saadavad tulemused Lumosse. Iga vestluspäringu jaoks krüptib käsureaprogramm sõnumi sisu uue <span class="intero">AES-GCM-võtmega</span> ja krüptib võtme Lumo jaoks.</p>
-        <p>Tööriistade kirjeldused, sealhulgas MCP kirjeldused, saadetakse väljaspool krüptitud sisu. Ära lisa neisse salajasi andmeid. Haagid ja <span class="intero">MCP-serverid</span> võivad ühendust võtta teiste teenustega. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/protocollo-lumo.md">Protokolli kirjeldus (itaalia keeles)</a></p>
+        <p>Tööriistade kirjeldused, sealhulgas MCP kirjeldused, saadetakse väljaspool krüptitud sisu. Ära lisa neisse salajasi andmeid. Haagid ja <span class="intero">MCP-serverid</span> võivad ühendust võtta teiste teenustega. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.0/docs/protocollo-lumo.md">Protokolli kirjeldus (itaalia keeles)</a></p>
         <p>Valikuga <code>--provider</code> saadetakse sõnumid ja tööriistade tulemused valitud <span class="intero">OpenAI-ga</span> ühilduvale teenusele <span class="intero">JSON-vormingus</span> ilma Lumo sõnumikrüptimiseta. Järgmised käsud kuvavad näiteks Ollama mudelite loendi ja alustavad seanssi.</p>
         <div class="blocco-comandi"><pre><code id="cmd-providers">lumo-cli models --provider ollama
 lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="button" data-copia="cmd-providers" aria-label="Kopeeri lõikelauale"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
@@ -411,7 +411,7 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
       </div>
       <p>Claude Code’i reavahetustega eraldatud <span class="intero">JSON-vormingut</span> kasutavad programmid saavad käsureaprogrammi käivitada järgmiste valikutega.</p>
       <div class="riga-comando"><code class="riga-comando__testo" id="cmd-stream">lumo-cli --input-format stream-json --output-format stream-json</code><button class="copia" type="button" data-copia="cmd-stream" aria-label="Kopeeri lõikelauale"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.16.1/integrations/reasonance/lumo.json">Reasonance’i seadistuse näide</a></p>
+      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.0/integrations/reasonance/lumo.json">Reasonance’i seadistuse näide</a></p>
     </div>
   </div>
 </section>
@@ -445,11 +445,11 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
     </div>
     <div class="quota__testo">
       <p>Vaikemudel on <code>lumo-max</code>. Lumo paketiga näed olekureal eraldi Maxi ja Lite’i järelejäänud sõnumite arvu. Mudelid <code>lumo-lite</code>, <code>apertus-15</code>, <code>lumo-preview</code> ja <code>auto</code> kasutavad Lite’i kvooti. Preview ei pruugi alati saadaval olla. Lite kirjeldab uusi pilte Maxi jaoks. Selleks kulub üks Lite’i sõnum iga sammu kohta, milles on uusi pilte. Piltide loomiseks on eraldi kvoot.</p>
-      <p>Kui oled sisse loginud paketiga, näitab <code>lumo-cli keys</code> võtmeid ja nende aegumiskuupäevi. Käsk <code>lumo-cli keys create &quot;laptop&quot;</code> kuvab uue võtme ühe korra ja <code>lumo-cli keys delete laptop</code> kustutab selle. Vaikimisi kasutatavalt paketilt <span class="intero">API-krediidile</span> üleminekuks salvesta võti käsuga <code>lumo-cli login --with-api-key</code> ja vali see käsuga <code>lumo-cli --auth api-key</code>.</p>
+      <p>Kui oled sisse loginud paketiga, näitab <code>lumo-cli keys</code> võtmeid ja nende aegumiskuupäevi. Käsk <code>lumo-cli keys create &quot;laptop&quot;</code> kuvab uue võtme ühe korra ja <code>lumo-cli keys delete laptop</code> kustutab selle. Vaikimisi kasutatavalt paketilt <span class="intero">API-krediidile</span> üleminekuks salvesta võti käsuga <code>lumo-cli keys add</code> ja vali see käsuga <code>lumo-cli --auth api-key</code>. Sisestamise ajal võtit ei kuvata. Võtme saab käsule anda ka toru kaudu. Käsk <code>lumo-cli keys forget</code> eemaldab salvestatud võtme sellest arvutist.</p>
       <p>Paketiga kulub igale voorule üks sõnum, ka alamagendi igale sammule. Automaatsele pealkirjale kulub üks Lite’i sõnum. Pealkirjast loobumiseks kasuta valikut <code>--no-title</code>. Paketi jääki näed käsuga <code>/limits</code>.</p>
         <p>Lumo kasutab tööriistu seni, kuni saab vastata. Vaikimisi pole sammude arv piiratud. Lumo peatub, kui viies ühesugune tööriistakutse annab sama tulemuse või kui paketi sõnumijääk langeb reservini (vaikimisi 50) või alla selle. Interaktiivses seansis küsib Lumo, kas jätkata. Reservi saad määrata valikuga <code>--quota-reserve &lt;n&gt;</code> ja sammude ülempiiri valikuga <code>--max-turns &lt;n&gt;</code>.</p>
         <p>Lumo jätkab pikkusepiirangu tõttu pooleli jäänud vastust. Olekureal näed konteksti kasutust, mis hõlmab ka pilte. Vaikimisi eemaldab käsureaprogramm 85% täitumisel vanad pildid ja tööriistade varasema väljundi. Selleks sõnumeid ei kulu. Vajaduse korral teeb programm varasemast vestlusest kokkuvõtte, milleks kulub paketist üks sõnum. Päring ja viimased sammud jäävad alles. Kui samm ikka kontekstiaknasse ei mahu, teeb programm ruumi ja proovib uuesti. Pikkade tulemuste väljajäetud osi saab seansi ajal lugeda tööriistaga <code>read_output</code>.</p>
-      <p>Projekt hoiatab, et tavapärasest oluliselt suuremat kasutust võidakse pidada ülemääraseks. Muudatused teenuses võivad käsureaprogrammi töö katkestada. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/ROADMAP.md">Projekti tegevuskava</a></p>
+      <p>Projekt hoiatab, et tavapärasest oluliselt suuremat kasutust võidakse pidada ülemääraseks. Muudatused teenuses võivad käsureaprogrammi töö katkestada. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.0/docs/ROADMAP.md">Projekti tegevuskava</a></p>
         <p>Paketiga saad viimast vastust hinnata käsuga <code>/feedback up</code> või <code>/feedback down</code>. Proton saab päringu ja vastuse ainult sinu nõusolekul. Käsk <code>/sign on</code> lisab Lumo tavaliste <code>git commit</code>-käskude puhul kaasautoriks.</p>
     </div>
   </div>
@@ -458,23 +458,26 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
 <!-- 7. Benchmark: la tabella vera, con le barre del terminale -->
 <section class="tratto tratto--superficie" aria-labelledby="benchmarktitle" data-tratto>
   <div class="tratto__dentro banco">
-    <h2 class="tratto__titolo" id="benchmarktitle">Mudelite võrdlustest</h2>
-    <p class="banco__guida"><span class="intero">12. detsembril 2026</span> hinnati projektis viie ülesande tulemusi automaatkontrollidega skaalal 0–1. Iga seadistusega täideti programmeerimisülesanne üks kord, ülempiiriga 20 sõnumit. Ülejäänud ülesandeid täideti igaüht kaks korda. Väike valim piirab tulemuste võrreldavust.</p>
+    <h2 class="tratto__titolo" id="benchmarktitle">Agentide võrdlus</h2>
+    <p class="banco__guida">Iga agent saab sama päringu ja samad failid uues kaustas. Aega ega sammude arvu ei piirata. Automaatkontrollid sõltuvad ülesandest. Näiteks käivitatakse peidetud teste või mõõdetakse lehti telefoni ekraani laiusel. Claude Code ja Codex vaatavad kumbki anonüümitud tulemused juhuslikus järjekorras läbi, hindavad neid skaalal 0–10 ja seavad need paremusjärjestusse. Igal katsel salvestatakse ka agendi arutluskäik, tööriistakutsed ja nende tulemused.</p>
     <div class="banco__tabella" tabindex="0" role="region" aria-labelledby="benchmarktitle">
-      <table class="tabella-banco" role="table" data-banco>
-        <caption class="solo-lettori">Võrdlustestis kõrvutatakse kuue seadistuse tulemusi, sõnumite arvu ja keskmist ajakulu viie ülesande täitmisel.</caption>
-        <thead role="rowgroup"><tr role="row" style="--r:1"><th scope="col" role="columnheader">Seadistus</th><th scope="col" role="columnheader">Uurimine</th><th scope="col" role="columnheader">Toimetamine</th><th scope="col" role="columnheader">Kirjutamine</th><th scope="col" role="columnheader">Programmeerimine</th><th scope="col" role="columnheader">Otsustamine</th><th scope="col" role="columnheader" data-col="media">Keskmine hinne</th><th scope="col" role="columnheader">Sõnumeid kokku</th><th scope="col" role="columnheader">Keskmine aeg</th></tr></thead>
+      <table class="tabella-banco" role="table" data-banco style="--colonne:4">
+        <caption class="solo-lettori">Tabelis on nelja agendi keskmine pimehindamise hinne ja keskmine koht kümne ülesande põhjal ning iga agendi mudel ja selle kasutusviis.</caption>
+        <thead role="rowgroup"><tr role="row" style="--r:1"><th scope="col" role="columnheader">Agent</th><th scope="col" role="columnheader" data-col="media">Pimehindamise hinne (0–10)</th><th scope="col" role="columnheader">Keskmine koht</th><th scope="col" role="columnheader">Mudel ja ligipääs</th></tr></thead>
         <tbody role="rowgroup">
-          <tr role="row" style="--r:2"><th scope="row" role="rowheader">Max</th><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell" data-col="media" data-barra="1">1.00</td><td role="cell">34</td><td role="cell" data-tempo="52">52 s</td></tr>
-          <tr role="row" style="--r:3"><th scope="row" role="rowheader">Max arutlusega</th><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell" data-col="media" data-barra="1">1.00</td><td role="cell">35</td><td role="cell" data-tempo="84">84 s</td></tr>
-          <tr role="row" style="--r:4"><th scope="row" role="rowheader">Lite</th><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">0.80</td><td role="cell" data-col="media" data-barra="0.96">0.96</td><td role="cell">40</td><td role="cell" data-tempo="27">27 s</td></tr>
-          <tr role="row" style="--r:5"><th scope="row" role="rowheader">Lite arutlusega</th><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell" data-col="media" data-barra="1">1.00</td><td role="cell">33</td><td role="cell" data-tempo="35">35 s</td></tr>
-          <tr role="row" style="--r:6"><th scope="row" role="rowheader">Preview</th><td role="cell">1.00</td><td role="cell">0.90</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell" data-col="media" data-barra="0.98">0.98</td><td role="cell">31</td><td role="cell" data-tempo="22">22 s</td></tr>
-          <tr role="row" style="--r:7"><th scope="row" role="rowheader">Apertus</th><td role="cell">0.44</td><td role="cell">0.00</td><td role="cell">0.75</td><td role="cell">0.00</td><td role="cell">0.00</td><td role="cell" data-col="media" data-barra="0.24">0.24</td><td role="cell">20</td><td role="cell" data-tempo="27">27 s</td></tr>
+          <tr role="row" style="--r:2"><th scope="row" role="rowheader">Claude Code 2.1.353</th><td role="cell" data-col="media" data-barra="0.89">8,9</td><td role="cell">1,6</td><td role="cell">Opus</td></tr>
+          <tr role="row" style="--r:3"><th scope="row" role="rowheader">Codex CLI 0.179.0</th><td role="cell" data-col="media" data-barra="0.8400000000000001">8,4</td><td role="cell">2,4</td><td role="cell"><span class="intero">gpt-6</span>.<span class="intero">2-astra</span>, effort high</td></tr>
+          <tr role="row" style="--r:4"><th scope="row" role="rowheader"><span class="intero">lumo-cli</span> 0.17.2</th><td role="cell" data-col="media" data-barra="0.8099999999999999">8,1</td><td role="cell">2,5</td><td role="cell"><code>lumo-max</code>, Lumo plan</td></tr>
+          <tr role="row" style="--r:5"><th scope="row" role="rowheader">Lumo Code 0.6.10 (Proton)</th><td role="cell" data-col="media" data-barra="0.73">7,3</td><td role="cell">3,5</td><td role="cell"><code>lumo-max</code>, Lumo API key</td></tr>
         </tbody>
       </table>
     </div>
-    <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/benchmark-modelli.md">Võrdlustesti ülesanded, tulemused ja piirangud (itaalia keeles)</a></p>
+    <p><span class="intero">19. detsembril 2026</span> jäi <span class="intero">lumo-cli</span> nende kümne ülesande kokkuvõttes Claude Code’i ja Codexi järel kolmandaks, edestades Lumo Code’i. Kolme agendi võrdluses sai <span class="intero">lumo-cli</span> 0.17.1 kahe katse keskmiseks hindeks 7,9. Versiooni 0.17.2 parandustega oli hinne 8,0 ja korduskatsel 8,3. Nelja agendi võrdluses sai versioon 0.17.2 hindeks 8,1.</p>
+    <p>Hindajad leidsid CSV andmetega vastuolus olevaid väiteid ja koondvaates valesid arve. Ühe järelduse unustas <span class="intero">lumo-cli</span> järgmiste sammude käigus. Igas katseseerias oli üks või kaks katset. Hindajate arvamused erinesid ning sama töö hinne muutus võrdluste vahel kuni 0,2 punkti. 19. detsembri võrdluses kasutati uuesti Claude Code’i ja Codexi 18. detsembri katsete tulemusi.</p>
+    <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md#benchmark">Võrdluse metoodika ja kõik tulemused</a></p>
+    <h3 class="banco__sottotitolo">Edasine töö</h3>
+    <p>Alates versioonist 0.17.2 kontrollib <span class="intero">lumo-cli</span> tulemust enne töö valminuks kuulutamist ja mõõdab lehti alates 320 piksli laiusest. Versioon 0.18.0 säilitab sammude vahel töömärkmed, koondab sõltumatud tööriistakutsed ühte vastusesse ja hoiatab korduvate kutsete eest.</p>
+        <p>Pärast paketi kvoodi uuenemist on kavas iga 0.18 variandiga teha kaks katset. Samuti on plaanis kontrollida väidete vastavust andmetele, vähendada pikkade ülesannete sammude arvu ja parandada Lumo pilditõlgendust. Projektis tehakse ainult üldisi muudatusi, neid ei kohandata võrdlusülesannete järgi. Muudatus jääb alles ainult siis, kui pimehindamise hinded püsivad või paranevad.</p>
   </div>
 </section>
 
@@ -515,7 +518,7 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
     </div>
     <ul class="piede__collegamenti">
       <li><a href="https://github.com/brianidavide/lumo-cli">Lähtekood</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.16.1/README.md">Versiooni v0.16.1 käsud</a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md">Versiooni v0.18.0 käsud</a></li>
       <li><a href="https://github.com/brianidavide/lumo-cli/releases">Väljalasked</a></li>
       <li><a href="https://github.com/brianidavide/lumo-cli/issues">Teata veast</a></li>
       <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md">Kaastööjuhend</a></li>

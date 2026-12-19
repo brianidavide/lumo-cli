@@ -1,0 +1,15 @@
+{
+ "video": "w01-hold-avvio-1024x576.mp4",
+ "larghezza": 1024,
+ "altezza": 576,
+ "fotogrammi": 3856,
+ "durata": 176909,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 40,
+ "a": 100,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": []
+}

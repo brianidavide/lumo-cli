@@ -1,0 +1,475 @@
+{
+ "video": "08-mobile-menu-e-ricerca.mp4",
+ "larghezza": 390,
+ "altezza": 844,
+ "fotogrammi": 216,
+ "durata": 15683,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 0,
+   "fine": 225,
+   "durata": 225,
+   "fotogrammi": 4,
+   "intervallo": 100,
+   "iniziato_prima": true,
+   "non_finito": false,
+   "quota_massima": 0.0012,
+   "quota_finale": 0.0012,
+   "transitorio": 0.0003,
+   "come": {
+    "salta": 0.947,
+    "sfuma": 0,
+    "altro": 0.053
+   },
+   "meta": 125,
+   "novanta": 225,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 100
+   },
+   "rettangolo": {
+    "x": 0.26666666666666666,
+    "y": 0.48554913294797686,
+    "l": 0.058333333333333334,
+    "a": 0.028901734104046242
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 25,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 125,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 225,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/pentagram-archive/video/m-08/tratto-1.jpg"
+  },
+  {
+   "inizio": 492,
+   "fine": 1764,
+   "durata": 1272,
+   "fotogrammi": 22,
+   "intervallo": 50,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.5235,
+   "quota_finale": 0.5235,
+   "transitorio": 0.0412,
+   "come": {
+    "salta": 0.487,
+    "sfuma": 0.315,
+    "altro": 0.198
+   },
+   "meta": 183,
+   "novanta": 833,
+   "passaggio": {
+    "mediana": 83,
+    "novanta": 949
+   },
+   "rettangolo": {
+    "x": 0.05,
+    "y": 0.08188824662813102,
+    "l": 0.9041666666666667,
+    "a": 0.5751445086705202
+   },
+   "celle": [
+    {
+     "ms": 425,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 492,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 642,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 825,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1125,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1541,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1764,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/pentagram-archive/video/m-08/tratto-2.jpg"
+  },
+  {
+   "inizio": 2016,
+   "fine": 2201,
+   "durata": 185,
+   "fotogrammi": 5,
+   "intervallo": 47,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0083,
+   "quota_finale": 0.0083,
+   "transitorio": 0,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 95,
+   "novanta": 185,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.24375,
+    "y": 0.128131021194605,
+    "l": 0.5145833333333333,
+    "a": 0.29865125240847784
+   },
+   "celle": [
+    {
+     "ms": 1968,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 2016,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2064,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2111,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2156,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2201,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/pentagram-archive/video/m-08/tratto-3.jpg"
+  },
+  {
+   "inizio": 2494,
+   "fine": 2494,
+   "durata": 0,
+   "fotogrammi": 1,
+   "intervallo": null,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0004,
+   "quota_finale": 0.0004,
+   "transitorio": 0,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 0,
+   "novanta": 0,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.37083333333333335,
+    "y": 0.16377649325626203,
+    "l": 0.425,
+    "a": 0.04816955684007707
+   },
+   "celle": [
+    {
+     "ms": 2454,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 2494,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/pentagram-archive/video/m-08/tratto-4.jpg"
+  },
+  {
+   "inizio": 2934,
+   "fine": 2934,
+   "durata": 0,
+   "fotogrammi": 1,
+   "intervallo": null,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0,
+   "quota_finale": 0,
+   "transitorio": 0,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 0,
+   "novanta": 0,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": null,
+   "celle": [
+    {
+     "ms": 2900,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 2934,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/pentagram-archive/video/m-08/tratto-5.jpg"
+  },
+  {
+   "inizio": 10274,
+   "fine": 10690,
+   "durata": 416,
+   "fotogrammi": 12,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.5255,
+   "quota_finale": 0.5252,
+   "transitorio": 0.0026,
+   "come": {
+    "salta": 0.227,
+    "sfuma": 0.772,
+    "altro": 0.002
+   },
+   "meta": 200,
+   "novanta": 300,
+   "passaggio": {
+    "mediana": 50,
+    "novanta": 216
+   },
+   "rettangolo": {
+    "x": 0.05,
+    "y": 0.08092485549132948,
+    "l": 0.9041666666666667,
+    "a": 0.5751445086705202
+   },
+   "celle": [
+    {
+     "ms": 10224,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 10274,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 10341,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 10424,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 10540,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 10607,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 10690,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/pentagram-archive/video/m-08/tratto-6.jpg"
+  },
+  {
+   "inizio": 12041,
+   "fine": 12041,
+   "durata": 0,
+   "fotogrammi": 1,
+   "intervallo": null,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0004,
+   "quota_finale": 0.0004,
+   "transitorio": 0,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 0,
+   "novanta": 0,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.5916666666666667,
+    "y": 0.48554913294797686,
+    "l": 0.029166666666666667,
+    "a": 0.028901734104046242
+   },
+   "celle": [
+    {
+     "ms": 11691,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 12041,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/pentagram-archive/video/m-08/tratto-7.jpg"
+  },
+  {
+   "inizio": 12824,
+   "fine": 12824,
+   "durata": 0,
+   "fotogrammi": 1,
+   "intervallo": null,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0004,
+   "quota_finale": 0.0004,
+   "transitorio": 0,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 0,
+   "novanta": 0,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.46458333333333335,
+    "y": 0.48554913294797686,
+    "l": 0.03125,
+    "a": 0.028901734104046242
+   },
+   "celle": [
+    {
+     "ms": 12724,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 12824,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/pentagram-archive/video/m-08/tratto-8.jpg"
+  },
+  {
+   "inizio": 13374,
+   "fine": 13374,
+   "durata": 0,
+   "fotogrammi": 1,
+   "intervallo": null,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0014,
+   "quota_finale": 0.0014,
+   "transitorio": 0,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 0,
+   "novanta": 0,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.23958333333333334,
+    "y": 0.4884393063583815,
+    "l": 0.16458333333333333,
+    "a": 0.023121387283236993
+   },
+   "celle": [
+    {
+     "ms": 13341,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 13374,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/pentagram-archive/video/m-08/tratto-9.jpg"
+  },
+  {
+   "inizio": 14410,
+   "fine": 14410,
+   "durata": 0,
+   "fotogrammi": 1,
+   "intervallo": null,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0013,
+   "quota_finale": 0.0013,
+   "transitorio": 0,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 0,
+   "novanta": 0,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.2604166666666667,
+    "y": 0.49229287090558765,
+    "l": 0.14583333333333334,
+    "a": 0.016377649325626204
+   },
+   "celle": [
+    {
+     "ms": 14341,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 14410,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/pentagram-archive/video/m-08/tratto-10.jpg"
+  }
+ ]
+}

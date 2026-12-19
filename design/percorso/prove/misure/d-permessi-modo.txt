@@ -1,0 +1,16 @@
+d-permessi-modo.mp4: 1440×900, 41 fotogrammi in 5,73 s (un fotogramma quando lo schermo cambia)
+Tratto 1: da 0,60 s a 1,42 s, 816 ms visibili (19 fotogrammi, uno ogni 34 ms)
+  quanto cambia: fino al 8% dello schermo, alla fine il 1%; nel rettangolo 72,315 1236×513
+  come cambia ciò che c'era: salta di colpo 89%, sfuma 4%, coperto o spostato da altro 8%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 67 ms)
+  cambia e torna com'era: il 13%
+  ritmo: metà del cambiamento entro 333 ms, nove decimi entro 666 ms
+  striscia: prove/misure/d-permessi-modo/tratto-1.jpg (prima, 0,60 s, 0,73 s, 0,83 s, 1,00 s, 1,15 s, posato)
+  accanto, d-schede-prodotto.mp4 tratto 1: 150 ms, salta 38%, sfuma 52%, altro 11%, ogni punto in 83 ms, metà entro 83 ms, fino al 27%
+Tratto 2: da 3,53 s a 4,35 s, 816 ms visibili (19 fotogrammi, uno ogni 34 ms)
+  quanto cambia: fino al 8% dello schermo, alla fine il 1%; nel rettangolo 72,312 1236×516
+  come cambia ciò che c'era: salta di colpo 92%, sfuma 2%, coperto o spostato da altro 6%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 0 ms)
+  cambia e torna com'era: il 13%
+  ritmo: metà del cambiamento entro 333 ms, nove decimi entro 649 ms
+  striscia: prove/misure/d-permessi-modo/tratto-2.jpg (prima, 3,53 s, 3,67 s, 3,77 s, 3,92 s, 4,08 s, posato)
+  accanto, d-schede-prodotto.mp4 tratto 1: 150 ms, salta 38%, sfuma 52%, altro 11%, ogni punto in 83 ms, metà entro 83 ms, fino al 27%
+Misure: prove/misure/d-permessi-modo/misure.json

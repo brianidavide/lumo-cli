@@ -1,0 +1,30 @@
+# U12 letto con curl il 2026-12-13
+== robots.txt
+200 text/plain; charset=utf-8
+== sitemap.xml
+200 application/rss+xml; charset=utf-8
+== llms.txt
+404 text/html; charset=utf-8
+== specs
+200 text/html; charset=utf-8
+246609 /tmp/claude-1000/s/293156063793/scratchpad/aether.html
+<title>
+<meta content="A powerful web experience for the Aether 1 Earbuds, by OFF+BRAND." name="description"/>
+<meta content="Aether 1 Earbuds" property="og:title"/>
+<meta content="A powerful web experience for the Aether 1 Earbuds, by OFF+BRAND." property="og:description"/>
+<meta content="https://cdn.prod.website-files.com/67d82e54a965eb11a044638f/68625fa104fdfb3455e1385e_aether1-opengraph.webp" property="og:image"/>
+<meta content="Aether 1 Earbuds" name="twitter:title"/>
+<meta content="A powerful web experience for the Aether 1 Earbuds, by OFF+BRAND." name="twitter:description"/>
+<meta content="https://cdn.prod.website-files.com/67d82e54a965eb11a044638f/68625fa104fdfb3455e1385e_aether1-opengraph.webp" name="twitter:image"/>
+<meta property="og:type" content="website"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=0">
+-- noscript
+-- h1
+<h1 class="section__title">Sound Without 
+<h1 class="section__title">Unrivalled 
+<h1 class="section__title">Crafted for 
+<h1 class="section__title">Intuitive 
+<h1 class="section__title">Sub Alphatonic 
+0

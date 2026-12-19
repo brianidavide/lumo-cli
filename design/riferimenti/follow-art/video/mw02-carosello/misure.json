@@ -1,0 +1,77 @@
+{
+ "video": "w02-carosello-riposo-e-mouse.mp4",
+ "larghezza": 1440,
+ "altezza": 812,
+ "fotogrammi": 146,
+ "durata": 19188,
+ "frequenza": "fissa",
+ "zona": {
+  "x": 340,
+  "y": 120,
+  "l": 760,
+  "a": 580
+ },
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 0,
+   "fine": 19061,
+   "durata": 19061,
+   "fotogrammi": 145,
+   "intervallo": 133,
+   "iniziato_prima": true,
+   "non_finito": false,
+   "quota_massima": 0.334,
+   "quota_finale": 0.2614,
+   "transitorio": 0.3115,
+   "come": {
+    "salta": 0.007,
+    "sfuma": 0.249,
+    "altro": 0.744
+   },
+   "meta": 8946,
+   "novanta": 16929,
+   "passaggio": {
+    "mediana": 16933,
+    "novanta": 18981
+   },
+   "rettangolo": {
+    "x": 0.023622047244094488,
+    "y": 0.05154639175257732,
+    "l": 0.937007874015748,
+    "a": 0.9072164948453608
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3962,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 7261,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 10828,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 15027,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 19061,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "mw02-carosello/tratto-1.jpg"
+  }
+ ]
+}

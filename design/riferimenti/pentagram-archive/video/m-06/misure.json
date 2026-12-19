@@ -1,0 +1,76 @@
+{
+ "video": "06-ricerca-per-colore.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 48,
+ "durata": 6105,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 1002,
+   "fine": 2432,
+   "durata": 1430,
+   "fotogrammi": 42,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.4027,
+   "quota_finale": 0.4026,
+   "transitorio": 0.0694,
+   "come": {
+    "salta": 0.341,
+    "sfuma": 0.419,
+    "altro": 0.24
+   },
+   "meta": 300,
+   "novanta": 749,
+   "passaggio": {
+    "mediana": 417,
+    "novanta": 716
+   },
+   "rettangolo": {
+    "x": 0.08958333333333333,
+    "y": 0.056666666666666664,
+    "l": 0.8833333333333333,
+    "a": 0.94
+   },
+   "celle": [
+    {
+     "ms": 452,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 1002,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1268,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1552,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1851,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2118,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2432,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/pentagram-archive/video/m-06/tratto-1.jpg"
+  }
+ ]
+}

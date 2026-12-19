@@ -1,0 +1,404 @@
+{
+ "riferimenti": [
+  {
+   "id": "dich-fashion",
+   "url": "https://dich-fashion.webflow.io/",
+   "categoria": "7 Best User Interface",
+   "anno": 2026,
+   "premio": "Webby Winner",
+   "osservazioni": [
+    {
+     "caratteristica": "apertura del menu a tela intera",
+     "ambito": "computer 1440x900, mouse",
+     "stato": "presente",
+     "valore": {
+      "durata_visibile_ms": 883,
+      "meta_cambiamento_ms": 367,
+      "nove_decimi_ms": 650,
+      "schermo_cambiato_max_pct": 50,
+      "punti_che_saltano_pct": 70,
+      "punti_che_sfumano_pct": 7,
+      "punti_coperti_pct": 23
+     },
+     "non_misurati": [
+      "curva",
+      "delay"
+     ],
+     "descrizione": "la pagina si spegne e compaiono voci e figurini",
+     "evidenze": [
+      "video/d-02-menu-apri-chiudi.mp4",
+      "mov/d-02-menu/tratto-2.jpg"
+     ]
+    },
+    {
+     "caratteristica": "chiusura del menu a tela intera",
+     "ambito": "computer 1440x900, mouse",
+     "stato": "presente",
+     "valore": {
+      "durata_visibile_ms": 982,
+      "meta_cambiamento_ms": 100,
+      "nove_decimi_ms": 316,
+      "schermo_cambiato_max_pct": 56,
+      "punti_che_saltano_pct": 94,
+      "punti_che_sfumano_pct": 3,
+      "punti_coperti_pct": 3
+     },
+     "non_misurati": [
+      "curva",
+      "delay"
+     ],
+     "descrizione": "il menu si spegne subito, la pagina si riaccende fino a posarsi",
+     "evidenze": [
+      "video/d-02-menu-apri-chiudi.mp4",
+      "mov/d-02-menu/tratto-31.jpg"
+     ]
+    },
+    {
+     "caratteristica": "pulsante primario al passaggio del mouse",
+     "ambito": "computer 1440x900, mouse",
+     "stato": "presente",
+     "valore": {
+      "durata_visibile_ms": 183,
+      "meta_cambiamento_ms": 67,
+      "zona_cambiata_max_pct": 5,
+      "spostamento_testo_px": -13
+     },
+     "non_misurati": [
+      "curva",
+      "uscita dal passaggio"
+     ],
+     "descrizione": "il testo scorre in verticale in una finestra a overflow nascosto, poi torna uguale",
+     "evidenze": [
+      "video/d-03-hover-discover.mp4",
+      "mov/d-03-hover/tratto-1.jpg"
+     ]
+    },
+    {
+     "caratteristica": "striscia che scorre con movimento ridotto emulato",
+     "ambito": "pagina 404 computer",
+     "stato": "presente",
+     "valore": {
+      "zona_cambiata_max_pct": 41,
+      "mai_ferma": true,
+      "regole_prefers_reduced_motion_nel_css": 0
+     },
+     "descrizione": "scorre identica con e senza la preferenza",
+     "evidenze": [
+      "mov/d-04-404-ridotto/misure.json",
+      "mov/d-05-404-normale/misure.json"
+     ]
+    },
+    {
+     "caratteristica": "porta di ingresso prima della home",
+     "ambito": "prima visita della sessione",
+     "stato": "presente",
+     "valore": {
+      "elemento": "pulsante unico",
+      "testo": "DISCOVER",
+      "contenuto_prima_visibile": "nessuno"
+     },
+     "descrizione": "gate nero con anello e due blocchetti da console, non ricompare alle ricariche della stessa sessione",
+     "evidenze": [
+      "foto/d-01-arrivo.png",
+      "foto/t-01-gate.png"
+     ]
+    },
+    {
+     "caratteristica": "porta di ingresso prima della home",
+     "ambito": "ricarica nella stessa sessione, computer e telefono",
+     "stato": "assente",
+     "descrizione": "la home si apre direttamente",
+     "evidenze": [
+      "foto/d-16-ricarica-home.jpeg",
+      "foto/t-01-gate.png"
+     ]
+    },
+    {
+     "caratteristica": "etichetta della sezione corrente",
+     "ambito": "computer, scorrimento",
+     "stato": "presente",
+     "valore": {
+      "posizione": "tacca fissa in alto al centro",
+      "valori": [
+       "DICH",
+       "DICH // COLLECTIONS",
+       "DICH // MISSION",
+       "DICH // PAST_DROP",
+       "DICH // GALLERY",
+       "DICH // BOTTOM"
+      ]
+     },
+     "evidenze": [
+      "foto/d-03-collections-y900.png",
+      "foto/d-04-mission-y1800.png",
+      "foto/d-07-past-drop-y4960.png"
+     ]
+    },
+    {
+     "caratteristica": "indicatore di quanto manca",
+     "ambito": "computer e telefono",
+     "stato": "assente",
+     "descrizione": "nessuna barra o numero di avanzamento, solo l'etichetta di sezione",
+     "evidenze": [
+      "foto/d-03-collections-y900.png",
+      "foto/t-02-collections.jpeg"
+     ]
+    },
+    {
+     "caratteristica": "fondo per sezione",
+     "ambito": "computer, scorrimento",
+     "stato": "presente",
+     "valore": {
+      "colori": [
+       "#ffdfc4",
+       "#cfb8ff",
+       "#e8a5f3",
+       "#383534",
+       "#070707"
+      ],
+      "transizione_background_ms": 1000,
+      "curva": "ease"
+     },
+     "non_misurati": [
+      "durata visibile del cambio"
+     ],
+     "descrizione": "colori campionati dai pixel delle foto; la transizione è dichiarata dal runtime",
+     "evidenze": [
+      "foto/d-03-collections-y900.png",
+      "foto/d-04-mission-y1800.png",
+      "foto/d-07-past-drop-y4960.png",
+      "foto/d-08-gallery-y5750.png",
+      "foto/d-09-footer.png",
+      "valori/d-home-primo-schermo-valori.json"
+     ]
+    },
+    {
+     "caratteristica": "carattere dei titoli",
+     "ambito": "computer primo schermo",
+     "stato": "presente",
+     "valore": {
+      "famiglia": "T 012",
+      "peso": 400,
+      "grandezze_px": [
+       285,
+       142
+      ],
+      "maiuscolo_quota": 1
+     },
+     "evidenze": [
+      "valori/d-home-primo-schermo-valori.json"
+     ]
+    },
+    {
+     "caratteristica": "carattere dei testi di sistema",
+     "ambito": "computer primo schermo",
+     "stato": "presente",
+     "valore": {
+      "famiglia": "Nbarchitektstd",
+      "peso": 400,
+      "grandezze_px": [
+       10,
+       11,
+       13
+      ],
+      "spaziatura_px": 0.31
+     },
+     "evidenze": [
+      "valori/d-home-primo-schermo-valori.json"
+     ]
+    },
+    {
+     "caratteristica": "pagina di errore",
+     "ambito": "404",
+     "stato": "presente",
+     "valore": {
+      "pulsanti": 1,
+      "testo": "GO TO DICH",
+      "striscia_che_scorre": true
+     },
+     "evidenze": [
+      "foto/d-15-404-movimento-ridotto.png"
+     ]
+    },
+    {
+     "caratteristica": "lingue",
+     "ambito": "sorgente",
+     "stato": "presente",
+     "valore": {
+      "lang": "en",
+      "hreflang": 0
+     },
+     "evidenze": [
+      "ricerca/vincitori-B.md"
+     ]
+    },
+    {
+     "caratteristica": "canonical e dati strutturati",
+     "ambito": "sorgente home",
+     "stato": "assente",
+     "descrizione": "nessun link canonical, nessun JSON-LD, nessun og:url",
+     "evidenze": [
+      "fonte/sorgente-head.json"
+     ]
+    },
+    {
+     "caratteristica": "sitemap e llms.txt",
+     "ambito": "origine del sito",
+     "stato": "assente",
+     "descrizione": "sitemap.xml e llms.txt rispondono 404; robots.txt 200",
+     "evidenze": [
+      "fonte/sorgente-head.json"
+     ]
+    },
+    {
+     "caratteristica": "oggetti 3D della pagina",
+     "ambito": "computer 1024x576, WebGL SwiftShader",
+     "stato": "presente",
+     "valore": {
+      "canvas": 4,
+      "fps_1440": 1.9,
+      "fps_1024": 3.3,
+      "fps_telefono": 3.8,
+      "quota_canvas_percento": 86,
+      "oggetti_visti": 3
+     },
+     "non_misurati": [
+      "fluidità vera",
+      "curve dello scrub"
+     ],
+     "descrizione": "figura umanoide con anello al posto della testa (hero), masso con anelli (mission), disco tondo e nuvole (collezioni). ⚠ LENTO",
+     "evidenze": [
+      "foto/w03-1024-home-dopo-discover.png",
+      "foto/w05-06-foglio.png",
+      "foto/w07-08-foglio.png",
+      "valori/w-1024x576-hero-webgl.json"
+     ]
+    },
+    {
+     "caratteristica": "oggetto 3D che segue il mouse",
+     "ambito": "computer, mouse sintetico",
+     "stato": "presente",
+     "valore": {
+      "coordinate_prima": "X.0124 Y.1367",
+      "coordinate_dopo": "X.0230 Y.0300"
+     },
+     "non_misurati": [
+      "ritardo",
+      "rapporto fra spostamento e rotazione"
+     ],
+     "descrizione": "la posa della figura cambia con il puntatore e le coordinate in basso si aggiornano",
+     "evidenze": [
+      "foto/w03-1024-home-dopo-discover.png",
+      "foto/w09-1024-hero-mouse-destra.png"
+     ]
+    },
+    {
+     "caratteristica": "titolo che scorre dietro l'oggetto",
+     "ambito": "computer, a riposo",
+     "stato": "presente",
+     "valore": {
+      "durata_giro_ms": 40000,
+      "curva": "linear",
+      "carattere_px": 203
+     },
+     "descrizione": "FUTURE MODE OF DICH a lettere da 203 px in un giro lento dietro la figura",
+     "evidenze": [
+      "foto/w03-1024-home-dopo-discover.png",
+      "foto/w09-1024-hero-mouse-destra.png",
+      "valori/w-1024x576-hero-webgl.json"
+     ]
+    },
+    {
+     "caratteristica": "masso 3D legato allo scorrimento",
+     "ambito": "computer, sezione Mission",
+     "stato": "presente",
+     "valore": {
+      "stati_visti": 3,
+      "anelli": "orbitanti rosa sottili"
+     },
+     "non_misurati": [
+      "curva",
+      "durata dello scrub"
+     ],
+     "descrizione": "il masso cambia dimensione, posizione e rotazione fra .001 e .003",
+     "evidenze": [
+      "foto/w06-1024-mission-y1700.png",
+      "foto/w07-1024-mission-y2500.png",
+      "foto/w07-08-foglio.png"
+     ]
+    },
+    {
+     "caratteristica": "disco tondo della sezione collezioni",
+     "ambito": "computer 1024x576",
+     "stato": "presente",
+     "valore": {
+      "diametro_px": 360,
+      "contenuto": "ritratto"
+     },
+     "descrizione": "non vuoto con WebGL: finestra tonda su un ritratto con occhiali e fiori arancio",
+     "evidenze": [
+      "foto/w05-1024-disco-3d-y420.png"
+     ]
+    },
+    {
+     "caratteristica": "tendina del menu dall'alto",
+     "ambito": "computer 1024x576, clic sintetico",
+     "stato": "presente",
+     "valore": {
+      "voci": 4,
+      "figurini": 2,
+      "tratti_visibili_ms": [
+       451,
+       472,
+       499
+      ]
+     },
+     "non_misurati": [
+      "durata CSS",
+      "attribuzione dei tratti"
+     ],
+     "descrizione": "pannello nero che copre la home con indice, collezioni e due figurini; ⚠ LENTO",
+     "evidenze": [
+      "video/w02-menu-apre-chiude-1024x576.mp4",
+      "video/mw02-menu/foglio.png",
+      "video/mw02-menu/tratto-4.jpg"
+     ]
+    },
+    {
+     "caratteristica": "gate con anello a gradiente conico",
+     "ambito": "computer 1024x576 e 1440x813",
+     "stato": "presente",
+     "valore": {
+      "canvas": 4,
+      "testo_cifrato": true
+     },
+     "descrizione": "anello di linee concentriche rosa-viola-pesca su nero, DISCOVER al centro, il gate ricompare in un contesto nuovo",
+     "evidenze": [
+      "foto/w01-desktop-gate.png",
+      "foto/w02-1024-gate.png"
+     ]
+    },
+    {
+     "caratteristica": "telefono con WebGL",
+     "ambito": "telefono 390x844 mobile,touch",
+     "stato": "presente",
+     "valore": {
+      "fps": 3.8,
+      "righe_titolo": 3
+     },
+     "descrizione": "figura a metà schermo, nuvole 3D in basso, DISCOVER al centro in basso",
+     "evidenze": [
+      "foto/w10-telefono-arrivo.png"
+     ]
+    },
+    {
+     "caratteristica": "suono",
+     "ambito": "computer e telefono",
+     "stato": "non_osservato",
+     "motivo": "due registrazioni della prima visita e una della seconda (6 s ciascuna) in silenzio; non confermato"
+    }
+   ],
+   "visita": "2026-12-13; prima visita senza WebGL (lumo-visita-3); seconda visita con WebGL SwiftShader (lumo-webgl, Chrome MCP), computer 1024x576 (1440x813 per il gate), telefono 390x844"
+  }
+ ]
+}

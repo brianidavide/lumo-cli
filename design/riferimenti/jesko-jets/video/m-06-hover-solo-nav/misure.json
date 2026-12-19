@@ -1,0 +1,261 @@
+{
+ "video": "06-hover-nav-ancora-desktop.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 93,
+ "durata": 8867,
+ "frequenza": "variabile",
+ "zona": {
+  "x": 90,
+  "y": 20,
+  "l": 360,
+  "a": 30
+ },
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 755,
+   "fine": 1205,
+   "durata": 450,
+   "fotogrammi": 7,
+   "intervallo": 83,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.1008,
+   "quota_finale": 0.1008,
+   "transitorio": 0.0098,
+   "come": {
+    "salta": 0.511,
+    "sfuma": 0.038,
+    "altro": 0.451
+   },
+   "meta": 66,
+   "novanta": 366,
+   "passaggio": {
+    "mediana": 67,
+    "novanta": 450
+   },
+   "rettangolo": {
+    "x": 0.016666666666666666,
+    "y": 0.18181818181818182,
+    "l": 0.15,
+    "a": 0.7272727272727273
+   },
+   "celle": [
+    {
+     "ms": 672,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 755,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 821,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 905,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1055,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1121,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1205,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/jesko-jets/video/m-06-hover-solo-nav/tratto-1.jpg"
+  },
+  {
+   "inizio": 4020,
+   "fine": 4570,
+   "durata": 550,
+   "fotogrammi": 7,
+   "intervallo": 84,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.9644,
+   "quota_finale": 0.9644,
+   "transitorio": 0.0356,
+   "come": {
+    "salta": 0.288,
+    "sfuma": 0.582,
+    "altro": 0.13
+   },
+   "meta": 450,
+   "novanta": 550,
+   "passaggio": {
+    "mediana": 183,
+    "novanta": 550
+   },
+   "rettangolo": {
+    "x": 0.008333333333333333,
+    "y": 0,
+    "l": 0.9833333333333333,
+    "a": 1
+   },
+   "celle": [
+    {
+     "ms": 3937,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 4020,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 4103,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 4187,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 4387,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 4470,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 4570,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/jesko-jets/video/m-06-hover-solo-nav/tratto-2.jpg"
+  },
+  {
+   "inizio": 4822,
+   "fine": 5351,
+   "durata": 529,
+   "fotogrammi": 11,
+   "intervallo": 49,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.9833,
+   "quota_finale": 0.9826,
+   "transitorio": 0.0167,
+   "come": {
+    "salta": 0,
+    "sfuma": 0.02,
+    "altro": 0.98
+   },
+   "meta": 200,
+   "novanta": 433,
+   "passaggio": {
+    "mediana": 466,
+    "novanta": 529
+   },
+   "rettangolo": {
+    "x": 0.008333333333333333,
+    "y": 0,
+    "l": 0.9833333333333333,
+    "a": 1
+   },
+   "celle": [
+    {
+     "ms": 4570,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 4822,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5022,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5121,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5188,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5255,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5351,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/jesko-jets/video/m-06-hover-solo-nav/tratto-3.jpg"
+  },
+  {
+   "inizio": 5716,
+   "fine": 5931,
+   "durata": 215,
+   "fotogrammi": 6,
+   "intervallo": 44,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.4348,
+   "quota_finale": 0.4348,
+   "transitorio": 0.028,
+   "come": {
+    "salta": 0.995,
+    "sfuma": 0,
+    "altro": 0.005
+   },
+   "meta": 215,
+   "novanta": 215,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.041666666666666664,
+    "y": 0.36363636363636365,
+    "l": 0.9,
+    "a": 0.36363636363636365
+   },
+   "celle": [
+    {
+     "ms": 5670,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 5716,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5761,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5805,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5849,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5890,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5931,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/jesko-jets/video/m-06-hover-solo-nav/tratto-4.jpg"
+  }
+ ]
+}

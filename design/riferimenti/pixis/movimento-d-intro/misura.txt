@@ -1,0 +1,98 @@
+d-intro.mp4: 1440×900, 415 fotogrammi in 18,61 s (un fotogramma quando lo schermo cambia)
+Tratto 1: da 0,60 s a 1,65 s, 1049 ms visibili (18 fotogrammi, uno ogni 66 ms)
+  quanto cambia: fino al 33% dello schermo, alla fine il 28%; nel rettangolo 12,18 1413×879
+  come cambia ciò che c'era: salta di colpo 10%, sfuma 45%, coperto o spostato da altro 46%; ogni punto passa da prima a dopo in 533 ms (mediana; nove decimi entro 866 ms)
+  cambia e torna com'era: il 39%
+  ritmo: metà del cambiamento entro 583 ms, nove decimi entro 933 ms
+  striscia: movimento-d-intro/tratto-1.jpg (prima, 0,60 s, 0,74 s, 0,95 s, 1,14 s, 1,39 s, posato)
+Tratto 2: da 1,99 s a 1,99 s, un fotogramma solo: un cambio istantaneo
+  quanto cambia: fino al 28% dello schermo, alla fine il 28%; nel rettangolo 51,48 1338×849
+  come cambia ciò che c'era: salta di colpo 100%, sfuma 0%, coperto o spostato da altro 0%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 0 ms)
+  striscia: movimento-d-intro/tratto-2.jpg (prima, posato)
+Tratto 3: da 2,29 s a 2,65 s, 366 ms visibili (12 fotogrammi, uno ogni 33 ms)
+  quanto cambia: fino al 0% dello schermo, alla fine il 0%; nel rettangolo 693,408 51×84
+  come cambia ciò che c'era: salta di colpo 16%, sfuma 57%, coperto o spostato da altro 28%; ogni punto passa da prima a dopo in 100 ms (mediana; nove decimi entro 200 ms)
+  cambia e torna com'era: il 0%
+  ritmo: metà del cambiamento entro 199 ms, nove decimi entro 299 ms
+  striscia: movimento-d-intro/tratto-3.jpg (prima, 2,29 s, 2,35 s, 2,42 s, 2,52 s, 2,59 s, posato)
+Tratto 4: da 3,25 s a 3,62 s, 368 ms visibili (10 fotogrammi, uno ogni 35 ms)
+  quanto cambia: fino al 0% dello schermo, alla fine il 0%; nel rettangolo 693,402 51×96
+  come cambia ciò che c'era: salta di colpo 39%, sfuma 40%, coperto o spostato da altro 21%; ogni punto passa da prima a dopo in 100 ms (mediana; nove decimi entro 200 ms)
+  cambia e torna com'era: il 0%
+  ritmo: metà del cambiamento entro 335 ms, nove decimi entro 368 ms
+  striscia: movimento-d-intro/tratto-4.jpg (prima, 3,25 s, 3,35 s, 3,45 s, 3,49 s, 3,55 s, posato)
+Tratto 5: da 4,61 s a 6,35 s, 1749 ms visibili (25 fotogrammi, uno ogni 67 ms)
+  quanto cambia: fino al 29% dello schermo, alla fine il 26%; nel rettangolo 21,15 1401×882
+  come cambia ciò che c'era: salta di colpo 9%, sfuma 56%, coperto o spostato da altro 36%; ogni punto passa da prima a dopo in 433 ms (mediana; nove decimi entro 934 ms)
+  cambia e torna com'era: il 24%
+  ritmo: metà del cambiamento entro 650 ms, nove decimi entro 1065 ms
+  striscia: movimento-d-intro/tratto-5.jpg (prima, 4,61 s, 4,97 s, 5,42 s, 5,91 s, 6,15 s, posato)
+Tratto 6: da 6,65 s a 7,86 s, 1201 ms visibili (36 fotogrammi, uno ogni 33 ms)
+  quanto cambia: fino al 1% dello schermo, alla fine il 1%; nel rettangolo 195,189 912×243
+  come cambia ciò che c'era: salta di colpo 99%, sfuma 0%, coperto o spostato da altro 1%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 0 ms)
+  cambia e torna com'era: il 0%
+  ritmo: metà del cambiamento entro 634 ms, nove decimi entro 1084 ms
+  striscia: movimento-d-intro/tratto-6.jpg (prima, 6,65 s, 6,89 s, 7,12 s, 7,36 s, 7,61 s, posato)
+Tratto 7: da 8,40 s a 8,40 s, un fotogramma solo: un cambio istantaneo
+  striscia: movimento-d-intro/tratto-7.jpg (prima, posato)
+Tratto 8: da 8,70 s a 8,84 s, 133 ms visibili (4 fotogrammi, uno ogni 50 ms)
+  quanto cambia: fino al 0% dello schermo, alla fine il 0%; nel rettangolo 198,747 63×66
+  come cambia ciò che c'era: salta di colpo 88%, sfuma 0%, coperto o spostato da altro 12%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 133 ms)
+  ritmo: metà del cambiamento entro 50 ms, nove decimi entro 133 ms
+  striscia: movimento-d-intro/tratto-8.jpg (prima, 8,70 s, 8,75 s, 8,79 s, posato)
+Tratto 9: da 9,59 s a 10,42 s, 833 ms visibili (22 fotogrammi, uno ogni 33 ms)
+  quanto cambia: fino al 0% dello schermo, alla fine il 0%; nel rettangolo 195,189 735×243
+  come cambia ciò che c'era: salta di colpo 36%, sfuma 39%, coperto o spostato da altro 25%; ogni punto passa da prima a dopo in 84 ms (mediana; nove decimi entro 134 ms)
+  cambia e torna com'era: il 0%
+  ritmo: metà del cambiamento entro 400 ms, nove decimi entro 733 ms
+  striscia: movimento-d-intro/tratto-9.jpg (prima, 9,59 s, 9,79 s, 9,96 s, 10,14 s, 10,27 s, posato)
+Tratto 10: da 10,69 s a 10,84 s, 150 ms visibili (5 fotogrammi, uno ogni 34 ms)
+  quanto cambia: fino al 0% dello schermo, alla fine il 0%; nel rettangolo 1044,210 63×66
+  come cambia ciò che c'era: salta di colpo 62%, sfuma 7%, coperto o spostato da altro 31%; ogni punto passa da prima a dopo in 33 ms (mediana; nove decimi entro 150 ms)
+  ritmo: metà del cambiamento entro 67 ms, nove decimi entro 150 ms
+  striscia: movimento-d-intro/tratto-10.jpg (prima, 10,69 s, 10,72 s, 10,75 s, 10,79 s, posato)
+Tratto 11: da 11,20 s a 11,20 s, un fotogramma solo: un cambio istantaneo
+  striscia: movimento-d-intro/tratto-11.jpg (prima, posato)
+Tratto 12: da 11,69 s a 11,89 s, 202 ms visibili (6 fotogrammi, uno ogni 35 ms)
+  quanto cambia: fino al 0% dello schermo, alla fine il 0%; nel rettangolo 198,747 63×66
+  come cambia ciò che c'era: salta di colpo 62%, sfuma 16%, coperto o spostato da altro 22%; ogni punto passa da prima a dopo in 33 ms (mediana; nove decimi entro 119 ms)
+  ritmo: metà del cambiamento entro 119 ms, nove decimi entro 202 ms
+  striscia: movimento-d-intro/tratto-12.jpg (prima, 11,69 s, 11,72 s, 11,76 s, 11,80 s, 11,84 s, posato)
+Tratto 13: da 12,27 s a 13,49 s, 1216 ms visibili (32 fotogrammi, uno ogni 34 ms)
+  quanto cambia: fino al 0% dello schermo, alla fine il 0%; nel rettangolo 93,21 837×411
+  come cambia ciò che c'era: salta di colpo 88%, sfuma 1%, coperto o spostato da altro 11%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 216 ms)
+  cambia e torna com'era: il 0%
+  ritmo: metà del cambiamento entro 600 ms, nove decimi entro 1083 ms
+  striscia: movimento-d-intro/tratto-13.jpg (prima, 12,27 s, 12,49 s, 12,69 s, 12,94 s, 13,19 s, posato)
+Tratto 14: da 13,75 s a 14,04 s, 283 ms visibili (9 fotogrammi, uno ogni 33 ms)
+  quanto cambia: fino al 0% dello schermo, alla fine il 0%; nel rettangolo 1044,210 63×66
+  come cambia ciò che c'era: salta di colpo 68%, sfuma 17%, coperto o spostato da altro 15%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 133 ms)
+  ritmo: metà del cambiamento entro 133 ms, nove decimi entro 283 ms
+  striscia: movimento-d-intro/tratto-14.jpg (prima, 13,75 s, 13,82 s, 13,85 s, 13,92 s, 13,95 s, posato)
+Tratto 15: da 14,54 s a 14,54 s, un fotogramma solo: un cambio istantaneo
+  come cambia ciò che c'era: salta di colpo 100%, sfuma 0%, coperto o spostato da altro 0%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 0 ms)
+  striscia: movimento-d-intro/tratto-15.jpg (prima, posato)
+Tratto 16: da 14,79 s a 14,89 s, 99 ms visibili (4 fotogrammi, uno ogni 33 ms)
+  quanto cambia: fino al 0% dello schermo, alla fine il 0%; nel rettangolo 198,747 63×66
+  come cambia ciò che c'era: salta di colpo 95%, sfuma 0%, coperto o spostato da altro 5%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 33 ms)
+  ritmo: metà del cambiamento entro 33 ms, nove decimi entro 99 ms
+  striscia: movimento-d-intro/tratto-16.jpg (prima, 14,79 s, 14,82 s, 14,85 s, posato)
+Tratto 17: da 15,59 s a 16,54 s, 951 ms visibili (21 fotogrammi, uno ogni 50 ms)
+  quanto cambia: fino al 0% dello schermo, alla fine il 0%; nel rettangolo 195,189 735×243
+  come cambia ciò che c'era: salta di colpo 26%, sfuma 0%, coperto o spostato da altro 74%; ogni punto passa da prima a dopo in 85 ms (mediana; nove decimi entro 135 ms)
+  cambia e torna com'era: il 0%
+  ritmo: metà del cambiamento entro 516 ms, nove decimi entro 866 ms
+  striscia: movimento-d-intro/tratto-17.jpg (prima, 15,59 s, 15,74 s, 15,95 s, 16,14 s, 16,34 s, posato)
+Tratto 18: da 16,79 s a 17,02 s, 233 ms visibili (7 fotogrammi, uno ogni 34 ms)
+  quanto cambia: fino al 0% dello schermo, alla fine il 0%; nel rettangolo 1044,210 63×66
+  come cambia ciò che c'era: salta di colpo 72%, sfuma 7%, coperto o spostato da altro 21%; ogni punto passa da prima a dopo in 34 ms (mediana; nove decimi entro 150 ms)
+  ritmo: metà del cambiamento entro 116 ms, nove decimi entro 233 ms
+  striscia: movimento-d-intro/tratto-18.jpg (prima, 16,79 s, 16,84 s, 16,87 s, 16,94 s, 16,97 s, posato)
+Tratto 19: da 17,47 s a 17,47 s, un fotogramma solo: un cambio istantaneo
+  striscia: movimento-d-intro/tratto-19.jpg (prima, posato)
+Tratto 20: da 17,82 s a 17,99 s, 167 ms visibili (6 fotogrammi, uno ogni 33 ms)
+  quanto cambia: fino al 0% dello schermo, alla fine il 0%; nel rettangolo 198,747 63×66
+  come cambia ciò che c'era: salta di colpo 82%, sfuma 2%, coperto o spostato da altro 16%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 133 ms)
+  ritmo: metà del cambiamento entro 67 ms, nove decimi entro 167 ms
+  striscia: movimento-d-intro/tratto-20.jpg (prima, 17,82 s, 17,85 s, 17,89 s, 17,92 s, 17,95 s, posato)
+Misure: movimento-d-intro/misure.json

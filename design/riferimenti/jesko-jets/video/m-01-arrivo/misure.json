@@ -1,0 +1,428 @@
+{
+ "video": "01-arrivo-desktop.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 122,
+ "durata": 10640,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 0,
+   "fine": 1416,
+   "durata": 1416,
+   "fotogrammi": 22,
+   "intervallo": 67,
+   "iniziato_prima": true,
+   "non_finito": false,
+   "quota_massima": 0.0231,
+   "quota_finale": 0.0231,
+   "transitorio": 0.0156,
+   "come": {
+    "salta": 0.57,
+    "sfuma": 0.298,
+    "altro": 0.132
+   },
+   "meta": 680,
+   "novanta": 1339,
+   "passaggio": {
+    "mediana": 67,
+    "novanta": 433
+   },
+   "rettangolo": {
+    "x": 0.4791666666666667,
+    "y": 0.22333333333333333,
+    "l": 0.15625,
+    "a": 0.26
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 197,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 480,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 830,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1113,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1416,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/jesko-jets/video/m-01-arrivo/tratto-1.jpg"
+  },
+  {
+   "inizio": 2246,
+   "fine": 2246,
+   "durata": 0,
+   "fotogrammi": 1,
+   "intervallo": null,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.7574,
+   "quota_finale": 0.7574,
+   "transitorio": 0,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 0,
+   "novanta": 0,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.11458333333333333,
+    "y": 0.01,
+    "l": 0.7354166666666667,
+    "a": 0.98
+   },
+   "celle": [
+    {
+     "ms": 1416,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 2246,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/jesko-jets/video/m-01-arrivo/tratto-2.jpg"
+  },
+  {
+   "inizio": 2946,
+   "fine": 3629,
+   "durata": 683,
+   "fotogrammi": 10,
+   "intervallo": 67,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.7245,
+   "quota_finale": 0.7245,
+   "transitorio": 0.0004,
+   "come": {
+    "salta": 0.778,
+    "sfuma": 0.222,
+    "altro": 0
+   },
+   "meta": 550,
+   "novanta": 616,
+   "passaggio": {
+    "mediana": 66,
+    "novanta": 133
+   },
+   "rettangolo": {
+    "x": 0.17708333333333334,
+    "y": 0.016666666666666666,
+    "l": 0.65,
+    "a": 0.9733333333333334
+   },
+   "celle": [
+    {
+     "ms": 2896,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 2946,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3063,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3196,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3262,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3496,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3629,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/jesko-jets/video/m-01-arrivo/tratto-3.jpg"
+  },
+  {
+   "inizio": 3896,
+   "fine": 3896,
+   "durata": 0,
+   "fotogrammi": 1,
+   "intervallo": null,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.1465,
+   "quota_finale": 0.1465,
+   "transitorio": 0,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 0,
+   "novanta": 0,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.41041666666666665,
+    "y": 0.07333333333333333,
+    "l": 0.175,
+    "a": 0.6866666666666666
+   },
+   "celle": [
+    {
+     "ms": 3812,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 3896,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/jesko-jets/video/m-01-arrivo/tratto-4.jpg"
+  },
+  {
+   "inizio": 4379,
+   "fine": 8411,
+   "durata": 4032,
+   "fotogrammi": 54,
+   "intervallo": 67,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.2176,
+   "quota_finale": 0.2005,
+   "transitorio": 0.0943,
+   "come": {
+    "salta": 0.368,
+    "sfuma": 0.234,
+    "altro": 0.398
+   },
+   "meta": 400,
+   "novanta": 1917,
+   "passaggio": {
+    "mediana": 100,
+    "novanta": 2584
+   },
+   "rettangolo": {
+    "x": 0.075,
+    "y": 0.023333333333333334,
+    "l": 0.8458333333333333,
+    "a": 0.9266666666666666
+   },
+   "celle": [
+    {
+     "ms": 4195,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 4379,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5413,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 6296,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 7046,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 7729,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 8411,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/jesko-jets/video/m-01-arrivo/tratto-5.jpg"
+  },
+  {
+   "inizio": 8662,
+   "fine": 8912,
+   "durata": 250,
+   "fotogrammi": 4,
+   "intervallo": 83,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0087,
+   "quota_finale": 0.0087,
+   "transitorio": 0.0031,
+   "come": {
+    "salta": 0.945,
+    "sfuma": 0.01,
+    "altro": 0.046
+   },
+   "meta": 50,
+   "novanta": 250,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 50
+   },
+   "rettangolo": {
+    "x": 0.4,
+    "y": 0.22,
+    "l": 0.29583333333333334,
+    "a": 0.67
+   },
+   "celle": [
+    {
+     "ms": 8411,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 8662,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 8712,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 8795,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 8912,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/jesko-jets/video/m-01-arrivo/tratto-6.jpg"
+  },
+  {
+   "inizio": 9179,
+   "fine": 9312,
+   "durata": 133,
+   "fotogrammi": 2,
+   "intervallo": 133,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0061,
+   "quota_finale": 0.0061,
+   "transitorio": 0.0013,
+   "come": {
+    "salta": 0.958,
+    "sfuma": 0,
+    "altro": 0.042
+   },
+   "meta": 0,
+   "novanta": 133,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.47291666666666665,
+    "y": 0.23666666666666666,
+    "l": 0.225,
+    "a": 0.6533333333333333
+   },
+   "celle": [
+    {
+     "ms": 8912,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 9179,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 9312,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/jesko-jets/video/m-01-arrivo/tratto-7.jpg"
+  },
+  {
+   "inizio": 9562,
+   "fine": 10513,
+   "durata": 951,
+   "fotogrammi": 9,
+   "intervallo": 117,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0159,
+   "quota_finale": 0.0159,
+   "transitorio": 0.0109,
+   "come": {
+    "salta": 0.767,
+    "sfuma": 0.112,
+    "altro": 0.121
+   },
+   "meta": 600,
+   "novanta": 951,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 551
+   },
+   "rettangolo": {
+    "x": 0.39375,
+    "y": 0.22666666666666666,
+    "l": 0.3020833333333333,
+    "a": 0.6566666666666666
+   },
+   "celle": [
+    {
+     "ms": 9312,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 9562,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 9845,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 9962,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 10162,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 10262,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 10513,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/jesko-jets/video/m-01-arrivo/tratto-8.jpg"
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "video": "m-menu-apri-chiudi.mp4",
+ "larghezza": 390,
+ "altezza": 844,
+ "fotogrammi": 82,
+ "durata": 9539,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 0,
+   "fine": 1082,
+   "durata": 1082,
+   "fotogrammi": 21,
+   "intervallo": 34,
+   "iniziato_prima": true,
+   "non_finito": false,
+   "quota_massima": 0.3106,
+   "quota_finale": 0.3054,
+   "transitorio": 0.0691,
+   "come": {
+    "salta": 0.196,
+    "sfuma": 0.663,
+    "altro": 0.141
+   },
+   "meta": 582,
+   "novanta": 649,
+   "passaggio": {
+    "mediana": 67,
+    "novanta": 466
+   },
+   "rettangolo": {
+    "x": 0.06041666666666667,
+    "y": 0.03275529865125241,
+    "l": 0.9083333333333333,
+    "a": 0.964354527938343
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 149,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 316,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 482,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 649,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1082,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "movimento-m-menu/tratto-1.jpg"
+  },
+  {
+   "inizio": 6549,
+   "fine": 9539,
+   "durata": 2990,
+   "fotogrammi": 55,
+   "intervallo": 52,
+   "iniziato_prima": false,
+   "non_finito": true,
+   "quota_massima": 0.3859,
+   "quota_finale": 0.2842,
+   "transitorio": 0.11,
+   "come": {
+    "salta": 0.642,
+    "sfuma": 0.098,
+    "altro": 0.26
+   },
+   "meta": 533,
+   "novanta": 1867,
+   "passaggio": {
+    "mediana": 66,
+    "novanta": 2321
+   },
+   "rettangolo": {
+    "x": 0.06041666666666667,
+    "y": 0.03468208092485549,
+    "l": 0.8979166666666667,
+    "a": 0.9614643545279383
+   },
+   "celle": [
+    {
+     "ms": 6515,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 6549,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 7082,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 7898,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 8381,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 8932,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 9539,
+     "ruolo": "movimento"
+    }
+   ],
+   "striscia": "movimento-m-menu/tratto-2.jpg"
+  }
+ ]
+}

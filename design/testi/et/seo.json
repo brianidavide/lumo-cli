@@ -1,0 +1,60 @@
+{
+  "title": "lumo-cli | Proton Lumo mitteametlik terminaliagent",
+  "description": "Muuda faile ja käivita käske terminalis Proton Lumoga. Mitteametlik CLI kasutab vaikimisi Lumo paketti. Lumo API-võtmega kulub API-krediiti.",
+  "og_title": "lumo-cli | Proton Lumo mitteametlik terminaliagent",
+  "og_description": "Loe ja muuda kohalikke faile Proton Lumoga Linuxis, macOS-is või Windowsis. Sõltumatu CLI kasutab vaikimisi Lumo paketti. API-võtmega kulub API-krediiti.",
+  "og_image_alt": "lumo-cli. Proton Lumo mitteametlik terminaliagent.",
+  "twitter_title": "lumo-cli | Proton Lumo mitteametlik terminaliagent",
+  "twitter_description": "Loe ja muuda kohalikke faile Proton Lumoga Linuxis, macOS-is või Windowsis. Sõltumatu CLI kasutab vaikimisi Lumo paketti. API-võtmega kulub API-krediiti.",
+  "SoftwareApplication": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "lumo-cli",
+    "softwareVersion": "0.12.0",
+    "description": "Proton Lumo mitteametlik terminaliagent. Kirjuta, uuri ja arenda paketi või API-võtmega. Loe ja muuda faile, otsi koodist ja veebist, täida shellikäske.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "https://github.com/brianidavide/lumo-cli/blob/main/LICENSE",
+    "offers": {
+      "@type": "Offer",
+      "name": "Programmi lumo-cli allalaadimine",
+      "price": "0",
+      "priceCurrency": "USD",
+      "url": "https://github.com/brianidavide/lumo-cli/releases"
+    }
+  },
+  "faq": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Kas lumo-cli on tasuline või vajab API-krediiti?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Käsureaprogramm on tasuta ja avatud lähtekoodiga. Vaikimisi kasutab see Lumo veebirakendusega sama paketikvooti. Lumo API-võtmega kulub API-krediiti."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Kes töötleb minu Protoni parooli?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Logid brauseris oma Protoni kontole sisse. Parooli, kaheastmelise autentimise ja pääsuvõtmetega tegeleb Proton. Käsureaprogramm saab seansitõendid."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Kus hoiab käsureaprogramm minu sisselogimistõendeid?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Võimaluse korral kasutab käsureaprogramm teenust macOS Keychain või Linux Secret Service. Windowsis või võtmehoidla puudumisel salvestab programm tõendid faili ~/.config/lumo-cli/session.json. Salvestatud Lumo API-võtit hoitakse samas hoidlas, faili salvestamisel on kasutusel api-key.json. Hoidlat saad kontrollida käsuga lumo-cli status."
+        }
+      }
+    ]
+  }
+}

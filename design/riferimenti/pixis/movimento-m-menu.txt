@@ -1,0 +1,44 @@
+m-menu-apri-chiudi.mp4: 390×844, 500 fotogrammi in 21,90 s (un fotogramma quando lo schermo cambia)
+Tratto 1: da 0,00 s a 0,17 s, 167 ms visibili (7 fotogrammi, uno ogni 33 ms); era già in corso all'inizio del video
+  quanto cambia: fino al 0% dello schermo, alla fine il 0%; nel rettangolo 75,182 279×555
+  come cambia ciò che c'era: salta di colpo 99%, sfuma 0%, coperto o spostato da altro 1%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 0 ms)
+  ritmo: metà del cambiamento entro 100 ms, nove decimi entro 167 ms
+  striscia: movimento-m-menu/tratto-1.jpg (0,00 s, 0,00 s, 0,03 s, 0,10 s, 0,13 s, posato)
+Tratto 2: da 1,02 s a 1,18 s, 167 ms visibili (6 fotogrammi, uno ogni 33 ms)
+  quanto cambia: fino al 0% dello schermo, alla fine il 0%; nel rettangolo 50,120 59×59
+  come cambia ciò che c'era: salta di colpo 64%, sfuma 2%, coperto o spostato da altro 34%; ogni punto passa da prima a dopo in 33 ms (mediana; nove decimi entro 133 ms)
+  ritmo: metà del cambiamento entro 67 ms, nove decimi entro 167 ms
+  striscia: movimento-m-menu/tratto-2.jpg (prima, 1,02 s, 1,05 s, 1,08 s, 1,12 s, 1,15 s, posato)
+Tratto 3: da 1,55 s a 1,55 s, un fotogramma solo: un cambio istantaneo
+  quanto cambia: fino al 0% dello schermo, alla fine il 0%; nel rettangolo 230,285 42×43
+  come cambia ciò che c'era: salta di colpo 100%, sfuma 0%, coperto o spostato da altro 0%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 0 ms)
+  striscia: movimento-m-menu/tratto-3.jpg (prima, posato)
+Tratto 4: da 1,81 s a 2,20 s, 383 ms visibili (12 fotogrammi, uno ogni 33 ms)
+  quanto cambia: fino al 78% dello schermo, alla fine il 50%; nel rettangolo 2,7 385×831
+  come cambia ciò che c'era: salta di colpo 5%, sfuma 31%, coperto o spostato da altro 64%; ogni punto passa da prima a dopo in 133 ms (mediana; nove decimi entro 216 ms)
+  cambia e torna com'era: il 41%
+  ritmo: metà del cambiamento entro 200 ms, nove decimi entro 300 ms
+  striscia: movimento-m-menu/tratto-4.jpg (prima, 1,81 s, 1,88 s, 1,95 s, 2,05 s, 2,12 s, posato)
+Tratto 5: da 2,47 s a 2,47 s, un fotogramma solo: un cambio istantaneo
+  quanto cambia: fino al 0% dello schermo, alla fine il 0%; nel rettangolo 91,385 262×181
+  come cambia ciò che c'era: salta di colpo 100%, sfuma 0%, coperto o spostato da altro 0%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 0 ms)
+  striscia: movimento-m-menu/tratto-5.jpg (prima, posato)
+Tratto 6: da 6,37 s a 6,93 s, 566 ms visibili (18 fotogrammi, uno ogni 33 ms)
+  quanto cambia: fino al 0% dello schermo, alla fine il 0%; nel rettangolo 66,11 31×60
+  come cambia ciò che c'era: salta di colpo 19%, sfuma 18%, coperto o spostato da altro 62%; ogni punto passa da prima a dopo in 167 ms (mediana; nove decimi entro 533 ms)
+  cambia e torna com'era: il 0%
+  ritmo: metà del cambiamento entro 266 ms, nove decimi entro 500 ms
+  striscia: movimento-m-menu/tratto-6.jpg (prima, 6,37 s, 6,47 s, 6,60 s, 6,70 s, 6,83 s, posato)
+Tratto 7: da 9,83 s a 9,95 s, 116 ms visibili (4 fotogrammi, uno ogni 33 ms)
+  quanto cambia: fino al 1% dello schermo, alla fine il 0%; nel rettangolo 34,30 258×559
+  come cambia ciò che c'era: salta di colpo 100%, sfuma 0%, coperto o spostato da altro 0%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 0 ms)
+  cambia e torna com'era: il 1%
+  ritmo: metà del cambiamento entro 66 ms, nove decimi entro 116 ms
+  striscia: movimento-m-menu/tratto-7.jpg (prima, 9,83 s, 9,87 s, 9,90 s, posato)
+Tratto 8: da 16,32 s a 17,58 s, 1266 ms visibili (39 fotogrammi, uno ogni 33 ms)
+  quanto cambia: fino al 81% dello schermo, alla fine il 50%; nel rettangolo 2,7 385×831
+  come cambia ciò che c'era: salta di colpo 4%, sfuma 33%, coperto o spostato da altro 64%; ogni punto passa da prima a dopo in 134 ms (mediana; nove decimi entro 266 ms)
+  cambia e torna com'era: il 36%
+  ritmo: metà del cambiamento entro 200 ms, nove decimi entro 300 ms
+  striscia: movimento-m-menu/tratto-8.jpg (prima, 16,32 s, 16,58 s, 16,82 s, 17,08 s, 17,32 s, posato)
+Misure: movimento-m-menu/misure.json

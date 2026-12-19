@@ -1,0 +1,112 @@
+{
+ "video": "05-carosello-telefono.mp4",
+ "larghezza": 390,
+ "altezza": 844,
+ "fotogrammi": 18,
+ "durata": 2362,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 0,
+   "fine": 629,
+   "durata": 629,
+   "fotogrammi": 15,
+   "intervallo": 33,
+   "iniziato_prima": true,
+   "non_finito": false,
+   "quota_massima": 0.3548,
+   "quota_finale": 0.3457,
+   "transitorio": 0.0736,
+   "come": {
+    "salta": 0.304,
+    "sfuma": 0.229,
+    "altro": 0.466
+   },
+   "meta": 296,
+   "novanta": 395,
+   "passaggio": {
+    "mediana": 100,
+    "novanta": 233
+   },
+   "rettangolo": {
+    "x": 0.008333333333333333,
+    "y": 0.5067437379576107,
+    "l": 0.9791666666666666,
+    "a": 0.48940269749518306
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 262,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 362,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 429,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 529,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 629,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "video/m-05-carosello/tratto-1.jpg"
+  },
+  {
+   "inizio": 1994,
+   "fine": 1994,
+   "durata": 0,
+   "fotogrammi": 1,
+   "intervallo": null,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.001,
+   "quota_finale": 0.001,
+   "transitorio": 0,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 0,
+   "novanta": 0,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.2604166666666667,
+    "y": 0.7003853564547207,
+    "l": 0.375,
+    "a": 0.16184971098265896
+   },
+   "celle": [
+    {
+     "ms": 662,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 1994,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "video/m-05-carosello/tratto-2.jpg"
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "video": "d-04-404-ridotto.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 119,
+ "durata": 3881,
+ "frequenza": "variabile",
+ "zona": {
+  "x": 20,
+  "y": 760,
+  "l": 1400,
+  "a": 100
+ },
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 0,
+   "fine": 3881,
+   "durata": 3881,
+   "fotogrammi": 119,
+   "intervallo": 33,
+   "iniziato_prima": true,
+   "non_finito": true,
+   "quota_massima": 0.4085,
+   "quota_finale": 0.405,
+   "transitorio": 0.301,
+   "come": {
+    "salta": 0,
+    "sfuma": 0.537,
+    "altro": 0.463
+   },
+   "meta": 1934,
+   "novanta": 3498,
+   "passaggio": {
+    "mediana": 3691,
+    "novanta": 3858
+   },
+   "rettangolo": {
+    "x": 0.008547008547008548,
+    "y": 0.08823529411764706,
+    "l": 0.9829059829059829,
+    "a": 0.7058823529411765
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 770,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1536,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2336,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3100,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3881,
+     "ruolo": "movimento"
+    }
+   ],
+   "striscia": "mov/d-04-404-ridotto/tratto-1.jpg"
+  }
+ ]
+}

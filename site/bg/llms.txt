@@ -6,15 +6,15 @@
 
 ## Инсталиране и употреба
 
-- [Инсталиране и команди](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/README.md): указания за v0.16.1 за задачи по график, Proton Mail Bridge, приставки на Proton, доставчици и API ключове за Lumo.
+- [Инсталиране и команди](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md): указания за v0.18.0 за задачи по график, Proton Mail Bridge, приставки на Proton, доставчици и API ключове за Lumo.
 - [Публикувани издания](https://github.com/brianidavide/lumo-cli/releases): бележки към изданията и самостоятелни изпълними файлове за Linux, macOS и Windows.
 
 ## Техническа документация
 
-- [Бележки за протокола](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/protocollo-lumo.md): вход, шифроване на чата, квоти и обработка на изображения. На италиански.
-- [Ръководство за приставките](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/plugin.md): как да инсталирате приставка от папка, хранилище в Git или каталог и да я настроите за lumo-cli.
-- [Сравнителен тест на моделите](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/benchmark-modelli.md): оценки по задачи, брой съобщения, времена на изпълнение и размер на извадките. На италиански.
-- [План за развитие](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/ROADMAP.md): етапи с дати и известни ограничения.
+- [Бележки за протокола](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/docs/protocollo-lumo.md): вход, шифроване на чата, квоти и обработка на изображения. На италиански.
+- [Ръководство за приставките](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/docs/plugin.md): как да инсталирате приставка от папка, хранилище в Git или каталог и да я настроите за lumo-cli.
+- [Сравнение на агенти](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md#benchmark) представя оценките на сляпо на четири агента по десет задачи и описва планираната работа.
+- [План за развитие](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/docs/ROADMAP.md): етапи с дати и известни ограничения.
 
 ## Проект
 
@@ -24,6 +24,6 @@
 
 ## Често задавани въпроси
 
-- [Платен ли е lumo-cli или са необходими API кредити?](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/README.md#with-an-api-key): Програмата е безплатна и с отворен код. По подразбиране тя използва същата квота по плана като уеб приложението на Lumo. При използване на API ключ за Lumo се изразходват API кредити.
-- [Кой обработва паролата ми за Proton?](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/README.md#how-it-works): Влизате в Proton през браузър. Proton обработва паролата, двуфакторното удостоверяване и ключовете ви за достъп. Програмата получава токени за сесията.
-- [Къде се съхраняват токените ми за вход?](https://github.com/brianidavide/lumo-cli/blob/v0.16.1/README.md#where-the-session-is-stored): Програмата използва macOS Keychain или Linux Secret Service, когато са налични. При Windows или без хранилище за ключове записва токените в ~/.config/lumo-cli/session.json. За записан API ключ за Lumo се използва същото хранилище, а при запис във файл — api-key.json. С lumo-cli status можете да проверите кое хранилище се използва.
+- [Платен ли е lumo-cli или са необходими API кредити?](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md#with-an-api-key): Програмата е безплатна и с отворен код. По подразбиране тя използва същата квота по плана като уеб приложението на Lumo. При използване на API ключ за Lumo се изразходват API кредити.
+- [Кой обработва паролата ми за Proton?](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md#how-it-works): Влизате в Proton през браузър. Proton обработва паролата, двуфакторното удостоверяване и ключовете ви за достъп. Програмата получава токени за сесията.
+- [Къде се съхраняват токените ми за вход?](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md#where-the-session-is-stored): Програмата използва macOS Keychain или Linux Secret Service, когато са налични. При Windows или без хранилище за ключове записва токените в ~/.config/lumo-cli/session.json. За записан API ключ за Lumo се използва същото хранилище, а при запис във файл — api-key.json. С lumo-cli status можете да проверите кое хранилище се използва.

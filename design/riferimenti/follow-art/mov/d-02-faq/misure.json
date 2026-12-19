@@ -1,0 +1,141 @@
+{
+ "video": "d-02-faq-apri-chiudi.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 61,
+ "durata": 7450,
+ "frequenza": "variabile",
+ "zona": {
+  "x": 848,
+  "y": 150,
+  "l": 454,
+  "a": 520
+ },
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 461,
+   "fine": 1194,
+   "durata": 733,
+   "fotogrammi": 23,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.2708,
+   "quota_finale": 0.261,
+   "transitorio": 0.2646,
+   "come": {
+    "salta": 0.141,
+    "sfuma": 0.421,
+    "altro": 0.438
+   },
+   "meta": 133,
+   "novanta": 466,
+   "passaggio": {
+    "mediana": 300,
+    "novanta": 566
+   },
+   "rettangolo": {
+    "x": 0.03289473684210526,
+    "y": 0.28735632183908044,
+    "l": 0.9342105263157895,
+    "a": 0.7126436781609196
+   },
+   "celle": [
+    {
+     "ms": 428,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 461,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 594,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 761,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 894,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1061,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1194,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "mov/d-02-faq/tratto-1.jpg"
+  },
+  {
+   "inizio": 4227,
+   "fine": 5009,
+   "durata": 782,
+   "fotogrammi": 24,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.2781,
+   "quota_finale": 0.2605,
+   "transitorio": 0.2882,
+   "come": {
+    "salta": 0.067,
+    "sfuma": 0.398,
+    "altro": 0.534
+   },
+   "meta": 433,
+   "novanta": 633,
+   "passaggio": {
+    "mediana": 433,
+    "novanta": 616
+   },
+   "rettangolo": {
+    "x": 0.03289473684210526,
+    "y": 0.28735632183908044,
+    "l": 0.9342105263157895,
+    "a": 0.7126436781609196
+   },
+   "celle": [
+    {
+     "ms": 4194,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 4227,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 4393,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 4527,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 4693,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 4826,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5009,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "mov/d-02-faq/tratto-2.jpg"
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+  "title": "lumo-cli | Neuradni terminalski agent za Proton Lumo",
+  "description": "S Proton Lumo urejajte datoteke in izvajajte ukaze v terminalu. Neuradni CLI privzeto uporablja paket Lumo, s ključem za Lumo API pa porablja dobroimetje.",
+  "og_title": "lumo-cli | Neuradni terminalski agent za Proton Lumo",
+  "og_description": "S Proton Lumo berite in urejajte lokalne datoteke (Linux, macOS, Windows). Neodvisni CLI privzeto uporablja paket Lumo, s ključem Lumo API pa dobroimetje.",
+  "og_image_alt": "lumo-cli. Neuradni terminalski agent za Proton Lumo.",
+  "twitter_title": "lumo-cli | Neuradni terminalski agent za Proton Lumo",
+  "twitter_description": "S Proton Lumo berite in urejajte lokalne datoteke (Linux, macOS, Windows). Neodvisni CLI privzeto uporablja paket Lumo, s ključem Lumo API pa dobroimetje.",
+  "SoftwareApplication": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "lumo-cli",
+    "softwareVersion": "0.12.0",
+    "description": "Neuradni agent CLI za Proton Lumo bere in ureja datoteke, išče po kodi in spletu, izvaja ukaze lupine za pisanje, razvoj in raziskave. Paket ali ključ API.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "https://github.com/brianidavide/lumo-cli/blob/main/LICENSE",
+    "offers": {
+      "@type": "Offer",
+      "name": "Prenos programa lumo-cli",
+      "price": "0",
+      "priceCurrency": "USD",
+      "url": "https://github.com/brianidavide/lumo-cli/releases"
+    }
+  },
+  "faq": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Ali je lumo-cli plačljiv in ali zanj potrebujem dobroimetje za API?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "CLI je brezplačen in odprtokoden. Privzeto uporablja isto kvoto paketa kot spletna aplikacija Lumo. Uporaba ključa za Lumo API porablja dobroimetje za API."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Kdo obdeluje moje geslo za Proton?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "V račun Proton se prijavite v brskalniku. Za geslo, dvofaktorsko preverjanje pristnosti in ključe za dostop poskrbi Proton. CLI prejme žetone seje."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Kje CLI hrani moje prijavne žetone?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "CLI uporablja macOS Keychain ali Linux Secret Service, če je ustrezna storitev na voljo. V sistemu Windows ali brez shrambe ključev žetone shrani v ~/.config/lumo-cli/session.json. Shranjeni ključ za Lumo API uporablja isto shrambo, pri shranjevanju v datoteko pa api-key.json. Z ukazom lumo-cli status preverite, katera shramba je v uporabi."
+        }
+      }
+    ]
+  }
+}

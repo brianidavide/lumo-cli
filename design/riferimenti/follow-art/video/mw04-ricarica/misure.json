@@ -1,0 +1,132 @@
+{
+ "video": "w04-ricarica-velo-e-intro.mp4",
+ "larghezza": 1440,
+ "altezza": 812,
+ "fotogrammi": 178,
+ "durata": 13114,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 0,
+   "fine": 752,
+   "durata": 752,
+   "fotogrammi": 15,
+   "intervallo": 66,
+   "iniziato_prima": true,
+   "non_finito": false,
+   "quota_massima": 0.0008,
+   "quota_finale": 0,
+   "transitorio": 0.0011,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 285,
+   "novanta": 602,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.7395833333333334,
+    "y": 0.6074074074074074,
+    "l": 0.06458333333333334,
+    "a": 0.044444444444444446
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 119,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 285,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 385,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 535,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 752,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "mw04-ricarica/tratto-1.jpg"
+  },
+  {
+   "inizio": 1052,
+   "fine": 13114,
+   "durata": 12062,
+   "fotogrammi": 163,
+   "intervallo": 56,
+   "iniziato_prima": false,
+   "non_finito": true,
+   "quota_massima": 0.5947,
+   "quota_finale": 0.5329,
+   "transitorio": 0.2625,
+   "come": {
+    "salta": 0.373,
+    "sfuma": 0.289,
+    "altro": 0.339
+   },
+   "meta": 4615,
+   "novanta": 10448,
+   "passaggio": {
+    "mediana": 2449,
+    "novanta": 8214
+   },
+   "rettangolo": {
+    "x": 0.020833333333333332,
+    "y": 0.007407407407407408,
+    "l": 0.9479166666666666,
+    "a": 0.9851851851851852
+   },
+   "celle": [
+    {
+     "ms": 752,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 1052,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2184,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3535,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5400,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 9134,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 13114,
+     "ruolo": "movimento"
+    }
+   ],
+   "striscia": "mw04-ricarica/tratto-2.jpg"
+  }
+ ]
+}

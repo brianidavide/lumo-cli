@@ -1,0 +1,13 @@
+m-menu-chiudi-con-pulsante.mp4: 390×844, 15 fotogrammi in 3,23 s (un fotogramma quando lo schermo cambia)
+Tratto 1: da 0,53 s a 0,86 s, 338 ms visibili (10 fotogrammi, uno ogni 33 ms)
+  quanto cambia: fino al 78% dello schermo, alla fine il 50%; nel rettangolo 3,175 384×663
+  come cambia ciò che c'era: salta di colpo 7%, sfuma 76%, coperto o spostato da altro 17%; ogni punto passa da prima a dopo in 67 ms (mediana; nove decimi entro 134 ms)
+  cambia e torna com'era: il 30%
+  ritmo: metà del cambiamento entro 67 ms, nove decimi entro 167 ms
+  striscia: movimento-m-menu-chiudi-con-pulsante/tratto-1.jpg (prima, 0,53 s, 0,59 s, 0,66 s, 0,69 s, 0,76 s, posato)
+Tratto 2: da 3,00 s a 3,23 s, 238 ms visibili (2 fotogrammi, uno ogni 238 ms); non è finito alla fine del video
+  quanto cambia: fino al 1% dello schermo, alla fine il 1%; nel rettangolo 27,204 281×243
+  come cambia ciò che c'era: salta di colpo 100%, sfuma 0%, coperto o spostato da altro 0%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 0 ms)
+  ritmo: metà del cambiamento entro 238 ms, nove decimi entro 238 ms
+  striscia: movimento-m-menu-chiudi-con-pulsante/tratto-2.jpg (prima, 3,00 s, 3,23 s)
+Misure: movimento-m-menu-chiudi-con-pulsante/misure.json

@@ -1,0 +1,5747 @@
+{
+ "versione": 1,
+ "composta": "2026-12-13T10:08:31.765Z",
+ "riferimenti": [
+  "aether-1",
+  "aws-builder",
+  "bruno-simon",
+  "chronically-online",
+  "dich-fashion",
+  "follow-art",
+  "jesko-jets",
+  "lonely-planet-venezia",
+  "ottografie",
+  "pentagram-archive",
+  "pixis",
+  "shopify-renaissance",
+  "suno-studio",
+  "tailscale",
+  "the-spark",
+  "wildlife-society"
+ ],
+ "misure": 85,
+ "nota": "Valori misurati con pagina/valori.js. «in» = in quanti riferimenti compare; «riferimenti» = la quota più alta in quel riferimento. I colori delle immagini, dei video e dei canvas non sono qui: si guardano nelle foto. Questa base è composta dall'incarico 05 senza la visione del proprietario (visione: null): il confronto resta un'osservazione.",
+ "colori": [
+  {
+   "valore": "#ffffff",
+   "oklch": "oklch(1.000 0.000 0)",
+   "l": 1,
+   "c": 0,
+   "h": 0,
+   "ruoli": {
+    "testo": 1,
+    "bordo": 1,
+    "fondo": 1,
+    "pulsante": 0.05
+   },
+   "riferimenti": {
+    "aether-1": 1,
+    "follow-art": 1,
+    "pentagram-archive": 1,
+    "shopify-renaissance": 1,
+    "the-spark": 1,
+    "jesko-jets": 0.991,
+    "aws-builder": 0.886,
+    "chronically-online": 0.871,
+    "tailscale": 0.828,
+    "ottografie": 0.348,
+    "lonely-planet-venezia": 0.148,
+    "pixis": 0.022,
+    "suno-studio": 0.021,
+    "wildlife-society": 0.014,
+    "bruno-simon": 0.01
+   },
+   "in": 15,
+   "prove": [
+    "aether-1/valori/desktop-schermata-di-caricamento.json",
+    "aether-1/valori/telefono-schermata-di-caricamento.json",
+    "aether-1/valori/w-800x450-sezione-controls.json",
+    "aether-1/valori/w-desktop-1440x813-hero.json",
+    "aether-1/valori/w-telefono-390x844-arrivo.json",
+    "follow-art/valori/d-about-overlay-nascosto-valori.json"
+   ]
+  },
+  {
+   "valore": "#000000",
+   "oklch": "oklch(0.000 0.000 0)",
+   "l": 0,
+   "c": 0,
+   "h": 0,
+   "ruoli": {
+    "fondo": 1,
+    "bordo": 1,
+    "testo": 0.965,
+    "pulsante": 0.05
+   },
+   "riferimenti": {
+    "chronically-online": 1,
+    "ottografie": 1,
+    "the-spark": 1,
+    "shopify-renaissance": 0.984,
+    "follow-art": 0.965,
+    "pentagram-archive": 0.854,
+    "jesko-jets": 0.828,
+    "tailscale": 0.813,
+    "dich-fashion": 0.698,
+    "aws-builder": 0.268,
+    "suno-studio": 0.141,
+    "pixis": 0.099
+   },
+   "in": 12,
+   "prove": [
+    "chronically-online/valori/desktop-feed-scroll900.json",
+    "chronically-online/valori/telefono-feed.json",
+    "ottografie/valori/mobile-home.json",
+    "the-spark/valori/telefono-intro.json",
+    "ottografie/valori/desktop-about.json",
+    "shopify-renaissance/valori/d-primo-schermo-valori.json"
+   ]
+  },
+  {
+   "valore": "#181716",
+   "oklch": "oklch(0.205 0.003 68)",
+   "l": 0.205,
+   "c": 0.003,
+   "h": 68,
+   "ruoli": {
+    "testo": 0.999,
+    "fondo": 0.886,
+    "pulsante": 0.05
+   },
+   "riferimenti": {
+    "ottografie": 0.999,
+    "suno-studio": 0.886,
+    "dich-fashion": 0.682,
+    "tailscale": 0.075
+   },
+   "in": 4,
+   "prove": [
+    "ottografie/valori/desktop-home-beauty.json",
+    "ottografie/valori/desktop-campaigns-riposo.json",
+    "ottografie/valori/mobile-home.json",
+    "suno-studio/valori/d-hero-valori.json",
+    "suno-studio/valori/m-hero-valori.json",
+    "dich-fashion/valori/t-menu-aperto-valori.json"
+   ]
+  },
+  {
+   "valore": "#f5f0eb",
+   "oklch": "oklch(0.958 0.009 68)",
+   "l": 0.958,
+   "c": 0.009,
+   "h": 68,
+   "ruoli": {
+    "fondo": 0.99,
+    "testo": 0.88,
+    "bordo": 0.522,
+    "pulsante": 0.05
+   },
+   "riferimenti": {
+    "ottografie": 0.99,
+    "jesko-jets": 0.92,
+    "suno-studio": 0.88,
+    "dich-fashion": 0.198
+   },
+   "in": 4,
+   "prove": [
+    "ottografie/valori/desktop-home-beauty.json",
+    "jesko-jets/valori/desktop-hero-dopo-intro.json",
+    "jesko-jets/valori/desktop-primo-schermo.json",
+    "jesko-jets/valori/desktop-benefits-chiaro.json",
+    "suno-studio/valori/d-hero-valori.json",
+    "suno-studio/valori/d-brani-valori.json"
+   ]
+  },
+  {
+   "valore": "#eeebea",
+   "oklch": "oklch(0.942 0.004 39)",
+   "l": 0.942,
+   "c": 0.004,
+   "h": 39,
+   "ruoli": {
+    "bordo": 1,
+    "fondo": 0.278,
+    "testo": 0.192
+   },
+   "riferimenti": {
+    "tailscale": 1,
+    "aws-builder": 0.976,
+    "lonely-planet-venezia": 0.278
+   },
+   "in": 3,
+   "prove": [
+    "tailscale/valori/d-hero-valori.json",
+    "tailscale/valori/m-hero-valori.json",
+    "tailscale/valori/d-con-banner-valori.json",
+    "aws-builder/valori/m-hero-valori.json",
+    "aws-builder/valori/d-articolo-codice-valori.json",
+    "aws-builder/valori/d-hero-valori.json"
+   ]
+  },
+  {
+   "valore": "#2e2d2d",
+   "oklch": "oklch(0.298 0.001 17)",
+   "l": 0.298,
+   "c": 0.001,
+   "h": 17,
+   "ruoli": {
+    "testo": 0.532,
+    "fondo": 0.405,
+    "pulsante": 0.05
+   },
+   "riferimenti": {
+    "tailscale": 0.532,
+    "pentagram-archive": 0.405,
+    "dich-fashion": 0.005
+   },
+   "in": 3,
+   "prove": [
+    "tailscale/valori/d-hero-valori.json",
+    "tailscale/valori/m-hero-valori.json",
+    "tailscale/valori/d-docs-valori.json",
+    "tailscale/valori/d-download-valori.json",
+    "tailscale/valori/d-con-banner-valori.json",
+    "pentagram-archive/valori/mobile-risultati.json"
+   ]
+  },
+  {
+   "valore": "#251f2b",
+   "oklch": "oklch(0.251 0.024 307)",
+   "l": 0.251,
+   "c": 0.024,
+   "h": 307,
+   "ruoli": {
+    "bordo": 1,
+    "fondo": 0.99
+   },
+   "riferimenti": {
+    "bruno-simon": 1,
+    "suno-studio": 0.253
+   },
+   "in": 2,
+   "prove": [
+    "bruno-simon/valori/w-800x450-mappa-aperta.json",
+    "suno-studio/valori/d-brani-valori.json",
+    "suno-studio/valori/m-hero-valori.json"
+   ]
+  },
+  {
+   "valore": "#ffdfc4",
+   "oklch": "oklch(0.923 0.050 62)",
+   "l": 0.923,
+   "c": 0.05,
+   "h": 62,
+   "ruoli": {
+    "testo": 1,
+    "bordo": 1,
+    "fondo": 1
+   },
+   "riferimenti": {
+    "dich-fashion": 1,
+    "lonely-planet-venezia": 0.019
+   },
+   "in": 2,
+   "prove": [
+    "dich-fashion/valori/d-gallery-y5750-valori.json",
+    "dich-fashion/valori/w-1024x576-hero-webgl.json",
+    "dich-fashion/valori/d-home-primo-schermo-valori.json",
+    "dich-fashion/valori/d-mission-y1800-valori.json",
+    "dich-fashion/valori/d-oraniths-arrivo-valori.json",
+    "dich-fashion/valori/d-past-drop-y4960-valori.json"
+   ]
+  },
+  {
+   "valore": "#070707",
+   "oklch": "oklch(0.129 0.000 0)",
+   "l": 0.129,
+   "c": 0,
+   "h": 0,
+   "ruoli": {
+    "fondo": 1,
+    "testo": 0.999,
+    "bordo": 0.901
+   },
+   "riferimenti": {
+    "dich-fashion": 1,
+    "aws-builder": 0.961
+   },
+   "in": 2,
+   "prove": [
+    "dich-fashion/valori/d-ingresso-discover-valori.json",
+    "dich-fashion/valori/d-home-primo-schermo-valori.json",
+    "dich-fashion/valori/w-1024x576-hero-webgl.json",
+    "dich-fashion/valori/d-footer-valori.json",
+    "dich-fashion/valori/t-gate-valori.json",
+    "dich-fashion/valori/d-mission-y1800-valori.json"
+   ]
+  },
+  {
+   "valore": "#dcdcd0",
+   "oklch": "oklch(0.891 0.016 107)",
+   "l": 0.891,
+   "c": 0.016,
+   "h": 107,
+   "ruoli": {
+    "fondo": 0.99,
+    "bordo": 0.535,
+    "testo": 0.087
+   },
+   "riferimenti": {
+    "shopify-renaissance": 0.99,
+    "wildlife-society": 0.153
+   },
+   "in": 2,
+   "prove": [
+    "shopify-renaissance/valori/d-sidekick-y3300-valori.json",
+    "shopify-renaissance/valori/d-developer-y45700-valori.json",
+    "wildlife-society/valori/desktop-donate-aperto.json",
+    "wildlife-society/valori/desktop-scuro-numeri.json",
+    "shopify-renaissance/valori/t-primo-schermo-valori.json",
+    "wildlife-society/valori/mobile-primo-schermo.json"
+   ]
+  },
+  {
+   "valore": "#f5f5f0",
+   "oklch": "oklch(0.969 0.007 107)",
+   "l": 0.969,
+   "c": 0.007,
+   "h": 107,
+   "ruoli": {
+    "fondo": 0.939,
+    "testo": 0.653,
+    "pulsante": 0.05
+   },
+   "riferimenti": {
+    "pixis": 0.939,
+    "shopify-renaissance": 0.653
+   },
+   "in": 2,
+   "prove": [
+    "pixis/valori/m-hero-valori.json",
+    "pixis/valori/d-hero-valori.json",
+    "pixis/valori/d-scroll1900-pin-valori.json",
+    "shopify-renaissance/valori/t-primo-schermo-valori.json",
+    "pixis/valori/d-form-demo-focus-valori.json",
+    "shopify-renaissance/valori/d-primo-schermo-valori.json"
+   ]
+  },
+  {
+   "valore": "#f4793a",
+   "oklch": "oklch(0.709 0.169 45)",
+   "l": 0.709,
+   "c": 0.169,
+   "h": 45,
+   "ruoli": {
+    "fondo": 0.938
+   },
+   "riferimenti": {
+    "follow-art": 0.938,
+    "pixis": 0.061
+   },
+   "in": 2,
+   "prove": [
+    "follow-art/valori/w-desktop-1440-intro-webgl.json",
+    "pixis/valori/m-hero-valori.json",
+    "pixis/valori/d-hero-valori.json"
+   ]
+  },
+  {
+   "valore": "#072929",
+   "oklch": "oklch(0.257 0.038 195)",
+   "l": 0.257,
+   "c": 0.038,
+   "h": 195,
+   "ruoli": {
+    "testo": 0.909,
+    "fondo": 0.727
+   },
+   "riferimenti": {
+    "pixis": 0.909,
+    "tailscale": 0.727
+   },
+   "in": 2,
+   "prove": [
+    "pixis/valori/m-hero-valori.json",
+    "pixis/valori/d-hero-valori.json",
+    "pixis/valori/d-scroll1900-pin-valori.json",
+    "tailscale/valori/d-download-valori.json",
+    "pixis/valori/d-form-demo-focus-valori.json"
+   ]
+  },
+  {
+   "valore": "#272e1d",
+   "oklch": "oklch(0.289 0.031 126)",
+   "l": 0.289,
+   "c": 0.031,
+   "h": 126,
+   "ruoli": {
+    "fondo": 0.898,
+    "testo": 0.893,
+    "bordo": 0.604,
+    "pulsante": 0.05
+   },
+   "riferimenti": {
+    "wildlife-society": 0.898,
+    "shopify-renaissance": 0.893
+   },
+   "in": 2,
+   "prove": [
+    "wildlife-society/valori/desktop-primo-schermo.json",
+    "shopify-renaissance/valori/d-developer-y45700-valori.json",
+    "wildlife-society/valori/desktop-scuro-numeri.json",
+    "shopify-renaissance/valori/d-sidekick-y3300-valori.json",
+    "wildlife-society/valori/desktop-donate-aperto.json",
+    "wildlife-society/valori/mobile-primo-schermo.json"
+   ]
+  },
+  {
+   "valore": "#312726",
+   "oklch": "oklch(0.284 0.015 25)",
+   "l": 0.284,
+   "c": 0.015,
+   "h": 25,
+   "ruoli": {
+    "testo": 0.785,
+    "fondo": 0.631,
+    "bordo": 0.124
+   },
+   "riferimenti": {
+    "jesko-jets": 0.785,
+    "tailscale": 0.115
+   },
+   "in": 2,
+   "prove": [
+    "jesko-jets/valori/desktop-benefits-chiaro.json",
+    "jesko-jets/valori/desktop-global-scuro.json",
+    "jesko-jets/valori/desktop-pannello-contatto-aperto.json",
+    "tailscale/valori/d-docs-valori.json",
+    "jesko-jets/valori/mobile-primo-schermo.json",
+    "jesko-jets/valori/desktop-hero-dopo-intro.json"
+   ]
+  },
+  {
+   "valore": "#636363",
+   "oklch": "oklch(0.500 0.000 0)",
+   "l": 0.5,
+   "c": 0,
+   "h": 0,
+   "ruoli": {
+    "bordo": 0.296,
+    "testo": 0.001
+   },
+   "riferimenti": {
+    "lonely-planet-venezia": 0.296,
+    "ottografie": 0.001
+   },
+   "in": 2,
+   "prove": [
+    "lonely-planet-venezia/valori/colori-risolti-fondi.json",
+    "ottografie/valori/desktop-campaigns-riposo.json"
+   ],
+   "quote_non_misurate_in": [
+    "lonely-planet-venezia"
+   ]
+  },
+  {
+   "valore": "#151c27",
+   "oklch": "oklch(0.225 0.024 259)",
+   "l": 0.225,
+   "c": 0.024,
+   "h": 259,
+   "ruoli": {
+    "fondo": 0.244,
+    "pulsante": 0.05
+   },
+   "riferimenti": {
+    "aws-builder": 0.244,
+    "aether-1": 0.05
+   },
+   "in": 2,
+   "prove": [
+    "aws-builder/valori/d-con-banner-valori.json",
+    "aether-1/valori/desktop-schermata-di-caricamento.json",
+    "aether-1/valori/telefono-schermata-di-caricamento.json",
+    "aether-1/valori/w-800x450-sezione-controls.json",
+    "aether-1/valori/w-desktop-1440x813-hero.json",
+    "aether-1/valori/w-telefono-390x844-arrivo.json"
+   ]
+  },
+  {
+   "valore": "#909083",
+   "oklch": "oklch(0.650 0.019 107)",
+   "l": 0.65,
+   "c": 0.019,
+   "h": 107,
+   "ruoli": {
+    "testo": 0.16,
+    "fondo": 0.005
+   },
+   "riferimenti": {
+    "shopify-renaissance": 0.16,
+    "follow-art": 0.005
+   },
+   "in": 2,
+   "prove": [
+    "shopify-renaissance/valori/t-primo-schermo-valori.json",
+    "shopify-renaissance/valori/d-sidekick-y3300-valori.json",
+    "shopify-renaissance/valori/d-developer-y45700-valori.json",
+    "follow-art/foto/d-08-faq-overlay-nascosto.png"
+   ],
+   "quote_non_misurate_in": [
+    "follow-art"
+   ]
+  },
+  {
+   "valore": "#706e6d",
+   "oklch": "oklch(0.540 0.003 49)",
+   "l": 0.54,
+   "c": 0.003,
+   "h": 49,
+   "ruoli": {
+    "testo": 0.091,
+    "bordo": 0.084
+   },
+   "riferimenti": {
+    "tailscale": 0.091,
+    "pentagram-archive": 0.084
+   },
+   "in": 2,
+   "prove": [
+    "tailscale/valori/d-docs-valori.json",
+    "pentagram-archive/valori/mobile-risultati.json",
+    "pentagram-archive/valori/desktop-risultati.json",
+    "pentagram-archive/valori/desktop-primo-schermo.json",
+    "pentagram-archive/valori/mobile-primo-schermo.json",
+    "pentagram-archive/valori/desktop-ricerca-vuota.json"
+   ]
+  },
+  {
+   "valore": "#3b3b3b",
+   "oklch": "oklch(0.352 0.000 0)",
+   "l": 0.352,
+   "c": 0,
+   "h": 0,
+   "ruoli": {
+    "testo": 0.061
+   },
+   "riferimenti": {
+    "aws-builder": 0.061,
+    "tailscale": 0.026
+   },
+   "in": 2,
+   "prove": [
+    "aws-builder/valori/d-hero-valori.json",
+    "aws-builder/valori/d-con-banner-valori.json",
+    "aws-builder/valori/d-articolo-codice-valori.json",
+    "tailscale/valori/d-docs-valori.json",
+    "aws-builder/valori/m-hero-valori.json"
+   ]
+  },
+  {
+   "valore": "#232222",
+   "oklch": "oklch(0.253 0.002 17)",
+   "l": 0.253,
+   "c": 0.002,
+   "h": 17,
+   "ruoli": {
+    "bordo": 0.058,
+    "pulsante": 0.05,
+    "fondo": 0.008,
+    "testo": 0.007
+   },
+   "riferimenti": {
+    "tailscale": 0.058,
+    "aws-builder": 0.05
+   },
+   "in": 2,
+   "prove": [
+    "tailscale/valori/d-download-valori.json",
+    "aws-builder/valori/d-articolo-codice-valori.json",
+    "tailscale/valori/d-docs-valori.json",
+    "aws-builder/valori/d-hero-valori.json",
+    "aws-builder/valori/d-con-banner-valori.json"
+   ]
+  },
+  {
+   "valore": "#dcdbd8",
+   "oklch": "oklch(0.891 0.004 91)",
+   "l": 0.891,
+   "c": 0.004,
+   "h": 91,
+   "ruoli": {
+    "fondo": 0.056,
+    "bordo": 0.047
+   },
+   "riferimenti": {
+    "lonely-planet-venezia": 0.056,
+    "tailscale": 0.047
+   },
+   "in": 2,
+   "prove": [
+    "lonely-planet-venezia/valori/colori-risolti-fondi.json",
+    "tailscale/valori/d-docs-valori.json"
+   ],
+   "quote_non_misurate_in": [
+    "lonely-planet-venezia"
+   ]
+  },
+  {
+   "valore": "#a3a3a3",
+   "oklch": "oklch(0.715 0.000 0)",
+   "l": 0.715,
+   "c": 0,
+   "h": 0,
+   "ruoli": {
+    "testo": 0.045
+   },
+   "riferimenti": {
+    "suno-studio": 0.045,
+    "follow-art": 0.003
+   },
+   "in": 2,
+   "prove": [
+    "suno-studio/valori/d-brani-valori.json",
+    "follow-art/valori/t-pricing-top-overlay-nascosto-valori.json",
+    "follow-art/valori/d-about-overlay-nascosto-valori.json",
+    "follow-art/valori/d-our-product-y1000-overlay-nascosto-valori.json",
+    "follow-art/valori/d-pricing-top-overlay-nascosto-valori.json",
+    "follow-art/valori/w-desktop-1440-intro-webgl.json"
+   ]
+  },
+  {
+   "valore": "#050d15",
+   "oklch": "oklch(0.155 0.022 247)",
+   "l": 0.155,
+   "c": 0.022,
+   "h": 247,
+   "ruoli": {
+    "fondo": 1
+   },
+   "riferimenti": {
+    "aether-1": 1
+   },
+   "in": 1,
+   "prove": [
+    "aether-1/valori/desktop-schermata-di-caricamento.json",
+    "aether-1/valori/telefono-schermata-di-caricamento.json",
+    "aether-1/valori/w-desktop-1440x813-hero.json",
+    "aether-1/valori/w-800x450-sezione-controls.json",
+    "aether-1/valori/w-telefono-390x844-arrivo.json"
+   ]
+  },
+  {
+   "valore": "#8498ac",
+   "oklch": "oklch(0.671 0.037 248)",
+   "l": 0.671,
+   "c": 0.037,
+   "h": 248,
+   "ruoli": {
+    "fondo": 0.983
+   },
+   "riferimenti": {
+    "follow-art": 0.983
+   },
+   "in": 1,
+   "prove": [
+    "follow-art/valori/d-about-overlay-nascosto-valori.json"
+   ]
+  },
+  {
+   "valore": "#c5939d",
+   "oklch": "oklch(0.714 0.062 5)",
+   "l": 0.714,
+   "c": 0.062,
+   "h": 5,
+   "ruoli": {
+    "fondo": 0.749
+   },
+   "riferimenti": {
+    "follow-art": 0.749
+   },
+   "in": 1,
+   "prove": [
+    "follow-art/valori/d-pricing-top-overlay-nascosto-valori.json",
+    "follow-art/valori/d-our-product-y1000-overlay-nascosto-valori.json",
+    "follow-art/valori/t-pricing-top-overlay-nascosto-valori.json"
+   ]
+  },
+  {
+   "valore": "#e8e8df",
+   "oklch": "oklch(0.929 0.012 107)",
+   "l": 0.929,
+   "c": 0.012,
+   "h": 107,
+   "ruoli": {
+    "testo": 0.61,
+    "bordo": 0.564,
+    "fondo": 0.447
+   },
+   "riferimenti": {
+    "wildlife-society": 0.61
+   },
+   "in": 1,
+   "prove": [
+    "wildlife-society/valori/desktop-primo-schermo.json",
+    "wildlife-society/valori/desktop-donate-aperto.json",
+    "wildlife-society/valori/desktop-scuro-numeri.json",
+    "wildlife-society/valori/mobile-primo-schermo.json"
+   ]
+  },
+  {
+   "valore": "#ffffcc",
+   "oklch": "oklch(0.988 0.065 108)",
+   "l": 0.988,
+   "c": 0.065,
+   "h": 108,
+   "ruoli": {
+    "testo": 0.418
+   },
+   "riferimenti": {
+    "dich-fashion": 0.418
+   },
+   "in": 1,
+   "prove": [
+    "dich-fashion/valori/t-menu-aperto-valori.json"
+   ]
+  },
+  {
+   "valore": "#00fbff",
+   "oklch": "oklch(0.896 0.153 197)",
+   "l": 0.896,
+   "c": 0.153,
+   "h": 197,
+   "ruoli": {
+    "testo": 0.333
+   },
+   "riferimenti": {
+    "wildlife-society": 0.333
+   },
+   "in": 1,
+   "prove": [
+    "wildlife-society/valori/desktop-scuro-numeri.json"
+   ]
+  },
+  {
+   "valore": "#7b34ce",
+   "oklch": "oklch(0.508 0.220 299)",
+   "l": 0.508,
+   "c": 0.22,
+   "h": 299,
+   "ruoli": {
+    "bordo": 0.318,
+    "fondo": 0.057
+   },
+   "riferimenti": {
+    "chronically-online": 0.318
+   },
+   "in": 1,
+   "prove": [
+    "chronically-online/valori/telefono-articolo-testo.json",
+    "chronically-online/valori/desktop-articolo-testo.json"
+   ]
+  },
+  {
+   "valore": "#c2c2c1",
+   "oklch": "oklch(0.814 0.001 106)",
+   "l": 0.814,
+   "c": 0.001,
+   "h": 106,
+   "ruoli": {
+    "testo": 0.308,
+    "bordo": 0.272
+   },
+   "riferimenti": {
+    "suno-studio": 0.308
+   },
+   "in": 1,
+   "prove": [
+    "suno-studio/valori/m-hero-valori.json",
+    "suno-studio/valori/d-hero-valori.json",
+    "suno-studio/valori/d-brani-valori.json"
+   ]
+  },
+  {
+   "valore": "#0d4b3b",
+   "oklch": "oklch(0.370 0.067 171)",
+   "l": 0.37,
+   "c": 0.067,
+   "h": 171,
+   "ruoli": {
+    "bordo": 0.208,
+    "fondo": 0.117
+   },
+   "riferimenti": {
+    "tailscale": 0.208
+   },
+   "in": 1,
+   "prove": [
+    "tailscale/valori/d-download-valori.json"
+   ]
+  },
+  {
+   "valore": "#6ee750",
+   "oklch": "oklch(0.828 0.218 140)",
+   "l": 0.828,
+   "c": 0.218,
+   "h": 140,
+   "ruoli": {
+    "fondo": 0.147
+   },
+   "riferimenti": {
+    "aws-builder": 0.147
+   },
+   "in": 1,
+   "prove": [
+    "aws-builder/valori/m-hero-valori.json",
+    "aws-builder/valori/d-hero-valori.json"
+   ]
+  },
+  {
+   "valore": "#1f2528",
+   "oklch": "oklch(0.260 0.010 229)",
+   "l": 0.26,
+   "c": 0.01,
+   "h": 229,
+   "ruoli": {
+    "fondo": 0.111,
+    "testo": 0.005
+   },
+   "riferimenti": {
+    "lonely-planet-venezia": 0.111
+   },
+   "in": 1,
+   "prove": [
+    "lonely-planet-venezia/valori/colori-risolti-fondi.json"
+   ],
+   "quote_non_misurate_in": [
+    "lonely-planet-venezia"
+   ]
+  },
+  {
+   "valore": "#1e3c3b",
+   "oklch": "oklch(0.333 0.036 193)",
+   "l": 0.333,
+   "c": 0.036,
+   "h": 193,
+   "ruoli": {
+    "fondo": 0.11
+   },
+   "riferimenti": {
+    "pixis": 0.11
+   },
+   "in": 1,
+   "prove": [
+    "pixis/valori/d-form-demo-focus-valori.json"
+   ]
+  },
+  {
+   "valore": "#4a5738",
+   "oklch": "oklch(0.437 0.051 127)",
+   "l": 0.437,
+   "c": 0.051,
+   "h": 127,
+   "ruoli": {
+    "bordo": 0.08
+   },
+   "riferimenti": {
+    "wildlife-society": 0.08
+   },
+   "in": 1,
+   "prove": [
+    "wildlife-society/valori/desktop-scuro-numeri.json"
+   ]
+  },
+  {
+   "valore": "#86efac",
+   "oklch": "oklch(0.871 0.136 154)",
+   "l": 0.871,
+   "c": 0.136,
+   "h": 154,
+   "ruoli": {
+    "bordo": 0.074
+   },
+   "riferimenti": {
+    "tailscale": 0.074
+   },
+   "in": 1,
+   "prove": [
+    "tailscale/valori/d-docs-valori.json"
+   ]
+  },
+  {
+   "valore": "#7a716e",
+   "oklch": "oklch(0.556 0.012 39)",
+   "l": 0.556,
+   "c": 0.012,
+   "h": 39,
+   "ruoli": {
+    "testo": 0.058
+   },
+   "riferimenti": {
+    "jesko-jets": 0.058
+   },
+   "in": 1,
+   "prove": [
+    "jesko-jets/valori/desktop-pannello-contatto-aperto.json"
+   ]
+  },
+  {
+   "valore": "#ff6200",
+   "oklch": "oklch(0.691 0.207 42)",
+   "l": 0.691,
+   "c": 0.207,
+   "h": 42,
+   "ruoli": {
+    "pulsante": 0.05
+   },
+   "riferimenti": {
+    "aws-builder": 0.05
+   },
+   "in": 1,
+   "prove": [
+    "aws-builder/valori/d-articolo-codice-valori.json"
+   ]
+  },
+  {
+   "valore": "#ff9900",
+   "oklch": "oklch(0.772 0.174 65)",
+   "l": 0.772,
+   "c": 0.174,
+   "h": 65,
+   "ruoli": {
+    "pulsante": 0.05,
+    "bordo": 0.013,
+    "fondo": 0.011
+   },
+   "riferimenti": {
+    "aws-builder": 0.05
+   },
+   "in": 1,
+   "prove": [
+    "aws-builder/valori/d-con-banner-valori.json"
+   ]
+  },
+  {
+   "valore": "#ff4b00",
+   "oklch": "oklch(0.666 0.225 37)",
+   "l": 0.666,
+   "c": 0.225,
+   "h": 37,
+   "ruoli": {
+    "pulsante": 0.05,
+    "fondo": 0.019
+   },
+   "riferimenti": {
+    "chronically-online": 0.05
+   },
+   "in": 1,
+   "prove": [
+    "chronically-online/valori/desktop-articolo-testo.json",
+    "chronically-online/valori/desktop-feed-scroll900.json",
+    "chronically-online/valori/desktop-menu-aperto.json",
+    "chronically-online/valori/desktop-primo-schermo.json",
+    "chronically-online/valori/telefono-articolo-testo.json",
+    "chronically-online/valori/telefono-feed.json"
+   ]
+  },
+  {
+   "valore": "#1d2215",
+   "oklch": "oklch(0.242 0.025 125)",
+   "l": 0.242,
+   "c": 0.025,
+   "h": 125,
+   "ruoli": {
+    "fondo": 0.042
+   },
+   "riferimenti": {
+    "wildlife-society": 0.042
+   },
+   "in": 1,
+   "prove": [
+    "wildlife-society/valori/desktop-scuro-numeri.json"
+   ]
+  },
+  {
+   "valore": "#fece1e",
+   "oklch": "oklch(0.869 0.173 91)",
+   "l": 0.869,
+   "c": 0.173,
+   "h": 91,
+   "ruoli": {
+    "fondo": 0.037
+   },
+   "riferimenti": {
+    "lonely-planet-venezia": 0.037
+   },
+   "in": 1,
+   "prove": [
+    "lonely-planet-venezia/valori/colori-risolti-fondi.json"
+   ],
+   "quote_non_misurate_in": [
+    "lonely-planet-venezia"
+   ]
+  },
+  {
+   "valore": "#306da3",
+   "oklch": "oklch(0.520 0.106 248)",
+   "l": 0.52,
+   "c": 0.106,
+   "h": 248,
+   "ruoli": {
+    "bordo": 0.035
+   },
+   "riferimenti": {
+    "aws-builder": 0.035
+   },
+   "in": 1,
+   "prove": [
+    "aws-builder/valori/d-con-banner-valori.json"
+   ]
+  },
+  {
+   "valore": "#909090",
+   "oklch": "oklch(0.653 0.000 0)",
+   "l": 0.653,
+   "c": 0,
+   "h": 0,
+   "ruoli": {
+    "bordo": 0.035
+   },
+   "riferimenti": {
+    "aws-builder": 0.035
+   },
+   "in": 1,
+   "prove": [
+    "aws-builder/valori/d-hero-valori.json",
+    "aws-builder/valori/d-con-banner-valori.json",
+    "aws-builder/valori/d-articolo-codice-valori.json"
+   ]
+  },
+  {
+   "valore": "#1ef4b4",
+   "oklch": "oklch(0.859 0.176 165)",
+   "l": 0.859,
+   "c": 0.176,
+   "h": 165,
+   "ruoli": {
+    "fondo": 0.032
+   },
+   "riferimenti": {
+    "pixis": 0.032
+   },
+   "in": 1,
+   "prove": [
+    "pixis/valori/d-hero-valori.json"
+   ]
+  },
+  {
+   "valore": "#5c5c4e",
+   "oklch": "oklch(0.470 0.022 107)",
+   "l": 0.47,
+   "c": 0.022,
+   "h": 107,
+   "ruoli": {
+    "testo": 0.03
+   },
+   "riferimenti": {
+    "shopify-renaissance": 0.03
+   },
+   "in": 1,
+   "prove": [
+    "shopify-renaissance/valori/t-primo-schermo-valori.json"
+   ]
+  },
+  {
+   "valore": "#f0fdf4",
+   "oklch": "oklch(0.982 0.018 156)",
+   "l": 0.982,
+   "c": 0.018,
+   "h": 156,
+   "ruoli": {
+    "fondo": 0.029
+   },
+   "riferimenti": {
+    "tailscale": 0.029
+   },
+   "in": 1,
+   "prove": [
+    "tailscale/valori/d-docs-valori.json"
+   ]
+  },
+  {
+   "valore": "#545b64",
+   "oklch": "oklch(0.468 0.017 255)",
+   "l": 0.468,
+   "c": 0.017,
+   "h": 255,
+   "ruoli": {
+    "bordo": 0.027,
+    "testo": 0.005
+   },
+   "riferimenti": {
+    "aws-builder": 0.027
+   },
+   "in": 1,
+   "prove": [
+    "aws-builder/valori/d-con-banner-valori.json"
+   ]
+  },
+  {
+   "valore": "#433f3a",
+   "oklch": "oklch(0.370 0.010 74)",
+   "l": 0.37,
+   "c": 0.01,
+   "h": 74,
+   "ruoli": {
+    "fondo": 0.026
+   },
+   "riferimenti": {
+    "wildlife-society": 0.026
+   },
+   "in": 1,
+   "prove": [
+    "wildlife-society/valori/desktop-primo-schermo.json",
+    "wildlife-society/valori/desktop-donate-aperto.json",
+    "wildlife-society/valori/desktop-scuro-numeri.json"
+   ]
+  },
+  {
+   "valore": "#d04841",
+   "oklch": "oklch(0.589 0.173 27)",
+   "l": 0.589,
+   "c": 0.173,
+   "h": 27,
+   "ruoli": {
+    "fondo": 0.023,
+    "testo": 0.002
+   },
+   "riferimenti": {
+    "tailscale": 0.023
+   },
+   "in": 1,
+   "prove": [
+    "tailscale/valori/d-hero-valori.json",
+    "tailscale/valori/d-con-banner-valori.json"
+   ]
+  },
+  {
+   "valore": "#ccdab8",
+   "oklch": "oklch(0.869 0.048 126)",
+   "l": 0.869,
+   "c": 0.048,
+   "h": 126,
+   "ruoli": {
+    "fondo": 0.019
+   },
+   "riferimenti": {
+    "lonely-planet-venezia": 0.019
+   },
+   "in": 1,
+   "prove": [
+    "lonely-planet-venezia/valori/colori-risolti-fondi.json"
+   ],
+   "quote_non_misurate_in": [
+    "lonely-planet-venezia"
+   ]
+  },
+  {
+   "valore": "#01255c",
+   "oklch": "oklch(0.280 0.107 259)",
+   "l": 0.28,
+   "c": 0.107,
+   "h": 259,
+   "ruoli": {
+    "fondo": 0.019
+   },
+   "riferimenti": {
+    "lonely-planet-venezia": 0.019
+   },
+   "in": 1,
+   "prove": [
+    "lonely-planet-venezia/valori/colori-risolti-fondi.json"
+   ],
+   "quote_non_misurate_in": [
+    "lonely-planet-venezia"
+   ]
+  },
+  {
+   "valore": "#87d2ff",
+   "oklch": "oklch(0.831 0.098 236)",
+   "l": 0.831,
+   "c": 0.098,
+   "h": 236,
+   "ruoli": {
+    "bordo": 0.019
+   },
+   "riferimenti": {
+    "lonely-planet-venezia": 0.019
+   },
+   "in": 1,
+   "prove": [
+    "lonely-planet-venezia/valori/colori-risolti-fondi.json"
+   ],
+   "quote_non_misurate_in": [
+    "lonely-planet-venezia"
+   ]
+  },
+  {
+   "valore": "#ffebb0",
+   "oklch": "oklch(0.942 0.078 92)",
+   "l": 0.942,
+   "c": 0.078,
+   "h": 92,
+   "ruoli": {
+    "testo": 0.018
+   },
+   "riferimenti": {
+    "dich-fashion": 0.018
+   },
+   "in": 1,
+   "prove": [
+    "dich-fashion/valori/d-footer-valori.json",
+    "dich-fashion/valori/t-menu-aperto-valori.json",
+    "dich-fashion/valori/t-gate-valori.json",
+    "dich-fashion/valori/d-ingresso-discover-valori.json",
+    "dich-fashion/valori/w-1024x576-hero-webgl.json",
+    "dich-fashion/valori/d-home-primo-schermo-valori.json"
+   ]
+  },
+  {
+   "valore": "#010000",
+   "oklch": "oklch(0.042 0.017 29)",
+   "l": 0.042,
+   "c": 0.017,
+   "h": 29,
+   "ruoli": {
+    "testo": 0.015
+   },
+   "riferimenti": {
+    "tailscale": 0.015
+   },
+   "in": 1,
+   "prove": [
+    "tailscale/valori/m-hero-valori.json",
+    "tailscale/valori/d-hero-valori.json",
+    "tailscale/valori/d-con-banner-valori.json"
+   ]
+  },
+  {
+   "valore": "#3b82f6",
+   "oklch": "oklch(0.623 0.188 260)",
+   "l": 0.623,
+   "c": 0.188,
+   "h": 260,
+   "ruoli": {
+    "testo": 0.014
+   },
+   "riferimenti": {
+    "tailscale": 0.014
+   },
+   "in": 1,
+   "prove": [
+    "tailscale/valori/d-docs-valori.json"
+   ]
+  },
+  {
+   "valore": "#003882",
+   "oklch": "oklch(0.359 0.136 258)",
+   "l": 0.359,
+   "c": 0.136,
+   "h": 258,
+   "ruoli": {
+    "testo": 0.012,
+    "bordo": 0.005
+   },
+   "riferimenti": {
+    "aws-builder": 0.012
+   },
+   "in": 1,
+   "prove": [
+    "aws-builder/valori/m-hero-valori.json",
+    "aws-builder/valori/d-articolo-codice-valori.json",
+    "aws-builder/valori/d-hero-valori.json",
+    "aws-builder/valori/d-con-banner-valori.json"
+   ]
+  },
+  {
+   "valore": "#ecddff",
+   "oklch": "oklch(0.920 0.048 305)",
+   "l": 0.92,
+   "c": 0.048,
+   "h": 305,
+   "ruoli": {
+    "fondo": 0.011
+   },
+   "riferimenti": {
+    "aws-builder": 0.011
+   },
+   "in": 1,
+   "prove": [
+    "aws-builder/valori/d-con-banner-valori.json",
+    "aws-builder/valori/d-hero-valori.json"
+   ]
+  },
+  {
+   "valore": "#b052ff",
+   "oklch": "oklch(0.638 0.246 305)",
+   "l": 0.638,
+   "c": 0.246,
+   "h": 305,
+   "ruoli": {
+    "testo": 0.009
+   },
+   "riferimenti": {
+    "aws-builder": 0.009
+   },
+   "in": 1,
+   "prove": [
+    "aws-builder/valori/m-hero-valori.json",
+    "aws-builder/valori/d-hero-valori.json",
+    "aws-builder/valori/d-con-banner-valori.json"
+   ]
+  },
+  {
+   "valore": "#cfb8ff",
+   "oklch": "oklch(0.827 0.101 299)",
+   "l": 0.827,
+   "c": 0.101,
+   "h": 299,
+   "ruoli": {
+    "fondo": 0.005
+   },
+   "riferimenti": {
+    "dich-fashion": 0.005
+   },
+   "in": 1,
+   "prove": [
+    "dich-fashion/foto/d-04-mission-y1800.png",
+    "dich-fashion/foto/d-07-past-drop-y4960.png",
+    "dich-fashion/foto/d-08-gallery-y5750.png"
+   ],
+   "quote_non_misurate_in": [
+    "dich-fashion"
+   ]
+  },
+  {
+   "valore": "#e8a5f3",
+   "oklch": "oklch(0.811 0.128 322)",
+   "l": 0.811,
+   "c": 0.128,
+   "h": 322,
+   "ruoli": {
+    "fondo": 0.005
+   },
+   "riferimenti": {
+    "dich-fashion": 0.005
+   },
+   "in": 1,
+   "prove": [
+    "dich-fashion/foto/d-04-mission-y1800.png",
+    "dich-fashion/foto/d-07-past-drop-y4960.png",
+    "dich-fashion/foto/d-08-gallery-y5750.png"
+   ],
+   "quote_non_misurate_in": [
+    "dich-fashion"
+   ]
+  },
+  {
+   "valore": "#0046ba",
+   "oklch": "oklch(0.440 0.193 261)",
+   "l": 0.44,
+   "c": 0.193,
+   "h": 261,
+   "ruoli": {
+    "testo": 0.005
+   },
+   "riferimenti": {
+    "lonely-planet-venezia": 0.005
+   },
+   "in": 1,
+   "prove": [
+    "lonely-planet-venezia/valori/colori-risolti-fondi.json"
+   ],
+   "quote_non_misurate_in": [
+    "lonely-planet-venezia"
+   ]
+  }
+ ],
+ "caratteri": [
+  {
+   "famiglia": "Inter",
+   "generica": "sans-serif",
+   "riferimenti": {
+    "shopify-renaissance": 0.189,
+    "tailscale": 0.937
+   },
+   "pesi": [
+    200,
+    400,
+    500,
+    600,
+    700
+   ],
+   "grandezze": [
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    40,
+    48,
+    64
+   ],
+   "corsivo": 0,
+   "maiuscolo": 0,
+   "prove": [
+    "shopify-renaissance/valori/d-developer-y45700-valori.json",
+    "shopify-renaissance/valori/d-primo-schermo-valori.json",
+    "shopify-renaissance/valori/d-sidekick-y3300-valori.json",
+    "shopify-renaissance/valori/t-primo-schermo-valori.json",
+    "tailscale/valori/d-con-banner-valori.json",
+    "tailscale/valori/d-hero-valori.json"
+   ],
+   "in": 2
+  },
+  {
+   "famiglia": "Arial",
+   "generica": "sans-serif",
+   "riferimenti": {
+    "aether-1": 0.197,
+    "tailscale": 0.112
+   },
+   "pesi": [
+    300,
+    400,
+    600,
+    700
+   ],
+   "grandezze": [
+    6,
+    8,
+    14,
+    20
+   ],
+   "corsivo": 0,
+   "maiuscolo": 1,
+   "prove": [
+    "aether-1/valori/desktop-schermata-di-caricamento.json",
+    "aether-1/valori/telefono-schermata-di-caricamento.json",
+    "aether-1/valori/w-800x450-sezione-controls.json",
+    "aether-1/valori/w-desktop-1440x813-hero.json",
+    "aether-1/valori/w-telefono-390x844-arrivo.json",
+    "tailscale/valori/d-con-banner-valori.json"
+   ],
+   "in": 2
+  },
+  {
+   "famiglia": "ui-sans-serif",
+   "generica": "ui-sans-serif",
+   "riferimenti": {
+    "pentagram-archive": 0.053,
+    "shopify-renaissance": 0.012
+   },
+   "pesi": [
+    400
+   ],
+   "grandezze": [
+    14,
+    16
+   ],
+   "corsivo": 0,
+   "maiuscolo": 0,
+   "prove": [
+    "pentagram-archive/valori/desktop-primo-schermo.json",
+    "pentagram-archive/valori/desktop-ricerca-vuota.json",
+    "pentagram-archive/valori/desktop-risultati.json",
+    "shopify-renaissance/valori/d-developer-y45700-valori.json",
+    "shopify-renaissance/valori/d-primo-schermo-valori.json",
+    "shopify-renaissance/valori/d-sidekick-y3300-valori.json"
+   ],
+   "in": 2
+  },
+  {
+   "famiglia": "CoFo Sans Mono",
+   "generica": "sans-serif",
+   "riferimenti": {
+    "chronically-online": 1
+   },
+   "pesi": [
+    400
+   ],
+   "grandezze": [
+    13,
+    14,
+    15,
+    16,
+    18,
+    20,
+    31,
+    36
+   ],
+   "corsivo": 0,
+   "maiuscolo": 0.19,
+   "prove": [
+    "chronically-online/valori/desktop-articolo-testo.json",
+    "chronically-online/valori/desktop-feed-scroll900.json",
+    "chronically-online/valori/desktop-menu-aperto.json",
+    "chronically-online/valori/desktop-primo-schermo.json",
+    "chronically-online/valori/telefono-articolo-testo.json",
+    "chronically-online/valori/telefono-feed.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "GT America Extended",
+   "generica": "sans-serif",
+   "riferimenti": {
+    "jesko-jets": 1
+   },
+   "pesi": [
+    500,
+    700
+   ],
+   "grandezze": [
+    10,
+    12,
+    13,
+    16,
+    24
+   ],
+   "corsivo": 0,
+   "maiuscolo": 0.13,
+   "prove": [
+    "jesko-jets/valori/desktop-benefits-chiaro.json",
+    "jesko-jets/valori/desktop-global-scuro.json",
+    "jesko-jets/valori/desktop-hero-dopo-intro.json",
+    "jesko-jets/valori/desktop-pannello-contatto-aperto.json",
+    "jesko-jets/valori/desktop-primo-schermo.json",
+    "jesko-jets/valori/mobile-primo-schermo.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "ABC Monument Grotesk",
+   "generica": "sans-serif",
+   "riferimenti": {
+    "lonely-planet-venezia": 1
+   },
+   "pesi": [
+    400
+   ],
+   "grandezze": [
+    12,
+    14,
+    16,
+    18
+   ],
+   "corsivo": 0.07,
+   "maiuscolo": 0.07,
+   "prove": [
+    "lonely-planet-venezia/valori/desktop-primo-schermo.json",
+    "lonely-planet-venezia/valori/desktop-testo-lungo.json",
+    "lonely-planet-venezia/valori/telefono-primo-schermo.json",
+    "lonely-planet-venezia/valori/telefono-testo-lungo.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "Plain",
+   "generica": "sans-serif",
+   "riferimenti": {
+    "pentagram-archive": 1
+   },
+   "pesi": [
+    400,
+    700
+   ],
+   "grandezze": [
+    13,
+    16,
+    18
+   ],
+   "corsivo": 0,
+   "maiuscolo": 0,
+   "prove": [
+    "pentagram-archive/valori/desktop-primo-schermo.json",
+    "pentagram-archive/valori/desktop-ricerca-vuota.json",
+    "pentagram-archive/valori/desktop-risultati.json",
+    "pentagram-archive/valori/mobile-primo-schermo.json",
+    "pentagram-archive/valori/mobile-risultati.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "Vt 323",
+   "generica": "sans-serif",
+   "riferimenti": {
+    "the-spark": 1
+   },
+   "pesi": [
+    400
+   ],
+   "grandezze": [
+    9,
+    10,
+    13,
+    16,
+    38
+   ],
+   "corsivo": 0,
+   "maiuscolo": 0.7,
+   "prove": [
+    "the-spark/valori/desktop-capitolo-01-hud.json",
+    "the-spark/valori/telefono-intro.json",
+    "the-spark/valori/w-1024x576-finale-tema-2.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "DM Sans",
+   "generica": "sans-serif",
+   "riferimenti": {
+    "wildlife-society": 1
+   },
+   "pesi": [
+    300,
+    400,
+    500,
+    600,
+    700,
+    800
+   ],
+   "grandezze": [
+    14,
+    15,
+    16,
+    18,
+    20,
+    21,
+    26,
+    66
+   ],
+   "corsivo": 0,
+   "maiuscolo": 0.1,
+   "prove": [
+    "wildlife-society/valori/desktop-donate-aperto.json",
+    "wildlife-society/valori/desktop-primo-schermo.json",
+    "wildlife-society/valori/desktop-scuro-numeri.json",
+    "wildlife-society/valori/mobile-primo-schermo.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "T 012",
+   "generica": "sans-serif",
+   "riferimenti": {
+    "dich-fashion": 0.997
+   },
+   "pesi": [
+    400
+   ],
+   "grandezze": [
+    59,
+    71,
+    76,
+    81,
+    101,
+    142,
+    203,
+    285
+   ],
+   "corsivo": 0,
+   "maiuscolo": 1,
+   "prove": [
+    "dich-fashion/valori/d-footer-valori.json",
+    "dich-fashion/valori/d-gallery-y5750-valori.json",
+    "dich-fashion/valori/d-home-primo-schermo-valori.json",
+    "dich-fashion/valori/d-ingresso-discover-valori.json",
+    "dich-fashion/valori/d-mission-y1800-valori.json",
+    "dich-fashion/valori/d-oraniths-arrivo-valori.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "Big Caslon",
+   "generica": null,
+   "riferimenti": {
+    "ottografie": 0.984
+   },
+   "pesi": [
+    400
+   ],
+   "grandezze": [
+    20,
+    21,
+    32,
+    180,
+    187,
+    260
+   ],
+   "corsivo": 0.06,
+   "maiuscolo": 0,
+   "prove": [
+    "ottografie/valori/desktop-about.json",
+    "ottografie/valori/desktop-campaigns-riposo.json",
+    "ottografie/valori/desktop-home-beauty.json",
+    "ottografie/valori/mobile-home.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "Manrope",
+   "generica": "sans-serif",
+   "riferimenti": {
+    "aether-1": 0.983
+   },
+   "pesi": [
+    400,
+    500
+   ],
+   "grandezze": [
+    8,
+    10,
+    11,
+    12,
+    14,
+    22,
+    34,
+    42,
+    44,
+    54
+   ],
+   "corsivo": 0,
+   "maiuscolo": 0.01,
+   "prove": [
+    "aether-1/valori/desktop-schermata-di-caricamento.json",
+    "aether-1/valori/telefono-schermata-di-caricamento.json",
+    "aether-1/valori/w-800x450-sezione-controls.json",
+    "aether-1/valori/w-desktop-1440x813-hero.json",
+    "aether-1/valori/w-telefono-390x844-arrivo.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "GT America Expanded",
+   "generica": "sans-serif",
+   "riferimenti": {
+    "jesko-jets": 0.966
+   },
+   "pesi": [
+    500
+   ],
+   "grandezze": [
+    32,
+    42,
+    72,
+    104
+   ],
+   "corsivo": 0,
+   "maiuscolo": 0,
+   "prove": [
+    "jesko-jets/valori/desktop-benefits-chiaro.json",
+    "jesko-jets/valori/desktop-hero-dopo-intro.json",
+    "jesko-jets/valori/desktop-pannello-contatto-aperto.json",
+    "jesko-jets/valori/desktop-primo-schermo.json",
+    "jesko-jets/valori/mobile-primo-schermo.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "Hardbop",
+   "generica": "sans-serif",
+   "riferimenti": {
+    "follow-art": 0.964
+   },
+   "pesi": [
+    700
+   ],
+   "grandezze": [
+    143,
+    228,
+    257
+   ],
+   "corsivo": 0,
+   "maiuscolo": 1,
+   "prove": [
+    "follow-art/valori/d-about-overlay-nascosto-valori.json",
+    "follow-art/valori/d-our-product-y1000-overlay-nascosto-valori.json",
+    "follow-art/valori/d-pricing-top-overlay-nascosto-valori.json",
+    "follow-art/valori/t-pricing-top-overlay-nascosto-valori.json",
+    "follow-art/valori/w-desktop-1440-intro-webgl.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "__inter_982c6a",
+   "generica": "system-ui",
+   "riferimenti": {
+    "tailscale": 0.914
+   },
+   "pesi": [
+    400,
+    500,
+    600,
+    700
+   ],
+   "grandezze": [
+    12,
+    14,
+    16,
+    26,
+    36
+   ],
+   "corsivo": 0,
+   "maiuscolo": 0,
+   "prove": [
+    "tailscale/valori/d-docs-valori.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "PP-Agrandir",
+   "generica": "sans-serif",
+   "riferimenti": {
+    "pixis": 0.873
+   },
+   "pesi": [
+    400
+   ],
+   "grandezze": [
+    14,
+    30,
+    32,
+    40,
+    50,
+    74,
+    80,
+    200
+   ],
+   "corsivo": 0,
+   "maiuscolo": 0,
+   "prove": [
+    "pixis/valori/d-form-demo-focus-valori.json",
+    "pixis/valori/d-hero-valori.json",
+    "pixis/valori/d-scroll1900-pin-valori.json",
+    "pixis/valori/m-hero-valori.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "__inter_935cc1",
+   "generica": "system-ui",
+   "riferimenti": {
+    "tailscale": 0.832
+   },
+   "pesi": [
+    400,
+    500
+   ],
+   "grandezze": [
+    14,
+    16,
+    18,
+    20,
+    24,
+    48
+   ],
+   "corsivo": 0,
+   "maiuscolo": 0,
+   "prove": [
+    "tailscale/valori/d-download-valori.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "Ember Modern Text UI",
+   "generica": "sans-serif",
+   "riferimenti": {
+    "aws-builder": 0.822
+   },
+   "pesi": [
+    400,
+    500,
+    700
+   ],
+   "grandezze": [
+    12,
+    14,
+    16,
+    18,
+    24
+   ],
+   "corsivo": 0,
+   "maiuscolo": 0,
+   "prove": [
+    "aws-builder/valori/d-articolo-codice-valori.json",
+    "aws-builder/valori/d-con-banner-valori.json",
+    "aws-builder/valori/d-hero-valori.json",
+    "aws-builder/valori/m-hero-valori.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "American Grotesk",
+   "generica": "sans-serif",
+   "riferimenti": {
+    "lonely-planet-venezia": 0.794
+   },
+   "pesi": [
+    700
+   ],
+   "grandezze": [
+    40,
+    48
+   ],
+   "corsivo": 0,
+   "maiuscolo": 0,
+   "prove": [
+    "lonely-planet-venezia/valori/desktop-primo-schermo.json",
+    "lonely-planet-venezia/valori/telefono-primo-schermo.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "ui-serif",
+   "generica": "ui-serif",
+   "riferimenti": {
+    "suno-studio": 0.749
+   },
+   "pesi": [
+    300
+   ],
+   "grandezze": [
+    40,
+    48,
+    66,
+    90
+   ],
+   "corsivo": 0,
+   "maiuscolo": 0,
+   "prove": [
+    "suno-studio/valori/d-brani-valori.json",
+    "suno-studio/valori/d-hero-valori.json",
+    "suno-studio/valori/m-hero-valori.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "NeueMontreal",
+   "generica": "sans-serif",
+   "riferimenti": {
+    "shopify-renaissance": 0.725
+   },
+   "pesi": [
+    500,
+    700
+   ],
+   "grandezze": [
+    11,
+    14,
+    16,
+    18,
+    32,
+    72,
+    194
+   ],
+   "corsivo": 0,
+   "maiuscolo": 0,
+   "prove": [
+    "shopify-renaissance/valori/d-developer-y45700-valori.json",
+    "shopify-renaissance/valori/d-primo-schermo-valori.json",
+    "shopify-renaissance/valori/d-sidekick-y3300-valori.json",
+    "shopify-renaissance/valori/t-primo-schermo-valori.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "Rooftop",
+   "generica": "sans-serif",
+   "riferimenti": {
+    "chronically-online": 0.65
+   },
+   "pesi": [
+    400
+   ],
+   "grandezze": [
+    14,
+    15
+   ],
+   "corsivo": 0,
+   "maiuscolo": 0,
+   "prove": [
+    "chronically-online/valori/desktop-articolo-testo.json",
+    "chronically-online/valori/desktop-feed-scroll900.json",
+    "chronically-online/valori/telefono-articolo-testo.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "HWCigars",
+   "generica": "serif",
+   "riferimenti": {
+    "shopify-renaissance": 0.632
+   },
+   "pesi": [
+    400
+   ],
+   "grandezze": [
+    10,
+    17,
+    28,
+    44
+   ],
+   "corsivo": 0,
+   "maiuscolo": 0,
+   "prove": [
+    "shopify-renaissance/valori/d-developer-y45700-valori.json",
+    "shopify-renaissance/valori/d-primo-schermo-valori.json",
+    "shopify-renaissance/valori/d-sidekick-y3300-valori.json",
+    "shopify-renaissance/valori/t-primo-schermo-valori.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "Cormorant",
+   "generica": "serif",
+   "riferimenti": {
+    "wildlife-society": 0.61
+   },
+   "pesi": [
+    400
+   ],
+   "grandezze": [
+    30,
+    64
+   ],
+   "corsivo": 0.3,
+   "maiuscolo": 0,
+   "prove": [
+    "wildlife-society/valori/desktop-donate-aperto.json",
+    "wildlife-society/valori/desktop-primo-schermo.json",
+    "wildlife-society/valori/mobile-primo-schermo.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "GT-America",
+   "generica": "sans-serif",
+   "riferimenti": {
+    "pixis": 0.519
+   },
+   "pesi": [
+    400,
+    500
+   ],
+   "grandezze": [
+    14,
+    16,
+    20
+   ],
+   "corsivo": 0,
+   "maiuscolo": 0,
+   "prove": [
+    "pixis/valori/d-form-demo-focus-valori.json",
+    "pixis/valori/d-hero-valori.json",
+    "pixis/valori/d-scroll1900-pin-valori.json",
+    "pixis/valori/m-hero-valori.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "Pp eiko",
+   "generica": "sans-serif",
+   "riferimenti": {
+    "the-spark": 0.445
+   },
+   "pesi": [
+    400
+   ],
+   "grandezze": [
+    22
+   ],
+   "corsivo": 0,
+   "maiuscolo": 0,
+   "prove": [
+    "the-spark/valori/w-1024x576-finale-tema-2.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "Ember Modern Mono",
+   "generica": "monospace",
+   "riferimenti": {
+    "aws-builder": 0.41
+   },
+   "pesi": [
+    400
+   ],
+   "grandezze": [
+    12,
+    16,
+    18,
+    20,
+    24,
+    40
+   ],
+   "corsivo": 0,
+   "maiuscolo": 0,
+   "prove": [
+    "aws-builder/valori/d-articolo-codice-valori.json",
+    "aws-builder/valori/d-con-banner-valori.json",
+    "aws-builder/valori/d-hero-valori.json",
+    "aws-builder/valori/m-hero-valori.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "HeadingNow",
+   "generica": "sans-serif",
+   "riferimenti": {
+    "follow-art": 0.358
+   },
+   "pesi": [
+    400
+   ],
+   "grandezze": [
+    12,
+    13,
+    16,
+    20,
+    26,
+    32,
+    51
+   ],
+   "corsivo": 0,
+   "maiuscolo": 0,
+   "prove": [
+    "follow-art/valori/d-about-overlay-nascosto-valori.json",
+    "follow-art/valori/d-our-product-y1000-overlay-nascosto-valori.json",
+    "follow-art/valori/d-pricing-top-overlay-nascosto-valori.json",
+    "follow-art/valori/t-pricing-top-overlay-nascosto-valori.json",
+    "follow-art/valori/w-desktop-1440-intro-webgl.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "Nbarchitektstd",
+   "generica": "sans-serif",
+   "riferimenti": {
+    "dich-fashion": 0.347
+   },
+   "pesi": [
+    400
+   ],
+   "grandezze": [
+    7,
+    8,
+    10,
+    11,
+    13
+   ],
+   "corsivo": 0,
+   "maiuscolo": 0.24,
+   "prove": [
+    "dich-fashion/valori/d-footer-valori.json",
+    "dich-fashion/valori/d-gallery-y5750-valori.json",
+    "dich-fashion/valori/d-home-primo-schermo-valori.json",
+    "dich-fashion/valori/d-ingresso-discover-valori.json",
+    "dich-fashion/valori/d-mission-y1800-valori.json",
+    "dich-fashion/valori/d-oraniths-arrivo-valori.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "Neue Montreal Book",
+   "generica": "ui-sans-serif",
+   "riferimenti": {
+    "suno-studio": 0.308
+   },
+   "pesi": [
+    400,
+    500
+   ],
+   "grandezze": [
+    12,
+    14,
+    18,
+    20
+   ],
+   "corsivo": 0,
+   "maiuscolo": 0,
+   "prove": [
+    "suno-studio/valori/d-brani-valori.json",
+    "suno-studio/valori/d-hero-valori.json",
+    "suno-studio/valori/m-hero-valori.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "PP-Agrandir-regular",
+   "generica": "sans-serif",
+   "riferimenti": {
+    "pixis": 0.237
+   },
+   "pesi": [
+    400
+   ],
+   "grandezze": [
+    14,
+    16
+   ],
+   "corsivo": 0,
+   "maiuscolo": 0,
+   "prove": [
+    "pixis/valori/d-form-demo-focus-valori.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "Amazon Ember",
+   "generica": "sans-serif",
+   "riferimenti": {
+    "aws-builder": 0.218
+   },
+   "pesi": [
+    400,
+    700
+   ],
+   "grandezze": [
+    14,
+    21
+   ],
+   "corsivo": 0,
+   "maiuscolo": 0,
+   "prove": [
+    "aws-builder/valori/d-con-banner-valori.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "PP Neue Montreal",
+   "generica": "sans-serif",
+   "riferimenti": {
+    "shopify-renaissance": 0.211
+   },
+   "pesi": [
+    700
+   ],
+   "grandezze": [
+    24
+   ],
+   "corsivo": 0,
+   "maiuscolo": 0,
+   "prove": [
+    "shopify-renaissance/valori/t-primo-schermo-valori.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "Neue Montreal",
+   "generica": "system-ui",
+   "riferimenti": {
+    "suno-studio": 0.17
+   },
+   "pesi": [
+    400,
+    500,
+    600
+   ],
+   "grandezze": [
+    14,
+    15,
+    17,
+    18
+   ],
+   "corsivo": 0,
+   "maiuscolo": 0,
+   "prove": [
+    "suno-studio/valori/d-brani-valori.json",
+    "suno-studio/valori/d-hero-valori.json",
+    "suno-studio/valori/m-hero-valori.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "Pp mori",
+   "generica": "sans-serif",
+   "riferimenti": {
+    "the-spark": 0.156
+   },
+   "pesi": [
+    400
+   ],
+   "grandezze": [
+    9,
+    11,
+    20
+   ],
+   "corsivo": 0,
+   "maiuscolo": 1,
+   "prove": [
+    "the-spark/valori/w-1024x576-finale-tema-2.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "Spacegrotesk",
+   "generica": "sans-serif",
+   "riferimenti": {
+    "dich-fashion": 0.146
+   },
+   "pesi": [
+    300
+   ],
+   "grandezze": [
+    14,
+    15,
+    28
+   ],
+   "corsivo": 0,
+   "maiuscolo": 0,
+   "prove": [
+    "dich-fashion/valori/d-ingresso-discover-valori.json",
+    "dich-fashion/valori/d-mission-y1800-valori.json",
+    "dich-fashion/valori/t-menu-aperto-valori.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "__MDIOFont_8d6c39",
+   "generica": null,
+   "riferimenti": {
+    "tailscale": 0.132
+   },
+   "pesi": [
+    500
+   ],
+   "grandezze": [
+    12,
+    14
+   ],
+   "corsivo": 0,
+   "maiuscolo": 1,
+   "prove": [
+    "tailscale/valori/d-download-valori.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "Inter-Variable",
+   "generica": "sans-serif",
+   "riferimenti": {
+    "shopify-renaissance": 0.125
+   },
+   "pesi": [
+    500
+   ],
+   "grandezze": [
+    14
+   ],
+   "corsivo": 0,
+   "maiuscolo": 0,
+   "prove": [
+    "shopify-renaissance/valori/d-developer-y45700-valori.json",
+    "shopify-renaissance/valori/d-primo-schermo-valori.json",
+    "shopify-renaissance/valori/d-sidekick-y3300-valori.json",
+    "shopify-renaissance/valori/t-primo-schermo-valori.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "ABC Arizona Flare",
+   "generica": "serif",
+   "riferimenti": {
+    "lonely-planet-venezia": 0.102
+   },
+   "pesi": [
+    400
+   ],
+   "grandezze": [
+    14,
+    24,
+    32
+   ],
+   "corsivo": 0,
+   "maiuscolo": 1,
+   "prove": [
+    "lonely-planet-venezia/valori/desktop-primo-schermo.json",
+    "lonely-planet-venezia/valori/telefono-testo-lungo.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "mdio",
+   "generica": "ui-monospace",
+   "riferimenti": {
+    "tailscale": 0.098
+   },
+   "pesi": [
+    500
+   ],
+   "grandezze": [
+    12,
+    14
+   ],
+   "corsivo": 0,
+   "maiuscolo": 1,
+   "prove": [
+    "tailscale/valori/d-con-banner-valori.json",
+    "tailscale/valori/d-hero-valori.json",
+    "tailscale/valori/m-hero-valori.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "monospace",
+   "generica": "monospace",
+   "riferimenti": {
+    "aws-builder": 0.084
+   },
+   "pesi": [
+    400
+   ],
+   "grandezze": [
+    16
+   ],
+   "corsivo": 0,
+   "maiuscolo": 0,
+   "prove": [
+    "aws-builder/valori/d-articolo-codice-valori.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "__mdio_da76f7",
+   "generica": null,
+   "riferimenti": {
+    "tailscale": 0.063
+   },
+   "pesi": [
+    500
+   ],
+   "grandezze": [
+    12,
+    14
+   ],
+   "corsivo": 0,
+   "maiuscolo": 1,
+   "prove": [
+    "tailscale/valori/d-docs-valori.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "ABC Monument Grotesk Mono",
+   "generica": "monospace",
+   "riferimenti": {
+    "lonely-planet-venezia": 0.054
+   },
+   "pesi": [
+    400
+   ],
+   "grandezze": [
+    12,
+    14,
+    16
+   ],
+   "corsivo": 0,
+   "maiuscolo": 1,
+   "prove": [
+    "lonely-planet-venezia/valori/desktop-primo-schermo.json",
+    "lonely-planet-venezia/valori/telefono-primo-schermo.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "Suisse Int'l",
+   "generica": null,
+   "riferimenti": {
+    "ottografie": 0.045
+   },
+   "pesi": [
+    400,
+    500
+   ],
+   "grandezze": [
+    12,
+    14,
+    15,
+    18
+   ],
+   "corsivo": 0,
+   "maiuscolo": 0.78,
+   "prove": [
+    "ottografie/valori/desktop-about.json",
+    "ottografie/valori/desktop-campaigns-riposo.json",
+    "ottografie/valori/desktop-home-beauty.json",
+    "ottografie/valori/mobile-home.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "Fkrastergrotesktrial Rounded",
+   "generica": "sans-serif",
+   "riferimenti": {
+    "dich-fashion": 0.041
+   },
+   "pesi": [
+    400
+   ],
+   "grandezze": [
+    22,
+    30
+   ],
+   "corsivo": 0,
+   "maiuscolo": 0,
+   "prove": [
+    "dich-fashion/valori/t-menu-aperto-valori.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "SF Mono",
+   "generica": "ui-monospace",
+   "riferimenti": {
+    "tailscale": 0.036
+   },
+   "pesi": [
+    400
+   ],
+   "grandezze": [
+    13,
+    14,
+    16
+   ],
+   "corsivo": 0,
+   "maiuscolo": 0,
+   "prove": [
+    "tailscale/valori/d-docs-valori.json",
+    "tailscale/valori/d-download-valori.json"
+   ],
+   "in": 1
+  },
+  {
+   "famiglia": "Amatic SC",
+   "generica": null,
+   "riferimenti": {
+    "bruno-simon": 0
+   },
+   "pesi": [
+    700
+   ],
+   "grandezze": [],
+   "corsivo": 0,
+   "maiuscolo": 0,
+   "prove": [
+    "bruno-simon/fonte/index.css"
+   ],
+   "in": 1,
+   "dichiarato_non_misurato": true
+  },
+  {
+   "famiglia": "Nunito",
+   "generica": null,
+   "riferimenti": {
+    "bruno-simon": 0
+   },
+   "pesi": [
+    400,
+    700,
+    900
+   ],
+   "grandezze": [],
+   "corsivo": 0,
+   "maiuscolo": 0,
+   "prove": [
+    "bruno-simon/fonte/index.css"
+   ],
+   "in": 1,
+   "dichiarato_non_misurato": true
+  }
+ ],
+ "movimento": [
+  {
+   "durata_ms": 300,
+   "curva": "ease",
+   "tipo": "transizione",
+   "volte": 145,
+   "riferimenti": [
+    "aether-1",
+    "aws-builder",
+    "bruno-simon",
+    "chronically-online",
+    "dich-fashion",
+    "shopify-renaissance",
+    "wildlife-society"
+   ],
+   "proprieta": [
+    "opacity",
+    "grid-template-rows",
+    "transform",
+    "background-color",
+    "color",
+    "box-shadow"
+   ],
+   "in": 7
+  },
+  {
+   "durata_ms": 150,
+   "curva": "cubic-bezier(0.4, 0, 0.2, 1)",
+   "tipo": "transizione",
+   "volte": 74,
+   "riferimenti": [
+    "lonely-planet-venezia",
+    "pentagram-archive",
+    "shopify-renaissance",
+    "suno-studio",
+    "tailscale"
+   ],
+   "proprieta": [
+    "all",
+    "color",
+    "transform",
+    "background-color"
+   ],
+   "in": 5
+  },
+  {
+   "durata_ms": 200,
+   "curva": "ease",
+   "tipo": "transizione",
+   "volte": 58,
+   "riferimenti": [
+    "aws-builder",
+    "chronically-online",
+    "dich-fashion",
+    "pixis",
+    "suno-studio"
+   ],
+   "proprieta": [
+    "opacity",
+    "color",
+    "background-color",
+    "all",
+    "transform",
+    "clip-path"
+   ],
+   "in": 5
+  },
+  {
+   "durata_ms": 1000,
+   "curva": "ease",
+   "tipo": "transizione",
+   "volte": 52,
+   "riferimenti": [
+    "aws-builder",
+    "dich-fashion",
+    "pentagram-archive",
+    "the-spark"
+   ],
+   "proprieta": [
+    "visibility",
+    "background",
+    "transform",
+    "opacity"
+   ],
+   "in": 4
+  },
+  {
+   "durata_ms": 300,
+   "curva": "cubic-bezier(0.4, 0, 0.2, 1)",
+   "tipo": "transizione",
+   "volte": 53,
+   "riferimenti": [
+    "shopify-renaissance",
+    "suno-studio",
+    "tailscale"
+   ],
+   "proprieta": [
+    "opacity",
+    "color",
+    "transform"
+   ],
+   "in": 3
+  },
+  {
+   "durata_ms": 300,
+   "curva": "linear",
+   "tipo": "transizione",
+   "volte": 9,
+   "riferimenti": [
+    "chronically-online",
+    "pentagram-archive",
+    "the-spark"
+   ],
+   "proprieta": [
+    "width",
+    "all",
+    "opacity",
+    "background"
+   ],
+   "in": 3
+  },
+  {
+   "durata_ms": 150,
+   "curva": "cubic-bezier(0, 0, 0.2, 1)",
+   "tipo": "transizione",
+   "volte": 38,
+   "riferimenti": [
+    "lonely-planet-venezia",
+    "tailscale"
+   ],
+   "proprieta": [
+    "color",
+    "background-color"
+   ],
+   "in": 2
+  },
+  {
+   "durata_ms": 400,
+   "curva": "ease",
+   "tipo": "transizione",
+   "volte": 36,
+   "riferimenti": [
+    "chronically-online",
+    "follow-art"
+   ],
+   "proprieta": [
+    "border-radius",
+    "transform",
+    "margin-bottom",
+    "opacity",
+    "background"
+   ],
+   "in": 2
+  },
+  {
+   "durata_ms": 150,
+   "curva": "ease",
+   "tipo": "transizione",
+   "volte": 5,
+   "riferimenti": [
+    "bruno-simon",
+    "suno-studio"
+   ],
+   "proprieta": [
+    "transform",
+    "background-color",
+    "opacity"
+   ],
+   "in": 2
+  },
+  {
+   "durata_ms": 3000,
+   "curva": "cubic-bezier(0.34, 0.22, 0.47, 0.84)",
+   "tipo": "transizione",
+   "volte": 160,
+   "riferimenti": [
+    "shopify-renaissance"
+   ],
+   "proprieta": [
+    "stroke-dashoffset",
+    "stroke"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 1000,
+   "curva": "cubic-bezier(0.2, 1, 0.3, 1)",
+   "tipo": "transizione",
+   "volte": 112,
+   "riferimenti": [
+    "dich-fashion"
+   ],
+   "proprieta": [
+    "color",
+    "text-shadow"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 165,
+   "curva": "ease",
+   "tipo": "transizione",
+   "volte": 106,
+   "riferimenti": [
+    "aws-builder"
+   ],
+   "proprieta": [
+    "color"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 1670,
+   "curva": "linear",
+   "tipo": "continua",
+   "volte": 96,
+   "riferimenti": [
+    "dich-fashion"
+   ],
+   "proprieta": [
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 1000,
+   "curva": "ease-out",
+   "tipo": "animazione",
+   "volte": 96,
+   "riferimenti": [
+    "pixis"
+   ],
+   "proprieta": [
+    "transform",
+    "transformOrigin"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 300,
+   "curva": "cubic-bezier(0.25, 0.74, 0.22, 0.99)",
+   "tipo": "transizione",
+   "volte": 86,
+   "riferimenti": [
+    "follow-art"
+   ],
+   "proprieta": [
+    "color",
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 250,
+   "curva": "ease",
+   "tipo": "transizione",
+   "volte": 72,
+   "riferimenti": [
+    "aws-builder"
+   ],
+   "proprieta": [
+    "transform"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 1500,
+   "curva": "cubic-bezier(0.55, 0, 0.1, 1)",
+   "tipo": "transizione",
+   "volte": 55,
+   "riferimenti": [
+    "follow-art"
+   ],
+   "proprieta": [
+    "transform",
+    "opacity",
+    "font-size",
+    "background"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 200,
+   "curva": "cubic-bezier(0.77, 0, 0.175, 1)",
+   "tipo": "transizione",
+   "volte": 54,
+   "riferimenti": [
+    "jesko-jets"
+   ],
+   "proprieta": [
+    "all"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 600,
+   "curva": "cubic-bezier(0.41, 0.19, 0.13, 0.95)",
+   "tipo": "animazione",
+   "volte": 48,
+   "riferimenti": [
+    "shopify-renaissance"
+   ],
+   "proprieta": [
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 600,
+   "curva": "cubic-bezier(0.41, 0.19, 0.13, 0.95)",
+   "tipo": "transizione",
+   "volte": 46,
+   "riferimenti": [
+    "shopify-renaissance"
+   ],
+   "proprieta": [
+    "translate",
+    "scale",
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 500,
+   "curva": "ease",
+   "tipo": "transizione",
+   "volte": 41,
+   "riferimenti": [
+    "the-spark"
+   ],
+   "proprieta": [
+    "opacity",
+    "transform",
+    "color"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 200,
+   "curva": "ease-in",
+   "tipo": "transizione",
+   "volte": 40,
+   "riferimenti": [
+    "pixis"
+   ],
+   "proprieta": [
+    "transform",
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 450,
+   "curva": "cubic-bezier(0.23, 1, 0.32, 1)",
+   "tipo": "transizione",
+   "volte": 36,
+   "riferimenti": [
+    "aether-1"
+   ],
+   "proprieta": [
+    "color",
+    "background"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 900,
+   "curva": "linear",
+   "tipo": "continua",
+   "volte": 36,
+   "riferimenti": [
+    "dich-fashion"
+   ],
+   "proprieta": [
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 200,
+   "curva": "cubic-bezier(0.65, 0, 0.35, 1)",
+   "tipo": "transizione",
+   "volte": 35,
+   "riferimenti": [
+    "pixis"
+   ],
+   "proprieta": [
+    "width",
+    "transform",
+    "opacity",
+    "color",
+    "background-color"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 300,
+   "curva": "cubic-bezier(0.215, 0.61, 0.355, 1)",
+   "tipo": "transizione",
+   "volte": 35,
+   "riferimenti": [
+    "shopify-renaissance"
+   ],
+   "proprieta": [
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 200,
+   "curva": "cubic-bezier(0.4, 0, 0.2, 1)",
+   "tipo": "transizione",
+   "volte": 26,
+   "riferimenti": [
+    "tailscale"
+   ],
+   "proprieta": [
+    "transform",
+    "all",
+    "color"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 600,
+   "curva": "ease",
+   "tipo": "transizione",
+   "volte": 24,
+   "riferimenti": [
+    "aws-builder"
+   ],
+   "proprieta": [
+    "transform",
+    "grid-template-rows"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 40000,
+   "curva": "linear",
+   "tipo": "continua",
+   "volte": 21,
+   "riferimenti": [
+    "dich-fashion"
+   ],
+   "proprieta": [
+    "transform"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 4000,
+   "curva": "ease-out",
+   "tipo": "animazione",
+   "volte": 21,
+   "riferimenti": [
+    "shopify-renaissance"
+   ],
+   "proprieta": [
+    "stroke"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 550,
+   "curva": "cubic-bezier(0.23, 1, 0.32, 1)",
+   "tipo": "transizione",
+   "volte": 18,
+   "riferimenti": [
+    "aether-1"
+   ],
+   "proprieta": [
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 800,
+   "curva": "ease",
+   "tipo": "transizione",
+   "volte": 18,
+   "riferimenti": [
+    "aether-1"
+   ],
+   "proprieta": [
+    "background-position-x"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 500,
+   "curva": "cubic-bezier(0.4, 0, 0.2, 1)",
+   "tipo": "transizione",
+   "volte": 18,
+   "riferimenti": [
+    "pentagram-archive"
+   ],
+   "proprieta": [
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 500,
+   "curva": "cubic-bezier(0, 0, 0.65, 1)",
+   "tipo": "transizione",
+   "volte": 18,
+   "riferimenti": [
+    "pentagram-archive"
+   ],
+   "proprieta": [
+    "all"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 400,
+   "curva": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+   "tipo": "animazione",
+   "volte": 18,
+   "riferimenti": [
+    "shopify-renaissance"
+   ],
+   "proprieta": [
+    "transform"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 75,
+   "curva": "cubic-bezier(0.4, 0, 0.2, 1)",
+   "tipo": "transizione",
+   "volte": 18,
+   "riferimenti": [
+    "suno-studio"
+   ],
+   "proprieta": [
+    "color"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 10000,
+   "curva": "cubic-bezier(0.65, 0, 0.5, 0.5)",
+   "tipo": "continua",
+   "volte": 16,
+   "riferimenti": [
+    "pixis"
+   ],
+   "proprieta": [
+    "transform"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 400,
+   "curva": "cubic-bezier(0.84, 0, 0.16, 1)",
+   "tipo": "transizione",
+   "volte": 16,
+   "riferimenti": [
+    "shopify-renaissance"
+   ],
+   "proprieta": [
+    "all"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 2000,
+   "curva": "ease",
+   "tipo": "continua",
+   "volte": 15,
+   "riferimenti": [
+    "aether-1"
+   ],
+   "proprieta": [
+    "opacity",
+    "scale"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 1000,
+   "curva": "cubic-bezier(0.13, 0.46, 0.15, 0.92)",
+   "tipo": "animazione",
+   "volte": 15,
+   "riferimenti": [
+    "shopify-renaissance"
+   ],
+   "proprieta": [
+    "transform",
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 280,
+   "curva": "cubic-bezier(0.4, 0, 0.2, 1)",
+   "tipo": "transizione",
+   "volte": 12,
+   "riferimenti": [
+    "aws-builder"
+   ],
+   "proprieta": [
+    "transform"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 3000,
+   "curva": "cubic-bezier(0.4, 0, 0.2, 1)",
+   "tipo": "transizione",
+   "volte": 12,
+   "riferimenti": [
+    "suno-studio"
+   ],
+   "proprieta": [
+    "d"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 750,
+   "curva": "ease",
+   "tipo": "transizione",
+   "volte": 12,
+   "riferimenti": [
+    "wildlife-society"
+   ],
+   "proprieta": [
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 450,
+   "curva": "steps(1)",
+   "tipo": "continua",
+   "volte": 11,
+   "riferimenti": [
+    "follow-art"
+   ],
+   "proprieta": [
+    "transform"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 500,
+   "curva": "ease-in-out",
+   "tipo": "transizione",
+   "volte": 9,
+   "riferimenti": [
+    "dich-fashion"
+   ],
+   "proprieta": [
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 350,
+   "curva": "ease-out",
+   "tipo": "animazione",
+   "volte": 9,
+   "riferimenti": [
+    "dich-fashion"
+   ],
+   "proprieta": [
+    "transform",
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 500,
+   "curva": "cubic-bezier(0.2, 1, 0.3, 1)",
+   "tipo": "transizione",
+   "volte": 9,
+   "riferimenti": [
+    "dich-fashion"
+   ],
+   "proprieta": [
+    "width",
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 350,
+   "curva": "cubic-bezier(0.4, 0, 0.2, 1)",
+   "tipo": "transizione",
+   "volte": 8,
+   "riferimenti": [
+    "aws-builder"
+   ],
+   "proprieta": [
+    "transform"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 350,
+   "curva": "cubic-bezier(0.23, 1, 0.32, 1)",
+   "tipo": "transizione",
+   "volte": 8,
+   "riferimenti": [
+    "chronically-online"
+   ],
+   "proprieta": [
+    "all"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 100,
+   "curva": "ease",
+   "tipo": "transizione",
+   "volte": 8,
+   "riferimenti": [
+    "chronically-online"
+   ],
+   "proprieta": [
+    "color",
+    "background-color"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 600,
+   "curva": "ease-out",
+   "tipo": "transizione",
+   "volte": 8,
+   "riferimenti": [
+    "pixis"
+   ],
+   "proprieta": [
+    "transform",
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 1000,
+   "curva": "cubic-bezier(0.4, 0, 0.2, 1)",
+   "tipo": "transizione",
+   "volte": 8,
+   "riferimenti": [
+    "shopify-renaissance"
+   ],
+   "proprieta": [
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 2000,
+   "curva": "ease-in-out",
+   "tipo": "continua",
+   "volte": 8,
+   "riferimenti": [
+    "shopify-renaissance"
+   ],
+   "proprieta": [
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 400,
+   "curva": "cubic-bezier(0.55, 0, 0.1, 1)",
+   "tipo": "transizione",
+   "volte": 7,
+   "riferimenti": [
+    "follow-art"
+   ],
+   "proprieta": [
+    "transform"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 400,
+   "curva": "cubic-bezier(0.65, 0, 0.35, 1)",
+   "tipo": "transizione",
+   "volte": 7,
+   "riferimenti": [
+    "pixis"
+   ],
+   "proprieta": [
+    "transform"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 2500,
+   "curva": "ease",
+   "tipo": "continua",
+   "volte": 6,
+   "riferimenti": [
+    "aether-1"
+   ],
+   "proprieta": [
+    "transform",
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 300,
+   "curva": "ease-in-out",
+   "tipo": "transizione",
+   "volte": 6,
+   "riferimenti": [
+    "aether-1"
+   ],
+   "proprieta": [
+    "opacity",
+    "r"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 400,
+   "curva": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+   "tipo": "transizione",
+   "volte": 6,
+   "riferimenti": [
+    "aws-builder"
+   ],
+   "proprieta": [
+    "transform"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 680,
+   "curva": "ease",
+   "tipo": "animazione",
+   "volte": 6,
+   "riferimenti": [
+    "chronically-online"
+   ],
+   "proprieta": [
+    "transform",
+    "filter",
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 7800,
+   "curva": "ease-in-out",
+   "tipo": "continua",
+   "volte": 6,
+   "riferimenti": [
+    "chronically-online"
+   ],
+   "proprieta": [
+    "transform"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 720,
+   "curva": "ease",
+   "tipo": "animazione",
+   "volte": 6,
+   "riferimenti": [
+    "chronically-online"
+   ],
+   "proprieta": [
+    "transform",
+    "filter",
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 10400,
+   "curva": "ease-in-out",
+   "tipo": "continua",
+   "volte": 6,
+   "riferimenti": [
+    "chronically-online"
+   ],
+   "proprieta": [
+    "transform"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 660,
+   "curva": "ease",
+   "tipo": "animazione",
+   "volte": 6,
+   "riferimenti": [
+    "chronically-online"
+   ],
+   "proprieta": [
+    "transform",
+    "filter",
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 8900,
+   "curva": "ease-in-out",
+   "tipo": "continua",
+   "volte": 6,
+   "riferimenti": [
+    "chronically-online"
+   ],
+   "proprieta": [
+    "transform"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 750,
+   "curva": "ease",
+   "tipo": "animazione",
+   "volte": 6,
+   "riferimenti": [
+    "chronically-online"
+   ],
+   "proprieta": [
+    "transform",
+    "filter",
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 9600,
+   "curva": "ease-in-out",
+   "tipo": "continua",
+   "volte": 6,
+   "riferimenti": [
+    "chronically-online"
+   ],
+   "proprieta": [
+    "transform"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 640,
+   "curva": "ease",
+   "tipo": "animazione",
+   "volte": 6,
+   "riferimenti": [
+    "chronically-online"
+   ],
+   "proprieta": [
+    "transform",
+    "filter",
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 11300,
+   "curva": "ease-in-out",
+   "tipo": "continua",
+   "volte": 6,
+   "riferimenti": [
+    "chronically-online"
+   ],
+   "proprieta": [
+    "transform"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 780,
+   "curva": "ease",
+   "tipo": "animazione",
+   "volte": 6,
+   "riferimenti": [
+    "chronically-online"
+   ],
+   "proprieta": [
+    "transform",
+    "filter",
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 48000,
+   "curva": "linear",
+   "tipo": "continua",
+   "volte": 6,
+   "riferimenti": [
+    "jesko-jets"
+   ],
+   "proprieta": [
+    "transform"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 6000,
+   "curva": "linear",
+   "tipo": "continua",
+   "volte": 6,
+   "riferimenti": [
+    "pixis"
+   ],
+   "proprieta": [
+    "transform"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 4500,
+   "curva": "linear",
+   "tipo": "continua",
+   "volte": 6,
+   "riferimenti": [
+    "the-spark"
+   ],
+   "proprieta": [
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 800,
+   "curva": "cubic-bezier(0.24, 0.34, 0, 1)",
+   "tipo": "transizione",
+   "volte": 5,
+   "riferimenti": [
+    "aether-1"
+   ],
+   "proprieta": [
+    "color"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 300,
+   "curva": "steps(5)",
+   "tipo": "continua",
+   "volte": 5,
+   "riferimenti": [
+    "aether-1"
+   ],
+   "proprieta": [
+    "transform"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 1000,
+   "curva": "cubic-bezier(0.165, 0.84, 0.44, 1)",
+   "tipo": "transizione",
+   "volte": 5,
+   "riferimenti": [
+    "jesko-jets"
+   ],
+   "proprieta": [
+    "all"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 400,
+   "curva": "cubic-bezier(0.165, 0.84, 0.44, 1)",
+   "tipo": "transizione",
+   "volte": 5,
+   "riferimenti": [
+    "jesko-jets"
+   ],
+   "proprieta": [
+    "all"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 5000,
+   "curva": "cubic-bezier(0.215, 0.61, 0.355, 1)",
+   "tipo": "transizione",
+   "volte": 5,
+   "riferimenti": [
+    "ottografie"
+   ],
+   "proprieta": [
+    "background"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 520,
+   "curva": "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+   "tipo": "transizione",
+   "volte": 5,
+   "riferimenti": [
+    "shopify-renaissance"
+   ],
+   "proprieta": [
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 200,
+   "curva": "cubic-bezier(0, 0, 0.2, 1)",
+   "tipo": "transizione",
+   "volte": 5,
+   "riferimenti": [
+    "shopify-renaissance"
+   ],
+   "proprieta": [
+    "transform"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 150,
+   "curva": "ease-in-out",
+   "tipo": "transizione",
+   "volte": 4,
+   "riferimenti": [
+    "aws-builder"
+   ],
+   "proprieta": [
+    "transform"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 8200,
+   "curva": "ease-in-out",
+   "tipo": "continua",
+   "volte": 4,
+   "riferimenti": [
+    "chronically-online"
+   ],
+   "proprieta": [
+    "transform"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 20000,
+   "curva": "linear",
+   "tipo": "continua",
+   "volte": 4,
+   "riferimenti": [
+    "follow-art"
+   ],
+   "proprieta": [
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 1500,
+   "curva": "cubic-bezier(0.55, 0, 0.1, 1)",
+   "tipo": "animazione",
+   "volte": 4,
+   "riferimenti": [
+    "follow-art"
+   ],
+   "proprieta": [
+    "clipPath",
+    "transform"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 1000,
+   "curva": "cubic-bezier(0.23, 1, 0.32, 1)",
+   "tipo": "transizione",
+   "volte": 4,
+   "riferimenti": [
+    "jesko-jets"
+   ],
+   "proprieta": [
+    "all"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 500,
+   "curva": "linear",
+   "tipo": "transizione",
+   "volte": 4,
+   "riferimenti": [
+    "ottografie"
+   ],
+   "proprieta": [
+    "background"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 800,
+   "curva": "cubic-bezier(0.33, 1.4, 0.6, 1)",
+   "tipo": "transizione",
+   "volte": 4,
+   "riferimenti": [
+    "pixis"
+   ],
+   "proprieta": [
+    "transform"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 6000,
+   "curva": "cubic-bezier(0.45, 0.28, 0.34, 0.84)",
+   "tipo": "animazione",
+   "volte": 4,
+   "riferimenti": [
+    "shopify-renaissance"
+   ],
+   "proprieta": [
+    "strokeDashoffset"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 200,
+   "curva": "ease",
+   "tipo": "continua",
+   "volte": 4,
+   "riferimenti": [
+    "the-spark"
+   ],
+   "proprieta": [
+    "backgroundPositionX",
+    "backgroundPositionY"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 450,
+   "curva": "cubic-bezier(0.4, 0, 0.2, 1)",
+   "tipo": "transizione",
+   "volte": 3,
+   "riferimenti": [
+    "aws-builder"
+   ],
+   "proprieta": [
+    "transform"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 500,
+   "curva": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+   "tipo": "transizione",
+   "volte": 3,
+   "riferimenti": [
+    "aws-builder"
+   ],
+   "proprieta": [
+    "transform"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 32000,
+   "curva": "linear",
+   "tipo": "continua",
+   "volte": 3,
+   "riferimenti": [
+    "pixis"
+   ],
+   "proprieta": [
+    "transform"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 700,
+   "curva": "cubic-bezier(0.16, 1, 0.3, 1)",
+   "tipo": "transizione",
+   "volte": 3,
+   "riferimenti": [
+    "suno-studio"
+   ],
+   "proprieta": [
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 200,
+   "curva": "cubic-bezier(0.33, 1, 0.68, 1)",
+   "tipo": "transizione",
+   "volte": 3,
+   "riferimenti": [
+    "suno-studio"
+   ],
+   "proprieta": [
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 150000,
+   "curva": "linear",
+   "tipo": "continua",
+   "volte": 3,
+   "riferimenti": [
+    "tailscale"
+   ],
+   "proprieta": [
+    "transform"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 300,
+   "curva": "ease-in-out",
+   "tipo": "animazione",
+   "volte": 2,
+   "riferimenti": [
+    "aether-1"
+   ],
+   "proprieta": [
+    "opacity",
+    "r"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 500,
+   "curva": "cubic-bezier(0.165, 0.84, 0.44, 1)",
+   "tipo": "transizione",
+   "volte": 2,
+   "riferimenti": [
+    "aether-1"
+   ],
+   "proprieta": [
+    "transform",
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 220,
+   "curva": "cubic-bezier(0.4, 0, 0.2, 1)",
+   "tipo": "transizione",
+   "volte": 2,
+   "riferimenti": [
+    "aws-builder"
+   ],
+   "proprieta": [
+    "rx"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 690,
+   "curva": "ease",
+   "tipo": "animazione",
+   "volte": 2,
+   "riferimenti": [
+    "chronically-online"
+   ],
+   "proprieta": [
+    "transform",
+    "filter",
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 13000,
+   "curva": "ease-in-out",
+   "tipo": "continua",
+   "volte": 2,
+   "riferimenti": [
+    "chronically-online"
+   ],
+   "proprieta": [
+    "transform"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 750,
+   "curva": "cubic-bezier(0.16, 1, 0.3, 1)",
+   "tipo": "transizione",
+   "volte": 2,
+   "riferimenti": [
+    "dich-fashion"
+   ],
+   "proprieta": [
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 60000,
+   "curva": "linear",
+   "tipo": "continua",
+   "volte": 2,
+   "riferimenti": [
+    "follow-art"
+   ],
+   "proprieta": [
+    "transform"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 50000,
+   "curva": "linear",
+   "tipo": "continua",
+   "volte": 2,
+   "riferimenti": [
+    "follow-art"
+   ],
+   "proprieta": [
+    "transform"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 400,
+   "curva": "ease-in",
+   "tipo": "transizione",
+   "volte": 2,
+   "riferimenti": [
+    "pixis"
+   ],
+   "proprieta": [
+    "opacity",
+    "transform"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 400,
+   "curva": "ease-out",
+   "tipo": "transizione",
+   "volte": 2,
+   "riferimenti": [
+    "pixis"
+   ],
+   "proprieta": [
+    "transform"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 600,
+   "curva": "cubic-bezier(0.4, 0, 0.2, 1)",
+   "tipo": "transizione",
+   "volte": 2,
+   "riferimenti": [
+    "shopify-renaissance"
+   ],
+   "proprieta": [
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 300,
+   "curva": "ease-out",
+   "tipo": "transizione",
+   "volte": 2,
+   "riferimenti": [
+    "suno-studio"
+   ],
+   "proprieta": [
+    "transform",
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 350,
+   "curva": "ease",
+   "tipo": "transizione",
+   "volte": 1,
+   "riferimenti": [
+    "aether-1"
+   ],
+   "proprieta": [
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 135,
+   "curva": "cubic-bezier(0.165, 0.84, 0.44, 1)",
+   "tipo": "transizione",
+   "volte": 1,
+   "riferimenti": [
+    "aws-builder"
+   ],
+   "proprieta": [
+    "transform"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 300,
+   "curva": "ease",
+   "tipo": "animazione",
+   "volte": 1,
+   "riferimenti": [
+    "aws-builder"
+   ],
+   "proprieta": [
+    "transform"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 600,
+   "curva": "cubic-bezier(0.4, 1.6, 0.65, 1)",
+   "tipo": "animazione",
+   "volte": 1,
+   "riferimenti": [
+    "bruno-simon"
+   ],
+   "proprieta": [
+    "transform"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 500,
+   "curva": "ease-out",
+   "tipo": "animazione",
+   "volte": 1,
+   "riferimenti": [
+    "dich-fashion"
+   ],
+   "proprieta": [
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 750,
+   "curva": "ease-out",
+   "tipo": "animazione",
+   "volte": 1,
+   "riferimenti": [
+    "dich-fashion"
+   ],
+   "proprieta": [
+    "transform",
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 500,
+   "curva": "ease",
+   "tipo": "continua",
+   "volte": 1,
+   "riferimenti": [
+    "pentagram-archive"
+   ],
+   "proprieta": [
+    "opacity"
+   ],
+   "in": 1
+  },
+  {
+   "durata_ms": 400,
+   "curva": "ease",
+   "tipo": "animazione",
+   "volte": 1,
+   "riferimenti": [
+    "tailscale"
+   ],
+   "proprieta": [
+    "transform"
+   ],
+   "in": 1
+  }
+ ],
+ "campoDurate": {
+  "aether-1": [
+   300,
+   800
+  ],
+  "aws-builder": [
+   135,
+   1000
+  ],
+  "bruno-simon": [
+   150,
+   600
+  ],
+  "chronically-online": [
+   100,
+   780
+  ],
+  "dich-fashion": [
+   200,
+   1000
+  ],
+  "follow-art": [
+   300,
+   1500
+  ],
+  "jesko-jets": [
+   200,
+   1000
+  ],
+  "lonely-planet-venezia": [
+   150,
+   150
+  ],
+  "ottografie": [
+   500,
+   5000
+  ],
+  "pentagram-archive": [
+   150,
+   1000
+  ],
+  "pixis": [
+   200,
+   1000
+  ],
+  "shopify-renaissance": [
+   150,
+   6000
+  ],
+  "suno-studio": [
+   75,
+   3000
+  ],
+  "tailscale": [
+   150,
+   400
+  ],
+  "the-spark": [
+   300,
+   1000
+  ],
+  "wildlife-society": [
+   300,
+   750
+  ]
+ },
+ "forme": {
+  "aether-1": {
+   "pillole": 1,
+   "raggi": []
+  },
+  "aws-builder": {
+   "pillole": 0,
+   "raggi": [
+    0,
+    2
+   ]
+  },
+  "chronically-online": {
+   "pillole": 0,
+   "raggi": [
+    18,
+    28.8,
+    32
+   ]
+  },
+  "jesko-jets": {
+   "pillole": 1,
+   "raggi": []
+  },
+  "lonely-planet-venezia": {
+   "pillole": 1,
+   "raggi": []
+  },
+  "pentagram-archive": {
+   "pillole": 1,
+   "raggi": [
+    4
+   ]
+  },
+  "shopify-renaissance": {
+   "pillole": 1,
+   "raggi": [
+    3,
+    8
+   ]
+  },
+  "suno-studio": {
+   "pillole": 1,
+   "raggi": []
+  },
+  "tailscale": {
+   "pillole": 0,
+   "raggi": [
+    0,
+    6,
+    8
+   ]
+  },
+  "wildlife-society": {
+   "pillole": 0,
+   "raggi": [
+    2
+   ]
+  }
+ },
+ "visione": null,
+ "composta_da": {
+  "incarico": "design/incarichi/05-confronto.md",
+  "strumento": "scripts/base-estetica.mjs (design-system-generator 0.56.2)",
+  "comando": "node base-estetica.mjs <specchio dei valori> --uscita base.json, senza --visione",
+  "specchio": "cartella di collegamenti ai file design/riferimenti/<sito>/valori/*.json, con i file esclusi o corretti elencati in «correzioni»; i file derivati stanno nella cartella di lavoro e le loro prove puntano alle fonti vere"
+ },
+ "correzioni": {
+  "esclusi": [
+   {
+    "file": "aether-1/valori/testo-specs-dom.json",
+    "motivo": "non è JSON: testo del DOM salvato con estensione .json; lo stesso testo è in testo-specs-dom.txt. Lo strumento si ferma su questo file: da rinominare a cura di chi ha visitato aether-1"
+   }
+  ],
+  "colori_tolti": [
+   {
+    "file": "lonely-planet-venezia/valori/desktop-primo-schermo.json",
+    "motivo": "oklch() letto male da valori.js (#0000e5, #010000, #01005b); caratteri, forme e movimento del file restano"
+   },
+   {
+    "file": "lonely-planet-venezia/valori/desktop-testo-lungo.json",
+    "motivo": "oklch() letto male da valori.js (#0000e5, #010000, #01005b); caratteri, forme e movimento del file restano"
+   },
+   {
+    "file": "lonely-planet-venezia/valori/telefono-primo-schermo.json",
+    "motivo": "oklch() letto male da valori.js (#0000e5, #010000, #01005b); caratteri, forme e movimento del file restano"
+   },
+   {
+    "file": "lonely-planet-venezia/valori/telefono-testo-lungo.json",
+    "motivo": "oklch() letto male da valori.js (#0000e5, #010000, #01005b); caratteri, forme e movimento del file restano"
+   }
+  ],
+  "aggiunti_da_fonti_del_progetto": [
+   {
+    "riferimento": "lonely-planet-venezia",
+    "che_cosa": "colori risolti con canvas (fondo #f2f2f2 e bianco, testata, footer #1f2528, etichetta autore #fece1e, riquadro autore #fdebd5, promozione #ccdab8, chip #01255c, filo #87d2ff, testo #1f2528, collegamento #0046ba)",
+    "fonte": "lonely-planet-venezia/valori/colori-risolti-fondi.json",
+    "quota": "per conteggio di elementi; 0,005 nominale per testo e collegamento"
+   },
+   {
+    "riferimento": "bruno-simon",
+    "che_cosa": "caratteri dichiarati nel CSS: Amatic SC 700 (titoli), Nunito 400/700/900 (testo)",
+    "fonte": "bruno-simon/fonte/index.css",
+    "quota": 0
+   },
+   {
+    "riferimento": "dich-fashion",
+    "che_cosa": "fondi per sezione campionati dai pixel: lilla #cfb8ff, orchidea #e8a5f3, antracite #383534",
+    "fonte": "osservazioni.json «fondo per sezione» e foto delle sezioni",
+    "quota": "0,005 nominale"
+   },
+   {
+    "riferimento": "follow-art",
+    "che_cosa": "fondo verde-grigio #8e9487 campionato dai pixel (FAQ)",
+    "fonte": "osservazioni.json «fondo per sezione» e foto d-08-faq-overlay-nascosto.png",
+    "quota": "0,005 nominale"
+   }
+  ]
+ },
+ "avvertenze": {
+  "aether-1": [
+   "i file della prima visita (desktop- e telefono-schermata-di-caricamento.json) hanno misurato il DOM nascosto della schermata di riserva (titoli a 54 px): non descrivono tutto ciò che si vede; i file w-* della seconda visita (WebGL in software, 2-5 fps) sì",
+   "aether-1/valori/testo-specs-dom.json non è JSON (testo del DOM salvato come .json): escluso, lo stesso testo sta in testo-specs-dom.txt"
+  ],
+  "aws-builder": [
+   "nessuna avvertenza particolare; i valori sono del primo schermo con e senza banner e dell'articolo con codice"
+  ],
+  "bruno-simon": [
+   "la scena 3D non è nel DOM: i colori della scena (pavimento viola scuro, croci viola, anello bianco, tramonto, notte) non sono misurati; il solo colore misurato è #251f2b (pagina senza WebGL)",
+   "Amatic SC e Nunito sono caratteri dichiarati nel CSS (fonte/index.css), non misurati nella pagina resa: quota 0"
+  ],
+  "chronically-online": [
+   "il fondo del primo schermo è #00000033 su nero; il colore dell'articolo (#7b34ce) cambia con il contenuto"
+  ],
+  "dich-fashion": [
+   "i fondi per sezione pesca, lilla, orchidea, antracite e nero sono campionati dai pixel delle foto (osservazioni.json «fondo per sezione»): quota nominale 0,005 per lilla, orchidea e antracite",
+   "la seconda visita è a 1024x576 e 1,9-3,8 fps"
+  ],
+  "follow-art": [
+   "valori misurati con il velo di caricamento nascosto da script nella prima visita; il verde-grigio #8e9487 è campionato dai pixel (quota nominale 0,005)"
+  ],
+  "jesko-jets": [
+   "il fondo misurato #fff8ed (quota 0,92) è il fondo sotto le immagini: il primo schermo si vede come una fotografia scura con testo bianco"
+  ],
+  "lonely-planet-venezia": [
+   "valori.js legge male i colori oklch(): i colori dei file di misura (#0000e5, #010000, #01005b) non sono attendibili e sono stati tolti dalla base; valgono i colori risolti con canvas (colori-risolti-fondi.json), con quota per conteggio di elementi",
+   "forme, caratteri e movimento dei quattro file sono invece validi e restano"
+  ],
+  "ottografie": [
+   "il colore delle foto non è misurato (media 0): vale il fondo #f5f0eb e il testo #181716"
+  ],
+  "pentagram-archive": [
+   "l'interfaccia non ha colore proprio: il colore sta nelle immagini, che la base non misura"
+  ],
+  "pixis": [
+   "nessuna avvertenza particolare"
+  ],
+  "shopify-renaissance": [
+   "il primo schermo è un dipinto scuro: il nero misurato (quota 0,984) è il fondo sotto il dipinto, che non è misurato; i capitoli successivi sono tavole chiare (#dcdcd0, #f7f7ee)"
+  ],
+  "suno-studio": [
+   "Editorial New è riportato da valori.js come ui-serif (dedotto dall'elenco dei caratteri caricati)"
+  ],
+  "tailscale": [
+   "i nomi con hash (__inter_982c6a, __inter_935cc1, __mdio_da76f7, __MDIOFont_8d6c39) sono caricamenti web delle famiglie Inter e MDIO, contati come famiglie diverse dallo strumento"
+  ],
+  "the-spark": [
+   "valori.js non misura il canvas: fondo #ffffff e testo bianco o nero sono del DOM (didascalie e cruscotto); le scene dipinte non sono misurate"
+  ],
+  "wildlife-society": [
+   "la quota del fondo #272e1d (0,898) conta anche sezioni oltre l'eroe e il colore sotto le immagini: il primo schermo è chiaro, con fotografia e blocchi verdi sotto il titolo"
+  ]
+ },
+ "tempi_visibili": {
+  "nota": "Durate visibili misurate con movimento-visibile.mjs sugli screencast, riportate come sono in osservazioni.json (tutte, senza medie né mediane). Dipendono dalla cadenza della registrazione (33-150 ms) e dalla macchina; con WebGL in software (aether-1, bruno-simon, dich-fashion, the-spark) i tempi sono anche della macchina. Non sono durate CSS: quelle sono in «movimento» e «campoDurate».",
+  "campo_della_durata_visibile_per_tipo": {
+   "altro": {
+    "n": 6,
+    "min": 0,
+    "max": 4241,
+    "riferimenti": [
+     "aether-1",
+     "follow-art",
+     "ottografie",
+     "pentagram-archive",
+     "tailscale",
+     "the-spark"
+    ]
+   },
+   "apertura": {
+    "n": 24,
+    "min": 0,
+    "max": 1272,
+    "riferimenti": [
+     "aws-builder",
+     "chronically-online",
+     "dich-fashion",
+     "follow-art",
+     "jesko-jets",
+     "lonely-planet-venezia",
+     "ottografie",
+     "pentagram-archive",
+     "pixis",
+     "shopify-renaissance",
+     "suno-studio",
+     "tailscale",
+     "wildlife-society"
+    ]
+   },
+   "chiusura": {
+    "n": 18,
+    "min": 0,
+    "max": 1284,
+    "riferimenti": [
+     "aws-builder",
+     "chronically-online",
+     "dich-fashion",
+     "follow-art",
+     "jesko-jets",
+     "lonely-planet-venezia",
+     "ottografie",
+     "pentagram-archive",
+     "pixis",
+     "shopify-renaissance",
+     "suno-studio",
+     "tailscale",
+     "wildlife-society"
+    ]
+   },
+   "passaggio del mouse": {
+    "n": 4,
+    "min": 167,
+    "max": 450,
+    "riferimenti": [
+     "chronically-online",
+     "dich-fashion",
+     "follow-art",
+     "jesko-jets"
+    ]
+   },
+   "arrivo del titolo": {
+    "n": 3,
+    "min": 816,
+    "max": 3217,
+    "riferimenti": [
+     "chronically-online",
+     "the-spark"
+    ]
+   },
+   "elenco apribile": {
+    "n": 1,
+    "min": 885,
+    "max": 885,
+    "riferimenti": [
+     "jesko-jets"
+    ]
+   },
+   "carosello": {
+    "n": 2,
+    "min": 466,
+    "max": 629,
+    "riferimenti": [
+     "lonely-planet-venezia",
+     "suno-studio"
+    ]
+   },
+   "scorrimento": {
+    "n": 3,
+    "min": 947,
+    "max": 2269,
+    "riferimenti": [
+     "ottografie",
+     "shopify-renaissance"
+    ]
+   }
+  },
+  "misure": [
+   {
+    "riferimento": "aether-1",
+    "gesto": "etichetta del cursore dopo il clic",
+    "ambito": "computer, clic su Ask Aether",
+    "tipo": "altro",
+    "misure": {
+     "durata_visibile_ms": 966,
+     "meta_ms": 532,
+     "nove_decimi_ms": 884
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/aether-1/osservazioni.json",
+    "evidenze": [
+     "riferimenti/aether-1/foto/004-desktop-ask-aether.png",
+     "riferimenti/aether-1/video/02-ask-aether-desktop.mp4",
+     "riferimenti/aether-1/video/m-02-ask/misure.json"
+    ]
+   },
+   {
+    "riferimento": "aether-1",
+    "gesto": "transizione di colore del testo",
+    "ambito": "computer, schermata di riserva",
+    "tipo": "altro",
+    "misure": {
+     "durata_ms": 800
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/aether-1/osservazioni.json",
+    "evidenze": [
+     "riferimenti/aether-1/valori/desktop-schermata-di-caricamento.json"
+    ]
+   },
+   {
+    "riferimento": "aether-1",
+    "gesto": "pannello di menu a vetro",
+    "ambito": "computer 800x450, clic",
+    "tipo": "altro",
+    "misure": {
+     "apertura_visibile_ms": 721,
+     "apertura_meta_ms": 269,
+     "chiusura_visibile_ms": 376,
+     "chiusura_meta_ms": 169
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/aether-1/osservazioni.json",
+    "evidenze": [
+     "riferimenti/aether-1/foto/w12-800-menu-aperto.png",
+     "riferimenti/aether-1/video/w02-menu-apre-chiude-800x450.mp4",
+     "riferimenti/aether-1/video/mw02-menu-zona/tratto-4.jpg",
+     "riferimenti/aether-1/video/mw02-menu-zona/tratto-5.jpg"
+    ]
+   },
+   {
+    "riferimento": "aether-1",
+    "gesto": "campo per fare domande (Ask Aether)",
+    "ambito": "computer 800x450, clic",
+    "tipo": "altro",
+    "misure": {
+     "chiusura_visibile_ms": 239
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/aether-1/osservazioni.json",
+    "evidenze": [
+     "riferimenti/aether-1/foto/w16-800-ask-aether-aperto.png",
+     "riferimenti/aether-1/video/w03-ask-chiude-riapre-800x450.mp4",
+     "riferimenti/aether-1/video/mw03-ask/tratto-1.jpg"
+    ]
+   },
+   {
+    "riferimento": "aws-builder",
+    "gesto": "apertura del menu laterale",
+    "ambito": "telefono pulsante",
+    "tipo": "apertura",
+    "misure": {
+     "durata_visibile_ms": 516,
+     "meta_ms": 33,
+     "nove_decimi_ms": 66
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/aws-builder/osservazioni.json",
+    "evidenze": [
+     "riferimenti/aws-builder/movimento-m-nav.txt",
+     "riferimenti/aws-builder/movimento-m-nav/tratto-1.jpg"
+    ]
+   },
+   {
+    "riferimento": "aws-builder",
+    "gesto": "chiusura del menu laterale",
+    "ambito": "telefono tasto Esc",
+    "tipo": "chiusura",
+    "misure": {
+     "durata_visibile_ms": 374,
+     "meta_ms": 234,
+     "nove_decimi_ms": 300
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/aws-builder/osservazioni.json",
+    "evidenze": [
+     "riferimenti/aws-builder/movimento-m-nav.txt",
+     "riferimenti/aws-builder/movimento-m-nav/tratto-2.jpg"
+    ]
+   },
+   {
+    "riferimento": "aws-builder",
+    "gesto": "scheletri di caricamento",
+    "ambito": "computer arrivo",
+    "tipo": "altro",
+    "misure": {
+     "visibile_per_ciclo_ms": 870
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/aws-builder/osservazioni.json",
+    "evidenze": [
+     "riferimenti/aws-builder/movimento-d-arrivo.txt",
+     "riferimenti/aws-builder/movimento-d-arrivo/tratto-2.jpg"
+    ]
+   },
+   {
+    "riferimento": "bruno-simon",
+    "gesto": "pannello di menu con scena 3D per pagina",
+    "ambito": "computer 800x450, clic",
+    "tipo": "altro",
+    "misure": {
+     "chiusura_visibile_ms": 283,
+     "chiusura_meta_ms": 67
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/bruno-simon/osservazioni.json",
+    "evidenze": [
+     "riferimenti/bruno-simon/foto/w07-800-menu-aperto.png",
+     "riferimenti/bruno-simon/foto/w08-800-menu-tab2.png",
+     "riferimenti/bruno-simon/foto/w09-800-menu-tab3.png",
+     "riferimenti/bruno-simon/foto/w10-12-foglio-menu-tab4-5-6.png",
+     "riferimenti/bruno-simon/video/w02-menu-chiude-mappa-800x450.mp4",
+     "riferimenti/bruno-simon/video/mw02-menu-mappa/tratto-2.jpg",
+     "riferimenti/bruno-simon/valori/w-800x450-mappa-aperta.json"
+    ]
+   },
+   {
+    "riferimento": "chronically-online",
+    "gesto": "apertura del pannello di menu",
+    "ambito": "computer 1440x900, clic",
+    "tipo": "apertura",
+    "misure": {
+     "durata_visibile_ms": 974,
+     "meta_ms": 249,
+     "nove_decimi_ms": 483
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/chronically-online/osservazioni.json",
+    "evidenze": [
+     "riferimenti/chronically-online/foto/005-desktop-menu-aperto.png",
+     "riferimenti/chronically-online/video/02-menu-desktop.mp4",
+     "riferimenti/chronically-online/video/m-02-menu-desktop/misure.json"
+    ]
+   },
+   {
+    "riferimento": "chronically-online",
+    "gesto": "chiusura del pannello di menu",
+    "ambito": "computer 1440x900, clic",
+    "tipo": "chiusura",
+    "misure": {
+     "durata_visibile_ms": 366,
+     "meta_ms": 300,
+     "nove_decimi_ms": 300
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/chronically-online/osservazioni.json",
+    "evidenze": [
+     "riferimenti/chronically-online/video/03-menu-chiusura-desktop.mp4",
+     "riferimenti/chronically-online/video/m-03-menu-chiusura-desktop/misure.json"
+    ]
+   },
+   {
+    "riferimento": "chronically-online",
+    "gesto": "apertura del pannello di menu",
+    "ambito": "telefono 390x844",
+    "tipo": "apertura",
+    "misure": {
+     "durata_visibile_ms": 750,
+     "meta_ms": 283,
+     "nove_decimi_ms": 566
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/chronically-online/osservazioni.json",
+    "evidenze": [
+     "riferimenti/chronically-online/foto/015-telefono-menu-aperto.png",
+     "riferimenti/chronically-online/video/07-menu-telefono.mp4",
+     "riferimenti/chronically-online/video/m-07-menu-tel/misure.json"
+    ]
+   },
+   {
+    "riferimento": "chronically-online",
+    "gesto": "chiusura del pannello di menu",
+    "ambito": "telefono 390x844",
+    "tipo": "chiusura",
+    "misure": {
+     "durata_visibile_ms": 552,
+     "meta_ms": 133,
+     "nove_decimi_ms": 283
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/chronically-online/osservazioni.json",
+    "evidenze": [
+     "riferimenti/chronically-online/video/07-menu-telefono.mp4",
+     "riferimenti/chronically-online/video/m-07-menu-tel/misure.json"
+    ]
+   },
+   {
+    "riferimento": "chronically-online",
+    "gesto": "passaggio del mouse sulla card",
+    "ambito": "computer 1440x900",
+    "tipo": "passaggio del mouse",
+    "misure": {
+     "durata_visibile_ms": 333,
+     "meta_ms": 100
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/chronically-online/osservazioni.json",
+    "evidenze": [
+     "riferimenti/chronically-online/foto/007-desktop-hover-card.png",
+     "riferimenti/chronically-online/video/04-hover-card-desktop.mp4",
+     "riferimenti/chronically-online/video/m-04-hover/misure.json"
+    ]
+   },
+   {
+    "riferimento": "chronically-online",
+    "gesto": "titolo del primo schermo composto per carattere",
+    "ambito": "computer 1440x900, arrivo",
+    "tipo": "arrivo del titolo",
+    "misure": {
+     "durata_visibile_ms": 816,
+     "meta_ms": 383,
+     "nove_decimi_ms": 649
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/chronically-online/osservazioni.json",
+    "evidenze": [
+     "riferimenti/chronically-online/video/01-arrivo-desktop.mp4",
+     "riferimenti/chronically-online/video/m01-arrivo/misure.json"
+    ]
+   },
+   {
+    "riferimento": "chronically-online",
+    "gesto": "titolo del primo schermo con movimento ridotto",
+    "ambito": "computer 1440x900, prefers-reduced-motion",
+    "tipo": "arrivo del titolo",
+    "misure": {
+     "durata_visibile_ms": 866,
+     "meta_ms": 367
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/chronically-online/osservazioni.json",
+    "evidenze": [
+     "riferimenti/chronically-online/video/08-arrivo-movimento-ridotto.mp4",
+     "riferimenti/chronically-online/video/m-08-ridotto/misure.json"
+    ]
+   },
+   {
+    "riferimento": "dich-fashion",
+    "gesto": "apertura del menu a tela intera",
+    "ambito": "computer 1440x900, mouse",
+    "tipo": "apertura",
+    "misure": {
+     "durata_visibile_ms": 883,
+     "meta_cambiamento_ms": 367,
+     "nove_decimi_ms": 650
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/dich-fashion/osservazioni.json",
+    "evidenze": [
+     "riferimenti/dich-fashion/video/d-02-menu-apri-chiudi.mp4",
+     "riferimenti/dich-fashion/mov/d-02-menu/tratto-2.jpg"
+    ]
+   },
+   {
+    "riferimento": "dich-fashion",
+    "gesto": "chiusura del menu a tela intera",
+    "ambito": "computer 1440x900, mouse",
+    "tipo": "chiusura",
+    "misure": {
+     "durata_visibile_ms": 982,
+     "meta_cambiamento_ms": 100,
+     "nove_decimi_ms": 316
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/dich-fashion/osservazioni.json",
+    "evidenze": [
+     "riferimenti/dich-fashion/video/d-02-menu-apri-chiudi.mp4",
+     "riferimenti/dich-fashion/mov/d-02-menu/tratto-31.jpg"
+    ]
+   },
+   {
+    "riferimento": "dich-fashion",
+    "gesto": "pulsante primario al passaggio del mouse",
+    "ambito": "computer 1440x900, mouse",
+    "tipo": "passaggio del mouse",
+    "misure": {
+     "durata_visibile_ms": 183,
+     "meta_cambiamento_ms": 67
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/dich-fashion/osservazioni.json",
+    "evidenze": [
+     "riferimenti/dich-fashion/video/d-03-hover-discover.mp4",
+     "riferimenti/dich-fashion/mov/d-03-hover/tratto-1.jpg"
+    ]
+   },
+   {
+    "riferimento": "dich-fashion",
+    "gesto": "titolo che scorre dietro l'oggetto",
+    "ambito": "computer, a riposo",
+    "tipo": "arrivo del titolo",
+    "misure": {
+     "durata_giro_ms": 40000
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/dich-fashion/osservazioni.json",
+    "evidenze": [
+     "riferimenti/dich-fashion/foto/w03-1024-home-dopo-discover.png",
+     "riferimenti/dich-fashion/foto/w09-1024-hero-mouse-destra.png",
+     "riferimenti/dich-fashion/valori/w-1024x576-hero-webgl.json"
+    ]
+   },
+   {
+    "riferimento": "dich-fashion",
+    "gesto": "tendina del menu dall'alto",
+    "ambito": "computer 1024x576, clic sintetico",
+    "tipo": "altro",
+    "misure": {
+     "tratti_visibili_ms": [
+      451,
+      472,
+      499
+     ]
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/dich-fashion/osservazioni.json",
+    "evidenze": [
+     "riferimenti/dich-fashion/video/w02-menu-apre-chiude-1024x576.mp4",
+     "riferimenti/dich-fashion/video/mw02-menu/foglio.png",
+     "riferimenti/dich-fashion/video/mw02-menu/tratto-4.jpg"
+    ]
+   },
+   {
+    "riferimento": "follow-art",
+    "gesto": "apertura di una risposta della FAQ",
+    "ambito": "computer 1440x900, mouse, stato forzato (velo nascosto)",
+    "tipo": "apertura",
+    "misure": {
+     "durata_visibile_ms": 733,
+     "meta_cambiamento_ms": 133,
+     "nove_decimi_ms": 466
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/follow-art/osservazioni.json",
+    "evidenze": [
+     "riferimenti/follow-art/video/d-02-faq-apri-chiudi.mp4",
+     "riferimenti/follow-art/mov/d-02-faq/tratto-1.jpg"
+    ]
+   },
+   {
+    "riferimento": "follow-art",
+    "gesto": "chiusura di una risposta della FAQ",
+    "ambito": "computer 1440x900, mouse, stato forzato (velo nascosto)",
+    "tipo": "chiusura",
+    "misure": {
+     "durata_visibile_ms": 782,
+     "meta_cambiamento_ms": 433,
+     "nove_decimi_ms": 633
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/follow-art/osservazioni.json",
+    "evidenze": [
+     "riferimenti/follow-art/video/d-02-faq-apri-chiudi.mp4",
+     "riferimenti/follow-art/mov/d-02-faq/tratto-2.jpg"
+    ]
+   },
+   {
+    "riferimento": "follow-art",
+    "gesto": "interruttore dei piani",
+    "ambito": "computer 1440x900, mouse, stato forzato",
+    "tipo": "altro",
+    "misure": {
+     "durata_visibile_ms": 0
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/follow-art/osservazioni.json",
+    "evidenze": [
+     "riferimenti/follow-art/video/d-03-pricing-mensile.mp4",
+     "riferimenti/follow-art/mov/d-03-pricing/tratto-1.jpg"
+    ]
+   },
+   {
+    "riferimento": "follow-art",
+    "gesto": "apertura del menu a tela intera",
+    "ambito": "telefono 390x844, tocco emulato come mouse",
+    "tipo": "apertura",
+    "misure": {
+     "durata_visibile_ms": 433,
+     "meta_cambiamento_ms": 100,
+     "nove_decimi_ms": 233
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/follow-art/osservazioni.json",
+    "evidenze": [
+     "riferimenti/follow-art/video/t-01-menu-apri.mp4",
+     "riferimenti/follow-art/mov/t-01-menu/tratto-1.jpg"
+    ]
+   },
+   {
+    "riferimento": "follow-art",
+    "gesto": "chiusura del menu a tela intera",
+    "ambito": "telefono 390x844, clic da script",
+    "tipo": "chiusura",
+    "misure": {
+     "durata_visibile_ms": 399,
+     "meta_cambiamento_ms": 66,
+     "nove_decimi_ms": 200
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/follow-art/osservazioni.json",
+    "evidenze": [
+     "riferimenti/follow-art/video/t-02-menu-chiudi.mp4",
+     "riferimenti/follow-art/mov/t-02-menu-chiudi/tratto-1.jpg"
+    ]
+   },
+   {
+    "riferimento": "follow-art",
+    "gesto": "velo di caricamento con WebGL",
+    "ambito": "computer, arrivo e ricarica",
+    "tipo": "altro",
+    "misure": {
+     "durata_titolo_ms": 1500
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/follow-art/osservazioni.json",
+    "evidenze": [
+     "riferimenti/follow-art/video/w04-ricarica-velo-e-intro.mp4",
+     "riferimenti/follow-art/video/mw04-ricarica/foglio.png"
+    ]
+   },
+   {
+    "riferimento": "follow-art",
+    "gesto": "cambio di colore delle voci della barra",
+    "ambito": "computer, hover su Pricing e Login",
+    "tipo": "passaggio del mouse",
+    "misure": {
+     "durata_visibile_ms": 167,
+     "meta_ms": 67,
+     "durata_css_ms": 300
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/follow-art/osservazioni.json",
+    "evidenze": [
+     "riferimenti/follow-art/video/mw05-nav/tratto-1.jpg",
+     "riferimenti/follow-art/valori/w-desktop-1440-intro-webgl.json"
+    ]
+   },
+   {
+    "riferimento": "jesko-jets",
+    "gesto": "apertura del pannello d'azione",
+    "ambito": "computer 1440x900",
+    "tipo": "apertura",
+    "misure": {
+     "durata_visibile_ms": 851,
+     "meta_cambiamento_ms": 150,
+     "nove_decimi_ms": 483
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/jesko-jets/osservazioni.json",
+    "evidenze": [
+     "riferimenti/jesko-jets/video/05-pannello-apertura-desktop.mp4",
+     "riferimenti/jesko-jets/video/m-05-pannello-apertura/misure.json"
+    ]
+   },
+   {
+    "riferimento": "jesko-jets",
+    "gesto": "chiusura del pannello d'azione con il comando di chiusura",
+    "ambito": "computer 1440x900",
+    "tipo": "chiusura",
+    "misure": {
+     "durata_visibile_ms": 866,
+     "meta_cambiamento_ms": 100,
+     "nove_decimi_ms": 317
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/jesko-jets/osservazioni.json",
+    "evidenze": [
+     "riferimenti/jesko-jets/video/04-pannello-chiusura-esc-desktop.mp4",
+     "riferimenti/jesko-jets/video/m-04-pannello-chiusura/misure.json"
+    ]
+   },
+   {
+    "riferimento": "jesko-jets",
+    "gesto": "voci a fisarmonica",
+    "ambito": "computer 1440x900",
+    "tipo": "elenco apribile",
+    "misure": {
+     "durata_visibile_ms": 885,
+     "meta_cambiamento_ms": 235
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/jesko-jets/osservazioni.json",
+    "evidenze": [
+     "riferimenti/jesko-jets/video/03-accordion-desktop.mp4",
+     "riferimenti/jesko-jets/video/m-03-accordion/misure.json"
+    ]
+   },
+   {
+    "riferimento": "jesko-jets",
+    "gesto": "scorrimento a un collegamento d'àncora",
+    "ambito": "computer 1440x900",
+    "tipo": "scorrimento",
+    "misure": {
+     "durata_ms": 1050
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/jesko-jets/osservazioni.json",
+    "evidenze": [
+     "riferimenti/jesko-jets/video/06-hover-nav-ancora-desktop.mp4"
+    ]
+   },
+   {
+    "riferimento": "jesko-jets",
+    "gesto": "hover sulle voci di navigazione",
+    "ambito": "computer 1440x900",
+    "tipo": "passaggio del mouse",
+    "misure": {
+     "durata_visibile_ms": 450,
+     "meta_cambiamento_ms": 66
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/jesko-jets/osservazioni.json",
+    "evidenze": [
+     "riferimenti/jesko-jets/video/m-06-hover-solo-nav/misure.json"
+    ]
+   },
+   {
+    "riferimento": "lonely-planet-venezia",
+    "gesto": "apertura del pannello di menu",
+    "ambito": "computer 1440x900, hover",
+    "tipo": "apertura",
+    "misure": {
+     "durata_visibile_ms": 134
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/lonely-planet-venezia/osservazioni.json",
+    "evidenze": [
+     "riferimenti/lonely-planet-venezia/foto/004-desktop-hover-destinazioni.png",
+     "riferimenti/lonely-planet-venezia/video/02-menu-destinazioni-desktop.mp4",
+     "riferimenti/lonely-planet-venezia/video/m-02-menu-destinazioni-desktop/misure.json"
+    ]
+   },
+   {
+    "riferimento": "lonely-planet-venezia",
+    "gesto": "chiusura del pannello di menu",
+    "ambito": "computer 1440x900, tasto Esc",
+    "tipo": "chiusura",
+    "misure": {
+     "durata_visibile_ms": 0
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/lonely-planet-venezia/osservazioni.json",
+    "evidenze": [
+     "riferimenti/lonely-planet-venezia/video/03-menu-chiusura-esc.mp4",
+     "riferimenti/lonely-planet-venezia/video/m-03-menu-chiusura-esc/misure.json"
+    ]
+   },
+   {
+    "riferimento": "lonely-planet-venezia",
+    "gesto": "apertura del pannello di menu",
+    "ambito": "telefono 390x844",
+    "tipo": "apertura",
+    "misure": {
+     "durata_visibile_ms": 184,
+     "meta_ms": 84,
+     "nove_decimi_ms": 150
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/lonely-planet-venezia/osservazioni.json",
+    "evidenze": [
+     "riferimenti/lonely-planet-venezia/foto/009-telefono-menu-aperto.png",
+     "riferimenti/lonely-planet-venezia/video/04-menu-telefono.mp4",
+     "riferimenti/lonely-planet-venezia/video/m-04-menu-tel/misure.json"
+    ]
+   },
+   {
+    "riferimento": "lonely-planet-venezia",
+    "gesto": "chiusura del pannello di menu",
+    "ambito": "telefono 390x844, tasto Esc",
+    "tipo": "chiusura",
+    "misure": {
+     "durata_visibile_ms": 0
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/lonely-planet-venezia/osservazioni.json",
+    "evidenze": [
+     "riferimenti/lonely-planet-venezia/video/m-04-menu-tel/misure.json"
+    ]
+   },
+   {
+    "riferimento": "lonely-planet-venezia",
+    "gesto": "carosello con frecce",
+    "ambito": "telefono 390x844, clic sulla freccia",
+    "tipo": "carosello",
+    "misure": {
+     "durata_visibile_ms": 629,
+     "meta_ms": 296,
+     "nove_decimi_ms": 395
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/lonely-planet-venezia/osservazioni.json",
+    "evidenze": [
+     "riferimenti/lonely-planet-venezia/foto/011-telefono-carosello-dopo-next.png",
+     "riferimenti/lonely-planet-venezia/video/05-carosello-telefono.mp4",
+     "riferimenti/lonely-planet-venezia/video/m-05-carosello/misure.json"
+    ]
+   },
+   {
+    "riferimento": "lonely-planet-venezia",
+    "gesto": "transizione di colore del testo e dei comandi",
+    "ambito": "computer, hover e fuoco",
+    "tipo": "altro",
+    "misure": {
+     "durata_ms": 150
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/lonely-planet-venezia/osservazioni.json",
+    "evidenze": [
+     "riferimenti/lonely-planet-venezia/valori/desktop-primo-schermo.json"
+    ]
+   },
+   {
+    "riferimento": "ottografie",
+    "gesto": "primo schermo: attesa iniziale",
+    "ambito": "computer 1440x900",
+    "tipo": "altro",
+    "misure": {
+     "durata_s": 6.4
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/ottografie/osservazioni.json",
+    "evidenze": [
+     "riferimenti/ottografie/video/01-arrivo-desktop.mp4",
+     "riferimenti/ottografie/video/m-13-skip/misure.json"
+    ]
+   },
+   {
+    "riferimento": "ottografie",
+    "gesto": "apertura di un progetto da una foto",
+    "ambito": "computer 1440x900",
+    "tipo": "apertura",
+    "misure": {
+     "durata_visibile_ms": 999,
+     "meta_cambiamento_ms": 383,
+     "nove_decimi_ms": 633
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/ottografie/osservazioni.json",
+    "evidenze": [
+     "riferimenti/ottografie/video/10-apertura-progetto-clic.mp4",
+     "riferimenti/ottografie/video/m-10-apertura/misure.json"
+    ]
+   },
+   {
+    "riferimento": "ottografie",
+    "gesto": "chiusura di un progetto con il comando di uscita",
+    "ambito": "computer 1440x900",
+    "tipo": "chiusura",
+    "misure": {
+     "durata_visibile_ms": 1284,
+     "meta_cambiamento_ms": 683,
+     "nove_decimi_ms": 866
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/ottografie/osservazioni.json",
+    "evidenze": [
+     "riferimenti/ottografie/video/09-progetto-scorri-e-chiudi.mp4",
+     "riferimenti/ottografie/video/m-09-progetto/misure.json"
+    ]
+   },
+   {
+    "riferimento": "ottografie",
+    "gesto": "cambio di categoria",
+    "ambito": "computer 1440x900",
+    "tipo": "altro",
+    "misure": {
+     "durata_visibile_ms": 832,
+     "meta_cambiamento_ms": 399,
+     "nove_decimi_ms": 599
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/ottografie/osservazioni.json",
+    "evidenze": [
+     "riferimenti/ottografie/video/07-cambio-categoria-desktop.mp4",
+     "riferimenti/ottografie/video/m-07-cambio-categoria/misure.json"
+    ]
+   },
+   {
+    "riferimento": "ottografie",
+    "gesto": "scorrimento con la tastiera",
+    "ambito": "computer 1440x900",
+    "tipo": "scorrimento",
+    "misure": {
+     "durata_visibile_ms": 2269,
+     "meta_cambiamento_ms": 233
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/ottografie/osservazioni.json",
+    "evidenze": [
+     "riferimenti/ottografie/video/05-freccia-giu-singola.mp4",
+     "riferimenti/ottografie/video/m-05-freccia/misure.json"
+    ]
+   },
+   {
+    "riferimento": "pentagram-archive",
+    "gesto": "chiusura del dialogo di benvenuto",
+    "ambito": "computer 1440x900",
+    "tipo": "chiusura",
+    "misure": {
+     "durata_visibile_ms": 533,
+     "meta_cambiamento_ms": 317,
+     "nove_decimi_ms": 533
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/pentagram-archive/osservazioni.json",
+    "evidenze": [
+     "riferimenti/pentagram-archive/video/02-esplora-archivio.mp4",
+     "riferimenti/pentagram-archive/video/m-02/misure.json"
+    ]
+   },
+   {
+    "riferimento": "pentagram-archive",
+    "gesto": "apertura del menu a comparsa",
+    "ambito": "telefono 390x844",
+    "tipo": "apertura",
+    "misure": {
+     "durata_visibile_ms": 1272,
+     "meta_cambiamento_ms": 183,
+     "nove_decimi_ms": 833
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/pentagram-archive/osservazioni.json",
+    "evidenze": [
+     "riferimenti/pentagram-archive/video/08-mobile-menu-e-ricerca.mp4",
+     "riferimenti/pentagram-archive/video/m-08/misure.json"
+    ]
+   },
+   {
+    "riferimento": "pentagram-archive",
+    "gesto": "chiusura del menu a comparsa",
+    "ambito": "telefono 390x844",
+    "tipo": "chiusura",
+    "misure": {
+     "durata_visibile_ms": 416,
+     "meta_cambiamento_ms": 200,
+     "nove_decimi_ms": 300
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/pentagram-archive/osservazioni.json",
+    "evidenze": [
+     "riferimenti/pentagram-archive/video/08-mobile-menu-e-ricerca.mp4",
+     "riferimenti/pentagram-archive/video/m-08/misure.json"
+    ]
+   },
+   {
+    "riferimento": "pentagram-archive",
+    "gesto": "ingresso dei risultati",
+    "ambito": "computer 1440x900",
+    "tipo": "altro",
+    "misure": {
+     "durata_visibile_ms": 1534,
+     "meta_cambiamento_ms": 450,
+     "nove_decimi_ms": 951
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/pentagram-archive/osservazioni.json",
+    "evidenze": [
+     "riferimenti/pentagram-archive/video/03-ricerca-logo.mp4",
+     "riferimenti/pentagram-archive/video/m-03-ricerca/misure.json"
+    ]
+   },
+   {
+    "riferimento": "pentagram-archive",
+    "gesto": "apertura di un elemento dai risultati",
+    "ambito": "computer 1440x900",
+    "tipo": "apertura",
+    "misure": {
+     "durata_visibile_ms": 666,
+     "meta_cambiamento_ms": 200
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/pentagram-archive/osservazioni.json",
+    "evidenze": [
+     "riferimenti/pentagram-archive/video/04-apri-elemento.mp4",
+     "riferimenti/pentagram-archive/video/m-04-elemento/misure.json"
+    ]
+   },
+   {
+    "riferimento": "pixis",
+    "gesto": "apertura del pannello di menu",
+    "ambito": "computer hover",
+    "tipo": "apertura",
+    "misure": {
+     "durata_visibile_ms": 583,
+     "meta_ms": 234,
+     "nove_decimi_ms": 467
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/pixis/osservazioni.json",
+    "evidenze": [
+     "riferimenti/pixis/movimento-d-menu.txt",
+     "riferimenti/pixis/movimento-d-menu/tratto-3.jpg"
+    ]
+   },
+   {
+    "riferimento": "pixis",
+    "gesto": "chiusura del pannello di menu",
+    "ambito": "computer hover",
+    "tipo": "chiusura",
+    "misure": {
+     "durata_visibile_ms": 350,
+     "meta_ms": 183,
+     "nove_decimi_ms": 267
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/pixis/osservazioni.json",
+    "evidenze": [
+     "riferimenti/pixis/movimento-d-menu.txt",
+     "riferimenti/pixis/movimento-d-menu/tratto-12.jpg"
+    ]
+   },
+   {
+    "riferimento": "pixis",
+    "gesto": "apertura del menu",
+    "ambito": "telefono burger",
+    "tipo": "apertura",
+    "misure": {
+     "durata_visibile_ms": 383,
+     "meta_ms": 200,
+     "nove_decimi_ms": 300
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/pixis/osservazioni.json",
+    "evidenze": [
+     "riferimenti/pixis/movimento-m-menu.txt",
+     "riferimenti/pixis/movimento-m-menu/tratto-4.jpg"
+    ]
+   },
+   {
+    "riferimento": "shopify-renaissance",
+    "gesto": "scorrimento a un capitolo dall'indice",
+    "ambito": "computer 1440x900, mouse",
+    "tipo": "scorrimento",
+    "misure": {
+     "durata_visibile_ms": 949,
+     "meta_cambiamento_ms": 299,
+     "nove_decimi_ms": 516
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/shopify-renaissance/osservazioni.json",
+    "evidenze": [
+     "riferimenti/shopify-renaissance/video/d-01-clic-indice-sidekick.mp4",
+     "riferimenti/shopify-renaissance/mov/d-01-indice/tratto-1.jpg"
+    ]
+   },
+   {
+    "riferimento": "shopify-renaissance",
+    "gesto": "scorrimento a un capitolo dall'indice con movimento ridotto emulato",
+    "ambito": "computer 1440x900, clic da script",
+    "tipo": "scorrimento",
+    "misure": {
+     "durata_visibile_ms": 947,
+     "meta_cambiamento_ms": 182,
+     "nove_decimi_ms": 481
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/shopify-renaissance/osservazioni.json",
+    "evidenze": [
+     "riferimenti/shopify-renaissance/video/d-03-indice-movimento-ridotto.mp4",
+     "riferimenti/shopify-renaissance/mov/d-03-indice-ridotto/tratto-1.jpg"
+    ]
+   },
+   {
+    "riferimento": "shopify-renaissance",
+    "gesto": "apertura della tendina delle edizioni",
+    "ambito": "computer 1440x900, mouse",
+    "tipo": "apertura",
+    "misure": {
+     "durata_visibile_ms": 167,
+     "meta_cambiamento_ms": 67,
+     "nove_decimi_ms": 133
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/shopify-renaissance/osservazioni.json",
+    "evidenze": [
+     "riferimenti/shopify-renaissance/video/d-02-editions-apri-chiudi.mp4",
+     "riferimenti/shopify-renaissance/mov/d-02-editions/tratto-1.jpg"
+    ]
+   },
+   {
+    "riferimento": "shopify-renaissance",
+    "gesto": "chiusura della tendina delle edizioni",
+    "ambito": "computer 1440x900, tasto Esc",
+    "tipo": "chiusura",
+    "misure": {
+     "durata_visibile_ms": 233,
+     "meta_cambiamento_ms": 99,
+     "nove_decimi_ms": 199
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/shopify-renaissance/osservazioni.json",
+    "evidenze": [
+     "riferimenti/shopify-renaissance/video/d-02-editions-apri-chiudi.mp4",
+     "riferimenti/shopify-renaissance/mov/d-02-editions/tratto-2.jpg"
+    ]
+   },
+   {
+    "riferimento": "shopify-renaissance",
+    "gesto": "apertura del menu a tela intera",
+    "ambito": "telefono 390x844, tocco emulato come mouse",
+    "tipo": "apertura",
+    "misure": {
+     "durata_visibile_ms": 385,
+     "meta_cambiamento_ms": 50
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/shopify-renaissance/osservazioni.json",
+    "evidenze": [
+     "riferimenti/shopify-renaissance/video/t-01-menu-apri.mp4",
+     "riferimenti/shopify-renaissance/mov/t-01-menu/tratto-1.jpg"
+    ]
+   },
+   {
+    "riferimento": "shopify-renaissance",
+    "gesto": "chiusura del menu a tela intera",
+    "ambito": "telefono 390x844, tocco emulato come mouse",
+    "tipo": "chiusura",
+    "misure": {
+     "durata_visibile_ms": 316,
+     "meta_cambiamento_ms": 0,
+     "nove_decimi_ms": 83
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/shopify-renaissance/osservazioni.json",
+    "evidenze": [
+     "riferimenti/shopify-renaissance/video/t-02-menu-chiudi.mp4",
+     "riferimenti/shopify-renaissance/mov/t-02-menu-chiudi/tratto-1.jpg"
+    ]
+   },
+   {
+    "riferimento": "suno-studio",
+    "gesto": "apertura del pannello di menu",
+    "ambito": "computer clic",
+    "tipo": "apertura",
+    "misure": {
+     "meta_ms": 150,
+     "nove_decimi_ms": 283,
+     "durata_visibile_ms": 1150
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/suno-studio/osservazioni.json",
+    "evidenze": [
+     "riferimenti/suno-studio/movimento-d-menu.txt",
+     "riferimenti/suno-studio/movimento-d-menu/tratto-1.jpg"
+    ]
+   },
+   {
+    "riferimento": "suno-studio",
+    "gesto": "apertura del menu",
+    "ambito": "telefono burger",
+    "tipo": "apertura",
+    "misure": {
+     "durata_visibile_ms": 1082,
+     "meta_ms": 582,
+     "nove_decimi_ms": 649
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/suno-studio/osservazioni.json",
+    "evidenze": [
+     "riferimenti/suno-studio/movimento-m-menu.txt",
+     "riferimenti/suno-studio/movimento-m-menu/tratto-1.jpg"
+    ]
+   },
+   {
+    "riferimento": "suno-studio",
+    "gesto": "carosello a scatto",
+    "ambito": "computer clic freccia",
+    "tipo": "carosello",
+    "misure": {
+     "durata_visibile_ms": 466,
+     "meta_ms": 200,
+     "nove_decimi_ms": 366
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/suno-studio/osservazioni.json",
+    "evidenze": [
+     "riferimenti/suno-studio/movimento-d-carosello.txt",
+     "riferimenti/suno-studio/movimento-d-carosello/"
+    ]
+   },
+   {
+    "riferimento": "suno-studio",
+    "gesto": "apertura della domanda",
+    "ambito": "computer clic",
+    "tipo": "apertura",
+    "misure": {
+     "durata_visibile_ms": 0
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/suno-studio/osservazioni.json",
+    "evidenze": [
+     "riferimenti/suno-studio/movimento-d-faq.txt",
+     "riferimenti/suno-studio/video/d-faq-apri-chiudi.mp4"
+    ]
+   },
+   {
+    "riferimento": "suno-studio",
+    "gesto": "chiusura della domanda",
+    "ambito": "computer tasto Invio",
+    "tipo": "chiusura",
+    "misure": {
+     "durata_visibile_ms": 366,
+     "meta_ms": 133,
+     "nove_decimi_ms": 283
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/suno-studio/osservazioni.json",
+    "evidenze": [
+     "riferimenti/suno-studio/movimento-d-faq.txt"
+    ]
+   },
+   {
+    "riferimento": "suno-studio",
+    "gesto": "video muti in loop",
+    "ambito": "computer",
+    "tipo": "altro",
+    "misure": {
+     "durata_s": [
+      12.6,
+      6.4,
+      12,
+      5.8,
+      5.9,
+      11.1,
+      11
+     ]
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/suno-studio/osservazioni.json",
+    "evidenze": [
+     "riferimenti/suno-studio/video/d-scroll-pagina.mp4",
+     "riferimenti/suno-studio/valori/d-hero-valori.json"
+    ]
+   },
+   {
+    "riferimento": "tailscale",
+    "gesto": "apertura del pannello di menu",
+    "ambito": "computer clic",
+    "tipo": "apertura",
+    "misure": {
+     "durata_visibile_ms": 288,
+     "meta_ms": 88,
+     "nove_decimi_ms": 221
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/tailscale/osservazioni.json",
+    "evidenze": [
+     "riferimenti/tailscale/movimento-d-menu.txt",
+     "riferimenti/tailscale/movimento-d-menu/tratto-1.jpg"
+    ]
+   },
+   {
+    "riferimento": "tailscale",
+    "gesto": "cambio della scheda prodotto",
+    "ambito": "computer clic",
+    "tipo": "altro",
+    "misure": {
+     "durata_visibile_ms": 150,
+     "meta_ms": 83,
+     "nove_decimi_ms": 116
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/tailscale/osservazioni.json",
+    "evidenze": [
+     "riferimenti/tailscale/movimento-d-schede.txt",
+     "riferimenti/tailscale/foto/d-04-scheda-privileged-access.png"
+    ]
+   },
+   {
+    "riferimento": "tailscale",
+    "gesto": "apertura del menu",
+    "ambito": "telefono pulsante",
+    "tipo": "apertura",
+    "misure": {
+     "durata_visibile_ms": 233,
+     "meta_ms": 66,
+     "nove_decimi_ms": 133
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/tailscale/osservazioni.json",
+    "evidenze": [
+     "riferimenti/tailscale/movimento-m-menu-apri-chiudi.txt",
+     "riferimenti/tailscale/foto/m-03-menu-aperto.png"
+    ]
+   },
+   {
+    "riferimento": "tailscale",
+    "gesto": "chiusura del menu",
+    "ambito": "telefono pulsante",
+    "tipo": "chiusura",
+    "misure": {
+     "durata_visibile_ms": 338,
+     "meta_ms": 67,
+     "nove_decimi_ms": 167
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/tailscale/osservazioni.json",
+    "evidenze": [
+     "riferimenti/tailscale/movimento-m-menu-chiudi-con-pulsante.txt"
+    ]
+   },
+   {
+    "riferimento": "tailscale",
+    "gesto": "movimento ridotto",
+    "ambito": "computer",
+    "tipo": "altro",
+    "misure": {
+     "durata_s": 150
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/tailscale/osservazioni.json",
+    "evidenze": [
+     "riferimenti/tailscale/valori/d-hero-valori.json"
+    ]
+   },
+   {
+    "riferimento": "the-spark",
+    "gesto": "composizione del testo carattere per carattere",
+    "ambito": "computer, arrivo",
+    "tipo": "arrivo del titolo",
+    "misure": {
+     "durata_visibile_ms": 3217,
+     "meta_ms": 1608,
+     "nove_decimi_ms": 2885
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/the-spark/osservazioni.json",
+    "evidenze": [
+     "riferimenti/the-spark/video/01-arrivo-desktop.mp4",
+     "riferimenti/the-spark/video/m01-arrivo/misure.json"
+    ]
+   },
+   {
+    "riferimento": "the-spark",
+    "gesto": "gesto di avvio tieni premuto",
+    "ambito": "computer, gesto sintetico di 4 s",
+    "tipo": "altro",
+    "misure": {
+     "durata_visibile_ms": 4241,
+     "meta_ms": 2334,
+     "nove_decimi_ms": 3869
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/the-spark/osservazioni.json",
+    "evidenze": [
+     "riferimenti/the-spark/foto/002-desktop-dopo-tieni-premuto-sintetico.png",
+     "riferimenti/the-spark/video/02-tieni-premuto-desktop.mp4",
+     "riferimenti/the-spark/video/m-02-hold/misure.json"
+    ]
+   },
+   {
+    "riferimento": "wildlife-society",
+    "gesto": "apertura del menu a comparsa",
+    "ambito": "computer 1440x900",
+    "tipo": "apertura",
+    "misure": {
+     "durata_visibile_ms": 299,
+     "meta_cambiamento_ms": 99,
+     "nove_decimi_ms": 233
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/wildlife-society/osservazioni.json",
+    "evidenze": [
+     "riferimenti/wildlife-society/video/03-hover-menu-desktop.mp4",
+     "riferimenti/wildlife-society/video/m-03-menu/misure.json"
+    ]
+   },
+   {
+    "riferimento": "wildlife-society",
+    "gesto": "chiusura del menu a comparsa con il comando di chiusura",
+    "ambito": "computer 1440x900",
+    "tipo": "chiusura",
+    "misure": {
+     "durata_visibile_ms": 300,
+     "meta_cambiamento_ms": 100,
+     "nove_decimi_ms": 233
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/wildlife-society/osservazioni.json",
+    "evidenze": [
+     "riferimenti/wildlife-society/video/04-menu-chiusura-esc-desktop.mp4",
+     "riferimenti/wildlife-society/video/m-04-chiusura/misure.json"
+    ]
+   },
+   {
+    "riferimento": "wildlife-society",
+    "gesto": "apertura del pannello d'azione",
+    "ambito": "computer 1440x900",
+    "tipo": "apertura",
+    "misure": {
+     "durata_visibile_ms": 299,
+     "meta_cambiamento_ms": 133,
+     "nove_decimi_ms": 233
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/wildlife-society/osservazioni.json",
+    "evidenze": [
+     "riferimenti/wildlife-society/video/05-donate-pannello.mp4",
+     "riferimenti/wildlife-society/video/m-05-donate/misure.json"
+    ]
+   },
+   {
+    "riferimento": "wildlife-society",
+    "gesto": "apertura del menu a comparsa",
+    "ambito": "telefono 390x844",
+    "tipo": "apertura",
+    "misure": {
+     "durata_visibile_ms": 300,
+     "meta_cambiamento_ms": 133,
+     "nove_decimi_ms": 233
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/wildlife-society/osservazioni.json",
+    "evidenze": [
+     "riferimenti/wildlife-society/video/06-menu-mobile.mp4",
+     "riferimenti/wildlife-society/video/m-06-menu-mobile/misure.json"
+    ]
+   },
+   {
+    "riferimento": "wildlife-society",
+    "gesto": "numeri che si contano",
+    "ambito": "computer 1440x900",
+    "tipo": "altro",
+    "misure": {
+     "durata_ms": 2100
+    },
+    "come": "movimento-visibile.mjs sullo screencast: durata visibile = per quanto lo schermo cambia davvero; precisione di un fotogramma (33-150 ms secondo la registrazione)",
+    "fonte": "riferimenti/wildlife-society/osservazioni.json",
+    "evidenze": [
+     "riferimenti/wildlife-society/video/07-contatori-desktop.mp4"
+    ]
+   }
+  ]
+ }
+}

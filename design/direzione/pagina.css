@@ -1,0 +1,6 @@
+/* Ciò che sta sotto il primo schermo, non ancora reso (direzione.md §6): solo per far funzionare i collegamenti. */
+.seguito { max-width: var(--larghezza-pagina); margin: 0 auto; padding: var(--spazio-8) var(--margine-pagina); border-top: var(--linea) solid var(--colore-bordo); color: var(--colore-testo-secondario); }
+.seguito__nota { font-family: var(--font-terminale); font-size: var(--testo-minimo); color: var(--colore-testo-debole); }
+.seguito h2 { color: var(--colore-testo); font-size: var(--testo-sezione); letter-spacing: var(--spaziatura-titolo); margin: var(--spazio-7) 0 var(--spazio-3); }
+.seguito pre { font-family: var(--font-terminale); background: var(--colore-superficie); padding: var(--spazio-3) var(--spazio-4); border-radius: var(--raggio-comando); overflow-x: auto; }
+.seguito code { font-family: var(--font-terminale); }

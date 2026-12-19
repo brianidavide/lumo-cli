@@ -1,0 +1,26 @@
+CONFRONTO 1440×900: 7 differenze su 71 cose nello schermo · pixel diversi 0,27%
+  SPOSTATO span «lumo-max»: y 175→199 (+24)
+  MISURA span «lumo-max»: 607×72 → 607×24
+  SPOSTATO span «/help commands · @file attach · ! shell · ⇧⇥ mod»: y 225→223 (-2)
+  MISURA span «/help commands · @file attach · ! shell · ⇧⇥ mod»: 567×20 → 607×24
+  MANCA div#seguito: era a 0,769, 1440×956.5
+  MANCA p «[direzione: sotto il primo schermo la pagina non»: era a 63.5,847, 1313.5×19.5
+  IN PIÙ section.tratto.tratto--terminale: a 0,769, 1440×464
+  si muove, non confrontato: span «_»
+CONFRONTO 1024×768: 27 differenze su 69 cose nello schermo · pixel diversi 4,53%
+  SPOSTATE 20 cose della stessa quantità, y +48 px: div.stato · span «◆» · span «lumo-max» #2 …
+  SPOSTATO code «npm install -g @brianidavide/lumo-cli»: y 631→620.5 (-10,5)
+  MISURA code «npm install -g @brianidavide/lumo-cli»: 283×21 → 283×42
+  MISURA div.finestra: 517×471 → 517×519
+  SPOSTATO span «lumo-max»: y 175→199 (+24)
+  MISURA span «lumo-max»: 386×72 → 386×24
+  SPOSTATO span «/help commands · @file attach · ! shell · ⇧⇥ mod»: y 225→223 (-2)
+  MISURA span «/help commands · @file attach · ! shell · ⇧⇥ mod»: 567×20 → 386×24
+  si muove, non confrontato: span «_»
+CONFRONTO 1366×640: 4 differenze su 66 cose nello schermo · pixel diversi 0%
+  SPOSTATO span «lumo-max»: y 151→175 (+24)
+  MISURA span «lumo-max»: 567.5×72 → 567.5×24
+  SPOSTATO span «/help commands · @file attach · ! shell · ⇧⇥ mod»: y 201→199 (-2)
+  MISURA span «/help commands · @file attach · ! shell · ⇧⇥ mod»: 567×20 → 567.5×24
+  si muove, non confrontato: span «_»
+Il confronto con la scelta non regge a 3 misure (foto e differenze in /workspace/LUMO CLI/design/percorso/prove/confronta-scelta-2)

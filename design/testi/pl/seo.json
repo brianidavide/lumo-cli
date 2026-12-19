@@ -1,0 +1,60 @@
+{
+  "title": "lumo-cli | Nieoficjalny agent terminalowy dla Proton Lumo",
+  "description": "Nieoficjalny lumo-cli pozwala edytować pliki i wykonywać polecenia w terminalu za pomocą Proton Lumo. Domyślnie używa planu Lumo. Klucz API zużywa kredyty.",
+  "og_title": "lumo-cli | Nieoficjalny agent terminalowy dla Proton Lumo",
+  "og_description": "Odczyt i edycja plików lokalnych z Proton Lumo w systemach Linux, macOS i Windows. Niezależny CLI domyślnie używa planu Lumo. Klucz API zużywa kredyty.",
+  "og_image_alt": "lumo-cli. Nieoficjalny agent terminalowy dla Proton Lumo.",
+  "twitter_title": "lumo-cli | Nieoficjalny agent terminalowy dla Proton Lumo",
+  "twitter_description": "Odczyt i edycja plików lokalnych z Proton Lumo w systemach Linux, macOS i Windows. Niezależny CLI domyślnie używa planu Lumo. Klucz API zużywa kredyty.",
+  "SoftwareApplication": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "lumo-cli",
+    "softwareVersion": "0.12.0",
+    "description": "Nieoficjalny agent Proton Lumo (plan lub klucz API) do pisania, badań i kodowania. Czyta i edytuje pliki, szuka w kodzie i sieci, wykonuje komendy powłoki.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "https://github.com/brianidavide/lumo-cli/blob/main/LICENSE",
+    "offers": {
+      "@type": "Offer",
+      "name": "Pobieranie programu lumo-cli",
+      "price": "0",
+      "priceCurrency": "USD",
+      "url": "https://github.com/brianidavide/lumo-cli/releases"
+    }
+  },
+  "faq": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Czy lumo-cli jest płatny lub wymaga kredytów API?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Program jest bezpłatny i ma otwarty kod źródłowy. Domyślnie dzieli limit wiadomości z aplikacją internetową Lumo w ramach tego samego planu. Praca z kluczem API Lumo jest rozliczana w kredytach API."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Kto obsługuje moje hasło do konta Proton?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Logowanie do konta Proton odbywa się w przeglądarce. Proton obsługuje hasło, uwierzytelnianie dwuskładnikowe i klucze dostępu. Program otrzymuje tokeny sesji."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Gdzie program przechowuje moje tokeny logowania?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Program korzysta z macOS Keychain lub Linux Secret Service, o ile dana usługa jest dostępna. W systemie Windows lub przy braku pęku kluczy zapisuje tokeny w ~/.config/lumo-cli/session.json. Klucz API Lumo trafia do tego samego magazynu. Przy zapisie do pliku klucz trafia do api-key.json. Polecenie lumo-cli status wskazuje używany magazyn."
+        }
+      }
+    ]
+  }
+}

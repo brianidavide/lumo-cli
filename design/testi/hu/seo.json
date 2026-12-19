@@ -1,0 +1,60 @@
+{
+  "title": "lumo-cli | A Proton Lumo nem hivatalos terminálügynöke",
+  "description": "Fájlszerkesztés és parancsfuttatás terminálban a Proton Lumo révén. A nem hivatalos CLI alapesetben Lumo-csomagot, API-kulccsal krediteket használ.",
+  "og_title": "lumo-cli | A Proton Lumo nem hivatalos terminálügynöke",
+  "og_description": "Proton Lumo helyi fájlok olvasásához és szerkesztéséhez Linux, macOS és Windows alatt. A független CLI alapesetben csomagot, API-kulccsal kreditet használ.",
+  "og_image_alt": "lumo-cli. A Proton Lumo nem hivatalos terminálügynöke.",
+  "twitter_title": "lumo-cli | A Proton Lumo nem hivatalos terminálügynöke",
+  "twitter_description": "Proton Lumo helyi fájlok olvasásához és szerkesztéséhez Linux, macOS és Windows alatt. A független CLI alapesetben csomagot, API-kulccsal kreditet használ.",
+  "SoftwareApplication": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "lumo-cli",
+    "softwareVersion": "0.12.0",
+    "description": "Nem hivatalos Proton Lumo CLI-ügynök (csomag/API-kulcs). Írás, kutatás, fejlesztés során fájlt olvas, szerkeszt, kódban, weben keres, héjparancsot futtat.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "https://github.com/brianidavide/lumo-cli/blob/main/LICENSE",
+    "offers": {
+      "@type": "Offer",
+      "name": "A lumo-cli letöltése",
+      "price": "0",
+      "priceCurrency": "USD",
+      "url": "https://github.com/brianidavide/lumo-cli/releases"
+    }
+  },
+  "faq": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Fizetni kell a lumo-cli használatáért, vagy szükség van API-kreditekre?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A program ingyenes és nyílt forráskódú. Alapértelmezés szerint ugyanazt a csomagkeretet használja, mint a Lumo webalkalmazás. A Lumo API-kulcs használata API-krediteket fogyaszt."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Ki kezeli a Proton-jelszavamat?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A böngészőben a Proton szolgáltatásán keresztül jelentkezik be. A jelszót, a kétfaktoros hitelesítést és a hozzáférési kulcsokat a Proton kezeli. A program munkamenet-tokeneket kap."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Hol tárolja a program a bejelentkezési tokenjeimet?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A program a macOS Keychain vagy a Linux Secret Service szolgáltatást használja, ha az elérhető. Windows alatt vagy kulcstár hiányában a ~/.config/lumo-cli/session.json fájlba menti a tokeneket. A mentett Lumo API-kulcs ugyanabba a tárolóba kerül, fájlalapú tárolásnál az api-key.json fájlba. A lumo-cli status parancs mutatja meg, melyik tárolót használja a program."
+        }
+      }
+    ]
+  }
+}

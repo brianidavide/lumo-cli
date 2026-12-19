@@ -1,0 +1,19 @@
+m-menu-apri-chiudi.mp4: 390×844, 24 fotogrammi in 7,47 s (un fotogramma quando lo schermo cambia)
+Tratto 1: da 0,50 s a 0,73 s, 233 ms visibili (8 fotogrammi, uno ogni 33 ms)
+  quanto cambia: fino al 48% dello schermo, alla fine il 48%; nel rettangolo 5,172 380×669
+  come cambia ciò che c'era: salta di colpo 18%, sfuma 80%, coperto o spostato da altro 2%; ogni punto passa da prima a dopo in 67 ms (mediana; nove decimi entro 100 ms)
+  cambia e torna com'era: il 1%
+  ritmo: metà del cambiamento entro 66 ms, nove decimi entro 133 ms
+  striscia: movimento-m-menu-apri-chiudi/tratto-1.jpg (prima, 0,50 s, 0,53 s, 0,60 s, 0,63 s, 0,70 s, posato)
+Tratto 2: da 0,98 s a 1,03 s, 50 ms visibili (2 fotogrammi, uno ogni 50 ms)
+  quanto cambia: fino al 1% dello schermo, alla fine il 1%; nel rettangolo 34,20 318×665
+  come cambia ciò che c'era: salta di colpo 79%, sfuma 0%, coperto o spostato da altro 21%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 50 ms)
+  cambia e torna com'era: il 1%
+  ritmo: metà del cambiamento entro 0 ms, nove decimi entro 50 ms
+  striscia: movimento-m-menu-apri-chiudi/tratto-2.jpg (prima, 0,98 s, posato)
+Tratto 3: da 4,43 s a 4,53 s, 100 ms visibili (4 fotogrammi, uno ogni 33 ms)
+  quanto cambia: fino al 0% dello schermo, alla fine il 0%; nel rettangolo 328,112 40×40
+  come cambia ciò che c'era: salta di colpo 99%, sfuma 2%, coperto o spostato da altro 0%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 33 ms)
+  ritmo: metà del cambiamento entro 67 ms, nove decimi entro 100 ms
+  striscia: movimento-m-menu-apri-chiudi/tratto-3.jpg (prima, 4,43 s, 4,47 s, 4,50 s, posato)
+Misure: movimento-m-menu-apri-chiudi/misure.json

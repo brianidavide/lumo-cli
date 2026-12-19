@@ -1,0 +1,20 @@
+{
+ "video": "d-copia-comando.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 16,
+ "durata": 5058,
+ "frequenza": "variabile",
+ "zona": {
+  "x": 440,
+  "y": 750,
+  "l": 540,
+  "a": 60
+ },
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": []
+}

@@ -5,6 +5,8 @@ ref/
 .env
 dist-bin/
 *.tgz
+.codex/
+design/percorso/prove/
 
 # Task files of the behaviour benchmark are data, whatever their name
 !bench/comportamento/compiti/**/files/**

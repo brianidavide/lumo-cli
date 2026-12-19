@@ -1,0 +1,14 @@
+d-lingua-apri-chiudi.mp4: 1440×900, 36 fotogrammi in 5,63 s (un fotogramma quando lo schermo cambia)
+Tratto 1: da 0,61 s a 0,94 s, 333 ms visibili (11 fotogrammi, uno ogni 33 ms)
+  quanto cambia: fino al 6% dello schermo, alla fine il 6%; nel rettangolo 789,48 558×420
+  come cambia ciò che c'era: salta di colpo 81%, sfuma 15%, coperto o spostato da altro 4%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 133 ms)
+  cambia e torna com'era: il 0%
+  ritmo: metà del cambiamento entro 100 ms, nove decimi entro 267 ms
+  accanto, d-menu-platform-apri-chiudi.mp4 tratto 1: 288 ms, salta 76%, sfuma 24%, altro 0%, ogni punto in 0 ms, metà entro 88 ms, fino al 39%
+  accanto, d-menu-platform-apri-chiudi.mp4 tratto 2: istantaneo, salta 100%, sfuma 0%, altro 0%, ogni punto in 0 ms, metà entro 0 ms, fino al 0%
+Tratto 2: da 3,39 s a 3,62 s, 233 ms visibili (8 fotogrammi, uno ogni 33 ms)
+  quanto cambia: fino al 6% dello schermo, alla fine il 6%; nel rettangolo 786,27 579×444
+  come cambia ciò che c'era: salta di colpo 89%, sfuma 7%, coperto o spostato da altro 4%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 66 ms)
+  ritmo: metà del cambiamento entro 100 ms, nove decimi entro 200 ms
+  accanto, d-menu-platform-apri-chiudi.mp4 tratto 1: 288 ms, salta 76%, sfuma 24%, altro 0%, ogni punto in 0 ms, metà entro 88 ms, fino al 39%
+  accanto, d-menu-platform-apri-chiudi.mp4 tratto 2: istantaneo, salta 100%, sfuma 0%, altro 0%, ogni punto in 0 ms, metà entro 0 ms, fino al 0%

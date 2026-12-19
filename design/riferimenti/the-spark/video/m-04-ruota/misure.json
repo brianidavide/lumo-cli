@@ -1,0 +1,15 @@
+{
+ "video": "04-scorrimento-ruota-sintetica.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 7,
+ "durata": 6811,
+ "frequenza": "fissa",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": []
+}

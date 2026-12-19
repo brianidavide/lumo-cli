@@ -1,0 +1,81 @@
+{
+ "video": "03-accordion-desktop.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 236,
+ "durata": 11077,
+ "frequenza": "variabile",
+ "zona": {
+  "x": 96,
+  "y": 100,
+  "l": 1248,
+  "a": 600
+ },
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 2081,
+   "fine": 2966,
+   "durata": 885,
+   "fotogrammi": 23,
+   "intervallo": 34,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.4622,
+   "quota_finale": 0.4523,
+   "transitorio": 0.0758,
+   "come": {
+    "salta": 0.355,
+    "sfuma": 0.09,
+    "altro": 0.555
+   },
+   "meta": 235,
+   "novanta": 535,
+   "passaggio": {
+    "mediana": 200,
+    "novanta": 566
+   },
+   "rettangolo": {
+    "x": 0.007211538461538462,
+    "y": 0.009950248756218905,
+    "l": 0.9879807692307693,
+    "a": 0.9800995024875622
+   },
+   "celle": [
+    {
+     "ms": 2081,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 2081,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2233,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2433,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2583,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2766,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2966,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/jesko-jets/video/m-03-accordion/tratto-1.jpg"
+  }
+ ]
+}

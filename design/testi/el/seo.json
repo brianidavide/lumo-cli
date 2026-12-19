@@ -1,0 +1,60 @@
+{
+  "title": "lumo-cli | Ανεπίσημος πράκτορας τερματικού για Proton Lumo",
+  "description": "Αλλάξτε αρχεία και εκτελέστε εντολές στο τερματικό με Proton Lumo. Το ανεπίσημο CLI χρησιμοποιεί το πρόγραμμά σας από προεπιλογή ή κλειδί API με μονάδες.",
+  "og_title": "lumo-cli | Ανεπίσημος πράκτορας τερματικού για Proton Lumo",
+  "og_description": "Proton Lumo σε Linux, macOS ή Windows. Διαβάστε και αλλάξτε τοπικά αρχεία με το ανεξάρτητο CLI. Προεπιλογή το πρόγραμμά σας, αλλιώς κλειδί API με μονάδες.",
+  "og_image_alt": "lumo-cli. Ανεπίσημος πράκτορας τερματικού για Proton Lumo.",
+  "twitter_title": "lumo-cli | Ανεπίσημος πράκτορας τερματικού για Proton Lumo",
+  "twitter_description": "Proton Lumo σε Linux, macOS ή Windows. Διαβάστε και αλλάξτε τοπικά αρχεία με το ανεξάρτητο CLI. Προεπιλογή το πρόγραμμά σας, αλλιώς κλειδί API με μονάδες.",
+  "SoftwareApplication": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "lumo-cli",
+    "softwareVersion": "0.12.0",
+    "description": "Ανεπίσημος πράκτορας τερματικού για το Proton Lumo. Διαβάζει και επεξεργάζεται αρχεία, κάνει αναζητήσεις στον κώδικα και στον ιστό και εκτελεί εντολές κελύφους για συγγραφή, έρευνα και ανάπτυξη λογισμικού. Χρησιμοποιήστε το πρόγραμμά σας στο Lumo ή κλειδί API του Lumo.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "https://github.com/brianidavide/lumo-cli/blob/main/LICENSE",
+    "offers": {
+      "@type": "Offer",
+      "name": "Λήψη του lumo-cli",
+      "price": "0",
+      "priceCurrency": "USD",
+      "url": "https://github.com/brianidavide/lumo-cli/releases"
+    }
+  },
+  "faq": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Έχει κόστος το lumo-cli ή απαιτεί πιστωτικές μονάδες API;",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Το CLI είναι δωρεάν και έχει ανοικτό κώδικα. Από προεπιλογή, μοιράζεται το όριο χρήσης του προγράμματος με την εφαρμογή ιστού του Lumo. Η χρήση κλειδιού API του Lumo καταναλώνει πιστωτικές μονάδες API."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Ποιος διαχειρίζεται τον κωδικό πρόσβασής μου στην Proton;",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Συνδέεστε στην Proton από το πρόγραμμα περιήγησης. Η Proton διαχειρίζεται τον κωδικό πρόσβασής σας, τον έλεγχο ταυτότητας δύο παραγόντων και τα κλειδιά πρόσβασης (passkeys). Το CLI λαμβάνει διακριτικά συνεδρίας."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Πού αποθηκεύει το CLI τα διακριτικά σύνδεσής μου;",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Το CLI χρησιμοποιεί το macOS Keychain ή το Linux Secret Service όταν είναι διαθέσιμα. Στα Windows ή αν δεν υπάρχει κλειδοθήκη, αποθηκεύει τα διακριτικά στο ~/.config/lumo-cli/session.json. Το κλειδί API του Lumo αποθηκεύεται με τον ίδιο τρόπο. Όταν το CLI χρησιμοποιεί αρχείο, το κλειδί αποθηκεύεται στο api-key.json. Εκτελέστε lumo-cli status για να δείτε πού αποθηκεύονται."
+        }
+      }
+    ]
+  }
+}

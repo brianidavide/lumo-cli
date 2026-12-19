@@ -1,0 +1,196 @@
+{
+ "video": "d-permessi-modo-2.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 59,
+ "durata": 8038,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 491,
+   "fine": 1307,
+   "durata": 816,
+   "fotogrammi": 19,
+   "intervallo": 34,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0161,
+   "quota_finale": 0.0105,
+   "transitorio": 0.0096,
+   "come": {
+    "salta": 0.904,
+    "sfuma": 0.02,
+    "altro": 0.076
+   },
+   "meta": 333,
+   "novanta": 699,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 33
+   },
+   "rettangolo": {
+    "x": 0.0625,
+    "y": 0.23,
+    "l": 0.8625,
+    "a": 0.46
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 491,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 624,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 724,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 857,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1040,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1307,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "prove/misure/d-permessi-modo-2/tratto-1.jpg"
+  },
+  {
+   "inizio": 3590,
+   "fine": 4373,
+   "durata": 783,
+   "fotogrammi": 16,
+   "intervallo": 50,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0208,
+   "quota_finale": 0.0152,
+   "transitorio": 0.0094,
+   "come": {
+    "salta": 0.955,
+    "sfuma": 0,
+    "altro": 0.045
+   },
+   "meta": 466,
+   "novanta": 666,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.4583333333333333,
+    "y": 0.31333333333333335,
+    "l": 0.4666666666666667,
+    "a": 0.46
+   },
+   "celle": [
+    {
+     "ms": 3557,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 3590,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3690,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3823,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3990,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 4139,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 4373,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "prove/misure/d-permessi-modo-2/tratto-2.jpg"
+  },
+  {
+   "inizio": 5839,
+   "fine": 6672,
+   "durata": 833,
+   "fotogrammi": 19,
+   "intervallo": 34,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0207,
+   "quota_finale": 0.0151,
+   "transitorio": 0.0112,
+   "come": {
+    "salta": 0.948,
+    "sfuma": 0.015,
+    "altro": 0.037
+   },
+   "meta": 383,
+   "novanta": 700,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.06666666666666667,
+    "y": 0.24666666666666667,
+    "l": 0.8583333333333333,
+    "a": 0.44333333333333336
+   },
+   "celle": [
+    {
+     "ms": 4373,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 5839,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5973,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 6072,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 6222,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 6389,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 6672,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "prove/misure/d-permessi-modo-2/tratto-3.jpg"
+  }
+ ]
+}

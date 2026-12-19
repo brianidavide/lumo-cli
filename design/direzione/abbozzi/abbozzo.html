@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>abbozzo</title>
+<link rel="stylesheet" href="../fonts.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,sans-serif;min-height:100vh}
+.mono,.term{font-family:"JetBrains Mono","Lumo simboli",monospace}
+.term{font-size:15px;line-height:1.6;white-space:pre;color:#d9d6d3}
+.v{color:#c084fc}.p{color:#8b5cf6}.c{color:#22d3ee}.g{color:#4ade80}.r{color:#f87171}.y{color:#facc15}.d{color:#8a8785}.b{font-weight:700;color:#fff}
+.cmd{display:inline-flex;gap:14px;align-items:center;font-family:"JetBrains Mono",monospace;font-size:15px;padding:12px 16px;border-radius:8px}
+nav a{color:inherit;text-decoration:none;font-size:14px}
+/* 1: terminale come pagina */
+body.v1{background:#0e0e10;color:#f5f0eb}
+.v1 .wrap{padding:28px 64px;display:grid;grid-template-rows:auto 1fr auto;min-height:100vh}
+.v1 header{display:flex;justify-content:space-between;align-items:center;font-family:"JetBrains Mono";font-size:13px;color:#8a8785}
+.v1 .hero{display:grid;grid-template-columns:1fr;align-content:center;gap:28px}
+.v1 h1{font-family:"JetBrains Mono";font-weight:700;font-size:56px;line-height:1.08;letter-spacing:-.02em;max-width:22ch}
+.v1 .lead{font-size:19px;line-height:1.5;max-width:60ch;color:#bdb8b3}
+.v1 .win .term{border-top:1px solid #2e2d2d;padding-top:18px}
+.v1 .status{border-top:1px solid #2e2d2d;padding-top:12px}
+/* 2: chiaro con finestra */
+body.v2{background:#f5f5f0;color:#181716}
+.v2 .wrap{padding:28px 64px}
+.v2 header{display:flex;justify-content:space-between;align-items:center;margin-bottom:96px}
+.v2 .hero{display:grid;grid-template-columns:5fr 6fr;gap:56px;align-items:center}
+.v2 h1{font-size:60px;line-height:1.04;letter-spacing:-.03em;font-weight:650}
+.v2 .lead{font-size:19px;line-height:1.5;margin:24px 0 32px;color:#3b3b3b}
+.v2 .cmd{background:#181716;color:#f5f0eb}
+.v2 .win{background:#0e0e10;border-radius:14px;padding:28px 28px 20px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.v2 .term{font-size:13.5px}
+/* 3: il prompt è il titolo */
+body.v3{background:#181716;color:#f5f0eb}
+.v3 .wrap{padding:24px 64px 0;min-height:100vh;display:grid;grid-template-rows:auto auto 1fr auto}
+.v3 header{display:flex;justify-content:space-between;align-items:center}
+.v3 h1{font-size:64px;line-height:1.02;letter-spacing:-.035em;font-weight:650;margin:72px 0 20px;max-width:16ch}
+.v3 .top{display:block}
+.v3 .lead{font-size:18px;line-height:1.5;color:#bdb8b3;margin-bottom:24px}
+.v3 .cmd{background:#2e2d2d;color:#f5f0eb}
+.v3 .win{margin-top:44px;background:#0e0e10;border-radius:14px 14px 0 0;padding:24px 32px}
+.v3 .ask{font-family:"JetBrains Mono";font-size:26px;margin-top:10px;color:#fff;white-space:normal}
+.v3 .ask .k{display:inline-block;border:1px solid #8b5cf6;color:#c084fc;border-radius:6px;padding:2px 12px;margin:0 4px}
+.v3 .status{background:#0e0e10;border-top:1px solid #2e2d2d;padding:12px 32px;margin:0 0 0}
+</style></head>
+<body>
+<script>document.body.className='v'+(new URLSearchParams(location.search).get('v')||'1')</script>
+<div class="wrap">
+<header><span class="term"><span class="v">◆</span> <b class="b">lumo-cli</b> <span class="d">v0.4.0</span></span>
+<nav class="mono"><a href="#">Install</a> · <a href="#">Permissions</a> · <a href="#">Data</a> · <a href="#">FAQ</a> · <a href="#">English ▾</a></nav></header>
+<div class="hero top">
+ <div>
+  <h1>lumo-cli | Unofficial terminal agent for Proton Lumo</h1>
+  <p class="lead">lumo-cli is an independent project with no affiliation to Proton. Use your Lumo plan to read and edit project files, search code and run commands from your terminal.</p>
+  <span class="cmd">npm install -g @brianidavide/lumo-cli <span class="d">⧉</span></span>
+ </div>
+ <div class="win">
+<div class="term"><span class="v">  /\_/\  </span>  <span class="b">lumo-cli</span> <span class="d">v0.4.0</span>
+<span class="p"> ( •ᴥ• ) </span>  lumo-max <span class="d">·</span> ask <span class="d">·</span> <span class="d">~/projects/site</span>
+<span class="p"> ╰─────╯ </span>  <span class="d">/help commands · @file attach · ! shell · ⇧⇥ mode</span>
+
+<span class="v">›</span> Change the README.md heading from “Setup” to “Installation”.
+<span class="c">● read README.md</span>
+<span class="c">● edit README.md</span>
+  <span class="c">@@ -1,1 +1,1 @@</span>
+  <span class="r">-# Setup</span>
+  <span class="g">+# Installation</span>
+<span class="y">?</span> Allow <span class="b">edit README.md</span> ? [y]es / [n]o / [a]lways for edit / [f] always for this file: <span class="v">▌</span>
+</div>
+<div class="term status"> <span class="p">◆</span> <span class="b">lumo-max</span> <span class="d">│</span> <span class="d">mode</span> ask <span class="d">(⇧⇥)</span> <span class="d">│</span> <span class="v">▰</span><span class="d">▱▱▱▱▱▱▱▱▱</span> 3% <span class="d">of 256k │ max 820 · lite 748</span></div>
+ </div>
+</div>
+</div>
+</body></html>

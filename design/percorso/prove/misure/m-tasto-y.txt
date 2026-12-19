@@ -1,0 +1,20 @@
+m-tasto-y.mp4: 390×844, 51 fotogrammi in 4,22 s (un fotogramma quando lo schermo cambia)
+Tratto 1: da 0,56 s a 0,78 s, 217 ms visibili (6 fotogrammi, uno ogni 33 ms)
+  quanto cambia: fino al 8% dello schermo, alla fine il 8%; nel rettangolo 34,43 314×798
+  come cambia ciò che c'era: salta di colpo 83%, sfuma 9%, coperto o spostato da altro 8%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 100 ms)
+  cambia e torna com'era: il 1%
+  ritmo: metà del cambiamento entro 150 ms, nove decimi entro 217 ms
+  striscia: prove/misure/m-tasto-y/tratto-1.jpg (prima, 0,56 s, 0,64 s, 0,68 s, 0,71 s, 0,74 s, posato)
+Tratto 2: da 1,29 s a 1,29 s, un fotogramma solo: un cambio istantaneo
+  quanto cambia: fino al 0% dello schermo, alla fine il 0%; nel rettangolo 53,681 7×22
+  come cambia ciò che c'era: salta di colpo 100%, sfuma 0%, coperto o spostato da altro 0%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 0 ms)
+  striscia: prove/misure/m-tasto-y/tratto-2.jpg (prima, posato)
+Tratto 3: da 1,96 s a 2,36 s, 400 ms visibili (13 fotogrammi, uno ogni 33 ms)
+  quanto cambia: fino al 0% dello schermo, alla fine il 0%; nel rettangolo 20,681 349×161
+  come cambia ciò che c'era: salta di colpo 50%, sfuma 50%, coperto o spostato da altro 0%; ogni punto passa da prima a dopo in 33 ms (mediana; nove decimi entro 200 ms)
+  ritmo: metà del cambiamento entro 200 ms, nove decimi entro 400 ms
+  striscia: prove/misure/m-tasto-y/tratto-3.jpg (prima, 1,96 s, 2,03 s, 2,13 s, 2,19 s, 2,29 s, posato)
+Tratto 4: da 2,63 s a 2,63 s, un fotogramma solo: un cambio istantaneo
+  come cambia ciò che c'era: salta di colpo 100%, sfuma 0%, coperto o spostato da altro 0%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 0 ms)
+  striscia: prove/misure/m-tasto-y/tratto-4.jpg (prima, posato)
+Misure: prove/misure/m-tasto-y/misure.json

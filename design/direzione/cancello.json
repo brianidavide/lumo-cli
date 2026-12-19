@@ -1,0 +1,19 @@
+{
+  "titolo": "lumo-cli · la direzione del sito",
+  "premessa": "Una direzione sola, come chiesto. Si guarda il primo schermo vivo (computer, telefono, portatile basso), si prova a rispondere y o n e a cambiare modalità, si apre il catalogo. Si decide: approvare, chiedere correzioni o respingere. Il giudizio a coppie non è ancora fatto: lo fa un altro ruolo.",
+  "uscita": "cancello/index.html",
+  "base": "lavoro/base.json",
+  "voci": [{
+    "nome": "La pagina ti chiede il permesso",
+    "idea": "Il primo schermo è una sessione di lumo-cli che si ferma a chiedere «Allow edit README.md ?»: chi visita risponde con y o n, vede il file cambiare o restare com'era, e con la modalità nella riga di stato scopre che cosa l'agente fa senza chiedere.",
+    "viva": "index.html",
+    "video": [
+      {"file": "prove/sequenze/arrivo-1440x900.webm", "didascalia": "Arrivo al computer (1440×900)"},
+      {"file": "prove/sequenze/arrivo-390x844.webm", "didascalia": "Arrivo al telefono (390×844)"},
+      {"file": "prove/sequenze/risposta-y-1440x900.webm", "didascalia": "Risposta y: il file cambia"},
+      {"file": "prove/chrome/m-n-tocco.mp4", "didascalia": "Telefono, tocco: risposta n, poi cambio di modalità (Chrome)"},
+      {"file": "prove/chrome/d-lingua-apri-chiudi.mp4", "didascalia": "Elenco delle lingue: apertura con il mouse, chiusura con Esc (Chrome)"}
+    ],
+    "sistema": {"catalogo": "catalogo.html", "token": "tokens.css"}
+  }]
+}

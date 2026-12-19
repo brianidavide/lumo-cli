@@ -1,0 +1,60 @@
+{
+  "title": "lumo-cli | Neoficialus Proton Lumo terminalo agentas",
+  "description": "Su Proton Lumo keiskite failus ir vykdykite komandas terminale. Neoficiali CLI įprastai naudoja Lumo planą. Pasirinkus Lumo API raktą, naudojami kreditai.",
+  "og_title": "lumo-cli | Neoficialus Proton Lumo terminalo agentas",
+  "og_description": "Su Proton Lumo skaitykite ir keiskite vietinius failus (Linux, macOS, Windows). Nepriklausoma CLI įprastai naudoja Lumo planą, su API raktu – kreditus.",
+  "og_image_alt": "lumo-cli. Neoficialus terminalo agentas darbui su Proton Lumo.",
+  "twitter_title": "lumo-cli | Neoficialus Proton Lumo terminalo agentas",
+  "twitter_description": "Su Proton Lumo skaitykite ir keiskite vietinius failus (Linux, macOS, Windows). Nepriklausoma CLI įprastai naudoja Lumo planą, su API raktu – kreditus.",
+  "SoftwareApplication": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "lumo-cli",
+    "softwareVersion": "0.12.0",
+    "description": "Neoficialus Proton Lumo agentas rašo, tiria ir kuria kodą. Su planu ar API raktu skaito ir taiso failus, ieško kode ir internete, vykdo komandas terminale.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "https://github.com/brianidavide/lumo-cli/blob/main/LICENSE",
+    "offers": {
+      "@type": "Offer",
+      "name": "lumo-cli programos atsisiuntimas",
+      "price": "0",
+      "priceCurrency": "USD",
+      "url": "https://github.com/brianidavide/lumo-cli/releases"
+    }
+  },
+  "faq": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Ar lumo-cli yra mokama, ar jai reikia API kreditų?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "CLI yra nemokama atvirojo kodo programa. Pagal numatytąsias nuostatas CLI ir Lumo žiniatinklio programa naudoja tą pačią plano kvotą. Naudojant Lumo API raktą išskaičiuojami API kreditai."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Kas tvarko mano Proton slaptažodį?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Prie Proton prisijungiate naršyklėje. Proton tvarko jūsų slaptažodį, dviejų veiksnių tapatumo patvirtinimą ir prieigos raktus. CLI gauna seanso atpažinimo ženklus."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Kur CLI saugo mano prisijungimo atpažinimo ženklus?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Jei prieinama macOS Keychain arba Linux Secret Service saugykla, CLI ją naudoja. „Windows“ sistemoje arba kai raktinės nėra, CLI įrašo atpažinimo ženklus į ~/.config/lumo-cli/session.json. Įrašytam Lumo API raktui naudojama ta pati saugykla, o saugant faile naudojamas api-key.json. Norėdami patikrinti, kuri saugykla naudojama, įvykdykite lumo-cli status."
+        }
+      }
+    ]
+  }
+}

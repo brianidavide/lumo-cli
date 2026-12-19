@@ -1,0 +1,68 @@
+{
+ "video": "clic-n-1440b.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 18,
+ "durata": 5796,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 598,
+   "fine": 698,
+   "durata": 100,
+   "fotogrammi": 4,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0745,
+   "quota_finale": 0.0745,
+   "transitorio": 0.0031,
+   "come": {
+    "salta": 0.962,
+    "sfuma": 0.013,
+    "altro": 0.025
+   },
+   "meta": 100,
+   "novanta": 100,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.09375,
+    "y": 0.15333333333333332,
+    "l": 0.8145833333333333,
+    "a": 0.8166666666666667
+   },
+   "celle": [
+    {
+     "ms": 65,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 598,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 631,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 664,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 698,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "misure/clic-n-1440b/tratto-1.jpg"
+  }
+ ]
+}
