@@ -904,7 +904,7 @@ export class Agent {
                         throw new Error(
                             (await this.opts.api.keyAvailable())
                                 ? "Your plan's daily Lumo quota is used up, and API credits were not used. It resets daily; to go on now in API credits, run with --auth api-key."
-                                : "Your plan's daily Lumo quota is used up (it resets daily). To go on now in API credits, save a Lumo API key: lumo-cli login --with-api-key"
+                                : "Your plan's daily Lumo quota is used up (it resets daily). To go on now in API credits, save a Lumo API key: lumo-cli keys add"
                         );
                     }
                     // The connection to Lumo failed (network down, DNS, dropped, gateway), or Lumo lost the answer

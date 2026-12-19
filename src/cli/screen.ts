@@ -4,6 +4,7 @@
  * builders (banner, statusLine, contextBar) are exported for the tests.
  */
 import type { Interface } from 'node:readline';
+import { shortCredits } from '../lumo/credits.js';
 
 export interface StatusState {
     model: string;
@@ -18,6 +19,8 @@ export interface StatusState {
     remaining?: { max?: number; lite?: number; images?: number };
     /** With an API key the turns are billed in API credits: shown instead of the plan quota. */
     apiKey?: boolean;
+    /** With an API key: credits spent by this session, and the balance or the month's spending when known. */
+    credits?: { session: number; balance?: number; month?: number };
     /** Another service answers (--provider): its name, shown instead of the quota. */
     provider?: string;
     session?: string;
@@ -113,7 +116,7 @@ export function statusLine(s: StatusState, cols: number, color = colorOn()): str
     const pct = `${Math.round(share * 100)}%`;
     const ctx = `${contextBar(share, 10, color)} ${pct}${s.contextWindow ? dim(` of ${Math.round(s.contextWindow / 1024)}k`, color) : ''}`;
     const r = s.remaining;
-    const quota = s.provider ? yellowish(s.provider, color) : s.apiKey ? yellowish('API credits', color) : r ? dim([r.max !== undefined ? `max ${r.max}` : '', r.lite !== undefined ? `lite ${r.lite}` : ''].filter(Boolean).join(' · '), color) : '';
+    const quota = s.provider ? yellowish(s.provider, color) : s.apiKey ? apiMeter(s.credits, color) : r ? dim([r.max !== undefined ? `max ${r.max}` : '', r.lite !== undefined ? `lite ${r.lite}` : ''].filter(Boolean).join(' · '), color) : '';
     // Drop the least important pieces first when the terminal is narrow.
     const variants = [
         [model, mode, ctx, quota],
@@ -138,6 +141,13 @@ export function banner(info: { version: string; model: string; mode: string; cwd
     if (cols < 50) return `${violet('◆', color)} ${text[0]}\n${fit(text[1]!, cols - 1)}\n`;
     const shades = [violet, purple, purple];
     return `${cat.map((l, i) => `${shades[i]!(l, color)}  ${fit(text[i]!, cols - 12)}`).join('\n')}\n`;
+}
+
+/** "API 0.02 cr · left 14.80 cr": what this session spent, and the balance (or the month's spending). */
+export function apiMeter(c: StatusState['credits'], color = colorOn()): string {
+    if (!c) return yellowish('API credits', color);
+    const extra = c.balance !== undefined ? ` · left ${shortCredits(c.balance)}` : c.month !== undefined ? ` · month ${shortCredits(c.month)}` : '';
+    return `${yellowish(`API ${shortCredits(c.session)}`, color)}${dim(extra, color)}`;
 }
 
 function yellowish(text: string, color: boolean): string {

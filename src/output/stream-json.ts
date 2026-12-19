@@ -5,6 +5,7 @@
  * dialect already reads: per-message usage, `modelUsage[].contextWindow`, and
  * `rate_limit_event` when Lumo reports a limit.
  */
+import { spending } from '../lumo/credits.js';
 import type { AgentEvent } from '../agent/agent.js';
 import type { StreamUsage } from '../lumo/types.js';
 
@@ -239,6 +240,8 @@ export class StreamJsonEmitter {
                 },
             },
             ...(this.lastUsage?.remaining_limits ? { lumo_remaining_limits: this.lastUsage.remaining_limits } : {}),
+            // Credits spent with an API key by this process so far (none on the plan).
+            ...(spending.steps ? { lumo_api_credits: Math.round(spending.total * 1e6) / 1e6 } : {}),
         });
         this.lastUsage = undefined;
         this.turns = 0;
