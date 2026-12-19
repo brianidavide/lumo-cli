@@ -252,6 +252,27 @@ describe('before the final answer', () => {
     });
 });
 
+describe('working notes in the request', () => {
+    it('sends the reasoning of earlier steps back to Lumo inside the messages', async () => {
+        const thinkThenCall = sse([
+            { choices: [{ delta: { reasoning_content: 'Prima guardo la cartella, poi scrivo.' } }] },
+            { choices: [{ delta: { tool_calls: [{ index: 0, id: 'c1', type: 'function', function: { name: 'list_directory', arguments: '{"path":"."}' } }] }, finish_reason: 'tool_calls' }] },
+        ]);
+        mock = installMockLumo([thinkThenCall, say('Fatto.')]);
+        const a = await agent({ lookCheck: false });
+        expect(await a.run('lavora', () => {})).toBe('Fatto.');
+        // Requests are encrypted: what goes out is checked on the turns as they are prepared.
+        const sent = (a as unknown as { requestTurns: () => { role: string; content: string }[] }).requestTurns();
+        expect(sent.find((t) => t.role === 'assistant')!.content).toMatch(/^\[my working notes\]\nPrima guardo la cartella, poi scrivo\.\n\[\/my working notes\]/);
+        expect(sent[0]!.content).toContain('[my working notes]');
+        process.env.LUMO_CLI_NOTES = 'off';
+        const off = (a as unknown as { requestTurns: () => { role: string; content: string }[] }).requestTurns();
+        expect(off.map((t) => t.content).join('\n')).not.toContain('Prima guardo');
+        expect(off.filter((t) => t.role === 'assistant').map((t) => t.content)).toEqual(['Fatto.']);
+        delete process.env.LUMO_CLI_NOTES;
+    });
+});
+
 describe('browser guide', () => {
     it('comes with the first browser call only', async () => {
         const tool = (name: string) => ({

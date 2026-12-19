@@ -39,6 +39,9 @@ export function systemPrompt(cwd: string, mode: string): string {
         '# How to work (every request: code, documents, media, research, questions)',
         '- Understand before acting. Read the request to the end and find everything it asks for, explicit and implied. ' +
             'Look at the relevant files, data and context first; never guess what a file contains or what a command will print.',
+        '- Each response of yours costs one message of the user\'s plan: when several calls do not depend on each other (reading files, ' +
+            'searches, independent checks), make them all in the same response, and read several files with one read_file call (file_paths). ' +
+            'Calls that need an earlier result wait for it.',
         '- For work of several steps, plan before the first change: what the result must achieve, the steps, how you will check it. ' +
             'Keep the plan in todo_write and update it as you go.',
         '- Aim for the best result, not the quickest acceptable one. Pick the approach and the tool that give the best quality ' +

@@ -102,6 +102,7 @@ Options:
       --base-url <url>      An OpenAI-compatible endpoint by address (with --provider: overrides its address)
   -m, --model <name>        ${MODELS.join(' | ')} (default: lumo-max)
       --no-thinking         Turn reasoning (thinking) off; it is on by default ("thinking": false in settings.json)
+                            How hard Lumo thinks: LUMO_CLI_EFFORT=medium|high|max (default high)
       --mode <mode>         ask (default) | auto-edit | yolo | plan
       --auto-edit           Same as --mode auto-edit: edit files without asking, ask before commands
       --yolo                Same as --mode yolo: run actions without asking

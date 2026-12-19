@@ -34,12 +34,20 @@ export function likeness(a: string[], b: string[]): number {
     return (2 * shared) / (a.length + b.length);
 }
 
+/**
+ * Tools whose near repeats are the normal way of working: looking at a page again after each fix,
+ * clicking through a page (19/12/2026: the note came up on preview and browser clicks while a page
+ * was being fixed). Exact repeats of these are still caught by the guard in agent.ts.
+ */
+const ITERATIVE = /^(preview|mcp__[^_]+__(click|hover|fill|fill_form|type_text|press_key|take_screenshot|take_snapshot|wait_for|navigate_page))$/;
+
 export class CircleWatch {
     private recent: { name: string; words: string[] }[] = [];
     private sinceNote = CIRCLE_QUIET;
 
     /** Record a call; returns how many nearly identical calls of the same tool there now are, when it makes a circle. */
     add(name: string, input: unknown): number | undefined {
+        if (ITERATIVE.test(name)) return undefined;
         const w = words(name, input);
         const alike = this.recent.filter((r) => r.name === name && likeness(r.words, w) >= CIRCLE_SIMILARITY).length + 1;
         this.recent.push({ name, words: w });
