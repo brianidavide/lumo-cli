@@ -1,6 +1,7 @@
 import { spawn } from 'node:child_process';
 
-import { num, str, truncate, type LocalTool } from './types.js';
+import { shortenOutput } from './compress.js';
+import { num, str, type LocalTool } from './types.js';
 
 const DEFAULT_TIMEOUT_MS = 2 * 60 * 1000;
 const MAX_TIMEOUT_MS = 10 * 60 * 1000;
@@ -142,7 +143,7 @@ export const shellTool: LocalTool = {
             const job = startBackground(command, ctx.cwd);
             // A command that fails at once is reported now, not at the next check.
             await Promise.race([job.done, new Promise((r) => setTimeout(r, 300))]);
-            if (job.ended !== undefined) return { content: `${job.id}: ${jobStatus(job)}\n${truncate(job.output, 20_000)}`, isError: job.code !== 0 };
+            if (job.ended !== undefined) return { content: `${job.id}: ${jobStatus(job)}\n${shortenOutput(job.output, 20_000)}`, isError: job.code !== 0 };
             return { content: `Started in the background as ${job.id}. Read its output and wait for it with shell_output {"id": "${job.id}"}; stop it with shell_kill.` };
         }
         const timeout = Math.min(num(args, 'timeout_ms') ?? DEFAULT_TIMEOUT_MS, MAX_TIMEOUT_MS);
@@ -190,8 +191,8 @@ export const shellTool: LocalTool = {
                 // With pipefail, a reader like `head` that stops early makes the writer exit with SIGPIPE.
                 const sigpipe = code === 141 ? ' (a later command in the pipe, such as head, stopped reading early: usually harmless)' : '';
                 const parts = [`exit code: ${timedOut ? `killed after ${timeout} ms timeout` : `${code}${sigpipe}`} (${secs}s)`];
-                if (stdout.trim()) parts.push(`stdout:\n${truncate(stdout, 20_000)}`);
-                if (stderr.trim()) parts.push(`stderr:\n${truncate(stderr, 10_000)}`);
+                if (stdout.trim()) parts.push(`stdout:\n${shortenOutput(stdout, 20_000)}`);
+                if (stderr.trim()) parts.push(`stderr:\n${shortenOutput(stderr, 10_000)}`);
                 resolve({ content: parts.join('\n'), isError: timedOut || (code !== 0 && code !== 141) });
             });
         });
@@ -238,7 +239,7 @@ export const shellOutputTool: LocalTool = {
         const fresh = job.output.slice(job.read);
         job.read = job.output.length;
         const head = `${job.id}: ${jobStatus(job)}${job.dropped ? ` (the first ${job.dropped} characters of output were dropped)` : ''}`;
-        return { content: fresh ? `${head}\nnew output:\n${truncate(fresh, 20_000)}` : `${head}\n(no new output)`, isError: job.ended !== undefined && job.code !== 0 };
+        return { content: fresh ? `${head}\nnew output:\n${shortenOutput(fresh, 20_000)}` : `${head}\n(no new output)`, isError: job.ended !== undefined && job.code !== 0 };
     },
 };
 

@@ -57,7 +57,8 @@ describe('going round in circles', () => {
         const text = await a.run('lavora', (e) => e.type === 'notice' && notices.push(e.message));
         expect(chats()).toHaveLength(5);
         expect(text).toBe('Non riesco a leggere la cartella.');
-        const results = a.turns.filter((t) => t.role === 'tool_result').map((t) => t.content);
+        // The meter closes each step's last result; apart from it, the second call gets no note.
+        const results = a.turns.filter((t) => t.role === 'tool_result').map((t) => t.content.replace(/\n\n\[lumo-cli: context about [^\]]*\]$/, ''));
         expect(results[1]).not.toContain('[lumo-cli:');
         expect(results[2]).toMatch(/^\[lumo-cli: not run: this exact call already gave the same result 2 times/);
         expect(notices.some((n) => n.includes('writes its answer without tools'))).toBe(true);
