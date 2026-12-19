@@ -23,6 +23,9 @@
  *                                [--cli path/to/main.js] [--label name] [--out dir] [--user-config] [--timeout-min N]
  *                                --configs max,claude,codex  compares Lumo with Claude Code and Codex
  *                                [--claude-model opus] [--codex-model m] [--codex-effort high]
+ *                                lumocode: Proton's Lumo Code (`lumo`, or --lumocode-bin), with the Lumo API key
+ *                                saved for lumo-cli or LUMO_API_KEY (billed in API credits)
+ *                                [--lumocode-model lumo-max] [--lumocode-reasoning on|off]
  *   node bench/comportamento.mjs --recheck <out dir>              run the checks again on kept runs
  */
 import { spawn, spawnSync } from 'node:child_process';
@@ -47,7 +50,7 @@ const CONFIGS = {
     'lite-nothink': ['-m', 'lumo-lite', '--no-thinking'],
 };
 /** The other two agents, run as they come out of the box (none of the user's plugins, hooks or MCP servers). */
-const OTHERS = new Set(['claude', 'codex']);
+const OTHERS = new Set(['claude', 'codex', 'lumocode']);
 const BREAK_AFTER = 4;
 
 /**
@@ -212,6 +215,88 @@ function fromCodex(events) {
     return lines;
 }
 
+/** Lumo Code's tool names as Claude Code's, so that the same cost counters and checks apply. */
+function lumoCodeCall(name, args = {}) {
+    if (name === 'filesystem__fs_read') return { name: 'Read', input: { file_path: args.path, ...args } };
+    if (name === 'filesystem__fs_write') return { name: 'Write', input: { file_path: args.path, ...args } };
+    if (name === 'filesystem__fs_edit') return { name: 'Edit', input: { file_path: args.path, ...args } };
+    if (name === 'filesystem__fs_search') return { name: 'Grep', input: args };
+    if (name === 'bash__run') return { name: 'Bash', input: args };
+    const mcp = /^mcp-([^_]+(?:_[^_]+)*)__(.+)$/.exec(name);
+    if (mcp) return { name: `mcp__${mcp[1]}__${mcp[2]}`, input: args };
+    return { name, input: args };
+}
+
+/**
+ * Lumo Code's `--output stream-json` events in Claude Code's stream-json shape: its reasoning becomes
+ * thinking blocks, each step's text a text block, its tools Read/Write/Edit/Grep/Bash and
+ * mcp__<server>__<tool>. The API credits come from the usage of each step, with Proton's prices.
+ */
+function fromLumoCode(events) {
+    const lines = [];
+    let thinking = '';
+    let final = '';
+    let steps = 0;
+    let credits = 0;
+    let error = '';
+    const PRICE = { 'lumo-lite': [0.25, 0.03, 1], 'lumo-max': [1.5, 0.3, 5] };
+    let model = '';
+    const say = (content) => lines.push({ type: 'assistant', message: { content } });
+    for (const e of events) {
+        switch (e.type) {
+            case 'model':
+                model = e.model;
+                break;
+            case 'assistant_start':
+                steps++;
+                break;
+            case 'reasoning':
+                thinking += e.delta ?? '';
+                break;
+            case 'assistant_end':
+                if (thinking.trim()) say([{ type: 'thinking', thinking }]);
+                thinking = '';
+                if (e.text?.trim()) {
+                    say([{ type: 'text', text: e.text }]);
+                    final = e.text;
+                }
+                break;
+            case 'tool_started': {
+                const c = lumoCodeCall(e.call?.name ?? '', e.call?.args ?? {});
+                say([{ type: 'tool_use', id: e.call?.id, ...c }]);
+                final = '';
+                break;
+            }
+            case 'tool_finished':
+                lines.push({ type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: e.call?.id, content: String(e.output?.content ?? ''), is_error: Boolean(e.output?.is_error) }] } });
+                break;
+            case 'usage': {
+                const u = e.usage ?? {};
+                const p = PRICE[model];
+                const cached = u.prompt_tokens_details?.cached_tokens ?? 0;
+                if (p) credits += Math.floor(((u.prompt_tokens ?? 0) - cached) * p[0] + cached * p[1] + (u.completion_tokens ?? 0) * p[2]) / 1e6;
+                break;
+            }
+            case 'error':
+                error = String(e.message ?? e.error ?? JSON.stringify(e));
+                say([{ type: 'text', text: `[error] ${error}` }]);
+                break;
+        }
+    }
+    lines.push({ type: 'result', result: final, is_error: !final || Boolean(error && !final), num_turns: steps, lumo_api_credits: Math.round(credits * 1e6) / 1e6 });
+    return lines;
+}
+
+/** The Lumo API key for Lumo Code: LUMO_API_KEY, else the one saved for lumo-cli (never printed). */
+function lumoApiKey() {
+    if (process.env.LUMO_API_KEY) return process.env.LUMO_API_KEY;
+    try {
+        const saved = JSON.parse(readFileSync(join(process.env.XDG_CONFIG_HOME ?? join(homedir(), '.config'), 'lumo-cli', 'api-key.json'), 'utf8'));
+        if (saved.key) return saved.key;
+    } catch {}
+    throw new Error('lumocode needs a Lumo API key: LUMO_API_KEY, or one saved with `lumo-cli keys add`');
+}
+
 /** One run as a readable trace, the same for the three agents: reasoning, calls and results, answer. */
 function trace(lines, head) {
     const out = [head, ''];
@@ -239,7 +324,8 @@ function trace(lines, head) {
 }
 
 async function check(task, dir, stdout, config) {
-    const lines = config === 'codex' ? fromCodex(parseStream(stdout)) : parseStream(stdout);
+    const events = parseStream(stdout);
+    const lines = config === 'codex' ? fromCodex(events) : config === 'lumocode' ? fromLumoCode(events) : events;
     const result = lines.find((l) => l.type === 'result');
     const calls = toolCalls(lines);
     const c = cost(calls);
@@ -293,6 +379,24 @@ function launch(config, def, prompt, cli, work) {
                 prompt,
             ],
             env: process.env,
+        };
+    }
+    if (config === 'lumocode') {
+        // Its own clean home per run (sessions, settings, the browser server), outside the work folder.
+        const home = join(work, '..', `.lumo-home-${basename(work)}`);
+        rmSync(home, { recursive: true, force: true });
+        mkdirSync(home, { recursive: true });
+        if (def.browser) writeFileSync(join(home, 'mcp.json'), mcpConfig(def.browser));
+        return {
+            command: arg('lumocode-bin', 'lumo'),
+            args: [
+                '-p', prompt, '--output', 'stream-json', '--mode', 'yolo', '--no-sync',
+                '-m', arg('lumocode-model', 'lumo-max'),
+                // Off by default in Lumo Code: on, as lumo-cli and the other two reason by default.
+                ...(arg('lumocode-reasoning', 'on') === 'on' ? ['--reasoning'] : []),
+                ...(def.web ? ['--web-search'] : []),
+            ],
+            env: { ...process.env, LUMO_HOME: home, LUMO_API_KEY: lumoApiKey() },
         };
     }
     return {
@@ -357,7 +461,7 @@ async function runOne(out, task, config, rep, cli, label) {
     writeFileSync(join(dir, '_prompt.md'), prompt);
     const { result, c, answer, out: o, lines } = await check(task, dir, stdout, config);
     writeFileSync(join(dir, '_traccia.md'), trace(lines, `# ${task} — ${config} #${rep}\n\n${prompt.trim()}`));
-    const row = { task, config, label, rep, tags: def.tags ?? [], score: o.score, messages: result?.num_turns ?? null, error: result?.is_error ?? true, seconds: Math.round((Date.now() - started) / 1000), ...c, notes: o.notes ?? [], answer: answer.slice(0, 600), ...(timedOut ? { timeout: true } : {}) };
+    const row = { task, config, label, rep, tags: def.tags ?? [], score: o.score, messages: result?.num_turns ?? null, error: result?.is_error ?? true, ...(result?.lumo_api_credits !== undefined ? { credits: result.lumo_api_credits } : {}), seconds: Math.round((Date.now() - started) / 1000), ...c, notes: o.notes ?? [], answer: answer.slice(0, 600), ...(timedOut ? { timeout: true } : {}) };
     console.log(line(row));
     return row;
 }
