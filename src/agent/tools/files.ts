@@ -1,4 +1,5 @@
 import { mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';
+import { furtherOn } from './outline.js';
 import { dirname, isAbsolute, relative, resolve, extname } from 'node:path';
 
 import { officeText, OFFICE_EXTENSIONS } from '../../documents/read-office.js';
@@ -36,7 +37,8 @@ export const readFileTool: LocalTool = {
             description:
                 'Read a file from the local machine. Text files come back as numbered lines (use offset/limit for large ' +
                 'files); PDFs and office documents (docx, odt, xlsx, ods, rtf) as their extracted text; images (png, jpg, gif, ' +
-                'webp) are shown to you so you can look at them. To read several text files at once, give file_paths instead.',
+                'webp) are shown to you so you can look at them. To read several text files at once, give file_paths instead. ' +
+                'One read gives whole lines up to about 25k characters; when it stops before the end it lists what the rest of the file defines, with line numbers.',
             parameters: {
                 type: 'object',
                 properties: {
@@ -59,7 +61,7 @@ export const readFileTool: LocalTool = {
                     const text = await textOf(resolvePath(ctx, p));
                     const lines = text.split('\n');
                     const width = String(Math.min(lines.length, 2000)).length;
-                    parts.push(`==> ${p} <==\n${lines.slice(0, 2000).map((l, i) => `${String(i + 1).padStart(width)}\t${l}`).join('\n')}${lines.length > 2000 ? `\n[file has ${lines.length} lines; read it alone with offset]` : ''}`);
+                    parts.push(`==> ${p} <==\n${lines.slice(0, 2000).map((l, i) => `${String(i + 1).padStart(width)}\t${l}`).join('\n')}${lines.length > 2000 ? `\n${furtherOn(p, lines, 2000)}` : ''}`);
                 } catch (error) {
                     parts.push(`==> ${p} <==\nError: ${(error as Error).message}`);
                 }
@@ -77,13 +79,22 @@ export const readFileTool: LocalTool = {
         const lines = text.split('\n');
         const offset = Math.max(1, num(args, 'offset') ?? 1);
         const limit = num(args, 'limit') ?? 2000;
-        const slice = lines.slice(offset - 1, offset - 1 + limit);
+        let slice = lines.slice(offset - 1, offset - 1 + limit);
+        // One read gives whole lines up to about READ_CHARS, never a cut in the middle of the file.
+        let size = 0;
+        const fits = slice.findIndex((l) => (size += l.length + 8) > READ_CHARS);
+        if (fits > 0) slice = slice.slice(0, fits);
         const width = String(offset + slice.length).length;
         const body = slice.map((l, i) => `${String(offset + i).padStart(width)}\t${l}`).join('\n');
-        const more = offset - 1 + slice.length < lines.length ? `\n[file has ${lines.length} lines]` : '';
+        const end = offset - 1 + slice.length;
+        // What the rest of the file defines, so the next read goes where it is needed (idea from Lumo Code).
+        const more = end < lines.length ? `\n${furtherOn(file, lines, end)}` : '';
         return { content: truncate(body + more) };
     },
 };
+
+/** Characters of numbered lines one read_file gives at most (below the 30k cut of tool output). */
+const READ_CHARS = 25_000;
 
 export const writeFileTool: LocalTool = {
     readOnly: false,

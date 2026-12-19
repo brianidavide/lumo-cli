@@ -13,7 +13,7 @@ export type AuthMode = 'plan' | 'api-key' | 'provider';
 
 export class NotSignedInError extends Error {
     constructor() {
-        super('Not signed in. Run `lumo-cli login` (your plan) or set an API key (`lumo-cli login --with-api-key`, LUMO_API_KEY).');
+        super('Not signed in. Run `lumo-cli login` (your plan) or set an API key (`lumo-cli keys add`, LUMO_API_KEY).');
     }
 }
 
@@ -128,6 +128,16 @@ export class LumoApi {
         }
         if (key) return new LumoApi(null, key.key);
         throw new NotSignedInError();
+    }
+
+    /**
+     * The account session alone, even when turns go through an API key: the balance of API credits
+     * and the ledger answer only to it. Undefined when there is no session (a key on its own).
+     */
+    static async accountSession(): Promise<LumoApi | undefined> {
+        if (activeProvider()) return undefined;
+        const session = await loadSession();
+        return session ? new LumoApi(session) : undefined;
     }
 
     /** Asked once per session: the user said no to API credits when the plan ran out. */

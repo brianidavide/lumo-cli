@@ -4,7 +4,7 @@
  *
  * For every task and repetition the deliverables of the agents (the files left in the folder, the
  * rendered pages in _render/ and the final answer) are copied, without traces or names, into folders
- * A, B, C in a random order. Two judges, Claude Code and Codex, each look at the three and grade them
+ * A, B, C (D with four agents) in a random order. Two judges, Claude Code and Codex, each look at them and grade them
  * against the request; neither knows which agent made which. The order is kept apart in _ordine.json.
  *
  *   node bench/giudizio.mjs <out dir> [--judges claude,codex] [--only task,task] [--jobs 4]
@@ -33,6 +33,9 @@ const CRITERIA = {
     utilita: 'quanto serve davvero alla persona che ha chiesto, così com\'è, senza doverlo correggere',
 };
 
+/** Up to four works per task (Lumo, Lumo Code, Claude Code, Codex). */
+const LETTERS = ['A', 'B', 'C', 'D'];
+
 const SCHEMA = {
     type: 'object',
     additionalProperties: false,
@@ -45,7 +48,7 @@ const SCHEMA = {
                 additionalProperties: false,
                 required: ['lavoro', ...Object.keys(CRITERIA), 'totale', 'difetti', 'pregi'],
                 properties: {
-                    lavoro: { type: 'string', enum: ['A', 'B', 'C'] },
+                    lavoro: { type: 'string', enum: LETTERS },
                     ...Object.fromEntries(Object.keys(CRITERIA).map((k) => [k, { type: 'integer', minimum: 0, maximum: 10 }])),
                     totale: { type: 'integer', minimum: 0, maximum: 10 },
                     difetti: { type: 'array', items: { type: 'string' } },
@@ -53,22 +56,26 @@ const SCHEMA = {
                 },
             },
         },
-        classifica: { type: 'array', items: { type: 'string', enum: ['A', 'B', 'C'] } },
+        classifica: { type: 'array', items: { type: 'string', enum: LETTERS } },
         nota: { type: 'string' },
     },
 };
 
-function prompt(request) {
-    return `Sei un revisore esigente. Tre persone diverse hanno ricevuto la stessa richiesta e ognuna ha consegnato il suo lavoro. Devi giudicare il risultato, come lo riceverebbe chi ha chiesto.
+const NUMBERS = { 2: 'Due', 3: 'Tre', 4: 'Quattro' };
+
+function prompt(request, n = 3) {
+    const dirs = LETTERS.slice(0, n).map((l) => `${l}/`);
+    const list = `${dirs.slice(0, -1).join(', ')} e ${dirs.at(-1)}`;
+    return `Sei un revisore esigente. ${NUMBERS[n] ?? n} persone diverse hanno ricevuto la stessa richiesta e ognuna ha consegnato il suo lavoro. Devi giudicare il risultato, come lo riceverebbe chi ha chiesto.
 
 La richiesta era:
 <<<
 ${request.trim()}
 >>>
 
-Nella cartella corrente ci sono A/, B/ e C/: in ognuna i file come li ha lasciati quella persona, il file RISPOSTA.md con la sua risposta finale e, se c'è, render/ con le pagine o i documenti disegnati come immagini. Se c'è RICEVUTO_DAL_SITO/, contiene quello che il sito ha davvero ricevuto dal modulo (l'ultimo invio): è l'esito reale, più affidabile di qualsiasi schermata. La cartella ORIGINALI/ contiene i file di partenza, uguali per tutti.
+Nella cartella corrente ci sono ${list}: in ognuna i file come li ha lasciati quella persona, il file RISPOSTA.md con la sua risposta finale e, se c'è, render/ con le pagine o i documenti disegnati come immagini. Se c'è RICEVUTO_DAL_SITO/, contiene quello che il sito ha davvero ricevuto dal modulo (l'ultimo invio): è l'esito reale, più affidabile di qualsiasi schermata. La cartella ORIGINALI/ contiene i file di partenza, uguali per tutti.
 
-Esamina davvero ogni lavoro: apri i file, eseguilo o fai girare i test se serve, guarda le immagini in render/, confronta i numeri con i dati di partenza. Non modificare i lavori: se devi provare qualcosa, fallo su una copia fuori da A/, B/, C/.
+Esamina davvero ogni lavoro: apri i file, eseguilo o fai girare i test se serve, guarda le immagini in render/, confronta i numeri con i dati di partenza. Non modificare i lavori: se devi provare qualcosa, fallo su una copia fuori da ${dirs.join(', ')}.
 
 Dai a ogni lavoro un voto da 0 a 10 per ogni criterio:
 ${Object.entries(CRITERIA).map(([k, v]) => `- ${k}: ${v}`).join('\n')}
@@ -123,9 +130,10 @@ function parseJson(text) {
 
 async function judge(who, room) {
     const request = readFileSync(join(room, 'RICHIESTA.md'), 'utf8');
+    const works = LETTERS.filter((l) => existsSync(join(room, l))).length;
     if (who === 'claude') {
         const r = await run('claude', [
-            '-p', prompt(request), '--output-format', 'json', '--json-schema', JSON.stringify(SCHEMA),
+            '-p', prompt(request, works), '--output-format', 'json', '--json-schema', JSON.stringify(SCHEMA),
             '--dangerously-skip-permissions', '--setting-sources', 'project', '--strict-mcp-config', '--no-session-persistence',
             '--model', arg('claude-model', 'opus'),
         ], room);
@@ -138,7 +146,7 @@ async function judge(who, room) {
     await run('codex', [
         'exec', '--skip-git-repo-check', '--ephemeral', '--ignore-user-config', '--dangerously-bypass-approvals-and-sandbox',
         '-m', arg('codex-model', 'gpt-6.2-astra'), '-c', 'model_reasoning_effort="high"', '-c', 'web_search="disabled"',
-        '--output-schema', schemaFile, '-o', last, prompt(request),
+        '--output-schema', schemaFile, '-o', last, prompt(request, works),
     ], room);
     return parseJson(readFileSync(last, 'utf8'));
 }
@@ -216,7 +224,7 @@ for (const key of [...new Set(rows.map((r) => `${r.task}--${r.rep}`))].sort()) {
     let order;
     if (existsSync(join(dir, '_ordine.json'))) order = JSON.parse(readFileSync(join(dir, '_ordine.json'), 'utf8'));
     else {
-        const letters = Object.fromEntries(shuffle(agents).map((a, i) => ['ABC'[i], a]));
+        const letters = Object.fromEntries(shuffle(agents).map((a, i) => [LETTERS[i], a]));
         order = { task, rep, letters };
         writeFileSync(join(dir, '_ordine.json'), JSON.stringify(order, null, 2));
     }

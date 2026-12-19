@@ -101,7 +101,7 @@ describe('plan first, then the API key', () => {
     });
 
     it('without a key, says how to add one', async () => {
-        expect(await (await agent(async () => true)).run('x', () => undefined)).toMatch(/lumo-cli login --with-api-key/);
+        expect(await (await agent(async () => true)).run('x', () => undefined)).toMatch(/lumo-cli keys add/);
         expect(calls).toEqual(['plan']);
     });
 });

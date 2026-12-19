@@ -186,15 +186,16 @@ lumo-cli loads Claude Code plugins: their skills (`<plugin>:<skill>`), sub-agent
 
 ## With an API key
 
-Your plan is the default and needs no key. To use a Lumo API key instead (billed in API credits, not your plan's quota):
+Your plan is the default and needs no key. You sign in with your Proton account, then add a Lumo API key if you have one (billed in API credits, not your plan's quota):
 
 ```sh
-lumo-cli login --with-api-key            # paste the key (hidden), or pipe it in; saved like the session
+lumo-cli keys add                        # paste the key (hidden), or pipe it in; saved like the session
+lumo-cli keys forget                     # forget it on this computer (it stays valid on your account)
 lumo-cli --auth api-key                  # use the saved key even when you are also signed in with your plan
 LUMO_API_KEY=... lumo-cli -p "..."       # or for one run: --api-key <key>
 ```
 
-An explicit key (`--api-key`, `LUMO_API_KEY`) always wins; a saved key is used when you are not signed in with your plan, or with `--auth api-key` (`LUMO_CLI_AUTH=api-key`). With both, the plan comes first: when its daily quota runs out in the middle of a task, lumo-cli asks whether to go on with the key; if you say yes, the rest of the session is billed in API credits (with `-p` there is nobody to ask, so the task stops and says so). Requests then go to `lumo-api.proton.me/v1` as `client_type: api`. The status line shows *API credits* instead of the plan quota. Plan-only features are off with a key: the remaining-quota check, `usage`, resuming a dropped answer and *answer now*. `lumo-cli status` says which one is in use; `lumo-cli logout` forgets both. The key is not checked when saved (the only check would cost a request); a wrong key is reported on first use.
+An explicit key (`--api-key`, `LUMO_API_KEY`) always wins; a saved key is used when you are not signed in with your plan, or with `--auth api-key` (`LUMO_CLI_AUTH=api-key`). With both, the plan comes first: when its daily quota runs out in the middle of a task, lumo-cli asks whether to go on with the key; if you say yes, the rest of the session is billed in API credits (with `-p` there is nobody to ask, so the task stops and says so). Requests then go to `lumo-api.proton.me/v1` as `client_type: api`. Instead of the plan quota, the status line shows the credits the session has spent so far (worked out at every step from Proton's prices per million tokens) and the balance left, or, on plans where Proton does not give the balance, what you have spent this month. `lumo-cli status` and `/usage` show the month's spending, `lumo-cli usage` the cost per model, and with `-p` the credits spent go to stderr at the end (`lumo_api_credits` in the stream-json result). The balance and the month need the plan sign-in: with a key alone only the session's count is shown. Plan-only features are off with a key: the remaining-quota check, resuming a dropped answer and *answer now*. `lumo-cli status` says which one is in use; `lumo-cli logout` forgets both. The key is not checked when saved (the only check would cost a request); a wrong key is reported on first use.
 
 
 Make and manage keys from the terminal (with the plan sign-in), as the web app's API keys panel does:

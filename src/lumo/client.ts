@@ -6,6 +6,7 @@ import { randomBytes, randomUUID } from 'node:crypto';
 
 import type { LumoApi } from '../auth/api.js';
 import { buildBody, CHAT_ENDPOINT, LIMITS_ENDPOINT, MODELS_ENDPOINT, type BodyOptions } from './body.js';
+import { CREDITS_PER_MILLION, spending } from './credits.js';
 import { RequestEncryption } from './crypto.js';
 import { LineSplitter, StreamParser, type RawEvent } from './stream.js';
 import { isTransientNetworkError } from './network.js';
@@ -230,6 +231,11 @@ export async function runCompletion(
         }
         if (!isJson(args)) continue;
         result.toolCalls.push({ id: call.id || `call_${index}`, name: call.name, arguments: args });
+    }
+    // A step made with an API key costs credits: count it for the meter.
+    if (api.mode === 'api-key' && result.usage) {
+        // Priced by the model that answered when it has a price, else by the one asked for.
+        spending.add(result.model && CREDITS_PER_MILLION[result.model] ? result.model : String(body.model), result.usage);
     }
 
     return result;

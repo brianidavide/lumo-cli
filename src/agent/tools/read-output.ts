@@ -15,7 +15,7 @@ export const readOutputTool: LocalTool = {
         function: {
             name: 'read_output',
             description:
-                'Read the full text of a tool output that was shortened (it says "full output: out-N"). ' +
+                'Read the full text of a tool output that was shortened (it says "full output: out-N") or cleared from the conversation to save room ("read it back with read_output id out-N"). ' +
                 'Give `offset` (character) to page through it, or `grep` (a regular expression) to get only the matching lines with their line numbers.',
             parameters: {
                 type: 'object',
