@@ -387,6 +387,15 @@ function launch(config, def, prompt, cli, work) {
         rmSync(home, { recursive: true, force: true });
         mkdirSync(home, { recursive: true });
         if (def.browser) writeFileSync(join(home, 'mcp.json'), mcpConfig(def.browser));
+        // In yolo Lumo Code still asks before writes, commands and fetches once the session has read
+        // something "untrusted" (an MCP server's tool descriptions, a web search), and with -p nobody
+        // answers, so it gave up (19/12/2026: 4 tasks of 10). The user's own allow rules lift that
+        // (its SPEC §7.6, exposure.rs), as --dangerously-skip-permissions does for Claude Code; its gate
+        // on dangerous commands stays.
+        writeFileSync(
+            join(home, 'permissions.json'),
+            JSON.stringify({ allow: ['filesystem__fs_write', 'filesystem__fs_edit', 'bash__run', 'web__fetch', 'mcp-browser__*'] })
+        );
         return {
             command: arg('lumocode-bin', 'lumo'),
             args: [
