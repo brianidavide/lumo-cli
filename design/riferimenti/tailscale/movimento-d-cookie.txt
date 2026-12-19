@@ -1,0 +1,12 @@
+d-cookie-rifiuta.mp4: 1440×900, 6 fotogrammi in 4,10 s (un fotogramma quando lo schermo cambia)
+Tratto 1: da 0,48 s a 0,51 s, 33 ms visibili (2 fotogrammi, uno ogni 33 ms)
+  quanto cambia: fino al 89% dello schermo, alla fine il 88%; nel rettangolo 12,54 1416×828
+  come cambia ciò che c'era: salta di colpo 96%, sfuma 0%, coperto o spostato da altro 4%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 0 ms)
+  cambia e torna com'era: il 1%
+  ritmo: metà del cambiamento entro 0 ms, nove decimi entro 0 ms
+  striscia: movimento-d-cookie/tratto-1.jpg (prima, 0,48 s, posato)
+Tratto 2: da 1,98 s a 1,98 s, un fotogramma solo: un cambio istantaneo
+  quanto cambia: fino al 0% dello schermo, alla fine il 0%; nel rettangolo 1113,255 3×3
+  come cambia ciò che c'era: salta di colpo 100%, sfuma 0%, coperto o spostato da altro 0%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 0 ms)
+  striscia: movimento-d-cookie/tratto-2.jpg (prima, posato)
+Misure: movimento-d-cookie/misure.json

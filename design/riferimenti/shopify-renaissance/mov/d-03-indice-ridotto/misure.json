@@ -1,0 +1,72 @@
+{
+ "video": "d-03-indice-movimento-ridotto.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 28,
+ "durata": 3600,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 0,
+   "fine": 947,
+   "durata": 947,
+   "fotogrammi": 25,
+   "intervallo": 33,
+   "iniziato_prima": true,
+   "non_finito": false,
+   "quota_massima": 0.9242,
+   "quota_finale": 0.8092,
+   "transitorio": 0.1696,
+   "come": {
+    "salta": 0.034,
+    "sfuma": 0.012,
+    "altro": 0.954
+   },
+   "meta": 182,
+   "novanta": 481,
+   "passaggio": {
+    "mediana": 134,
+    "novanta": 367
+   },
+   "rettangolo": {
+    "x": 0.022916666666666665,
+    "y": 0.006666666666666667,
+    "l": 0.9520833333333333,
+    "a": 0.9866666666666667
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 248,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 415,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 548,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 714,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 947,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "mov/d-03-indice-ridotto/tratto-1.jpg"
+  }
+ ]
+}

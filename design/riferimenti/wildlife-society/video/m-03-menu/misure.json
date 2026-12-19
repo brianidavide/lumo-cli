@@ -1,0 +1,116 @@
+{
+ "video": "03-hover-menu-desktop.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 16,
+ "durata": 3549,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 506,
+   "fine": 805,
+   "durata": 299,
+   "fotogrammi": 10,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.6954,
+   "quota_finale": 0.6954,
+   "transitorio": 0.0292,
+   "come": {
+    "salta": 0.691,
+    "sfuma": 0.19,
+    "altro": 0.12
+   },
+   "meta": 99,
+   "novanta": 233,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 199
+   },
+   "rettangolo": {
+    "x": 0.008333333333333333,
+    "y": 0.006666666666666667,
+    "l": 0.9833333333333333,
+    "a": 0.8233333333333334
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 506,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 572,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 639,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 672,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 739,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 805,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/wildlife-society/video/m-03-menu/tratto-1.jpg"
+  },
+  {
+   "inizio": 1589,
+   "fine": 1589,
+   "durata": 0,
+   "fotogrammi": 1,
+   "intervallo": null,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.007,
+   "quota_finale": 0.007,
+   "transitorio": 0,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 0,
+   "novanta": 0,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.10208333333333333,
+    "y": 0.7633333333333333,
+    "l": 0.3875,
+    "a": 0.09
+   },
+   "celle": [
+    {
+     "ms": 839,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 1589,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/wildlife-society/video/m-03-menu/tratto-2.jpg"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+d-faq-apri-chiudi.mp4: 1440×900, 38 fotogrammi in 11,66 s (un fotogramma quando lo schermo cambia); zona 560,150 800×700
+Tratto 1: da 0,35 s a 0,35 s, un fotogramma solo: un cambio istantaneo
+  quanto cambia: fino al 15% della zona, alla fine il 15%; nel rettangolo 638,479 612×323
+  come cambia ciò che c'era: salta di colpo 100%, sfuma 0%, coperto o spostato da altro 0%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 0 ms)
+  striscia: movimento-d-faq/tratto-1.jpg (prima, posato)
+Tratto 2: da 8,68 s a 8,68 s, un fotogramma solo: un cambio istantaneo
+  quanto cambia: fino al 15% della zona, alla fine il 15%; nel rettangolo 635,395 675×392
+  come cambia ciò che c'era: salta di colpo 100%, sfuma 0%, coperto o spostato da altro 0%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 0 ms)
+  striscia: movimento-d-faq/tratto-2.jpg (prima, posato)
+Tratto 3: da 9,00 s a 9,36 s, 366 ms visibili (11 fotogrammi, uno ogni 33 ms)
+  quanto cambia: fino al 2% della zona, alla fine il 2%; nel rettangolo 638,712 666×96
+  come cambia ciò che c'era: salta di colpo 13%, sfuma 54%, coperto o spostato da altro 33%; ogni punto passa da prima a dopo in 117 ms (mediana; nove decimi entro 216 ms)
+  cambia e torna com'era: il 1%
+  ritmo: metà del cambiamento entro 133 ms, nove decimi entro 283 ms
+  striscia: movimento-d-faq/tratto-3.jpg (prima, 9,00 s, 9,06 s, 9,13 s, 9,21 s, 9,28 s, posato)
+Misure: movimento-d-faq/misure.json

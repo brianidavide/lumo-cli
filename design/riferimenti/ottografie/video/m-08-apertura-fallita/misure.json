@@ -1,0 +1,76 @@
+{
+ "video": "08-apertura-progetto-desktop.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 25,
+ "durata": 7286,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 557,
+   "fine": 1440,
+   "durata": 883,
+   "fotogrammi": 16,
+   "intervallo": 50,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.9665,
+   "quota_finale": 0.9641,
+   "transitorio": 0.0333,
+   "come": {
+    "salta": 0.016,
+    "sfuma": 0.782,
+    "altro": 0.202
+   },
+   "meta": 283,
+   "novanta": 599,
+   "passaggio": {
+    "mediana": 266,
+    "novanta": 466
+   },
+   "rettangolo": {
+    "x": 0.008333333333333333,
+    "y": 0.006666666666666667,
+    "l": 0.9833333333333333,
+    "a": 0.9866666666666667
+   },
+   "celle": [
+    {
+     "ms": 473,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 557,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 757,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 940,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1123,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1273,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1440,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/ottografie/video/m-08-apertura-fallita/tratto-1.jpg"
+  }
+ ]
+}

@@ -1,0 +1,376 @@
+{
+ "video": "07-menu-telefono.mp4",
+ "larghezza": 390,
+ "altezza": 844,
+ "fotogrammi": 48,
+ "durata": 18973,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 462,
+   "fine": 1212,
+   "durata": 750,
+   "fotogrammi": 19,
+   "intervallo": 49,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.888,
+   "quota_finale": 0.8867,
+   "transitorio": 0.0376,
+   "come": {
+    "salta": 0.61,
+    "sfuma": 0.192,
+    "altro": 0.199
+   },
+   "meta": 283,
+   "novanta": 566,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 366
+   },
+   "rettangolo": {
+    "x": 0.022916666666666665,
+    "y": 0.018304431599229287,
+    "l": 0.95625,
+    "a": 0.9653179190751445
+   },
+   "celle": [
+    {
+     "ms": 429,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 462,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 595,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 712,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 878,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1028,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1212,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "video/m-07-menu-tel/tratto-1.jpg"
+  },
+  {
+   "inizio": 4992,
+   "fine": 4992,
+   "durata": 0,
+   "fotogrammi": 1,
+   "intervallo": null,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0007,
+   "quota_finale": 0.0007,
+   "transitorio": 0,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 0,
+   "novanta": 0,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.1125,
+    "y": 0.5077071290944123,
+    "l": 0.6333333333333333,
+    "a": 0.1252408477842004
+   },
+   "celle": [
+    {
+     "ms": 3990,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 4992,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "video/m-07-menu-tel/tratto-2.jpg"
+  },
+  {
+   "inizio": 6993,
+   "fine": 6993,
+   "durata": 0,
+   "fotogrammi": 1,
+   "intervallo": null,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0008,
+   "quota_finale": 0.0008,
+   "transitorio": 0,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 0,
+   "novanta": 0,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.18333333333333332,
+    "y": 0.7003853564547207,
+    "l": 0.30625,
+    "a": 0.05394990366088632
+   },
+   "celle": [
+    {
+     "ms": 5992,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 6993,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "video/m-07-menu-tel/tratto-3.jpg"
+  },
+  {
+   "inizio": 10961,
+   "fine": 11513,
+   "durata": 552,
+   "fotogrammi": 13,
+   "intervallo": 34,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.898,
+   "quota_finale": 0.8872,
+   "transitorio": 0.0324,
+   "come": {
+    "salta": 0.235,
+    "sfuma": 0.503,
+    "altro": 0.262
+   },
+   "meta": 133,
+   "novanta": 283,
+   "passaggio": {
+    "mediana": 183,
+    "novanta": 250
+   },
+   "rettangolo": {
+    "x": 0.022916666666666665,
+    "y": 0.018304431599229287,
+    "l": 0.95625,
+    "a": 0.9653179190751445
+   },
+   "celle": [
+    {
+     "ms": 9996,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 10961,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 11094,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 11244,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 11311,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 11411,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 11513,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "video/m-07-menu-tel/tratto-4.jpg"
+  },
+  {
+   "inizio": 12999,
+   "fine": 12999,
+   "durata": 0,
+   "fotogrammi": 1,
+   "intervallo": null,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0081,
+   "quota_finale": 0.0081,
+   "transitorio": 0,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 0,
+   "novanta": 0,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.05625,
+    "y": 0.4576107899807322,
+    "l": 0.8666666666666667,
+    "a": 0.14739884393063585
+   },
+   "celle": [
+    {
+     "ms": 11513,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 12999,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "video/m-07-menu-tel/tratto-5.jpg"
+  },
+  {
+   "inizio": 15000,
+   "fine": 15000,
+   "durata": 0,
+   "fotogrammi": 1,
+   "intervallo": null,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0033,
+   "quota_finale": 0.0033,
+   "transitorio": 0,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 0,
+   "novanta": 0,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.05416666666666667,
+    "y": 0.6098265895953757,
+    "l": 0.8791666666666667,
+    "a": 0.13198458574181118
+   },
+   "celle": [
+    {
+     "ms": 12999,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 15000,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "video/m-07-menu-tel/tratto-6.jpg"
+  },
+  {
+   "inizio": 17002,
+   "fine": 17002,
+   "durata": 0,
+   "fotogrammi": 1,
+   "intervallo": null,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0025,
+   "quota_finale": 0.0025,
+   "transitorio": 0,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 0,
+   "novanta": 0,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.19583333333333333,
+    "y": 0.6946050096339114,
+    "l": 0.6125,
+    "a": 0.0674373795761079
+   },
+   "celle": [
+    {
+     "ms": 15000,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 17002,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "video/m-07-menu-tel/tratto-7.jpg"
+  },
+  {
+   "inizio": 18973,
+   "fine": 18973,
+   "durata": 0,
+   "fotogrammi": 1,
+   "intervallo": null,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0012,
+   "quota_finale": 0.0012,
+   "transitorio": 0,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 0,
+   "novanta": 0,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.16041666666666668,
+    "y": 0.03371868978805395,
+    "l": 0.6791666666666667,
+    "a": 0.11175337186897881
+   },
+   "celle": [
+    {
+     "ms": 18227,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 18973,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "video/m-07-menu-tel/tratto-8.jpg"
+  }
+ ]
+}

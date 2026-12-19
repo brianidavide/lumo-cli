@@ -1,0 +1,13 @@
+uid=6_0 RootWebArea "FOLLOW.ART | Next-gen Network of Curators and Artists" url="https://follow.art/"
+  uid=6_1 banner
+    uid=6_2 link "FOLLOW. ART" url="https://follow.art/"
+    uid=6_4 "Your creative practice, centralized"
+    uid=6_5 link "About" url="https://follow.art/about"
+    uid=6_7 link "Our Product" url="https://follow.art/our-product"
+    uid=6_9 link "Community Board" url="https://follow.art/community-board"
+    uid=6_11 link "Pricing" url="https://follow.art/pricing"
+    uid=6_13 link "FAQ" url="https://follow.art/faq"
+    uid=6_15 link "Login" url="https://follow.art/signin"
+    uid=6_17 link "Join" url="https://follow.art/signup"
+  uid=6_19 heading "PAGE NOT FOUND" level="1"
+  uid=6_20 button "Go to homepage"

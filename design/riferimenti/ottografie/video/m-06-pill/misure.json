@@ -1,0 +1,76 @@
+{
+ "video": "06-pill-categorie-apertura.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 30,
+ "durata": 3738,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 1189,
+   "fine": 2121,
+   "durata": 932,
+   "fotogrammi": 26,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.9649,
+   "quota_finale": 0.9644,
+   "transitorio": 0.0298,
+   "come": {
+    "salta": 0.015,
+    "sfuma": 0.704,
+    "altro": 0.281
+   },
+   "meta": 166,
+   "novanta": 499,
+   "passaggio": {
+    "mediana": 267,
+    "novanta": 400
+   },
+   "rettangolo": {
+    "x": 0.008333333333333333,
+    "y": 0.01,
+    "l": 0.9833333333333333,
+    "a": 0.9833333333333333
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 1189,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1405,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1622,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1788,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1955,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2121,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/ottografie/video/m-06-pill/tratto-1.jpg"
+  }
+ ]
+}

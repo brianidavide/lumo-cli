@@ -1,0 +1,36 @@
+DICHIARATO colore --colore-strumento #22d3ee: scelta: il ciano delle chiamate agli strumenti (text.ts, cyan) nella schermata reale
+DICHIARATO carattere --font-terminale JetBrains Mono: sostituto: di SF Mono (tailscale) ed Ember Modern Mono (aws-builder), non liberi; JetBrains Mono è OFL e copre latino esteso, greco e cirillico
+DICHIARATO durata --battuta 26ms: scelta: un carattere del prompt ogni 26 ms; Pentagram scrive una lettera ogni 300-500 ms, ma qui il prompt ha 62 caratteri
+TRACCIATO colore --colore-fondo #181716: base: #181716 (ottografie, suno-studio, dich-fashion, tailscale)
+TRACCIATO colore --colore-superficie #232222: base: #232222 (tailscale, aws-builder)
+TRACCIATO colore --colore-bordo #2e2d2d: base: #2e2d2d (tailscale, pentagram-archive, dich-fashion)
+TRACCIATO colore --colore-testo #f5f0eb: base: #f5f0eb (ottografie, jesko-jets, suno-studio, dich-fashion)
+TRACCIATO colore --colore-testo-secondario #a3a3a3: base: #a3a3a3 (suno-studio, follow-art)
+TRACCIATO colore --colore-testo-debole #8a8785: base: #909090 (aws-builder)
+TRACCIATO colore --colore-accento #8b5cf6: variante della tinta di #cfb8ff (dich-fashion)
+TRACCIATO colore --colore-accento-chiaro #c084fc: variante della tinta di #ecddff (aws-builder)
+TRACCIATO colore --colore-accento-testo #181716: base: #181716 (ottografie, suno-studio, dich-fashion, tailscale)
+TRACCIATO colore --colore-terminale #0e0e11: variante della tinta di #cfb8ff (dich-fashion)
+TRACCIATO colore --colore-terminale-testo #e4e4e7: base: #eeebea (tailscale, aws-builder, lonely-planet-venezia)
+TRACCIATO colore --colore-terminale-debole #79797c: grigio puro, senza tinta
+TRACCIATO colore --colore-terminale-riga #343437: base: #3b3b3b (aws-builder, tailscale)
+TRACCIATO colore --colore-aggiunta #4ade80: variante della tinta di #86efac (tailscale)
+TRACCIATO colore --colore-rimozione #f87171: variante della tinta di #d04841 (tailscale)
+TRACCIATO colore --colore-domanda #facc15: base: #fece1e (lonely-planet-venezia)
+TRACCIATO carattere --font-testo Inter: misurato in shopify-renaissance, tailscale
+TRACCIATO colore --ombra-finestra #000000: base: #000000 (chronically-online, ottografie, the-spark, shopify-renaissance, follow-art, pentagram-archive, jesko-jets, tailscale, dich-fashion, aws-builder, suno-studio, pixis)
+TRACCIATO durata --durata-breve 150ms: nel campo misurato (75-6000 ms)
+TRACCIATO durata --durata-media 300ms: nel campo misurato (75-6000 ms)
+TRACCIATO durata --durata-lunga 400ms: nel campo misurato (75-6000 ms)
+TRACCIATO durata --durata-uscita 300ms: nel campo misurato (75-6000 ms)
+TRACCIATO durata --pausa-riga 110ms: nel campo misurato (75-6000 ms)
+TRACCIATO durata --pausa-pensiero 900ms: nel campo misurato (75-6000 ms)
+TRACCIATO durata --durata-traccia 1200ms: nel campo misurato (75-6000 ms)
+TRACCIATO durata --lampeggio 1060ms: nel campo misurato (75-6000 ms)
+TRACCIATO durata --durata-viaggio 1600ms: nel campo misurato (75-6000 ms)
+TRACCIATO durata --ritardo-vista 200ms: nel campo misurato (75-6000 ms)
+STILE DI DEFAULT colore --colore-testo #f5f0eb: fondo chiaro caldo, crema o carta (giudizio.md, parte E); viene da base: #f5f0eb (ottografie, jesko-jets, suno-studio, dich-fashion): il giudice lo guarda
+STILE DI DEFAULT colore --colore-accento #8b5cf6: viola o indaco (giudizio.md, parte E); viene da variante della tinta di #cfb8ff (dich-fashion): il giudice lo guarda
+STILE DI DEFAULT colore --colore-accento-chiaro #c084fc: viola o indaco (giudizio.md, parte E); viene da variante della tinta di #ecddff (aws-builder): il giudice lo guarda
+STILE DI DEFAULT carattere --font-testo Inter: carattere di default dei modelli (Inter, Roboto, Arial, di sistema, Space Grotesk) (giudizio.md, parte E); viene da misurato in shopify-renaissance, tailscale: il giudice lo guarda
+riepilogo: 18 colori e 2 caratteri; 18 tracciati, 2 dichiarati, 0 senza fonte

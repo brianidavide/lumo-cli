@@ -1,0 +1,76 @@
+{
+ "video": "04-hover-card-desktop.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 19,
+ "durata": 7982,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 514,
+   "fine": 847,
+   "durata": 333,
+   "fotogrammi": 8,
+   "intervallo": 50,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0492,
+   "quota_finale": 0.0492,
+   "transitorio": 0.0015,
+   "come": {
+    "salta": 0.769,
+    "sfuma": 0.17,
+    "altro": 0.061
+   },
+   "meta": 100,
+   "novanta": 233,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 133
+   },
+   "rettangolo": {
+    "x": 0.5020833333333333,
+    "y": 0.4,
+    "l": 0.20625,
+    "a": 0.43666666666666665
+   },
+   "celle": [
+    {
+     "ms": 464,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 514,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 564,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 647,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 697,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 797,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 847,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "video/m-04-hover/tratto-1.jpg"
+  }
+ ]
+}

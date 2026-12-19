@@ -1,0 +1,129 @@
+{
+ "video": "w05-nav-hover-pennellata.mp4",
+ "larghezza": 1440,
+ "altezza": 812,
+ "fotogrammi": 113,
+ "durata": 12959,
+ "frequenza": "variabile",
+ "zona": {
+  "x": 700,
+  "y": 0,
+  "l": 740,
+  "a": 60
+ },
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 2326,
+   "fine": 2493,
+   "durata": 167,
+   "fotogrammi": 6,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0245,
+   "quota_finale": 0.0245,
+   "transitorio": 0.0004,
+   "come": {
+    "salta": 0.281,
+    "sfuma": 0.711,
+    "altro": 0.008
+   },
+   "meta": 67,
+   "novanta": 133,
+   "passaggio": {
+    "mediana": 67,
+    "novanta": 133
+   },
+   "rettangolo": {
+    "x": 0.5182186234817814,
+    "y": 0.15,
+    "l": 0.0728744939271255,
+    "a": 0.4
+   },
+   "celle": [
+    {
+     "ms": 2276,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 2326,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2359,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2393,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2426,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2459,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2493,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "mw05-nav/tratto-1.jpg"
+  },
+  {
+   "inizio": 9959,
+   "fine": 10059,
+   "durata": 100,
+   "fotogrammi": 3,
+   "intervallo": 50,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0431,
+   "quota_finale": 0.0431,
+   "transitorio": 0.0008,
+   "come": {
+    "salta": 0.732,
+    "sfuma": 0.263,
+    "altro": 0.005
+   },
+   "meta": 0,
+   "novanta": 100,
+   "passaggio": {
+    "mediana": 50,
+    "novanta": 100
+   },
+   "rettangolo": {
+    "x": 0.5182186234817814,
+    "y": 0.15,
+    "l": 0.3643724696356275,
+    "a": 0.4
+   },
+   "celle": [
+    {
+     "ms": 9909,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 9959,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 10009,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 10059,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "mw05-nav/tratto-2.jpg"
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "video": "06-hover-nav-ancora-desktop.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 93,
+ "durata": 8867,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 0,
+   "fine": 4570,
+   "durata": 4570,
+   "fotogrammi": 60,
+   "intervallo": 83,
+   "iniziato_prima": true,
+   "non_finito": false,
+   "quota_massima": 0.8827,
+   "quota_finale": 0.8827,
+   "transitorio": 0.0795,
+   "come": {
+    "salta": 0.356,
+    "sfuma": 0.354,
+    "altro": 0.29
+   },
+   "meta": 4470,
+   "novanta": 4570,
+   "passaggio": {
+    "mediana": 183,
+    "novanta": 300
+   },
+   "rettangolo": {
+    "x": 0.008333333333333333,
+    "y": 0.006666666666666667,
+    "l": 0.9833333333333333,
+    "a": 0.9866666666666667
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 821,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1671,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2454,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3537,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 4570,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/jesko-jets/video/m-06-hover-ancora/tratto-1.jpg"
+  },
+  {
+   "inizio": 4822,
+   "fine": 6193,
+   "durata": 1371,
+   "fotogrammi": 30,
+   "intervallo": 44,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.9641,
+   "quota_finale": 0.8515,
+   "transitorio": 0.1443,
+   "come": {
+    "salta": 0,
+    "sfuma": 0.209,
+    "altro": 0.791
+   },
+   "meta": 249,
+   "novanta": 894,
+   "passaggio": {
+    "mediana": 646,
+    "novanta": 983
+   },
+   "rettangolo": {
+    "x": 0.008333333333333333,
+    "y": 0.006666666666666667,
+    "l": 0.9833333333333333,
+    "a": 0.9866666666666667
+   },
+   "celle": [
+    {
+     "ms": 4570,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 4822,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5188,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5468,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5716,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5971,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 6193,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/jesko-jets/video/m-06-hover-ancora/tratto-2.jpg"
+  }
+ ]
+}

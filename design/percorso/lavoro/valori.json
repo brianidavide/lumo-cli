@@ -1,0 +1,449 @@
+{
+ "esiti": [
+  {
+   "tipo": "colore",
+   "nome": "--colore-fondo",
+   "valore": "#181716",
+   "oklch": "oklch(0.205 0.003 68)",
+   "riga": 6,
+   "fonte": "base: #181716 (ottografie, suno-studio, dich-fashion, tailscale)",
+   "nota": null,
+   "vicino": {
+    "valore": "#181716",
+    "distanza": 0
+   },
+   "stile": null
+  },
+  {
+   "tipo": "colore",
+   "nome": "--colore-superficie",
+   "valore": "#232222",
+   "oklch": "oklch(0.253 0.002 17)",
+   "riga": 7,
+   "fonte": "base: #232222 (tailscale, aws-builder)",
+   "nota": null,
+   "vicino": {
+    "valore": "#232222",
+    "distanza": 0
+   },
+   "stile": null
+  },
+  {
+   "tipo": "colore",
+   "nome": "--colore-bordo",
+   "valore": "#2e2d2d",
+   "oklch": "oklch(0.298 0.001 17)",
+   "riga": 8,
+   "fonte": "base: #2e2d2d (tailscale, pentagram-archive, dich-fashion)",
+   "nota": null,
+   "vicino": {
+    "valore": "#2e2d2d",
+    "distanza": 0
+   },
+   "stile": null
+  },
+  {
+   "tipo": "colore",
+   "nome": "--colore-testo",
+   "valore": "#f5f0eb",
+   "oklch": "oklch(0.958 0.009 68)",
+   "riga": 9,
+   "fonte": "base: #f5f0eb (ottografie, jesko-jets, suno-studio, dich-fashion)",
+   "nota": null,
+   "vicino": {
+    "valore": "#f5f0eb",
+    "distanza": 0
+   },
+   "stile": "fondo chiaro caldo, crema o carta"
+  },
+  {
+   "tipo": "colore",
+   "nome": "--colore-testo-secondario",
+   "valore": "#a3a3a3",
+   "oklch": "oklch(0.715 0.000 0)",
+   "riga": 10,
+   "fonte": "base: #a3a3a3 (suno-studio, follow-art)",
+   "nota": null,
+   "vicino": {
+    "valore": "#a3a3a3",
+    "distanza": 0
+   },
+   "stile": null
+  },
+  {
+   "tipo": "colore",
+   "nome": "--colore-testo-debole",
+   "valore": "#8a8785",
+   "oklch": "oklch(0.625 0.005 56)",
+   "riga": 11,
+   "fonte": "base: #909090 (aws-builder)",
+   "nota": {
+    "tipo": "scelta",
+    "testo": "variante più chiara di #706e6d (base: tailscale, pentagram) per stare sopra 4.5:1 sul fondo; per chi legge le note piccole"
+   },
+   "vicino": {
+    "valore": "#909090",
+    "distanza": 0.028
+   },
+   "stile": null
+  },
+  {
+   "tipo": "colore",
+   "nome": "--colore-accento",
+   "valore": "#8b5cf6",
+   "oklch": "oklch(0.606 0.219 293)",
+   "riga": 14,
+   "fonte": "variante della tinta di #cfb8ff (dich-fashion)",
+   "nota": null,
+   "vicino": {
+    "valore": "#b052ff",
+    "distanza": 0.066
+   },
+   "stile": "viola o indaco"
+  },
+  {
+   "tipo": "colore",
+   "nome": "--colore-accento-chiaro",
+   "valore": "#c084fc",
+   "oklch": "oklch(0.722 0.177 306)",
+   "riga": 15,
+   "fonte": "variante della tinta di #ecddff (aws-builder)",
+   "nota": null,
+   "vicino": {
+    "valore": "#b052ff",
+    "distanza": 0.109
+   },
+   "stile": "viola o indaco"
+  },
+  {
+   "tipo": "colore",
+   "nome": "--colore-accento-testo",
+   "valore": "#181716",
+   "oklch": "oklch(0.205 0.003 68)",
+   "riga": 16,
+   "fonte": "base: #181716 (ottografie, suno-studio, dich-fashion, tailscale)",
+   "nota": null,
+   "vicino": {
+    "valore": "#181716",
+    "distanza": 0
+   },
+   "stile": null
+  },
+  {
+   "tipo": "colore",
+   "nome": "--colore-terminale",
+   "valore": "#0e0e11",
+   "oklch": "oklch(0.165 0.006 286)",
+   "riga": 19,
+   "fonte": "variante della tinta di #cfb8ff (dich-fashion)",
+   "nota": {
+    "tipo": "scelta",
+    "testo": "il fondo della schermata reale di lumo-cli; il prodotto si mostra con il suo aspetto"
+   },
+   "vicino": {
+    "valore": "#050d15",
+    "distanza": 0.02
+   },
+   "stile": null
+  },
+  {
+   "tipo": "colore",
+   "nome": "--colore-terminale-testo",
+   "valore": "#e4e4e7",
+   "oklch": "oklch(0.920 0.004 286)",
+   "riga": 20,
+   "fonte": "base: #eeebea (tailscale, aws-builder, lonely-planet-venezia)",
+   "nota": {
+    "tipo": "scelta",
+    "testo": "il testo della schermata reale"
+   },
+   "vicino": {
+    "valore": "#e8e8df",
+    "distanza": 0.018
+   },
+   "stile": null
+  },
+  {
+   "tipo": "colore",
+   "nome": "--colore-terminale-debole",
+   "valore": "#79797c",
+   "oklch": "oklch(0.577 0.005 286)",
+   "riga": 21,
+   "fonte": "grigio puro, senza tinta",
+   "nota": {
+    "tipo": "scelta",
+    "testo": "il testo attenuato (dim) della schermata reale"
+   },
+   "vicino": {
+    "valore": "#7a716e",
+    "distanza": 0.026
+   },
+   "stile": null
+  },
+  {
+   "tipo": "colore",
+   "nome": "--colore-terminale-riga",
+   "valore": "#343437",
+   "oklch": "oklch(0.326 0.005 286)",
+   "riga": 22,
+   "fonte": "base: #3b3b3b (aws-builder, tailscale)",
+   "nota": {
+    "tipo": "scelta",
+    "testo": "le righe orizzontali (rule) della schermata reale"
+   },
+   "vicino": {
+    "valore": "#3b3b3b",
+    "distanza": 0.027
+   },
+   "stile": null
+  },
+  {
+   "tipo": "colore",
+   "nome": "--colore-strumento",
+   "valore": "#22d3ee",
+   "oklch": "oklch(0.797 0.134 212)",
+   "riga": 23,
+   "fonte": null,
+   "nota": {
+    "tipo": "scelta",
+    "testo": "il ciano delle chiamate agli strumenti (text.ts, cyan) nella schermata reale"
+   },
+   "vicino": {
+    "valore": "#87d2ff",
+    "distanza": 0.069
+   },
+   "stile": null
+  },
+  {
+   "tipo": "colore",
+   "nome": "--colore-aggiunta",
+   "valore": "#4ade80",
+   "oklch": "oklch(0.800 0.182 152)",
+   "riga": 24,
+   "fonte": "variante della tinta di #86efac (tailscale)",
+   "nota": {
+    "tipo": "scelta",
+    "testo": "il verde delle righe aggiunte del diff (main.ts printChange) nella schermata reale"
+   },
+   "vicino": {
+    "valore": "#6ee750",
+    "distanza": 0.061
+   },
+   "stile": null
+  },
+  {
+   "tipo": "colore",
+   "nome": "--colore-rimozione",
+   "valore": "#f87171",
+   "oklch": "oklch(0.711 0.166 22)",
+   "riga": 25,
+   "fonte": "variante della tinta di #d04841 (tailscale)",
+   "nota": {
+    "tipo": "scelta",
+    "testo": "il rosso delle righe tolte e degli errori nella schermata reale"
+   },
+   "vicino": {
+    "valore": "#f4793a",
+    "distanza": 0.067
+   },
+   "stile": null
+  },
+  {
+   "tipo": "colore",
+   "nome": "--colore-domanda",
+   "valore": "#facc15",
+   "oklch": "oklch(0.861 0.173 92)",
+   "riga": 26,
+   "fonte": "base: #fece1e (lonely-planet-venezia)",
+   "nota": {
+    "tipo": "scelta",
+    "testo": "il giallo del «?» della richiesta di permesso nella schermata reale"
+   },
+   "vicino": {
+    "valore": "#fece1e",
+    "distanza": 0.008
+   },
+   "stile": null
+  },
+  {
+   "tipo": "carattere",
+   "nome": "--font-testo",
+   "valore": "Inter",
+   "riga": 29,
+   "fonte": "misurato in shopify-renaissance, tailscale",
+   "nota": null,
+   "stile": "carattere di default dei modelli (Inter, Roboto, Arial, di sistema, Space Grotesk)"
+  },
+  {
+   "tipo": "carattere",
+   "nome": "--font-terminale",
+   "valore": "JetBrains Mono",
+   "riga": 30,
+   "fonte": null,
+   "nota": {
+    "tipo": "sostituto",
+    "testo": "di SF Mono (tailscale) ed Ember Modern Mono (aws-builder), non liberi; JetBrains Mono è OFL e copre latino esteso, greco e cirillico"
+   },
+   "stile": null
+  },
+  {
+   "tipo": "colore",
+   "nome": "--ombra-finestra",
+   "valore": "#000000",
+   "oklch": "oklch(0.000 0.000 0)",
+   "riga": 71,
+   "fonte": "base: #000000 (chronically-online, ottografie, the-spark, shopify-renaissance, follow-art, pentagram-archive, jesko-jets, tailscale, dich-fashion, aws-builder, suno-studio, pixis)",
+   "nota": null,
+   "vicino": {
+    "valore": "#000000",
+    "distanza": 0
+   },
+   "stile": null
+  },
+  {
+   "tipo": "durata",
+   "nome": "--durata-breve",
+   "valore": "150ms",
+   "riga": 74,
+   "fonte": "nel campo misurato (75-6000 ms)",
+   "nota": null,
+   "informativo": true
+  },
+  {
+   "tipo": "durata",
+   "nome": "--durata-media",
+   "valore": "300ms",
+   "riga": 75,
+   "fonte": "nel campo misurato (75-6000 ms)",
+   "nota": null,
+   "informativo": true
+  },
+  {
+   "tipo": "durata",
+   "nome": "--durata-lunga",
+   "valore": "400ms",
+   "riga": 76,
+   "fonte": "nel campo misurato (75-6000 ms)",
+   "nota": null,
+   "informativo": true
+  },
+  {
+   "tipo": "durata",
+   "nome": "--durata-uscita",
+   "valore": "300ms",
+   "riga": 77,
+   "fonte": "nel campo misurato (75-6000 ms)",
+   "nota": {
+    "tipo": "scelta",
+    "testo": "l'uscita un po' più breve dell'entrata lunga, come in Tailscale, Pixis e Suno (D2)"
+   },
+   "informativo": true
+  },
+  {
+   "tipo": "durata",
+   "nome": "--battuta",
+   "valore": "26ms",
+   "riga": 81,
+   "fonte": null,
+   "nota": {
+    "tipo": "scelta",
+    "testo": "un carattere del prompt ogni 26 ms; Pentagram scrive una lettera ogni 300-500 ms, ma qui il prompt ha 62 caratteri"
+   },
+   "informativo": true
+  },
+  {
+   "tipo": "durata",
+   "nome": "--pausa-riga",
+   "valore": "110ms",
+   "riga": 82,
+   "fonte": "nel campo misurato (75-6000 ms)",
+   "nota": {
+    "tipo": "scelta",
+    "testo": "una riga di uscita del terminale ogni 110 ms, il ritmo di uno strumento che risponde"
+   },
+   "informativo": true
+  },
+  {
+   "tipo": "durata",
+   "nome": "--pausa-pensiero",
+   "valore": "900ms",
+   "riga": 83,
+   "fonte": "nel campo misurato (75-6000 ms)",
+   "nota": {
+    "tipo": "scelta",
+    "testo": "lo spinner «thinking» resta in vista meno di un secondo"
+   },
+   "informativo": true
+  },
+  {
+   "tipo": "durata",
+   "nome": "--durata-traccia",
+   "valore": "1200ms",
+   "riga": 84,
+   "fonte": "nel campo misurato (75-6000 ms)",
+   "nota": {
+    "tipo": "scelta",
+    "testo": "il file cambiato resta segnato poco più di un secondo, perché chi ha premuto y veda dove è finita la modifica"
+   },
+   "informativo": true
+  },
+  {
+   "tipo": "durata",
+   "nome": "--lampeggio",
+   "valore": "1060ms",
+   "riga": 86,
+   "fonte": "nel campo misurato (75-6000 ms)",
+   "nota": {
+    "tipo": "scelta",
+    "testo": "il cursore del terminale lampeggia a 1,06 s, come xterm"
+   },
+   "informativo": true
+  },
+  {
+   "tipo": "durata",
+   "nome": "--durata-viaggio",
+   "valore": "1600ms",
+   "riga": 99,
+   "fonte": "nel campo misurato (75-6000 ms)",
+   "nota": {
+    "tipo": "scelta",
+    "testo": "la richiesta attraversa la strada in 1,6 s, abbastanza per vedere che il testo si cifra e le definizioni no"
+   },
+   "informativo": true
+  },
+  {
+   "tipo": "durata",
+   "nome": "--ritardo-vista",
+   "valore": "200ms",
+   "riga": 100,
+   "fonte": "nel campo misurato (75-6000 ms)",
+   "nota": {
+    "tipo": "scelta",
+    "testo": "una scena parte 0,2 s dopo che è entrata in vista, perché l'occhio arrivi prima del movimento"
+   },
+   "informativo": true
+  },
+  {
+   "tipo": "durata",
+   "nome": "--durata-copia",
+   "valore": "2500ms",
+   "riga": 103,
+   "fonte": "nel campo misurato (75-6000 ms)",
+   "nota": null,
+   "informativo": true
+  },
+  {
+   "tipo": "durata",
+   "nome": "--durata-errore",
+   "valore": "6000ms",
+   "riga": 105,
+   "fonte": "nel campo misurato (75-6000 ms)",
+   "nota": {
+    "tipo": "scelta",
+    "testo": "l'errore di copia resta più della conferma, perché chi lo legge faccia in tempo a copiare a mano il testo che la pagina gli ha selezionato"
+   },
+   "informativo": true
+  }
+ ],
+ "senzaFonte": 0
+}

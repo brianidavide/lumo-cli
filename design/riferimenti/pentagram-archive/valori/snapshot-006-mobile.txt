@@ -1,0 +1,18 @@
+uid=19_0 RootWebArea "Archive — Pentagram" url="https://www.pentagram.com/archive"
+  uid=19_1 region "We value your privacy"
+    uid=19_2 heading "We value your privacy" level="2"
+    uid=19_3 "We use cookies to enhance your browsing experience, serve personalised ads or content, and analyse our traffic. By clicking "Accept All", you consent to our use of cookies."
+    uid=19_4 button "Customise" haspopup="dialog"
+    uid=19_5 button "Reject All"
+    uid=19_6 button "Accept All"
+  uid=19_7 banner
+    uid=19_8 link "Archive" url="https://www.pentagram.com/archive"
+      uid=19_9 heading "Archive" level="1"
+    uid=19_10 button "Toggle modal"
+  uid=19_11 main
+    uid=19_12 form
+      uid=19_13 "business card"
+      uid=19_14 "Search"
+      uid=19_15 textbox "Search"
+      uid=19_16 button "Submit search"
+    uid=19_17 button "Toggle suggestions list" expandable

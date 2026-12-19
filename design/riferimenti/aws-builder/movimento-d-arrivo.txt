@@ -1,0 +1,48 @@
+d-arrivo.mp4: 1440×900, 272 fotogrammi in 9,89 s (un fotogramma quando lo schermo cambia)
+Tratto 1: da 0,00 s a 1,03 s, 1035 ms visibili (33 fotogrammi, uno ogni 33 ms); era già in corso all'inizio del video
+  quanto cambia: fino al 1% dello schermo, alla fine il 0%; nel rettangolo 1074,171 198×180
+  come cambia ciò che c'era: salta di colpo 85%, sfuma 0%, coperto o spostato da altro 15%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 366 ms)
+  cambia e torna com'era: il 1%
+  ritmo: metà del cambiamento entro 568 ms, nove decimi entro 835 ms
+  striscia: movimento-d-arrivo/tratto-1.jpg (0,00 s, 0,17 s, 0,40 s, 0,60 s, 0,83 s, posato)
+Tratto 2: da 1,43 s a 2,30 s, 868 ms visibili (27 fotogrammi, uno ogni 33 ms)
+  quanto cambia: fino al 1% dello schermo, alla fine il 0%; nel rettangolo 1074,171 198×180
+  come cambia ciò che c'era: salta di colpo 0%, sfuma 0%, coperto o spostato da altro 100%; ogni punto passa da prima a dopo in 366 ms (mediana; nove decimi entro 366 ms)
+  cambia e torna com'era: il 1%
+  ritmo: metà del cambiamento entro 433 ms, nove decimi entro 635 ms
+  striscia: movimento-d-arrivo/tratto-2.jpg (prima, 1,43 s, 1,60 s, 1,77 s, 1,97 s, 2,13 s, posato)
+Tratto 3: da 2,55 s a 3,85 s, 1299 ms visibili (40 fotogrammi, uno ogni 33 ms)
+  quanto cambia: fino al 39% dello schermo, alla fine il 11%; nel rettangolo 18,42 1401×855
+  come cambia ciò che c'era: salta di colpo 33%, sfuma 7%, coperto o spostato da altro 60%; ogni punto passa da prima a dopo in 533 ms (mediana; nove decimi entro 866 ms)
+  cambia e torna com'era: il 30%
+  ritmo: metà del cambiamento entro 66 ms, nove decimi entro 533 ms
+  striscia: movimento-d-arrivo/tratto-3.jpg (prima, 2,55 s, 2,82 s, 3,08 s, 3,32 s, 3,58 s, posato)
+Tratto 4: da 4,22 s a 5,08 s, 866 ms visibili (27 fotogrammi, uno ogni 33 ms)
+  quanto cambia: fino al 3% dello schermo, alla fine il 2%; nel rettangolo 1074,129 363×534
+  come cambia ciò che c'era: salta di colpo 90%, sfuma 8%, coperto o spostato da altro 2%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 33 ms)
+  cambia e torna com'era: il 1%
+  ritmo: metà del cambiamento entro 266 ms, nove decimi entro 599 ms
+  striscia: movimento-d-arrivo/tratto-4.jpg (prima, 4,22 s, 4,38 s, 4,55 s, 4,75 s, 4,92 s, posato)
+Tratto 5: da 5,48 s a 6,35 s, 868 ms visibili (27 fotogrammi, uno ogni 33 ms)
+  quanto cambia: fino al 1% dello schermo, alla fine il 0%; nel rettangolo 1074,171 198×180
+  come cambia ciò che c'era: salta di colpo 0%, sfuma 0%, coperto o spostato da altro 100%; ogni punto passa da prima a dopo in 367 ms (mediana; nove decimi entro 367 ms)
+  cambia e torna com'era: il 1%
+  ritmo: metà del cambiamento entro 433 ms, nove decimi entro 668 ms
+  striscia: movimento-d-arrivo/tratto-5.jpg (prima, 5,48 s, 5,65 s, 5,82 s, 6,02 s, 6,18 s, posato)
+Tratto 6: da 6,75 s a 7,58 s, 832 ms visibili (26 fotogrammi, uno ogni 33 ms)
+  quanto cambia: fino al 1% dello schermo, alla fine il 0%; nel rettangolo 1074,171 198×180
+  come cambia ciò che c'era: salta di colpo 0%, sfuma 0%, coperto o spostato da altro 100%; ogni punto passa da prima a dopo in 366 ms (mediana; nove decimi entro 367 ms)
+  cambia e torna com'era: il 1%
+  ritmo: metà del cambiamento entro 399 ms, nove decimi entro 632 ms
+  striscia: movimento-d-arrivo/tratto-6.jpg (prima, 6,75 s, 6,92 s, 7,08 s, 7,25 s, 7,42 s, posato)
+Tratto 7: da 7,98 s a 8,85 s, 867 ms visibili (27 fotogrammi, uno ogni 33 ms)
+  quanto cambia: fino al 7% dello schermo, alla fine il 6%; nel rettangolo 399,174 858×420
+  come cambia ciò che c'era: salta di colpo 14%, sfuma 13%, coperto o spostato da altro 73%; ogni punto passa da prima a dopo in 135 ms (mediana; nove decimi entro 268 ms)
+  cambia e torna com'era: il 3%
+  ritmo: metà del cambiamento entro 235 ms, nove decimi entro 368 ms
+  striscia: movimento-d-arrivo/tratto-7.jpg (prima, 7,98 s, 8,15 s, 8,32 s, 8,52 s, 8,69 s, posato)
+Tratto 8: da 9,15 s a 9,15 s, un fotogramma solo: un cambio istantaneo
+  quanto cambia: fino al 4% dello schermo, alla fine il 4%; nel rettangolo 1074,174 294×468
+  come cambia ciò che c'era: salta di colpo 100%, sfuma 0%, coperto o spostato da altro 0%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 0 ms)
+  striscia: movimento-d-arrivo/tratto-8.jpg (prima, posato)
+Misure: movimento-d-arrivo/misure.json

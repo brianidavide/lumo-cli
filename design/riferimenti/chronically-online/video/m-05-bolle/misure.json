@@ -1,0 +1,72 @@
+{
+ "video": "05-footer-bolle-desktop.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 182,
+ "durata": 8315,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 0,
+   "fine": 8315,
+   "durata": 8315,
+   "fotogrammi": 182,
+   "intervallo": 50,
+   "iniziato_prima": true,
+   "non_finito": true,
+   "quota_massima": 0.0905,
+   "quota_finale": 0.0632,
+   "transitorio": 0.0617,
+   "come": {
+    "salta": 0.017,
+    "sfuma": 0.18,
+    "altro": 0.803
+   },
+   "meta": 4162,
+   "novanta": 7528,
+   "passaggio": {
+    "mediana": 6966,
+    "novanta": 7915
+   },
+   "rettangolo": {
+    "x": 0.008333333333333333,
+    "y": 0.42333333333333334,
+    "l": 0.9770833333333333,
+    "a": 0.5733333333333334
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1345,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3113,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 4961,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 6679,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 8315,
+     "ruolo": "movimento"
+    }
+   ],
+   "striscia": "video/m-05-bolle/tratto-1.jpg"
+  }
+ ]
+}

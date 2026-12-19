@@ -1,0 +1,76 @@
+{
+ "pagina": "http://127.0.0.1:38463/index.html",
+ "misura": "1440x900",
+ "sequenza": "risposta-y",
+ "gesto": "premi:.tasto[data-r=\"y\"]",
+ "ridotto": false,
+ "lento": 1,
+ "istanti": [
+  0,
+  0.1,
+  0.2,
+  0.3,
+  0.5,
+  0.8,
+  1.2,
+  1.6
+ ],
+ "fotogrammi": [
+  {
+   "file": "risposta-y-1440x900-f01.jpg",
+   "chiesto": 0,
+   "scattato": 0,
+   "scorrimento": 0
+  },
+  {
+   "file": "risposta-y-1440x900-f02.jpg",
+   "chiesto": 0.1,
+   "scattato": 0.1,
+   "scorrimento": 0
+  },
+  {
+   "file": "risposta-y-1440x900-f03.jpg",
+   "chiesto": 0.2,
+   "scattato": 0.2,
+   "scorrimento": 0
+  },
+  {
+   "file": "risposta-y-1440x900-f04.jpg",
+   "chiesto": 0.3,
+   "scattato": 0.3,
+   "scorrimento": 0
+  },
+  {
+   "file": "risposta-y-1440x900-f05.jpg",
+   "chiesto": 0.5,
+   "scattato": 0.5,
+   "scorrimento": 0
+  },
+  {
+   "file": "risposta-y-1440x900-f06.jpg",
+   "chiesto": 0.8,
+   "scattato": 0.8,
+   "scorrimento": 0
+  },
+  {
+   "file": "risposta-y-1440x900-f07.jpg",
+   "chiesto": 1.2,
+   "scattato": 1.2,
+   "scorrimento": 0
+  },
+  {
+   "file": "risposta-y-1440x900-f08.jpg",
+   "chiesto": 1.6,
+   "scattato": 1.6,
+   "scorrimento": 0
+  }
+ ],
+ "foglio": "risposta-y-1440x900-foglio.jpg",
+ "video": "risposta-y-1440x900.webm",
+ "orologio": {
+  "pagina": 1,
+  "media": []
+ },
+ "errori": [],
+ "misurato": "2026-12-13T10:35:49.734Z"
+}

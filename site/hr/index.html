@@ -2,7 +2,7 @@
 <html lang="hr" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="lumo-cli-version" content="0.16.1">
+<meta name="lumo-cli-version" content="0.18.0">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="text-scale" content="scale">
 <title>lumo-cli | Neslužbeni terminalski agent za Proton Lumo</title>
@@ -78,22 +78,22 @@
 <meta name="twitter:description" content="Uz Proton Lumo čitajte i uređujte lokalne datoteke (Linux, macOS, Windows). Neovisni CLI zadano koristi paket Lumo, a s ključem za Lumo API troši kredite.">
 <meta name="twitter:image" content="https://brianidavide.github.io/lumo-cli/assets/og.png">
 <meta name="twitter:image:alt" content="lumo-cli. Neslužbeni terminalski agent za Proton Lumo.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.16.1","description":"Neslužbeni CLI agent za Proton Lumo (paket/API ključ) čita i uređuje datoteke, pretražuje kôd i web, rabi naredbe ljuske za pisanje, istraživanje i razvoj.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"Preuzimanje programa lumo-cli","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/hr/","inLanguage":"hr","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.18.0","description":"Neslužbeni CLI agent za Proton Lumo (paket/API ključ) čita i uređuje datoteke, pretražuje kôd i web, rabi naredbe ljuske za pisanje, istraživanje i razvoj.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"Preuzimanje programa lumo-cli","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/hr/","inLanguage":"hr","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Plaća li se lumo-cli i trebaju li mi krediti za API?","acceptedAnswer":{"@type":"Answer","text":"CLI je besplatan i otvorenog koda. Prema zadanim postavkama dijeli kvotu paketa s web-aplikacijom Lumo. Uporabom ključa za Lumo API troše se krediti za API."}},{"@type":"Question","name":"Tko obrađuje moju lozinku za Proton?","acceptedAnswer":{"@type":"Answer","text":"Na Proton se prijavljujete u pregledniku. Proton upravlja vašom lozinkom, dvofaktorskom autentifikacijom i pristupnim ključevima. CLI prima tokene sesije."}},{"@type":"Question","name":"Gdje CLI čuva moje tokene za prijavu?","acceptedAnswer":{"@type":"Answer","text":"CLI koristi macOS Keychain ili Linux Secret Service ako je odgovarajuća usluga dostupna. Na sustavu Windows ili bez spremišta ključeva sprema tokene u ~/.config/lumo-cli/session.json. Spremljeni ključ za Lumo API koristi isto spremište, a pri pohrani u datoteku koristi api-key.json. Naredbom lumo-cli status provjerite koje se spremište koristi."}}],"url":"https://brianidavide.github.io/lumo-cli/hr/","inLanguage":"hr"}</script>
 <link rel="stylesheet" href="../assets/fonts.css?v=2b8a0a0f">
 <link rel="stylesheet" href="../assets/tokens.css?v=a325ab0b">
 <link rel="stylesheet" href="../assets/componenti.css?v=0019e607">
-<link rel="stylesheet" href="../assets/pagina.css?v=38f6021a">
+<link rel="stylesheet" href="../assets/pagina.css?v=43b53a65">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-copia-fatta="Kopirano u međuspremnik" data-copia-fallita="Kopiranje nije uspjelo. Označite tekst i kopirajte ga ručno.">
 <a class="salta" href="#principale">Prijeđi na sadržaj</a>
 
 <header class="testata entra" style="--i:0">
-  <a class="marchio" href="./" aria-label="lumo-cli v0.16.1">
+  <a class="marchio" href="./" aria-label="lumo-cli v0.18.0">
     <span class="marchio__gatto" aria-hidden="true"> /\_/\
 ( •ᴥ• )</span>
-    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.16.1</span></span>
+    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.18.0</span></span>
   </a>
   <div class="testata__voci">
     <nav class="menu" aria-label="Odjeljci stranice" data-aperto="false">
@@ -106,7 +106,7 @@
         <li><a href="#datatitle">Podaci i pohrana</a></li>
         <li class="testata__voce--menu"><a href="#integrationstitle">Integracije</a></li>
         <li class="testata__voce--menu"><a href="#quotatitle">Modeli i kvote</a></li>
-        <li class="testata__voce--menu"><a href="#benchmarktitle">Usporedno testiranje</a></li>
+        <li class="testata__voce--menu"><a href="#benchmarktitle">Usporedba agenata</a></li>
         <li><a href="#faqtitle">Česta pitanja</a></li>
       </ul>
     </nav>
@@ -151,7 +151,7 @@
 <section class="eroe" aria-labelledby="titolo">
   <div class="eroe__testo">
     <h1 class="titolo entra" id="titolo" style="--i:1"><span class="titolo__nome">lumo-cli</span>, neslužbeni terminalski agent za Proton Lumo</h1>
-    <p class="guida entra" style="--i:2"><span class="intero">lumo-cli</span> je neovisan projekt i nije povezan s tvrtkom Proton. Uz paket Lumo ili ključ za Lumo API možete čitati i uređivati projektne datoteke, pretraživati kôd i izvršavati naredbe. Ovaj vodič opisuje inačicu v0.16.1.</p>
+    <p class="guida entra" style="--i:2"><span class="intero">lumo-cli</span> je neovisan projekt i nije povezan s tvrtkom Proton. Uz paket Lumo ili ključ za Lumo API možete čitati i uređivati projektne datoteke, pretraživati kôd i izvršavati naredbe. Ovaj vodič opisuje inačicu v0.18.0.</p>
     <div class="azioni entra" style="--i:3">
       <a class="comando" href="#installtitle">Instalacija za Linux, macOS ili Windows <span class="comando__freccia" aria-hidden="true">↓</span></a>
       <div class="riga-comando"><code class="riga-comando__testo" id="cmd-npm">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm" aria-label="Kopiraj u međuspremnik"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
@@ -169,8 +169,8 @@
           <span class="banner__largo banner__gatto"><span class="t-violetto">  /\_/\  </span>
 <span class="t-viola"> ( •ᴥ• ) </span>
 <span class="t-viola"> ╰─────╯ </span></span>
-          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.16.1</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
-          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.16.1</span>
+          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.0</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
+          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.0</span>
 lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span>
         </div>
         <div data-righe>
@@ -229,7 +229,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
           <div class="riga-comando riga-comando--largo"><code class="riga-comando__testo" id="cmd-npm-2">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm-2" aria-label="Kopiraj u međuspremnik"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
         </div>
         <div class="schede__pannello" role="tabpanel" id="p-arch" aria-labelledby="s-arch" tabindex="0">
-          <p>Za instalaciju bez okruženja Node.js <a href="https://github.com/brianidavide/lumo-cli/releases/latest">preuzmite arhivu v0.16.1 za svoj sustav</a>.</p>
+          <p>Za instalaciju bez okruženja Node.js <a href="https://github.com/brianidavide/lumo-cli/releases/latest">preuzmite arhivu v0.18.0 za svoj sustav</a>.</p>
           <table class="archivi">
             <thead><tr><th scope="col">Sustav</th><th scope="col">Završetak naziva arhive</th></tr></thead>
             <tbody>
@@ -244,7 +244,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
         </div>
         <div class="schede__pannello" role="tabpanel" id="p-src" aria-labelledby="s-src" tabindex="0">
           <p>Izgradite ovo izdanje iz izvornog koda uz Node.js 22 ili noviji.</p>
-          <div class="blocco-comandi"><pre><code id="cmd-src">git clone --branch v0.16.1 https://github.com/brianidavide/lumo-cli.git
+          <div class="blocco-comandi"><pre><code id="cmd-src">git clone --branch v0.18.0 https://github.com/brianidavide/lumo-cli.git
 cd lumo-cli
 npm install
 npm run build
@@ -298,7 +298,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
           <p class="riga"><span class="t-debole">$</span> lumo-cli status</p>
           <p class="riga">Session: <span class="t-debole">…</span> · stored in <span class="t-debole">…</span></p>
           <p class="riga"><span class="t-debole">$</span> lumo-cli</p>
-          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.16.1</span></p>
+          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.0</span></p>
           <p class="riga">lumo-max <span class="t-debole">·</span> ask <span class="t-debole">·</span> <span class="t-debole">~/project</span></p>
         </div>
       </div>
@@ -377,7 +377,7 @@ lumo-cli export --json</code></pre><button class="copia" type="button" data-copi
       <div class="viaggio__lato viaggio__lato--la">
         <p class="viaggio__dove">Poslano usluzi Lumo <code>lumo.proton.me</code></p>
         <p>U sesiji Lumo alati za rad s datotekama i ljuskom izvršavaju se lokalno i vraćaju rezultate usluzi Lumo. Za svaki zahtjev u razgovoru s uslugom Lumo CLI šifrira sadržaj poruke novim ključem <span class="intero">AES-GCM</span>, a zatim taj ključ šifrira za Lumo.</p>
-        <p>Definicije alata, uključujući definicije <span class="intero">MCP-a</span>, prenose se izvan šifriranog sadržaja. U njih ne unosite tajne podatke. Okidači i poslužitelji <span class="intero">MCP-a</span> mogu se povezati s drugim uslugama. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/protocollo-lumo.md">Bilješke o protokolu (na talijanskom)</a></p>
+        <p>Definicije alata, uključujući definicije <span class="intero">MCP-a</span>, prenose se izvan šifriranog sadržaja. U njih ne unosite tajne podatke. Okidači i poslužitelji <span class="intero">MCP-a</span> mogu se povezati s drugim uslugama. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.0/docs/protocollo-lumo.md">Bilješke o protokolu (na talijanskom)</a></p>
         <p>Uz <code>--provider</code> odabrana usluga kompatibilna s <span class="intero">OpenAI-jem</span> prima poruke i rezultate alata kao JSON bez šifriranja poruka koje primjenjuje Lumo. U sljedećem se primjeru ispisuje popis modela Ollama i pokreće sesija.</p>
         <div class="blocco-comandi"><pre><code id="cmd-providers">lumo-cli models --provider ollama
 lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="button" data-copia="cmd-providers" aria-label="Kopiraj u međuspremnik"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
@@ -411,7 +411,7 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
       </div>
       <p>Programi koji koriste format alata Claude Code s jednom vrijednošću JSON po retku mogu pokrenuti CLI ovim opcijama.</p>
       <div class="riga-comando"><code class="riga-comando__testo" id="cmd-stream">lumo-cli --input-format stream-json --output-format stream-json</code><button class="copia" type="button" data-copia="cmd-stream" aria-label="Kopiraj u međuspremnik"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.16.1/integrations/reasonance/lumo.json">Primjer konfiguracije za Reasonance</a></p>
+      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.0/integrations/reasonance/lumo.json">Primjer konfiguracije za Reasonance</a></p>
     </div>
   </div>
 </section>
@@ -445,11 +445,11 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
     </div>
     <div class="quota__testo">
       <p><code>lumo-max</code> je zadani model. Ako koristite paket, redak stanja zasebno prikazuje preostale kvote za Max i Lite. Modeli <code>lumo-lite</code>, <code>apertus-15</code> i <code>lumo-preview</code> te opcija <code>auto</code> troše kvotu za Lite. Dostupnost modela Preview može se mijenjati. Lite opisuje nove slike za Max i pritom troši jednu poruku iz kvote za Lite po koraku s novim slikama. Za generiranje slika postoji zasebna kvota.</p>
-      <p>Kad se prijavite putem paketa, <code>lumo-cli keys</code> ispisuje ključeve i datume isteka. <code>lumo-cli keys create &quot;laptop&quot;</code> ispisuje novi ključ samo jednom, a <code>lumo-cli keys delete laptop</code> ga uklanja. Za prelazak sa zadanog paketa na kredite za API spremite ključ naredbom <code>lumo-cli login --with-api-key</code> i odaberite ga naredbom <code>lumo-cli --auth api-key</code>.</p>
+      <p>Kad se prijavite putem paketa, <code>lumo-cli keys</code> ispisuje ključeve i datume isteka. <code>lumo-cli keys create &quot;laptop&quot;</code> ispisuje novi ključ samo jednom, a <code>lumo-cli keys delete laptop</code> ga uklanja. Za prelazak sa zadanog paketa na kredite za API spremite ključ naredbom <code>lumo-cli keys add</code> i odaberite ga naredbom <code>lumo-cli --auth api-key</code>. Pri unosu ključ ostaje skriven. Naredba prihvaća ključ i putem cjevovoda. Naredbom <code>lumo-cli keys forget</code> uklanjate spremljeni ključ s ovog računala.</p>
       <p>U paketu svaki krug troši jednu poruku, uključujući svaki korak podagenta. Automatski naslov troši jednu poruku iz kvote za Lite. Automatske naslove isključite opcijom <code>--no-title</code>. Naredbom <code>/limits</code> provjerite preostalu kvotu paketa.</p>
         <p>Lumo koristi alate dok ne bude mogao odgovoriti. Prema zadanim postavkama nema ograničenja broja koraka. Zaustavlja se pri petom istovjetnom pozivu s istim rezultatom ili kad broj preostalih poruka u paketu padne na razinu pričuve ili ispod nje. Zadana je pričuva 50 poruka. U interaktivnoj sesiji Lumo vas pita želite li nastaviti. Pričuvu postavite opcijom <code>--quota-reserve &lt;n&gt;</code>, a ograničenje broja koraka opcijom <code>--max-turns &lt;n&gt;</code>.</p>
         <p>Lumo nastavlja odgovore prekinute zbog ograničenja duljine. Redak stanja prikazuje zauzeće konteksta, uključujući slike. Kad zauzeće dosegne zadani prag od 85 %, CLI uklanja stare slike i ispise alata bez trošenja poruka. Po potrebi sažima starije dijelove razgovora za jednu poruku iz paketa, a zadržava upit i posljednje korake. Ako korak i dalje ne stane u kontekst, CLI oslobađa prostor i ponavlja ga. Tijekom sesije alatom <code>read_output</code> možete dohvatiti izostavljene dijelove dugih rezultata.</p>
-      <p>Projekt upozorava da se uporaba koja znatno premašuje uobičajenu razinu može smatrati prekomjernom. Promjene usluge mogu prekinuti rad <span class="intero">CLI-ja</span>. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/ROADMAP.md">Plan razvoja projekta</a></p>
+      <p>Projekt upozorava da se uporaba koja znatno premašuje uobičajenu razinu može smatrati prekomjernom. Promjene usluge mogu prekinuti rad <span class="intero">CLI-ja</span>. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.0/docs/ROADMAP.md">Plan razvoja projekta</a></p>
         <p>Ako koristite paket, ocijenite posljednji odgovor naredbom <code>/feedback up</code> ili <code>/feedback down</code>. Proton prima upit i odgovor samo uz vaš pristanak. Naredbom <code>/sign on</code> dodajete Lumo kao suautora pri uobičajenim naredbama <code>git commit</code>.</p>
     </div>
   </div>
@@ -458,23 +458,26 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
 <!-- 7. Benchmark: la tabella vera, con le barre del terminale -->
 <section class="tratto tratto--superficie" aria-labelledby="benchmarktitle" data-tratto>
   <div class="tratto__dentro banco">
-    <h2 class="tratto__titolo" id="benchmarktitle">Usporedno testiranje modela</h2>
-    <p class="banco__guida">Projekt je <span class="intero">12. prosinca 2026</span>. automatskim provjerama ocijenio pet zadataka na ljestvici od 0 do 1. Za svaku je konfiguraciju programski zadatak izveden jednom, uz ograničenje od 20 poruka, a svaki od ostalih zadataka dvaput. Malen uzorak ograničava usporedbe.</p>
+    <h2 class="tratto__titolo" id="benchmarktitle">Usporedba agenata</h2>
+    <p class="banco__guida">Svaki agent dobiva isti zahtjev i iste datoteke u novoj mapi. Nema vremenskog ograničenja ni ograničenja broja koraka. Automatske provjere ovise o zadatku. Primjerice, pokreću se skriveni testovi ili se stranice mjere na širini zaslona telefona. Claude Code i Codex zasebno pregledavaju anonimizirane rezultate nasumičnim redoslijedom, ocjenjuju ih od 0 do 10 i rangiraju ih. Pri svakom izvođenju bilježe se i agentovo zaključivanje, pozivi alata i rezultati.</p>
     <div class="banco__tabella" tabindex="0" role="region" aria-labelledby="benchmarktitle">
-      <table class="tabella-banco" role="table" data-banco>
-        <caption class="solo-lettori">Test uspoređuje ocjene, broj poruka i prosječno vrijeme za šest konfiguracija i pet zadataka.</caption>
-        <thead role="rowgroup"><tr role="row" style="--r:1"><th scope="col" role="columnheader">Konfiguracija</th><th scope="col" role="columnheader">Istraživanje</th><th scope="col" role="columnheader">Uređivanje</th><th scope="col" role="columnheader">Pisanje</th><th scope="col" role="columnheader">Programiranje</th><th scope="col" role="columnheader">Prosudba</th><th scope="col" role="columnheader" data-col="media">Prosječna ocjena</th><th scope="col" role="columnheader">Ukupno poruka</th><th scope="col" role="columnheader">Prosječno vrijeme</th></tr></thead>
+      <table class="tabella-banco" role="table" data-banco style="--colonne:4">
+        <caption class="solo-lettori">Tablica uspoređuje četiri agenta prema prosječnoj ocjeni naslijepo i prosječnom mjestu na deset zadataka te navodi njihove modele i načine pristupa.</caption>
+        <thead role="rowgroup"><tr role="row" style="--r:1"><th scope="col" role="columnheader">Agent</th><th scope="col" role="columnheader" data-col="media">Ocjena naslijepo (0–10)</th><th scope="col" role="columnheader">Prosječno mjesto</th><th scope="col" role="columnheader">Model i pristup</th></tr></thead>
         <tbody role="rowgroup">
-          <tr role="row" style="--r:2"><th scope="row" role="rowheader">Max</th><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell" data-col="media" data-barra="1">1.00</td><td role="cell">34</td><td role="cell" data-tempo="52">52 s</td></tr>
-          <tr role="row" style="--r:3"><th scope="row" role="rowheader">Max sa zaključivanjem</th><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell" data-col="media" data-barra="1">1.00</td><td role="cell">35</td><td role="cell" data-tempo="84">84 s</td></tr>
-          <tr role="row" style="--r:4"><th scope="row" role="rowheader">Lite</th><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">0.80</td><td role="cell" data-col="media" data-barra="0.96">0.96</td><td role="cell">40</td><td role="cell" data-tempo="27">27 s</td></tr>
-          <tr role="row" style="--r:5"><th scope="row" role="rowheader">Lite sa zaključivanjem</th><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell" data-col="media" data-barra="1">1.00</td><td role="cell">33</td><td role="cell" data-tempo="35">35 s</td></tr>
-          <tr role="row" style="--r:6"><th scope="row" role="rowheader">Preview</th><td role="cell">1.00</td><td role="cell">0.90</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell" data-col="media" data-barra="0.98">0.98</td><td role="cell">31</td><td role="cell" data-tempo="22">22 s</td></tr>
-          <tr role="row" style="--r:7"><th scope="row" role="rowheader">Apertus</th><td role="cell">0.44</td><td role="cell">0.00</td><td role="cell">0.75</td><td role="cell">0.00</td><td role="cell">0.00</td><td role="cell" data-col="media" data-barra="0.24">0.24</td><td role="cell">20</td><td role="cell" data-tempo="27">27 s</td></tr>
+          <tr role="row" style="--r:2"><th scope="row" role="rowheader">Claude Code 2.1.353</th><td role="cell" data-col="media" data-barra="0.89">8,9</td><td role="cell">1,6</td><td role="cell">Opus</td></tr>
+          <tr role="row" style="--r:3"><th scope="row" role="rowheader">Codex CLI 0.179.0</th><td role="cell" data-col="media" data-barra="0.8400000000000001">8,4</td><td role="cell">2,4</td><td role="cell"><span class="intero">gpt-6</span>.<span class="intero">2-astra</span>, effort high</td></tr>
+          <tr role="row" style="--r:4"><th scope="row" role="rowheader"><span class="intero">lumo-cli</span> 0.17.2</th><td role="cell" data-col="media" data-barra="0.8099999999999999">8,1</td><td role="cell">2,5</td><td role="cell"><code>lumo-max</code>, Lumo plan</td></tr>
+          <tr role="row" style="--r:5"><th scope="row" role="rowheader">Lumo Code 0.6.10 (Proton)</th><td role="cell" data-col="media" data-barra="0.73">7,3</td><td role="cell">3,5</td><td role="cell"><code>lumo-max</code>, Lumo API key</td></tr>
         </tbody>
       </table>
     </div>
-    <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/benchmark-modelli.md">Zadaci, rezultati i ograničenja testa (na talijanskom)</a></p>
+    <p>Na tih deset zadataka <span class="intero">19. prosinca 2026</span>. <span class="intero">lumo-cli</span> zauzeo je mjesto iza alata Claude Code i Codex, a ispred alata Lumo Code. U usporedbi triju agenata <span class="intero">lumo-cli</span> 0.17.1 dobio je prosječnu ocjenu 7,9 u dva izvođenja. S ispravcima iz verzije 0.17.2 dobio je 8,0, a pri ponovljenom izvođenju 8,3. U usporedbi četiriju agenata verzija 0.17.2 dobila je 8,1.</p>
+    <p>Ocjenjivači su uočili tvrdnje koje proturječe podacima iz <span class="intero">CSV-datoteke</span>, pogrešne brojke na nadzornoj ploči i nalaz koji je <span class="intero">lumo-cli</span> izgubio između koraka. Svaka je serija imala jedno ili dva izvođenja. Ocjenjivači se nisu uvijek slagali. Ocjena istog rada razlikovala se među usporedbama za najviše 0,2 boda. U usporedbi od 19. prosinca ponovno su upotrijebljeni rezultati izvođenja alata Claude Code i Codex od 18. prosinca.</p>
+    <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md#benchmark">Metode i rezultati usporedbe u cijelosti</a></p>
+    <h3 class="banco__sottotitolo">Plan daljnjih provjera</h3>
+    <p>Od verzije 0.17.2 <span class="intero">lumo-cli</span> provjerava rad prije nego što ga proglasi dovršenim i mjeri stranice na širinama od 320 piksela naviše. Verzija 0.18.0 čuva radne bilješke između koraka, grupira neovisne pozive alata u jednom odgovoru i upozorava na ponovljene pozive.</p>
+        <p>Nakon obnove kvote paketa projekt planira dva izvođenja za svaku varijantu verzije 0.18. U planu su i provjera tvrdnji prema podacima, smanjenje broja koraka na dugim zadacima te poboljšanje načina na koji Lumo čita slike. Projekt nikada ne prilagođava izmjene zadacima iz usporedbe. Opće izmjene zadržava samo ako ocjene naslijepo ostanu iste ili se poboljšaju.</p>
   </div>
 </section>
 
@@ -515,7 +518,7 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
     </div>
     <ul class="piede__collegamenti">
       <li><a href="https://github.com/brianidavide/lumo-cli">Izvorni kôd</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.16.1/README.md">Pregled naredbi za v0.16.1</a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md">Pregled naredbi za v0.18.0</a></li>
       <li><a href="https://github.com/brianidavide/lumo-cli/releases">Izdanja</a></li>
       <li><a href="https://github.com/brianidavide/lumo-cli/issues">Prijava problema</a></li>
       <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md">Upute za doprinos projektu</a></li>

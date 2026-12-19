@@ -1,0 +1,29 @@
+# lumo-cli
+
+> lumo-cli je neuradni terminalski agent za Proton Lumo. Bere in ureja lokalne datoteke, išče po kodi in spletu ter izvaja ukaze lupine pri pisanju, raziskovanju in razvoju. Uporabite paket Lumo ali ključ za Lumo API. Projekt je neodvisen in ni povezan s podjetjem Proton.
+
+CLI deluje v sistemih Linux, macOS in Windows. Pri vsaki zahtevi za Lumo šifrira vsebino sporočila. Definicije odjemalčevih orodij se prenašajo zunaj šifrirane vsebine sporočila. Če izberete drugega ponudnika, prejme podatke v obliki JSON brez šifriranja, ki ga uporablja Lumo. CLI po vsakem končanem koraku privzeto shrani pogovor lokalno kot nešifriran JSON.
+
+## Namestitev in uporaba
+
+- [Namestitev in ukazi](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md): Navodila za v0.12.0 za načrtovana opravila, Proton Mail Bridge, vtičnike Proton, ponudnike in ključe za Lumo API.
+- [Objavljene izdaje](https://github.com/brianidavide/lumo-cli/releases): Opombe ob izdajah in samostojne različice za prenos za Linux, macOS in Windows.
+
+## Tehnična dokumentacija
+
+- [Opombe o protokolu](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md): Prijava, šifriranje klepeta, kvote in obdelava slik. V italijanščini.
+- [Vodnik za vtičnike](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/plugin.md): Kako namestite vtičnik iz mape ali repozitorija Git ali pa s tržnice in ga nastavite za lumo-cli.
+- [Primerjava agentov](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark) primerja slepe ocene štirih agentov pri desetih nalogah in opisuje načrtovano delo.
+- [Načrt razvoja](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md): Mejniki z datumi in znane omejitve.
+
+## Projekt
+
+- [Izvorna koda](https://github.com/brianidavide/lumo-cli): Terminalski agent in izvedba protokola.
+- [Navodila za sodelovanje](https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md): Kako prispevati k projektu.
+- [Licenca](https://github.com/brianidavide/lumo-cli/blob/main/LICENSE): Splošno javno dovoljenje GNU, samo različica 3.
+
+## Pogosta vprašanja
+
+- [Ali je lumo-cli plačljiv in ali zanj potrebujem dobroimetje za API?](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#with-an-api-key): CLI je brezplačen in odprtokoden. Privzeto uporablja isto kvoto paketa kot spletna aplikacija Lumo. Uporaba ključa za Lumo API porablja dobroimetje za API.
+- [Kdo obdeluje moje geslo za Proton?](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#how-it-works): V račun Proton se prijavite v brskalniku. Za geslo, dvofaktorsko preverjanje pristnosti in ključe za dostop poskrbi Proton. CLI prejme žetone seje.
+- [Kje CLI hrani moje prijavne žetone?](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#where-the-session-is-stored): CLI uporablja macOS Keychain ali Linux Secret Service, če je ustrezna storitev na voljo. V sistemu Windows ali brez shrambe ključev žetone shrani v ~/.config/lumo-cli/session.json. Shranjeni ključ za Lumo API uporablja isto shrambo, pri shranjevanju v datoteko pa api-key.json. Z ukazom lumo-cli status preverite, katera shramba je v uporabi.

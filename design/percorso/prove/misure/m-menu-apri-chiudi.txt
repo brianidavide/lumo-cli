@@ -1,0 +1,18 @@
+m-menu-apri-chiudi.mp4: 390×844, 40 fotogrammi in 5,06 s (un fotogramma quando lo schermo cambia)
+Tratto 1: da 0,60 s a 1,13 s, 533 ms visibili (15 fotogrammi, uno ogni 33 ms)
+  quanto cambia: fino al 27% dello schermo, alla fine il 27%; nel rettangolo 24,40 298×483
+  come cambia ciò che c'era: salta di colpo 69%, sfuma 25%, coperto o spostato da altro 6%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 233 ms)
+  cambia e torna com'era: il 3%
+  ritmo: metà del cambiamento entro 217 ms, nove decimi entro 383 ms
+  striscia: prove/misure/m-menu-apri-chiudi/tratto-1.jpg (prima, 0,60 s, 0,75 s, 0,85 s, 0,92 s, 1,02 s, posato)
+Tratto 2: da 2,92 s a 3,40 s, 483 ms visibili (15 fotogrammi, uno ogni 33 ms)
+  quanto cambia: fino al 29% dello schermo, alla fine il 28%; nel rettangolo 24,38 305×620
+  come cambia ciò che c'era: salta di colpo 75%, sfuma 20%, coperto o spostato da altro 6%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 133 ms)
+  cambia e torna com'era: il 5%
+  ritmo: metà del cambiamento entro 283 ms, nove decimi entro 383 ms
+  striscia: prove/misure/m-menu-apri-chiudi/tratto-2.jpg (prima, 2,92 s, 3,03 s, 3,13 s, 3,20 s, 3,30 s, posato)
+Tratto 3: da 3,78 s a 3,78 s, un fotogramma solo: un cambio istantaneo
+  quanto cambia: fino al 0% dello schermo, alla fine il 0%; nel rettangolo 123,642 9×22
+  come cambia ciò che c'era: salta di colpo 100%, sfuma 0%, coperto o spostato da altro 0%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 0 ms)
+  striscia: prove/misure/m-menu-apri-chiudi/tratto-3.jpg (prima, posato)
+Misure: prove/misure/m-menu-apri-chiudi/misure.json

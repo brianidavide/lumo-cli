@@ -1,0 +1,96 @@
+/* lumo-cli, direzione «La pagina ti chiede il permesso». File unico dei token: nomi per ruolo.
+   Fonti: base.json (riferimento misurato), visione.json (proprietario), oppure scelta o sostituto dichiarati sulla riga.
+   Niente è congelato prima della scelta del proprietario. */
+:root {
+  /* ---- Colori: la pagina ---- */
+  --colore-fondo: #181716;            /* base: fondo di suno-studio (0.886) e ottografie; nero caldo su cui il terminale si stacca */
+  --colore-superficie: #232222;       /* base: tailscale, aws-builder (bordo e pulsante) */
+  --colore-bordo: #2e2d2d;            /* base: tailscale, pentagram-archive */
+  --colore-testo: #f5f0eb;            /* base: testo di suno-studio (0.88), jesko-jets, ottografie */
+  --colore-testo-secondario: #a3a3a3; /* base: suno-studio, follow-art */
+  --colore-testo-debole: #8a8785;     /* scelta: variante più chiara di #706e6d (base: tailscale, pentagram) per stare sopra 4.5:1 sul fondo; per chi legge le note piccole */
+
+  /* ---- Colori: il prodotto e l'accento (visione del proprietario) ---- */
+  --colore-accento: #8b5cf6;          /* visione: il viola del terminale di lumo-cli (PURPLE in screen.ts) */
+  --colore-accento-chiaro: #c084fc;   /* visione: il violetto del terminale (VIOLET in screen.ts) */
+  --colore-accento-testo: #181716;    /* base: lo stesso nero caldo del fondo, come testo sopra il violetto */
+
+  /* ---- Colori: il terminale com'è (schermata reale di una sessione, campionata) ---- */
+  --colore-terminale: #0e0e11;        /* scelta: il fondo della schermata reale di lumo-cli; il prodotto si mostra con il suo aspetto */
+  --colore-terminale-testo: #e4e4e7;  /* scelta: il testo della schermata reale */
+  --colore-terminale-debole: #79797c; /* scelta: il testo attenuato (dim) della schermata reale */
+  --colore-terminale-riga: #343437;   /* scelta: le righe orizzontali (rule) della schermata reale */
+  --colore-strumento: #22d3ee;        /* scelta: il ciano delle chiamate agli strumenti (text.ts, cyan) nella schermata reale */
+  --colore-aggiunta: #4ade80;         /* scelta: il verde delle righe aggiunte del diff (main.ts printChange) nella schermata reale */
+  --colore-rimozione: #f87171;        /* scelta: il rosso delle righe tolte e degli errori nella schermata reale */
+  --colore-domanda: #facc15;          /* scelta: il giallo del «?» della richiesta di permesso nella schermata reale */
+
+  /* ---- Caratteri ---- */
+  --font-testo: "Inter", "Lumo simboli", system-ui, sans-serif;  /* base: Inter, misurato in tailscale (0.937) e shopify-renaissance; copre latino esteso, greco e cirillico (OFL) */
+  --font-terminale: "JetBrains Mono", "Lumo simboli", ui-monospace, monospace; /* sostituto: di SF Mono (tailscale) ed Ember Modern Mono (aws-builder), non liberi; JetBrains Mono è OFL e copre latino esteso, greco e cirillico */
+
+  /* scala del testo: rem, così cresce con il testo grande */
+  --testo-titolo: clamp(2.25rem, 1.2rem + 3.1vw, 3.75rem); /* scelta: 36-60 px; Tailscale 64 px, Pixis 74 px al computer: un po' sotto perché il titolo vero è lungo e cresce in tedesco */
+  --testo-titolo-basso: 2.75rem;    /* scelta: 44 px sugli schermi bassi (1366×768 lascia ~640 px): il comando principale resta nel primo schermo anche con un titolo tedesco */
+  --testo-sezione: 1.75rem;          /* scelta: 28 px, titoli di sezione del catalogo */
+  --testo-guida: 1.1875rem;          /* scelta: 19 px, l'attacco sotto il titolo (Tailscale 20 px) */
+  --testo-corpo: 1rem;               /* base: 16 px, testo corrente di tailscale e aws-builder */
+  --testo-piccolo: 0.875rem;         /* base: 14 px, navigazione di tailscale e suno-studio */
+  --testo-minimo: 0.8125rem;         /* scelta: 13 px, didascalie del terminale */
+  --testo-terminale: 0.9375rem;      /* scelta: 15 px, il terminale leggibile al computer */
+  --testo-terminale-stretto: 0.8125rem; /* scelta: 13 px al telefono, come un terminale stretto */
+
+  --interlinea-titolo: 1.04;         /* scelta: titolo compatto, a righe strette come Tailscale */
+  --interlinea-corpo: 1.5;           /* base: 27/18 di lonely-planet, 24/16 di aws-builder */
+  --interlinea-terminale: 1.6;       /* scelta: righe del terminale come nella schermata reale (21 px su 13) */
+  --spaziatura-titolo: -0.03em;      /* scelta: lettere strette nel titolo grande, come Tailscale e Suno */
+  --peso-titolo: 650;                /* scelta: fra il 600 e il 700 di Inter misurati in tailscale */
+  --peso-forte: 600;                 /* base: Inter 600, tailscale */
+  --peso-normale: 400;               /* base */
+
+  /* ---- Spazi ---- */
+  --spazio-1: 0.25rem;
+  --spazio-2: 0.5rem;
+  --spazio-3: 0.75rem;
+  --spazio-4: 1rem;
+  --spazio-5: 1.5rem;
+  --spazio-6: 2rem;
+  --spazio-7: 3rem;
+  --spazio-8: 4rem;
+  --margine-pagina: clamp(1.25rem, 4.4vw, 4rem); /* scelta: 20 px al telefono, 64 px al computer (Tailscale 64 px) */
+  --larghezza-pagina: 90rem;         /* scelta: 1440 px, la misura di computer delle visite */
+  --larghezza-testo: 34rem;          /* scelta: colonna del testo accanto al terminale */
+  --altezza-testata: 4.5rem;         /* scelta: 72 px; Tailscale ha 75 px di testata */
+
+  /* ---- Forme ---- */
+  --raggio-comando: 6px;             /* base: tailscale raggi 6 e 8 (angoli arrotondati, non pillola) */
+  --raggio-finestra: 14px;           /* scelta: la finestra del terminale; Suno arrotonda il riquadro del prodotto */
+  --raggio-tasto: 4px;               /* base: pentagram-archive raggio 4 */
+  --linea: 1px;                      /* scelta: spessore dei bordi */
+  --linea-fuoco: 2px;                /* scelta: contorno del fuoco da tastiera, visibile (Suno, Shopify, Pixis lo hanno) */
+  --ombra-finestra: 0 2.5rem 5rem -2rem #000000; /* base: #000000; la finestra si stacca dal fondo */
+
+  /* ---- Tempi e curve ---- */
+  --durata-breve: 150ms;             /* base: tailscale 150 ms (campo 150-400), cambio della scheda prodotto */
+  --durata-media: 300ms;             /* base: tailscale, aether-1, wildlife-society */
+  --durata-lunga: 400ms;             /* base: tailscale 400 ms, il massimo del suo campo */
+  --durata-uscita: 300ms;            /* scelta: l'uscita un po' più breve dell'entrata lunga, come in Tailscale, Pixis e Suno (D2) */
+  --curva-entrata: cubic-bezier(0, 0, 0.2, 1);     /* base: misurata in due riferimenti */
+  --curva-uscita: cubic-bezier(0.4, 0, 0.2, 1);    /* base: misurata in cinque riferimenti */
+  --curva-terminale: steps(1, end);  /* base: steps(1) misurato; il terminale stampa a scatti, non sfuma */
+  --battuta: 26ms;                   /* scelta: un carattere del prompt ogni 26 ms; Pentagram scrive una lettera ogni 300-500 ms, ma qui il prompt ha 62 caratteri */
+  --pausa-riga: 110ms;               /* scelta: una riga di uscita del terminale ogni 110 ms, il ritmo di uno strumento che risponde */
+  --pausa-pensiero: 900ms;           /* scelta: lo spinner «thinking» resta in vista meno di un secondo */
+  --durata-traccia: 1200ms;         /* scelta: il file cambiato resta segnato poco più di un secondo, perché chi ha premuto y veda dove è finita la modifica */
+  --righe-schermo: 16;               /* scelta: lo schermo del terminale tiene il posto per tutte le righe della scena, così la pagina sotto non salta mentre stampa */
+  --lampeggio: 1060ms;               /* scelta: il cursore del terminale lampeggia a 1,06 s, come xterm */
+
+  /* ---- Catalogo (solo impaginazione del catalogo) ---- */
+  --catalogo-campione: 16rem;        /* scelta: larghezza minima di un campione di colore */
+  --catalogo-etichetta: 12rem;       /* scelta: colonna dei nomi nella scala del testo */
+  --catalogo-forma: 10rem;           /* scelta: lato delle forme di prova */
+  --catalogo-forma-alta: 6rem;       /* scelta */
+  --catalogo-stati-alto: 18rem;      /* scelta: posto per l'elenco delle lingue aperto */
+  --catalogo-sessione: 56rem;        /* scelta: la sessione del catalogo alla larghezza della pagina vera */
+  --catalogo-scala: 0.34;            /* scelta: riduzione delle anteprime vive */
+}

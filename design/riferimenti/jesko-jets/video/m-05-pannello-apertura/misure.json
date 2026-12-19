@@ -1,0 +1,76 @@
+{
+ "video": "05-pannello-apertura-desktop.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 214,
+ "durata": 14181,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 11085,
+   "fine": 11936,
+   "durata": 851,
+   "fotogrammi": 12,
+   "intervallo": 83,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.4589,
+   "quota_finale": 0.4589,
+   "transitorio": 0.0406,
+   "come": {
+    "salta": 0.892,
+    "sfuma": 0.089,
+    "altro": 0.018
+   },
+   "meta": 150,
+   "novanta": 483,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 150
+   },
+   "rettangolo": {
+    "x": 0.05,
+    "y": 0.04,
+    "l": 0.9,
+    "a": 0.96
+   },
+   "celle": [
+    {
+     "ms": 11002,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 11085,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 11235,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 11418,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 11668,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 11818,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 11936,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/jesko-jets/video/m-05-pannello-apertura/tratto-1.jpg"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+# lumo-cli
+
+> lumo-cli es un agente de terminal no oficial para Proton Lumo. Lee y edita archivos locales, busca en el código y en la web y ejecuta comandos de shell para tareas de redacción, investigación y desarrollo. Usa un plan de Lumo o una clave de la API de Lumo. El proyecto es independiente, sin afiliación con Proton.
+
+La CLI funciona en Linux, macOS y Windows. Cifra el contenido de los mensajes en cada petición a Lumo. Las definiciones de las herramientas del cliente se transmiten fuera del cuerpo cifrado del mensaje. Si seleccionas otro proveedor, este recibe los datos en JSON sin el cifrado de Lumo. De forma predeterminada, la CLI guarda las conversaciones localmente en JSON sin cifrar después de completar cada paso.
+
+## Instalación y uso
+
+- [Instalación y comandos](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md): Instrucciones de v0.12.0 sobre tareas programadas, Proton Mail Bridge, plugins de Proton, proveedores y claves de la API de Lumo.
+- [Versiones publicadas](https://github.com/brianidavide/lumo-cli/releases): Notas de cada versión y descargas de ejecutables independientes para Linux, macOS y Windows.
+
+## Documentación técnica
+
+- [Notas sobre el protocolo](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md): Inicio de sesión, cifrado del chat, cuota y tratamiento de imágenes. En italiano.
+- [Guía de plugins](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/plugin.md): Cómo instalar plugins desde una carpeta, un repositorio Git o un catálogo y cómo configurar un plugin para lumo-cli.
+- La [comparativa de agentes](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark) presenta las notas a ciegas de cuatro agentes en diez tareas y describe el trabajo previsto.
+- [Hoja de ruta](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md): Hitos con sus fechas y limitaciones conocidas.
+
+## Proyecto
+
+- [Código fuente](https://github.com/brianidavide/lumo-cli): Agente de terminal e implementación del protocolo.
+- [Guía de contribución](https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md): Cómo contribuir.
+- [Licencia](https://github.com/brianidavide/lumo-cli/blob/main/LICENSE): Licencia Pública General de GNU, solo la versión 3.
+
+## Preguntas frecuentes
+
+- [¿Cuesta dinero lumo-cli o requiere créditos de la API?](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#with-an-api-key): La CLI es gratuita y de código abierto. De forma predeterminada, comparte la cuota del plan con la aplicación web de Lumo. Si usas una clave de la API de Lumo, consumes créditos de la API.
+- [¿Quién gestiona mi contraseña de Proton?](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#how-it-works): Inicias sesión con Proton en un navegador. Proton gestiona tu contraseña, la autenticación de dos factores y las claves de acceso. La CLI recibe los tokens de sesión.
+- [¿Dónde guarda la CLI mis tokens de inicio de sesión?](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#where-the-session-is-stored): La CLI usa macOS Keychain o Linux Secret Service cuando están disponibles. En Windows o si no hay un llavero, guarda los tokens en ~/.config/lumo-cli/session.json. Si guardas una clave de la API de Lumo, la CLI usa el mismo almacén y, si guarda los datos en un archivo, usa api-key.json. Ejecuta lumo-cli status para consultar qué almacén se usa.

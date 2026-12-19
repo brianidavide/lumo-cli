@@ -1,0 +1,60 @@
+{
+  "title": "lumo-cli | Neoficiální agent pro Proton Lumo v terminálu",
+  "description": "Proton Lumo v terminálu upravuje soubory a spouští příkazy. Neoficiální CLI standardně čerpá z tarifu Lumo, s klíčem k API z kreditů.",
+  "og_title": "lumo-cli | Neoficiální agent pro Proton Lumo v terminálu",
+  "og_description": "S Proton Lumo čtete a upravujete místní soubory v Linuxu, macOS i Windows. Nezávislé CLI standardně čerpá z tarifu Lumo, s klíčem k API z kreditů.",
+  "og_image_alt": "lumo-cli. Neoficiální agent pro Proton Lumo v terminálu.",
+  "twitter_title": "lumo-cli | Neoficiální agent pro Proton Lumo v terminálu",
+  "twitter_description": "S Proton Lumo čtete a upravujete místní soubory v Linuxu, macOS i Windows. Nezávislé CLI standardně čerpá z tarifu Lumo, s klíčem k API z kreditů.",
+  "SoftwareApplication": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "lumo-cli",
+    "softwareVersion": "0.12.0",
+    "description": "Neoficiální agent pro Proton Lumo v terminálu. Čte a upravuje soubory, prohledává kód i web a spouští příkazy shellu při psaní, rešerších a vývoji. Můžete použít tarif Lumo nebo klíč k API Lumo.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "https://github.com/brianidavide/lumo-cli/blob/main/LICENSE",
+    "offers": {
+      "@type": "Offer",
+      "name": "Stažení programu lumo-cli",
+      "price": "0",
+      "priceCurrency": "USD",
+      "url": "https://github.com/brianidavide/lumo-cli/releases"
+    }
+  },
+  "faq": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Platí se za lumo-cli nebo potřebuji kredity API?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "CLI je zdarma a má otevřený zdrojový kód. Ve výchozím nastavení čerpá ze stejné kvóty jako webová aplikace Lumo v rámci vašeho tarifu. Při použití klíče k API Lumo se odečítají kredity API."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Kdo zpracovává moje heslo k účtu Proton?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "K účtu Proton se přihlašujete v prohlížeči. Heslo, dvoufaktorové ověření i přístupové klíče zpracovává Proton. CLI obdrží tokeny relace."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Kam CLI ukládá moje přihlašovací tokeny?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Pokud je k dispozici macOS Keychain nebo Linux Secret Service, CLI použije toto úložiště. Ve Windows nebo bez klíčenky ukládá tokeny do ~/.config/lumo-cli/session.json. Klíč k API Lumo ukládá CLI do stejného úložiště. Pokud používá soubory, klíč zapíše do api-key.json. Použité úložiště zjistíte příkazem lumo-cli status."
+        }
+      }
+    ]
+  }
+}

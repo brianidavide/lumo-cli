@@ -1,0 +1,60 @@
+{
+  "title": "lumo-cli | Neslužbeni terminalski agent za Proton Lumo",
+  "description": "Uz Proton Lumo uređujte datoteke i izvršavajte naredbe u terminalu. Neslužbeni CLI zadano koristi paket Lumo, a s ključem za Lumo API troši kredite.",
+  "og_title": "lumo-cli | Neslužbeni terminalski agent za Proton Lumo",
+  "og_description": "Uz Proton Lumo čitajte i uređujte lokalne datoteke (Linux, macOS, Windows). Neovisni CLI zadano koristi paket Lumo, a s ključem za Lumo API troši kredite.",
+  "og_image_alt": "lumo-cli. Neslužbeni terminalski agent za Proton Lumo.",
+  "twitter_title": "lumo-cli | Neslužbeni terminalski agent za Proton Lumo",
+  "twitter_description": "Uz Proton Lumo čitajte i uređujte lokalne datoteke (Linux, macOS, Windows). Neovisni CLI zadano koristi paket Lumo, a s ključem za Lumo API troši kredite.",
+  "SoftwareApplication": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "lumo-cli",
+    "softwareVersion": "0.12.0",
+    "description": "Neslužbeni CLI agent za Proton Lumo (paket/API ključ) čita i uređuje datoteke, pretražuje kôd i web, rabi naredbe ljuske za pisanje, istraživanje i razvoj.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "https://github.com/brianidavide/lumo-cli/blob/main/LICENSE",
+    "offers": {
+      "@type": "Offer",
+      "name": "Preuzimanje programa lumo-cli",
+      "price": "0",
+      "priceCurrency": "USD",
+      "url": "https://github.com/brianidavide/lumo-cli/releases"
+    }
+  },
+  "faq": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Plaća li se lumo-cli i trebaju li mi krediti za API?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "CLI je besplatan i otvorenog koda. Prema zadanim postavkama dijeli kvotu paketa s web-aplikacijom Lumo. Uporabom ključa za Lumo API troše se krediti za API."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Tko obrađuje moju lozinku za Proton?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Na Proton se prijavljujete u pregledniku. Proton upravlja vašom lozinkom, dvofaktorskom autentifikacijom i pristupnim ključevima. CLI prima tokene sesije."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Gdje CLI čuva moje tokene za prijavu?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "CLI koristi macOS Keychain ili Linux Secret Service ako je odgovarajuća usluga dostupna. Na sustavu Windows ili bez spremišta ključeva sprema tokene u ~/.config/lumo-cli/session.json. Spremljeni ključ za Lumo API koristi isto spremište, a pri pohrani u datoteku koristi api-key.json. Naredbom lumo-cli status provjerite koje se spremište koristi."
+        }
+      }
+    ]
+  }
+}

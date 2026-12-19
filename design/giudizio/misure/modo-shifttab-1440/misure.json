@@ -1,0 +1,140 @@
+{
+ "video": "modo-shifttab-1440.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 13,
+ "durata": 4901,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 612,
+   "fine": 612,
+   "durata": 0,
+   "fotogrammi": 1,
+   "intervallo": null,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0004,
+   "quota_finale": 0.0004,
+   "transitorio": 0,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 0,
+   "novanta": 0,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.9083333333333333,
+    "y": 0.13666666666666666,
+    "l": 0.029166666666666667,
+    "a": 0.04666666666666667
+   },
+   "celle": [
+    {
+     "ms": 545,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 612,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "misure/modo-shifttab-1440/tratto-1.jpg"
+  },
+  {
+   "inizio": 2145,
+   "fine": 2145,
+   "durata": 0,
+   "fotogrammi": 1,
+   "intervallo": null,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0003,
+   "quota_finale": 0.0003,
+   "transitorio": 0,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 0,
+   "novanta": 0,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.4625,
+    "y": 0.57,
+    "l": 0.008333333333333333,
+    "a": 0.03
+   },
+   "celle": [
+    {
+     "ms": 1612,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 2145,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "misure/modo-shifttab-1440/tratto-2.jpg"
+  },
+  {
+   "inizio": 4795,
+   "fine": 4901,
+   "durata": 106,
+   "fotogrammi": 2,
+   "intervallo": 106,
+   "iniziato_prima": false,
+   "non_finito": true,
+   "quota_massima": 0.0003,
+   "quota_finale": 0.0003,
+   "transitorio": 0,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 0,
+   "novanta": 106,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.4625,
+    "y": 0.57,
+    "l": 0.008333333333333333,
+    "a": 0.03
+   },
+   "celle": [
+    {
+     "ms": 4261,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 4795,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 4901,
+     "ruolo": "movimento"
+    }
+   ],
+   "striscia": "misure/modo-shifttab-1440/tratto-3.jpg"
+  }
+ ]
+}

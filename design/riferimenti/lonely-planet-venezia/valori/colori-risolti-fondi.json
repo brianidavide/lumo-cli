@@ -1,0 +1,3 @@
+{"nota":"valori.js legge male i colori oklch() (restituisce #0000e5 per il testo e #010000 per i fondi: non attendibili per questo sito). Questi sono i colori risolti con un canvas 2D sul computer 1440x900, pagina articolo, 13/12/2026.",
+ "superfici_conteggio_elementi":[["bordo #636363",16],["fondo #f2f2f2",15],["fondo #ffffff",8],["fondo #1f2528",6],["fondo #dcdbd8",3],["fondo #fece1e (etichetta autore)",2],["bordo sinistro #87d2ff (riquadro Highlights)",1],["fondo #fdebd5 (box autore laterale)",1],["fondo #ccdab8 (riquadro promozione)",1],["fondo #01255c (chip TRENDING)",1]],
+ "testo":"#1f2528","link_nel_testo":"#0046ba","testata":"#f2f2f2","footer":"#1f2528","breadcrumb":"#dcdbd8"}

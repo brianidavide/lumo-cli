@@ -1,0 +1,24 @@
+uid=14_0 RootWebArea "Archive — Pentagram" url="https://www.pentagram.com/archive"
+  uid=14_1 banner
+    uid=14_2 link "Archive" url="https://www.pentagram.com/archive"
+      uid=14_3 heading "Archive" level="1"
+    uid=14_4 heading "Site navigation" level="2"
+    uid=14_5 button "About"
+    uid=14_6 link "pentagram.com" url="https://www.pentagram.com/"
+  uid=14_8 main
+    uid=14_9 form
+      uid=14_10 "bill"
+      uid=14_11 "Search"
+      uid=14_12 textbox "Search"
+      uid=14_13 button "Submit search"
+    uid=14_14 button "Toggle suggestions list" expandable
+  uid=14_15 dialog "About Pentagram 'Archive'" modal
+    uid=14_16 heading "About Pentagram 'Archive'" level="2"
+    uid=14_17 "Welcome to our Archive."
+    uid=14_18 LineBreak "
+"
+    uid=14_19 "Explore more than 2,000 projects spanning over 50 years of design work, from 1972 to the present, through an immersive AI-powered experience. Search by color, shape, form, object type, concept, aesthetic, historical moment, and other visual or thematic characteristics to uncover unexpected connections across our portfolio."
+    uid=14_20 LineBreak "
+"
+    uid=14_21 "What will you discover?"
+    uid=14_22 button "Explore the Archive" focusable focused

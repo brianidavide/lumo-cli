@@ -1,0 +1,1137 @@
+{
+ "scelta": "http://127.0.0.1:35673/index.html",
+ "adesso": "http://127.0.0.1:42689/index.html",
+ "attesa": 7000,
+ "ridotto": false,
+ "tolleranza": 1,
+ "esiti": [
+  {
+   "misura": "1440x900",
+   "y": 0,
+   "cose": 71,
+   "differenze": [
+    {
+     "chi": "div.finestra",
+     "che": "MISURA",
+     "dettaglio": "738×471 → 738×530"
+    },
+    {
+     "chi": "h2 «An example of approving a file edit»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 129→134.5 (+5,5)"
+    },
+    {
+     "chi": "span «/\\_/\\»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 177→188 (+11)"
+    },
+    {
+     "chi": "span «( •ᴥ• )»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 201→212 (+11)"
+    },
+    {
+     "chi": "span «╰─────╯»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 225→236 (+11)"
+    },
+    {
+     "chi": "span «lumo-max»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 175→210 (+35)"
+    },
+    {
+     "chi": "span «lumo-max»",
+     "che": "MISURA",
+     "dettaglio": "607×72 → 607×24"
+    },
+    {
+     "chi": "span «lumo-cli» #3",
+     "che": "SPOSTATO",
+     "dettaglio": "y 177→188 (+11)"
+    },
+    {
+     "chi": "span «v0.4.0» #2",
+     "che": "SPOSTATO",
+     "dettaglio": "y 177→188 (+11)"
+    },
+    {
+     "chi": "span «·»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 201→212 (+11)"
+    },
+    {
+     "chi": "span «ask»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 201→212 (+11)"
+    },
+    {
+     "chi": "span «·» #2",
+     "che": "SPOSTATO",
+     "dettaglio": "y 201→212 (+11)"
+    },
+    {
+     "chi": "span «~/project»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 201→212 (+11)"
+    },
+    {
+     "chi": "span «/help commands · @file attach · ! shell · ⇧⇥ mod»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 225→234 (+9)"
+    },
+    {
+     "chi": "span «/help commands · @file attach · ! shell · ⇧⇥ mod»",
+     "che": "MISURA",
+     "dettaglio": "567×20 → 607×24"
+    },
+    {
+     "chi": "span «›»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 265→276 (+11)"
+    },
+    {
+     "chi": "span «Change the README.md heading from “Setup” to “In»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 265→276 (+11)"
+    },
+    {
+     "chi": "p «● read README.md»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 287→298 (+11)"
+    },
+    {
+     "chi": "p «1 # Setup»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 311→322 (+11)"
+    },
+    {
+     "chi": "p «● edit README.md»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 335→346 (+11)"
+    },
+    {
+     "chi": "p «@@ -1,1 +1,1 @@»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 359→370 (+11)"
+    },
+    {
+     "chi": "p «-# Setup»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 383→394 (+11)"
+    },
+    {
+     "chi": "p «+# Installation»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 407→418 (+11)"
+    },
+    {
+     "chi": "p «Allow ? [ ]es / [ ]o / [ ]lways for edit / [ ] a»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 431→442 (+11)"
+    },
+    {
+     "chi": "span «?»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 434→445 (+11)"
+    },
+    {
+     "chi": "span «edit README.md»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 434→445 (+11)"
+    },
+    {
+     "chi": "button «y»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 431→442 (+11)"
+    },
+    {
+     "chi": "button «n»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 431→442 (+11)"
+    },
+    {
+     "chi": "button «a»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 431→442 (+11)"
+    },
+    {
+     "chi": "button «f»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 431→442 (+11)"
+    },
+    {
+     "chi": "div.stato",
+     "che": "SPOSTATO",
+     "dettaglio": "y 543→602 (+59)"
+    },
+    {
+     "chi": "span «◆»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 553→612 (+59)"
+    },
+    {
+     "chi": "span «lumo-max» #2",
+     "che": "SPOSTATO",
+     "dettaglio": "y 553→612 (+59)"
+    },
+    {
+     "chi": "span «│»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 553→612 (+59)"
+    },
+    {
+     "chi": "button.modo",
+     "che": "SPOSTATO",
+     "dettaglio": "y 552→611 (+59)"
+    },
+    {
+     "chi": "span «mode»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 555→614 (+59)"
+    },
+    {
+     "chi": "span «ask» #2",
+     "che": "SPOSTATO",
+     "dettaglio": "y 553→612 (+59)"
+    },
+    {
+     "chi": "span «(⇧⇥)»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 555→614 (+59)"
+    },
+    {
+     "chi": "span «│» #2",
+     "che": "SPOSTATO",
+     "dettaglio": "y 553→612 (+59)"
+    },
+    {
+     "chi": "span «3%»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 553→612 (+59)"
+    },
+    {
+     "chi": "span «▰»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 555→614 (+59)"
+    },
+    {
+     "chi": "span «▱▱▱▱»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 555→614 (+59)"
+    },
+    {
+     "chi": "span «▱▱▱▱▱»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 555→614 (+59)"
+    },
+    {
+     "chi": "div.file",
+     "che": "SPOSTATO",
+     "dettaglio": "y 607→666 (+59)"
+    },
+    {
+     "chi": "span «README.md»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 620→679 (+59)"
+    },
+    {
+     "chi": "span «# Setup»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 620→679 (+59)"
+    },
+    {
+     "chi": "p «Enter to apply the edit or to keep the original »",
+     "che": "SPOSTATO",
+     "dettaglio": "y 666→725 (+59)"
+    },
+    {
+     "chi": "code «y»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 666→725 (+59)"
+    },
+    {
+     "chi": "code «n»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 666→725 (+59)"
+    },
+    {
+     "chi": "code «/mode»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 666→725 (+59)"
+    },
+    {
+     "chi": "div#seguito",
+     "che": "MANCA",
+     "dettaglio": "era a 0,769, 1440×956.5"
+    },
+    {
+     "chi": "p «[direzione: sotto il primo schermo la pagina non»",
+     "che": "MANCA",
+     "dettaglio": "era a 63.5,847, 1313.5×19.5"
+    },
+    {
+     "chi": "section.tratto.tratto--terminale",
+     "che": "IN PIÙ",
+     "dettaglio": "a 0,828, 1440×464"
+    }
+   ],
+   "ammesse": [],
+   "stessa_cosa": [],
+   "in_movimento": [
+    "span «_»"
+   ],
+   "pixel_diversi_percento": 6.11,
+   "errori": []
+  },
+  {
+   "misura": "390x844",
+   "y": 0,
+   "cose": 32,
+   "differenze": [
+    {
+     "chi": "h1 «Unofficial terminal agent for Proton Lumo»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 104→80 (-24)"
+    },
+    {
+     "chi": "h1 «Unofficial terminal agent for Proton Lumo»",
+     "che": "MISURA",
+     "dettaglio": "350×112.5 → 350×100"
+    },
+    {
+     "chi": "h1 «Unofficial terminal agent for Proton Lumo»",
+     "che": "CARATTERE",
+     "dettaglio": "Inter 650 36px → Inter 650 32px"
+    },
+    {
+     "chi": "span «lumo-cli» #2",
+     "che": "SPOSTATO",
+     "dettaglio": "y 100→77 (-23)"
+    },
+    {
+     "chi": "span «lumo-cli» #2",
+     "che": "MISURA",
+     "dettaglio": "136.5×44 → 122.5×39"
+    },
+    {
+     "chi": "span «lumo-cli» #2",
+     "che": "CARATTERE",
+     "dettaglio": "Inter 650 36px → Inter 650 32px"
+    },
+    {
+     "chi": "span «|»",
+     "che": "SPOSTATO",
+     "dettaglio": "x 164.5→149.5 (-15), y 100→77 (-23)"
+    },
+    {
+     "chi": "span «|»",
+     "che": "MISURA",
+     "dettaglio": "11×44 → 10×39"
+    },
+    {
+     "chi": "span «|»",
+     "che": "CARATTERE",
+     "dettaglio": "Inter 400 36px → Inter 400 32px"
+    },
+    {
+     "chi": "p «lumo-cli is an independent project with no affil»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 240.5→196 (-44,5)"
+    },
+    {
+     "chi": "p «lumo-cli is an independent project with no affil»",
+     "che": "MISURA",
+     "dettaglio": "350×142.5 → 350×96"
+    },
+    {
+     "chi": "p «lumo-cli is an independent project with no affil»",
+     "che": "CARATTERE",
+     "dettaglio": "Inter 400 19px → Inter 400 16px"
+    },
+    {
+     "chi": "a «Install for Linux, macOS or Windows»",
+     "che": "MANCA",
+     "dettaglio": "era a 20,415, 350×50"
+    },
+    {
+     "chi": "span «↓»",
+     "che": "MANCA",
+     "dettaglio": "era a 331,428, 14×24"
+    },
+    {
+     "chi": "div.riga-comando",
+     "che": "MANCA",
+     "dettaglio": "era a 20,477, 350×66"
+    },
+    {
+     "chi": "code «npm install -g @brianidavide/lumo-cli»",
+     "che": "MANCA",
+     "dettaglio": "era a 37,489, 264×42"
+    },
+    {
+     "chi": "button.copia",
+     "che": "MANCA",
+     "dettaglio": "era a 313,486, 48×48"
+    },
+    {
+     "chi": "svg.copia__icona",
+     "che": "MANCA",
+     "dettaglio": "era a 329,502, 16×16"
+    },
+    {
+     "chi": "div.finestra",
+     "che": "SPOSTATO",
+     "dettaglio": "y 591→308 (-283)"
+    },
+    {
+     "chi": "div.finestra",
+     "che": "MISURA",
+     "dettaglio": "350×416.5 → 350×488.5"
+    },
+    {
+     "chi": "h2 «An example of approving a file edit»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 600→322.5 (-277,5)"
+    },
+    {
+     "chi": "span «lumo-max»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 645.5→374 (-271,5)"
+    },
+    {
+     "chi": "span «◆»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 646.5→375 (-271,5)"
+    },
+    {
+     "chi": "span «lumo-cli» #3",
+     "che": "SPOSTATO",
+     "dettaglio": "y 646.5→375 (-271,5)"
+    },
+    {
+     "chi": "span «v0.4.0» #2",
+     "che": "SPOSTATO",
+     "dettaglio": "y 646.5→375 (-271,5)"
+    },
+    {
+     "chi": "span «·»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 667.5→395.5 (-272)"
+    },
+    {
+     "chi": "span «ask»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 667.5→395.5 (-272)"
+    },
+    {
+     "chi": "span «·» #2",
+     "che": "SPOSTATO",
+     "dettaglio": "y 667.5→395.5 (-272)"
+    },
+    {
+     "chi": "span «~/project»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 667.5→395.5 (-272)"
+    },
+    {
+     "chi": "span «›»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 704→432.5 (-271,5)"
+    },
+    {
+     "chi": "span «Change the README.md heading from “Setup” to “In»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 704→432.5 (-271,5)"
+    },
+    {
+     "chi": "p «● read README.md»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 745→473 (-272)"
+    },
+    {
+     "chi": "p «1 # Setup»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 765.5→494 (-271,5)"
+    },
+    {
+     "chi": "p «● edit README.md»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 786.5→514.5 (-272)"
+    },
+    {
+     "chi": "p «@@ -1,1 +1,1 @@»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 807→535.5 (-271,5)"
+    },
+    {
+     "chi": "p «-# Setup»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 828→556 (-272)"
+    },
+    {
+     "chi": "button.menu__pulsante",
+     "che": "IN PIÙ",
+     "dettaglio": "a 227,14, 44×44"
+    },
+    {
+     "chi": "p «+# Installation»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 37,577, 316×21"
+    },
+    {
+     "chi": "p «Allow ? [ ]es / [ ]o / [ ]lways for edit / [ ] a»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 37,598, 316×66.5"
+    },
+    {
+     "chi": "span «?»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 37,600, 8×17"
+    },
+    {
+     "chi": "span «edit README.md»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 101,600, 112×17"
+    },
+    {
+     "chi": "button «y»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 245,598, 18×23"
+    },
+    {
+     "chi": "button «n»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 319,598, 18×23"
+    },
+    {
+     "chi": "button «a»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 61,620.5, 18×23"
+    },
+    {
+     "chi": "button «f»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 231,620.5, 18×23"
+    },
+    {
+     "chi": "div.tasti",
+     "che": "IN PIÙ",
+     "dettaglio": "a 21,690.5, 348×61"
+    },
+    {
+     "chi": "button «y» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 33,699.5, 58.5×44"
+    },
+    {
+     "chi": "button «n» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 99.5,699.5, 58.5×44"
+    },
+    {
+     "chi": "button «a» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 166,699.5, 58.5×44"
+    },
+    {
+     "chi": "button «f» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 232,699.5, 58.5×44"
+    },
+    {
+     "chi": "button «⇧⇥»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 298.5,699.5, 58.5×44"
+    },
+    {
+     "chi": "div.stato",
+     "che": "IN PIÙ",
+     "dettaglio": "a 21,751.5, 348×44"
+    },
+    {
+     "chi": "span «◆» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 37,761.5, 8×21"
+    },
+    {
+     "chi": "span «lumo-max» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 53,761.5, 64×21"
+    },
+    {
+     "chi": "span «│»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 125,761.5, 8×21"
+    },
+    {
+     "chi": "span «ask» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 146,761.5, 24×21"
+    },
+    {
+     "chi": "span «│» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 183,761.5, 8×21"
+    },
+    {
+     "chi": "span «3%»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 199,761.5, 74×21"
+    },
+    {
+     "chi": "span «▰»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 199,762.5, 10×17"
+    },
+    {
+     "chi": "span «▱▱▱▱»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 209,762.5, 40×17"
+    },
+    {
+     "chi": "div.file",
+     "che": "IN PIÙ",
+     "dettaglio": "a 20,812.5, 350×47"
+    },
+    {
+     "chi": "span «README.md»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 37,825.5, 72×21"
+    },
+    {
+     "chi": "span «# Setup»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 125,825.5, 228×21"
+    }
+   ],
+   "ammesse": [],
+   "stessa_cosa": [],
+   "in_movimento": [
+    "span «_»"
+   ],
+   "pixel_diversi_percento": 28.78,
+   "errori": []
+  },
+  {
+   "misura": "1024x768",
+   "y": 0,
+   "cose": 70,
+   "differenze": [
+    {
+     "chi": "code «npm install -g @brianidavide/lumo-cli»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 631→620.5 (-10,5)"
+    },
+    {
+     "chi": "code «npm install -g @brianidavide/lumo-cli»",
+     "che": "MISURA",
+     "dettaglio": "283×21 → 283×42"
+    },
+    {
+     "chi": "div.finestra",
+     "che": "MISURA",
+     "dettaglio": "517×471 → 517×530"
+    },
+    {
+     "chi": "h2 «An example of approving a file edit»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 129→134.5 (+5,5)"
+    },
+    {
+     "chi": "span «/\\_/\\»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 177→188 (+11)"
+    },
+    {
+     "chi": "span «( •ᴥ• )»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 201→212 (+11)"
+    },
+    {
+     "chi": "span «╰─────╯»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 225→236 (+11)"
+    },
+    {
+     "chi": "span «lumo-max»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 175→210 (+35)"
+    },
+    {
+     "chi": "span «lumo-max»",
+     "che": "MISURA",
+     "dettaglio": "386×72 → 386×24"
+    },
+    {
+     "chi": "span «lumo-cli» #3",
+     "che": "SPOSTATO",
+     "dettaglio": "y 177→188 (+11)"
+    },
+    {
+     "chi": "span «v0.4.0» #2",
+     "che": "SPOSTATO",
+     "dettaglio": "y 177→188 (+11)"
+    },
+    {
+     "chi": "span «·»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 201→212 (+11)"
+    },
+    {
+     "chi": "span «ask»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 201→212 (+11)"
+    },
+    {
+     "chi": "span «·» #2",
+     "che": "SPOSTATO",
+     "dettaglio": "y 201→212 (+11)"
+    },
+    {
+     "chi": "span «~/project»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 201→212 (+11)"
+    },
+    {
+     "chi": "span «/help commands · @file attach · ! shell · ⇧⇥ mod»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 225→234 (+9)"
+    },
+    {
+     "chi": "span «/help commands · @file attach · ! shell · ⇧⇥ mod»",
+     "che": "MISURA",
+     "dettaglio": "567×20 → 386×24"
+    },
+    {
+     "chi": "span «›»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 265→276 (+11)"
+    },
+    {
+     "chi": "span «Change the README.md heading from “Setup” to “In»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 265→276 (+11)"
+    },
+    {
+     "chi": "p «● read README.md»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 311→322 (+11)"
+    },
+    {
+     "chi": "p «1 # Setup»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 335→346 (+11)"
+    },
+    {
+     "chi": "p «● edit README.md»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 359→370 (+11)"
+    },
+    {
+     "chi": "p «@@ -1,1 +1,1 @@»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 383→394 (+11)"
+    },
+    {
+     "chi": "p «-# Setup»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 407→418 (+11)"
+    },
+    {
+     "chi": "p «+# Installation»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 431→442 (+11)"
+    },
+    {
+     "chi": "p «Allow ? [ ]es / [ ]o / [ ]lways for edit / [ ] a»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 455→466 (+11)"
+    },
+    {
+     "chi": "span «?»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 458→469 (+11)"
+    },
+    {
+     "chi": "span «edit README.md»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 458→469 (+11)"
+    },
+    {
+     "chi": "button «y»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 455→466 (+11)"
+    },
+    {
+     "chi": "button «n»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 455→466 (+11)"
+    },
+    {
+     "chi": "button «a»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 455→466 (+11)"
+    },
+    {
+     "chi": "button «f»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 481→492 (+11)"
+    },
+    {
+     "chi": "div.stato",
+     "che": "SPOSTATO",
+     "dettaglio": "y 543→602 (+59)"
+    },
+    {
+     "chi": "span «◆»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 553→612 (+59)"
+    },
+    {
+     "chi": "span «lumo-max» #2",
+     "che": "SPOSTATO",
+     "dettaglio": "y 553→612 (+59)"
+    },
+    {
+     "chi": "span «│»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 553→612 (+59)"
+    },
+    {
+     "chi": "button.modo",
+     "che": "SPOSTATO",
+     "dettaglio": "y 552→611 (+59)"
+    },
+    {
+     "chi": "span «mode»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 555→614 (+59)"
+    },
+    {
+     "chi": "span «ask» #2",
+     "che": "SPOSTATO",
+     "dettaglio": "y 553→612 (+59)"
+    },
+    {
+     "chi": "span «(⇧⇥)»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 555→614 (+59)"
+    },
+    {
+     "chi": "span «│» #2",
+     "che": "SPOSTATO",
+     "dettaglio": "y 553→612 (+59)"
+    },
+    {
+     "chi": "span «3%»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 553→612 (+59)"
+    },
+    {
+     "chi": "span «▰»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 555→614 (+59)"
+    },
+    {
+     "chi": "span «▱▱▱▱»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 555→614 (+59)"
+    },
+    {
+     "chi": "span «▱▱▱▱▱»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 555→614 (+59)"
+    },
+    {
+     "chi": "div.file",
+     "che": "SPOSTATO",
+     "dettaglio": "y 607→666 (+59)"
+    },
+    {
+     "chi": "span «README.md»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 620→679 (+59)"
+    },
+    {
+     "chi": "span «# Setup»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 620→679 (+59)"
+    },
+    {
+     "chi": "p «Enter to apply the edit or to keep the original »",
+     "che": "SPOSTATO",
+     "dettaglio": "y 666→725 (+59)"
+    },
+    {
+     "chi": "code «y»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 666→725 (+59)"
+    },
+    {
+     "chi": "code «n»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 666→725 (+59)"
+    },
+    {
+     "chi": "code «/mode»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 685.5→744.5 (+59)"
+    }
+   ],
+   "ammesse": [],
+   "stessa_cosa": [],
+   "in_movimento": [
+    "span «_»"
+   ],
+   "pixel_diversi_percento": 7.9,
+   "errori": []
+  },
+  {
+   "misura": "1366x640",
+   "y": 0,
+   "cose": 65,
+   "differenze": [
+    {
+     "chi": "div.finestra",
+     "che": "MISURA",
+     "dettaglio": "698.5×471 → 698.5×530"
+    },
+    {
+     "chi": "h2 «An example of approving a file edit»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 105→110.5 (+5,5)"
+    },
+    {
+     "chi": "span «/\\_/\\»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 153→164 (+11)"
+    },
+    {
+     "chi": "span «( •ᴥ• )»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 177→188 (+11)"
+    },
+    {
+     "chi": "span «╰─────╯»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 201→212 (+11)"
+    },
+    {
+     "chi": "span «lumo-max»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 151→186 (+35)"
+    },
+    {
+     "chi": "span «lumo-max»",
+     "che": "MISURA",
+     "dettaglio": "567.5×72 → 567.5×24"
+    },
+    {
+     "chi": "span «lumo-cli» #3",
+     "che": "SPOSTATO",
+     "dettaglio": "y 153→164 (+11)"
+    },
+    {
+     "chi": "span «v0.4.0» #2",
+     "che": "SPOSTATO",
+     "dettaglio": "y 153→164 (+11)"
+    },
+    {
+     "chi": "span «·»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 177→188 (+11)"
+    },
+    {
+     "chi": "span «ask»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 177→188 (+11)"
+    },
+    {
+     "chi": "span «·» #2",
+     "che": "SPOSTATO",
+     "dettaglio": "y 177→188 (+11)"
+    },
+    {
+     "chi": "span «~/project»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 177→188 (+11)"
+    },
+    {
+     "chi": "span «/help commands · @file attach · ! shell · ⇧⇥ mod»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 201→210 (+9)"
+    },
+    {
+     "chi": "span «/help commands · @file attach · ! shell · ⇧⇥ mod»",
+     "che": "MISURA",
+     "dettaglio": "567×20 → 567.5×24"
+    },
+    {
+     "chi": "span «›»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 241→252 (+11)"
+    },
+    {
+     "chi": "span «Change the README.md heading from “Setup” to “In»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 241→252 (+11)"
+    },
+    {
+     "chi": "p «● read README.md»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 263→274 (+11)"
+    },
+    {
+     "chi": "p «1 # Setup»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 287→298 (+11)"
+    },
+    {
+     "chi": "p «● edit README.md»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 311→322 (+11)"
+    },
+    {
+     "chi": "p «@@ -1,1 +1,1 @@»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 335→346 (+11)"
+    },
+    {
+     "chi": "p «-# Setup»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 359→370 (+11)"
+    },
+    {
+     "chi": "p «+# Installation»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 383→394 (+11)"
+    },
+    {
+     "chi": "p «Allow ? [ ]es / [ ]o / [ ]lways for edit / [ ] a»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 407→418 (+11)"
+    },
+    {
+     "chi": "span «?»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 410→421 (+11)"
+    },
+    {
+     "chi": "span «edit README.md»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 410→421 (+11)"
+    },
+    {
+     "chi": "button «y»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 407→418 (+11)"
+    },
+    {
+     "chi": "button «n»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 407→418 (+11)"
+    },
+    {
+     "chi": "button «a»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 407→418 (+11)"
+    },
+    {
+     "chi": "button «f»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 407→418 (+11)"
+    },
+    {
+     "chi": "div.stato",
+     "che": "SPOSTATO",
+     "dettaglio": "y 519→578 (+59)"
+    },
+    {
+     "chi": "span «◆»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 529→588 (+59)"
+    },
+    {
+     "chi": "span «lumo-max» #2",
+     "che": "SPOSTATO",
+     "dettaglio": "y 529→588 (+59)"
+    },
+    {
+     "chi": "span «│»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 529→588 (+59)"
+    },
+    {
+     "chi": "button.modo",
+     "che": "SPOSTATO",
+     "dettaglio": "y 528→587 (+59)"
+    },
+    {
+     "chi": "span «mode»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 531→590 (+59)"
+    },
+    {
+     "chi": "span «ask» #2",
+     "che": "SPOSTATO",
+     "dettaglio": "y 529→588 (+59)"
+    },
+    {
+     "chi": "span «(⇧⇥)»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 531→590 (+59)"
+    },
+    {
+     "chi": "span «│» #2",
+     "che": "SPOSTATO",
+     "dettaglio": "y 529→588 (+59)"
+    },
+    {
+     "chi": "span «3%»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 529→588 (+59)"
+    },
+    {
+     "chi": "span «▰»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 531→590 (+59)"
+    },
+    {
+     "chi": "span «▱▱▱▱»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 531→590 (+59)"
+    },
+    {
+     "chi": "span «▱▱▱▱▱»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 531→590 (+59)"
+    },
+    {
+     "chi": "div.file",
+     "che": "MANCA",
+     "dettaglio": "era a 607,583, 698.5×47"
+    },
+    {
+     "chi": "span «README.md»",
+     "che": "MANCA",
+     "dettaglio": "era a 624,596, 72×21"
+    },
+    {
+     "chi": "span «# Setup»",
+     "che": "MANCA",
+     "dettaglio": "era a 712,596, 576.5×21"
+    }
+   ],
+   "ammesse": [],
+   "stessa_cosa": [],
+   "in_movimento": [
+    "span «_»"
+   ],
+   "pixel_diversi_percento": 7.25,
+   "errori": []
+  }
+ ],
+ "dichiarazioni_non_usate": [],
+ "misurato": "2026-12-13T11:08:24.129Z"
+}

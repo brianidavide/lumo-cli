@@ -1,0 +1,17 @@
+# U12 letto con curl il 2026-12-13
+== robots.txt
+200 text/plain; charset=utf-8
+== sitemap.xml
+404 text/html; charset=utf-8
+== llms.txt
+404 text/html; charset=utf-8
+<title>
+<meta content="From a cold, creative-less city, a small idea emerges, growing louder and louder: The Spark." name="description"/>
+<meta content="The Spark by The Digital Panda" property="og:title"/>
+<meta content="From a cold, creative-less city, a small idea emerges, growing louder and louder: The Spark." property="og:description"/>
+<meta content="https://cdn.prod.website-files.com/68ea90d024df3e8fa4644b75/690b4e81503218d8df56fbde_opengraph.jpg" property="og:image"/>
+<meta content="The Spark by The Digital Panda" name="twitter:title"/>
+<meta content="From a cold, creative-less city, a small idea emerges, growing louder and louder: The Spark." name="twitter:description"/>
+<meta property="og:type" content="website"/>
+<meta content="summary_large_image" name="twitter:card"/>
+-- noscript

@@ -1,0 +1,141 @@
+{
+ "video": "d-02-editions-apri-chiudi.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 32,
+ "durata": 10062,
+ "frequenza": "variabile",
+ "zona": {
+  "x": 250,
+  "y": 40,
+  "l": 260,
+  "a": 250
+ },
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 588,
+   "fine": 755,
+   "durata": 167,
+   "fotogrammi": 6,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.6608,
+   "quota_finale": 0.6608,
+   "transitorio": 0.0356,
+   "come": {
+    "salta": 0.823,
+    "sfuma": 0.051,
+    "altro": 0.126
+   },
+   "meta": 67,
+   "novanta": 133,
+   "passaggio": {
+    "mediana": 34,
+    "novanta": 100
+   },
+   "rettangolo": {
+    "x": 0.04597701149425287,
+    "y": 0.03571428571428571,
+    "l": 0.8390804597701149,
+    "a": 0.9047619047619048
+   },
+   "celle": [
+    {
+     "ms": 555,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 588,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 621,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 655,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 688,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 721,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 755,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "mov/d-02-editions/tratto-1.jpg"
+  },
+  {
+   "inizio": 6938,
+   "fine": 7171,
+   "durata": 233,
+   "fotogrammi": 8,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.6612,
+   "quota_finale": 0.6534,
+   "transitorio": 0.0465,
+   "come": {
+    "salta": 0.82,
+    "sfuma": 0.048,
+    "altro": 0.132
+   },
+   "meta": 99,
+   "novanta": 199,
+   "passaggio": {
+    "mediana": 34,
+    "novanta": 67
+   },
+   "rettangolo": {
+    "x": 0.04597701149425287,
+    "y": 0.011904761904761904,
+    "l": 0.8390804597701149,
+    "a": 0.9285714285714286
+   },
+   "celle": [
+    {
+     "ms": 5991,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 6938,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 6971,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 7037,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 7071,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 7137,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 7171,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "mov/d-02-editions/tratto-2.jpg"
+  }
+ ]
+}

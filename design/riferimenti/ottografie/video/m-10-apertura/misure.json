@@ -1,0 +1,76 @@
+{
+ "video": "10-apertura-progetto-clic.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 37,
+ "durata": 5366,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 469,
+   "fine": 1468,
+   "durata": 999,
+   "fotogrammi": 28,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.9508,
+   "quota_finale": 0.9508,
+   "transitorio": 0.0481,
+   "come": {
+    "salta": 0.285,
+    "sfuma": 0.151,
+    "altro": 0.564
+   },
+   "meta": 383,
+   "novanta": 633,
+   "passaggio": {
+    "mediana": 250,
+    "novanta": 566
+   },
+   "rettangolo": {
+    "x": 0.008333333333333333,
+    "y": 0.006666666666666667,
+    "l": 0.9833333333333333,
+    "a": 0.9833333333333333
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 469,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 669,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 885,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1068,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1302,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1468,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/ottografie/video/m-10-apertura/tratto-1.jpg"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+m-menu-apri-chiudi.mp4: 390×844, 82 fotogrammi in 9,54 s (un fotogramma quando lo schermo cambia)
+Tratto 1: da 0,00 s a 1,08 s, 1082 ms visibili (21 fotogrammi, uno ogni 34 ms); era già in corso all'inizio del video
+  quanto cambia: fino al 31% dello schermo, alla fine il 31%; nel rettangolo 24,28 354×814
+  come cambia ciò che c'era: salta di colpo 20%, sfuma 66%, coperto o spostato da altro 14%; ogni punto passa da prima a dopo in 67 ms (mediana; nove decimi entro 466 ms)
+  cambia e torna com'era: il 7%
+  ritmo: metà del cambiamento entro 582 ms, nove decimi entro 649 ms
+  striscia: movimento-m-menu/tratto-1.jpg (0,00 s, 0,15 s, 0,32 s, 0,48 s, 0,65 s, posato)
+Tratto 2: da 6,55 s a 9,54 s, 2990 ms visibili (55 fotogrammi, uno ogni 52 ms); non è finito alla fine del video
+  quanto cambia: fino al 39% dello schermo, alla fine il 28%; nel rettangolo 24,29 350×811
+  come cambia ciò che c'era: salta di colpo 64%, sfuma 10%, coperto o spostato da altro 26%; ogni punto passa da prima a dopo in 66 ms (mediana; nove decimi entro 2321 ms)
+  cambia e torna com'era: il 11%
+  ritmo: metà del cambiamento entro 533 ms, nove decimi entro 1867 ms
+  striscia: movimento-m-menu/tratto-2.jpg (prima, 6,55 s, 7,08 s, 7,90 s, 8,38 s, 8,93 s, 9,54 s)
+Misure: movimento-m-menu/misure.json

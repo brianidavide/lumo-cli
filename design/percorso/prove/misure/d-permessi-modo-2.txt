@@ -1,0 +1,23 @@
+d-permessi-modo-2.mp4: 1440×900, 59 fotogrammi in 8,04 s (un fotogramma quando lo schermo cambia)
+Tratto 1: da 0,49 s a 1,31 s, 816 ms visibili (19 fotogrammi, uno ogni 34 ms)
+  quanto cambia: fino al 2% dello schermo, alla fine il 1%; nel rettangolo 90,207 1242×414
+  come cambia ciò che c'era: salta di colpo 90%, sfuma 2%, coperto o spostato da altro 8%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 33 ms)
+  cambia e torna com'era: il 1%
+  ritmo: metà del cambiamento entro 333 ms, nove decimi entro 699 ms
+  striscia: prove/misure/d-permessi-modo-2/tratto-1.jpg (prima, 0,49 s, 0,62 s, 0,72 s, 0,86 s, 1,04 s, posato)
+  accanto, d-schede-prodotto.mp4 tratto 1: 150 ms, salta 38%, sfuma 52%, altro 11%, ogni punto in 83 ms, metà entro 83 ms, fino al 27%
+Tratto 2: da 3,59 s a 4,37 s, 783 ms visibili (16 fotogrammi, uno ogni 50 ms)
+  quanto cambia: fino al 2% dello schermo, alla fine il 2%; nel rettangolo 660,282 672×414
+  come cambia ciò che c'era: salta di colpo 96%, sfuma 0%, coperto o spostato da altro 5%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 0 ms)
+  cambia e torna com'era: il 1%
+  ritmo: metà del cambiamento entro 466 ms, nove decimi entro 666 ms
+  striscia: prove/misure/d-permessi-modo-2/tratto-2.jpg (prima, 3,59 s, 3,69 s, 3,82 s, 3,99 s, 4,14 s, posato)
+  accanto, d-schede-prodotto.mp4 tratto 1: 150 ms, salta 38%, sfuma 52%, altro 11%, ogni punto in 83 ms, metà entro 83 ms, fino al 27%
+Tratto 3: da 5,84 s a 6,67 s, 833 ms visibili (19 fotogrammi, uno ogni 34 ms)
+  quanto cambia: fino al 2% dello schermo, alla fine il 2%; nel rettangolo 96,222 1236×399
+  come cambia ciò che c'era: salta di colpo 95%, sfuma 2%, coperto o spostato da altro 4%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 0 ms)
+  cambia e torna com'era: il 1%
+  ritmo: metà del cambiamento entro 383 ms, nove decimi entro 700 ms
+  striscia: prove/misure/d-permessi-modo-2/tratto-3.jpg (prima, 5,84 s, 5,97 s, 6,07 s, 6,22 s, 6,39 s, posato)
+  accanto, d-schede-prodotto.mp4 tratto 1: 150 ms, salta 38%, sfuma 52%, altro 11%, ogni punto in 83 ms, metà entro 83 ms, fino al 27%
+Misure: prove/misure/d-permessi-modo-2/misure.json

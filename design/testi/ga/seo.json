@@ -1,0 +1,60 @@
+{
+  "title": "lumo-cli | Gníomhaire CLI neamhoifigiúil do Proton Lumo",
+  "description": "Cuir comhaid in eagar agus rith orduithe le CLI neamhoifigiúil Proton Lumo. Úsáid do phlean Lumo mar réamhshocrú nó eochair API a ídíonn creidiúintí.",
+  "og_title": "lumo-cli | Gníomhaire CLI neamhoifigiúil do Proton Lumo",
+  "og_description": "Léigh is athraigh comhaid áitiúla le Proton Lumo ar Linux, macOS nó Windows. CLI neamhspleách. Plean mar réamhshocrú nó eochair API a ídíonn creidiúintí.",
+  "og_image_alt": "lumo-cli. Gníomhaire neamhoifigiúil teirminéil do Proton Lumo.",
+  "twitter_title": "lumo-cli | Gníomhaire CLI neamhoifigiúil do Proton Lumo",
+  "twitter_description": "Léigh is athraigh comhaid áitiúla le Proton Lumo ar Linux, macOS nó Windows. CLI neamhspleách. Plean mar réamhshocrú nó eochair API a ídíonn creidiúintí.",
+  "SoftwareApplication": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "lumo-cli",
+    "softwareVersion": "0.12.0",
+    "description": "Gníomhaire CLI neamhoifigiúil Proton Lumo. Léamh is leasú comhad, cuardach cóid is gréasáin, rith orduithe. Scríobh, taighde, forbairt. Plean/eochair API.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "https://github.com/brianidavide/lumo-cli/blob/main/LICENSE",
+    "offers": {
+      "@type": "Offer",
+      "name": "Íoslódáil lumo-cli",
+      "price": "0",
+      "priceCurrency": "USD",
+      "url": "https://github.com/brianidavide/lumo-cli/releases"
+    }
+  },
+  "faq": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "An gcosnaíonn lumo-cli airgead nó an dteastaíonn creidiúintí API uaidh?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tá an CLI saor in aisce agus tá a chód foinseach oscailte. De réir réamhshocraithe, úsáideann sé an cuóta céanna ón bplean agus a úsáideann aip ghréasáin Lumo. Má úsáideann tú eochair API Lumo, ídítear creidiúintí API."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Cé a láimhseálann m’fhocal faire Proton?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Síníonn tú isteach le Proton i mbrabhsálaí. Láimhseálann Proton d’fhocal faire, fíordheimhniú dhá fhachtóir agus d’eochracha rochtana. Faigheann an CLI comharthaí seisiúin."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Cá gcoinníonn an CLI mo chomharthaí sínithe isteach?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Úsáideann an CLI macOS Keychain nó Linux Secret Service nuair atá siad ar fáil. Ar Windows, nó mura bhfuil fáinne eochracha ar fáil, sábhálann sé na comharthaí in ~/.config/lumo-cli/session.json. Úsáidtear an stór céanna d’eochair API Lumo a shábhálann tú. Má úsáidtear comhad, sábháltar an eochair in api-key.json. Rith lumo-cli status chun an stór a sheiceáil."
+        }
+      }
+    ]
+  }
+}

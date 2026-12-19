@@ -1,0 +1,668 @@
+{
+ "scelta": "http://127.0.0.1:38645/index.html",
+ "adesso": "http://127.0.0.1:33977/index.html",
+ "attesa": 7000,
+ "ridotto": false,
+ "tolleranza": 1,
+ "esiti": [
+  {
+   "misura": "1440x900",
+   "y": 0,
+   "cose": 71,
+   "differenze": [],
+   "ammesse": [
+    {
+     "chi": "span «lumo-max»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 175→199 (+24)",
+     "ammessa": "il banner ha ora una riga per elemento (banner__linea) per finire con «…» come fit() di screen.ts: stesso testo, stesso posto a vista (giudizio, problema 3)"
+    },
+    {
+     "chi": "span «lumo-max»",
+     "che": "MISURA",
+     "dettaglio": "607×72 → 607×24",
+     "ammessa": "il banner ha ora una riga per elemento (banner__linea) per finire con «…» come fit() di screen.ts: stesso testo, stesso posto a vista (giudizio, problema 3)"
+    },
+    {
+     "chi": "span «/help commands · @file attach · ! shell · ⇧⇥ mod»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 225→223 (-2)",
+     "ammessa": "stessa ragione: la riga dei comandi finisce con «…» invece di tagliarsi (giudizio, problema 3)"
+    },
+    {
+     "chi": "span «/help commands · @file attach · ! shell · ⇧⇥ mod»",
+     "che": "MISURA",
+     "dettaglio": "567×20 → 607×24",
+     "ammessa": "stessa ragione: la riga dei comandi finisce con «…» invece di tagliarsi (giudizio, problema 3)"
+    },
+    {
+     "chi": "div#seguito",
+     "che": "MANCA",
+     "dettaglio": "era a 0,769, 1440×956.5",
+     "ammessa": "il segnaposto sotto il primo schermo è sostituito dalla pagina intera (incarico 09)"
+    },
+    {
+     "chi": "p «[direzione: sotto il primo schermo la pagina non»",
+     "che": "MANCA",
+     "dettaglio": "era a 63.5,847, 1313.5×19.5",
+     "ammessa": "la nota di lavoro nel primo schermo è tolta (giudizio, minore 11)"
+    },
+    {
+     "chi": "section.tratto.tratto--terminale",
+     "che": "IN PIÙ",
+     "dettaglio": "a 0,769, 1440×464",
+     "ammessa": "il primo tratto della pagina intera, l'installazione"
+    }
+   ],
+   "stessa_cosa": [],
+   "in_movimento": [
+    "span «_»"
+   ],
+   "pixel_diversi_percento": 0.27,
+   "errori": []
+  },
+  {
+   "misura": "390x844",
+   "y": 0,
+   "cose": 32,
+   "differenze": [
+    {
+     "chi": "span «lumo-cli» #2",
+     "che": "CARATTERE",
+     "dettaglio": "Inter 650 36px → Inter 650 32px"
+    },
+    {
+     "chi": "span «|»",
+     "che": "CARATTERE",
+     "dettaglio": "Inter 400 36px → Inter 400 32px"
+    },
+    {
+     "chi": "span «↓»",
+     "che": "MANCA",
+     "dettaglio": "era a 331,428, 14×24"
+    },
+    {
+     "chi": "code «npm install -g @brianidavide/lumo-cli»",
+     "che": "MANCA",
+     "dettaglio": "era a 37,489, 264×42"
+    },
+    {
+     "chi": "p «+# Installation»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 37,566, 316×21"
+    },
+    {
+     "chi": "p «Allow ? [ ]es / [ ]o / [ ]lways for edit / [ ] a»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 37,586.5, 316×66.5"
+    },
+    {
+     "chi": "span «?»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 37,588.5, 8×17"
+    },
+    {
+     "chi": "span «edit README.md»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 101,588.5, 112×17"
+    },
+    {
+     "chi": "button «y»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 245,586.5, 18×23"
+    },
+    {
+     "chi": "button «n»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 319,586.5, 18×23"
+    },
+    {
+     "chi": "button «a»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 61,609.5, 18×23"
+    },
+    {
+     "chi": "button «f»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 231,609.5, 18×23"
+    },
+    {
+     "chi": "button «y» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 33,688.5, 58.5×44"
+    },
+    {
+     "chi": "button «n» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 99.5,688.5, 58.5×44"
+    },
+    {
+     "chi": "button «a» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 166,688.5, 58.5×44"
+    },
+    {
+     "chi": "button «f» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 232,688.5, 58.5×44"
+    },
+    {
+     "chi": "button «⇧⇥»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 298.5,688.5, 58.5×44"
+    },
+    {
+     "chi": "div.stato",
+     "che": "IN PIÙ",
+     "dettaglio": "a 21,740.5, 348×44"
+    },
+    {
+     "chi": "span «◆» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 37,750.5, 8×21"
+    },
+    {
+     "chi": "span «lumo-max» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 53,750.5, 64×21"
+    },
+    {
+     "chi": "span «│»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 125,750.5, 8×21"
+    },
+    {
+     "chi": "span «ask» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 146,750.5, 24×21"
+    },
+    {
+     "chi": "span «│» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 183,750.5, 8×21"
+    },
+    {
+     "chi": "span «3%»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 199,750.5, 74×21"
+    },
+    {
+     "chi": "span «▰»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 199,751.5, 10×17"
+    },
+    {
+     "chi": "span «▱▱▱▱»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 209,751.5, 40×17"
+    },
+    {
+     "chi": "div.file",
+     "che": "IN PIÙ",
+     "dettaglio": "a 20,801, 350×47"
+    },
+    {
+     "chi": "span «README.md»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 37,814, 72×21"
+    },
+    {
+     "chi": "span «# Setup»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 125,814, 228×21"
+    }
+   ],
+   "ammesse": [
+    {
+     "chi": "h1 «Unofficial terminal agent for Proton Lumo»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 104→80 (-24)",
+     "ammessa": "al telefono il titolo passa a 32 px perché la domanda stia nel primo schermo (decisione 7)"
+    },
+    {
+     "chi": "h1 «Unofficial terminal agent for Proton Lumo»",
+     "che": "MISURA",
+     "dettaglio": "350×112.5 → 350×100",
+     "ammessa": "al telefono il titolo passa a 32 px perché la domanda stia nel primo schermo (decisione 7)"
+    },
+    {
+     "chi": "h1 «Unofficial terminal agent for Proton Lumo»",
+     "che": "CARATTERE",
+     "dettaglio": "Inter 650 36px → Inter 650 32px",
+     "ammessa": "al telefono il titolo passa a 32 px perché la domanda stia nel primo schermo (decisione 7)"
+    },
+    {
+     "chi": "span «lumo-cli» #2",
+     "che": "SPOSTATO",
+     "dettaglio": "y 100→77 (-23)",
+     "ammessa": "al telefono il titolo passa a 32 px perché la domanda stia nel primo schermo (decisione 7)",
+     "dentro": "h1 «Unofficial terminal agent for Proton Lumo»"
+    },
+    {
+     "chi": "span «lumo-cli» #2",
+     "che": "MISURA",
+     "dettaglio": "136.5×44 → 122.5×39",
+     "ammessa": "al telefono il titolo passa a 32 px perché la domanda stia nel primo schermo (decisione 7)",
+     "dentro": "h1 «Unofficial terminal agent for Proton Lumo»"
+    },
+    {
+     "chi": "span «|»",
+     "che": "SPOSTATO",
+     "dettaglio": "x 164.5→149.5 (-15), y 100→77 (-23)",
+     "ammessa": "al telefono il titolo passa a 32 px perché la domanda stia nel primo schermo (decisione 7)",
+     "dentro": "h1 «Unofficial terminal agent for Proton Lumo»"
+    },
+    {
+     "chi": "span «|»",
+     "che": "MISURA",
+     "dettaglio": "11×44 → 10×39",
+     "ammessa": "al telefono il titolo passa a 32 px perché la domanda stia nel primo schermo (decisione 7)",
+     "dentro": "h1 «Unofficial terminal agent for Proton Lumo»"
+    },
+    {
+     "chi": "p «lumo-cli is an independent project with no affil»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 240.5→196 (-44,5)",
+     "ammessa": "al telefono l'attacco a 16 px, stessa ragione (decisione 7)"
+    },
+    {
+     "chi": "p «lumo-cli is an independent project with no affil»",
+     "che": "MISURA",
+     "dettaglio": "350×142.5 → 350×96",
+     "ammessa": "al telefono l'attacco a 16 px, stessa ragione (decisione 7)"
+    },
+    {
+     "chi": "p «lumo-cli is an independent project with no affil»",
+     "che": "CARATTERE",
+     "dettaglio": "Inter 400 19px → Inter 400 16px",
+     "ammessa": "al telefono l'attacco a 16 px, stessa ragione (decisione 7)"
+    },
+    {
+     "chi": "a «Install for Linux, macOS or Windows»",
+     "che": "MANCA",
+     "dettaglio": "era a 20,415, 350×50",
+     "ammessa": "al telefono il comando principale scende sotto la sessione, appena sotto il primo schermo (decisione 7: prima la domanda)"
+    },
+    {
+     "chi": "div.riga-comando",
+     "che": "MANCA",
+     "dettaglio": "era a 20,477, 350×66",
+     "ammessa": "stessa ragione (decisione 7)"
+    },
+    {
+     "chi": "button.copia",
+     "che": "MANCA",
+     "dettaglio": "era a 313,486, 48×48",
+     "ammessa": "stessa ragione (decisione 7)"
+    },
+    {
+     "chi": "svg.copia__icona",
+     "che": "MANCA",
+     "dettaglio": "era a 329,502, 16×16",
+     "ammessa": "stessa ragione (decisione 7)"
+    },
+    {
+     "chi": "div.finestra",
+     "che": "SPOSTATO",
+     "dettaglio": "y 591→308 (-283)",
+     "ammessa": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)"
+    },
+    {
+     "chi": "div.finestra",
+     "che": "MISURA",
+     "dettaglio": "350×416.5 → 350×477.5",
+     "ammessa": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)"
+    },
+    {
+     "chi": "h2 «An example of approving a file edit»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 600→317 (-283)",
+     "ammessa": "al telefono la sessione sale sopra i comandi (decisione 7)"
+    },
+    {
+     "chi": "span «lumo-max»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 645.5→362.5 (-283)",
+     "ammessa": "il banner ha ora una riga per elemento (banner__linea) per finire con «…» come fit() di screen.ts: stesso testo, stesso posto a vista (giudizio, problema 3)"
+    },
+    {
+     "chi": "span «◆»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 646.5→363.5 (-283)",
+     "ammessa": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)",
+     "dentro": "div.finestra"
+    },
+    {
+     "chi": "span «lumo-cli» #3",
+     "che": "SPOSTATO",
+     "dettaglio": "y 646.5→363.5 (-283)",
+     "ammessa": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)",
+     "dentro": "div.finestra"
+    },
+    {
+     "chi": "span «v0.4.0» #2",
+     "che": "SPOSTATO",
+     "dettaglio": "y 646.5→363.5 (-283)",
+     "ammessa": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)",
+     "dentro": "div.finestra"
+    },
+    {
+     "chi": "span «·»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 667.5→384.5 (-283)",
+     "ammessa": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)",
+     "dentro": "div.finestra"
+    },
+    {
+     "chi": "span «ask»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 667.5→384.5 (-283)",
+     "ammessa": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)",
+     "dentro": "div.finestra"
+    },
+    {
+     "chi": "span «·» #2",
+     "che": "SPOSTATO",
+     "dettaglio": "y 667.5→384.5 (-283)",
+     "ammessa": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)",
+     "dentro": "div.finestra"
+    },
+    {
+     "chi": "span «~/project»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 667.5→384.5 (-283)",
+     "ammessa": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)",
+     "dentro": "div.finestra"
+    },
+    {
+     "chi": "span «›»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 704→421 (-283)",
+     "ammessa": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)",
+     "dentro": "div.finestra"
+    },
+    {
+     "chi": "span «Change the README.md heading from “Setup” to “In»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 704→421 (-283)",
+     "ammessa": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)",
+     "dentro": "div.finestra"
+    },
+    {
+     "chi": "p «● read README.md»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 745→462 (-283)",
+     "ammessa": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)",
+     "dentro": "div.finestra"
+    },
+    {
+     "chi": "p «1 # Setup»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 765.5→482.5 (-283)",
+     "ammessa": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)",
+     "dentro": "div.finestra"
+    },
+    {
+     "chi": "p «● edit README.md»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 786.5→503.5 (-283)",
+     "ammessa": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)",
+     "dentro": "div.finestra"
+    },
+    {
+     "chi": "p «@@ -1,1 +1,1 @@»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 807→524 (-283)",
+     "ammessa": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)",
+     "dentro": "div.finestra"
+    },
+    {
+     "chi": "p «-# Setup»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 828→545 (-283)",
+     "ammessa": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)",
+     "dentro": "div.finestra"
+    },
+    {
+     "chi": "button.menu__pulsante",
+     "che": "IN PIÙ",
+     "dettaglio": "a 227,14, 44×44",
+     "ammessa": "il menu al telefono chiesto dal proprietario (decisione 7)"
+    },
+    {
+     "chi": "div.tasti",
+     "che": "IN PIÙ",
+     "dettaglio": "a 21,679.5, 348×61",
+     "ammessa": "la riga dei tasti y, n, a, f, ⇧⇥ di 44 px al telefono (decisione 7)"
+    }
+   ],
+   "stessa_cosa": [],
+   "in_movimento": [
+    "span «_»"
+   ],
+   "pixel_diversi_percento": 29.99,
+   "errori": []
+  },
+  {
+   "misura": "1024x768",
+   "y": 0,
+   "cose": 69,
+   "differenze": [
+    {
+     "chi": "div.file",
+     "che": "SPOSTATO",
+     "dettaglio": "y 607→655 (+48)"
+    },
+    {
+     "chi": "span «README.md»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 620→668 (+48)"
+    },
+    {
+     "chi": "span «# Setup»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 620→668 (+48)"
+    },
+    {
+     "chi": "p «Enter to apply the edit or to keep the original »",
+     "che": "SPOSTATO",
+     "dettaglio": "y 666→714 (+48)"
+    },
+    {
+     "chi": "code «y»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 666→714 (+48)"
+    },
+    {
+     "chi": "code «n»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 666→714 (+48)"
+    },
+    {
+     "chi": "code «/mode»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 685.5→733.5 (+48)"
+    }
+   ],
+   "ammesse": [
+    {
+     "chi": "code «npm install -g @brianidavide/lumo-cli»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 631→620.5 (-10,5)",
+     "ammessa": "il comando va a capo fra le parole invece di tagliarsi a 1024 (giudizio, problema 2)"
+    },
+    {
+     "chi": "code «npm install -g @brianidavide/lumo-cli»",
+     "che": "MISURA",
+     "dettaglio": "283×21 → 283×42",
+     "ammessa": "il comando va a capo fra le parole invece di tagliarsi a 1024 (giudizio, problema 2)"
+    },
+    {
+     "chi": "div.finestra",
+     "che": "MISURA",
+     "dettaglio": "517×471 → 517×519",
+     "ammessa": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)"
+    },
+    {
+     "chi": "span «lumo-max»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 175→199 (+24)",
+     "ammessa": "il banner ha ora una riga per elemento (banner__linea) per finire con «…» come fit() di screen.ts: stesso testo, stesso posto a vista (giudizio, problema 3)"
+    },
+    {
+     "chi": "span «lumo-max»",
+     "che": "MISURA",
+     "dettaglio": "386×72 → 386×24",
+     "ammessa": "il banner ha ora una riga per elemento (banner__linea) per finire con «…» come fit() di screen.ts: stesso testo, stesso posto a vista (giudizio, problema 3)"
+    },
+    {
+     "chi": "span «/help commands · @file attach · ! shell · ⇧⇥ mod»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 225→223 (-2)",
+     "ammessa": "stessa ragione: la riga dei comandi finisce con «…» invece di tagliarsi (giudizio, problema 3)"
+    },
+    {
+     "chi": "span «/help commands · @file attach · ! shell · ⇧⇥ mod»",
+     "che": "MISURA",
+     "dettaglio": "567×20 → 386×24",
+     "ammessa": "stessa ragione: la riga dei comandi finisce con «…» invece di tagliarsi (giudizio, problema 3)"
+    },
+    {
+     "chi": "div.stato",
+     "che": "SPOSTATO",
+     "dettaglio": "y 543→591 (+48)",
+     "ammessa": "a 1024 lo schermo tiene due righe in più (--righe-schermo-medio): la risposta non sposta più il file di 20-31 px (giudizio, problema 1)"
+    },
+    {
+     "chi": "span «◆»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 553→601 (+48)",
+     "ammessa": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)",
+     "dentro": "div.finestra"
+    },
+    {
+     "chi": "span «lumo-max» #2",
+     "che": "SPOSTATO",
+     "dettaglio": "y 553→601 (+48)",
+     "ammessa": "il banner ha ora una riga per elemento (banner__linea) per finire con «…» come fit() di screen.ts: stesso testo, stesso posto a vista (giudizio, problema 3)"
+    },
+    {
+     "chi": "span «│»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 553→601 (+48)",
+     "ammessa": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)",
+     "dentro": "div.finestra"
+    },
+    {
+     "chi": "button.modo",
+     "che": "SPOSTATO",
+     "dettaglio": "y 552→600 (+48)",
+     "ammessa": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)",
+     "dentro": "div.finestra"
+    },
+    {
+     "chi": "span «mode»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 555→603 (+48)",
+     "ammessa": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)",
+     "dentro": "div.finestra"
+    },
+    {
+     "chi": "span «ask» #2",
+     "che": "SPOSTATO",
+     "dettaglio": "y 553→601 (+48)",
+     "ammessa": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)",
+     "dentro": "div.finestra"
+    },
+    {
+     "chi": "span «(⇧⇥)»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 555→603 (+48)",
+     "ammessa": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)",
+     "dentro": "div.finestra"
+    },
+    {
+     "chi": "span «│» #2",
+     "che": "SPOSTATO",
+     "dettaglio": "y 553→601 (+48)",
+     "ammessa": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)",
+     "dentro": "div.finestra"
+    },
+    {
+     "chi": "span «3%»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 553→601 (+48)",
+     "ammessa": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)",
+     "dentro": "div.finestra"
+    },
+    {
+     "chi": "span «▰»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 555→603 (+48)",
+     "ammessa": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)",
+     "dentro": "div.finestra"
+    },
+    {
+     "chi": "span «▱▱▱▱»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 555→603 (+48)",
+     "ammessa": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)",
+     "dentro": "div.finestra"
+    },
+    {
+     "chi": "span «▱▱▱▱▱»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 555→603 (+48)",
+     "ammessa": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)",
+     "dentro": "div.finestra"
+    }
+   ],
+   "stessa_cosa": [],
+   "in_movimento": [
+    "span «_»"
+   ],
+   "pixel_diversi_percento": 4.53,
+   "errori": []
+  },
+  {
+   "misura": "1366x640",
+   "y": 0,
+   "cose": 66,
+   "differenze": [],
+   "ammesse": [
+    {
+     "chi": "span «lumo-max»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 151→175 (+24)",
+     "ammessa": "il banner ha ora una riga per elemento (banner__linea) per finire con «…» come fit() di screen.ts: stesso testo, stesso posto a vista (giudizio, problema 3)"
+    },
+    {
+     "chi": "span «lumo-max»",
+     "che": "MISURA",
+     "dettaglio": "567.5×72 → 567.5×24",
+     "ammessa": "il banner ha ora una riga per elemento (banner__linea) per finire con «…» come fit() di screen.ts: stesso testo, stesso posto a vista (giudizio, problema 3)"
+    },
+    {
+     "chi": "span «/help commands · @file attach · ! shell · ⇧⇥ mod»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 201→199 (-2)",
+     "ammessa": "stessa ragione: la riga dei comandi finisce con «…» invece di tagliarsi (giudizio, problema 3)"
+    },
+    {
+     "chi": "span «/help commands · @file attach · ! shell · ⇧⇥ mod»",
+     "che": "MISURA",
+     "dettaglio": "567×20 → 567.5×24",
+     "ammessa": "stessa ragione: la riga dei comandi finisce con «…» invece di tagliarsi (giudizio, problema 3)"
+    }
+   ],
+   "stessa_cosa": [],
+   "in_movimento": [
+    "span «_»"
+   ],
+   "pixel_diversi_percento": 0,
+   "errori": []
+  }
+ ],
+ "dichiarazioni_non_usate": [],
+ "misurato": "2026-12-13T11:10:45.379Z"
+}

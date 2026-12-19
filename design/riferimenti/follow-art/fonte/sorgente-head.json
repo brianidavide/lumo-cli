@@ -1,0 +1,10 @@
+{"_nota":"Letto con evaluate_script su /our-product il 2026-12-13 (fetch same-origin, cache no-store). Trascritto dal risultato dello strumento.",
+"description":"Your portfolio, contacts, links and direct financial support in one Card. Share online or in person at shows and studio visits. Free to start. No algorithms.",
+"og:image":"https://follow.art/manifest/og.png","og:url":"https://follow.art","twitter:card":"summary_large_image",
+"canonical":"https://follow.art/our-product","hreflang":0,"jsonld":0,"lang":"en","regole_prefers_reduced_motion_nei_fogli_leggibili":0,
+"robots.txt":[200,"User-agent: *\nContent-Signal: ai-train=no, search=yes, ai-input=no\nAllow: /\nDisallow: /api2/card/dow..."],
+"sitemap.xml":[200,"urlset sitemap.org"],"llms.txt":[200,"# FOLLOW.ART\n\n> FOLLOW.ART is an audience connection tool for creative professionals, helping t..."],
+"titoli_pagina":{"/":"FOLLOW.ART | Your Creative Practice in One Card (poi 'Next-gen Network of Curators and Artists' in stato 404)","/about":"About FOLLOW.ART | Built by Creatives for Creatives","/faq":"FAQ | Everything About Your FOLLOW.ART Card","/pricing":"FOLLOW.ART Pricing | Free & PRO Card Plans","/our-product":"FOLLOW.ART Card | Financial Support, Portfolio ..."},
+"framework":"Nuxt (/_nuxt/, /_payload.json); Lenis in .scrollable__area; GTM; Cloudflare Insights; cookie banner",
+"font":["Hardbop-Bold.woff2","HeadingNow-73Book.woff2"],
+"scritte_in_dom":"Landing1IntroWebGl (componente WebGL dell'introduzione della home)"}

@@ -1,0 +1,68 @@
+d-arrivo-scorrimento.mp4: 1440×900, 288 fotogrammi in 22,86 s (un fotogramma quando lo schermo cambia)
+Tratto 1: da 0,89 s a 3,48 s, 2589 ms visibili (62 fotogrammi, uno ogni 34 ms)
+  quanto cambia: fino al 99% dello schermo, alla fine il 99%; nel rettangolo 12,6 1401×885
+  come cambia ciò che c'era: salta di colpo 84%, sfuma 6%, coperto o spostato da altro 10%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 549 ms)
+  ritmo: metà del cambiamento entro 0 ms, nove decimi entro 0 ms
+  striscia: prove/misure/d-arrivo-scorrimento/tratto-1.jpg (prima, 0,89 s, 1,30 s, 1,70 s, 2,35 s, 2,90 s, posato)
+Tratto 2: da 4,30 s a 4,54 s, 233 ms visibili (3 fotogrammi, uno ogni 117 ms)
+  quanto cambia: fino al 0% dello schermo, alla fine il 0%; nel rettangolo 651,303 285×60
+  come cambia ciò che c'era: salta di colpo 100%, sfuma 0%, coperto o spostato da altro 0%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 0 ms)
+  ritmo: metà del cambiamento entro 0 ms, nove decimi entro 233 ms
+  striscia: prove/misure/d-arrivo-scorrimento/tratto-2.jpg (prima, 4,30 s, 4,42 s, posato)
+Tratto 3: da 5,22 s a 5,60 s, 383 ms visibili (5 fotogrammi, uno ogni 116 ms)
+  quanto cambia: fino al 1% dello schermo, alla fine il 1%; nel rettangolo 651,351 657×135
+  come cambia ciò che c'era: salta di colpo 100%, sfuma 0%, coperto o spostato da altro 0%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 0 ms)
+  ritmo: metà del cambiamento entro 383 ms, nove decimi entro 383 ms
+  striscia: prove/misure/d-arrivo-scorrimento/tratto-3.jpg (prima, 5,22 s, 5,27 s, 5,39 s, 5,49 s, posato)
+Tratto 4: da 9,07 s a 9,07 s, un fotogramma solo: un cambio istantaneo
+  quanto cambia: fino al 22% dello schermo, alla fine il 22%; nel rettangolo 69,0 1245×690
+  come cambia ciò che c'era: salta di colpo 100%, sfuma 0%, coperto o spostato da altro 0%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 0 ms)
+  striscia: prove/misure/d-arrivo-scorrimento/tratto-4.jpg (prima, posato)
+Tratto 5: da 9,97 s a 9,97 s, un fotogramma solo: un cambio istantaneo
+  quanto cambia: fino al 19% dello schermo, alla fine il 19%; nel rettangolo 69,0 1362×831
+  come cambia ciò che c'era: salta di colpo 100%, sfuma 0%, coperto o spostato da altro 0%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 0 ms)
+  striscia: prove/misure/d-arrivo-scorrimento/tratto-5.jpg (prima, posato)
+Tratto 6: da 10,22 s a 10,59 s, 366 ms visibili (12 fotogrammi, uno ogni 33 ms)
+  quanto cambia: fino al 1% dello schermo, alla fine il 1%; nel rettangolo 66,495 363×96
+  come cambia ciò che c'era: salta di colpo 6%, sfuma 72%, coperto o spostato da altro 23%; ogni punto passa da prima a dopo in 233 ms (mediana; nove decimi entro 299 ms)
+  cambia e torna com'era: il 1%
+  ritmo: metà del cambiamento entro 100 ms, nove decimi entro 266 ms
+  striscia: prove/misure/d-arrivo-scorrimento/tratto-6.jpg (prima, 10,22 s, 10,29 s, 10,35 s, 10,45 s, 10,52 s, posato)
+Tratto 7: da 10,87 s a 12,79 s, 1918 ms visibili (28 fotogrammi, uno ogni 34 ms)
+  quanto cambia: fino al 17% dello schermo, alla fine il 16%; nel rettangolo 69,12 1362×849
+  come cambia ciò che c'era: salta di colpo 65%, sfuma 17%, coperto o spostato da altro 19%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 1801 ms)
+  cambia e torna com'era: il 12%
+  ritmo: metà del cambiamento entro 900 ms, nove decimi entro 1801 ms
+  striscia: prove/misure/d-arrivo-scorrimento/tratto-7.jpg (prima, 10,87 s, 11,65 s, 12,12 s, 12,29 s, 12,54 s, posato)
+Tratto 8: da 13,57 s a 16,89 s, 3316 ms visibili (86 fotogrammi, uno ogni 33 ms)
+  quanto cambia: fino al 60% dello schermo, alla fine il 58%; nel rettangolo 69,12 1272×870
+  come cambia ciò che c'era: salta di colpo 70%, sfuma 8%, coperto o spostato da altro 22%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 1817 ms)
+  cambia e torna com'era: il 29%
+  ritmo: metà del cambiamento entro 1415 ms, nove decimi entro 2700 ms
+  striscia: prove/misure/d-arrivo-scorrimento/tratto-8.jpg (prima, 13,57 s, 14,29 s, 14,85 s, 15,46 s, 16,12 s, posato)
+Tratto 9: da 17,17 s a 17,39 s, 217 ms visibili (2 fotogrammi, uno ogni 217 ms)
+  quanto cambia: fino al 49% dello schermo, alla fine il 49%; nel rettangolo 69,6 1278×891
+  come cambia ciò che c'era: salta di colpo 100%, sfuma 0%, coperto o spostato da altro 0%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 0 ms)
+  ritmo: metà del cambiamento entro 0 ms, nove decimi entro 0 ms
+  striscia: prove/misure/d-arrivo-scorrimento/tratto-9.jpg (prima, 17,17 s, posato)
+Tratto 10: da 18,07 s a 19,04 s, 973 ms visibili (27 fotogrammi, uno ogni 33 ms)
+  quanto cambia: fino al 94% dello schermo, alla fine il 94%; nel rettangolo 69,3 1293×891
+  come cambia ciò che c'era: salta di colpo 89%, sfuma 1%, coperto o spostato da altro 10%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 973 ms)
+  cambia e torna com'era: il 4%
+  ritmo: metà del cambiamento entro 233 ms, nove decimi entro 973 ms
+  striscia: prove/misure/d-arrivo-scorrimento/tratto-10.jpg (prima, 18,07 s, 18,23 s, 18,40 s, 18,60 s, 18,84 s, posato)
+Tratto 11: da 19,32 s a 19,32 s, un fotogramma solo: un cambio istantaneo
+  quanto cambia: fino al 0% dello schermo, alla fine il 0%; nel rettangolo 942,534 12×6
+  come cambia ciò che c'era: salta di colpo 100%, sfuma 0%, coperto o spostato da altro 0%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 0 ms)
+  striscia: prove/misure/d-arrivo-scorrimento/tratto-11.jpg (prima, posato)
+Tratto 12: da 19,60 s a 20,52 s, 916 ms visibili (23 fotogrammi, uno ogni 34 ms)
+  quanto cambia: fino al 26% dello schermo, alla fine il 26%; nel rettangolo 66,36 1365×801
+  come cambia ciò che c'era: salta di colpo 96%, sfuma 3%, coperto o spostato da altro 1%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 0 ms)
+  cambia e torna com'era: il 0%
+  ritmo: metà del cambiamento entro 267 ms, nove decimi entro 583 ms
+  striscia: prove/misure/d-arrivo-scorrimento/tratto-12.jpg (prima, 19,60 s, 19,79 s, 20,09 s, 20,22 s, 20,39 s, posato)
+Tratto 13: da 20,79 s a 20,79 s, un fotogramma solo: un cambio istantaneo
+  quanto cambia: fino al 9% dello schermo, alla fine il 9%; nel rettangolo 69,36 1362×804
+  come cambia ciò che c'era: salta di colpo 100%, sfuma 0%, coperto o spostato da altro 0%; ogni punto passa da prima a dopo in 0 ms (mediana; nove decimi entro 0 ms)
+  striscia: prove/misure/d-arrivo-scorrimento/tratto-13.jpg (prima, posato)
+Misure: prove/misure/d-arrivo-scorrimento/misure.json

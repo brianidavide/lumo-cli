@@ -1,0 +1,81 @@
+{
+ "video": "d-carosello-avanti.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 144,
+ "durata": 6191,
+ "frequenza": "variabile",
+ "zona": {
+  "x": 100,
+  "y": 260,
+  "l": 1220,
+  "a": 420
+ },
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 502,
+   "fine": 968,
+   "durata": 466,
+   "fotogrammi": 13,
+   "intervallo": 34,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.7045,
+   "quota_finale": 0.6152,
+   "transitorio": 0.1852,
+   "come": {
+    "salta": 0.009,
+    "sfuma": 0.066,
+    "altro": 0.924
+   },
+   "meta": 200,
+   "novanta": 366,
+   "passaggio": {
+    "mediana": 333,
+    "novanta": 433
+   },
+   "rettangolo": {
+    "x": 0.0171990171990172,
+    "y": 0.0425531914893617,
+    "l": 0.9680589680589681,
+    "a": 0.8936170212765957
+   },
+   "celle": [
+    {
+     "ms": 452,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 502,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 585,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 702,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 802,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 902,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 968,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "movimento-d-carosello/tratto-1.jpg"
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "video": "d-03-hover-discover.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 154,
+ "durata": 5291,
+ "frequenza": "fissa",
+ "zona": {
+  "x": 620,
+  "y": 775,
+  "l": 200,
+  "a": 76
+ },
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 662,
+   "fine": 845,
+   "durata": 183,
+   "fotogrammi": 6,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0498,
+   "quota_finale": 0,
+   "transitorio": 0.0566,
+   "come": null,
+   "meta": 67,
+   "novanta": 183,
+   "passaggio": null,
+   "rettangolo": {
+    "x": 0.22058823529411764,
+    "y": 0.4230769230769231,
+    "l": 0.3088235294117647,
+    "a": 0.19230769230769232
+   },
+   "celle": [
+    {
+     "ms": 629,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 662,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 695,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 729,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 779,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 812,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 845,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "mov/d-03-hover/tratto-1.jpg"
+  }
+ ]
+}

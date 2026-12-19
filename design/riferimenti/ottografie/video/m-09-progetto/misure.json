@@ -1,0 +1,220 @@
+{
+ "video": "09-progetto-scorri-e-chiudi.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 195,
+ "durata": 24785,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 353,
+   "fine": 5189,
+   "durata": 4836,
+   "fotogrammi": 75,
+   "intervallo": 64,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.935,
+   "quota_finale": 0.9343,
+   "transitorio": 0.0617,
+   "come": {
+    "salta": 0.033,
+    "sfuma": 0.37,
+    "altro": 0.597
+   },
+   "meta": 1200,
+   "novanta": 2299,
+   "passaggio": {
+    "mediana": 1431,
+    "novanta": 3004
+   },
+   "rettangolo": {
+    "x": 0.010416666666666666,
+    "y": 0.013333333333333334,
+    "l": 0.98125,
+    "a": 0.98
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 353,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1369,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2277,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3132,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 4089,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5189,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/ottografie/video/m-09-progetto/tratto-1.jpg"
+  },
+  {
+   "inizio": 5484,
+   "fine": 5484,
+   "durata": 0,
+   "fotogrammi": 1,
+   "intervallo": null,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0,
+   "quota_finale": 0,
+   "transitorio": 0,
+   "come": null,
+   "meta": 0,
+   "novanta": 0,
+   "passaggio": null,
+   "rettangolo": null,
+   "celle": [
+    {
+     "ms": 5411,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 5484,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/ottografie/video/m-09-progetto/tratto-2.jpg"
+  },
+  {
+   "inizio": 5917,
+   "fine": 5917,
+   "durata": 0,
+   "fotogrammi": 1,
+   "intervallo": null,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0,
+   "quota_finale": 0,
+   "transitorio": 0,
+   "come": null,
+   "meta": 0,
+   "novanta": 0,
+   "passaggio": null,
+   "rettangolo": null,
+   "celle": [
+    {
+     "ms": 5839,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 5917,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/ottografie/video/m-09-progetto/tratto-3.jpg"
+  },
+  {
+   "inizio": 7076,
+   "fine": 7076,
+   "durata": 0,
+   "fotogrammi": 1,
+   "intervallo": null,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0,
+   "quota_finale": 0,
+   "transitorio": 0,
+   "come": null,
+   "meta": 0,
+   "novanta": 0,
+   "passaggio": null,
+   "rettangolo": null,
+   "celle": [
+    {
+     "ms": 7002,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 7076,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/ottografie/video/m-09-progetto/tratto-4.jpg"
+  },
+  {
+   "inizio": 21201,
+   "fine": 22485,
+   "durata": 1284,
+   "fotogrammi": 28,
+   "intervallo": 34,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.9771,
+   "quota_finale": 0.9759,
+   "transitorio": 0.0239,
+   "come": {
+    "salta": 0.07,
+    "sfuma": 0.571,
+    "altro": 0.359
+   },
+   "meta": 683,
+   "novanta": 866,
+   "passaggio": {
+    "mediana": 583,
+    "novanta": 733
+   },
+   "rettangolo": {
+    "x": 0.008333333333333333,
+    "y": 0.006666666666666667,
+    "l": 0.9833333333333333,
+    "a": 0.9866666666666667
+   },
+   "celle": [
+    {
+     "ms": 20973,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 21201,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 21568,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 21918,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 22117,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 22319,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 22485,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/LUMO CLI/design/riferimenti/ottografie/video/m-09-progetto/tratto-5.jpg"
+  }
+ ]
+}
