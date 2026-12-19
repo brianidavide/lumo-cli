@@ -281,7 +281,7 @@ describe('a refused confirmation', () => {
             await a.run('x', (e) => events.push(e));
             const res = events.find((e) => e.type === 'tool_result') as Extract<AgentEvent, { type: 'tool_result' }>;
             expect(res).toMatchObject({ isError: true, denied: true, content: 'The user denied this action.' });
-            expect(a.turns.some((t) => t.role === 'tool_result' && t.content === 'The user denied this action.')).toBe(true);
+            expect(a.turns.some((t) => t.role === 'tool_result' && t.content.split('\n\n[lumo-cli: context')[0] === 'The user denied this action.')).toBe(true);
         });
     });
 });

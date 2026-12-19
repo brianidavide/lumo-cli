@@ -483,6 +483,7 @@ async function makeAgent(opts: Options, approve?: (req: ApprovalRequest) => Prom
         ...(other ? { completer: providerCompletion(other) } : {}),
         ...(opts.sign ? { sign: opts.sign } : {}),
         contextLimit: () => compactLimit(opts.compactAt, opts.contextWindow ?? windows.get(servedModel(agent.model))),
+        contextWindow: () => opts.contextWindow ?? windows.get(servedModel(agent.model)),
         ...(opts.maxTurns ? { maxRounds: opts.maxTurns } : {}),
         ...(opts.quotaReserve !== undefined ? { quotaReserve: opts.quotaReserve } : {}),
         ...(agents.length ? { agents, agentModels } : {}),

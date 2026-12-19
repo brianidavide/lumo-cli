@@ -4,6 +4,9 @@
  * Turn bookkeeping mirrors Proton's client (`appendClientToolResults` in lumo-api-client).
  */
 import { withTrailer } from './sign.js';
+import { readArgs } from './args.js';
+import { keepOutput } from './tools/output-store.js';
+import { CircleWatch, circleNote } from './circles.js';
 import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { extname, isAbsolute, join, resolve } from 'node:path';
@@ -231,6 +234,8 @@ export interface AgentOptions {
     rules?: PermissionRules;
     /** Tokens at which old tool output is cleared during a turn (free: no request). */
     contextLimit?: () => number | undefined;
+    /** The model's context window in tokens, for the meter after each step's results. */
+    contextWindow?: () => number | undefined;
 }
 
 export class Agent {
@@ -691,7 +696,12 @@ export class Agent {
         for (const { t, i } of results.slice(0, Math.max(0, results.length - keep))) {
             if (t.content.length <= PRUNED_MIN || t.content.startsWith(PRUNED_PREFIX)) continue;
             freed += t.content.length;
-            this.turns[i] = { role: 'tool_result', content: `${PRUNED_PREFIX} ${t.content.length} characters; run the tool again if you need it]` };
+            // Kept on this machine: Lumo reads it back word for word with read_output instead of running the tool
+            // again (an idea from Lumo Code, where sessions__read gives back cleared results).
+            this.turns[i] = {
+                role: 'tool_result',
+                content: `${PRUNED_PREFIX} ${t.content.length} characters; read it back with read_output id ${keepOutput(t.content)} (offset or grep), or run the tool again]`,
+            };
         }
         return freed;
     }
@@ -782,6 +792,7 @@ export class Agent {
         let stopBlocks = 0;
         const maxRounds = this.opts.maxRounds ?? Number.POSITIVE_INFINITY;
         const recentCalls: string[] = [];
+        const circles = new CircleWatch();
         /** The last real result of each recent call, quoted when the same call is blocked; calls blocked once. */
         const lastResults = new Map<string, string>();
         const blocked = new Set<string>();
@@ -806,6 +817,7 @@ export class Agent {
         let wrote = false;
         // After a loop, a last step without tools so that the user gets an answer, not "Stopped".
         let lastWord = false;
+        const requestStarted = Date.now();
 
         try {
             for (rounds = 1; rounds <= maxRounds; rounds++) {
@@ -1066,14 +1078,22 @@ export class Agent {
                     }
                 }
                 for (const call of calls) {
-                    const input = this.signed(call.name, safeParseObject(call.arguments));
+                    const read = early.has(call.id) ? { input: safeParseObject(call.arguments), notes: [] as string[] } : readArgs(call.arguments, this.tool(call.name)?.definition.function.parameters as never);
+                    const input = this.signed(call.name, read.input);
                     const started = early.get(call.id);
                     if (!started) emit({ type: 'tool_use', id: call.id, name: call.name, input, local: true });
                     // The same call that already gave the same result twice is not run a third time.
                     const same = LOOP_EXEMPT.has(call.name) ? undefined : repeatedResult(recentCalls, call.name, input);
                     const callId = `${call.name}\u0000${JSON.stringify(input)}`;
                     const before = lastResults.get(callId);
-                    const outcome: ToolResult = same
+                    const outcome: ToolResult = read.unreadable
+                        ? {
+                              content:
+                                  `${NOTE_PREFIX} not run: the arguments of this call are not a valid JSON object (${read.unreadable}). ` +
+                                  `Send the call again with valid JSON${this.tool(call.name) ? ` with the keys ${Object.keys((this.tool(call.name)!.definition.function.parameters as { properties?: object }).properties ?? {}).join(', ')}` : ''}.]`,
+                              isError: true,
+                          }
+                        : same
                         ? {
                               content:
                                   `${NOTE_PREFIX} not run: this exact call already gave the same result ${same} times in the last steps` +
@@ -1084,6 +1104,7 @@ export class Agent {
                               isError: true,
                           }
                         : await (started ?? this.execute(call.name, input, signal));
+                    if (read.notes.length) outcome.content += `\n\n${NOTE_PREFIX} arguments: ${read.notes.join('; ')}. The call is kept in its repaired form: use that form next time.]`;
                     if (!same && !outcome.isError) this.noteCall(call.name, input, outcome);
                     if (!this.browserGuided && browserGuideMode() === 'first' && isBrowserTool(call.name, this.extraTools)) {
                         this.browserGuided = true;
@@ -1099,6 +1120,9 @@ export class Agent {
                         recentCalls.push(key);
                         if (recentCalls.length > LOOP_WINDOW) recentCalls.shift();
                         const seen = recentCalls.filter((k) => k === key).length;
+                        // Nearly the same calls (not exact repeats, handled just below).
+                        const circle = circles.add(call.name, input);
+                        if (circle && seen < LOOP_WARN && !same) outcome.content += `\n\n${circleNote(call.name, circle)}`;
                         if (seen >= LOOP_WARN && !same) {
                             outcome.content +=
                                 `\n\n[lumo-cli: this exact call has now given this exact result ${seen} times. ` +
@@ -1116,6 +1140,12 @@ export class Agent {
                     });
                     this.turns.push({ role: 'tool_result', content: outcome.content });
                     for (const img of outcome.images ?? []) roundImages.push({ tool: call.name, data: img.data });
+                }
+                // The meter, after the step's last result: room left, steps and time so far. It paces the work
+                // without a step limit (an idea from Lumo Code's notes.rs).
+                const lastResult = [...this.turns].reverse().find((t) => t.role === 'tool_result');
+                if (lastResult && typeof lastResult.content === 'string') {
+                    lastResult.content += `\n\n${meterLine(Math.max(usedTokens(result.usage) ?? 0, this.contextEstimate()), this.opts.contextWindow?.(), rounds, Date.now() - requestStarted)}`;
                 }
                 // Lumo reads images only in user turns (verified live: in a tool turn they are ignored).
                 if (roundImages.length) {
@@ -1161,6 +1191,7 @@ export class Agent {
                         continue;
                     }
                     recentCalls.length = 0;
+                    circles.reset();
                 }
                 const left = this.quotaLeft(lastUsage);
                 const reserve = this.opts.quotaReserve ?? LOW_QUOTA_RESERVE;
@@ -1495,6 +1526,15 @@ export class Agent {
         await writeFile(file, bytes);
         return file;
     }
+}
+
+/** "[lumo-cli: context about 41k of 256k tokens (16%) · step 12 of this request · 3m 10s]" */
+export function meterLine(tokens: number, window: number | undefined, step: number, ms: number): string {
+    const k = (n: number) => `${Math.round(n / 1000)}k`;
+    const context = window ? `about ${k(tokens)} of ${k(window)} tokens (${Math.round((100 * tokens) / window)}%)` : `about ${k(tokens)} tokens`;
+    const s = Math.round(ms / 1000);
+    const time = s >= 60 ? `${Math.floor(s / 60)}m ${s % 60}s` : `${s}s`;
+    return `${NOTE_PREFIX} context ${context} · step ${step} of this request · ${time}]`;
 }
 
 function safeParse(s: string): unknown {
