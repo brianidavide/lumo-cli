@@ -13,7 +13,7 @@ Ritheann an CLI ar Linux, macOS agus Windows. Criptíonn sé ábhar na dteachtai
 
 - [Nótaí faoin bprótacal](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md): síniú isteach, criptiú comhráite, cuótaí agus láimhseáil íomhánna. In Iodáilis.
 - [Treoir maidir le breiseáin](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/plugin.md): conas breiseáin a shuiteáil ó fhillteán, ó stór Git nó ó mhargadh breiseán agus breiseán a chumrú do lumo-cli.
-- [Tástáil chomparáideach ar na samhlacha](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md): scóir na dtascanna, líon teachtaireachtaí, amanna agus méideanna na samplaí. In Iodáilis.
+- [Comparáid idir gníomhairí](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark). Cuirtear na gráid a fuair ceithre ghníomhaire sa mheasúnú dall ar dheich dtasc i gcomparáid agus tugtar cuntas ar an obair atá beartaithe.
 - [Plean forbartha](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md): clocha míle agus a ndátaí, agus teorainneacha atá ar eolas.
 
 ## An tionscadal

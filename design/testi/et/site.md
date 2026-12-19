@@ -314,7 +314,9 @@ Vaikemudel on `lumo-max`. Lumo paketiga näed olekureal eraldi Maxi ja Lite’i 
 
 ## quota.apikey
 
-Kui oled sisse loginud paketiga, näitab `lumo-cli keys` võtmeid ja nende aegumiskuupäevi. Käsk `lumo-cli keys create "laptop"` kuvab uue võtme ühe korra ja `lumo-cli keys delete laptop` kustutab selle. Vaikimisi kasutatavalt paketilt API-krediidile üleminekuks salvesta võti käsuga `lumo-cli login --with-api-key` ja vali see käsuga `lumo-cli --auth api-key`.
+Kui oled sisse loginud paketiga, näitab `lumo-cli keys` võtmeid ja nende aegumiskuupäevi. Käsk `lumo-cli keys create "laptop"` kuvab uue võtme ühe korra ja `lumo-cli keys delete laptop` kustutab selle. Vaikimisi kasutatavalt paketilt API-krediidile üleminekuks salvesta võti käsuga `lumo-cli keys add` ja vali see käsuga `lumo-cli --auth api-key`. Sisestamise ajal võtit ei kuvata. Võtme saab käsule anda ka toru kaudu. Käsk `lumo-cli keys forget` eemaldab salvestatud võtme sellest arvutist.
+
+Võtme kasutamisel näitab olekurida seansi jooksul kulutatud API-krediiti. Kui oled sisse loginud ka paketiga, näed seal vaba jääki või jooksva kuu kulu olenevalt sellest, kumma näidu Proton annab. Kuu kulu näed käsuga `lumo-cli status`.
 
 ## quota.rounds
 
@@ -336,26 +338,38 @@ Paketiga saad viimast vastust hinnata käsuga `/feedback up` või `/feedback dow
 
 ## benchmark.title
 
-Mudelite võrdlustest
+Agentide võrdlus
 
 ## benchmark.caption
 
-Võrdlustestis kõrvutatakse kuue seadistuse tulemusi, sõnumite arvu ja keskmist ajakulu viie ülesande täitmisel.
+Tabelis on nelja agendi keskmine pimehindamise hinne ja keskmine koht kümne ülesande põhjal ning iga agendi mudel ja selle kasutusviis.
 
 ## benchmark.results
 
-12. detsembril 2026 hinnati projektis viie ülesande tulemusi automaatkontrollidega skaalal 0–1. Iga seadistusega täideti programmeerimisülesanne üks kord, ülempiiriga 20 sõnumit. Ülejäänud ülesandeid täideti igaüht kaks korda. Väike valim piirab tulemuste võrreldavust.
+Iga agent saab sama päringu ja samad failid uues kaustas. Aega ega sammude arvu ei piirata. Automaatkontrollid sõltuvad ülesandest. Näiteks käivitatakse peidetud teste või mõõdetakse lehti telefoni ekraani laiusel. Claude Code ja Codex vaatavad kumbki anonüümitud tulemused juhuslikus järjekorras läbi, hindavad neid skaalal 0–10 ja seavad need paremusjärjestusse. Igal katsel salvestatakse ka agendi arutluskäik, tööriistakutsed ja nende tulemused.
 
-| Seadistus | Uurimine | Toimetamine | Kirjutamine | Programmeerimine | Otsustamine | Keskmine hinne | Sõnumeid kokku | Keskmine aeg |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Max | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 34 | 52 s |
-| Max arutlusega | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 35 | 84 s |
-| Lite | 1.00 | 1.00 | 1.00 | 1.00 | 0.80 | 0.96 | 40 | 27 s |
-| Lite arutlusega | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 33 | 35 s |
-| Preview | 1.00 | 0.90 | 1.00 | 1.00 | 1.00 | 0.98 | 31 | 22 s |
-| Apertus | 0.44 | 0.00 | 0.75 | 0.00 | 0.00 | 0.24 | 20 | 27 s |
+| Agent | Pimehindamise hinne (0–10) | Keskmine koht | Mudel ja ligipääs |
+| --- | ---: | ---: | --- |
+| Claude Code 2.1.353 | 8,9 | 1,6 | Opus |
+| Codex CLI 0.179.0 | 8,4 | 2,4 | gpt-6.2-astra, effort high |
+| lumo-cli 0.17.2 | 8,1 | 2,5 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7,3 | 3,5 | `lumo-max`, Lumo API key |
 
-[Võrdlustesti ülesanded, tulemused ja piirangud (itaalia keeles)](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md)
+19. detsembril 2026 jäi lumo-cli nende kümne ülesande kokkuvõttes Claude Code’i ja Codexi järel kolmandaks, edestades Lumo Code’i. Kolme agendi võrdluses sai lumo-cli 0.17.1 kahe katse keskmiseks hindeks 7,9. Versiooni 0.17.2 parandustega oli hinne 8,0 ja korduskatsel 8,3. Nelja agendi võrdluses sai versioon 0.17.2 hindeks 8,1.
+
+Hindajad leidsid CSV andmetega vastuolus olevaid väiteid ja koondvaates valesid arve. Ühe järelduse unustas lumo-cli järgmiste sammude käigus. Igas katseseerias oli üks või kaks katset. Hindajate arvamused erinesid ning sama töö hinne muutus võrdluste vahel kuni 0,2 punkti. 19. detsembri võrdluses kasutati uuesti Claude Code’i ja Codexi 18. detsembri katsete tulemusi.
+
+[Võrdluse metoodika ja kõik tulemused](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+
+## benchmark.roadmap.title
+
+Edasine töö
+
+## benchmark.roadmap
+
+Alates versioonist 0.17.2 kontrollib lumo-cli tulemust enne töö valminuks kuulutamist ja mõõdab lehti alates 320 piksli laiusest. Versioon 0.18.0 säilitab sammude vahel töömärkmed, koondab sõltumatud tööriistakutsed ühte vastusesse ja hoiatab korduvate kutsete eest.
+
+Pärast paketi kvoodi uuenemist on kavas iga 0.18 variandiga teha kaks katset. Samuti on plaanis kontrollida väidete vastavust andmetele, vähendada pikkade ülesannete sammude arvu ja parandada Lumo pilditõlgendust. Projektis tehakse ainult üldisi muudatusi, neid ei kohandata võrdlusülesannete järgi. Muudatus jääb alles ainult siis, kui pimehindamise hinded püsivad või paranevad.
 
 ## faq.title
 
@@ -397,7 +411,7 @@ Paigaldatud versiooni näed käsuga `lumo-cli --version` ja uuemaid väljalaskei
 
 ## nav.all
 
-[Paigalda lumo-cli](#installtitle) · [Esimene seanss](#starttitle) · [Muudatuse näide](#exampletitle) · [Õigused](#permissionstitle) · [Andmed ja salvestamine](#datatitle) · [Integratsioonid](#integrationstitle) · [Mudelid ja kvoot](#quotatitle) · [Võrdlustest](#benchmarktitle) · [KKK](#faqtitle)
+[Paigalda lumo-cli](#installtitle) · [Esimene seanss](#starttitle) · [Muudatuse näide](#exampletitle) · [Õigused](#permissionstitle) · [Andmed ja salvestamine](#datatitle) · [Integratsioonid](#integrationstitle) · [Mudelid ja kvoot](#quotatitle) · [Agentide võrdlus](#benchmarktitle) · [KKK](#faqtitle)
 
 ## data.replay
 

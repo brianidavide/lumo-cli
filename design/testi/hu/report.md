@@ -34,3 +34,9 @@ A tíz frissített blokk mindkét parancspéldája és mind a 63 szövegközi k�
 A keresési cím 54, a keresési leírás 147, az alkalmazás leírása 154 karakteres. A `controlli.py` a magyar nyelvet nem támogatja. Az angol eredetivel összevetve ellenőriztem a magázó alakokat és azt, hogy az egyes módokban mikor kér jóváhagyást a program.
 
 A „fall to or below the reserve” fordításában a „legfeljebb annyi üzenet marad, amennyi a tartalék” kifejezés azt is jelzi, hogy a program már a tartalék elérésekor megáll.
+
+## Aggiornamento v0.18 (benchmark)
+
+A hét érintett blokkot és a `llms.txt` módosított sorát összevetettem az angol szöveggel. Mind a négy ügynök neve, mind a nyolc pontszám és helyezés egyezik az eredetivel. A táblázat tizedesvesszőt használ. A „Modell és hozzáférés” oszlop négy cellája angol maradt, mert a webhely összeállításakor a program ellenőrzi a pontos szövegüket. Az API-kulcsról szóló rész hét parancsa egyezik a forrással.
+
+A magázó forma megmaradt. A „vakteszt” itt azt jelenti, hogy az értékelők nem látják, melyik ügynök készítette az egyes munkákat. A `controlli.py` a magyar nyelvet nem támogatja. Kézzel ellenőriztem, milyen feltétellel láthatók a kreditek, milyen sorrendben futottak a mérések, és mely változtatások szerepelnek még csak a tervekben. Nyitott kérdés nem maradt.

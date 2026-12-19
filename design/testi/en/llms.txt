@@ -13,7 +13,7 @@ The CLI runs on Linux, macOS and Windows. It encrypts message content in each Lu
 
 - [Protocol notes](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md): Sign-in, chat encryption, quota and image handling. In Italian.
 - [Plugin guide](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/plugin.md): Install plugins from a folder, a Git repository or a marketplace. Configure a plugin for lumo-cli.
-- [Model benchmark](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md): Task scores, message counts, timings and sample sizes. In Italian.
+- [Agent benchmark](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark) compares blind grades for four agents on ten tasks and describes the planned work.
 - [Roadmap](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md): Dated milestones and known limits.
 
 ## Project

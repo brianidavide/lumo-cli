@@ -314,7 +314,9 @@ Modelle, Kontingente und API-Credits
 
 ## quota.apikey
 
-Wenn du mit deinem Tarif angemeldet bist, zeigt `lumo-cli keys` die Schlüssel und ihre Ablaufdaten an. `lumo-cli keys create "laptop"` zeigt einen neuen Schlüssel einmalig an und `lumo-cli keys delete laptop` löscht ihn. Um vom voreingestellten Tarif auf API-Credits umzusteigen, speichere einen Schlüssel mit `lumo-cli login --with-api-key` und wähle ihn mit `lumo-cli --auth api-key` aus.
+Wenn du mit deinem Tarif angemeldet bist, zeigt `lumo-cli keys` die Schlüssel und ihre Ablaufdaten an. `lumo-cli keys create "laptop"` zeigt einen neuen Schlüssel einmalig an und `lumo-cli keys delete laptop` löscht ihn. Um vom voreingestellten Tarif auf API-Credits umzusteigen, speichere einen Schlüssel mit `lumo-cli keys add` und wähle ihn mit `lumo-cli --auth api-key` aus. Bei der Eingabe bleibt der Schlüssel verborgen. Der Befehl liest den Schlüssel auch aus einer Pipe. `lumo-cli keys forget` entfernt den gespeicherten Schlüssel von diesem Computer.
+
+Mit einem Schlüssel zeigt die Statuszeile die in dieser Sitzung verbrauchten API-Credits an. Bist du mit deinem Tarif angemeldet, siehst du dort auch das restliche Guthaben oder den Monatsverbrauch, je nachdem, was Proton angibt. Mit `lumo-cli status` kannst du den Monatsverbrauch abrufen.
 
 ## quota.rounds
 
@@ -336,26 +338,38 @@ Bei einem Lumo-Tarif kannst du die letzte Antwort mit `/feedback up` oder `/feed
 
 ## benchmark.title
 
-Modellvergleich
+Agentenvergleich
 
 ## benchmark.caption
 
-Der Benchmark vergleicht Punktzahlen, Nachrichtenanzahl und durchschnittliche Laufzeiten für sechs Konfigurationen und fünf Aufgaben.
+Die Tabelle zeigt für vier Agenten die mittlere Punktzahl in der Blindbewertung und den mittleren Rang bei zehn Aufgaben sowie Modell und Zugangsart.
 
 ## benchmark.results
 
-Am 12. Dezember 2026 bewertete das Projekt fünf Aufgaben mit automatischen Prüfungen auf einer Skala von 0 bis 1. Jede Konfiguration durchlief die Programmieraufgabe einmal mit einem Limit von 20 Nachrichten und jede andere Aufgabe zweimal. Der geringe Stichprobenumfang schränkt den Vergleich ein.
+Jeder Agent erhält dieselbe Aufgabe und dieselben Dateien in einem neuen Ordner, ohne Zeitlimit oder Begrenzung der Schrittzahl. Die automatischen Prüfungen hängen von der Aufgabe ab. Sie führen etwa verdeckte Tests aus oder vermessen Seiten bei der Bildschirmbreite eines Smartphones. Claude Code und Codex prüfen die anonymisierten Ergebnisse jeweils in zufälliger Reihenfolge, vergeben 0 bis 10 Punkte und bestimmen die Rangfolge. Jeder Durchlauf protokolliert die Überlegungen des Agenten, seine Werkzeugaufrufe und deren Ergebnisse.
 
-| Konfiguration | Recherche | Bearbeitung | Schreiben | Programmieren | Urteilsvermögen | Mittlere Punktzahl | Nachrichten gesamt | Mittlere Laufzeit |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Max | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 34 | 52 s |
-| Max mit Reasoning | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 35 | 84 s |
-| Lite | 1.00 | 1.00 | 1.00 | 1.00 | 0.80 | 0.96 | 40 | 27 s |
-| Lite mit Reasoning | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 33 | 35 s |
-| Preview | 1.00 | 0.90 | 1.00 | 1.00 | 1.00 | 0.98 | 31 | 22 s |
-| Apertus | 0.44 | 0.00 | 0.75 | 0.00 | 0.00 | 0.24 | 20 | 27 s |
+| Agent | Blindbewertung (0–10) | Mittlerer Rang | Modell und Zugang |
+| --- | ---: | ---: | --- |
+| Claude Code 2.1.353 | 8,9 | 1,6 | Opus |
+| Codex CLI 0.179.0 | 8,4 | 2,4 | gpt-6.2-astra, effort high |
+| lumo-cli 0.17.2 | 8,1 | 2,5 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7,3 | 3,5 | `lumo-max`, Lumo API key |
 
-[Aufgaben, Ergebnisse und Grenzen des Benchmarks (Italienisch)](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md)
+Am 19. Dezember 2026 lag lumo-cli bei diesen zehn Aufgaben hinter Claude Code und Codex und vor Lumo Code. Beim Vergleich mit drei Agenten erzielte lumo-cli 0.17.1 in zwei Durchläufen im Schnitt 7,9 Punkte. Mit den Korrekturen in Version 0.17.2 waren es 8,0 und bei einer Wiederholung 8,3 Punkte. Im Vergleich mit vier Agenten erhielt 0.17.2 dann 8,1 Punkte.
+
+Die Prüfer fanden Aussagen, die den CSV-Daten widersprachen, falsche Zahlen im Dashboard und eine Erkenntnis, die lumo-cli zwischen zwei Schritten verlor. Jede Serie umfasste einen oder zwei Durchläufe. Die Prüfer urteilten unterschiedlich. Die Punktzahl für dieselbe Arbeit schwankte zwischen den Vergleichen um bis zu 0,2 Punkte. In den Vergleich vom 19. Dezember flossen für Claude Code und Codex die Durchläufe vom 18. Dezember ein.
+
+[Vollständige Methodik und Ergebnisse](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+
+## benchmark.roadmap.title
+
+Entwicklungsplan
+
+## benchmark.roadmap
+
+Seit Version 0.17.2 prüft lumo-cli die Arbeit, bevor es eine Aufgabe als erledigt meldet, und vermisst Seiten ab 320 Pixel Breite. Version 0.18.0 bewahrt Arbeitsnotizen zwischen den Schritten auf, bündelt unabhängige Werkzeugaufrufe in einer Antwort und warnt vor wiederholten Aufrufen.
+
+Sobald das Tarifkontingent wieder zur Verfügung steht, plant das Projekt zwei Durchläufe je Variante von Version 0.18. Außerdem will es Aussagen mit den zugrunde liegenden Daten abgleichen, die Schrittzahl bei langen Aufgaben senken und verbessern, wie Lumo Bilder liest. Das Projekt schneidet Änderungen nie auf die Benchmarkaufgaben zu. Es behält allgemeine Änderungen nur bei, wenn die Punktzahlen in der Blindbewertung gleich bleiben oder steigen.
 
 ## faq.title
 
@@ -397,7 +411,7 @@ Mit `lumo-cli --version` prüfst du die installierte Version, mit `lumo-cli upda
 
 ## nav.all
 
-[lumo-cli installieren](#installtitle) · [Erste Sitzung](#starttitle) · [Änderungsbeispiel](#exampletitle) · [Berechtigungen](#permissionstitle) · [Daten und Speicherung](#datatitle) · [Integrationen](#integrationstitle) · [Modelle und Kontingente](#quotatitle) · [Modellvergleich](#benchmarktitle) · [FAQ](#faqtitle)
+[lumo-cli installieren](#installtitle) · [Erste Sitzung](#starttitle) · [Änderungsbeispiel](#exampletitle) · [Berechtigungen](#permissionstitle) · [Daten und Speicherung](#datatitle) · [Integrationen](#integrationstitle) · [Modelle und Kontingente](#quotatitle) · [Agentenvergleich](#benchmarktitle) · [FAQ](#faqtitle)
 
 ## data.replay
 

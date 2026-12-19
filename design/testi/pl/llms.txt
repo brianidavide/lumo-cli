@@ -13,7 +13,7 @@ Program działa w systemach Linux, macOS i Windows. Szyfruje treść wiadomości
 
 - [Opis protokołu](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md): logowanie, szyfrowanie rozmów, limity i obsługa obrazów. Po włosku.
 - [Poradnik dotyczący wtyczek](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/plugin.md): instalowanie wtyczek z katalogu na dysku, repozytorium Git lub katalogu wtyczek oraz konfigurowanie wtyczki do pracy z lumo-cli.
-- [Porównanie modeli](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md): wyniki zadań, liczba wiadomości, czasy wykonania i liczebność prób. Po włosku.
+- [Porównanie agentów](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark) zestawia oceny anonimowych prac czterech agentów w dziesięciu zadaniach i opisuje planowane prace.
 - [Plan rozwoju](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md): etapy projektu z datami i znane ograniczenia.
 
 ## Projekt

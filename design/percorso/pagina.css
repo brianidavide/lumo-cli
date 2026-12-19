@@ -100,6 +100,8 @@
 .stato--grande .ripeti { margin-left: auto; }
 
 /* ---------- 7. benchmark ---------- */
+/* la roadmap sotto i risultati: un sottotitolo con i gettoni esistenti (guida, peso del titolo), niente stile nuovo */
+.banco__sottotitolo { margin: var(--spazio-6) 0 var(--spazio-4); font-size: var(--testo-guida); font-weight: var(--peso-titolo); line-height: var(--interlinea-titolo); max-width: var(--larghezza-lettura); color: var(--colore-testo); }
 .banco__tabella { overflow-x: auto; max-width: 100%; margin-bottom: var(--spazio-5); }
 .tabella-banco { border-collapse: collapse; font-size: var(--testo-piccolo); min-width: 100%; font-variant-numeric: tabular-nums; }
 .tabella-banco th, .tabella-banco td { padding: var(--spazio-3) var(--spazio-4) var(--spazio-3) 0; text-align: right; border-bottom: var(--linea) solid var(--colore-bordo); white-space: nowrap; }
@@ -110,7 +112,7 @@
 /* al telefono la media con le barre sta subito dopo il nome della configurazione (decisione 2 del 13/12/2026, §8): la tabella diventa una griglia sola
    (le righe e i gruppi spariscono come scatole, i ruoli nella pagina tengono la tabella per i lettori di schermo) e «Mean score» passa in seconda colonna */
 @media (max-width: 39.99rem) {
-  .tabella-banco { display: grid; grid-template-columns: repeat(9, max-content); width: max-content; min-width: 100%; }
+  .tabella-banco { display: grid; grid-template-columns: repeat(var(--colonne, 9), max-content); width: max-content; min-width: 100%; }
   .tabella-banco thead, .tabella-banco tbody, .tabella-banco tr { display: contents; }
   .tabella-banco th, .tabella-banco td { grid-row: var(--r); }
   .tabella-banco [data-col="media"] { grid-column: 2; }
@@ -118,6 +120,8 @@
 .barra-cella { display: inline-block; margin-right: var(--spazio-2); color: var(--colore-accento-chiaro); letter-spacing: 0; }
 .barra-cella__vuota { color: var(--colore-terminale-riga); }
 .tabella-banco td[data-barra] { color: var(--colore-testo); }
+/* l'ultima colonna (modello e accesso) è testo, non numeri: a sinistra, con lo spazio prima */
+.tabella-banco td:last-child, .tabella-banco thead th:last-child { text-align: left; padding-left: var(--spazio-5); }
 
 /* ---------- 8. domande ---------- */
 .domande { display: grid; gap: var(--spazio-6); }

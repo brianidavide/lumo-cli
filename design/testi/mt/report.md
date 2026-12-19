@@ -24,3 +24,9 @@ Ma żdiedu ebda fatti dwar il-prodott. Ma fadalx mistoqsijiet miftuħa.
 F’`seo.json` inbidlet biss id-deskrizzjoni ta’ `SoftwareApplication`. Għandha 152 karattru. F’`llms.txt` inbidlu żewġ paragrafi u żdiedet il-gwida għall-plugins. Id-deskrizzjoni qasira ssemmi l-kitba, ir-riċerka u l-iżvilupp, l-għodod u l-għażla bejn pjan u ċavetta API.
 
 “Steers the current reply” saret “Lumo jqis il-messaġġ fil-pass li jmiss tat-tweġiba”. “Marketplace” saret “katalgu tal-plugins”. L-għodda `controlli.py` ma tappoġġjax il-Malti. Qrajt l-għaxar blokok maġenb is-sors, b’attenzjoni għal meta tintalab approvazzjoni u kemm jiswa kull pass b’immaġnijiet ġodda. Ma fadalx mistoqsijiet miftuħa.
+
+## Aggiornamento v0.18 (benchmark)
+
+Qrajt is-seba’ blokok maġenb is-sors Ingliż. Żewġ blokok ġodda jkopru l-pjan ta’ ħidma. Iċċekkjajt l-erba’ ringieli tat-tabella, it-tmien valuri numeriċi u l-ismijiet tal-aġenti, il-verżjonijiet, il-mudelli u l-metodi ta’ aċċess. It-titlu jaqbel mat-tikketta fil-menu. Il-link fir-riżultati u dak fir-riga aġġornata ta’ `llms.txt` iwasslu għall-istess taqsima tar-README.
+
+“Blind grade” saret “marka fuq xogħol anonimu”. It-test jispjega li l-evalwaturi ma kinux jafu ta’ min kien ix-xogħol. Żammejt it-tieni persuna fl-istruzzjonijiet dwar iċ-ċavetta u ċċekkjajt il-kmandi mas-sors. `controlli.py` ma jappoġġjax il-Malti. Ma fadalx mistoqsijiet miftuħa.

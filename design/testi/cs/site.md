@@ -314,7 +314,9 @@ Výchozím modelem je `lumo-max`. U tarifu Lumo ukazuje stavový řádek zvláš
 
 ## quota.apikey
 
-Po přihlášení k tarifu vypíše `lumo-cli keys` klíče a data konce jejich platnosti. Příkaz `lumo-cli keys create "laptop"` zobrazí nový klíč jen jednou a `lumo-cli keys delete laptop` jej odstraní. Chcete-li místo výchozího tarifu používat kredity API, uložte klíč příkazem `lumo-cli login --with-api-key` a vyberte jej příkazem `lumo-cli --auth api-key`.
+Po přihlášení k tarifu vypíše `lumo-cli keys` klíče a data konce jejich platnosti. Příkaz `lumo-cli keys create "laptop"` zobrazí nový klíč jen jednou a `lumo-cli keys delete laptop` jej odstraní. Chcete-li místo výchozího tarifu používat kredity API, uložte klíč příkazem `lumo-cli keys add` a vyberte jej příkazem `lumo-cli --auth api-key`. Při zadávání se klíč nezobrazuje. Příkaz ho přijímá také přes rouru. Příkaz `lumo-cli keys forget` odstraní uložený klíč z tohoto počítače.
+
+Při použití klíče ukazuje stavový řádek kredity API spotřebované v této relaci. Pokud jste zároveň přihlášeni k tarifu, zobrazí také zbývající zůstatek nebo spotřebu za měsíc podle toho, který údaj Proton poskytne. Měsíční spotřebu zjistíte příkazem `lumo-cli status`.
 
 ## quota.rounds
 
@@ -336,26 +338,38 @@ Pokud používáte tarif, můžete poslední odpověď ohodnotit příkazem `/fe
 
 ## benchmark.title
 
-Srovnávací test modelů
+Srovnání agentů
 
 ## benchmark.caption
 
-Test porovnává skóre, počty zpráv a průměrné časy šesti konfigurací v pěti úlohách.
+Tabulka u čtyř agentů uvádí průměrnou známku při hodnocení naslepo, průměrné umístění v deseti úlohách, model a způsob přístupu.
 
 ## benchmark.results
 
-Dne 12. prosince 2026 projekt automaticky vyhodnotil pět úloh na stupnici od 0 do 1. V každé konfiguraci proběhla programovací úloha jednou s limitem 20 zpráv a každá další úloha dvakrát. Malý počet měření omezuje možnosti srovnání.
+Každý agent dostane stejné zadání a stejné soubory v nové složce. Čas ani počet kroků nejsou omezené. Automatické kontroly se liší podle úlohy. Patří mezi ně například skryté testy nebo měření stránek při šířce displeje telefonu. Oba hodnotitelé, Claude Code a Codex, si každý zvlášť prohlédnou anonymizované výsledky v náhodném pořadí, udělí jim 0 až 10 bodů a sestaví vlastní pořadí. Při každém běhu se také zaznamenává postup uvažování agenta, volání nástrojů a jejich výsledky.
 
-| Konfigurace | Rešerše | Úpravy textu | Psaní | Programování | Úsudek | Průměrné skóre | Zprávy celkem | Průměrný čas |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Max | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 34 | 52 s |
-| Max s uvažováním | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 35 | 84 s |
-| Lite | 1.00 | 1.00 | 1.00 | 1.00 | 0.80 | 0.96 | 40 | 27 s |
-| Lite s uvažováním | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 33 | 35 s |
-| Preview | 1.00 | 0.90 | 1.00 | 1.00 | 1.00 | 0.98 | 31 | 22 s |
-| Apertus | 0.44 | 0.00 | 0.75 | 0.00 | 0.00 | 0.24 | 20 | 27 s |
+| Agent | Známka naslepo (0–10) | Průměrné umístění | Model a přístup |
+| --- | ---: | ---: | --- |
+| Claude Code 2.1.353 | 8,9 | 1,6 | Opus |
+| Codex CLI 0.179.0 | 8,4 | 2,4 | gpt-6.2-astra, effort high |
+| lumo-cli 0.17.2 | 8,1 | 2,5 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7,3 | 3,5 | `lumo-max`, Lumo API key |
 
-[Úlohy, výsledky a omezení testu (italsky)](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md)
+V těchto deseti úlohách se 19. prosince 2026 lumo-cli umístil za agenty Claude Code a Codex a před Lumo Code. Ve srovnání tří agentů získal lumo-cli 0.17.1 za dva běhy průměrně 7,9 bodu. S opravami ve verzi 0.17.2 získal 8,0 bodu a při opakování 8,3. Ve srovnání čtyř agentů dostala verze 0.17.2 známku 8,1.
+
+Hodnotitelé našli tvrzení odporující údajům v souboru CSV, chybná čísla na přehledovém panelu a zjištění, které lumo-cli při přechodu mezi kroky ztratil. Každá série zahrnovala jeden nebo dva běhy. Hodnotitelé se v úsudku rozcházeli a známka za stejnou práci se mezi srovnáními lišila až o 0,2 bodu. Srovnání z 19. prosince znovu použilo běhy agentů Claude Code a Codex z 18. prosince.
+
+[Podrobný postup a výsledky srovnání](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+
+## benchmark.roadmap.title
+
+Další vývoj a testování
+
+## benchmark.roadmap
+
+Verze 0.17.2 přidala kontroly před ohlášením dokončené práce a měření stránek při šířce od 320 pixelů. Verze 0.18.0 uchovává pracovní poznámky mezi kroky, seskupuje nezávislá volání nástrojů do jedné odpovědi a upozorňuje na opakovaná volání.
+
+Po obnovení kvóty tarifu plánuje tým dva běhy pro každou variantu verze 0.18. Dále chce ověřovat tvrzení podle dat, snížit počet kroků u dlouhých úloh a zlepšit způsob, jakým Lumo čte obrázky. Tým dělá obecné změny a nikdy je neladí podle testovacích úloh. Ponechá je pouze tehdy, pokud se známky při hodnocení naslepo udrží nebo zlepší.
 
 ## faq.title
 
@@ -397,7 +411,7 @@ Nainstalovanou verzi zjistíte příkazem `lumo-cli --version`. Dostupnost nově
 
 ## nav.all
 
-[Instalace lumo-cli](#installtitle) · [První relace](#starttitle) · [Příklad úpravy](#exampletitle) · [Oprávnění](#permissionstitle) · [Data a úložiště](#datatitle) · [Integrace](#integrationstitle) · [Modely a kvóty](#quotatitle) · [Srovnávací test](#benchmarktitle) · [Časté dotazy](#faqtitle)
+[Instalace lumo-cli](#installtitle) · [První relace](#starttitle) · [Příklad úpravy](#exampletitle) · [Oprávnění](#permissionstitle) · [Data a úložiště](#datatitle) · [Integrace](#integrationstitle) · [Modely a kvóty](#quotatitle) · [Srovnání agentů](#benchmarktitle) · [Časté dotazy](#faqtitle)
 
 ## data.replay
 

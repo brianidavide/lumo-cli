@@ -36,3 +36,11 @@ Cele 26 de linkuri din pagină și cele 12 din `llms.txt`, inclusiv cel către g
 În exemplul de redactare, „să compare afirmațiile din ele” se referă la conținutul celor două versiuni de lucru. „Catalog de pluginuri” redă termenul *marketplace* din comenzile de instalare.
 
 Nicio întrebare deschisă.
+
+## Aggiornamento v0.18 (benchmark)
+
+Revizia a cuprins șapte blocuri din `site.md` și un rând din `llms.txt`. Cele opt valori pentru notă și poziție medie din cele patru rânduri ale tabelului coincid cu originalul. Eticheta din meniu coincide cu titlul secțiunii. Ambele linkuri către rezultate duc la secțiunea din README.
+
+„Evaluare în orb” indică notarea fără identificarea agenților. „Poziție medie” redă locul ocupat în clasament. Am folosit virgula zecimală și am păstrat persoana a doua singular în instrucțiuni. `controlli.py` acceptă doar italiana și engleza. Revizia textului românesc s-a făcut prin lectură. Nicio întrebare deschisă.
+
+Cele patru valori din coloana „Model și acces” păstrează formularea în engleză cerută la verificarea pentru publicare.

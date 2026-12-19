@@ -26,6 +26,10 @@ Sections
 
 [First session](#starttitle) · [Permissions](#permissionstitle) · [Data and storage](#datatitle) · [FAQ](#faqtitle)
 
+## nav.all
+
+[Install lumo-cli](#installtitle) · [First session](#starttitle) · [Example edit](#exampletitle) · [Permissions](#permissionstitle) · [Data and storage](#datatitle) · [Integrations](#integrationstitle) · [Models and quota](#quotatitle) · [Agent benchmark](#benchmarktitle) · [FAQ](#faqtitle)
+
 ## nav.language
 
 Page language
@@ -314,7 +318,9 @@ Models, quota and API credits
 
 ## quota.apikey
 
-With plan sign-in, `lumo-cli keys` lists keys and expiry dates. `lumo-cli keys create "laptop"` prints a new key once, and `lumo-cli keys delete laptop` removes it. To switch from the default plan to API credits, save a key with `lumo-cli login --with-api-key` and select it with `lumo-cli --auth api-key`.
+With plan sign-in, `lumo-cli keys` lists keys and expiry dates. `lumo-cli keys create "laptop"` prints a new key once, and `lumo-cli keys delete laptop` removes it. To switch from the default plan to API credits, save a key with `lumo-cli keys add` and select it with `lumo-cli --auth api-key`. The prompt hides the key as you enter it. The command also accepts a key through a pipe. `lumo-cli keys forget` removes the saved key from this computer.
+
+With a key, the status line shows API credits spent this session. With plan sign-in, it also shows the remaining balance or monthly spending, depending on what Proton provides. Run `lumo-cli status` to check monthly spending.
 
 ## quota.rounds
 
@@ -336,26 +342,38 @@ On a plan, rate the last reply with `/feedback up` or `/feedback down`. Proton r
 
 ## benchmark.title
 
-Model benchmark
+Agent benchmark
 
 ## benchmark.caption
 
-The benchmark compares scores, message counts and average times across six configurations and five tasks.
+The table compares four agents by average blind grade and rank on ten tasks and lists their models and access methods.
 
 ## benchmark.results
 
-On 12 December 2026 the project scored five tasks with automatic checks from 0 to 1. Each configuration ran the coding task once, with a 20-message limit, and each other task twice. The small sample limits comparisons.
+Each agent gets the same request and files in a fresh folder, with no time or step limit. Automatic checks vary by task. Examples include running hidden tests and measuring pages at phone width. Claude Code and Codex each inspect the anonymized results in random order, grade them from 0 to 10 and rank them. Each run also records the agent’s reasoning, tool calls and results.
 
-| Configuration | Research | Editing | Writing | Coding | Judgment | Mean score | Total messages | Mean time |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Max | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 34 | 52 s |
-| Max with reasoning | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 35 | 84 s |
-| Lite | 1.00 | 1.00 | 1.00 | 1.00 | 0.80 | 0.96 | 40 | 27 s |
-| Lite with reasoning | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 33 | 35 s |
-| Preview | 1.00 | 0.90 | 1.00 | 1.00 | 1.00 | 0.98 | 31 | 22 s |
-| Apertus | 0.44 | 0.00 | 0.75 | 0.00 | 0.00 | 0.24 | 20 | 27 s |
+| Agent | Blind grade (0–10) | Average rank | Model and access |
+| --- | ---: | ---: | --- |
+| Claude Code 2.1.353 | 8.9 | 1.6 | Opus |
+| Codex CLI 0.179.0 | 8.4 | 2.4 | gpt-6.2-astra, effort high |
+| lumo-cli 0.17.2 | 8.1 | 2.5 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7.3 | 3.5 | `lumo-max`, Lumo API key |
 
-[Benchmark tasks, results and limitations (Italian)](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md)
+On 19 December 2026, lumo-cli placed behind Claude Code and Codex and ahead of Lumo Code across these ten tasks. In the three-agent comparison, lumo-cli 0.17.1 averaged 7.9 across two runs. With the 0.17.2 fixes it scored 8.0, then 8.3 on a repeat. The four-agent comparison gave 0.17.2 an 8.1.
+
+The judges found claims that contradicted the CSV, wrong dashboard figures and a finding lumo-cli lost between steps. Each series had one or two runs. The judges disagreed, and the grade for the same work shifted by up to 0.2 between comparisons. The 19 December comparison reused Claude Code and Codex runs from 18 December.
+
+[Full benchmark methods and results](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+
+## benchmark.roadmap.title
+
+Benchmark roadmap
+
+## benchmark.roadmap
+
+Version 0.17.2 added checks before declaring work complete and page measurements from 320 pixels wide. Version 0.18.0 keeps working notes between steps, groups independent tool calls in one response and warns about repeated calls.
+
+After the plan quota resets, the project plans two runs per 0.18 variant. Other plans include checking claims against data, reducing steps on long tasks and improving how Lumo reads images. The project never tailors changes to benchmark tasks and keeps general changes only if blind grades hold or improve.
 
 ## faq.title
 

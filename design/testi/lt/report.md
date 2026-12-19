@@ -28,3 +28,9 @@ Su anglišku tekstu palyginti visi 10 atnaujintų blokų. Juose sutampa abu kodo
 Metaduomenyse pakeistas tik `SoftwareApplication` aprašas. 155 ženklų apraše nurodytos trys paskirtys, įrankių veiksmai ir abu prieigos būdai – planas arba API raktas. Kadangi `controlli.py` neturi lietuvių kalbos patikros, atnaujintas tekstas perskaitytas ir palygintas su šaltiniu.
 
 Frazė *steers the current reply* nusako, kada Lumo atsižvelgia į žinutę. Vertime tai išreikšta žodžiais „kad kitame žingsnyje Lumo atsižvelgtų į jūsų žinutę“. Terminas *marketplace* tekste išverstas „papildinių katalogas“, o komandose paliktas angliškai. Neišspręstų klausimų nėra.
+
+## Aggiornamento v0.18 (benchmark)
+
+Patikrinti septyni puslapio blokai ir viena pakeista failo `llms.txt` eilutė. Lentelės keturių agentų pavadinimai, versijos, aštuonios skaitinės reikšmės ir modelių bei prieigos įrašai sutampa su anglišku šaltiniu. Skaičiams vartojamas dešimtainis kablelis. Taip pat sutampa pastraipų skaičius, komandų tekstas ir nuorodų adresai.
+
+„Aklojo vertinimo balas“ nusako balą, skirtą nežinant darbo autoriaus, o „vidutinė vieta“ – vietų vidurkį. Meniu ir skyriaus antraštėje vartojamas tas pats pavadinimas „Agentų palyginimas“. Kadangi `controlli.py` lietuvių kalbos nepalaiko, tekstas perskaitytas lyginant su originalu. Neišspręstų klausimų nėra.

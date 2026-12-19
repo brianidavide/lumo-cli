@@ -314,7 +314,9 @@ Noklusējuma modelis ir `lumo-max`. Izmantojot plānu, statusa rinda atsevišķi
 
 ## quota.apikey
 
-Ja pierakstāties ar plānu, `lumo-cli keys` parāda atslēgas un to derīguma termiņus. Komanda `lumo-cli keys create "laptop"` vienreiz parāda jauno atslēgu, bet `lumo-cli keys delete laptop` to dzēš. Lai noklusējuma plāna vietā izmantotu API kredītus, saglabājiet atslēgu ar `lumo-cli login --with-api-key` un izvēlieties to ar `lumo-cli --auth api-key`.
+Ja pierakstāties ar plānu, `lumo-cli keys` parāda atslēgas un to derīguma termiņus. Komanda `lumo-cli keys create "laptop"` vienreiz parāda jauno atslēgu, bet `lumo-cli keys delete laptop` to dzēš. Lai noklusējuma plāna vietā izmantotu API kredītus, saglabājiet atslēgu ar `lumo-cli keys add` un izvēlieties to ar `lumo-cli --auth api-key`. Ievades laikā atslēga nav redzama. Komanda pieņem atslēgu arī caur konveijeru. Ar komandu `lumo-cli keys forget` saglabāto atslēgu dzēš no šī datora.
+
+Izmantojot atslēgu, statusa rindā redzams, cik API kredītu iztērēts šajā sesijā. Ja pierakstāties ar plānu, tur redzams arī atlikums vai mēneša patēriņš atkarībā no tā, kādus datus sniedz Proton. Lai pārbaudītu mēneša patēriņu, izpildiet `lumo-cli status`.
 
 ## quota.rounds
 
@@ -336,26 +338,38 @@ Ja izmantojat plānu, novērtējiet pēdējo atbildi ar `/feedback up` vai `/fee
 
 ## benchmark.title
 
-Modeļu salīdzinošais tests
+Aģentu salīdzinājums
 
 ## benchmark.caption
 
-Testā salīdzināti sešu konfigurāciju vērtējumi, ziņojumu skaits un vidējais izpildes laiks piecos uzdevumos.
+Tabulā norādīti četru aģentu vidējie aklie vērtējumi un vidējās vietas desmit uzdevumos, kā arī izmantotie modeļi un piekļuves veidi.
 
 ## benchmark.results
 
-2026. gada 12. decembrī projekta komanda ar automātiskām pārbaudēm vērtēja piecus uzdevumus skalā no 0 līdz 1. Katra konfigurācija programmēšanas uzdevumu pildīja vienreiz ar 20 ziņojumu ierobežojumu, bet katru pārējo uzdevumu divreiz. Nelielais mēģinājumu skaits ierobežo iespējas salīdzināt rezultātus.
+Katrs aģents saņem vienu un to pašu pieprasījumu un failus jaunā mapē. Laiks un soļu skaits nav ierobežots. Automātiskās pārbaudes atšķiras atkarībā no uzdevuma. Piemēram, tiek palaisti slēpti testi vai mērītas lapas tālruņa ekrāna platumā. Claude Code un Codex katrs atsevišķi nejaušā secībā pārbauda darbus, nezinot to autorus, piešķir no 0 līdz 10 punktiem un sarindo darbus pa vietām. Katrā mēģinājumā tiek pierakstīta arī aģenta domu gaita, rīku izsaukumi un rezultāti.
 
-| Konfigurācija | Izpēte | Rediģēšana | Rakstīšana | Programmēšana | Spriestspēja | Vidējais vērtējums | Ziņojumu kopskaits | Vidējais laiks |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Max | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 34 | 52 s |
-| Max ar spriešanu | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 35 | 84 s |
-| Lite | 1.00 | 1.00 | 1.00 | 1.00 | 0.80 | 0.96 | 40 | 27 s |
-| Lite ar spriešanu | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 33 | 35 s |
-| Preview | 1.00 | 0.90 | 1.00 | 1.00 | 1.00 | 0.98 | 31 | 22 s |
-| Apertus | 0.44 | 0.00 | 0.75 | 0.00 | 0.00 | 0.24 | 20 | 27 s |
+| Aģents | Aklais vērtējums (0–10) | Vidējā vieta | Modelis un piekļuve |
+| --- | ---: | ---: | --- |
+| Claude Code 2.1.353 | 8,9 | 1,6 | Opus |
+| Codex CLI 0.179.0 | 8,4 | 2,4 | gpt-6.2-astra, effort high |
+| lumo-cli 0.17.2 | 8,1 | 2,5 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7,3 | 3,5 | `lumo-max`, Lumo API key |
 
-[Testa uzdevumi, rezultāti un ierobežojumi (itāļu valodā)](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md)
+2026. gada 19. decembrī šo desmit uzdevumu kopvērtējumā lumo-cli atpalika no Claude Code un Codex, bet apsteidza Lumo Code. Trīs aģentu salīdzinājumā lumo-cli 0.17.1 divos mēģinājumos ieguva vidēji 7,9 punktus. Pēc 0.17.2 versijas labojumiem vērtējums bija 8,0 punkti, bet atkārtotā mēģinājumā – 8,3. Četru aģentu salīdzinājumā 0.17.2 versija saņēma 8,1 punktu.
+
+Vērtētāji atrada apgalvojumus, kas bija pretrunā CSV datiem, un kļūdainus skaitļus informācijas panelī. Viņi arī pamanīja, ka lumo-cli starp soļiem pazaudēja iepriekšējo secinājumu. Katrā sērijā bija viens vai divi mēģinājumi. Vērtētāju viedokļi atšķīrās, un viena un tā paša darba vērtējums dažādos salīdzinājumos mainījās pat par 0,2 punktiem. Salīdzinājumā 19. decembrī atkārtoti izmantoja Claude Code un Codex 18. decembra mēģinājumu rezultātus.
+
+[Pilns salīdzināšanas metožu un rezultātu apraksts](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+
+## benchmark.roadmap.title
+
+Turpmāko darbu plāns
+
+## benchmark.roadmap
+
+Kopš 0.17.2 versijas lumo-cli pārbauda darbu, pirms ziņo, ka tas ir pabeigts, un mēra lapas platumā no 320 pikseļiem. Versija 0.18.0 saglabā darba piezīmes starp soļiem, apvieno neatkarīgus rīku izsaukumus vienā atbildē un brīdina par atkārtotiem izsaukumiem.
+
+Kad plāna kvota atjaunosies, projekta autori katru 0.18 variantu plāno pārbaudīt divreiz. Viņi arī plāno salīdzināt apgalvojumus ar datiem, samazināt soļu skaitu garos uzdevumos un uzlabot Lumo spēju nolasīt attēlus. Autori nekad nepielāgo izmaiņas salīdzinājuma uzdevumiem. Vispārīgas izmaiņas viņi patur tikai tad, ja aklie vērtējumi paliek tādi paši vai uzlabojas.
 
 ## faq.title
 
@@ -397,7 +411,7 @@ Izpildiet `lumo-cli --version`, lai uzzinātu instalēto versiju, vai `lumo-cli 
 
 ## nav.all
 
-[Instalēt lumo-cli](#installtitle) · [Pirmā sesija](#starttitle) · [Labojuma piemērs](#exampletitle) · [Atļaujas](#permissionstitle) · [Dati un glabāšana](#datatitle) · [Integrācija](#integrationstitle) · [Modeļi un kvota](#quotatitle) · [Salīdzinošais tests](#benchmarktitle) · [BUJ](#faqtitle)
+[Instalēt lumo-cli](#installtitle) · [Pirmā sesija](#starttitle) · [Labojuma piemērs](#exampletitle) · [Atļaujas](#permissionstitle) · [Dati un glabāšana](#datatitle) · [Integrācija](#integrationstitle) · [Modeļi un kvota](#quotatitle) · [Aģentu salīdzinājums](#benchmarktitle) · [BUJ](#faqtitle)
 
 ## data.replay
 

@@ -314,7 +314,9 @@ Numatytasis modelis yra `lumo-max`. Naudojant planą, būsenos eilutėje atskira
 
 ## quota.apikey
 
-Prisijungus su planu, `lumo-cli keys` parodo raktus ir jų galiojimo pabaigos datas. Komanda `lumo-cli keys create "laptop"` vieną kartą parodo naują raktą, o `lumo-cli keys delete laptop` jį pašalina. Norėdami vietoj numatytojo plano naudoti API kreditus, įrašykite raktą su `lumo-cli login --with-api-key` ir pasirinkite jį naudodami `lumo-cli --auth api-key`.
+Prisijungus su planu, `lumo-cli keys` parodo raktus ir jų galiojimo pabaigos datas. Komanda `lumo-cli keys create "laptop"` vieną kartą parodo naują raktą, o `lumo-cli keys delete laptop` jį pašalina. Norėdami vietoj numatytojo plano naudoti API kreditus, įrašykite raktą su `lumo-cli keys add` ir pasirinkite jį naudodami `lumo-cli --auth api-key`. Įvedamas raktas nerodomas. Komandai raktą taip pat galima perduoti konvejeriu. Komanda `lumo-cli keys forget` pašalina įrašytą raktą iš šio kompiuterio.
+
+Naudojant raktą, būsenos eilutėje rodoma, kiek API kreditų išleista per šį seansą. Prisijungus su planu, joje taip pat rodomas kreditų likutis arba per mėnesį išleistų kreditų skaičius, atsižvelgiant į tai, kokius duomenis pateikia Proton. Mėnesio išlaidas patikrinkite komanda `lumo-cli status`.
 
 ## quota.rounds
 
@@ -336,26 +338,38 @@ Jei naudojate planą, paskutinį atsakymą įvertinkite su `/feedback up` arba `
 
 ## benchmark.title
 
-Modelių palyginimas
+Agentų palyginimas
 
 ## benchmark.caption
 
-Lyginami šešių konfigūracijų įverčiai, žinučių skaičius ir vidutinė penkių užduočių vykdymo trukmė.
+Lentelėje pateikti keturių agentų dešimties užduočių aklojo vertinimo balų ir užimtų vietų vidurkiai, naudoti modeliai ir prieigos būdai.
 
 ## benchmark.results
 
-2026 m. gruodžio 12 d. projekto autoriai automatinėmis patikromis įvertino penkias užduotis nuo 0 iki 1. Kiekviena konfigūracija programavimo užduotį atliko vieną kartą su 20 žinučių riba, o kiekvieną kitą užduotį – po du kartus. Nedidelė imtis riboja rezultatų palyginamumą.
+Kiekvienas agentas gauna tą pačią užklausą ir tuos pačius failus naujame aplanke. Laikas ir žingsnių skaičius neribojami. Automatinės patikros priklauso nuo užduoties. Pavyzdžiui, vykdomi paslėpti testai arba matuojami puslapiai telefono pločio ekrane. Claude Code ir Codex atskirai atsitiktine tvarka peržiūri darbus nežinodami jų autorių, skiria nuo 0 iki 10 balų ir paskirsto vietas. Kaskart taip pat įrašomi agento samprotavimai, įrankių iškvietimai ir rezultatai.
 
-| Konfigūracija | Tyrimas | Redagavimas | Rašymas | Programavimas | Vertinimas | Vidutinis įvertis | Iš viso žinučių | Vidutinė trukmė |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Max | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 34 | 52 s |
-| Max su samprotavimu | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 35 | 84 s |
-| Lite | 1.00 | 1.00 | 1.00 | 1.00 | 0.80 | 0.96 | 40 | 27 s |
-| Lite su samprotavimu | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 33 | 35 s |
-| Preview | 1.00 | 0.90 | 1.00 | 1.00 | 1.00 | 0.98 | 31 | 22 s |
-| Apertus | 0.44 | 0.00 | 0.75 | 0.00 | 0.00 | 0.24 | 20 | 27 s |
+| Agentas | Aklojo vertinimo balas (0–10) | Vidutinė vieta | Modelis ir prieiga |
+| --- | ---: | ---: | --- |
+| Claude Code 2.1.353 | 8,9 | 1,6 | Opus |
+| Codex CLI 0.179.0 | 8,4 | 2,4 | gpt-6.2-astra, effort high |
+| lumo-cli 0.17.2 | 8,1 | 2,5 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7,3 | 3,5 | `lumo-max`, Lumo API key |
 
-[Užduotys, rezultatai ir palyginimo ribos (italų kalba)](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md)
+2026 m. gruodžio 19 d. pagal šių dešimties užduočių rezultatus lumo-cli atsiliko nuo Claude Code ir Codex, bet aplenkė Lumo Code. Lyginant tris agentus, lumo-cli 0.17.1 dviejų bandymų vidurkis buvo 7,9 balo. Įdiegus 0.17.2 versijos pataisas, įvertinimas siekė 8,0 balo, o pakartojus bandymą – 8,3. Lyginant keturis agentus, 0.17.2 versija gavo 8,1 balo.
+
+Vertintojai aptiko teiginių, prieštaraujančių CSV duomenims, ir klaidingų skaičių suvestinėje. Jie taip pat pastebėjo, kad tarp žingsnių lumo-cli pametė ankstesnę išvadą. Kiekvienoje serijoje buvo vienas arba du bandymai. Vertintojų nuomonės skyrėsi, o lyginant pakartotinai to paties darbo įvertinimas kito iki 0,2 balo. Gruodžio 19 d. palyginimui panaudoti gruodžio 18 d. Claude Code ir Codex bandymų rezultatai.
+
+[Išsamus palyginimo metodikos ir rezultatų aprašas](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+
+## benchmark.roadmap.title
+
+Tolesnių darbų planas
+
+## benchmark.roadmap
+
+Nuo 0.17.2 versijos lumo-cli patikrina darbą prieš pranešdama, kad jį baigė, ir matuoja puslapius nuo 320 pikselių pločio. 0.18.0 versija išsaugo darbo užrašus tarp žingsnių, nepriklausomus įrankių iškvietimus sugrupuoja viename atsakyme ir įspėja apie pasikartojančius iškvietimus.
+
+Atsinaujinus plano kvotai, projekto autoriai numato po du bandymus su kiekvienu 0.18 variantu. Jie taip pat planuoja tikrinti teiginius pagal duomenis, mažinti žingsnių skaičių ilgose užduotyse ir tobulinti Lumo gebėjimą skaityti vaizdus. Pakeitimų autoriai niekada nederina prie palyginimo užduočių. Bendro pobūdžio pakeitimus jie palieka tik tada, kai aklojo vertinimo balai išlieka tokie patys arba pagerėja.
 
 ## faq.title
 
@@ -397,7 +411,7 @@ Jei prieinama macOS Keychain arba Linux Secret Service saugykla, CLI ją naudoja
 
 ## nav.all
 
-[Įdiegti lumo-cli](#installtitle) · [Pirmasis seansas](#starttitle) · [Pakeitimo pavyzdys](#exampletitle) · [Leidimai](#permissionstitle) · [Duomenys ir saugojimas](#datatitle) · [Integracija](#integrationstitle) · [Modeliai ir kvota](#quotatitle) · [Modelių palyginimas](#benchmarktitle) · [DUK](#faqtitle)
+[Įdiegti lumo-cli](#installtitle) · [Pirmasis seansas](#starttitle) · [Pakeitimo pavyzdys](#exampletitle) · [Leidimai](#permissionstitle) · [Duomenys ir saugojimas](#datatitle) · [Integracija](#integrationstitle) · [Modeliai ir kvota](#quotatitle) · [Agentų palyginimas](#benchmarktitle) · [DUK](#faqtitle)
 
 ## data.replay
 

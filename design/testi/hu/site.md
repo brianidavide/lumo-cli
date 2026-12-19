@@ -314,7 +314,9 @@ Az alapértelmezett modell a `lumo-max`. Lumo-csomag használatakor az állapots
 
 ## quota.apikey
 
-Ha a Lumo-csomagjával jelentkezett be, a `lumo-cli keys` kilistázza a kulcsokat és a lejárati dátumukat. A `lumo-cli keys create "laptop"` egyszer jeleníti meg az új kulcsot, a `lumo-cli keys delete laptop` pedig törli. Ha az alapértelmezett csomag helyett API-krediteket szeretne használni, mentse a kulcsot a `lumo-cli login --with-api-key` paranccsal, és válassza ki a `lumo-cli --auth api-key` paranccsal.
+Ha a Lumo-csomagjával jelentkezett be, a `lumo-cli keys` kilistázza a kulcsokat és a lejárati dátumukat. A `lumo-cli keys create "laptop"` egyszer jeleníti meg az új kulcsot, a `lumo-cli keys delete laptop` pedig törli. Ha az alapértelmezett csomag helyett API-krediteket szeretne használni, mentse a kulcsot a `lumo-cli keys add` paranccsal, és válassza ki a `lumo-cli --auth api-key` paranccsal. A kulcs bevitel közben nem látható. A parancs csővezetéken keresztül is fogadja a kulcsot. A `lumo-cli keys forget` erről a számítógépről törli a mentett kulcsot.
+
+Kulcs használatakor az állapotsor mutatja a munkamenetben elköltött API-krediteket. Ha a csomagjával is bejelentkezett, a fennmaradó egyenleget vagy a havi költést is láthatja, attól függően, hogy a Proton melyik adatot adja meg. A havi költést a `lumo-cli status` paranccsal ellenőrizheti.
 
 ## quota.rounds
 
@@ -336,26 +338,38 @@ Lumo-csomaggal a `/feedback up` vagy a `/feedback down` paranccsal értékelheti
 
 ## benchmark.title
 
-Modellek összehasonlítása
+Ügynökök összehasonlítása
 
 ## benchmark.caption
 
-A mérés hat konfiguráció pontszámát, üzenetszámát és átlagos idejét hasonlítja össze öt feladaton.
+A táblázat négy ügynök átlagpontszámát és átlagos helyezését hasonlítja össze tíz feladat vaktesztje alapján, és megadja a használt modelleket és a hozzáférés módját.
 
 ## benchmark.results
 
-2026. december 12-én a projekt öt feladat eredményét értékelte automatikus ellenőrzésekkel, 0-tól 1-ig terjedő skálán. Minden konfiguráció egyszer futtatta a programozási feladatot, legfeljebb 20 üzenettel. A többi feladatot egyenként kétszer futtatta. A kis minta korlátozza az összehasonlítást.
+Mindegyik ügynök új mappában kapja meg ugyanazt a kérést és ugyanazokat a fájlokat. Sem az idő, sem a lépések száma nincs korlátozva. Az automatikus ellenőrzés feladatonként eltér. Egyes feladatoknál rejtett tesztek futnak, másoknál telefonkijelző szélességére állítva mérik meg az oldalakat. A Claude Code és a Codex külön-külön, véletlen sorrendben vizsgálja meg a névtelen eredményeket, 0-tól 10-ig pontozza, majd rangsorolja őket. A napló minden futásnál rögzíti az ügynök gondolatmenetét, az eszközhívásait és azok eredményét.
 
-| Konfiguráció | Kutatás | Szerkesztés | Szövegírás | Programozás | Ítélőképesség | Átlagpontszám | Összes üzenet | Átlagidő |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Max | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 34 | 52 s |
-| Max következtetéssel | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 35 | 84 s |
-| Lite | 1.00 | 1.00 | 1.00 | 1.00 | 0.80 | 0.96 | 40 | 27 s |
-| Lite következtetéssel | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 33 | 35 s |
-| Preview | 1.00 | 0.90 | 1.00 | 1.00 | 1.00 | 0.98 | 31 | 22 s |
-| Apertus | 0.44 | 0.00 | 0.75 | 0.00 | 0.00 | 0.24 | 20 | 27 s |
+| Ügynök | Pontszám a vakteszten (0–10) | Átlagos helyezés | Modell és hozzáférés |
+| --- | ---: | ---: | --- |
+| Claude Code 2.1.353 | 8,9 | 1,6 | Opus |
+| Codex CLI 0.179.0 | 8,4 | 2,4 | gpt-6.2-astra, effort high |
+| lumo-cli 0.17.2 | 8,1 | 2,5 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7,3 | 3,5 | `lumo-max`, Lumo API key |
 
-[A mérés feladatai, eredményei és korlátai (olaszul)](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md)
+2026. december 19-én ezen a tíz feladaton a lumo-cli a Claude Code és a Codex mögött, a Lumo Code előtt végzett. A három ügynök összehasonlításakor a lumo-cli 0.17.1 két futás átlagában 7,9 pontot ért el. A 0.17.2 javításaival 8,0, az ismétléskor 8,3 pontot kapott. A négy ügynök összehasonlításakor a 0.17.2 pontszáma 8,1 volt.
+
+Az értékelők találtak a CSV adataival ellentétes állításokat és hibás számokat az irányítópulton. A lumo-cli egy korábbi lépésben megállapított tényt is elfelejtett. Sorozatonként egy vagy két futás volt. Az értékelők véleménye eltért, és ugyanannak a munkának a pontszáma az összehasonlítások között akár 0,2 ponttal is változott. A december 19-i összehasonlításhoz a Claude Code és a Codex december 18-i futásait használták fel újra.
+
+[A mérés módszerei és részletes eredményei](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+
+## benchmark.roadmap.title
+
+A mérések ütemterve
+
+## benchmark.roadmap
+
+A 0.17.2 ellenőrzi a munkát, mielőtt késznek nyilvánítaná, és már 320 pixel szélességtől méri az oldalakat. A 0.18.0 megőrzi a munkajegyzeteket a lépések között, egy válaszba csoportosítja a független eszközhívásokat, és jelzi az ismétlődő hívásokat.
+
+A csomag keretének megújulása után a fejlesztők a 0.18 minden változatával két futást terveznek. További terveik szerint összevetik az állításokat az adatokkal, csökkentik a hosszú feladatok lépésszámát és javítják a Lumo képfeldolgozását. A módosításokat soha nem szabják a mérés feladataira. Az általános módosításokat is csak akkor tartják meg, ha a vakteszten kapott pontszámok nem romlanak.
 
 ## faq.title
 
@@ -397,7 +411,7 @@ A `lumo-cli --version` megmutatja a telepített verziót, a `lumo-cli update --c
 
 ## nav.all
 
-[lumo-cli telepítése](#installtitle) · [Első munkamenet](#starttitle) · [Szerkesztési példa](#exampletitle) · [Jogosultságok](#permissionstitle) · [Adatok és tárolás](#datatitle) · [Integrációk](#integrationstitle) · [Modellek és keretek](#quotatitle) · [Összehasonlítás](#benchmarktitle) · [GYIK](#faqtitle)
+[lumo-cli telepítése](#installtitle) · [Első munkamenet](#starttitle) · [Szerkesztési példa](#exampletitle) · [Jogosultságok](#permissionstitle) · [Adatok és tárolás](#datatitle) · [Integrációk](#integrationstitle) · [Modellek és keretek](#quotatitle) · [Ügynökök összehasonlítása](#benchmarktitle) · [GYIK](#faqtitle)
 
 ## data.replay
 

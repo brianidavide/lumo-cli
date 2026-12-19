@@ -314,7 +314,9 @@ Is é `lumo-max` an tsamhail réamhshocraithe. Má tá plean in úsáid agat, ta
 
 ## quota.apikey
 
-Má shíníonn tú isteach le do phlean, taispeánann `lumo-cli keys` na heochracha agus a ndátaí éaga. Taispeánann `lumo-cli keys create "laptop"` eochair nua uair amháin agus scriosann `lumo-cli keys delete laptop` í. Chun creidiúintí API a úsáid in áit an phlean réamhshocraithe, sábháil eochair le `lumo-cli login --with-api-key` agus roghnaigh í le `lumo-cli --auth api-key`.
+Má shíníonn tú isteach le do phlean, taispeánann `lumo-cli keys` na heochracha agus a ndátaí éaga. Taispeánann `lumo-cli keys create "laptop"` eochair nua uair amháin agus scriosann `lumo-cli keys delete laptop` í. Chun creidiúintí API a úsáid in áit an phlean réamhshocraithe, sábháil eochair le `lumo-cli keys add` agus roghnaigh í le `lumo-cli --auth api-key`. Ní bhíonn an eochair le feiceáil agus tú á clóscríobh. Is féidir an eochair a chur chuig an ordú trí phíopa freisin. Baineann `lumo-cli keys forget` an eochair shábháilte den ríomhaire seo.
+
+Le heochair, taispeánann an líne stádais na creidiúintí API a caitheadh sa seisiún seo. Má tá tú sínithe isteach le do phlean freisin, taispeánann sí an t-iarmhéid atá fágtha nó an méid a caitheadh an mhí seo, ag brath ar na sonraí a thugann Proton. Rith `lumo-cli status` chun caiteachas na míosa a sheiceáil.
 
 ## quota.rounds
 
@@ -336,26 +338,38 @@ Má tá plean in úsáid agat, déan an freagra deireanach a rátáil le `/feedb
 
 ## benchmark.title
 
-Tástáil chomparáideach ar na samhlacha
+Comparáid idir gníomhairí
 
 ## benchmark.caption
 
-Déantar comparáid idir scóir, líon teachtaireachtaí agus meánamanna sé chumraíocht ar chúig thasc.
+Léiríonn an tábla meánghrád an mheasúnaithe dhaill agus meánáit gach ceann de na ceithre ghníomhaire ar dheich dtasc, mar aon lena shamhail agus a mhodh rochtana.
 
 ## benchmark.results
 
-Ar an 12 Nollaig 2026, thug an tionscadal scór idir 0 agus 1 ar chúig thasc le seiceálacha uathoibríocha. Rith gach cumraíocht an tasc ríomhchláraithe uair amháin, le teorainn 20 teachtaireacht, agus gach tasc eile faoi dhó. Cuireann méid beag an tsampla teorainn leis na comparáidí.
+Faigheann gach gníomhaire an t-iarratas céanna agus na comhaid chéanna i bhfillteán nua. Níl teorainn ama ná teorainn le líon na gcéimeanna. Braitheann na seiceálacha uathoibríocha ar an tasc. Mar shampla, ritear tástálacha folaithe nó tomhaistear leathanaigh ar leithead scáileáin fóin. Scrúdaíonn Claude Code agus Codex na torthaí anaithnidithe in ord randamach, gach ceann acu ar leith. Tugann siad gráid ó 0 go 10 agus cuireann siad na torthaí in ord fiúntais. I ngach rith, taifeadtar réasúnaíocht an ghníomhaire, na glaonna ar uirlisí agus na torthaí.
 
-| Cumraíocht | Taighde | Eagarthóireacht | Scríbhneoireacht | Ríomhchlárú | Breithiúnas | Meánscór | Iomlán teachtaireachtaí | Meánam |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Max | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 34 | 52 s |
-| Max le réasúnaíocht | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 35 | 84 s |
-| Lite | 1.00 | 1.00 | 1.00 | 1.00 | 0.80 | 0.96 | 40 | 27 s |
-| Lite le réasúnaíocht | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 33 | 35 s |
-| Preview | 1.00 | 0.90 | 1.00 | 1.00 | 1.00 | 0.98 | 31 | 22 s |
-| Apertus | 0.44 | 0.00 | 0.75 | 0.00 | 0.00 | 0.24 | 20 | 27 s |
+| Gníomhaire | Grád sa mheasúnú dall (0–10) | Meánáit | Samhail agus rochtain |
+| --- | ---: | ---: | --- |
+| Claude Code 2.1.353 | 8.9 | 1.6 | Opus |
+| Codex CLI 0.179.0 | 8.4 | 2.4 | gpt-6.2-astra, effort high |
+| lumo-cli 0.17.2 | 8.1 | 2.5 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7.3 | 3.5 | `lumo-max`, Lumo API key |
 
-[Tascanna, torthaí agus teorainneacha na tástála (in Iodáilis)](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md)
+Ar an 19 Nollaig 2026, tháinig lumo-cli i ndiaidh Claude Code agus Codex ach roimh Lumo Code ar na deich dtasc seo. Sa chomparáid idir trí ghníomhaire, fuair lumo-cli 0.17.1 meánghrád 7.9 thar dhá rith. Le ceartúcháin 0.17.2, fuair sé 8.0 agus ansin 8.3 sa dara rith. Fuair 0.17.2 grád 8.1 sa chomparáid idir ceithre ghníomhaire.
+
+Thug na moltóirí faoi deara go raibh ráitis ag teacht salach ar na sonraí sa chomhad CSV, go raibh figiúirí míchearta ar an deais agus gur chaill lumo-cli toradh idir céimeanna. Rith nó dhó a bhí i ngach sraith. Bhí na moltóirí ar mhalairt tuairime, agus d’athraigh an grád don obair chéanna suas le 0.2 pointe ó chomparáid go chéile. Sa chomparáid ar an 19 Nollaig, úsáideadh rití Claude Code agus Codex ón 18 Nollaig arís.
+
+[Modhanna agus torthaí iomlána na comparáide](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+
+## benchmark.roadmap.title
+
+Plean oibre na comparáide
+
+## benchmark.roadmap
+
+Ó leagan 0.17.2, déanann lumo-cli seiceálacha sula ndeir sé go bhfuil an obair críochnaithe agus tomhaiseann sé leathanaigh ag leithid ó 320 picteilín ar aghaidh. Coinníonn leagan 0.18.0 nótaí oibre idir céimeanna, cuireann sé glaonna neamhspleácha ar uirlisí san aon fhreagra amháin agus tugann sé rabhadh má dhéantar glaonna arís.
+
+Nuair a athshocrófar cuóta an phlean, tá sé beartaithe ag an tionscadal gach malairt de 0.18 a rith faoi dhó. Tá sé beartaithe freisin ráitis a sheiceáil i gcoinne na sonraí, líon na gcéimeanna i dtascanna fada a laghdú agus feabhas a chur ar an gcaoi a léann Lumo íomhánna. Ní chuirtear athruithe in oiriúint do thascanna na comparáide riamh. Ní choinnítear athrú ginearálta ach amháin má fhanann na gráid sa mheasúnú dall mar atá nó má fheabhsaíonn siad.
 
 ## faq.title
 
@@ -397,7 +411,7 @@ Rith `lumo-cli --version` chun an leagan suiteáilte a fheiceáil nó `lumo-cli 
 
 ## nav.all
 
-[Suiteáil lumo-cli](#installtitle) · [An chéad seisiún](#starttitle) · [Athrú mar shampla](#exampletitle) · [Ceadanna](#permissionstitle) · [Sonraí agus stóráil](#datatitle) · [Comhtháthú](#integrationstitle) · [Samhlacha agus cuótaí](#quotatitle) · [Tástáil chomparáideach](#benchmarktitle) · [Ceisteanna coitianta](#faqtitle)
+[Suiteáil lumo-cli](#installtitle) · [An chéad seisiún](#starttitle) · [Athrú mar shampla](#exampletitle) · [Ceadanna](#permissionstitle) · [Sonraí agus stóráil](#datatitle) · [Comhtháthú](#integrationstitle) · [Samhlacha agus cuótaí](#quotatitle) · [Comparáid idir gníomhairí](#benchmarktitle) · [Ceisteanna coitianta](#faqtitle)
 
 ## data.replay
 

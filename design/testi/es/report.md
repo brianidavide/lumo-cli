@@ -48,3 +48,9 @@ Se revisaron los 10 bloques actualizados de la página, la descripción de Softw
 El recuento excluye las tablas, los bloques de código y los destinos de los enlaces. Cada fragmento de código en línea cuenta como una palabra. El título de búsqueda tiene 57 caracteres y la descripción de búsqueda, 155. Como `controlli.py` solo admite inglés e italiano, el español se revisó mediante lectura y cotejo con el original.
 
 Se mantuvo el tuteo. «Steers the current reply» se tradujo como «Lumo tiene en cuenta tu mensaje en el siguiente paso». Se usó «catálogo» para el lugar desde el que se instalan plugins y se conservó `marketplace` en los comandos. No quedan dudas de traducción.
+
+## Aggiornamento v0.18 (benchmark)
+
+Se revisaron siete bloques de la página y una línea de `llms.txt`. Los siete bloques suman 522 palabras y la línea del índice, 20. El recuento incluye las etiquetas de los enlaces, excluye la tabla y los destinos de los enlaces y cuenta cada fragmento de código en línea como una palabra. Los otros 65 bloques de la página conservan su texto. Las cuatro filas y las dos columnas de cifras coinciden con el original, con coma decimal en español.
+
+Se mantuvo el tuteo en las instrucciones sobre la clave. «Nota a ciegas» es la nota que asigna cada evaluador sin saber qué agente entregó el trabajo. «Puesto medio» indica la posición en la clasificación. Los valores de la columna «Modelo y acceso» conservan la forma inglesa. Como `controlli.py` no admite español, la revisión lingüística se hizo por lectura y cotejo con el original. No quedan dudas de traducción.

@@ -314,7 +314,9 @@ Domyślny model to `lumo-max`. Przy korzystaniu z planu wiersz stanu podaje osob
 
 ## quota.apikey
 
-Po zalogowaniu w ramach planu polecenie `lumo-cli keys` wyświetla klucze i daty ich wygaśnięcia. Polecenie `lumo-cli keys create "laptop"` wyświetla nowy klucz tylko raz, a `lumo-cli keys delete laptop` go usuwa. Aby przejść z domyślnego rozliczenia w ramach planu na kredyty API, należy zapisać klucz poleceniem `lumo-cli login --with-api-key` i wybrać go za pomocą `lumo-cli --auth api-key`.
+Po zalogowaniu w ramach planu polecenie `lumo-cli keys` wyświetla klucze i daty ich wygaśnięcia. Polecenie `lumo-cli keys create "laptop"` wyświetla nowy klucz tylko raz, a `lumo-cli keys delete laptop` go usuwa. Aby przejść z domyślnego rozliczenia w ramach planu na kredyty API, należy zapisać klucz poleceniem `lumo-cli keys add` i wybrać go za pomocą `lumo-cli --auth api-key`. Podczas wpisywania klucz pozostaje niewidoczny. Można go również przekazać przez potok. Polecenie `lumo-cli keys forget` usuwa zapisany klucz z tego komputera.
+
+Przy korzystaniu z klucza wiersz stanu pokazuje liczbę kredytów API zużytych w sesji. Po zalogowaniu również w ramach planu pokazuje dostępne saldo lub zużycie w danym miesiącu, zależnie od danych udostępnionych przez Proton. Miesięczne zużycie można sprawdzić poleceniem `lumo-cli status`.
 
 ## quota.rounds
 
@@ -336,26 +338,38 @@ Osoby korzystające z planu mogą ocenić ostatnią odpowiedź poleceniem `/feed
 
 ## benchmark.title
 
-Porównanie modeli
+Porównanie agentów
 
 ## benchmark.caption
 
-Test porównuje wyniki, liczbę wiadomości i średni czas wykonania dla sześciu konfiguracji i pięciu zadań.
+Tabela porównuje średnie oceny anonimowych prac i średnie miejsca czterech agentów w dziesięciu zadaniach. Podaje też modele i sposoby dostępu.
 
 ## benchmark.results
 
-12 grudnia 2026 r. zespół projektu automatycznie ocenił wykonanie pięciu zadań w skali od 0 do 1. W każdej konfiguracji zadanie programistyczne wykonano raz, z limitem 20 wiadomości, a każde z pozostałych zadań dwukrotnie. Mała próba ogranicza możliwość porównywania wyników.
+Każdy agent otrzymuje to samo polecenie i te same pliki w nowym folderze, bez ograniczeń czasu ani liczby kroków. Automatyczne kontrole zależą od zadania. Obejmują m.in. uruchamianie ukrytych testów i pomiary stron przy szerokości ekranu telefonu. Claude Code i Codex osobno przeglądają anonimowe prace w losowej kolejności. Każdy z nich przyznaje oceny od 0 do 10 i ustala kolejność prac. Z każdego przebiegu pozostaje też zapis rozumowania agenta, wywołań narzędzi i ich wyników.
 
-| Konfiguracja | Wyszukiwanie informacji | Redakcja | Pisanie | Programowanie | Ocena | Średni wynik | Łączna liczba wiadomości | Średni czas |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Max | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 34 | 52 s |
-| Max z rozumowaniem | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 35 | 84 s |
-| Lite | 1.00 | 1.00 | 1.00 | 1.00 | 0.80 | 0.96 | 40 | 27 s |
-| Lite z rozumowaniem | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 33 | 35 s |
-| Preview | 1.00 | 0.90 | 1.00 | 1.00 | 1.00 | 0.98 | 31 | 22 s |
-| Apertus | 0.44 | 0.00 | 0.75 | 0.00 | 0.00 | 0.24 | 20 | 27 s |
+| Agent | Ocena anonimowej pracy (0–10) | Średnie miejsce | Model i sposób dostępu |
+| --- | ---: | ---: | --- |
+| Claude Code 2.1.353 | 8,9 | 1,6 | Opus |
+| Codex CLI 0.179.0 | 8,4 | 2,4 | gpt-6.2-astra, effort high |
+| lumo-cli 0.17.2 | 8,1 | 2,5 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7,3 | 3,5 | `lumo-max`, Lumo API key |
 
-[Zadania testowe, wyniki i ograniczenia (po włosku)](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md)
+19 grudnia 2026 r. w tych dziesięciu zadaniach lumo-cli zajął miejsce za Claude Code i Codex, a przed Lumo Code. W porównaniu trzech agentów lumo-cli 0.17.1 uzyskał średnio 7,9 w dwóch przebiegach. Po poprawkach w wersji 0.17.2 otrzymał 8,0, a w powtórzeniu 8,3. W porównaniu czterech agentów wersja 0.17.2 uzyskała 8,1.
+
+Oceniający znaleźli stwierdzenia sprzeczne z danymi w pliku CSV, błędne liczby na pulpicie oraz ustalenie, które lumo-cli zgubił między krokami. Każda seria obejmowała jeden lub dwa przebiegi. Oceny obu sędziów się różniły, a ocena tej samej pracy zmieniała się między porównaniami nawet o 0,2 punktu. W porównaniu z 19 grudnia ponownie wykorzystano wyniki przebiegów Claude Code i Codex z 18 grudnia.
+
+[Pełny opis metody i wyniki porównania](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+
+## benchmark.roadmap.title
+
+Plan dalszych prac
+
+## benchmark.roadmap
+
+Od wersji 0.17.2 agent sprawdza wyniki przed zgłoszeniem ukończenia pracy i mierzy strony od szerokości 320 pikseli. Wersja 0.18.0 zachowuje notatki robocze między krokami, grupuje niezależne wywołania narzędzi w jednej odpowiedzi i ostrzega o powtarzających się wywołaniach.
+
+Po odnowieniu limitu planu zespół planuje dwa przebiegi dla każdego wariantu wersji 0.18. Kolejne plany obejmują weryfikację stwierdzeń na podstawie danych, zmniejszenie liczby kroków przy długich zadaniach i poprawę odczytu obrazów przez Lumo. Zespół nigdy nie dostosowuje zmian do zadań testowych. Zachowuje zmiany o ogólnym zastosowaniu tylko wtedy, gdy oceny anonimowych prac utrzymują się lub rosną.
 
 ## faq.title
 
@@ -397,7 +411,7 @@ Polecenie `lumo-cli --version` podaje zainstalowaną wersję, a `lumo-cli update
 
 ## nav.all
 
-[Instalacja lumo-cli](#installtitle) · [Pierwsza sesja](#starttitle) · [Przykład edycji](#exampletitle) · [Uprawnienia](#permissionstitle) · [Przechowywanie danych](#datatitle) · [Integracje](#integrationstitle) · [Modele i limity](#quotatitle) · [Porównanie modeli](#benchmarktitle) · [FAQ](#faqtitle)
+[Instalacja lumo-cli](#installtitle) · [Pierwsza sesja](#starttitle) · [Przykład edycji](#exampletitle) · [Uprawnienia](#permissionstitle) · [Przechowywanie danych](#datatitle) · [Integracje](#integrationstitle) · [Modele i limity](#quotatitle) · [Porównanie agentów](#benchmarktitle) · [FAQ](#faqtitle)
 
 ## data.replay
 

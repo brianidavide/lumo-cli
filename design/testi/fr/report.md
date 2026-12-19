@@ -30,3 +30,9 @@ Vérification des dix blocs mis à jour. Les deux exemples de commandes et les 6
 Le titre pour la recherche compte 58 caractères, sa description 154 et celle de l’application 155. Le français ne figure pas parmi les langues de `controlli.py`. La relecture a porté en particulier sur le vouvoiement et les conditions dans lesquelles la CLI demande une autorisation.
 
 Dans le passage sur la touche Enter, « votre message devient la requête suivante » précise ce que devient le texte saisi si Lumo termine sa réponse entre-temps.
+
+## Aggiornamento v0.18 (benchmark)
+
+Les sept blocs concernés et la ligne de `llms.txt` ont été comparés à l’anglais. Les quatre agents et les huit valeurs de note et de rang concordent, avec la virgule décimale en français. Les quatre cellules « Modèle et accès » gardent les libellés anglais que vérifie la compilation. Les sept commandes du passage sur la clé API sont identiques à celles de la source.
+
+Le texte conserve le vouvoiement. « Note à l’aveugle » indique que les juges ignorent quel agent a produit chaque résultat. Le français ne figure pas parmi les langues de `controlli.py`. La relecture a porté sur les conditions d’affichage des crédits, la chronologie des essais et la distinction entre versions publiées et travaux prévus. Aucun doute en suspens.

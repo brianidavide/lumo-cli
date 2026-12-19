@@ -314,7 +314,9 @@ Modelos, quota e créditos de API
 
 ## quota.apikey
 
-Se iniciares sessão com o plano, `lumo-cli keys` lista as chaves e as datas de validade. O comando `lumo-cli keys create "laptop"` mostra a nova chave uma única vez e `lumo-cli keys delete laptop` elimina-a. Para passar do plano predefinido para créditos de API, guarda uma chave com `lumo-cli login --with-api-key` e seleciona-a com `lumo-cli --auth api-key`.
+Se iniciares sessão com o plano, `lumo-cli keys` lista as chaves e as datas de validade. O comando `lumo-cli keys create "laptop"` mostra a nova chave uma única vez e `lumo-cli keys delete laptop` elimina-a. Para passar do plano predefinido para créditos de API, guarda uma chave com `lumo-cli keys add` e seleciona-a com `lumo-cli --auth api-key`. A chave fica oculta enquanto a introduzes. O comando também aceita a chave através de um pipe. Para remover deste computador a chave guardada, usa `lumo-cli keys forget`.
+
+Com uma chave, a linha de estado mostra os créditos de API gastos na sessão. Se também tiveres sessão iniciada com o plano, mostra o saldo restante ou o consumo do mês, consoante os dados que a Proton disponibilizar. Consulta o consumo do mês com `lumo-cli status`.
 
 ## quota.rounds
 
@@ -336,26 +338,38 @@ Com um plano, avalia a última resposta com `/feedback up` ou `/feedback down`. 
 
 ## benchmark.title
 
-Teste comparativo de modelos
+Comparação de agentes
 
 ## benchmark.caption
 
-O teste compara pontuações, números de mensagens e tempos médios em seis configurações e cinco tarefas.
+A tabela compara quatro agentes pela nota média na avaliação cega e pela posição média em dez tarefas e indica os modelos e as formas de acesso.
 
 ## benchmark.results
 
-Em 12 de dezembro de 2026, o projeto avaliou cinco tarefas numa escala de 0 a 1 com verificações automáticas. Cada configuração executou a tarefa de programação uma vez, com um limite de 20 mensagens. Executou as restantes tarefas duas vezes cada. A pequena dimensão da amostra limita a comparação.
+Cada agente recebe o mesmo pedido e os mesmos ficheiros numa pasta nova, sem limite de tempo ou de passos. As verificações automáticas variam consoante a tarefa e incluem testes ocultos e medições de páginas à largura de um telemóvel. Claude Code e Codex examinam, cada um por si, os resultados anónimos por ordem aleatória, atribuem-lhes notas de 0 a 10 e ordenam-nos. Cada execução regista também o raciocínio do agente, as chamadas a ferramentas e os resultados.
 
-| Configuração | Pesquisa | Edição | Redação | Programação | Discernimento | Pontuação média | Total de mensagens | Tempo médio |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Max | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 34 | 52 s |
-| Max com raciocínio | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 35 | 84 s |
-| Lite | 1.00 | 1.00 | 1.00 | 1.00 | 0.80 | 0.96 | 40 | 27 s |
-| Lite com raciocínio | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 33 | 35 s |
-| Preview | 1.00 | 0.90 | 1.00 | 1.00 | 1.00 | 0.98 | 31 | 22 s |
-| Apertus | 0.44 | 0.00 | 0.75 | 0.00 | 0.00 | 0.24 | 20 | 27 s |
+| Agente | Nota na avaliação cega (0–10) | Posição média | Modelo e acesso |
+| --- | ---: | ---: | --- |
+| Claude Code 2.1.353 | 8,9 | 1,6 | Opus |
+| Codex CLI 0.179.0 | 8,4 | 2,4 | gpt-6.2-astra, effort high |
+| lumo-cli 0.17.2 | 8,1 | 2,5 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7,3 | 3,5 | `lumo-max`, Lumo API key |
 
-[Tarefas, resultados e limitações do teste (em italiano)](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md)
+Em 19 de dezembro de 2026, no conjunto das dez tarefas, o lumo-cli ficou atrás do Claude Code e do Codex e à frente do Lumo Code. Na comparação entre três agentes, o lumo-cli 0.17.1 obteve uma média de 7,9 em duas execuções. Com as correções da versão 0.17.2, obteve 8,0 e, na repetição, 8,3. Na comparação entre quatro agentes, a versão 0.17.2 obteve 8,1.
+
+Os avaliadores encontraram afirmações que os dados do CSV contradiziam, valores errados no painel e uma conclusão que o lumo-cli perdeu entre passos. Cada série teve uma ou duas execuções. Os avaliadores divergiram e a nota do mesmo trabalho variou até 0,2 pontos entre comparações. A comparação de 19 de dezembro reutilizou as execuções do Claude Code e do Codex de 18 de dezembro.
+
+[Método e resultados completos da comparação](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+
+## benchmark.roadmap.title
+
+Roteiro da comparação
+
+## benchmark.roadmap
+
+A versão 0.17.2 passou a verificar o trabalho antes de o dar por concluído e a medir as páginas a partir de 320 píxeis de largura. A versão 0.18.0 conserva notas de trabalho entre passos, agrupa chamadas independentes a ferramentas na mesma resposta e avisa quando há chamadas repetidas.
+
+Quando a quota do plano for reposta, o projeto prevê duas execuções por variante da versão 0.18. Está também previsto verificar as afirmações com base nos dados, reduzir os passos nas tarefas longas e melhorar a leitura de imagens pelo Lumo. O projeto nunca adapta as alterações às tarefas do teste e só mantém alterações de aplicação geral se as notas da avaliação cega se mantiverem ou melhorarem.
 
 ## faq.title
 
@@ -397,7 +411,7 @@ Executa `lumo-cli --version` para ver a versão instalada ou `lumo-cli update --
 
 ## nav.all
 
-[Instalar lumo-cli](#installtitle) · [Primeira sessão](#starttitle) · [Exemplo de edição](#exampletitle) · [Permissões](#permissionstitle) · [Dados e armazenamento](#datatitle) · [Integrações](#integrationstitle) · [Modelos e quota](#quotatitle) · [Teste comparativo](#benchmarktitle) · [FAQ](#faqtitle)
+[Instalar lumo-cli](#installtitle) · [Primeira sessão](#starttitle) · [Exemplo de edição](#exampletitle) · [Permissões](#permissionstitle) · [Dados e armazenamento](#datatitle) · [Integrações](#integrationstitle) · [Modelos e quota](#quotatitle) · [Comparação de agentes](#benchmarktitle) · [FAQ](#faqtitle)
 
 ## data.replay
 

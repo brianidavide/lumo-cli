@@ -13,7 +13,7 @@ CLI běží v Linuxu, macOS a Windows. V každém požadavku na Lumo šifruje ob
 
 - [Poznámky k protokolu](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md): Přihlášení, šifrování chatu, kvóty a práce s obrázky. Italsky.
 - [Příručka k pluginům](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/plugin.md): Instalace pluginů ze složky, repozitáře Git nebo tržiště a nastavení pluginu pro lumo-cli.
-- [Srovnávací test modelů](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md): Výsledky úloh, počty zpráv, naměřené časy a velikost vzorku. Italsky.
+- [Srovnání agentů](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark) porovnává známky, které čtyři agenti získali v deseti úlohách při hodnocení naslepo, a popisuje plánované změny.
 - [Plán vývoje](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md): Milníky s termíny a známá omezení.
 
 ## Projekt

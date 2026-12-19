@@ -314,7 +314,9 @@ Modeller, kvoter och API-krediter
 
 ## quota.apikey
 
-Om du är inloggad med ett abonnemang listar `lumo-cli keys` dina nycklar och deras utgångsdatum. `lumo-cli keys create "laptop"` visar en ny nyckel en enda gång, och `lumo-cli keys delete laptop` tar bort den. Abonnemanget används som standard. För att byta till API-krediter, spara en nyckel med `lumo-cli login --with-api-key` och välj den med `lumo-cli --auth api-key`.
+Om du är inloggad med ett abonnemang listar `lumo-cli keys` dina nycklar och deras utgångsdatum. `lumo-cli keys create "laptop"` visar en ny nyckel en enda gång, och `lumo-cli keys delete laptop` tar bort den. Abonnemanget används som standard. Vill du byta till API-krediter sparar du en nyckel med `lumo-cli keys add` och väljer den med `lumo-cli --auth api-key`. Nyckeln visas inte när du skriver in den. Kommandot kan också läsa nyckeln via en pipe. Med `lumo-cli keys forget` tar du bort den sparade nyckeln från den här datorn.
+
+När du använder en nyckel visar statusraden hur många API-krediter du har förbrukat under sessionen. Om du också är inloggad med abonnemanget visas antingen återstående saldo eller månadens förbrukning, beroende på vilka uppgifter Proton lämnar. Kör `lumo-cli status` för att se månadens förbrukning.
 
 ## quota.rounds
 
@@ -336,26 +338,38 @@ Med ett abonnemang kan du betygsätta det senaste svaret med `/feedback up` elle
 
 ## benchmark.title
 
-Jämförelse av modeller
+Jämförelse av agenter
 
 ## benchmark.caption
 
-Testet jämför poäng, antal meddelanden och genomsnittlig tid för sex konfigurationer och fem uppgifter.
+Tabellen visar fyra agenters genomsnittliga betyg vid blindbedömning och deras genomsnittliga placering på tio uppgifter, samt vilka modeller och åtkomstsätt de använde.
 
 ## benchmark.results
 
-Den 12 december 2026 poängsatte projektet fem uppgifter från 0 till 1 med automatiska kontroller. Varje konfiguration körde programmeringsuppgiften en gång, med en gräns på 20 meddelanden, och de andra uppgifterna två gånger var. Det lilla underlaget begränsar jämförelsen.
+Varje agent får samma instruktion och filer i en ny mapp, utan gräns för tid eller antal steg. De automatiska kontrollerna varierar med uppgiften. De kan exempelvis köra dolda tester eller mäta webbsidor vid mobilbredd. Claude Code och Codex granskar var för sig de anonymiserade resultaten i slumpmässig ordning, sätter betyg från 0 till 10 och rangordnar dem. Vid varje körning registreras också agentens resonemang, verktygsanrop och resultat.
 
-| Konfiguration | Informationssökning | Redigering | Skrivande | Programmering | Omdöme | Medelpoäng | Meddelanden totalt | Medeltid |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Max | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 34 | 52 s |
-| Max med resonemang | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 35 | 84 s |
-| Lite | 1.00 | 1.00 | 1.00 | 1.00 | 0.80 | 0.96 | 40 | 27 s |
-| Lite med resonemang | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 33 | 35 s |
-| Preview | 1.00 | 0.90 | 1.00 | 1.00 | 1.00 | 0.98 | 31 | 22 s |
-| Apertus | 0.44 | 0.00 | 0.75 | 0.00 | 0.00 | 0.24 | 20 | 27 s |
+| Agent | Betyg vid blindbedömning (0–10) | Genomsnittlig placering | Modell och åtkomst |
+| --- | ---: | ---: | --- |
+| Claude Code 2.1.353 | 8,9 | 1,6 | Opus |
+| Codex CLI 0.179.0 | 8,4 | 2,4 | gpt-6.2-astra, effort high |
+| lumo-cli 0.17.2 | 8,1 | 2,5 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7,3 | 3,5 | `lumo-max`, Lumo API key |
 
-[Uppgifter, resultat och begränsningar (på italienska)](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md)
+Den 19 december 2026 placerade sig lumo-cli efter Claude Code och Codex och före Lumo Code på de tio uppgifterna. I jämförelsen med tre agenter fick lumo-cli 0.17.1 i genomsnitt 7,9 över två körningar. Med rättningarna i 0.17.2 blev betyget 8,0 och vid nästa körning 8,3. I jämförelsen med fyra agenter fick 0.17.2 betyget 8,1.
+
+Bedömarna hittade påståenden som stred mot uppgifterna i CSV-filen, felaktiga siffror i en översiktsvy och ett resultat som lumo-cli tappade bort mellan två steg. Varje serie omfattade en eller två körningar. Bedömarna var oense. Betyget för samma arbete skilde sig med upp till 0,2 mellan jämförelserna. I jämförelsen den 19 december återanvändes körningarna för Claude Code och Codex från den 18 december.
+
+[Metod och fullständiga resultat](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+
+## benchmark.roadmap.title
+
+Färdplan för jämförelsen
+
+## benchmark.roadmap
+
+Version 0.17.2 införde kontroller innan agenten meddelar att arbetet är klart och mätningar av webbsidor från 320 pixlars bredd. Version 0.18.0 sparar arbetsanteckningar mellan stegen, samlar oberoende verktygsanrop i samma svar och varnar för upprepade anrop.
+
+När abonnemangets kvot återställs planerar projektet två körningar per variant av 0.18. I planerna ingår också att kontrollera påståenden mot underlaget, använda färre steg för långa uppgifter och förbättra Lumos bildtolkning. Projektet anpassar aldrig ändringarna till testuppgifterna och behåller generella ändringar bara om betygen vid blindbedömning är oförändrade eller högre.
 
 ## faq.title
 
@@ -397,7 +411,7 @@ Kör `lumo-cli --version` för att se vilken version du har installerad eller `l
 
 ## nav.all
 
-[Installera lumo-cli](#installtitle) · [Första sessionen](#starttitle) · [Exempel på filändring](#exampletitle) · [Behörigheter](#permissionstitle) · [Data och lagring](#datatitle) · [Integrationer](#integrationstitle) · [Modeller och kvoter](#quotatitle) · [Modelljämförelse](#benchmarktitle) · [Vanliga frågor](#faqtitle)
+[Installera lumo-cli](#installtitle) · [Första sessionen](#starttitle) · [Exempel på filändring](#exampletitle) · [Behörigheter](#permissionstitle) · [Data och lagring](#datatitle) · [Integrationer](#integrationstitle) · [Modeller och kvoter](#quotatitle) · [Jämförelse av agenter](#benchmarktitle) · [Vanliga frågor](#faqtitle)
 
 ## data.replay
 

@@ -2,7 +2,7 @@
 <html lang="da" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="lumo-cli-version" content="0.16.1">
+<meta name="lumo-cli-version" content="0.18.0">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="text-scale" content="scale">
 <title>lumo-cli | Uofficiel terminalagent til Proton Lumo</title>
@@ -78,22 +78,22 @@
 <meta name="twitter:description" content="Uafhængig CLI til Proton Lumo på Linux, macOS og Windows. Læs og ret lokale filer med dit abonnement (standard) eller en API-nøgle, der bruger kreditter.">
 <meta name="twitter:image" content="https://brianidavide.github.io/lumo-cli/assets/og.png">
 <meta name="twitter:image:alt" content="lumo-cli. Uofficiel terminalagent til Proton Lumo.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.16.1","description":"En uofficiel terminalagent til Proton Lumo. Den læser og redigerer filer, søger i kode og på nettet og kører shellkommandoer til skriveopgaver, research og udvikling. Brug dit Lumo-abonnement eller en API-nøgle til Lumo.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"Hent lumo-cli","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/da/","inLanguage":"da","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.18.0","description":"En uofficiel terminalagent til Proton Lumo. Den læser og redigerer filer, søger i kode og på nettet og kører shellkommandoer til skriveopgaver, research og udvikling. Brug dit Lumo-abonnement eller en API-nøgle til Lumo.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"Hent lumo-cli","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/da/","inLanguage":"da","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Koster lumo-cli noget, eller kræver det API-kreditter?","acceptedAnswer":{"@type":"Answer","text":"CLI'en er gratis og har åben kildekode. Som standard deler den abonnementets kvote med Lumos webapp. Hvis du bruger en API-nøgle til Lumo, bruger du API-kreditter."}},{"@type":"Question","name":"Hvem håndterer min adgangskode til Proton?","acceptedAnswer":{"@type":"Answer","text":"Du logger ind hos Proton i en browser. Proton håndterer din adgangskode, din tofaktorgodkendelse og dine adgangsnøgler. CLI'en modtager sessionstokens."}},{"@type":"Question","name":"Hvor gemmer CLI'en mine logintokens?","acceptedAnswer":{"@type":"Answer","text":"CLI'en bruger macOS Keychain eller Linux Secret Service, når de er tilgængelige. På Windows eller uden en nøglering gemmer den tokens i ~/.config/lumo-cli/session.json. En gemt API-nøgle til Lumo opbevares på samme måde, med api-key.json ved lagring i en fil. Kør lumo-cli status for at se, hvor oplysningerne gemmes."}}],"url":"https://brianidavide.github.io/lumo-cli/da/","inLanguage":"da"}</script>
 <link rel="stylesheet" href="../assets/fonts.css?v=2b8a0a0f">
 <link rel="stylesheet" href="../assets/tokens.css?v=a325ab0b">
 <link rel="stylesheet" href="../assets/componenti.css?v=0019e607">
-<link rel="stylesheet" href="../assets/pagina.css?v=38f6021a">
+<link rel="stylesheet" href="../assets/pagina.css?v=43b53a65">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-copia-fatta="Kopieret til udklipsholderen" data-copia-fallita="Kopieringen mislykkedes. Markér teksten, og kopiér den manuelt.">
 <a class="salta" href="#principale">Gå til indhold</a>
 
 <header class="testata entra" style="--i:0">
-  <a class="marchio" href="./" aria-label="lumo-cli v0.16.1">
+  <a class="marchio" href="./" aria-label="lumo-cli v0.18.0">
     <span class="marchio__gatto" aria-hidden="true"> /\_/\
 ( •ᴥ• )</span>
-    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.16.1</span></span>
+    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.18.0</span></span>
   </a>
   <div class="testata__voci">
     <nav class="menu" aria-label="Sidens afsnit" data-aperto="false">
@@ -106,7 +106,7 @@
         <li><a href="#datatitle">Data og lagring</a></li>
         <li class="testata__voce--menu"><a href="#integrationstitle">Integrationer</a></li>
         <li class="testata__voce--menu"><a href="#quotatitle">Modeller og kvoter</a></li>
-        <li class="testata__voce--menu"><a href="#benchmarktitle">Modelsammenligning</a></li>
+        <li class="testata__voce--menu"><a href="#benchmarktitle">Sammenligning af agenter</a></li>
         <li><a href="#faqtitle">Spørgsmål og svar</a></li>
       </ul>
     </nav>
@@ -151,7 +151,7 @@
 <section class="eroe" aria-labelledby="titolo">
   <div class="eroe__testo">
     <h1 class="titolo entra" id="titolo" style="--i:1"><span class="titolo__nome">lumo-cli</span>, en uofficiel terminalagent til Proton Lumo</h1>
-    <p class="guida entra" style="--i:2"><span class="intero">lumo-cli</span> er et uafhængigt projekt uden tilknytning til Proton. Læs og rediger projektfiler, søg i kode og kør kommandoer med dit <span class="intero">Lumo-abonnement</span> eller en <span class="intero">API-nøgle</span> til Lumo. Vejledningen gælder v0.16.1.</p>
+    <p class="guida entra" style="--i:2"><span class="intero">lumo-cli</span> er et uafhængigt projekt uden tilknytning til Proton. Læs og rediger projektfiler, søg i kode og kør kommandoer med dit <span class="intero">Lumo-abonnement</span> eller en <span class="intero">API-nøgle</span> til Lumo. Vejledningen gælder v0.18.0.</p>
     <div class="azioni entra" style="--i:3">
       <a class="comando" href="#installtitle">Installer til Linux, macOS eller Windows <span class="comando__freccia" aria-hidden="true">↓</span></a>
       <div class="riga-comando"><code class="riga-comando__testo" id="cmd-npm">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm" aria-label="Kopiér til udklipsholderen"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
@@ -169,8 +169,8 @@
           <span class="banner__largo banner__gatto"><span class="t-violetto">  /\_/\  </span>
 <span class="t-viola"> ( •ᴥ• ) </span>
 <span class="t-viola"> ╰─────╯ </span></span>
-          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.16.1</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
-          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.16.1</span>
+          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.0</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
+          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.0</span>
 lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span>
         </div>
         <div data-righe>
@@ -229,7 +229,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
           <div class="riga-comando riga-comando--largo"><code class="riga-comando__testo" id="cmd-npm-2">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm-2" aria-label="Kopiér til udklipsholderen"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
         </div>
         <div class="schede__pannello" role="tabpanel" id="p-arch" aria-labelledby="s-arch" tabindex="0">
-          <p>Hvis du vil installere uden Node.js, kan du <a href="https://github.com/brianidavide/lumo-cli/releases/latest">hente arkivet med v0.16.1 til dit system</a>.</p>
+          <p>Hvis du vil installere uden Node.js, kan du <a href="https://github.com/brianidavide/lumo-cli/releases/latest">hente arkivet med v0.18.0 til dit system</a>.</p>
           <table class="archivi">
             <thead><tr><th scope="col">System</th><th scope="col">Arkivnavnets endelse</th></tr></thead>
             <tbody>
@@ -244,7 +244,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
         </div>
         <div class="schede__pannello" role="tabpanel" id="p-src" aria-labelledby="s-src" tabindex="0">
           <p>Byg denne version fra kildekoden med Node.js 22 eller nyere.</p>
-          <div class="blocco-comandi"><pre><code id="cmd-src">git clone --branch v0.16.1 https://github.com/brianidavide/lumo-cli.git
+          <div class="blocco-comandi"><pre><code id="cmd-src">git clone --branch v0.18.0 https://github.com/brianidavide/lumo-cli.git
 cd lumo-cli
 npm install
 npm run build
@@ -298,7 +298,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
           <p class="riga"><span class="t-debole">$</span> lumo-cli status</p>
           <p class="riga">Session: <span class="t-debole">…</span> · stored in <span class="t-debole">…</span></p>
           <p class="riga"><span class="t-debole">$</span> lumo-cli</p>
-          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.16.1</span></p>
+          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.0</span></p>
           <p class="riga">lumo-max <span class="t-debole">·</span> ask <span class="t-debole">·</span> <span class="t-debole">~/project</span></p>
         </div>
       </div>
@@ -377,7 +377,7 @@ lumo-cli export --json</code></pre><button class="copia" type="button" data-copi
       <div class="viaggio__lato viaggio__lato--la">
         <p class="viaggio__dove">Sendes til Lumo <code>lumo.proton.me</code></p>
         <p>I en <span class="intero">Lumo-session</span> kører fil- og shellværktøjer lokalt og sender resultaterne til Lumo. For hver chattanmodning til Lumo krypterer CLI'en beskedindholdet med en ny <span class="intero">AES-GCM-nøgle</span> og krypterer derefter nøglen til Lumo.</p>
-        <p>Værktøjsdefinitioner, herunder <span class="intero">MCP-definitioner</span>, sendes uden for det krypterede indhold. Undlad at skrive hemmeligheder i dem. Hooks og <span class="intero">MCP-servere</span> kan kontakte andre tjenester. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/protocollo-lumo.md">Protokolnoter (på italiensk)</a></p>
+        <p>Værktøjsdefinitioner, herunder <span class="intero">MCP-definitioner</span>, sendes uden for det krypterede indhold. Undlad at skrive hemmeligheder i dem. Hooks og <span class="intero">MCP-servere</span> kan kontakte andre tjenester. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.0/docs/protocollo-lumo.md">Protokolnoter (på italiensk)</a></p>
         <p>Med <code>--provider</code> modtager den valgte <span class="intero">OpenAI-kompatible</span> tjeneste beskeder og værktøjsresultater som JSON uden Lumos beskedkryptering. Du kan for eksempel få vist Ollamas modeller og starte en session.</p>
         <div class="blocco-comandi"><pre><code id="cmd-providers">lumo-cli models --provider ollama
 lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="button" data-copia="cmd-providers" aria-label="Kopiér til udklipsholderen"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
@@ -411,7 +411,7 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
       </div>
       <p>Programmer, der bruger Claude Codes <span class="intero">JSON-format</span> med én post pr. linje, kan starte CLI'en med disse flag.</p>
       <div class="riga-comando"><code class="riga-comando__testo" id="cmd-stream">lumo-cli --input-format stream-json --output-format stream-json</code><button class="copia" type="button" data-copia="cmd-stream" aria-label="Kopiér til udklipsholderen"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.16.1/integrations/reasonance/lumo.json">Konfigurationseksempel til Reasonance</a></p>
+      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.0/integrations/reasonance/lumo.json">Konfigurationseksempel til Reasonance</a></p>
     </div>
   </div>
 </section>
@@ -445,11 +445,11 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
     </div>
     <div class="quota__testo">
       <p><code>lumo-max</code> er standardmodellen. Hvis du bruger et abonnement, viser statuslinjen separate saldi for Max og Lite. <code>lumo-lite</code>, <code>apertus-15</code>, <code>lumo-preview</code> og <code>auto</code> bruger <span class="intero">Lite-kvoten</span>. Adgangen til Preview kan variere. Lite beskriver nye billeder for Max. Det koster én <span class="intero">Lite-besked</span> pr. trin med nye billeder. Billedgenerering har sin egen kvote.</p>
-      <p>Når du er logget ind med et abonnement, viser <code>lumo-cli keys</code> dine nøgler og deres udløbsdatoer. <code>lumo-cli keys create &quot;laptop&quot;</code> viser en ny nøgle én gang, og <code>lumo-cli keys delete laptop</code> sletter den. Abonnementet bruges som standard. For at skifte til <span class="intero">API-kreditter</span> skal du gemme en nøgle med <code>lumo-cli login --with-api-key</code> og vælge den med <code>lumo-cli --auth api-key</code>.</p>
+      <p>Når du er logget ind med et abonnement, viser <code>lumo-cli keys</code> dine nøgler og deres udløbsdatoer. <code>lumo-cli keys create &quot;laptop&quot;</code> viser en ny nøgle én gang, og <code>lumo-cli keys delete laptop</code> sletter den. Abonnementet bruges som standard. For at skifte til <span class="intero">API-kreditter</span> skal du gemme en nøgle med <code>lumo-cli keys add</code> og vælge den med <code>lumo-cli --auth api-key</code>. Nøglen er skjult, mens du indtaster den. Kommandoen kan også læse nøglen fra en pipe. <code>lumo-cli keys forget</code> fjerner den gemte nøgle fra denne computer.</p>
       <p>Med et abonnement bruger hver runde én besked. Det gælder også hvert trin, en underagent udfører. En automatisk titel koster én <span class="intero">Lite-besked</span>. Spring automatiske titler over med <code>--no-title</code>. Skriv <code>/limits</code> for at se, hvor mange beskeder du har tilbage.</p>
         <p>Lumo bruger værktøjer, indtil den kan svare. Som standard er der ingen grænse for antallet af trin. Lumo stopper ved det femte identiske kald med samme resultat. Lumo stopper også, når antallet af beskeder tilbage på abonnementet når ned på eller under reserven. Reserven er som standard 50 beskeder. I en interaktiv session bliver du spurgt, om du vil fortsætte. Angiv reserven med <code>--quota-reserve &lt;n&gt;</code> eller en grænse for antallet af trin med <code>--max-turns &lt;n&gt;</code>.</p>
         <p>Lumo fortsætter svar, der er blevet afbrudt af længdegrænsen. Statuslinjen viser, hvor meget af konteksten der er i brug, inklusive billeder. Som standard fjerner CLI'en gamle billeder og værktøjsresultater ved 85 % uden at bruge beskeder. Om nødvendigt sammenfatter den tidligere dele af samtalen for én besked på abonnementet og bevarer forespørgslen og de seneste trin. Hvis et trin stadig er for stort til kontekstvinduet, frigør CLI'en plads og prøver trinnet igen. Under sessionen kan <code>read_output</code> hente udeladte dele af lange resultater.</p>
-      <p>Projektet advarer om, at brug langt ud over det normale kan blive anset for overdreven. Ændringer i tjenesten kan få CLI'en til at holde op med at virke. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/ROADMAP.md">Projektets køreplan</a></p>
+      <p>Projektet advarer om, at brug langt ud over det normale kan blive anset for overdreven. Ændringer i tjenesten kan få CLI'en til at holde op med at virke. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.0/docs/ROADMAP.md">Projektets køreplan</a></p>
         <p>Med et abonnement kan du bedømme det seneste svar med <code>/feedback up</code> eller <code>/feedback down</code>. Proton modtager kun din forespørgsel og svaret med dit samtykke. Brug <code>/sign on</code> for at tilføje Lumo som medforfatter ved almindelige <code>git commit</code>-kommandoer.</p>
     </div>
   </div>
@@ -458,23 +458,26 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
 <!-- 7. Benchmark: la tabella vera, con le barre del terminale -->
 <section class="tratto tratto--superficie" aria-labelledby="benchmarktitle" data-tratto>
   <div class="tratto__dentro banco">
-    <h2 class="tratto__titolo" id="benchmarktitle">Sammenligning af modeller</h2>
-    <p class="banco__guida">Den <span class="intero">12. december 2026</span> bedømte projektet fem opgaver på en skala fra 0 til 1 med automatiske kontroller. Hver konfiguration kørte programmeringsopgaven én gang med en grænse på 20 beskeder og hver af de andre opgaver to gange. Det lille datagrundlag begrænser sammenligningen.</p>
+    <h2 class="tratto__titolo" id="benchmarktitle">Sammenligning af agenter</h2>
+    <p class="banco__guida">Hver agent får samme opgave og samme filer i en ny mappe uden grænse for tid eller antal trin. De automatiske kontroller afhænger af opgaven. De kan f.eks. køre skjulte tests eller måle sider ved en skærmbredde, der svarer til en telefon. Claude Code og Codex gennemgår hver især de anonymiserede resultater i tilfældig rækkefølge, giver dem fra 0 til 10 point og rangordner dem. For hver kørsel registreres agentens ræsonnement, værktøjskald og resultater.</p>
     <div class="banco__tabella" tabindex="0" role="region" aria-labelledby="benchmarktitle">
-      <table class="tabella-banco" role="table" data-banco>
-        <caption class="solo-lettori">Testen sammenligner point, antal beskeder og gennemsnitstider for seks konfigurationer og fem opgaver.</caption>
-        <thead role="rowgroup"><tr role="row" style="--r:1"><th scope="col" role="columnheader">Konfiguration</th><th scope="col" role="columnheader">Informationssøgning</th><th scope="col" role="columnheader">Redigering</th><th scope="col" role="columnheader">Skrivning</th><th scope="col" role="columnheader">Programmering</th><th scope="col" role="columnheader">Dømmekraft</th><th scope="col" role="columnheader" data-col="media">Gennemsnitspoint</th><th scope="col" role="columnheader">Beskeder i alt</th><th scope="col" role="columnheader">Gennemsnitstid</th></tr></thead>
+      <table class="tabella-banco" role="table" data-banco style="--colonne:4">
+        <caption class="solo-lettori">Tabellen viser fire agenters gennemsnitlige point ved blindbedømmelse og gennemsnitlige placering på ti opgaver samt deres modeller og adgangsformer.</caption>
+        <thead role="rowgroup"><tr role="row" style="--r:1"><th scope="col" role="columnheader">Agent</th><th scope="col" role="columnheader" data-col="media">Point ved blindbedømmelse (0–10)</th><th scope="col" role="columnheader">Gennemsnitlig placering</th><th scope="col" role="columnheader">Model og adgang</th></tr></thead>
         <tbody role="rowgroup">
-          <tr role="row" style="--r:2"><th scope="row" role="rowheader">Max</th><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell" data-col="media" data-barra="1">1.00</td><td role="cell">34</td><td role="cell" data-tempo="52">52 s</td></tr>
-          <tr role="row" style="--r:3"><th scope="row" role="rowheader">Max med ræsonnering</th><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell" data-col="media" data-barra="1">1.00</td><td role="cell">35</td><td role="cell" data-tempo="84">84 s</td></tr>
-          <tr role="row" style="--r:4"><th scope="row" role="rowheader">Lite</th><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">0.80</td><td role="cell" data-col="media" data-barra="0.96">0.96</td><td role="cell">40</td><td role="cell" data-tempo="27">27 s</td></tr>
-          <tr role="row" style="--r:5"><th scope="row" role="rowheader">Lite med ræsonnering</th><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell" data-col="media" data-barra="1">1.00</td><td role="cell">33</td><td role="cell" data-tempo="35">35 s</td></tr>
-          <tr role="row" style="--r:6"><th scope="row" role="rowheader">Preview</th><td role="cell">1.00</td><td role="cell">0.90</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell" data-col="media" data-barra="0.98">0.98</td><td role="cell">31</td><td role="cell" data-tempo="22">22 s</td></tr>
-          <tr role="row" style="--r:7"><th scope="row" role="rowheader">Apertus</th><td role="cell">0.44</td><td role="cell">0.00</td><td role="cell">0.75</td><td role="cell">0.00</td><td role="cell">0.00</td><td role="cell" data-col="media" data-barra="0.24">0.24</td><td role="cell">20</td><td role="cell" data-tempo="27">27 s</td></tr>
+          <tr role="row" style="--r:2"><th scope="row" role="rowheader">Claude Code 2.1.353</th><td role="cell" data-col="media" data-barra="0.89">8,9</td><td role="cell">1,6</td><td role="cell">Opus</td></tr>
+          <tr role="row" style="--r:3"><th scope="row" role="rowheader">Codex CLI 0.179.0</th><td role="cell" data-col="media" data-barra="0.8400000000000001">8,4</td><td role="cell">2,4</td><td role="cell"><span class="intero">gpt-6</span>.<span class="intero">2-astra</span>, effort high</td></tr>
+          <tr role="row" style="--r:4"><th scope="row" role="rowheader"><span class="intero">lumo-cli</span> 0.17.2</th><td role="cell" data-col="media" data-barra="0.8099999999999999">8,1</td><td role="cell">2,5</td><td role="cell"><code>lumo-max</code>, Lumo plan</td></tr>
+          <tr role="row" style="--r:5"><th scope="row" role="rowheader">Lumo Code 0.6.10 (Proton)</th><td role="cell" data-col="media" data-barra="0.73">7,3</td><td role="cell">3,5</td><td role="cell"><code>lumo-max</code>, Lumo API key</td></tr>
         </tbody>
       </table>
     </div>
-    <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.16.1/docs/benchmark-modelli.md">Opgaver, resultater og begrænsninger (på italiensk)</a></p>
+    <p>Den <span class="intero">19. december 2026</span> lå <span class="intero">lumo-cli</span> efter Claude Code og Codex og foran Lumo Code på de ti opgaver. I sammenligningen af tre agenter fik <span class="intero">lumo-cli</span> 0.17.1 i gennemsnit 7,9 point over to kørsler. Med rettelserne i 0.17.2 blev det til 8,0 point og ved en gentagelse 8,3. I sammenligningen af fire agenter fik 0.17.2 8,1 point.</p>
+    <p>Bedømmerne fandt udsagn i modstrid med <span class="intero">CSV-filens</span> data, forkerte tal på et dashboard og et resultat, som <span class="intero">lumo-cli</span> mistede mellem to trin. Hver serie omfattede en eller to kørsler. Bedømmerne var uenige, og pointtallet for samme arbejde varierede med op til 0,2 mellem sammenligningerne. Sammenligningen den 19. december genbrugte kørslerne for Claude Code og Codex fra den 18. december.</p>
+    <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md#benchmark">Se hele metoden og alle resultaterne</a></p>
+    <h3 class="banco__sottotitolo">Plan for sammenligningen</h3>
+    <p>Fra version 0.17.2 kontrollerer <span class="intero">lumo-cli</span> arbejdet, før det melder opgaven færdig, og måler sider fra 320 pixels i bredden. Version 0.18.0 gemmer arbejdsnoter mellem trin, samler uafhængige værktøjskald i ét svar og advarer om gentagne kald.</p>
+        <p>Når abonnementets kvote bliver nulstillet, planlægger projektet to kørsler for hver variant af 0.18. Projektet vil også kontrollere udsagn mod de bagvedliggende data, reducere antallet af trin i lange opgaver og forbedre Lumos læsning af billeder. Projektet tilpasser aldrig ændringer til testopgaverne og beholder kun generelle ændringer, hvis pointtallet ved blindbedømmelsen holder sig eller stiger.</p>
   </div>
 </section>
 
@@ -515,7 +518,7 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
     </div>
     <ul class="piede__collegamenti">
       <li><a href="https://github.com/brianidavide/lumo-cli">Kildekode</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.16.1/README.md">Kommandooversigt for v0.16.1</a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md">Kommandooversigt for v0.18.0</a></li>
       <li><a href="https://github.com/brianidavide/lumo-cli/releases">Udgivelser</a></li>
       <li><a href="https://github.com/brianidavide/lumo-cli/issues">Rapportér et problem</a></li>
       <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md">Vejledning til bidragydere</a></li>

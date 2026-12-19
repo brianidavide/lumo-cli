@@ -13,7 +13,7 @@ CLI darbojas Linux, macOS un Windows vidē. Katrā Lumo pieprasījumā tas šifr
 
 - [Piezīmes par protokolu](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md): Pierakstīšanās, tērzēšanas šifrēšana, kvota un attēlu apstrāde. Itāļu valodā.
 - [Spraudņu rokasgrāmata](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/plugin.md): Kā instalēt spraudņus no mapes, Git repozitorija vai spraudņu kataloga un konfigurēt spraudni darbam ar lumo-cli.
-- [Modeļu salīdzinošais tests](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md): Uzdevumu vērtējumi, ziņojumu skaits, izpildes laiki un izlases lielums. Itāļu valodā.
+- [Aģentu salīdzinājumā](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark) apkopoti četru aģentu aklie vērtējumi desmit uzdevumos un aprakstīti plānotie darbi.
 - [Attīstības plāns](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md): Projekta posmi ar datumiem un zināmie ierobežojumi.
 
 ## Projekts

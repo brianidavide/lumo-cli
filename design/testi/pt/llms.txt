@@ -13,7 +13,7 @@ A CLI funciona em Linux, macOS e Windows. Cifra o conteúdo das mensagens em cad
 
 - [Notas sobre o protocolo](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md): início de sessão, cifragem de conversas, quota e tratamento de imagens. Em italiano.
 - [Guia de plugins](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/plugin.md): como instalar plugins a partir de uma pasta, de um repositório Git ou de um catálogo e configurar um plugin para o lumo-cli.
-- [Teste comparativo de modelos](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md): pontuações das tarefas, números de mensagens, tempos e dimensões das amostras. Em italiano.
+- [Comparação de agentes](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark) compara as notas atribuídas em avaliação cega a quatro agentes em dez tarefas e descreve o trabalho previsto.
 - [Roteiro](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md): etapas do projeto com as respetivas datas e limitações conhecidas.
 
 ## Projeto

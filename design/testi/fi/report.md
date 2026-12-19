@@ -24,3 +24,9 @@ Tarkistin kymmenen päivitettyä lohkoa. Niiden kaksi komentoesimerkkiä ja 63 t
 Hakuotsikossa on 52 merkkiä, hakukuvauksessa 151 ja sovelluksen kuvauksessa 155. `controlli.py` ei tue suomea. Vertasin tekstiä englanninkieliseen lähteeseen ja tarkistin ohjeiden puhuttelun sekä hyväksyntää koskevat ehdot lukemalla.
 
 Ilmauksessa ”Jos vastaus valmistuu ensin” verbi ”valmistuu” kertoo, että Lumo on jo saanut vastauksen valmiiksi. Silloin kirjoitettu viesti siirtyy seuraavaksi kehotteeksi.
+
+## Aggiornamento v0.18 (benchmark)
+
+Tarkistin seitsemän sivulohkoa ja tiedoston `llms.txt` uuden vertailurivin. Taulukon neljän rivin kahdeksan lukuarvoa vastaavat englanninkielistä lähdettä. Arvosanoissa ja sijoituksissa käytän desimaalipilkkua. Seitsemän lohkon yhdeksän rivinsisäistä koodimerkintää ja kymmenen linkkikohdetta vastaavat lähdettä. Mallin ja käyttötavan sarakkeen neljä arvoa säilyivät englanninkielisinä, koska sivuston koontiohjelma vertaa niitä lähdearvoihin.
+
+Ohjeet puhuttelevat lukijaa yksikön toisessa persoonassa. ”Sokkoarvosana” on lyhyt taulukko-otsikko. Edeltävä kappale kertoo, että arvioijat näkevät tulokset nimettöminä. `controlli.py` ei tue suomea. Luin tekstin läpi ja vertasin arviointimenetelmää, ajokertoja ja krediittitietojen näkyvyyttä englanninkieliseen lähteeseen. Avoimia kysymyksiä ei jäänyt.

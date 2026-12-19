@@ -25,3 +25,9 @@ Kontrollisin kümmet uuendatud jaotist. Nende kaks käsunäidet ja 63 tekstisise
 Otsingupealkirjas on 50, otsingukirjelduses 140 ja rakenduse kirjelduses 152 tähemärki. `controlli.py` eesti keelt ei toeta. Võrdlesin tõlget ingliskeelse tekstiga ning lugesin juhised läbi, pöörates tähelepanu käskivale kõneviisile ja sellele, millal programm luba küsib.
 
 Inglise lauses „Use `/memory` to see them“ viitab „them“ projekti otsustele ja eelistustele. Tõlkes „Neid näed käsuga `/memory`“ jääb viide eelmise lause juurde ja käsk on lause lõpus.
+
+## Aggiornamento v0.18 (benchmark)
+
+Kontrollisin seitset leheplokki ja faili `llms.txt` uut võrdlusrida. Kõigi nelja tabelirea kaheksa arvulist tulemust vastavad ingliskeelsele allikale. Hinnetes ja keskmistes kohtades kasutan kümnendkoma. Seitsme ploki üheksa tekstisisest koodilõiku ja kümme lingisihtkohta kattuvad lähtefailiga. Mudeli ja ligipääsu veeru neli väärtust jäid ingliskeelseks, sest saidi koostamisel võrreldakse neid lähteandmetega.
+
+Juhistes säilib ainsuse teine pööre. Pealkiri „Edasine töö“ hõlmab nii versioonidesse jõudnud muudatusi kui ka alles kavandatavaid katseid. `controlli.py` eesti keelt ei toeta. Lugesin teksti üle ning kontrollisin hindamise korda, katsete arvu ja API-krediidi näitude tingimusi ingliskeelse allika järgi. Lahtisi küsimusi ei jäänud.

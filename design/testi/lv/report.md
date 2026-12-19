@@ -28,3 +28,9 @@ Ar angļu tekstu salīdzināti visi 10 atjauninātie bloki. Tajos sakrīt abi ko
 Metadatos mainīts vienīgi `SoftwareApplication` apraksts. 154 rakstzīmēs minēti trīs lietojuma veidi, rīku darbības un abi piekļuves veidi – plāns vai API atslēga. Rīks `controlli.py` neatbalsta latviešu valodu, tādēļ atjauninātais teksts pārlasīts un salīdzināts ar avotu.
 
 Frāze *steers the current reply* izteikta ar vārdiem “lai nākamajā solī Lumo ņemtu vērā jūsu ziņu”. Vārds *marketplace* tekstā atveidots kā “spraudņu katalogs”, bet komandās atstāts angliski. Neatrisinātu jautājumu nav.
+
+## Aggiornamento v0.18 (benchmark)
+
+Pārbaudīti septiņi lapas bloki un viena mainītā rinda failā `llms.txt`. Tabulas četru aģentu nosaukumi, versijas, astoņas skaitliskās vērtības un modeļu un piekļuves ieraksti sakrīt ar angļu avotu. Decimāldaļām lietots komats. Sakrīt arī rindkopu skaits, komandu teksts un saišu adreses.
+
+“Aklajā vērtējumā” vērtētājs nezina darba autoru, bet “vidējā vieta” apzīmē iegūto vietu vidējo vērtību. Izvēlnē un sadaļas virsrakstā lietots viens nosaukums “Aģentu salīdzinājums”. Rīks `controlli.py` neatbalsta latviešu valodu, tādēļ teksts pārlasīts un salīdzināts ar avotu. Neatrisinātu jautājumu nav.

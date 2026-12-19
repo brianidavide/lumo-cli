@@ -31,3 +31,9 @@ Při kontrole nevznikly další věcné otázky. Překlad nepřidává nová tvr
 Změnilo se 10 ze 70 bloků stránky. Oba příklady příkazů a všech 63 úseků kódu v řádku v těchto blocích odpovídají anglickému znění. V `llms.txt` se změnily dva řádky a přibyl odkaz na příručku k pluginům. Cíle i pořadí všech 12 odkazů odpovídají anglické předloze. V JSON se změnil pouze popis aplikace. Titulek pro vyhledávání má 56 znaků a meta popis 133. Všechny tři otázky i odpovědi se na všech třech místech doslova shodují.
 
 `controlli.py` nemá pravidla pro češtinu. U všech deseti bloků jsem ručně zkontroloval větnou stavbu, stručnost, terminologii a věcnou shodu. „Enter steers the current reply“ překládám jako „Stisknutím Enter upřesníte zadání pro aktuální odpověď“. Kdy se zpráva uplatní, uvádí následující věta. „Marketplace“ překládám jako „tržiště“. Žádné otázky nezůstaly otevřené.
+
+## Aggiornamento v0.18 (benchmark)
+
+Pět původních bloků se změnilo a dva bloky o dalším vývoji přibyly. V sedmi blocích odpovídá anglické předloze všech devět úseků kódu v řádku, deset cílů odkazů a členění na odstavce. U všech čtyř agentů byly ověřeny obě číselné hodnoty i údaje o modelu a přístupu. V `llms.txt` byl nahrazen jeden řádek s odkazem na výsledky v README.
+
+Nástroj `controlli.py` nemá pravidla pro češtinu. Text prošel ruční jazykovou a věcnou kontrolou. Návod čtenáři vyká. Výraz „blind grade“ překládám jako „známka naslepo“. Desetinné hodnoty mají českou čárku. Žádné otevřené otázky.

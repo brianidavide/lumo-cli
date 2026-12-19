@@ -314,7 +314,9 @@ Oletusmalli on `lumo-max`. Tilausta käytettäessä tilarivi näyttää Maxin ja
 
 ## quota.apikey
 
-Kun kirjaudut sisään tilauksellasi, `lumo-cli keys` näyttää avaimet ja niiden vanhenemispäivät. Komento `lumo-cli keys create "laptop"` näyttää uuden avaimen kerran. Komento `lumo-cli keys delete laptop` poistaa sen. Jos haluat käyttää oletusarvoisen tilauksen sijaan API-krediittejä, tallenna avain komennolla `lumo-cli login --with-api-key` ja valitse se komennolla `lumo-cli --auth api-key`.
+Kun kirjaudut sisään tilauksellasi, `lumo-cli keys` näyttää avaimet ja niiden vanhenemispäivät. Komento `lumo-cli keys create "laptop"` näyttää uuden avaimen kerran. Komento `lumo-cli keys delete laptop` poistaa sen. Jos haluat käyttää oletusarvoisen tilauksen sijaan API-krediittejä, tallenna avain komennolla `lumo-cli keys add` ja valitse se komennolla `lumo-cli --auth api-key`. Avain ei näy näytöllä, kun syötät sen. Voit myös välittää avaimen komennolle putken kautta. Komento `lumo-cli keys forget` poistaa tallennetun avaimen tältä tietokoneelta.
+
+Kun käytät avainta, tilarivillä näkyy istunnon aikana kulutettujen API-krediittien määrä. Jos olet kirjautunut sisään myös tilauksellasi, näet lisäksi jäljellä olevan saldon tai kuluvan kuukauden kulutuksen sen mukaan, kumman tiedon Proton antaa. Voit tarkistaa kuukauden kulutuksen komennolla `lumo-cli status`.
 
 ## quota.rounds
 
@@ -336,26 +338,38 @@ Tilausta käyttäessäsi voit arvioida viimeisen vastauksen komennolla `/feedbac
 
 ## benchmark.title
 
-Mallien vertailu
+Agenttien vertailu
 
 ## benchmark.caption
 
-Vertailussa tarkastellaan kuuden kokoonpanon pisteitä, viestimääriä ja keskimääräisiä suoritusaikoja viidessä tehtävässä.
+Taulukossa näkyvät neljän agentin keskimääräiset sokkoarvosanat ja sijoitukset kymmenessä tehtävässä sekä kunkin käyttämä malli ja sen käyttötapa.
 
 ## benchmark.results
 
-Projekti arvioi 12. joulukuuta 2026 viisi tehtävää automaattisilla tarkistuksilla asteikolla 0–1. Kukin kokoonpano suoritti ohjelmointitehtävän kerran 20 viestin rajalla ja muut tehtävät kahdesti. Pieni otos rajoittaa vertailua.
+Kukin agentti saa saman pyynnön ja samat tiedostot uuteen kansioon. Aikaa tai vaiheiden määrää ei rajoiteta. Automaattiset tarkistukset vaihtelevat tehtävän mukaan. Niihin kuuluu esimerkiksi piilotestien suorittaminen ja sivujen mittaaminen puhelimen näytön leveydellä. Claude Code ja Codex käyvät kumpikin nimettömät tulokset läpi satunnaisessa järjestyksessä, antavat niille arvosanat asteikolla 0–10 ja asettavat ne paremmuusjärjestykseen. Jokaisesta ajosta tallennetaan myös agentin päättely, työkalukutsut ja niiden tulokset.
 
-| Kokoonpano | Tiedonhaku | Muokkaus | Kirjoittaminen | Ohjelmointi | Harkinta | Pisteiden keskiarvo | Viestejä yhteensä | Aika keskimäärin |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Max | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 34 | 52 s |
-| Max, päättely käytössä | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 35 | 84 s |
-| Lite | 1.00 | 1.00 | 1.00 | 1.00 | 0.80 | 0.96 | 40 | 27 s |
-| Lite, päättely käytössä | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 33 | 35 s |
-| Preview | 1.00 | 0.90 | 1.00 | 1.00 | 1.00 | 0.98 | 31 | 22 s |
-| Apertus | 0.44 | 0.00 | 0.75 | 0.00 | 0.00 | 0.24 | 20 | 27 s |
+| Agentti | Sokkoarvosana (0–10) | Keskimääräinen sijoitus | Malli ja käyttötapa |
+| --- | ---: | ---: | --- |
+| Claude Code 2.1.353 | 8,9 | 1,6 | Opus |
+| Codex CLI 0.179.0 | 8,4 | 2,4 | gpt-6.2-astra, effort high |
+| lumo-cli 0.17.2 | 8,1 | 2,5 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7,3 | 3,5 | `lumo-max`, Lumo API key |
 
-[Vertailun tehtävät, tulokset ja rajoitukset (italiaksi)](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md)
+Joulukuun 19. päivänä 2026 lumo-cli sijoittui näissä kymmenessä tehtävässä Claude Coden ja Codexin jälkeen mutta Lumo Coden edelle. Kolmen agentin vertailussa lumo-cli 0.17.1 sai kahden ajon keskiarvoksi 7,9. Version 0.17.2 korjausten jälkeen arvosana oli 8,0 ja uusinta-ajossa 8,3. Neljän agentin vertailussa versio 0.17.2 sai arvosanan 8,1.
+
+Arvioijat löysivät väitteitä, jotka olivat ristiriidassa CSV-tiedoston tietojen kanssa, sekä virheellisiä lukuja koontinäytöstä. Lisäksi lumo-cli kadotti yhden havaintonsa vaiheiden välillä. Kussakin koesarjassa oli yksi tai kaksi ajoa. Arvioijat olivat eri mieltä, ja saman työn arvosana vaihteli vertailusta toiseen enimmillään 0,2 pistettä. Joulukuun 19. päivän vertailussa käytettiin uudelleen Claude Coden ja Codexin edellisen päivän ajoja.
+
+[Vertailumenetelmät ja kaikki tulokset](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+
+## benchmark.roadmap.title
+
+Kehityssuunnitelma
+
+## benchmark.roadmap
+
+Versiosta 0.17.2 alkaen lumo-cli tarkistaa työn ennen kuin ilmoittaa sen valmistuneen ja mittaa sivuja 320 pikselin leveydestä alkaen. Versio 0.18.0 säilyttää muistiinpanot vaiheiden välillä, kokoaa toisistaan riippumattomat työkalukutsut samaan vastaukseen ja varoittaa toistuvista kutsuista.
+
+Kun tilauksen kiintiö uusiutuu, tarkoituksena on tehdä kaksi ajoa kustakin version 0.18 muunnelmasta. Suunnitelmissa on myös tarkistaa väitteet aineiston luvuista, vähentää vaiheita pitkissä tehtävissä ja parantaa Lumon kykyä tulkita kuvia. Projekti tekee vain yleiskäyttöisiä muutoksia eikä sovita niitä vertailutehtäviin. Muutos pidetään vain, jos sokkoarvosanat pysyvät ennallaan tai paranevat.
 
 ## faq.title
 
@@ -397,7 +411,7 @@ Tarkista asennettu versio komennolla `lumo-cli --version` ja uudempien julkaisuj
 
 ## nav.all
 
-[Asenna lumo-cli](#installtitle) · [Ensimmäinen istunto](#starttitle) · [Esimerkkimuokkaus](#exampletitle) · [Käyttöoikeudet](#permissionstitle) · [Tiedot ja tallennus](#datatitle) · [Integraatiot](#integrationstitle) · [Mallit ja kiintiö](#quotatitle) · [Mallivertailu](#benchmarktitle) · [UKK](#faqtitle)
+[Asenna lumo-cli](#installtitle) · [Ensimmäinen istunto](#starttitle) · [Esimerkkimuokkaus](#exampletitle) · [Käyttöoikeudet](#permissionstitle) · [Tiedot ja tallennus](#datatitle) · [Integraatiot](#integrationstitle) · [Mallit ja kiintiö](#quotatitle) · [Agenttien vertailu](#benchmarktitle) · [UKK](#faqtitle)
 
 ## data.replay
 

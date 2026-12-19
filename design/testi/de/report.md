@@ -42,3 +42,9 @@ Die Übersetzung enthält keine zusätzlichen Produktaussagen. Zum englischen Te
 `controlli.py` unterstützt Deutsch nicht. Die 10 Blöcke wurden in der bisherigen Du-Form von Hand geprüft. Die Zählroutinen des Werkzeugs ergaben ohne Code, Überschriften und Tabellen 941 Wörter und 92 Satzsegmente, keines länger als 28 Wörter. Der Suchtitel umfasst 55 Zeichen, die Meta-Beschreibung 151 und die Beschreibung in SoftwareApplication 263.
 
 Für *Enter steers the current reply* beschreibt die Anleitung, wann Lumo die Nachricht berücksichtigt. *When remaining plan messages fall to or below the reserve* heißt hier »wenn das verbleibende Tarifkontingent die Reserve erreicht oder unterschreitet«. Es sind keine Fragen offen.
+
+## Aggiornamento v0.18 (benchmark)
+
+Die sieben betroffenen Blöcke und der Benchmarkeintrag in `llms.txt` wurden in der bisherigen Du-Form von Hand geprüft. `controlli.py` unterstützt Deutsch nicht. Die Zählroutinen des Werkzeugs ergaben 486 Wörter und 36 Satzsegmente, keines länger als 28 Wörter. Linktexte sind mitgezählt, Linkziele, Code und Tabelle ausgenommen.
+
+„Mittlerer Rang“ bezeichnet die Platzierung über die zehn Aufgaben. „Blindbewertung“ bezieht sich auf die Prüfung der anonymisierten Ergebnisse. Die vier Datenzeilen entsprechen der Vorlage, mit Dezimalkomma bei Punkten und Rang. Befehle, Linkziele und Absatzanzahl wurden mit der englischen Fassung abgeglichen. Es sind keine Fragen offen.

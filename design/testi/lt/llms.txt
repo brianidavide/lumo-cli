@@ -13,7 +13,7 @@ CLI veikia „Linux“, „macOS“ ir „Windows“ sistemose. Ji užšifruoja 
 
 - [Protokolo aprašas](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md): Prisijungimas, pokalbių šifravimas, kvota ir paveikslų apdorojimas. Italų kalba.
 - [Papildinių vadovas](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/plugin.md): Kaip įdiegti papildinius iš aplanko, Git saugyklos ar papildinių katalogo ir sukonfigūruoti papildinį darbui su lumo-cli.
-- [Modelių palyginimas](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md): Užduočių įverčiai, žinučių skaičius, vykdymo trukmė ir imčių dydžiai. Italų kalba.
+- [Agentų palyginimas](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark) pateikia keturių agentų aklojo vertinimo balus už dešimt užduočių ir aprašo planuojamus darbus.
 - [Projekto planas](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md): Projekto etapai, jų datos ir žinomi apribojimai.
 
 ## Projektas

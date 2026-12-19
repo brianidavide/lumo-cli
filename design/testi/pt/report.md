@@ -40,3 +40,11 @@ O `controlli.py` só tem regras para inglês e italiano. A revisão do portuguê
 No exemplo de escrita, «compare o que afirmam» indica o que o Lumo deve comparar nos dois rascunhos. «Catálogo» designa o local de instalação referido como *marketplace* nos comandos.
 
 Sem dúvidas em aberto.
+
+## Aggiornamento v0.18 (benchmark)
+
+A revisão abrangeu sete blocos de `site.md` e uma linha de `llms.txt`. As oito notas e posições médias das quatro linhas do quadro coincidem com o original. O título da secção coincide com a entrada do menu. As duas ligações aos resultados apontam para a secção do README.
+
+Usou-se «avaliação cega» para a atribuição de notas sem identificação dos agentes e «posição média» para o lugar na ordenação. Nesta atualização usa-se a vírgula decimal. Mantiveram-se o português europeu e o tratamento por «tu». O `controlli.py` só aceita italiano e inglês. O texto foi revisto por leitura. Sem dúvidas em aberto.
+
+Os quatro valores da coluna «Modelo e acesso» mantêm a redação inglesa exigida pela verificação da publicação.

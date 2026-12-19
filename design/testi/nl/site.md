@@ -314,7 +314,9 @@ Modellen, quota en API-tegoed
 
 ## quota.apikey
 
-Als je met je abonnement bent aangemeld, toont `lumo-cli keys` de sleutels en hun vervaldatums. Met `lumo-cli keys create "laptop"` verschijnt een nieuwe sleutel eenmalig in beeld en met `lumo-cli keys delete laptop` verwijder je die. Wil je van het standaardabonnement overstappen op API-tegoed, sla dan een sleutel op met `lumo-cli login --with-api-key` en selecteer die met `lumo-cli --auth api-key`.
+Als je met je abonnement bent aangemeld, toont `lumo-cli keys` de sleutels en hun vervaldatums. Met `lumo-cli keys create "laptop"` verschijnt een nieuwe sleutel eenmalig in beeld en met `lumo-cli keys delete laptop` verwijder je die. Wil je van het standaardabonnement overstappen op API-tegoed, sla dan een sleutel op met `lumo-cli keys add` en selecteer die met `lumo-cli --auth api-key`. De sleutel blijft verborgen terwijl je hem invoert. De opdracht kan de sleutel ook via een pipe inlezen. Met `lumo-cli keys forget` verwijder je de opgeslagen sleutel van deze computer.
+
+Met een sleutel toont de statusregel hoeveel API-tegoed je in deze sessie hebt verbruikt. Als je ook met je abonnement bent aangemeld, zie je het resterende saldo of het verbruik van deze maand, afhankelijk van de gegevens die Proton verstrekt. Met `lumo-cli status` bekijk je het verbruik van deze maand.
 
 ## quota.rounds
 
@@ -336,26 +338,38 @@ Als je een abonnement gebruikt, kun je het laatste antwoord beoordelen met `/fee
 
 ## benchmark.title
 
-Modelbenchmark
+Benchmark voor agenten
 
 ## benchmark.caption
 
-De benchmark vergelijkt scores, aantallen berichten en gemiddelde tijden voor zes configuraties en vijf taken.
+Voor vier agenten op tien taken vergelijkt de tabel het gemiddelde cijfer bij de blinde beoordeling en de gemiddelde plaats, met per agent het model en de toegangsmethode.
 
 ## benchmark.results
 
-Op 12 december 2026 beoordeelde het project vijf taken met automatische controles op een schaal van 0 tot 1. Elke configuratie voerde de programmeertaak één keer uit met een limiet van 20 berichten en elke andere taak twee keer. De kleine steekproef beperkt de vergelijking.
+Elke agent krijgt hetzelfde verzoek en dezelfde bestanden in een nieuwe map, zonder limiet op de tijd of het aantal stappen. De automatische controles verschillen per taak. Zo voert de benchmark verborgen tests uit of meet hij pagina’s op de schermbreedte van een telefoon. Claude Code en Codex bekijken elk de geanonimiseerde resultaten in willekeurige volgorde, geven cijfers van 0 tot 10 en stellen een ranglijst op. Bij elke uitvoering legt de benchmark ook de redenering van de agent, de aanroepen van hulpmiddelen en de resultaten vast.
 
-| Configuratie | Onderzoek | Redactie | Schrijven | Programmeren | Oordeelsvorming | Gemiddelde score | Totaal berichten | Gemiddelde tijd |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Max | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 34 | 52 s |
-| Max met redenering | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 35 | 84 s |
-| Lite | 1.00 | 1.00 | 1.00 | 1.00 | 0.80 | 0.96 | 40 | 27 s |
-| Lite met redenering | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 33 | 35 s |
-| Preview | 1.00 | 0.90 | 1.00 | 1.00 | 1.00 | 0.98 | 31 | 22 s |
-| Apertus | 0.44 | 0.00 | 0.75 | 0.00 | 0.00 | 0.24 | 20 | 27 s |
+| Agent | Cijfer bij blinde beoordeling (0–10) | Gemiddelde plaats | Model en toegang |
+| --- | ---: | ---: | --- |
+| Claude Code 2.1.353 | 8,9 | 1,6 | Opus |
+| Codex CLI 0.179.0 | 8,4 | 2,4 | gpt-6.2-astra, effort high |
+| lumo-cli 0.17.2 | 8,1 | 2,5 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7,3 | 3,5 | `lumo-max`, Lumo API key |
 
-[Benchmarktaken, resultaten en beperkingen (Italiaans)](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md)
+Op 19 december 2026 eindigde lumo-cli op deze tien taken achter Claude Code en Codex en voor Lumo Code. In de vergelijking met drie agenten haalde lumo-cli 0.17.1 gemiddeld een 7,9 over twee uitvoeringen. Met de correcties in 0.17.2 werd dat een 8,0 en bij herhaling een 8,3. In de vergelijking met vier agenten kreeg 0.17.2 een 8,1.
+
+De beoordelaars vonden beweringen die in strijd waren met de CSV-gegevens, onjuiste cijfers op het dashboard en een bevinding die lumo-cli tussen twee stappen kwijtraakte. Elke reeks omvatte één of twee uitvoeringen. De beoordelaars verschilden van oordeel. Het cijfer voor hetzelfde werk verschilde tussen vergelijkingen tot 0,2 punt. De vergelijking van 19 december gebruikte voor Claude Code en Codex opnieuw de uitvoeringen van 18 december.
+
+[Volledige methode en resultaten van de benchmark](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+
+## benchmark.roadmap.title
+
+Planning voor de benchmark
+
+## benchmark.roadmap
+
+Sinds versie 0.17.2 controleert lumo-cli het werk voordat het meldt dat de taak klaar is en meet het pagina’s vanaf een breedte van 320 pixels. Versie 0.18.0 bewaart werkaantekeningen tussen stappen, groepeert onafhankelijke aanroepen van hulpmiddelen in één antwoord en waarschuwt bij herhaalde aanroepen.
+
+Zodra het quotum van het abonnement weer beschikbaar is, wil het project elke variant van 0.18 twee keer testen. Verder wil het beweringen toetsen aan de gegevens, het aantal stappen bij lange taken verminderen en verbeteren hoe Lumo afbeeldingen leest. Het project stemt wijzigingen nooit af op de benchmarktaken. Het behoudt algemene wijzigingen alleen als de cijfers bij de blinde beoordeling gelijk blijven of stijgen.
 
 ## faq.title
 
@@ -397,7 +411,7 @@ Voer `lumo-cli --version` uit om de geïnstalleerde versie te zien of `lumo-cli 
 
 ## nav.all
 
-[lumo-cli installeren](#installtitle) · [Eerste sessie](#starttitle) · [Voorbeeldwijziging](#exampletitle) · [Machtigingen](#permissionstitle) · [Gegevens en opslag](#datatitle) · [Koppelingen](#integrationstitle) · [Modellen en quota](#quotatitle) · [Benchmark](#benchmarktitle) · [FAQ](#faqtitle)
+[lumo-cli installeren](#installtitle) · [Eerste sessie](#starttitle) · [Voorbeeldwijziging](#exampletitle) · [Machtigingen](#permissionstitle) · [Gegevens en opslag](#datatitle) · [Koppelingen](#integrationstitle) · [Modellen en quota](#quotatitle) · [Benchmark voor agenten](#benchmarktitle) · [FAQ](#faqtitle)
 
 ## data.replay
 

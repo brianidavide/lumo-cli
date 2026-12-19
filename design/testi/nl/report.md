@@ -44,3 +44,9 @@ De 10 bijgewerkte blokken zijn handmatig nagelezen in de bestaande je-vorm. De s
 Met ‘het huidige antwoord bijsturen’ is aangegeven op welk antwoord Enter invloed heeft. Bij de reserve noemen we eerst de grens waarbij Lumo stopt en daarna de standaardwaarde van 50 berichten. De korte softwarebeschrijving vermeldt beide toegangsmethoden tussen haakjes. De slotzin noemt tekst, onderzoek en software als toepassingen.
 
 Toegevoegde productclaims: 0. Open vragen: 0.
+
+## Aggiornamento v0.18 (benchmark)
+
+De zeven gewijzigde of nieuwe blokken en de benchmarkregel in `llms.txt` zijn handmatig nagelezen. De stijlcontrole `controlli.py` ondersteunt alleen Engels en Italiaans. De alinea-indeling, de vier gegevensrijen, de opdrachten en de linkdoelen zijn vergeleken met de Engelse bron.
+
+‘Blinde beoordeling’ beschrijft hoe de beoordelaars het anonieme werk beoordelen. ‘Gemiddelde plaats’ geeft de positie op de ranglijst aan. ‘Werkaantekeningen’ zijn de notities die versie 0.18.0 tussen stappen bewaart. Cijfers en plaatsen gebruiken de decimale komma. De gegevenskolom voor model en toegang behoudt de oorspronkelijke Engelse aanduidingen. De instructies over API-tegoed gebruiken de je-vorm. Geen open vragen.

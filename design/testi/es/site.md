@@ -314,7 +314,9 @@ Modelos, cuota y créditos de la API
 
 ## quota.apikey
 
-Si has iniciado sesión con tu plan, `lumo-cli keys` muestra las claves y sus fechas de caducidad. `lumo-cli keys create "laptop"` muestra una nueva clave una sola vez y `lumo-cli keys delete laptop` la elimina. Para pasar del plan predeterminado a los créditos de la API, guarda una clave con `lumo-cli login --with-api-key` y selecciónala con `lumo-cli --auth api-key`.
+Si has iniciado sesión con tu plan, `lumo-cli keys` muestra las claves y sus fechas de caducidad. `lumo-cli keys create "laptop"` muestra una nueva clave una sola vez y `lumo-cli keys delete laptop` la elimina. Para pasar del plan predeterminado a los créditos de la API, guarda una clave con `lumo-cli keys add` y selecciónala con `lumo-cli --auth api-key`. La clave queda oculta mientras la introduces. El comando también puede leerla por una tubería. `lumo-cli keys forget` elimina de este equipo la clave guardada.
+
+Con una clave, la línea de estado muestra los créditos de la API consumidos en la sesión. Si has iniciado sesión con tu plan, también muestra el saldo restante o el gasto del mes, según los datos que facilite Proton. Consulta el gasto del mes con `lumo-cli status`.
 
 ## quota.rounds
 
@@ -336,26 +338,38 @@ Si usas un plan, valora la última respuesta con `/feedback up` o `/feedback dow
 
 ## benchmark.title
 
-Prueba comparativa de modelos
+Comparativa de agentes
 
 ## benchmark.caption
 
-La prueba compara las puntuaciones, el número de mensajes y los tiempos medios de seis configuraciones en cinco tareas.
+La tabla compara la nota media de la evaluación a ciegas y el puesto medio de cuatro agentes en diez tareas e indica sus modelos y formas de acceso.
 
 ## benchmark.results
 
-El 12 de diciembre de 2026, el proyecto puntuó cinco tareas de 0 a 1 mediante comprobaciones automáticas. Cada configuración ejecutó la tarea de programación una vez, con un límite de 20 mensajes, y las demás tareas dos veces. El tamaño reducido de la muestra limita las comparaciones.
+Cada agente recibe la misma petición y los mismos archivos en una carpeta nueva, sin límite de tiempo ni de pasos. Las comprobaciones automáticas dependen de la tarea. Por ejemplo, se ejecutan pruebas ocultas o se miden páginas con el ancho de pantalla de un móvil. Claude Code y Codex examinan por separado los resultados anonimizados en orden aleatorio, los puntúan del 0 al 10 y los clasifican. Cada ejecución deja un registro del razonamiento del agente, sus llamadas a herramientas y los resultados.
 
-| Configuración | Investigación | Edición | Redacción | Programación | Criterio | Puntuación media | Mensajes en total | Tiempo medio |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Max | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 34 | 52 s |
-| Max con razonamiento | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 35 | 84 s |
-| Lite | 1.00 | 1.00 | 1.00 | 1.00 | 0.80 | 0.96 | 40 | 27 s |
-| Lite con razonamiento | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 33 | 35 s |
-| Preview | 1.00 | 0.90 | 1.00 | 1.00 | 1.00 | 0.98 | 31 | 22 s |
-| Apertus | 0.44 | 0.00 | 0.75 | 0.00 | 0.00 | 0.24 | 20 | 27 s |
+| Agente | Nota a ciegas (0–10) | Puesto medio | Modelo y acceso |
+| --- | ---: | ---: | --- |
+| Claude Code 2.1.353 | 8,9 | 1,6 | Opus |
+| Codex CLI 0.179.0 | 8,4 | 2,4 | gpt-6.2-astra, effort high |
+| lumo-cli 0.17.2 | 8,1 | 2,5 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7,3 | 3,5 | `lumo-max`, Lumo API key |
 
-[Tareas, resultados y limitaciones de la prueba (en italiano)](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md)
+El 19 de diciembre de 2026, lumo-cli quedó por detrás de Claude Code y Codex y por delante de Lumo Code en estas diez tareas. En la comparación entre tres agentes, lumo-cli 0.17.1 obtuvo una media de 7,9 en dos ejecuciones. Con las correcciones de la versión 0.17.2 obtuvo un 8,0 y, al repetir la prueba, un 8,3. En la comparación entre cuatro agentes, la versión 0.17.2 obtuvo un 8,1.
+
+Los evaluadores detectaron afirmaciones que contradecían el CSV, cifras erróneas en el panel y un hallazgo que lumo-cli perdió de un paso al siguiente. Cada serie constó de una o dos ejecuciones. Los evaluadores discreparon y la nota de un mismo trabajo varió hasta 0,2 puntos de una comparación a otra. La comparación del 19 de diciembre reutilizó las ejecuciones de Claude Code y Codex del 18 de diciembre.
+
+[Método y resultados completos de la comparativa](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+
+## benchmark.roadmap.title
+
+Hoja de ruta de la comparativa
+
+## benchmark.roadmap
+
+La versión 0.17.2 incorporó comprobaciones antes de dar el trabajo por terminado y mediciones de páginas a partir de 320 píxeles de ancho. La versión 0.18.0 conserva notas de trabajo entre pasos, agrupa llamadas independientes a herramientas en una misma respuesta y avisa cuando se repite una llamada.
+
+Cuando se renueve la cuota del plan, el proyecto prevé dos ejecuciones por cada variante de la versión 0.18. También prevé contrastar las afirmaciones con los datos, reducir los pasos en las tareas largas y mejorar la lectura de imágenes por parte de Lumo. El proyecto nunca adapta los cambios a las tareas de la prueba. Solo conserva cambios generales si las notas a ciegas se mantienen o mejoran.
 
 ## faq.title
 
@@ -397,7 +411,7 @@ Ejecuta `lumo-cli --version` para ver la versión instalada o `lumo-cli update -
 
 ## nav.all
 
-[Instalar lumo-cli](#installtitle) · [Primera sesión](#starttitle) · [Ejemplo de edición](#exampletitle) · [Permisos](#permissionstitle) · [Datos y almacenamiento](#datatitle) · [Integraciones](#integrationstitle) · [Modelos y cuota](#quotatitle) · [Prueba comparativa](#benchmarktitle) · [FAQ](#faqtitle)
+[Instalar lumo-cli](#installtitle) · [Primera sesión](#starttitle) · [Ejemplo de edición](#exampletitle) · [Permisos](#permissionstitle) · [Datos y almacenamiento](#datatitle) · [Integraciones](#integrationstitle) · [Modelos y cuota](#quotatitle) · [Comparativa de agentes](#benchmarktitle) · [FAQ](#faqtitle)
 
 ## data.replay
 

@@ -13,7 +13,7 @@
 
 - [Σημειώσεις για το πρωτόκολλο](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md): σύνδεση, κρυπτογράφηση συνομιλίας, όρια χρήσης και διαχείριση εικόνων. Στα ιταλικά.
 - [Οδηγός για τα πρόσθετα](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/plugin.md): Πώς να εγκαταστήσετε πρόσθετα από φάκελο, αποθετήριο Git ή κατάλογο πρόσθετων και πώς να ρυθμίσετε ένα πρόσθετο για το lumo-cli.
-- [Συγκριτική δοκιμή μοντέλων](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md): βαθμολογίες εργασιών, αριθμός μηνυμάτων, χρόνοι και μεγέθη δειγμάτων. Στα ιταλικά.
+- Η [σύγκριση πρακτόρων](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark) παρουσιάζει τις βαθμολογίες τεσσάρων πρακτόρων σε δέκα εργασίες με τυφλή αξιολόγηση και περιγράφει τα επόμενα βήματα που σχεδιάζονται.
 - [Σχέδιο ανάπτυξης](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md): ορόσημα με ημερομηνίες και γνωστοί περιορισμοί.
 
 ## Έργο

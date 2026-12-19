@@ -13,7 +13,7 @@ A program Linux, macOS és Windows alatt fut. Minden Lumo-kérésben titkosítja
 
 - [A protokoll leírása](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md): bejelentkezés, a csevegés titkosítása, keretek és képkezelés. Olasz nyelven.
 - [Útmutató a bővítményekhez](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/plugin.md): bővítmények telepítése mappából, Git-tárolóból vagy piactérről. Bővítmény beállítása a lumo-cli-hez.
-- [Modellek összehasonlítása](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md): feladatonkénti pontszámok, üzenetszámok, futási idők és mintanagyságok. Olasz nyelven.
+- Az [ügynökök összehasonlítása](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark) közli a négy ügynök pontszámait a tíz feladatból álló vakteszten, és ismerteti a további terveket.
 - [Ütemterv](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md): a projekt mérföldkövei dátummal és az ismert korlátok.
 
 ## Projekt

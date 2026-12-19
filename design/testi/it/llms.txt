@@ -13,7 +13,7 @@ La CLI funziona su Linux, macOS e Windows. Cifra il contenuto dei messaggi in og
 
 - [Note sul protocollo](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md): accesso, cifratura della chat, quote e gestione delle immagini. In italiano.
 - [Guida ai plugin](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/plugin.md): come installare un plugin da una cartella, da un repository Git o da un marketplace e configurarlo per lumo-cli.
-- [Benchmark dei modelli](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md): punteggi per prova, numero di messaggi, tempi e dimensioni del campione. In italiano.
+- Il [benchmark degli agenti](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark) confronta i voti assegnati alla cieca a quattro agenti su dieci compiti e descrive il lavoro previsto.
 - [Roadmap](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md): tappe con relative date e limiti noti.
 
 ## Progetto

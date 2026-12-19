@@ -34,3 +34,9 @@ Na stronie zmieniono 10 z 70 bloków. W tych dziesięciu blokach 2 bloki polece�
 W `seo.json` zmienił się wyłącznie opis `SoftwareApplication` (155 znaków). W `llms.txt` zmieniono dwa akapity i dodano odsyłacz do poradnika dotyczącego wtyczek. Krótki opis wymienia trzy zastosowania, czynności agenta oraz obie metody dostępu.
 
 „Steers the current reply” oddano przez „Lumo uwzględni ją w następnym kroku”, a „marketplace” przez „katalog wtyczek”. `controlli.py` nie obsługuje polskiego. Przy lekturze porównawczej wszystkich dziesięciu bloków sprawdzono m.in. wymagania dotyczące zgody i koszt kroku z nowymi obrazami. Brak otwartych pytań.
+
+## Aggiornamento v0.18 (benchmark)
+
+Sprawdzono siedem bloków względem angielskiego źródła, w tym dwa nowe bloki o planie dalszych prac. Zweryfikowano cztery wiersze tabeli, osiem wartości liczbowych oraz nazwy agentów, wersje, modele i sposoby dostępu. Etykieta w menu odpowiada tytułowi sekcji. Odsyłacze w wynikach i w zmienionym wierszu `llms.txt` prowadzą do tej samej sekcji README.
+
+„Blind grade” oddano przez „ocena anonimowej pracy”, a „average rank” przez „średnie miejsce”. Zastosowano przecinki dziesiętne w ocenach i miejscach. W instrukcjach dotyczących klucza zachowano formy bezosobowe i sprawdzono zapis poleceń. `controlli.py` nie obsługuje polskiego, dlatego tekst sprawdzono ręcznie. Brak otwartych pytań.

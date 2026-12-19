@@ -314,7 +314,9 @@ Modelul implicit este `lumo-max`. Dacă folosești un plan, linia de stare afiș
 
 ## quota.apikey
 
-Când te autentifici prin planul Lumo, `lumo-cli keys` afișează cheile și datele de expirare. Comanda `lumo-cli keys create "laptop"` afișează noua cheie o singură dată, iar `lumo-cli keys delete laptop` o șterge. Pentru a trece de la planul folosit implicit la credite API, salvează o cheie cu `lumo-cli login --with-api-key` și selecteaz-o cu `lumo-cli --auth api-key`.
+Când te autentifici prin planul Lumo, `lumo-cli keys` afișează cheile și datele de expirare. Comanda `lumo-cli keys create "laptop"` afișează noua cheie o singură dată, iar `lumo-cli keys delete laptop` o șterge. Pentru a trece de la planul folosit implicit la credite API, salvează o cheie cu `lumo-cli keys add` și selecteaz-o cu `lumo-cli --auth api-key`. Cheia rămâne ascunsă în timp ce o introduci. Comanda poate citi cheia și printr-un pipe. Cu `lumo-cli keys forget` ștergi cheia salvată de pe acest calculator.
+
+Când folosești o cheie, linia de stare arată creditele API consumate în sesiune. Dacă te-ai autentificat și prin plan, vezi și soldul rămas sau consumul din luna curentă, în funcție de datele furnizate de Proton. Pentru a verifica consumul lunar, rulează `lumo-cli status`.
 
 ## quota.rounds
 
@@ -336,26 +338,38 @@ Dacă folosești un plan, poți evalua ultimul răspuns cu `/feedback up` sau `/
 
 ## benchmark.title
 
-Evaluarea modelelor
+Evaluarea agenților
 
 ## benchmark.caption
 
-Testul compară scorurile, numărul de mesaje și timpii medii pentru șase configurații și cinci sarcini.
+Tabelul compară patru agenți după nota medie la evaluarea în orb și poziția medie în clasament pentru zece sarcini și indică modelele și metodele de acces.
 
 ## benchmark.results
 
-Pe 12 decembrie 2026, proiectul a evaluat automat cinci sarcini, pe o scară de la 0 la 1. Fiecare configurație a rulat sarcina de programare o dată, cu o limită de 20 de mesaje, și celelalte sarcini de câte două ori. Numărul mic de teste limitează comparațiile.
+Fiecare agent primește aceeași cerere și aceleași fișiere într-un director nou, fără limită de timp sau de pași. Verificările automate diferă de la o sarcină la alta și includ teste ascunse și măsurarea paginilor la lățimea ecranului unui telefon. Claude Code și Codex examinează fiecare rezultatele anonimizate în ordine aleatorie, le dau note de la 0 la 10 și le clasează. La fiecare rulare se înregistrează și raționamentul agentului, apelurile la instrumente și rezultatele lor.
 
-| Configurație | Cercetare | Editare | Redactare | Programare | Judecată | Scor mediu | Total mesaje | Timp mediu |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Max | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 34 | 52 s |
-| Max cu raționament | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 35 | 84 s |
-| Lite | 1.00 | 1.00 | 1.00 | 1.00 | 0.80 | 0.96 | 40 | 27 s |
-| Lite cu raționament | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 33 | 35 s |
-| Preview | 1.00 | 0.90 | 1.00 | 1.00 | 1.00 | 0.98 | 31 | 22 s |
-| Apertus | 0.44 | 0.00 | 0.75 | 0.00 | 0.00 | 0.24 | 20 | 27 s |
+| Agent | Notă în orb (0–10) | Poziție medie | Model și acces |
+| --- | ---: | ---: | --- |
+| Claude Code 2.1.353 | 8,9 | 1,6 | Opus |
+| Codex CLI 0.179.0 | 8,4 | 2,4 | gpt-6.2-astra, effort high |
+| lumo-cli 0.17.2 | 8,1 | 2,5 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7,3 | 3,5 | `lumo-max`, Lumo API key |
 
-[Sarcini, rezultate și limitele evaluării (în italiană)](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md)
+Pe 19 decembrie 2026, la cele zece sarcini, lumo-cli s-a clasat după Claude Code și Codex și înaintea agentului Lumo Code. În comparația între trei agenți, lumo-cli 0.17.1 a obținut media 7,9 în două rulări. Cu corecțiile din versiunea 0.17.2, a obținut 8,0, apoi 8,3 la repetarea testului. În comparația între patru agenți, versiunea 0.17.2 a primit 8,1.
+
+Evaluatorii au găsit afirmații contrazise de datele din fișierul CSV, cifre greșite în tabloul de bord și o constatare pe care lumo-cli a pierdut-o între pași. Fiecare serie a avut una sau două rulări. Evaluatorii au dat note diferite, iar nota aceleiași lucrări a variat cu până la 0,2 puncte între comparații. Comparația din 19 decembrie a folosit din nou rezultatele rulărilor Claude Code și Codex din 18 decembrie.
+
+[Metoda de evaluare și rezultatele complete](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+
+## benchmark.roadmap.title
+
+Etapele evaluării
+
+## benchmark.roadmap
+
+Versiunea 0.17.2 a introdus verificări înainte ca agentul să declare lucrul încheiat și măsurători ale paginilor începând de la o lățime de 320 de pixeli. Versiunea 0.18.0 păstrează notițele de lucru între pași, grupează apelurile independente la instrumente în același răspuns și semnalează apelurile repetate.
+
+După resetarea cotei planului, proiectul prevede două rulări pentru fiecare variantă a versiunii 0.18. Alte îmbunătățiri planificate includ verificarea afirmațiilor pe baza datelor, reducerea numărului de pași la sarcinile lungi și îmbunătățirea modului în care Lumo citește imaginile. Proiectul nu adaptează niciodată modificările la sarcinile din evaluare și păstrează modificările cu aplicare generală doar dacă notele în orb se mențin sau cresc.
 
 ## faq.title
 
@@ -397,7 +411,7 @@ Rulează `lumo-cli --version` pentru a vedea versiunea instalată sau `lumo-cli 
 
 ## nav.all
 
-[Instalează lumo-cli](#installtitle) · [Prima sesiune](#starttitle) · [Exemplu de modificare](#exampletitle) · [Permisiuni](#permissionstitle) · [Date și stocare](#datatitle) · [Integrări](#integrationstitle) · [Modele și cote](#quotatitle) · [Evaluare](#benchmarktitle) · [Întrebări frecvente](#faqtitle)
+[Instalează lumo-cli](#installtitle) · [Prima sesiune](#starttitle) · [Exemplu de modificare](#exampletitle) · [Permisiuni](#permissionstitle) · [Date și stocare](#datatitle) · [Integrări](#integrationstitle) · [Modele și cote](#quotatitle) · [Evaluarea agenților](#benchmarktitle) · [Întrebări frecvente](#faqtitle)
 
 ## data.replay
 

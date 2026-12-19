@@ -314,7 +314,9 @@ Il-mudell prestabbilit huwa `lumo-max`. Bil-pjan, il-linja tal-istatus turi l-bi
 
 ## quota.apikey
 
-Meta tidħol bil-pjan, `lumo-cli keys` jelenka ċ-ċwievet u d-dati ta’ skadenza. `lumo-cli keys create "laptop"` juri ċavetta ġdida darba biss u `lumo-cli keys delete laptop` ineħħiha. Biex tuża l-krediti tal-API minflok il-pjan prestabbilit, issejvja ċavetta b’`lumo-cli login --with-api-key` u agħżilha b’`lumo-cli --auth api-key`.
+Meta tidħol bil-pjan, `lumo-cli keys` jelenka ċ-ċwievet u d-dati ta’ skadenza. `lumo-cli keys create "laptop"` juri ċavetta ġdida darba biss u `lumo-cli keys delete laptop` ineħħiha. Biex tuża l-krediti tal-API minflok il-pjan prestabbilit, issejvja ċavetta b’`lumo-cli keys add` u agħżilha b’`lumo-cli --auth api-key`. Waqt li ddaħħal iċ-ċavetta, il-kmand iżommha moħbija. Jista’ wkoll jaqra ċavetta minn pipe. `lumo-cli keys forget` ineħħi ċ-ċavetta ssejvjata minn dan il-kompjuter.
+
+Meta tuża ċavetta, il-linja tal-istatus turi l-krediti tal-API li ntużaw fis-sessjoni. Jekk tkun dħalt ukoll bil-pjan, turi l-bilanċ li fadal jew kemm intefaq dan ix-xahar, skont liema ċifra jagħti Proton. Uża `lumo-cli status` biex tara kemm intefaq dan ix-xahar.
 
 ## quota.rounds
 
@@ -336,26 +338,38 @@ Bil-pjan, tista’ tevalwa l-aħħar tweġiba b’`/feedback up` jew `/feedback 
 
 ## benchmark.title
 
-Tqabbil tal-mudelli
+Tqabbil tal-aġenti
 
 ## benchmark.caption
 
-It-test iqabbel il-punteġġi, l-għadd ta’ messaġġi u l-ħin medju ta’ sitt konfigurazzjonijiet fuq ħames kompiti.
+It-tabella tqabbel erba’ aġenti skont il-marka medja mogħtija bla ma jkun magħruf l-awtur u l-pożizzjoni medja f’għaxar kompiti. Telenka wkoll il-mudell u l-metodu ta’ aċċess ta’ kull aġent.
 
 ## benchmark.results
 
-Fit-12 ta’ Diċembru 2026 il-proġett ta punteġġ minn 0 sa 1 lil ħames kompiti permezz ta’ kontrolli awtomatiċi. Kull konfigurazzjoni wettqet il-kompitu tal-ipprogrammar darba, b’limitu ta’ 20 messaġġ, u kull kompitu ieħor darbtejn. Il-kampjun żgħir jillimita t-tqabbil.
+Kull aġent jirċievi l-istess talba u l-istess fajls f’folder ġdid, bla limitu ta’ ħin jew ta’ passi. Il-kontrolli awtomatiċi jvarjaw skont il-kompitu. Fosthom hemm testijiet moħbija u kejl tal-paġni fil-wisa’ ta’ skrin tat-telefon. Claude Code u Codex jeżaminaw ir-riżultati separatament, f’ordni każwali u bla ma jkunu jafu ta’ min huma. Kull wieħed jagħti marka minn 0 sa 10 u jikklassifika r-riżultati. F’kull prova jiġu rreġistrati wkoll ir-raġunament tal-aġent, is-sejħiet lill-għodod u r-riżultati tagħhom.
 
-| Konfigurazzjoni | Riċerka | Editjar | Kitba | Programmar | Ġudizzju | Punteġġ medju | Messaġġi b’kollox | Ħin medju |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Max | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 34 | 52 s |
-| Max bir-raġunament | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 35 | 84 s |
-| Lite | 1.00 | 1.00 | 1.00 | 1.00 | 0.80 | 0.96 | 40 | 27 s |
-| Lite bir-raġunament | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 33 | 35 s |
-| Preview | 1.00 | 0.90 | 1.00 | 1.00 | 1.00 | 0.98 | 31 | 22 s |
-| Apertus | 0.44 | 0.00 | 0.75 | 0.00 | 0.00 | 0.24 | 20 | 27 s |
+| Aġent | Marka fuq xogħol anonimu (0–10) | Pożizzjoni medja | Mudell u aċċess |
+| --- | ---: | ---: | --- |
+| Claude Code 2.1.353 | 8.9 | 1.6 | Opus |
+| Codex CLI 0.179.0 | 8.4 | 2.4 | gpt-6.2-astra, effort high |
+| lumo-cli 0.17.2 | 8.1 | 2.5 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7.3 | 3.5 | `lumo-max`, Lumo API key |
 
-[Kompiti, riżultati u limiti tat-test (bit-Taljan)](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md)
+Fid-19 ta’ Diċembru 2026, lumo-cli ġie wara Claude Code u Codex u qabel Lumo Code f’dawn l-għaxar kompiti. Fit-tqabbil bejn tliet aġenti, lumo-cli 0.17.1 kiseb medja ta’ 7.9 f’żewġ provi. Wara l-korrezzjonijiet tal-verżjoni 0.17.2, il-marka telgħet għal 8.0 u mbagħad għal 8.3 fit-tieni prova. Fit-tqabbil bejn erba’ aġenti, il-verżjoni 0.17.2 kisbet 8.1.
+
+L-evalwaturi sabu stqarrijiet li kienu jikkontradixxu d-data fil-fajl CSV, ċifri żbaljati fil-pannell u fatt li lumo-cli tilef minn pass għal ieħor. Kull sensiela kellha prova waħda jew tnejn. L-evalwaturi ma qablux, u l-marka tal-istess xogħol inbidlet sa 0.2 punti bejn tqabbil u ieħor. Fit-tqabbil tad-19 ta’ Diċembru reġgħu ntużaw il-provi li Claude Code u Codex kienu għamlu fit-18 ta’ Diċembru.
+
+[Il-metodu u r-riżultati sħaħ tat-tqabbil](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+
+## benchmark.roadmap.title
+
+Pjan ta’ ħidma
+
+## benchmark.roadmap
+
+Il-verżjoni 0.17.2 żiedet kontrolli qabel ma l-aġent jgħid li lesta x-xogħol, kif ukoll kejl tal-paġni minn wisa’ ta’ 320 pixel ’il fuq. Il-verżjoni 0.18.0 iżżomm in-noti tax-xogħol minn pass għal ieħor, tiġbor sejħiet indipendenti lill-għodod fi tweġiba waħda u twissi meta s-sejħiet jirrepetu ruħhom.
+
+Meta tiġġedded il-kwota tal-pjan, il-proġett beħsiebu jagħmel żewġ provi għal kull varjant tal-verżjoni 0.18. Il-proġett beħsiebu wkoll jivverifika l-istqarrijiet mad-data, inaqqas l-għadd ta’ passi f’kompiti twal u jtejjeb il-mod kif Lumo jaqra l-immaġnijiet. Il-proġett qatt ma jadatta l-bidliet għall-kompiti tat-tqabbil. Iżomm bidliet ta’ applikazzjoni ġenerali biss jekk il-marki mogħtija bla ma jkun magħruf l-awtur jibqgħu l-istess jew jitjiebu.
 
 ## faq.title
 
@@ -397,7 +411,7 @@ Is-CLI tuża macOS Keychain jew Linux Secret Service meta jkunu disponibbli. Fuq
 
 ## nav.all
 
-[Installa lumo-cli](#installtitle) · [L-ewwel sessjoni](#starttitle) · [Eżempju ta’ bidla](#exampletitle) · [Permessi](#permissionstitle) · [Data u ħżin](#datatitle) · [Integrazzjonijiet](#integrationstitle) · [Mudelli u kwota](#quotatitle) · [Tqabbil tal-mudelli](#benchmarktitle) · [Mistoqsijiet frekwenti](#faqtitle)
+[Installa lumo-cli](#installtitle) · [L-ewwel sessjoni](#starttitle) · [Eżempju ta’ bidla](#exampletitle) · [Permessi](#permissionstitle) · [Data u ħżin](#datatitle) · [Integrazzjonijiet](#integrationstitle) · [Mudelli u kwota](#quotatitle) · [Tqabbil tal-aġenti](#benchmarktitle) · [Mistoqsijiet frekwenti](#faqtitle)
 
 ## data.replay
 

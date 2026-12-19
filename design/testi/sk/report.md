@@ -37,3 +37,9 @@ Nástroj `controlli.py` má jazykové pravidlá iba pre angličtinu a taliančin
 Výraz *marketplace* označuje v návode na inštaláciu „katalóg“. Formulácia „pri ďalšom kroku zohľadní vašu správu“ vystihuje, kedy sa po stlačení Enter prejaví zmena zadania.
 
 Pri kontrole nezostali otvorené otázky.
+
+## Aggiornamento v0.18 (benchmark)
+
+Skontrolovaných bolo sedem blokov stránky vrátane dvoch nových blokov o pláne testov a jeden riadok v `llms.txt`. Všetky štyri riadky tabuľky sa v číslach zhodujú s anglickým zdrojom. Hodnoty v stĺpci „Model a prístup“ zostávajú v angličtine, pretože ich pri zostavení stránky nástroj porovnáva doslovne. Desatinné čísla používajú čiarku.
+
+Návod zachováva vykanie. Výraz „blind grade“ prekladám ako „hodnotenie naslepo“. Štruktúra odsekov, odkazy a úseky kódu v siedmich blokoch zodpovedajú originálu. Nástroj `controlli.py` nemá pravidlá pre slovenčinu, text preto prešiel ručnou kontrolou. Otvorené otázky: 0.

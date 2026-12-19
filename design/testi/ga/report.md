@@ -32,3 +32,9 @@ Seiceáladh na deich mbloc a nuashonraíodh. Tagann an dá shampla d’orduithe 
 Tá 55 carachtar sa teideal cuardaigh, 149 sa chur síos cuardaigh agus 154 sa chur síos ar an bhfeidhmchlár. Ní thacaíonn `controlli.py` leis an nGaeilge. Rinneadh comparáid leis an mBéarla agus seiceáladh an dara pearsa uatha sna treoracha agus na coinníollacha faoina n-iarrtar cead.
 
 Sa leagan «in aghaidh gach céime ina bhfuil íomhánna nua», baineann an costas leis an gcéim ina ndéanann Lite cur síos do Max ar na híomhánna. Is ionann an costas sa chéim sin agus teachtaireacht Lite amháin, fiú má bhíonn roinnt íomhánna nua ann.
+
+## Aggiornamento v0.18 (benchmark)
+
+Seiceáladh na seacht mbloc, na naoi mír chóid iontu agus an nasc nua in `llms.txt` i gcoinne an Bhéarla. Coinníodh na míreanna san ord céanna. Tá ceithre ghníomhaire agus ocht luach uimhriúla i gcorp an tábla. Tá téacs na colúine deireanaí mar atá sa Bhéarla mar go seiceálann an uirlis tógála na luachanna sin.
+
+Úsáidtear «measúnú dall» ar an ngrádú a dhéantar tar éis ainmneacha na ngníomhairí a bhaint de na torthaí. Coinníodh an dara pearsa uatha sna treoracha don eochair API. Ní thacaíonn `controlli.py` leis an nGaeilge. Rinneadh athléamh ar an téacs agus seiceáladh na huimhreacha, na teorainneacha agus na pleananna de réir an Bhéarla. Níl aon cheist oscailte ann.

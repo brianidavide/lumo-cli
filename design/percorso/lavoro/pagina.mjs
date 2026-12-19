@@ -78,18 +78,21 @@ export function renderPagina(c) {
   const tabBin = T.tab('install.binary');
 
   // ---- benchmark ----
+  // La tabella: agente, voto alla cieca 0-10 (con le barre del terminale), posizione media, modello e accesso.
+  // La colonna delle barre è la seconda; il voto si disegna in decimi (BARRA_SCALA).
   const tb = T.tab('benchmark.results');
   const numero = (s) => Number(String(s).replace(',', '.').replace(/[^\d.]/g, ''));
-  const intest = tb[0].map((x, i) => `<th scope="col" role="columnheader"${i === 6 ? ' data-col="media"' : ''}>${inline(x)}</th>`).join('');
+  const BARRA = 1, BARRA_SCALA = 10;
+  const intest = tb[0].map((x, i) => `<th scope="col" role="columnheader"${i === BARRA ? ' data-col="media"' : ''}>${inline(x)}</th>`).join('');
   const righeBanco = tb.slice(1).map((r, n) => {
     const celle = r.map((x, i) => {
       if (i === 0) return `<th scope="row" role="rowheader">${inline(x)}</th>`;
-      if (i === 6) return `<td role="cell" data-col="media" data-barra="${numero(x)}">${esc(x)}</td>`;
-      if (i === 8) return `<td role="cell" data-tempo="${numero(x)}">${esc(x)}</td>`;
-      return `<td role="cell">${esc(x)}</td>`;
+      if (i === BARRA) return `<td role="cell" data-col="media" data-barra="${numero(x) / BARRA_SCALA}">${esc(x)}</td>`;
+      return `<td role="cell">${inline(x)}</td>`;
     }).join('');
     return `<tr role="row" style="--r:${n + 2}">${celle}</tr>`;
   }).join('\n          ');
+  const colonneBanco = tb[0].length;
 
   // ---- domande ----
   const faq = [...T.ids()].filter((id) => /^faq\..+\.question$/.test(id)).map((id) => {
@@ -436,7 +439,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
     <h2 class="tratto__titolo" id="benchmarktitle">${h('benchmark.title')}</h2>
     <p class="banco__guida">${h('benchmark.results', 0)}</p>
     <div class="banco__tabella" tabindex="0" role="region" aria-labelledby="benchmarktitle">
-      <table class="tabella-banco" role="table" data-banco>
+      <table class="tabella-banco" role="table" data-banco style="--colonne:${colonneBanco}">
         <caption class="solo-lettori">${h('benchmark.caption')}</caption>
         <thead role="rowgroup"><tr role="row" style="--r:1">${intest}</tr></thead>
         <tbody role="rowgroup">
@@ -444,7 +447,9 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
         </tbody>
       </table>
     </div>
-    <p>${h('benchmark.results', 1)}</p>
+    ${T.ps('benchmark.results').slice(1).map((md) => `<p>${inline(md)}</p>`).join('\n    ')}
+    <h3 class="banco__sottotitolo">${h('benchmark.roadmap.title')}</h3>
+    ${ps('benchmark.roadmap')}
   </div>
 </section>
 

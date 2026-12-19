@@ -13,7 +13,7 @@ Die CLI läuft unter Linux, macOS und Windows. Sie verschlüsselt den Nachrichte
 
 - [Protokollnotizen](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md): Anmeldung, Chatverschlüsselung, Kontingente und Verarbeitung von Bildern. Auf Italienisch.
 - [Plugin-Leitfaden](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/plugin.md): Installiere Plugins aus einem Ordner, einem Git-Repository oder von einem Marktplatz. Konfiguriere ein Plugin für lumo-cli.
-- [Modellvergleich](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md): Punktzahlen je Aufgabe, Nachrichtenanzahl, Laufzeiten und Stichprobengrößen. Auf Italienisch.
+- Der [Agentenvergleich](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark) zeigt die Blindbewertungen von vier Agenten bei zehn Aufgaben und beschreibt die geplanten Arbeiten.
 - [Projektplan](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md): Meilensteine mit Datum und bekannte Einschränkungen.
 
 ## Projekt

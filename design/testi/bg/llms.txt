@@ -13,7 +13,7 @@
 
 - [Бележки за протокола](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md): вход, шифроване на чата, квоти и обработка на изображения. На италиански.
 - [Ръководство за приставките](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/plugin.md): как да инсталирате приставка от папка, хранилище в Git или каталог и да я настроите за lumo-cli.
-- [Сравнителен тест на моделите](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md): оценки по задачи, брой съобщения, времена на изпълнение и размер на извадките. На италиански.
+- [Сравнение на агенти](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark) представя оценките на сляпо на четири агента по десет задачи и описва планираната работа.
 - [План за развитие](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md): етапи с дати и известни ограничения.
 
 ## Проект

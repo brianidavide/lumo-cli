@@ -30,3 +30,9 @@ Provjereno je deset ažuriranih blokova. Oba primjera naredbi i svi isječci kod
 Naslov za tražilice ima 54 znakova, opis za tražilice 148, a opis aplikacije 155. Alat `controlli.py` ne podržava hrvatski. Usporedbom s izvornikom provjereni su obraćanje u drugom licu množine i uvjeti pod kojima CLI traži odobrenje.
 
 Izraz »steers the current reply« prenesen je glagolskim izrazom »uzeti u obzir«. Iz rečenice se vidi da Lumo poruku uzima u obzir u sljedećem koraku, kad alat završi s radom.
+
+## Aggiornamento v0.18 (benchmark)
+
+Provjereno je sedam blokova, svih devet isječaka koda u njima i nova poveznica u datoteci `llms.txt`. Raspored odlomaka odgovara izvorniku. Tablica ima četiri retka s agentima i osam brojčanih vrijednosti, zapisanih s decimalnim zarezom. Vrijednosti u posljednjem stupcu ostale su na engleskom jer ih skripta za izgradnju stranice uspoređuje s izvornikom.
+
+Izraz »ocjena naslijepo« označava ocjenu rada iz kojeg je uklonjeno ime agenta. Upute za ključ i dalje su u drugom licu množine. Alat `controlli.py` ne podržava hrvatski. Tekst je ručno pročitan, a brojke, ograničenja mjerenja i planirani rad uspoređeni su s engleskim izvornikom. Otvorenih pitanja nema.

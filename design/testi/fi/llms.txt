@@ -13,7 +13,7 @@ Komentorivityökalu toimii Linuxissa, macOS:ssä ja Windowsissa. Se salaa jokais
 
 - [Protokollan kuvaus](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md): Kirjautuminen, keskustelujen salaus, kiintiö ja kuvien käsittely. Italiaksi.
 - [Lisäosaopas](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/plugin.md): Lisäosan asentaminen kansiosta, Git-tietovarastosta tai lisäosaluettelosta ja sen asetusten määrittäminen lumo-cli:tä varten.
-- [Mallien vertailu](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md): Tehtävien pisteet, viestimäärät, suoritusajat ja otoskoot. Italiaksi.
+- [Agenttien vertailu](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark) esittelee neljän agentin sokkoarvosanat kymmenestä tehtävästä ja kertoo jatkosuunnitelmista.
 - [Etenemissuunnitelma](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md): Päivätyt välitavoitteet ja tunnetut rajoitukset.
 
 ## Projekti

@@ -314,7 +314,9 @@ Modeli, kvote in dobroimetje za API
 
 ## quota.apikey
 
-Če se prijavite s paketom, `lumo-cli keys` izpiše ključe in datume poteka. `lumo-cli keys create "laptop"` enkrat izpiše novi ključ, `lumo-cli keys delete laptop` pa ga odstrani. Za preklop s privzetega paketa na dobroimetje za API shranite ključ z `lumo-cli login --with-api-key` in ga izberite z `lumo-cli --auth api-key`.
+Če se prijavite s paketom, `lumo-cli keys` izpiše ključe in datume poteka. `lumo-cli keys create "laptop"` enkrat izpiše novi ključ, `lumo-cli keys delete laptop` pa ga odstrani. Za preklop s privzetega paketa na dobroimetje za API shranite ključ z `lumo-cli keys add` in ga izberite z `lumo-cli --auth api-key`. Ključ med vnosom ni viden. Ukaz ga sprejme tudi prek cevi. Ukaz `lumo-cli keys forget` odstrani shranjeni ključ iz tega računalnika.
+
+Ko uporabite ključ, vrstica stanja prikazuje porabo dobroimetja za API v tej seji. Če se prijavite s paketom, prikaže tudi preostalo dobroimetje ali mesečno porabo, odvisno od tega, kateri podatek posreduje Proton. Mesečno porabo preverite z `lumo-cli status`.
 
 ## quota.rounds
 
@@ -336,26 +338,38 @@ Projekt opozarja, da lahko raba, ki močno presega običajne vzorce, šteje za �
 
 ## benchmark.title
 
-Primerjalni preizkus modelov
+Primerjava agentov
 
 ## benchmark.caption
 
-Preizkus primerja ocene, število sporočil in povprečne čase pri šestih konfiguracijah in petih nalogah.
+Tabela primerja povprečne ocene pri slepem ocenjevanju in povprečne uvrstitve štirih agentov pri desetih nalogah ter navaja njihove modele in načine dostopa.
 
 ## benchmark.results
 
-Projekt je 12. decembra 2026 s samodejnimi preverjanji ocenil pet nalog na lestvici od 0 do 1. Pri vsaki konfiguraciji so nalogo programiranja izvedli enkrat z omejitvijo 20 sporočil, vsako od preostalih nalog pa dvakrat. Majhen vzorec omejuje primerljivost rezultatov.
+Vsak agent v novi mapi dobi isto zahtevo in iste datoteke. Čas in število korakov nista omejena. Samodejna preverjanja so odvisna od naloge. Med drugim vključujejo izvajanje skritih testov in merjenje strani pri širini zaslona telefona. Claude Code in Codex vsak zase pregledata anonimizirane izdelke v naključnem vrstnem redu, jih ocenita od 0 do 10 in jih razvrstita. Pri vsaki izvedbi se zabeležijo tudi sklepanje agenta, klici orodij in njihovi rezultati.
 
-| Konfiguracija | Raziskovanje | Urejanje | Pisanje | Programiranje | Presoja | Povprečna ocena | Skupaj sporočil | Povprečni čas |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Max | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 34 | 52 s |
-| Max s sklepanjem | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 35 | 84 s |
-| Lite | 1.00 | 1.00 | 1.00 | 1.00 | 0.80 | 0.96 | 40 | 27 s |
-| Lite s sklepanjem | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 33 | 35 s |
-| Preview | 1.00 | 0.90 | 1.00 | 1.00 | 1.00 | 0.98 | 31 | 22 s |
-| Apertus | 0.44 | 0.00 | 0.75 | 0.00 | 0.00 | 0.24 | 20 | 27 s |
+| Agent | Slepa ocena (0–10) | Povprečna uvrstitev | Model in dostop |
+| --- | ---: | ---: | --- |
+| Claude Code 2.1.353 | 8,9 | 1,6 | Opus |
+| Codex CLI 0.179.0 | 8,4 | 2,4 | gpt-6.2-astra, effort high |
+| lumo-cli 0.17.2 | 8,1 | 2,5 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7,3 | 3,5 | `lumo-max`, Lumo API key |
 
-[Naloge, rezultati in omejitve preizkusa (v italijanščini)](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md)
+Pri teh desetih nalogah se je lumo-cli 19. decembra 2026 uvrstil za agentoma Claude Code in Codex ter pred Lumo Code. V primerjavi treh agentov je lumo-cli 0.17.1 pri dveh izvedbah dobil povprečno oceno 7,9. S popravki v različici 0.17.2 je dobil oceno 8,0, ob ponovitvi pa 8,3. V primerjavi štirih agentov je različica 0.17.2 dobila oceno 8,1.
+
+Ocenjevalca sta našla trditve, ki so bile v nasprotju s podatki v datoteki CSV, in napačne številke na nadzorni plošči. Eno od ugotovitev je lumo-cli med koraki izgubil. V vsaki seriji so naloge izvedli enkrat ali dvakrat. Ocenjevalca se nista strinjala, razlika v oceni istega izdelka med primerjavami pa je znašala največ 0,2 točke. V primerjavi 19. decembra so za Claude Code in Codex ponovno uporabili rezultate izvedb z 18. decembra.
+
+[Celoten opis postopka in rezultati primerjave](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+
+## benchmark.roadmap.title
+
+Načrt preizkusov
+
+## benchmark.roadmap
+
+Od različice 0.17.2 lumo-cli preveri rezultat, preden sporoči, da je delo končano, in meri strani pri širinah od 320 slikovnih pik naprej. Različica 0.18.0 med koraki hrani delovne zapiske, neodvisne klice orodij združi v enem odgovoru in opozarja na ponavljajoče se klice.
+
+Po obnovitvi kvote paketa sta za vsako različico izdaje 0.18 načrtovani dve izvedbi. Med načrti so še preverjanje trditev na podlagi podatkov, manj korakov pri dolgih nalogah in izboljšave pri tem, kako Lumo bere slike. Projekt sprememb nikoli ne prilagaja nalogam preizkusa. Splošne spremembe obdrži le, če slepe ocene ostanejo enake ali se izboljšajo.
 
 ## faq.title
 
@@ -397,7 +411,7 @@ Z ukazom `lumo-cli --version` preverite nameščeno različico, z ukazom `lumo-c
 
 ## nav.all
 
-[Namestitev lumo-cli](#installtitle) · [Prva seja](#starttitle) · [Primer urejanja](#exampletitle) · [Dovoljenja](#permissionstitle) · [Podatki in shranjevanje](#datatitle) · [Povezave](#integrationstitle) · [Modeli in kvote](#quotatitle) · [Primerjalni preizkus](#benchmarktitle) · [Pogosta vprašanja](#faqtitle)
+[Namestitev lumo-cli](#installtitle) · [Prva seja](#starttitle) · [Primer urejanja](#exampletitle) · [Dovoljenja](#permissionstitle) · [Podatki in shranjevanje](#datatitle) · [Povezave](#integrationstitle) · [Modeli in kvote](#quotatitle) · [Primerjava agentov](#benchmarktitle) · [Pogosta vprašanja](#faqtitle)
 
 ## data.replay
 

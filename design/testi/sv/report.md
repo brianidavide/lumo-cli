@@ -36,3 +36,9 @@ Alla 26 länkar på sidan och alla 12 i `llms.txt` går till samma mål som i f�
 I exemplet med de två utkasten används ”jämföra påståendena” för det som Lumo ska jämföra. Meningen ”Om ett verktyg körs får det först köra klart” anger när meddelandet som skickas med Enter får effekt.
 
 Inga öppna frågor.
+
+## Aggiornamento v0.18 (benchmark)
+
+Sju avsnitt i `site.md` har kontrollerats mot engelskan, däribland de två nya avsnitten om färdplanen. Styckeindelning, länkmål och koduttryck stämmer i alla sju. Menylänken har samma text som rubriken. Tabellens fyra datarader har samma agentnamn, versioner och åtta mätvärden som förlagan. Decimaltalen skrivs med komma. Kolumnen ”Modell och åtkomst” behåller de fyra engelska värden som byggverktyget jämför ordagrant. I nyckelavsnittet har alla sju kommandon kontrollerats. En rad i `llms.txt` länkar nu till jämförelsen i README.
+
+”Blind grade” återges med ”betyg vid blindbedömning”. Instruktionerna för API-nycklar använder samma du-tilltal som tidigare. `controlli.py` saknar språkregler för svenska, så texten har granskats manuellt. Inga nya sakuppgifter eller öppna frågor.

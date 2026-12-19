@@ -13,7 +13,7 @@ CLI'en kører på Linux, macOS og Windows. Den krypterer beskedindholdet i hvert
 
 - [Protokolnoter](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md): Login, chatkryptering, kvoter og billedhåndtering. På italiensk.
 - [Vejledning til plugins](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/plugin.md): Installér plugins fra en mappe, et Git-repositorium eller en markedsplads. Konfigurer et plugin til lumo-cli.
-- [Sammenligning af modeller](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md): Point pr. opgave, antal beskeder, tidsmålinger og antal kørsler. På italiensk.
+- [Sammenligning af agenter](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark) viser, hvordan fire agenter blev bedømt i en blindtest på ti opgaver, og beskriver det planlagte arbejde.
 - [Køreplan](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md): Milepæle med datoer og kendte begrænsninger.
 
 ## Projektet

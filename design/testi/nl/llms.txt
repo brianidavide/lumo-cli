@@ -13,7 +13,7 @@ De CLI draait op Linux, macOS en Windows en versleutelt de berichtinhoud van elk
 
 - [Protocolnotities](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md): aanmelden, chatversleuteling, quota en de verwerking van afbeeldingen. In het Italiaans.
 - [Handleiding voor plugins](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/plugin.md): plugins installeren vanuit een map, een Git-repository of een marktplaats en een plugin instellen voor lumo-cli.
-- [Modelbenchmark](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md): scores per taak, aantallen berichten, tijden en steekproefgroottes. In het Italiaans.
+- De [benchmark voor agenten](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark) vergelijkt de cijfers van vier agenten bij een blinde beoordeling op tien taken en beschrijft het geplande werk.
 - [Projectplanning](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md): mijlpalen met datums en bekende beperkingen.
 
 ## Project

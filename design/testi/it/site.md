@@ -314,7 +314,9 @@ Modelli, quote e crediti API
 
 ## quota.apikey
 
-Se accedi con il piano, `lumo-cli keys` elenca le chiavi e le relative scadenze. `lumo-cli keys create "laptop"` mostra la nuova chiave una sola volta e `lumo-cli keys delete laptop` la elimina. Per passare dal piano predefinito ai crediti API, salva una chiave con `lumo-cli login --with-api-key` e selezionala con `lumo-cli --auth api-key`.
+Se accedi con il piano, `lumo-cli keys` elenca le chiavi e le relative scadenze. `lumo-cli keys create "laptop"` mostra la nuova chiave una sola volta e `lumo-cli keys delete laptop` la elimina. Per passare dal piano predefinito ai crediti API, salva una chiave con `lumo-cli keys add` e selezionala con `lumo-cli --auth api-key`. Il comando nasconde la chiave mentre la digiti e può anche leggerla da una pipe. `lumo-cli keys forget` rimuove la chiave salvata su questo computer.
+
+Con una chiave, la riga di stato mostra i crediti API spesi nella sessione. Se hai effettuato anche l’accesso con il piano, mostra il saldo residuo o la spesa del mese, a seconda dei dati forniti da Proton. Per controllare la spesa del mese, esegui `lumo-cli status`.
 
 ## quota.rounds
 
@@ -336,26 +338,38 @@ Se usi un piano, puoi valutare l’ultima risposta con `/feedback up` o `/feedba
 
 ## benchmark.title
 
-Benchmark dei modelli
+Benchmark degli agenti
 
 ## benchmark.caption
 
-Il benchmark confronta punteggi, numero di messaggi e tempi medi su sei configurazioni e cinque prove.
+Per quattro agenti su dieci compiti, la tabella confronta il voto medio alla cieca e la posizione media e indica modello e tipo di accesso.
 
 ## benchmark.results
 
-Il 12 dicembre 2026 il progetto ha valutato cinque prove con controlli automatici e punteggi da 0 a 1. Per ogni configurazione ha eseguito una volta la prova di programmazione, con un limite di 20 messaggi, e due volte ciascuna delle altre prove. Il campione ridotto limita il confronto.
+Ogni agente riceve la stessa richiesta e gli stessi file in una cartella nuova, senza limiti di tempo o di passaggi. I controlli automatici variano in base al compito. Per esempio, il benchmark esegue test nascosti o misura le pagine alla larghezza dello schermo di un telefono. Claude Code e Codex esaminano ciascuno i risultati anonimi in ordine casuale, assegnano un voto da 0 a 10 e stilano una classifica. Per ogni esecuzione il benchmark registra anche il ragionamento dell’agente, le chiamate agli strumenti e i risultati.
 
-| Configurazione | Ricerca | Modifica | Scrittura | Programmazione | Giudizio | Punteggio medio | Messaggi totali | Tempo medio |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Max | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 34 | 52 s |
-| Max con ragionamento | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 35 | 84 s |
-| Lite | 1.00 | 1.00 | 1.00 | 1.00 | 0.80 | 0.96 | 40 | 27 s |
-| Lite con ragionamento | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 33 | 35 s |
-| Preview | 1.00 | 0.90 | 1.00 | 1.00 | 1.00 | 0.98 | 31 | 22 s |
-| Apertus | 0.44 | 0.00 | 0.75 | 0.00 | 0.00 | 0.24 | 20 | 27 s |
+| Agente | Voto alla cieca (0–10) | Posizione media | Modello e accesso |
+| --- | ---: | ---: | --- |
+| Claude Code 2.1.353 | 8,9 | 1,6 | Opus |
+| Codex CLI 0.179.0 | 8,4 | 2,4 | gpt-6.2-astra, effort high |
+| lumo-cli 0.17.2 | 8,1 | 2,5 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7,3 | 3,5 | `lumo-max`, Lumo API key |
 
-[Prove, risultati e limiti del benchmark (in italiano)](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md)
+Il 19 dicembre 2026, su questi dieci compiti, lumo-cli si è classificato dietro Claude Code e Codex e davanti a Lumo Code. Nel confronto a tre, lumo-cli 0.17.1 ha ottenuto una media di 7,9 su due esecuzioni. Con le correzioni della 0.17.2 il voto è salito a 8,0 e poi a 8,3 nella prova successiva. Nel confronto a quattro la 0.17.2 ha ottenuto 8,1.
+
+I giudici hanno trovato affermazioni in contrasto con i dati del CSV e cifre errate nel cruscotto. Hanno anche rilevato che lumo-cli ha perso un dato tra un passaggio e l’altro. Ogni serie comprendeva una o due esecuzioni. I giudici hanno espresso valutazioni diverse e lo stesso lavoro ha ricevuto voti che variavano fino a 0,2 punti da un confronto all’altro. Il confronto del 19 dicembre ha riutilizzato le esecuzioni di Claude Code e Codex del 18 dicembre.
+
+[Metodo e risultati completi del benchmark](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+
+## benchmark.roadmap.title
+
+Roadmap del benchmark
+
+## benchmark.roadmap
+
+Con la versione 0.17.2 lumo-cli verifica il lavoro prima di dichiararlo concluso e misura le pagine a partire da 320 pixel di larghezza. La versione 0.18.0 conserva gli appunti di lavoro tra i passaggi, raggruppa le chiamate indipendenti agli strumenti in una risposta e segnala le chiamate ripetute.
+
+Quando si rinnova la quota del piano, il progetto prevede due esecuzioni per ciascuna variante della 0.18. Il progetto prevede anche di verificare le affermazioni sui dati confrontandole con i numeri. Vuole ridurre i passaggi nei compiti lunghi e migliorare il modo in cui Lumo legge le immagini. Il progetto introduce solo modifiche di carattere generale, senza adattarle ai compiti del benchmark. Le mantiene solo se i voti alla cieca restano stabili o migliorano.
 
 ## faq.title
 
@@ -397,7 +411,7 @@ Esegui `lumo-cli --version` per sapere quale versione è installata o `lumo-cli 
 
 ## nav.all
 
-[Installa lumo-cli](#installtitle) · [Prima sessione](#starttitle) · [Esempio di modifica](#exampletitle) · [Permessi](#permissionstitle) · [Dati e archiviazione](#datatitle) · [Integrazioni](#integrationstitle) · [Modelli e quote](#quotatitle) · [Benchmark](#benchmarktitle) · [FAQ](#faqtitle)
+[Installa lumo-cli](#installtitle) · [Prima sessione](#starttitle) · [Esempio di modifica](#exampletitle) · [Permessi](#permissionstitle) · [Dati e archiviazione](#datatitle) · [Integrazioni](#integrationstitle) · [Modelli e quote](#quotatitle) · [Benchmark degli agenti](#benchmarktitle) · [FAQ](#faqtitle)
 
 ## data.replay
 

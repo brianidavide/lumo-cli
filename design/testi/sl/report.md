@@ -34,3 +34,9 @@ Vseh 26 povezav na strani in 12 povezav v datoteki `llms.txt`, med njimi nova po
 Izraz »tržnica« označuje mesto, od koder namestite vtičnik. Besedilo ob tipki Enter pojasni, pri katerem koraku Lumo upošteva sporočilo, vneseno med pripravo odgovora.
 
 Pri pregledu ni ostalo nobeno odprto vprašanje.
+
+## Aggiornamento v0.18 (benchmark)
+
+Pregledanih je bilo sedem blokov strani, med njimi dva nova o načrtu preizkusov, in ena vrstica v datoteki `llms.txt`. Številke v vseh štirih vrsticah tabele se ujemajo z angleškim virom. Vrednosti v stolpcu »Model in dostop« ostajajo v angleščini, ker jih orodje ob gradnji strani primerja dobesedno. Decimalno ločilo je vejica.
+
+Navodila ohranjajo vikanje. Izraz »blind grade« je v tabeli preveden kot »slepa ocena«, potek ocenjevanja pa je opisan pred tabelo. Zgradba odstavkov, cilji povezav in odseki kode v sedmih blokih se ujemajo z izvirnikom. Orodje `controlli.py` ne podpira slovenščine, zato je bilo besedilo pregledano ročno. Odprta vprašanja: 0.

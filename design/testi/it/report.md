@@ -35,3 +35,9 @@ Sono cambiati 10 dei 70 blocchi della pagina. In questi 10 blocchi i 2 esempi di
 Le due segnalazioni di sintassi riguardano «disponibilità di Preview» e «generazione di immagini». La ripetizione riguarda le righe `ask` e `auto-edit` della tabella, dove chi legge deve poter verificare i permessi di ciascuna modalità. Nel JSON è cambiata solo la descrizione di SoftwareApplication, che occupa 155 caratteri. Il titolo e la descrizione per la ricerca ne occupano rispettivamente 60 e 152.
 
 «Confrontare ciò che affermano» riferisce il confronto alle affermazioni delle due bozze. «Se nessuno può approvarle» rende esplicito quando la CLI rifiuta le azioni segnalate. Per la quota Lite il costo è espresso per passaggio con nuove immagini. Nessun dubbio aperto.
+
+## Aggiornamento v0.18 (benchmark)
+
+Sui sette blocchi aggiornati o nuovi e sulla riga del benchmark in `llms.txt`, `controlli.py --lang it --tone sobrio` conta 566 parole e 33 frasi. Segnala una frase lunga nel menu, dove conta insieme le nove voci. Sintesi, prosa e vocabolario hanno zero segnalazioni.
+
+«Voto alla cieca» indica il giudizio sul lavoro anonimo, «posizione media» il posto in classifica. «Appunti di lavoro» indica ciò che la versione 0.18.0 conserva tra i passaggi. I voti e le posizioni usano la virgola decimale. Le quattro righe conservano nomi, versioni e diciture inglesi per modello e accesso. I comandi e le destinazioni dei link corrispondono alla fonte. Nessun dubbio aperto.

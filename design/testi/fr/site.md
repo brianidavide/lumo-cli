@@ -314,7 +314,9 @@ Modèles, quotas et crédits API
 
 ## quota.apikey
 
-Si vous vous connectez avec votre forfait, `lumo-cli keys` affiche les clés et leur date d’expiration. `lumo-cli keys create "laptop"` affiche la nouvelle clé une seule fois et `lumo-cli keys delete laptop` la supprime. Pour passer du forfait par défaut aux crédits API, enregistrez une clé avec `lumo-cli login --with-api-key` et sélectionnez-la avec `lumo-cli --auth api-key`.
+Si vous vous connectez avec votre forfait, `lumo-cli keys` affiche les clés et leur date d’expiration. `lumo-cli keys create "laptop"` affiche la nouvelle clé une seule fois et `lumo-cli keys delete laptop` la supprime. Pour passer du forfait par défaut aux crédits API, enregistrez une clé avec `lumo-cli keys add` et sélectionnez-la avec `lumo-cli --auth api-key`. La clé reste masquée pendant la saisie. La commande accepte aussi une clé transmise par un tube. La commande `lumo-cli keys forget` efface la clé enregistrée sur cet ordinateur.
+
+Avec une clé, la ligne d’état indique les crédits API dépensés pendant la session. Si vous êtes connecté avec votre forfait, elle affiche aussi le solde restant ou les dépenses du mois, selon les informations fournies par Proton. Utilisez `lumo-cli status` pour consulter les dépenses du mois.
 
 ## quota.rounds
 
@@ -336,26 +338,38 @@ Avec un forfait, vous pouvez évaluer la dernière réponse avec `/feedback up` 
 
 ## benchmark.title
 
-Évaluation comparative des modèles
+Comparaison des agents
 
 ## benchmark.caption
 
-L’évaluation compare les scores, le nombre de messages et les temps moyens pour six configurations et cinq tâches.
+Le tableau compare quatre agents sur dix tâches selon leur note moyenne à l’aveugle et leur rang moyen, en précisant le modèle et le mode d’accès de chacun.
 
 ## benchmark.results
 
-Le 12 décembre 2026, le projet a évalué cinq tâches par des contrôles automatiques, avec des scores de 0 à 1. Pour chaque configuration, il a exécuté la tâche de programmation une fois, avec une limite de 20 messages, et chacune des autres tâches deux fois. La petite taille de l’échantillon limite les comparaisons.
+Chaque agent reçoit la même demande et les mêmes fichiers dans un nouveau dossier, sans limite de temps ni de nombre d’étapes. Les contrôles automatiques varient selon la tâche. Ils consistent par exemple à lancer des tests cachés ou à mesurer des pages à la largeur d’un écran de téléphone. Claude Code et Codex examinent chacun les résultats anonymisés dans un ordre aléatoire, leur attribuent une note de 0 à 10 et les classent. Chaque essai conserve aussi une trace du raisonnement de l’agent, de ses appels d’outils et de leurs résultats.
 
-| Configuration | Recherche | Révision | Rédaction | Programmation | Jugement | Score moyen | Total des messages | Temps moyen |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Max | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 34 | 52 s |
-| Max avec raisonnement | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 35 | 84 s |
-| Lite | 1.00 | 1.00 | 1.00 | 1.00 | 0.80 | 0.96 | 40 | 27 s |
-| Lite avec raisonnement | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 33 | 35 s |
-| Preview | 1.00 | 0.90 | 1.00 | 1.00 | 1.00 | 0.98 | 31 | 22 s |
-| Apertus | 0.44 | 0.00 | 0.75 | 0.00 | 0.00 | 0.24 | 20 | 27 s |
+| Agent | Note à l’aveugle (0–10) | Rang moyen | Modèle et accès |
+| --- | ---: | ---: | --- |
+| Claude Code 2.1.353 | 8,9 | 1,6 | Opus |
+| Codex CLI 0.179.0 | 8,4 | 2,4 | gpt-6.2-astra, effort high |
+| lumo-cli 0.17.2 | 8,1 | 2,5 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7,3 | 3,5 | `lumo-max`, Lumo API key |
 
-[Tâches, résultats et limites de l’évaluation (en italien)](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md)
+Le 19 décembre 2026, sur ces dix tâches, lumo-cli s’est classé derrière Claude Code et Codex, devant Lumo Code. Dans la comparaison à trois agents, lumo-cli 0.17.1 a obtenu une moyenne de 7,9 sur deux essais. Avec les correctifs de la version 0.17.2, sa note est passée à 8,0, puis à 8,3 lors d’un nouvel essai. Dans la comparaison à quatre agents, la version 0.17.2 a obtenu 8,1.
+
+Les juges ont relevé des affirmations qui contredisaient le fichier CSV, des chiffres erronés dans le tableau de bord et un fait que lumo-cli avait oublié d’une étape à l’autre. Chaque série comptait un ou deux essais. Les avis des juges divergeaient et la note d’un même travail a varié de 0,2 point au maximum d’une comparaison à l’autre. La comparaison du 19 décembre a repris les essais de Claude Code et de Codex du 18 décembre.
+
+[Méthode et résultats détaillés de la comparaison](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+
+## benchmark.roadmap.title
+
+Feuille de route
+
+## benchmark.roadmap
+
+La version 0.17.2 vérifie le travail avant de l’annoncer comme terminé et mesure les pages à partir de 320 pixels de large. La version 0.18.0 conserve des notes de travail d’une étape à l’autre, regroupe les appels d’outils indépendants dans une même réponse et signale les appels répétés.
+
+Après le renouvellement du quota du forfait, le projet prévoit deux essais par variante de la version 0.18. Il prévoit aussi de vérifier les affirmations à partir des données, de réduire le nombre d’étapes pour les tâches longues et d’améliorer la lecture des images par Lumo. Le projet n’adapte jamais les modifications aux tâches de la comparaison. Il ne retient les modifications de portée générale que si les notes à l’aveugle se maintiennent ou progressent.
 
 ## faq.title
 
@@ -397,7 +411,7 @@ Exécutez `lumo-cli --version` pour connaître la version installée ou `lumo-cl
 
 ## nav.all
 
-[Installer lumo-cli](#installtitle) · [Première session](#starttitle) · [Exemple de modification](#exampletitle) · [Autorisations](#permissionstitle) · [Données et stockage](#datatitle) · [Intégrations](#integrationstitle) · [Modèles et quotas](#quotatitle) · [Évaluation comparative](#benchmarktitle) · [FAQ](#faqtitle)
+[Installer lumo-cli](#installtitle) · [Première session](#starttitle) · [Exemple de modification](#exampletitle) · [Autorisations](#permissionstitle) · [Données et stockage](#datatitle) · [Intégrations](#integrationstitle) · [Modèles et quotas](#quotatitle) · [Comparaison des agents](#benchmarktitle) · [FAQ](#faqtitle)
 
 ## data.replay
 
