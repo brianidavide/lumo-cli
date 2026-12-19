@@ -12,9 +12,10 @@ const ACCOUNT = 'session';
 
 export interface Keychain {
     name: string;
-    get(): Promise<string | null>;
-    set(secret: string): Promise<void>;
-    delete(): Promise<void>;
+    /** `account` defaults to the Proton session; `api-key` holds a Lumo API key. */
+    get(account?: string): Promise<string | null>;
+    set(secret: string, account?: string): Promise<void>;
+    delete(account?: string): Promise<void>;
 }
 
 function exec(cmd: string, args: string[], input?: string): Promise<{ code: number; stdout: string; stderr: string }> {
@@ -52,16 +53,16 @@ function onPath(cmd: string): boolean {
 
 const secretTool: Keychain = {
     name: 'Secret Service (secret-tool)',
-    async get() {
-        const r = await exec('secret-tool', ['lookup', 'service', SERVICE, 'account', ACCOUNT]);
+    async get(account = ACCOUNT) {
+        const r = await exec('secret-tool', ['lookup', 'service', SERVICE, 'account', account]);
         return r.code === 0 && r.stdout ? r.stdout : null;
     },
-    async set(secret) {
-        const r = await exec('secret-tool', ['store', '--label=lumo-cli session', 'service', SERVICE, 'account', ACCOUNT], secret);
+    async set(secret, account = ACCOUNT) {
+        const r = await exec('secret-tool', ['store', `--label=lumo-cli ${account}`, 'service', SERVICE, 'account', account], secret);
         if (r.code !== 0) throw new Error(`secret-tool store failed: ${r.stderr.trim() || r.code}`);
     },
-    async delete() {
-        await exec('secret-tool', ['clear', 'service', SERVICE, 'account', ACCOUNT]);
+    async delete(account = ACCOUNT) {
+        await exec('secret-tool', ['clear', 'service', SERVICE, 'account', account]);
     },
 };
 
@@ -69,16 +70,16 @@ const secretTool: Keychain = {
 const quote = (s: string) => `"${s.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
 const macKeychain: Keychain = {
     name: 'macOS Keychain',
-    async get() {
-        const r = await exec('security', ['find-generic-password', '-s', SERVICE, '-a', ACCOUNT, '-w']);
+    async get(account = ACCOUNT) {
+        const r = await exec('security', ['find-generic-password', '-s', SERVICE, '-a', account, '-w']);
         return r.code === 0 && r.stdout.trim() ? r.stdout.trim() : null;
     },
-    async set(secret) {
-        const r = await exec('security', ['-i'], `add-generic-password -U -s ${SERVICE} -a ${ACCOUNT} -w ${quote(secret)}\n`);
+    async set(secret, account = ACCOUNT) {
+        const r = await exec('security', ['-i'], `add-generic-password -U -s ${SERVICE} -a ${account} -w ${quote(secret)}\n`);
         if (r.code !== 0 || /error/i.test(r.stderr)) throw new Error(`security add-generic-password failed: ${r.stderr.trim() || r.code}`);
     },
-    async delete() {
-        await exec('security', ['delete-generic-password', '-s', SERVICE, '-a', ACCOUNT]);
+    async delete(account = ACCOUNT) {
+        await exec('security', ['delete-generic-password', '-s', SERVICE, '-a', account]);
     },
 };
 

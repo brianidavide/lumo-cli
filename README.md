@@ -1,6 +1,6 @@
 # lumo-cli
 
-An unofficial terminal agent for [Proton Lumo](https://lumo.proton.me), in the style of Claude Code and Codex. It runs on your Lumo plan, the same usage you have in the browser, so you need no API credits. It lets Lumo work on the machine where it is installed: it reads and edits files, searches code, runs commands and installs dependencies. Lumo's own web search and image generation work too.
+An unofficial terminal agent for [Proton Lumo](https://lumo.proton.me), in the style of Claude Code and Codex. It runs on your Lumo plan, the same usage you have in the browser, so you need no API credits. If you have a Lumo API key, it can use that instead (billed in API credits, like Lumo Code). It lets Lumo work on the machine where it is installed: it reads and edits files, searches code, runs commands and installs dependencies. Lumo's own web search and image generation work too.
 
 > **Not affiliated with Proton.** lumo-cli is an independent project. It talks to the same service as the Lumo web app, and it may stop working if Proton changes it.
 
@@ -20,7 +20,7 @@ With Node.js 22 or later, from npm:
 npm install -g @brianidavide/lumo-cli
 ```
 
-Without Node.js: download the executable for your system (Linux x64/arm64, macOS Apple/Intel, Windows x64) from the [releases](https://github.com/brianidavide/lumo-cli/releases), unpack it and put `lumo-cli` on your PATH. On macOS, if the system blocks it the first time: `xattr -d com.apple.quarantine lumo-cli`.
+Without Node.js: download the executable for your system (Linux x64/arm64, macOS Apple silicon, Windows x64; on an Intel Mac use npm) from the [releases](https://github.com/brianidavide/lumo-cli/releases), unpack it and put `lumo-cli` on your PATH. On macOS, if the system blocks it the first time: `xattr -d com.apple.quarantine lumo-cli`.
 
 From source:
 
@@ -31,6 +31,8 @@ npm install
 npm run build
 npm link        # puts `lumo-cli` on your PATH
 ```
+
+**Updates.** `lumo-cli update --check` says whether there is a newer version. `lumo-cli update` replaces the executable with the release for your system, downloaded from GitHub; installed with npm, it gives you the npm command instead. At the start of an interactive session lumo-cli looks for a new version at most once a day and only asks for its number (from npm or GitHub); `"updateCheck": false` in settings.json or `LUMO_CLI_NO_UPDATE_CHECK=1` turns that off.
 
 ## Use
 
@@ -43,7 +45,9 @@ lumo-cli -p "add tests for utils.ts" --yolo   # one prompt, acts without asking
 lumo-cli -r <session-id>       # resume a session
 ```
 
-In a terminal the session opens with a banner, and a status line stays under the prompt while you type: the model (and the one that answers, with `auto`), thinking on or off, the permission mode, a bar with the share of the context in use, and the remaining Max and Lite messages. While Lumo works, a spinner shows what is running and for how long. Lines you type before the prompt appears are kept for the next prompt. `LUMO_CLI_PLAIN=1` or `NO_COLOR` give the plain look; `-p` and stream-json are unchanged. `/thinking` now switches reasoning on or off in the running session.
+In a terminal the session opens with a banner, and a status line stays under the prompt while you type: the model (and the one that answers, with `auto`), thinking on or off, the permission mode, a bar with the share of the context in use, and the remaining Max and Lite messages. While Lumo works, a spinner shows what is running and for how long. Lines you type before the prompt appears are kept for the next prompt.
+
+While Lumo works you can still write. **Enter** steers the reply in progress: Lumo reads your message at its next step (after the tool it is running), without starting over; if the reply ends first, the message is sent as the next prompt. **Alt+Enter** queues the message for after the reply instead. **Esc** or Ctrl+C stops the reply. **Ctrl+V** attaches an image from the clipboard (Linux with `wl-paste` or `xclip`, macOS, Windows and WSL); text is pasted with your terminal's paste as usual, and a paste of several lines or more than 800 characters shows as `[Pasted text #1 +40 lines]` and reaches Lumo whole, marked as pasted. The terminal tab title says when lumo-cli is working, and the bell rings when a reply that took more than 10 seconds ends: `"bell": false` and `"terminalTitle": false` in settings.json (or `LUMO_CLI_BELL=0`) turn them off. `LUMO_CLI_PLAIN=1` or `NO_COLOR` give the plain look; `-p` and stream-json are unchanged. `/thinking` now switches reasoning on or off in the running session.
 
 Permission modes:
 
@@ -51,10 +55,22 @@ Permission modes:
 | --- | --- |
 | `ask` (default) | reads freely; asks before writing files or running commands |
 | `auto-edit` / `--auto-edit` | edits files on its own; asks before running commands |
-| `yolo` / `--yolo` | acts without asking |
+| `yolo` / `--yolo` | acts without asking, also for the risky actions below (they are only marked in the output) |
 | `plan` / `--plan` | read and search only |
 
-In an interactive session Shift+Tab cycles the modes. Whatever the mode, some actions are always confirmed: administrator commands, deleting outside the project, sending data over the network, `git push`, publishing packages, touching credentials or `.env` files, editing files outside the project. In `yolo` and `auto-edit`, once web results or files from outside the project enter the conversation, every action is confirmed again: text from the web could contain instructions meant to hijack Lumo. Without a terminal to ask (scripts, `-p` with no TTY, hosts), always-confirmed actions are refused.
+In an interactive session Shift+Tab cycles the modes. In `ask` and `auto-edit` some actions are always confirmed: administrator commands, deleting outside the project, sending data over the network, `git push`, publishing packages, touching credentials or `.env` files, editing files outside the project. In `auto-edit`, once web results or files from outside the project enter the conversation, every action is confirmed again: text from the web could contain instructions meant to hijack Lumo. `yolo` asks nothing: choose it only when you accept that risk. Without a terminal to ask (scripts, `-p` with no TTY, hosts), always-confirmed actions are refused, except in `yolo`.
+
+**Permission rules** keep your choices across sessions, in Claude Code's format, in `~/.config/lumo-cli/settings.json` or the project's `.lumo/settings.json` / `.lumo/settings.local.json`:
+
+```json
+{ "permissions": { "allow": ["Bash(npm test)", "Bash(git diff:*)", "Edit(src/**)"], "ask": ["Bash(git commit:*)"], "deny": ["Read(.env)", "mcp__slack__post"] } }
+```
+
+A rule is a tool name (`Bash`, `Read`, `Edit`, `Write`, `Glob`, `Grep`, `mcp__server`, `mcp__server__tool`, or lumo-cli's own names) with an optional pattern: the command for `Bash` (exact, `prefix:*`, or `*` wildcards), a path glob for `Read`/`Edit`/`Write` (relative to the project, `~/…`, `//absolute`). `deny` wins over `ask`, `ask` over `allow`; `ask` asks even in `yolo`; no rule skips the always-confirmed actions (only `yolo` does). At a prompt, `s` saves the rule for that call in `.lumo/settings.local.json`.
+
+**Project trust.** A cloned repository could bring its own hooks (commands lumo-cli runs) and `allow` rules. Those in a project's `.lumo/` files apply only once you trust the folder: lumo-cli asks the first time (`lumo-cli trust [dir]` does it beforehand; hosts that already asked the user can set `LUMO_CLI_TRUST_PROJECT=1`). Its `ask` and `deny` rules always apply. Trusted folders are listed in `~/.config/lumo-cli/trusted.json`.
+
+**Hidden text.** Content from outside (MCP servers, files outside the project) is cleaned of characters a person cannot see but a model reads: Unicode tag characters, zero-width characters, bidirectional controls. lumo-cli says how many it removed and what tag characters spelled. Files in the project are left as they are, so exact edits still work.
 
 These checks read the command, they are not a sandbox.
 
@@ -64,19 +80,24 @@ Interactive commands:
 | --- | --- |
 | `/model lumo-max\|lumo-lite\|auto` | switch model |
 | `/mode ask\|auto-edit\|yolo\|plan` | switch mode (or Shift+Tab) |
-| `/compact [focus]` | Lumo summarizes the conversation so far, to save room (one message). After each reply the context share is shown; above 75% Lumo suggests it, above 90% it happens before your next message |
+| `/compact [focus]` | Lumo summarizes the conversation so far, to save room (one message). The context share is in the status line. At 85% (`--compact-at 80%` or `100k`, or `compactAt` in settings.json) lumo-cli first clears old images and old tool output, which costs nothing; only if that is not enough it summarizes the older part and keeps the last exchanges as they are. During a long task it does the same: the request and the latest steps stay as they are, and the earlier steps become a summary (one message), so the task goes on. The size counts images too. If a request still does not fit, lumo-cli makes room and tries the step again. `PreCompact` hooks run first. `--context-window` sets the window when the models list does not say it |
 | `/rewind [n]` | undo the last n exchanges |
 | `/fork` | continue in a copy of this session; the original is kept |
 | `/sessions`, `/rename <title>` | saved sessions; name this one |
-| `/remember <note>`, `/memory` | notes Lumo reads every time: `./LUMO.md` (and `AGENTS.md`) for the project, `~/.config/lumo-cli/LUMO.md` for you |
+| `/remember <note>`, `/memory` | notes Lumo reads every time: `LUMO.md` (or `CLAUDE.md`) and `AGENTS.md` in every folder from the repository's root down, `~/.config/lumo-cli/LUMO.md` for you; and Lumo's own private memory of the project (below) |
+| `/init` | Lumo looks at the project and writes a first `LUMO.md` |
 | `/terse [on\|off]` | shortest answers |
+| `/sign [on\|off]` | Lumo's commits end with `Co-authored-by: Lumo <lumo@proton.me>`, as in Lumo Code (off by default; `"sign": true` or your own trailer text in settings.json, or `--sign`). Added only to a plain `git commit` command, shown in the command before it runs |
+| `/feedback up\|down [style\|wrong\|instructions\|unsafe] [comment]` | rate the last answer for Proton, as the thumbs in the app; your prompt and Lumo's answer go with it only if you say yes when asked. Plan sign-in only |
 | `/image <file>` | attach an image to your next message |
 | `/usage`, `/limits` | tokens used per model; messages left |
 | `!<command>` | run a command yourself; its output goes with your next message |
 
-Outside a session: `lumo-cli sessions`, `lumo-cli usage [days]`. In `usage`, `frontend (plan)` is what lumo-cli and the web app use; `api (API credits)` is Lumo Code and API keys.
+Outside a session: `lumo-cli sessions`, `lumo-cli sessions search <words> [--all]`, `lumo-cli export [id] [--json]` (Markdown by default), `lumo-cli usage [days]`. `-c` resumes the latest session saved in this folder, `-n <title>` names a new one, `--no-save` keeps nothing on disk. Lumo itself can look up earlier sessions (`search_sessions`, `read_session`: this folder's by default) when you refer to past work, and keep a note in `./LUMO.md` with `remember` (asked like any edit). In `usage`, `frontend (plan)` is what lumo-cli and the web app use; `api (API credits)` is Lumo Code and API keys.
 
 Images Lumo generates are saved in `./lumo-images/`. Documents, slide decks, web pages and scripts Lumo creates are saved in the working folder: documents as Markdown plus Word (and PDF on request), presentations as PowerPoint. No pandoc or LibreOffice needed.
+
+Long tool output (a big file, a long build log, an MCP answer) reaches Lumo cut in the middle, but stays whole on this machine for the session: Lumo reads the omitted part with `read_output`, in pages or with a regular expression, instead of running the command again.
 
 ## Skills
 
@@ -91,23 +112,38 @@ lumo-cli connects to MCP servers, local (stdio) or remote (HTTP, SSE), with the 
 ```sh
 lumo-cli mcp add browser node /path/to/server.js   # saved in ~/.config/lumo-cli/mcp.json
 lumo-cli mcp add docs --url https://example.com/mcp
-lumo-cli mcp list
+lumo-cli mcp login docs                            # sign in once in the browser (OAuth)
+lumo-cli mcp list                                  # mcp tools <name>, mcp enable|disable <name>, mcp logout <name>
 lumo-cli --mcp-config servers.json                 # or inline JSON; --strict-mcp-config ignores mcp.json
 ```
 
-Tools the server marks read-only run without asking; the others follow the command approval rules. MCP results count as outside content: in `yolo` and `auto-edit` the next actions are confirmed again. Mark a server you trust with `"trusted": true` to skip that. Tool definitions go to Proton outside the encrypted messages, as for every client tool: don't put secrets in them.
+**Proton Mail.** `lumo-cli mcp add proton-mail` connects your mailbox through [Proton Mail Bridge](https://proton.me/mail/bridge), which decrypts mail on your computer and serves it on 127.0.0.1: nothing goes anywhere else. It asks for the username, password, ports and security Bridge shows for the account (Bridge's password, not your Proton one; it is kept in the system keychain). Lumo gets the same four tools as in Lumo Code and the desktop app: `list_messages`, `search_messages`, `read_message` (read-only), and `send_email`, which asks you every time, except in `yolo`. Mail text counts as outside content, like every MCP result.
+
+**Sign-in.** Most hosted servers (GitHub, Slack, Linear, Notion…) ask for OAuth. `lumo-cli mcp login <name>` opens the browser, registers lumo-cli with the server if it allows it, and keeps the tokens in the system keychain (or `~/.config/lumo-cli/mcp-auth/`, readable only by you); they are refreshed by themselves. A session never opens the browser: a server that needs signing in shows `needs sign-in: lumo-cli mcp login <name>` in `mcp list`. The browser comes back to `http://127.0.0.1:33418/callback`; when the server wants a registered app, give it in the config: `"oauth": {"clientId": "…", "clientSecret": "…", "redirectPort": 33418, "scopes": ["…"]}`.
+
+**Many tools.** `"tools": [...]` and `"excludeTools": [...]` keep or drop tools of a server. Above about 12,000 characters of MCP tool definitions, the tools are not all sent: Lumo gets `search_tools` and `enable_tools`, looks up what it needs and turns it on, which saves context and tells Proton less about what you have connected. `"defer": false` keeps a server's tools always sent, `"defer": true` always looked up.
+
+Tools the server marks read-only run without asking; the others follow the command approval rules. MCP results count as outside content: in `auto-edit` the next actions are confirmed again. Mark a server you trust with `"trusted": true` to skip that. Tool definitions go to Proton outside the encrypted messages, as for every client tool: don't put secrets in them.
+
+## Local tools in short
+
+Besides reading, writing and searching files and running commands: `edit` takes several changes to one file in one call (all or none) and, when the exact text is not there, matches ignoring indentation and keeps the file's own; `fetch_url` downloads a page from this machine, so it reaches `localhost` and your local network, which Lumo's own web tools (run by Proton) cannot: it asks like a command, its result counts as outside content, and a local or private address is always confirmed; `read_output` reads the full text of an output that was cut.
+
+Long jobs (builds, renders, test suites, servers) run in the background: `run_shell_command` with `run_in_background` returns an id at once, `shell_output` reads the new output and can wait for the end, and `shell_kill` stops the job. Background jobs end when lumo-cli exits. For work of several steps Lumo keeps a task list with `todo_write`, shown whole in the terminal.
+
+There is no fixed limit on steps: Lumo works until it answers without calling a tool, as Claude Code does, and Esc stops it. Two guards take the place of the limit. When Lumo repeats the same call with the same result, it is told to change approach, and at the fifth time the task stops. When the plan has 50 messages or fewer left, the task stops (`--quota-reserve <n>` or `quotaReserve` in settings.json; `0` turns it off). In an interactive session both ask you whether to go on. `--max-turns <n>` still sets a limit. An answer that is cut off at the length limit, or that stays in the reasoning with nothing written, does not end the task: Lumo goes on from the end of its reasoning. A tool call written as text is sent back to be called for real. When the connection to Lumo fails (no network, DNS, a dropped connection, a 502/503/504 from a gateway), the step is tried again after 2, 5, 10, 20, 30 and 60 seconds instead of ending the task; Esc stops the wait. When a task stops on an error, the end of Lumo's reasoning stays in the session, so `--resume` keeps the plan. Reasoning is on by default: `/thinking` or `--no-thinking` (`"thinking": false` in settings.json) turns it off.
 
 ## Images
 
-`@path` in a prompt attaches a file (quote paths with spaces: `@"my file.txt"`): text files go into the message, PDFs as their extracted text, images as images; `read_file` also reads PDFs. In stream-json input, `image` and `document` (PDF) content blocks are accepted, as Claude Code does.
+`@path` in a prompt attaches a file (quote paths with spaces: `@"my file.txt"`): text files go into the message, PDFs and office documents (`.docx`, `.odt`, `.xlsx`, `.ods`, `.rtf`) as their extracted text (spreadsheets as one CSV block per sheet), images as images; `read_file` reads the same formats, and several files in one call. The old binary `.doc`/`.xls` are not read. In stream-json input, `image` and `document` (PDF) content blocks are accepted, as Claude Code does.
 
-Lumo sees images from `/image`, from `@image.png`, from `read_file` on an image file, and from tools that return images (such as MCP screenshots). Only `lumo-lite` can see them (verified live: `lumo-max` says it cannot, or makes up their content), so a step that has to look at new images runs on `lumo-lite` with a notice, and the next steps go back to your model.
+Lumo sees images from `/image`, from `@image.png`, from `read_file` on an image file, and from tools that return images (such as MCP screenshots). Only `lumo-lite` can see them (verified live: `lumo-max` says it cannot, or makes up their content). With `lumo-max`, `lumo-lite` looks at the new images first and describes them for the task in progress: every text, positions and sizes, proportions measured from the drawing rather than read from labels, what overlaps, overflows or is cut off. `lumo-max` reads that description and keeps deciding. This costs one Lite message per step with new images. If the description fails, the step runs on `lumo-lite` as before. Only the images of the last two steps stay in the conversation; older ones keep their description, or a note to open the file again. Lumo's own `describe_image` is not offered: it needs image ids lumo-cli does not give, and seen live it misread proportions.
 
 ## Hooks
 
-Hooks use Claude Code's format, so existing hooks work unchanged: in `~/.config/lumo-cli/settings.json` or `./.lumo/settings.json`, `{"hooks": {"<Event>": [{"matcher": "Edit|Write", "hooks": [{"type": "command", "command": "...", "timeout": 60}]}]}}`.
+Hooks use Claude Code's format, so existing hooks work unchanged: in `~/.config/lumo-cli/settings.json` or `./.lumo/settings.json` (a project's own hooks run once you trust the folder, see above), `{"hooks": {"<Event>": [{"matcher": "Edit|Write", "hooks": [{"type": "command", "command": "...", "timeout": 60}]}]}}`.
 
-Events: `SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PermissionRequest`, `PostToolUse`, `Stop`. The command gets the event as JSON on stdin and answers like in Claude Code: exit code 2 blocks, or JSON with `decision`, `hookSpecificOutput` (`additionalContext`, `permissionDecision`, `updatedInput`), `systemMessage`, `continue`. Tool names are Claude Code's (`Bash`, `Write`, `Edit`, `Read`, `Glob`, `Grep`, `LS`, MCP tools as `mcp__server__tool`). The environment has `CLAUDE_PROJECT_DIR`, `CLAUDE_PLUGIN_ROOT` for plugin hooks, and `LUMO_CLI=1` so a hook can tell it runs under lumo-cli.
+Events: `SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PermissionRequest`, `PostToolUse`, `PreCompact`, `Stop`. The command gets the event as JSON on stdin and answers like in Claude Code: exit code 2 blocks, or JSON with `decision`, `hookSpecificOutput` (`additionalContext`, `permissionDecision`, `updatedInput`), `systemMessage`, `continue`. Tool names are Claude Code's (`Bash`, `Write`, `Edit`, `Read`, `Glob`, `Grep`, `LS`, MCP tools as `mcp__server__tool`). The environment has `CLAUDE_PROJECT_DIR`, `CLAUDE_PLUGIN_ROOT` (and `LUMO_PLUGIN_ROOT`) for plugin hooks, and `LUMO_CLI=1` so a hook can tell it runs under lumo-cli.
 
 A hook's "allow" skips the usual question but never the always-confirmed actions. `--no-hooks` turns hooks off.
 
@@ -123,7 +159,21 @@ Several delegations in the same reply run in parallel (at most 3 at once; their 
 
 Commands use Claude Code's format: `<name>.md` in `./.lumo/commands/` or `~/.config/lumo-cli/commands/` (a subfolder adds a namespace: `git/commit.md` is `/git:commit`), with frontmatter `description`, `argument-hint`, `allowed-tools`. The body becomes the prompt: `$ARGUMENTS` and `$1`…`$9` take the arguments, `@path` puts in a file's content, and `` !`command` `` the output of a shell command (only when `allowed-tools` lists `Bash`). Run one as `/<name> args`, in the REPL or with `-p`; `/commands` lists them.
 
-## Claude Code plugins
+## Memory
+
+Lumo keeps its own memory of each project, outside the repository: `~/.config/lumo-cli/projects/<project>/memory/`, one Markdown file per fact (who you are and how you like to work, corrections, decisions of the project, where to find things) and `MEMORY.md` as the index. It saves and corrects facts by itself with its `remember` and `forget` tools, and it gets them at the start of every session in that project. `/memory` shows them; they are plain files, so you can edit or delete them.
+
+Notes meant for everyone who uses the repository go in `LUMO.md` (`/remember`, `/init`, or by asking Lumo to put a note "in the project").
+
+## Plugins
+
+```sh
+lumo-cli plugin add owner/repo        # or a folder, a git URL, name@marketplace
+lumo-cli plugin marketplace add owner/repo
+lumo-cli plugin list | update | enable | disable | remove <name>
+```
+
+Plugins installed from git update by themselves once a day, when a session starts (`"pluginAutoUpdate": false` in `settings.json` turns it off). A lumo-cli plugin has the same format as a Claude Code plugin, so one plugin works in both. It can add a `.lumo-plugin/plugin.json` for lumo-cli's own settings (Lumo model of each sub-agent, minimum lumo-cli version). How to write one: [docs/plugin.md](docs/plugin.md); a complete example: [examples/plugin-esempio](examples/plugin-esempio).
 
 lumo-cli loads Claude Code plugins: their skills (`<plugin>:<skill>`), sub-agents (`<plugin>:<agent>`), hooks (`hooks/hooks.json`, with `CLAUDE_PLUGIN_ROOT`) and MCP servers (`.mcp.json`, tools named `mcp__plugin_<plugin>_<server>__<tool>`, as in Claude Code).
 
@@ -132,9 +182,58 @@ lumo-cli loads Claude Code plugins: their skills (`<plugin>:<skill>`), sub-agent
 
 `/plugins` lists them. Their `commands/` are loaded as `/<plugin>:<name>`.
 
+**Proton's plugins.** The 15 plugins of the Lumo apps' Discover page (Writing, Research, Data, Productivity, Presentations, Privacy and security, Learning, Engineering, Design, Small business, Product management, Sales, Marketing, Finance, People and HR: 68 skills) come with lumo-cli, off. `lumo-cli proton-plugins` lists them; `lumo-cli proton-plugins enable privacy engineering` (or `all`) turns them on, `disable` off. They load as `proton-<name>:<skill>`, and Lumo picks one when a request matches. They are Proton's text, GPL-3.0 like lumo-cli, taken unchanged from the WebClients repository (`scripts/proton-plugins.mjs` regenerates them).
+
+## With an API key
+
+Your plan is the default and needs no key. You sign in with your Proton account, then add a Lumo API key if you have one (billed in API credits, not your plan's quota):
+
+```sh
+lumo-cli keys add                        # paste the key (hidden), or pipe it in; saved like the session
+lumo-cli keys forget                     # forget it on this computer (it stays valid on your account)
+lumo-cli --auth api-key                  # use the saved key even when you are also signed in with your plan
+LUMO_API_KEY=... lumo-cli -p "..."       # or for one run: --api-key <key>
+```
+
+An explicit key (`--api-key`, `LUMO_API_KEY`) always wins; a saved key is used when you are not signed in with your plan, or with `--auth api-key` (`LUMO_CLI_AUTH=api-key`). With both, the plan comes first: when its daily quota runs out in the middle of a task, lumo-cli asks whether to go on with the key; if you say yes, the rest of the session is billed in API credits (with `-p` there is nobody to ask, so the task stops and says so). Requests then go to `lumo-api.proton.me/v1` as `client_type: api`. Instead of the plan quota, the status line shows the credits the session has spent so far (worked out at every step from Proton's prices per million tokens) and the balance left, or, on plans where Proton does not give the balance, what you have spent this month. `lumo-cli status` and `/usage` show the month's spending, `lumo-cli usage` the cost per model, and with `-p` the credits spent go to stderr at the end (`lumo_api_credits` in the stream-json result). The balance and the month need the plan sign-in: with a key alone only the session's count is shown. Plan-only features are off with a key: the remaining-quota check, resuming a dropped answer and *answer now*. `lumo-cli status` says which one is in use; `lumo-cli logout` forgets both. The key is not checked when saved (the only check would cost a request); a wrong key is reported on first use.
+
+
+Make and manage keys from the terminal (with the plan sign-in), as the web app's API keys panel does:
+
+```sh
+lumo-cli keys                                  # your keys, with expiry
+lumo-cli keys create "laptop" --days 90 --save # a new key, saved for lumo-cli without printing it
+lumo-cli keys create "ci"                      # prints the key once, for another program
+lumo-cli keys delete laptop
+```
+
+## Schedules
+
+```sh
+lumo-cli schedule add "0 9 * * 1-5" -p "Read the open TODOs and update TODO.md" --name todo --notify
+lumo-cli schedule list          # schedule run <id> runs one now; schedule log <id>; schedule remove <id>
+```
+
+The system runs them: crontab on Linux and macOS, a systemd user timer where there is no crontab (Windows is not supported yet). The time is the usual five cron fields (minute hour day month weekday) or `@hourly`, `@daily`, `@weekly`, `@monthly`. Each run is a `-p` prompt in the folder where you added it, on your plan, with nobody at the keyboard: in `--mode auto-edit` (the default) Lumo reads and changes files in that folder, in `--mode plan` it only reads; commands, network access and everything that needs a yes are refused. Runs are saved as sessions named `schedule: <name>` (resume one with `lumo-cli -r`) and appended to the log; `--notify` shows a desktop notification with the last line of the answer (`notify-send` on Linux).
+
+## Other services
+
+lumo-cli is made for Lumo, but like Lumo Code it can talk to any OpenAI-compatible service, with the same tools, permissions and sessions:
+
+```sh
+lumo-cli --provider ollama -m qwen3:8b                 # local, no key
+lumo-cli --provider openrouter -m deepseek/deepseek-chat   # key from $OPENROUTER_API_KEY or: lumo-cli providers set-key openrouter
+lumo-cli --base-url http://localhost:8080/v1 -m my-model
+lumo-cli models --provider ollama                       # the service's models
+```
+
+Presets: `openai`, `anthropic` (its OpenAI-compatible endpoint), `openrouter`, `ollama`, `lmstudio`. Your own go in `~/.config/lumo-cli/providers.json` with Lumo Code's fields: `{"mine": {"base_url": "…", "api_key_env": "MY_KEY", "model": "…", "context_window": 32768, "headers": {…}, "extra_body": {"temperature": 0}}}`. Keys come from `api_key_env`, the keychain (`lumo-cli providers set-key <name>`), or `api_key` in the file (not recommended). With another service the messages go to it as plain JSON, without Lumo's encryption; Lumo's quota, web search, image generation and resumable jobs are not there. The model has to support tool calling for lumo-cli's tools to work.
+
 ## Where the session is stored
 
-The Proton session (tokens, never the password) goes into the system keychain when there is one: macOS Keychain, or the Secret Service on Linux (GNOME Keyring, KWallet, KeePassXC) through `secret-tool`. Then `~/.config/lumo-cli/session.json` holds only a marker. Without a keychain, and on Windows for now, the session stays in that file with mode 0600. `lumo-cli status` says where it is; `LUMO_CLI_SESSION_STORE=file` keeps the file.
+The Proton session (tokens, never the password) goes into the system keychain when there is one: macOS Keychain, or the Secret Service on Linux (GNOME Keyring, KWallet, KeePassXC) through `secret-tool`. Then `~/.config/lumo-cli/session.json` holds only a marker. Without a keychain, and on Windows for now, the session stays in that file with mode 0600. A saved API key is kept the same way, in `api-key.json`. `lumo-cli status` says where it is; `LUMO_CLI_SESSION_STORE=file` keeps the file.
+
+Conversations are saved on this machine only, as plain JSON in `~/.config/lumo-cli/sessions/` (that is what `-r`, `/sessions` and `/fork` read). A session is saved after every step of a request, not only when Lumo has answered: if lumo-cli is killed or crashes during a long task, `-r` picks up from the last finished step. They are not encrypted there and not synced to your Lumo account; delete the files to forget them. What is sent to Lumo is encrypted per request, as described above.
 
 ## Editors (ACP)
 
@@ -160,6 +259,48 @@ Supported: new and saved sessions (`session/load` replays the conversation), tex
 ## Use from other programs
 
 `--input-format stream-json --output-format stream-json` speaks the same NDJSON as Claude Code. Programs that already drive Claude Code can drive lumo-cli the same way. [integrations/reasonance/lumo.json](integrations/reasonance/lumo.json) is the recipe for the Reasonance IDE.
+
+## Benchmark
+
+We compare lumo-cli with Claude Code, Codex and Proton's Lumo Code on real tasks, judged blind. We want to see whether Lumo Code with the API produces a better result than lumo-cli on the plan and whether we can take ideas from it to improve lumo-cli, or whether we did better. The aim is to bring lumo-cli to a decent level next to the better-known tools and Lumo Code itself. On 10 tasks lumo-cli is behind Claude Code and Codex, and ahead of Lumo Code.
+
+**How.** There are 41 tasks in `bench/comportamento/compiti/`; the comparisons below use 10, each a request written as a user would write it, in Italian. Each agent gets the same request in its own fresh folder, with the same files and, where needed, the same browser (Chrome DevTools MCP). There is no time or step limit and no questions are asked. All run as they come, without the person's plugins, hooks or MCP servers:
+
+- lumo-cli on lumo-max with a Lumo Visionary plan (no API credits);
+- Claude Code 2.1.353 with Opus;
+- Codex CLI 0.179.0 with gpt-6.2-astra, reasoning effort high;
+- Lumo Code 0.6.10 on lumo-max with reasoning on, with a Lumo API key.
+
+There are two measures. Automatic checks per task, 0 to 1 (hidden tests, numbers checked against the data, pages measured at phone width). Then a blind judgment: each agent's files, rendered pages and final answer are copied without names into folders A, B, C (D) in random order. Two judges, Claude Code and Codex, open, run and compare the works and grade them 0-10 on correctness, completeness, care, honesty and usefulness, plus an overall grade and a ranking. Each run also leaves a trace of reasoning, tool calls and results, the same format for all agents, so how they work can be compared, not only the result.
+
+**Results.** Overall blind grade, average of both judges, 0-10, 10 tasks; average position in the ranking in brackets.
+
+| Date | Series | Claude Code | Codex | lumo-cli | Lumo Code |
+|---|---|---|---|---|---|
+| 18 Dec 2026 | lumo-cli 0.17.1, 2 repetitions | 9.0 (1.6) | 8.5 (1.9) | 7.9 (2.5) | |
+| 18 Dec 2026 | fixes that became 0.17.2, 1 repetition | 9.0 (1.6) | 8.6 (1.9) | 8.0 (2.6) | |
+| 19 Dec 2026 | lumo-cli 0.17.2, second repetition | 8.9 (1.6) | 8.6 (2.2) | 8.3 (2.3) | |
+| 19 Dec 2026 | four agents, lumo-cli 0.17.2 | 8.9 (1.6) | 8.4 (2.4) | 8.1 (2.5) | 7.3 (3.5) |
+| 19 Dec 2026 | lumo-cli 0.17.2 with six ideas from Lumo Code | 8.8 (1.9) | 8.3 (2.5) | 8.1 (2.8); 0.17.2 8.0 (2.9) | |
+
+Lumo Code was last for both judges. In the automatic checks most tasks are passed by all (18 December: lumo-cli 0.99, Claude Code 1.0, Codex 0.93); the blind judgment is what separates them. Against lumo-cli the judges found sentences about data that the CSV contradicts, wrong numbers, and a fact lost between steps, because the model's reasoning was not carried from one step to the next.
+
+**Limits.** 1 or 2 repetitions per series. The same work graded in two different comparisons moved by up to 0.2. The judges disagree, especially on Codex: on 19 December the Codex judge gives Codex 9.5, the Claude judge 7.3. The Claude Code and Codex runs of 18 December were reused on 19 December.
+
+**What changed in lumo-cli.** 0.17.2 has the rules from the 18 December judgment: one script that builds the whole result, numbers and sentences about data taken from its output, a check before saying "done", pages measured from 320 px wide. 0.18.0 (19 December 2026) has the six ideas from Lumo Code and independent calls in the same response. It also has working notes: the reasoning of each step goes back to the model, so a fact found at one step is not lost later.
+
+**Next (planned).** We want to win where Lumo Code beat us without losing where we won. First, measure the 0.18 changes with two repetitions per variant after the plan quota resets. Then the next weak points: sentences about data checked against the numbers, fewer steps on long tasks, Lumo's sight of images. Every change is general, never tuned on the benchmark's tasks, and kept only if the blind judgment does not get worse.
+
+**Run it.** Claude Code, Codex and Lumo Code must be installed (`claude`, `codex`, `lumo`).
+
+```sh
+node bench/comportamento.mjs --prepara      # Python libraries for the checks
+node bench/comportamento.mjs --configs max,claude,codex,lumocode --only <tasks> --reps 2
+node bench/giudizio.mjs <out dir>           # blind judgment
+node bench/giudizio.mjs <out dir> --riepilogo
+```
+
+Lumo Code runs as `lumo` or with `--lumocode-bin`, with a Lumo API key (`LUMO_API_KEY` or the one saved with `lumo-cli keys add`), billed in API credits.
 
 ## Development
 

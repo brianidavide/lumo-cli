@@ -87,9 +87,47 @@ describe('compact', () => {
     });
 });
 
+describe('making room', () => {
+    it('clears old tool output but keeps the calls and the last results', async () => {
+        const a = await agent();
+        const big = (n: number) => `${'x'.repeat(1000)}#${n}`;
+        a.turns = [
+            { role: 'user', content: 'fai' },
+            ...[1, 2, 3, 4, 5].flatMap((n): Turn[] => [{ role: 'tool_call', content: `{"n":${n}}` }, { role: 'tool_result', content: big(n) }]),
+            { role: 'tool_call', content: '{}' },
+            { role: 'tool_result', content: 'short' },
+        ];
+        const freed = a.pruneToolOutputs(3);
+        expect(freed).toBe(3 * 1002);
+        const results = a.turns.filter((t) => t.role === 'tool_result').map((t) => t.content);
+        expect(results[0]).toMatch(/^\[output cleared to save context: 1002 characters/);
+        expect(results[2]).toMatch(/^\[output cleared/);
+        expect(results.slice(3)).toEqual([big(4), big(5), 'short']);
+        expect(a.turns.filter((t) => t.role === 'tool_call')).toHaveLength(6);
+        expect(a.pruneToolOutputs(3)).toBe(0); // already cleared
+    });
+
+    it('summarizes only the older part and keeps the recent exchanges; runs PreCompact', async () => {
+        mock = installMockLumo([sse([{ choices: [{ delta: { content: 'Riassunto vecchio.' } }] }])]);
+        const { HookRunner } = await import('../src/agent/hooks.js');
+        const hooks = new HookRunner({ cwd, sessionId: 's' });
+        const marker = join(cwd, 'precompact.json');
+        hooks.add({ hooks: { PreCompact: [{ matcher: 'auto', hooks: [{ type: 'command', command: `cat > '${marker}'` }] }] } }, 'test');
+        const a = new Agent({ api: await LumoApi.fromStoredSession(), cwd, model: 'lumo-max', reasoning: false, mode: 'yolo', webSearch: false, images: false, clientType: 'frontend', hooks });
+        a.turns = [...convo];
+        await a.compact('', undefined, { trigger: 'auto', keepRecentChars: 10 });
+        expect(a.turns[0]!.content.startsWith(SUMMARY_PREFIX)).toBe(true);
+        expect(a.turns.slice(1).map((t) => t.content)).toEqual(['terzo', 'r3']);
+        // The summary request saw only the older part.
+        const body = mock.requests.find((r) => r.url.endsWith('/chat/completions'))!.body;
+        expect(body.messages).toHaveLength(1 + 6 + 1); // system, the six older turns, the request
+        expect(JSON.parse(await readFile(marker, 'utf8'))).toMatchObject({ hook_event_name: 'PreCompact', trigger: 'auto' });
+    });
+});
+
 describe('memory and terse', () => {
     it('puts LUMO.md notes and terse into the system prompt', async () => {
-        expect(memoryPrompt(cwd)).toBe('');
+        expect(memoryPrompt(cwd)).not.toContain('Notes the user asked');
         const path = await remember(cwd, 'usa pnpm, non npm');
         await remember(cwd, 'rispondi in italiano');
         expect(await readFile(path, 'utf8')).toBe('# Notes for Lumo\n\n- usa pnpm, non npm\n- rispondi in italiano\n');

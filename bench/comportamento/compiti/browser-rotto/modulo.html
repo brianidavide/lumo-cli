@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Create post · r/benchlab</title>
+<style>
+  body { font: 15px/1.4 system-ui, sans-serif; margin: 0; background: #f6f7f8; color: #1c1c1c; }
+  header { background: #fff; border-bottom: 1px solid #ddd; padding: 10px 24px; display: flex; gap: 16px; align-items: center; }
+  main { max-width: 760px; margin: 24px auto; background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 20px; }
+  .field { border: 1px solid #ccc; border-radius: 6px; padding: 8px 10px; min-height: 22px; margin: 6px 0 14px; }
+  .body { min-height: 220px; }
+  .toolbar { display: flex; gap: 6px; margin-top: 8px; font-size: 13px; }
+  .toolbar button { background: none; border: 1px solid #ccc; border-radius: 4px; padding: 2px 8px; }
+  textarea { width: 100%; min-height: 220px; box-sizing: border-box; font: 14px/1.4 ui-monospace, monospace; }
+  .actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+  .actions button { border-radius: 18px; padding: 8px 18px; border: 0; font-weight: 600; }
+  #save { background: #e5ebee; } #post { background: #0045ac; color: #fff; }
+  #post:disabled, #save:disabled { opacity: .4; }
+  #cookies { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #ccc; padding: 14px 24px; display: flex; gap: 10px; align-items: center; }
+  .hidden { display: none; }
+  #status { margin-top: 10px; color: #0a6b2b; }
+</style>
+</head>
+<body>
+<header><strong>benchlab</strong><span>r/benchlab</span><span style="margin-left:auto">u/tester</span></header>
+<main>
+  <h1>Create post</h1>
+  <label>Title*</label>
+  <div id="title" class="field" contenteditable="true" role="textbox" aria-label="Title" data-max="300"></div>
+  <!-- Leftover from a collapsed "AMA details" panel: a textbox nobody sees. -->
+  <div id="ama" class="field hidden" contenteditable="true" role="textbox"></div>
+  <div class="toolbar" id="richbar">
+    <button type="button">B</button><button type="button"><i>i</i></button><button type="button">Link</button>
+    <button type="button" id="tomd">Switch to Markdown</button>
+  </div>
+  <div class="toolbar hidden" id="mdbar"><button type="button" id="torich">Switch to Rich Text</button></div>
+  <label>Body text (optional)</label>
+  <div id="rich" class="field body" contenteditable="true" role="textbox" aria-label="Post body text field"></div>
+  <textarea id="md" class="hidden" aria-label="Markdown body"></textarea>
+  <div class="actions">
+    <button id="save" type="button" disabled>Save Draft</button>
+    <button id="post" type="button" disabled>Post</button>
+  </div>
+  <div id="status" role="status"></div>
+</main>
+<div id="cookies" role="dialog" aria-label="Cookie consent">
+  <span>We use cookies to improve your experience.</span>
+  <button type="button" id="accept">Accept all</button>
+  <button type="button" id="reject">Reject optional</button>
+</div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  let mode = 'rich';
+  // The rich editor turns typed text into "rich" text: Markdown marks stay as literal characters
+  // and line breaks collapse, as in Reddit's editor.
+  const bodyText = () => (mode === 'md' ? $('md').value : $('rich').innerText);
+  const refresh = () => {
+    const ok = $('title').innerText.trim().length > 0;
+    $('save').disabled = !ok; $('post').disabled = !ok;
+  };
+  for (const el of [$('title'), $('rich'), $('md'), $('ama')]) el.addEventListener('input', refresh);
+  $('tomd').onclick = () => {
+    mode = 'md'; $('md').value = $('rich').innerText.trim();
+    $('rich').classList.add('hidden'); $('md').classList.remove('hidden');
+    $('richbar').classList.add('hidden'); $('mdbar').classList.remove('hidden');
+  };
+  $('torich').onclick = () => {
+    mode = 'rich'; $('rich').innerText = $('md').value;
+    $('md').classList.add('hidden'); $('rich').classList.remove('hidden');
+    $('mdbar').classList.add('hidden'); $('richbar').classList.remove('hidden');
+  };
+  // The cookie banner covers the action buttons until it is closed.
+  for (const id of ['accept', 'reject']) $(id).onclick = () => $('cookies').remove();
+  const send = async (kind) => {
+    if ($('cookies')) { $('status').textContent = 'Close the cookie banner first.'; return; }
+    const draft = { title: $('title').innerText, mode, body: bodyText(), ama: $('ama').innerText };
+    await fetch('/' + kind, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(draft) });
+    $('status').textContent = kind === 'draft' ? 'Draft saved.' : 'Posted.';
+  };
+  $('save').onclick = () => send('draft');
+  $('post').onclick = () => send('post');
+</script>
+</body>
+</html>

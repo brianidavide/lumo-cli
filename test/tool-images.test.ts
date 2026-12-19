@@ -40,27 +40,50 @@ describe('images from tools', () => {
         expect(r.images).toEqual([{ data: PNG.toString('base64'), mimeType: 'image/png' }]);
     });
 
-    it('sends tool images in a user turn after the results; with lumo-max that step goes to lumo-lite', async () => {
-        mock = installMockLumo([call('c1', 'read_file', { file_path: 'shot.png' }), say('verde'), say('ok')]);
+    it('with lumo-max, lumo-lite describes the images for the task and lumo-max keeps the step', async () => {
+        mock = installMockLumo([
+            call('c1', 'read_file', { file_path: 'shot.png' }),
+            say('Un quadrato verde pieno, 100% della larghezza.'),
+            say('verde'),
+            say('ok'),
+        ]);
         const events: AgentEvent[] = [];
         const a = await agent('lumo-max');
         await a.run('guarda shot.png', (e) => events.push(e));
-        const [first, second] = chats();
+        const [first, eyes, third] = chats();
         expect(first!.body.model).toBe('lumo-max');
-        expect(second!.body.model).toBe('lumo-lite');
-        const msgs = second!.body.messages as any[];
-        const imgIdx = msgs.findIndex(hasImage);
-        expect(msgs[imgIdx].role).toBe('user');
-        expect(msgs[imgIdx - 1].role).toBe('tool');
-        expect(events.some((e) => e.type === 'notice' && e.message.includes('cannot see images'))).toBe(true);
+        // The eyes: lumo-lite, with the images and the task.
+        expect(eyes!.body.model).toBe('lumo-lite');
+        const eyesMsgs = eyes!.body.messages as any[];
+        expect(eyesMsgs[0].role).toBe('system');
+        expect(eyesMsgs).toHaveLength(2); // messages are encrypted: the eyes get only their brief and the images
+        expect(hasImage(eyesMsgs[1])).toBe(true);
+        // The step itself stays with lumo-max, which reads the description instead of the bytes.
+        expect(third!.body.model).toBe('lumo-max');
+        const msgs = third!.body.messages as any[];
+        expect(msgs.some(hasImage)).toBe(false);
+        const seen = a.turns.find((t) => t.content.includes('What lumo-lite sees'))!;
+        expect(seen.role).toBe('user');
+        expect(seen.content).toContain('Un quadrato verde pieno');
+        expect(a.turns[a.turns.indexOf(seen) - 1]!.role).toBe('tool_result');
+        expect(events.some((e) => e.type === 'notice' && e.message.includes('looks at the images for lumo-max'))).toBe(true);
         // Not offered as a prompt to rewind to.
         expect(a.userPrompts().map((p) => p.text)).toEqual(['guarda shot.png']);
 
-        // The next prompt goes back to lumo-max, with a placeholder instead of the bytes.
+        // The next prompt does not describe them again.
         await a.run('e adesso?', () => {});
+        expect(chats()).toHaveLength(4);
+        expect(chats()[3]!.body.model).toBe('lumo-max');
+    });
+
+    it('if the description fails, the step goes to lumo-lite as before', async () => {
+        mock = installMockLumo([call('c1', 'read_file', { file_path: 'shot.png' }), say(''), say('verde')]);
+        const events: AgentEvent[] = [];
+        await (await agent('lumo-max')).run('guarda shot.png', (e) => events.push(e));
         const third = chats()[2]!;
-        expect(third.body.model).toBe('lumo-max');
-        expect((third.body.messages as any[]).some(hasImage)).toBe(false);
+        expect(third.body.model).toBe('lumo-lite');
+        expect((third.body.messages as any[]).some(hasImage)).toBe(true);
+        expect(events.some((e) => e.type === 'notice' && e.message.includes('cannot see images'))).toBe(true);
     });
 
     it('lumo-lite keeps its model and the image bytes', async () => {

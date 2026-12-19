@@ -8,6 +8,8 @@ export interface UsageEntry {
     CachedInputTokens?: number;
     OutputTokens: number;
     Calls: number;
+    /** What it cost in micro-credits (API keys only); null when the model has no price yet. */
+    CostMicros?: number | null;
 }
 
 export interface UsageSummary {
@@ -33,7 +35,8 @@ export function formatUsage(u: UsageSummary): string {
     const rows = (u.Totals ?? []).map((t) => {
         const input = t.InputTokens + (t.CachedInputTokens ?? 0);
         const channel = `${t.ClientType}${billed.get(t.ClientType) ? ' (API credits)' : ' (plan)'}`;
-        return `  ${channel.padEnd(22)} ${t.Model.padEnd(12)} ${String(t.Calls).padStart(5)} calls  ${fmt(input).padStart(7)} in  ${fmt(t.OutputTokens).padStart(7)} out`;
+        const cost = billed.get(t.ClientType) && typeof t.CostMicros === 'number' ? `  ${(t.CostMicros / 1e6).toFixed(2)} credits` : '';
+        return `  ${channel.padEnd(22)} ${t.Model.padEnd(12)} ${String(t.Calls).padStart(5)} calls  ${fmt(input).padStart(7)} in  ${fmt(t.OutputTokens).padStart(7)} out${cost}`;
     });
     return [`Usage ${u.From} → ${u.To}:`, ...(rows.length ? rows : ['  (none)'])].join('\n');
 }

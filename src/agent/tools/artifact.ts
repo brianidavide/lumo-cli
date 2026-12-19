@@ -5,12 +5,13 @@
  * Here the creation is saved as files on this machine, with DOCX/PDF/PPTX exports.
  */
 import { mkdir, writeFile } from 'node:fs/promises';
-import { join, relative } from 'node:path';
+import { basename, dirname, extname, isAbsolute, join, relative, resolve } from 'node:path';
 
 import { markdownToDocx } from '../../documents/docx.js';
 import { markdownToPdf } from '../../documents/pdf.js';
 import { deckToMarkdown, deckToPptx, parseDeck } from '../../documents/pptx.js';
-import { str, type LocalTool, type ToolContext } from './types.js';
+import { previewTool } from './preview.js';
+import { str, type LocalTool, type ToolContext, type ToolResult } from './types.js';
 
 export const CREATE_ARTIFACT_TOOL_NAME = 'create_artifact';
 
@@ -56,6 +57,10 @@ const DESCRIPTION =
     'when the user wants a PDF. A presentation is saved as PowerPoint (pptx) plus a Markdown outline. ' +
     'A webpage is saved as .html, code with its own file extension. To revise a creation, call again with ' +
     'the same `id` and the full updated content (never a diff): the files are overwritten. ' +
+    'When the user named the file or folder (for example "save it as report.pdf in out/"), pass it as `path`: ' +
+    'the files are saved under that name, and its extension is added to the formats. ' +
+    'The result includes a preview of the main file (images and measured facts): check it against the request ' +
+    'and call again with fixes before you answer. ' +
     'After calling it, reply briefly with what you made; do not repeat the content.';
 
 const EXT: Record<string, string> = {
@@ -128,6 +133,12 @@ export function createArtifactTool(opts: ArtifactOptions = {}): LocalTool {
                             description: 'Extra export formats, e.g. ["docx","pdf"]. Optional.',
                         },
                         content: { type: 'string', description: 'The full content.' },
+                        path: {
+                            type: 'string',
+                            description:
+                                'Where to save, when the user named a file or folder: e.g. "report.pdf", "out/slides.pptx", "docs/". ' +
+                                'Relative to the working directory. Default: the working directory, named after `id`.',
+                        },
                     },
                     required: ['id', 'type', 'title', 'content'],
                     additionalProperties: false,
@@ -140,10 +151,21 @@ export function createArtifactTool(opts: ArtifactOptions = {}): LocalTool {
             const title = str(args, 'title', false);
             const content = str(args, 'content');
             const language = str(args, 'language', false).toLowerCase();
-            const name = slug(str(args, 'id', false), title);
-            const dir = join(ctx.cwd, opts.dir ?? '.');
-            await mkdir(dir, { recursive: true });
+            let name = slug(str(args, 'id', false), title);
+            let dir = join(ctx.cwd, opts.dir ?? '.');
             const formats = requestedFormats(args.formats, type);
+            const target = str(args, 'path', false).trim();
+            if (target) {
+                const full = isAbsolute(target) ? target : resolve(ctx.cwd, target);
+                const ext = extname(full).slice(1).toLowerCase();
+                if (target.endsWith('/') || target.endsWith('\\') || !ext) dir = full;
+                else {
+                    dir = dirname(full);
+                    name = basename(full, extname(full));
+                    if ((FORMATS as readonly string[]).includes(ext) && ext !== 'source') formats.add(ext as Format);
+                }
+            }
+            await mkdir(dir, { recursive: true });
             const saved: string[] = [];
             const save = async (ext: string, data: string | Buffer) => {
                 const file = join(dir, `${name}.${ext}`);
@@ -151,7 +173,13 @@ export function createArtifactTool(opts: ArtifactOptions = {}): LocalTool {
                 saved.push(relative(ctx.cwd, file) || file);
             };
 
-            if (type === 'presentation') {
+            // Kept apart so that `path: "x.py"` for code keeps its own extension.
+            if (type === 'code' && target && extname(target)) {
+                await mkdir(dir, { recursive: true });
+                const file = join(dir, basename(target));
+                await writeFile(file, content);
+                saved.push(relative(ctx.cwd, file) || file);
+            } else if (type === 'presentation') {
                 let deck;
                 try {
                     deck = parseDeck(content);
@@ -189,15 +217,25 @@ export function createArtifactTool(opts: ArtifactOptions = {}): LocalTool {
                 }
             }
 
-            return {
-                content: JSON.stringify({
-                    ok: true,
-                    files: saved,
-                    message: "Saved on the user's machine. Don't repeat the content; tell the user briefly what you made and where.",
-                }),
+            const result = {
+                ok: true,
+                files: saved,
+                message: "Saved on the user's machine. Don't repeat the content; tell the user briefly what you made and where (these exact file names).",
             };
+            const shown = await showMain(saved, ctx);
+            if (!shown) return { content: JSON.stringify(result) };
+            return { content: `${JSON.stringify(result)}\n\nPreview of ${shown.file}:\n${shown.result.content}`, ...(shown.result.images ? { images: shown.result.images } : {}) };
         },
     };
+}
+
+/** Preview of the file people will look at (PDF first, then web page, slides, Word). */
+async function showMain(saved: string[], ctx: ToolContext): Promise<{ file: string; result: ToolResult } | undefined> {
+    const order = ['.pdf', '.html', '.pptx', '.docx'];
+    const file = saved.filter((f) => order.includes(extname(f))).sort((a, b) => order.indexOf(extname(a)) - order.indexOf(extname(b)))[0];
+    if (!file || process.env.LUMO_CLI_NO_PREVIEW === '1') return undefined;
+    const result = await previewTool.run({ path: file }, ctx).catch((e: Error) => ({ content: `preview failed: ${e.message}`, isError: true }) as ToolResult);
+    return { file, result };
 }
 
 function escapeHtml(s: string): string {

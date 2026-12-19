@@ -39,13 +39,13 @@ const TASKS = {
     ricerca: { role: 'research', web: true },
     editor: { role: 'editor', refs: writerRefs },
     writer: { role: 'writer', refs: writerRefs },
-    codice: { maxTurns: 20, reps: 1 },
+    codice: { reps: 1 },
     giudizio: {},
     // Design roles (--level design): images with planted defects, read with read_file.
     difetti: { role: 'design-visual' },
     confronto: { role: 'design-judge' },
     fedelta: { role: 'design-judge' },
-    componente: { role: 'design-build', maxTurns: 20 },
+    componente: { role: 'design-build' },
 };
 const LEVELS = {
     facili: { root: 'tasks-facili', checks: easyChecks, tasks: ['ricerca', 'editor', 'writer', 'codice', 'giudizio'] },
@@ -107,9 +107,8 @@ function runOne(task, config, rep) {
         let stderr = '';
         child.stdout.on('data', (d) => (stdout += d));
         child.stderr.on('data', (d) => (stderr += d));
-        const timer = setTimeout(() => child.kill('SIGTERM'), 8 * 60_000);
+        // No time or step limit, as in lumo-cli itself.
         child.on('close', async (code) => {
-            clearTimeout(timer);
             writeFileSync(join(dir, '_stream.jsonl'), stdout);
             const lines = stdout
                 .split('\n')

@@ -135,3 +135,33 @@ describe('json schema answers', () => {
         }
     });
 });
+
+describe('API-key requests', () => {
+    it('bill as client_type api on the API host, without jobs or answer-now', async () => {
+        const { Agent } = await import('../src/agent/agent.js');
+        const { installMockLumo } = await import('./helpers/mock-lumo.js');
+        const mock = installMockLumo([sse([{ choices: [{ delta: { content: 'ok' }, finish_reason: 'stop' }] }])]);
+        try {
+            const agent = new Agent({
+                api: LumoApi.withKey('sk-x'),
+                cwd: process.cwd(),
+                model: 'lumo-lite',
+                reasoning: false,
+                mode: 'plan',
+                webSearch: false,
+                images: false,
+                clientType: 'frontend',
+                answerNow: 'auto',
+            });
+            await agent.run('ciao', () => undefined);
+            const chat = mock.requests.find((r) => r.url.endsWith('/chat/completions'))!;
+            expect(chat.url).toBe('https://lumo-api.proton.me/v1/chat/completions');
+            expect(chat.headers.Authorization).toBe('Bearer sk-x');
+            expect(chat.body.lumo.client_type).toBe('api');
+            expect(chat.body.lumo).not.toHaveProperty('job_id');
+            expect(chat.body.lumo).not.toHaveProperty('answer_now');
+        } finally {
+            mock.restore();
+        }
+    });
+});

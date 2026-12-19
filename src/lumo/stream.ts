@@ -11,6 +11,8 @@ export type RawEvent =
     | { kind: 'reasoning'; content: string; encrypted: boolean }
     | { kind: 'tool_call_delta'; index: number; id?: string; name?: string; arguments?: string; encrypted: boolean }
     | { kind: 'tool_calls_finish' }
+    /** Why the model stopped writing (`length`: cut at the output limit). */
+    | { kind: 'finish'; reason: string }
     | { kind: 'server_tool_call'; id: string; name: string; arguments?: string; encrypted: boolean }
     | { kind: 'server_tool_result'; id: string; content: string; encrypted: boolean }
     | { kind: 'image'; id: string; data: string; seed?: number; encrypted: boolean }
@@ -180,6 +182,7 @@ export class StreamParser {
         const delta = choice.delta;
         if (delta) this.parseDelta(delta, chunk, out);
         if (choice.finish_reason === 'tool_calls') out.push({ kind: 'tool_calls_finish' });
+        if (typeof choice.finish_reason === 'string' && choice.finish_reason) out.push({ kind: 'finish', reason: choice.finish_reason });
         return out;
     }
 

@@ -1,0 +1,371 @@
+data;ordine;canale;categoria;prodotto;quantita;prezzo_unitario;stato
+03/01/2025;ORD-1209;Marketplace;Accessori;Tazze in ceramica (2);1;16,50;annullato
+07/01/2025;ORD-1013;Negozio;Dolci;Cioccolato fondente 70%;2;3,90;consegnato
+07/01/2025;ORD-1056;Sito;Tè e tisane;Tisana notte 20 filtri;1;4,90;annullato
+08/01/2025;ORD-1172;Negozio;Tè e tisane;Tisana notte 20 filtri;2;4,90;annullato
+08/01/2025;ORD-1172;Negozio;Caffè;Miscela Classica 1 kg;2;18,90;annullato
+13/01/2025;ORD-1123;Sito;Caffè;Decaffeinato 500 g;1;11,20;consegnato
+13/01/2025;ORD-1123;Sito;Tè e tisane;Tè verde sencha 100 g;1;7,80;consegnato
+18/01/2025;ORD-1047;Sito;Dolci;Cantucci 250 g;1;6,40;consegnato
+18/01/2025;ORD-1077;Negozio;Caffè;Monorigine Etiopia 250 g;2;9,50;consegnato
+18/01/2025;ORD-1171;Sito;Caffè;Monorigine Etiopia 250 g;1;9,50;consegnato
+18/01/2025;ORD-1171;Sito;Caffè;Miscela Classica 1 kg;2;18,90;consegnato
+18/01/2025;ORD-1171;Sito;Dolci;Cioccolato fondente 70%;1;3,90;consegnato
+19/01/2025;ORD-1219;Sito;Caffè;Monorigine Etiopia 250 g;1;9,50;consegnato
+21/01/2025;ORD-1233;Sito;Tè e tisane;Tè verde sencha 100 g;1;7,80;annullato
+21/01/2025;ORD-1233;Sito;Dolci;Cantucci 250 g;3;6,40;annullato
+22/01/2025;ORD-1049;Sito;Tè e tisane;Tisana notte 20 filtri;2;4,90;consegnato
+25/01/2025;ORD-1114;Sito;Caffè;Monorigine Etiopia 250 g;4;9,50;spedito
+26/01/2025;ORD-1064;Sito;Accessori;Macinino manuale;1;49,90;consegnato
+27/01/2025;ORD-1099;Negozio;Accessori;Tazze in ceramica (2);1;16,50;consegnato
+28/01/2025;ORD-1216;Sito;Dolci;Cantucci 250 g;1;6,40;consegnato
+30/01/2025;ORD-1038;Sito;Caffè;Decaffeinato 500 g;1;11,20;spedito
+30/01/2025;ORD-1161;Marketplace;Tè e tisane;Tè verde sencha 100 g;1;7,80;consegnato
+31/01/2025;ORD-1236;Negozio;Caffè;Decaffeinato 500 g;1;11,20;consegnato
+31/01/2025;ORD-1236;Negozio;Caffè;Monorigine Etiopia 250 g;2;9,50;consegnato
+31/01/2025;ORD-1236;Negozio;Caffè;Monorigine Etiopia 250 g;1;9,50;consegnato
+01/02/2025;ORD-1084;Negozio;Accessori;Macinino manuale;4;49,90;spedito
+05/02/2025;ORD-1154;Negozio;Tè e tisane;Tè verde sencha 100 g;1;7,80;consegnato
+11/02/2025;ORD-1082;Marketplace;Tè e tisane;Tisana notte 20 filtri;1;4,90;consegnato
+11/02/2025;ORD-1082;Marketplace;Accessori;Macinino manuale;1;49,90;consegnato
+11/02/2025;ORD-1082;Marketplace;Dolci;Cantucci 250 g;1;6,40;consegnato
+13/02/2025;ORD-1024;Sito;Dolci;Cantucci 250 g;2;6,40;consegnato
+16/02/2025;ORD-1068;Sito;Caffè;Decaffeinato 500 g;3;11,20;spedito
+16/02/2025;ORD-1192;Negozio;Dolci;Cantucci 250 g;1;6,40;consegnato
+16/02/2025;ORD-1192;Negozio;Tè e tisane;Tisana notte 20 filtri;4;4,90;consegnato
+16/02/2025;ORD-1192;Negozio;Tè e tisane;Tè verde sencha 100 g;1;7,80;consegnato
+18/02/2025;ORD-1138;Sito;Caffè;Monorigine Etiopia 250 g;1;9,50;spedito
+20/02/2025;ORD-1147;Sito;Tè e tisane;Tisana notte 20 filtri;2;4,90;consegnato
+20/02/2025;ORD-1147;Sito;Dolci;Cioccolato fondente 70%;1;3,90;consegnato
+20/02/2025;ORD-1237;Negozio;Accessori;Tazze in ceramica (2);3;16,50;consegnato
+23/02/2025;ORD-1015;Sito;Dolci;Cantucci 250 g;1;6,40;consegnato
+23/02/2025;ORD-1015;Sito;Caffè;Miscela Classica 1 kg;1;18,90;consegnato
+23/02/2025;ORD-1015;Sito;Tè e tisane;Tè verde sencha 100 g;3;7,80;consegnato
+23/02/2025;ORD-1126;Negozio;Accessori;Tazze in ceramica (2);1;16,50;consegnato
+23/02/2025;ORD-1126;Negozio;Dolci;Cioccolato fondente 70%;1;3,90;consegnato
+25/02/2025;ORD-1143;Sito;Caffè;Miscela Classica 1 kg;1;18,90;consegnato
+03/03/2025;ORD-1061;Sito;Accessori;Macinino manuale;1;49,90;consegnato
+03/03/2025;ORD-1061;Sito;Dolci;Cantucci 250 g;1;6,40;consegnato
+07/03/2025;ORD-1074;Negozio;Caffè;Miscela Classica 1 kg;1;18,90;consegnato
+07/03/2025;ORD-1074;Negozio;Tè e tisane;Tisana notte 20 filtri;1;4,90;consegnato
+14/03/2025;ORD-1060;Sito;Accessori;Macinino manuale;2;49,90;consegnato
+16/03/2025;ORD-1178;Sito;Dolci;Cioccolato fondente 70%;1;3,90;annullato
+17/03/2025;ORD-1214;Sito;Caffè;Decaffeinato 500 g;1;11,20;consegnato
+17/03/2025;ORD-1214;Sito;Dolci;Cantucci 250 g;1;6,40;consegnato
+17/03/2025;ORD-1214;Sito;Caffè;Monorigine Etiopia 250 g;1;9,50;consegnato
+20/03/2025;ORD-1157;Marketplace;Accessori;Moka 3 tazze;1;27,00;consegnato
+20/03/2025;ORD-1157;Marketplace;Accessori;Tazze in ceramica (2);1;16,50;consegnato
+22/03/2025;ORD-1182;Marketplace;Tè e tisane;Tè verde sencha 100 g;1;7,80;spedito
+24/03/2025;ORD-1130;Sito;Caffè;Decaffeinato 500 g;1;11,20;consegnato
+26/03/2025;ORD-1111;Negozio;Accessori;Moka 3 tazze;1;27,00;consegnato
+26/03/2025;ORD-1111;Negozio;Accessori;Macinino manuale;1;49,90;consegnato
+26/03/2025;ORD-1177;Marketplace;Dolci;Cioccolato fondente 70%;2;3,90;consegnato
+27/03/2025;ORD-1019;Sito;Tè e tisane;Tè verde sencha 100 g;2;7,80;consegnato
+03/04/2025;ORD-1006;Sito;Accessori;Tazze in ceramica (2);1;16,50;consegnato
+03/04/2025;ORD-1170;Sito;Caffè;Monorigine Etiopia 250 g;3;9,50;consegnato
+03/04/2025;ORD-1170;Sito;Tè e tisane;Tisana notte 20 filtri;1;4,90;consegnato
+03/04/2025;ORD-1170;Sito;Accessori;Macinino manuale;1;49,90;consegnato
+05/04/2025;ORD-1097;Sito;Dolci;Cantucci 250 g;1;6,40;consegnato
+05/04/2025;ORD-1136;Negozio;Tè e tisane;Tisana notte 20 filtri;2;4,90;annullato
+05/04/2025;ORD-1151;Negozio;Accessori;Tazze in ceramica (2);1;16,50;consegnato
+05/04/2025;ORD-1151;Negozio;Accessori;Macinino manuale;1;49,90;consegnato
+05/04/2025;ORD-1151;Negozio;Caffè;Miscela Classica 1 kg;1;18,90;consegnato
+05/04/2025;ORD-1230;Marketplace;Tè e tisane;Tè verde sencha 100 g;2;7,80;consegnato
+08/04/2025;ORD-1043;Sito;Dolci;Cioccolato fondente 70%;1;3,90;consegnato
+08/04/2025;ORD-1043;Sito;Dolci;Cioccolato fondente 70%;2;3,90;consegnato
+13/04/2025;ORD-1023;Sito;Dolci;Cioccolato fondente 70%;1;3,90;consegnato
+14/04/2025;ORD-1202;Sito;Tè e tisane;Tè verde sencha 100 g;1;7,80;consegnato
+14/04/2025;ORD-1222;Sito;Dolci;Cioccolato fondente 70%;2;3,90;spedito
+15/04/2025;ORD-1150;Negozio;Accessori;Macinino manuale;2;49,90;consegnato
+15/04/2025;ORD-1150;Negozio;Dolci;Cantucci 250 g;4;6,40;consegnato
+16/04/2025;ORD-1005;Negozio;Dolci;Cioccolato fondente 70%;1;3,90;consegnato
+17/04/2025;ORD-1159;Negozio;Caffè;Decaffeinato 500 g;3;11,20;consegnato
+17/04/2025;ORD-1159;Negozio;Accessori;Moka 3 tazze;1;27,00;consegnato
+19/04/2025;ORD-1173;Negozio;Caffè;Miscela Classica 1 kg;1;18,90;consegnato
+20/04/2025;ORD-1160;Negozio;Caffè;Monorigine Etiopia 250 g;1;9,50;consegnato
+20/04/2025;ORD-1160;Negozio;Tè e tisane;Tisana notte 20 filtri;1;4,90;consegnato
+21/04/2025;ORD-1224;Negozio;Accessori;Macinino manuale;2;49,90;consegnato
+28/04/2025;ORD-1044;Marketplace;Dolci;Cioccolato fondente 70%;4;3,90;consegnato
+28/04/2025;ORD-1044;Marketplace;Tè e tisane;Tè verde sencha 100 g;1;7,80;consegnato
+29/04/2025;ORD-1059;Marketplace;Dolci;Cioccolato fondente 70%;1;3,90;consegnato
+30/04/2025;ORD-1184;Sito;Accessori;Tazze in ceramica (2);2;16,50;consegnato
+30/04/2025;ORD-1184;Sito;Dolci;Cioccolato fondente 70%;1;3,90;consegnato
+04/05/2025;ORD-1215;Negozio;Accessori;Macinino manuale;2;49,90;spedito
+07/05/2025;ORD-1181;Negozio;Dolci;Cioccolato fondente 70%;2;3,90;consegnato
+07/05/2025;ORD-1181;Negozio;Accessori;Macinino manuale;1;49,90;consegnato
+08/05/2025;ORD-1063;Sito;Dolci;Cantucci 250 g;2;6,40;consegnato
+08/05/2025;ORD-1063;Sito;Dolci;Cantucci 250 g;2;6,40;consegnato
+09/05/2025;ORD-1093;Negozio;Dolci;Cantucci 250 g;1;6,40;consegnato
+09/05/2025;ORD-1093;Negozio;Dolci;Cantucci 250 g;2;6,40;consegnato
+09/05/2025;ORD-1212;Marketplace;Tè e tisane;Tisana notte 20 filtri;1;4,90;consegnato
+09/05/2025;ORD-1212;Marketplace;Dolci;Cantucci 250 g;2;6,40;consegnato
+09/05/2025;ORD-1212;Marketplace;Caffè;Monorigine Etiopia 250 g;3;9,50;consegnato
+11/05/2025;ORD-1045;Sito;Accessori;Tazze in ceramica (2);1;16,50;consegnato
+12/05/2025;ORD-1193;Sito;Caffè;Monorigine Etiopia 250 g;2;9,50;consegnato
+13/05/2025;ORD-1032;Marketplace;Dolci;Cantucci 250 g;1;6,40;consegnato
+15/05/2025;ORD-1139;Negozio;Tè e tisane;Tisana notte 20 filtri;1;4,90;consegnato
+15/05/2025;ORD-1139;Negozio;Caffè;Monorigine Etiopia 250 g;1;9,50;consegnato
+15/05/2025;ORD-1139;Negozio;Tè e tisane;Tisana notte 20 filtri;2;4,90;consegnato
+20/05/2025;ORD-1166;Sito;Caffè;Monorigine Etiopia 250 g;1;9,50;consegnato
+24/05/2025;ORD-1190;Marketplace;Tè e tisane;Tisana notte 20 filtri;2;4,90;consegnato
+24/05/2025;ORD-1190;Marketplace;Accessori;Moka 3 tazze;4;27,00;consegnato
+01/06/2025;ORD-1200;Sito;Dolci;Cantucci 250 g;1;6,40;consegnato
+04/06/2025;ORD-1066;Negozio;Caffè;Miscela Classica 1 kg;1;18,90;consegnato
+04/06/2025;ORD-1066;Negozio;Dolci;Cantucci 250 g;1;6,40;consegnato
+09/06/2025;ORD-1232;Marketplace;Dolci;Cioccolato fondente 70%;1;3,90;consegnato
+10/06/2025;ORD-1008;Sito;Caffè;Miscela Classica 1 kg;3;18,90;consegnato
+10/06/2025;ORD-1008;Sito;Dolci;Cantucci 250 g;1;6,40;consegnato
+13/06/2025;ORD-1014;Negozio;Caffè;Monorigine Etiopia 250 g;3;9,50;consegnato
+13/06/2025;ORD-1014;Negozio;Dolci;Cioccolato fondente 70%;1;3,90;consegnato
+13/06/2025;ORD-1133;Sito;Caffè;Decaffeinato 500 g;2;11,20;consegnato
+13/06/2025;ORD-1133;Sito;Accessori;Tazze in ceramica (2);1;16,50;consegnato
+13/06/2025;ORD-1133;Sito;Accessori;Tazze in ceramica (2);2;16,50;consegnato
+14/06/2025;ORD-1162;Negozio;Accessori;Macinino manuale;1;49,90;consegnato
+14/06/2025;ORD-1162;Negozio;Caffè;Miscela Classica 1 kg;2;18,90;consegnato
+14/06/2025;ORD-1210;Marketplace;Accessori;Moka 3 tazze;4;27,00;consegnato
+14/06/2025;ORD-1210;Marketplace;Dolci;Cioccolato fondente 70%;1;3,90;consegnato
+15/06/2025;ORD-1001;Sito;Caffè;Monorigine Etiopia 250 g;1;9,50;consegnato
+15/06/2025;ORD-1001;Sito;Tè e tisane;Tè verde sencha 100 g;1;7,80;consegnato
+19/06/2025;ORD-1116;Sito;Caffè;Monorigine Etiopia 250 g;2;9,50;consegnato
+19/06/2025;ORD-1116;Sito;Accessori;Macinino manuale;2;49,90;consegnato
+19/06/2025;ORD-1231;Marketplace;Tè e tisane;Tisana notte 20 filtri;3;4,90;spedito
+19/06/2025;ORD-1231;Marketplace;Caffè;Miscela Classica 1 kg;1;18,90;spedito
+19/06/2025;ORD-1231;Marketplace;Dolci;Cioccolato fondente 70%;3;3,90;spedito
+20/06/2025;ORD-1067;Sito;Caffè;Miscela Classica 1 kg;1;18,90;consegnato
+24/06/2025;ORD-1204;Sito;Accessori;Moka 3 tazze;1;27,00;consegnato
+24/06/2025;ORD-1204;Sito;Caffè;Monorigine Etiopia 250 g;1;9,50;consegnato
+24/06/2025;ORD-1204;Sito;Tè e tisane;Tè verde sencha 100 g;2;7,80;consegnato
+25/06/2025;ORD-1165;Negozio;Dolci;Cioccolato fondente 70%;1;3,90;spedito
+27/06/2025;ORD-1207;Marketplace;Caffè;Monorigine Etiopia 250 g;3;9,50;spedito
+27/06/2025;ORD-1220;Sito;Accessori;Moka 3 tazze;1;27,00;consegnato
+27/06/2025;ORD-1220;Sito;Tè e tisane;Tisana notte 20 filtri;1;4,90;consegnato
+27/06/2025;ORD-1220;Sito;Tè e tisane;Tisana notte 20 filtri;3;4,90;consegnato
+30/06/2025;ORD-1229;Negozio;Dolci;Cioccolato fondente 70%;1;3,90;consegnato
+02/07/2025;ORD-1119;Sito;Accessori;Tazze in ceramica (2);2;16,50;consegnato
+03/07/2025;ORD-1187;Negozio;Dolci;Cioccolato fondente 70%;3;3,90;consegnato
+06/07/2025;ORD-1101;Sito;Dolci;Cantucci 250 g;1;6,40;consegnato
+09/07/2025;ORD-1102;Sito;Tè e tisane;Tè verde sencha 100 g;1;7,80;consegnato
+10/07/2025;ORD-1188;Negozio;Accessori;Macinino manuale;1;49,90;consegnato
+12/07/2025;ORD-1052;Negozio;Tè e tisane;Tisana notte 20 filtri;1;4,90;consegnato
+12/07/2025;ORD-1052;Negozio;Dolci;Cantucci 250 g;2;6,40;consegnato
+16/07/2025;ORD-1069;Negozio;Caffè;Monorigine Etiopia 250 g;1;9,50;consegnato
+20/07/2025;ORD-1129;Sito;Caffè;Miscela Classica 1 kg;1;18,90;spedito
+22/07/2025;ORD-1098;Sito;Dolci;Cioccolato fondente 70%;1;3,90;consegnato
+22/07/2025;ORD-1098;Sito;Accessori;Tazze in ceramica (2);1;16,50;consegnato
+23/07/2025;ORD-1011;Marketplace;Accessori;Moka 3 tazze;2;27,00;consegnato
+25/07/2025;ORD-1020;Sito;Caffè;Miscela Classica 1 kg;2;18,90;consegnato
+29/07/2025;ORD-1148;Negozio;Accessori;Moka 3 tazze;1;27,00;spedito
+29/07/2025;ORD-1148;Negozio;Dolci;Cantucci 250 g;1;6,40;spedito
+01/08/2025;ORD-1164;Sito;Dolci;Cantucci 250 g;1;6,40;spedito
+01/08/2025;ORD-1203;Sito;Caffè;Monorigine Etiopia 250 g;2;9,50;consegnato
+02/08/2025;ORD-1040;Sito;Tè e tisane;Tè verde sencha 100 g;4;7,80;consegnato
+04/08/2025;ORD-1152;Negozio;Accessori;Tazze in ceramica (2);1;16,50;consegnato
+04/08/2025;ORD-1234;Sito;Accessori;Tazze in ceramica (2);1;16,50;consegnato
+04/08/2025;ORD-1234;Sito;Caffè;Miscela Classica 1 kg;1;18,90;consegnato
+04/08/2025;ORD-1234;Sito;Accessori;Moka 3 tazze;2;27,00;consegnato
+08/08/2025;ORD-1062;Marketplace;Accessori;Tazze in ceramica (2);3;16,50;consegnato
+09/08/2025;ORD-1087;Sito;Accessori;Tazze in ceramica (2);2;16,50;consegnato
+10/08/2025;ORD-1071;Marketplace;Caffè;Monorigine Etiopia 250 g;2;9,50;spedito
+12/08/2025;ORD-1144;Negozio;Tè e tisane;Tisana notte 20 filtri;2;4,90;consegnato
+16/08/2025;ORD-1122;Negozio;Caffè;Miscela Classica 1 kg;1;18,90;consegnato
+19/08/2025;ORD-1058;Sito;Caffè;Decaffeinato 500 g;1;11,20;spedito
+19/08/2025;ORD-1058;Sito;Accessori;Macinino manuale;1;49,90;spedito
+19/08/2025;ORD-1058;Sito;Accessori;Moka 3 tazze;2;27,00;spedito
+20/08/2025;ORD-1179;Negozio;Caffè;Decaffeinato 500 g;4;11,20;consegnato
+21/08/2025;ORD-1218;Marketplace;Caffè;Decaffeinato 500 g;2;11,20;spedito
+21/08/2025;ORD-1218;Marketplace;Accessori;Tazze in ceramica (2);1;16,50;spedito
+23/08/2025;ORD-1036;Sito;Caffè;Miscela Classica 1 kg;4;18,90;consegnato
+23/08/2025;ORD-1036;Sito;Tè e tisane;Tè verde sencha 100 g;1;7,80;consegnato
+25/08/2025;ORD-1010;Negozio;Accessori;Moka 3 tazze;2;27,00;consegnato
+27/08/2025;ORD-1017;Sito;Accessori;Macinino manuale;2;49,90;consegnato
+27/08/2025;ORD-1017;Sito;Tè e tisane;Tè verde sencha 100 g;1;7,80;consegnato
+30/08/2025;ORD-1021;Negozio;Accessori;Macinino manuale;1;49,90;annullato
+31/08/2025;ORD-1072;Sito;Dolci;Cioccolato fondente 70%;1;3,90;consegnato
+31/08/2025;ORD-1072;Sito;Caffè;Miscela Classica 1 kg;1;18,90;consegnato
+31/08/2025;ORD-1072;Sito;Caffè;Decaffeinato 500 g;2;11,20;consegnato
+09/09/2025;ORD-1103;Negozio;Caffè;Monorigine Etiopia 250 g;1;9,50;spedito
+11/09/2025;ORD-1079;Marketplace;Caffè;Decaffeinato 500 g;1;11,20;consegnato
+11/09/2025;ORD-1079;Marketplace;Dolci;Cantucci 250 g;1;6,40;consegnato
+11/09/2025;ORD-1079;Marketplace;Tè e tisane;Tisana notte 20 filtri;1;4,90;consegnato
+13/09/2025;ORD-1076;Negozio;Dolci;Cioccolato fondente 70%;1;3,90;consegnato
+15/09/2025;ORD-1048;Sito;Caffè;Miscela Classica 1 kg;1;18,90;consegnato
+15/09/2025;ORD-1053;Sito;Dolci;Cioccolato fondente 70%;2;3,90;consegnato
+15/09/2025;ORD-1053;Sito;Accessori;Moka 3 tazze;2;27,00;consegnato
+15/09/2025;ORD-1112;Sito;Tè e tisane;Tisana notte 20 filtri;1;4,90;consegnato
+15/09/2025;ORD-1112;Sito;Tè e tisane;Tè verde sencha 100 g;1;7,80;consegnato
+17/09/2025;ORD-1186;Sito;Accessori;Macinino manuale;1;49,90;consegnato
+21/09/2025;ORD-1035;Sito;Accessori;Moka 3 tazze;1;27,00;consegnato
+21/09/2025;ORD-1238;Negozio;Tè e tisane;Tè verde sencha 100 g;1;7,80;consegnato
+22/09/2025;ORD-1028;Marketplace;Caffè;Monorigine Etiopia 250 g;2;9,50;consegnato
+22/09/2025;ORD-1057;Sito;Tè e tisane;Tisana notte 20 filtri;4;4,90;consegnato
+22/09/2025;ORD-1057;Sito;Dolci;Cantucci 250 g;1;6,40;consegnato
+22/09/2025;ORD-1057;Sito;Caffè;Decaffeinato 500 g;4;11,20;consegnato
+22/09/2025;ORD-1225;Sito;Tè e tisane;Tè verde sencha 100 g;1;7,80;consegnato
+23/09/2025;ORD-1124;Negozio;Tè e tisane;Tisana notte 20 filtri;1;4,90;consegnato
+23/09/2025;ORD-1124;Negozio;Caffè;Decaffeinato 500 g;2;11,20;consegnato
+25/09/2025;ORD-1205;Negozio;Caffè;Decaffeinato 500 g;2;11,20;consegnato
+27/09/2025;ORD-1153;Marketplace;Tè e tisane;Tè verde sencha 100 g;3;7,80;annullato
+28/09/2025;ORD-1018;Negozio;Accessori;Tazze in ceramica (2);3;16,50;spedito
+28/09/2025;ORD-1018;Negozio;Accessori;Tazze in ceramica (2);1;16,50;spedito
+29/09/2025;ORD-1211;Sito;Tè e tisane;Tè verde sencha 100 g;1;7,80;consegnato
+02/10/2025;ORD-1185;Negozio;Accessori;Tazze in ceramica (2);1;16,50;consegnato
+08/10/2025;ORD-1183;Marketplace;Dolci;Cioccolato fondente 70%;1;3,90;consegnato
+09/10/2025;ORD-1012;Sito;Tè e tisane;Tè verde sencha 100 g;1;7,80;consegnato
+09/10/2025;ORD-1012;Sito;Tè e tisane;Tè verde sencha 100 g;2;7,80;consegnato
+14/10/2025;ORD-1004;Sito;Accessori;Moka 3 tazze;1;27,00;consegnato
+14/10/2025;ORD-1004;Sito;Caffè;Decaffeinato 500 g;1;11,20;consegnato
+15/10/2025;ORD-1106;Negozio;Dolci;Cioccolato fondente 70%;1;3,90;consegnato
+23/10/2025;ORD-1221;Sito;Dolci;Cantucci 250 g;2;6,40;consegnato
+24/10/2025;ORD-1240;Negozio;Accessori;Tazze in ceramica (2);1;16,50;consegnato
+27/10/2025;ORD-1117;Marketplace;Tè e tisane;Tè verde sencha 100 g;1;7,80;consegnato
+27/10/2025;ORD-1117;Marketplace;Dolci;Cioccolato fondente 70%;1;3,90;consegnato
+28/10/2025;ORD-1027;Negozio;Accessori;Macinino manuale;2;49,90;spedito
+01/11/2025;ORD-1100;Sito;Caffè;Monorigine Etiopia 250 g;1;9,50;consegnato
+01/11/2025;ORD-1108;Negozio;Dolci;Cantucci 250 g;2;6,40;consegnato
+02/11/2025;ORD-1025;Negozio;Tè e tisane;Tè verde sencha 100 g;1;7,80;consegnato
+02/11/2025;ORD-1174;Sito;Tè e tisane;Tè verde sencha 100 g;1;7,80;consegnato
+04/11/2025;ORD-1191;Sito;Dolci;Cantucci 250 g;3;6,40;consegnato
+04/11/2025;ORD-1191;Sito;Dolci;Cantucci 250 g;2;6,40;consegnato
+06/11/2025;ORD-1002;Negozio;Tè e tisane;Tè verde sencha 100 g;1;7,80;consegnato
+08/11/2025;ORD-1007;Sito;Tè e tisane;Tisana notte 20 filtri;1;4,90;consegnato
+08/11/2025;ORD-1007;Sito;Caffè;Decaffeinato 500 g;1;11,20;consegnato
+08/11/2025;ORD-1104;Sito;Tè e tisane;Tè verde sencha 100 g;2;7,80;spedito
+08/11/2025;ORD-1104;Sito;Tè e tisane;Tisana notte 20 filtri;1;4,90;spedito
+08/11/2025;ORD-1213;Sito;Caffè;Miscela Classica 1 kg;1;18,90;consegnato
+08/11/2025;ORD-1213;Sito;Tè e tisane;Tè verde sencha 100 g;3;7,80;consegnato
+09/11/2025;ORD-1109;Sito;Caffè;Miscela Classica 1 kg;2;18,90;consegnato
+09/11/2025;ORD-1109;Sito;Caffè;Decaffeinato 500 g;1;11,20;consegnato
+09/11/2025;ORD-1206;Negozio;Accessori;Moka 3 tazze;1;27,00;consegnato
+09/11/2025;ORD-1206;Negozio;Dolci;Cantucci 250 g;1;6,40;consegnato
+10/11/2025;ORD-1031;Negozio;Dolci;Cantucci 250 g;2;6,40;consegnato
+11/11/2025;ORD-1137;Sito;Caffè;Decaffeinato 500 g;1;11,20;consegnato
+12/11/2025;ORD-1046;Sito;Accessori;Tazze in ceramica (2);1;16,50;consegnato
+12/11/2025;ORD-1055;Sito;Accessori;Tazze in ceramica (2);1;16,50;consegnato
+13/11/2025;ORD-1022;Sito;Caffè;Monorigine Etiopia 250 g;3;9,50;consegnato
+13/11/2025;ORD-1022;Sito;Accessori;Tazze in ceramica (2);1;16,50;consegnato
+13/11/2025;ORD-1022;Sito;Caffè;Monorigine Etiopia 250 g;2;9,50;consegnato
+13/11/2025;ORD-1041;Marketplace;Tè e tisane;Tisana notte 20 filtri;1;4,90;consegnato
+13/11/2025;ORD-1141;Sito;Tè e tisane;Tè verde sencha 100 g;4;7,80;consegnato
+13/11/2025;ORD-1141;Sito;Accessori;Tazze in ceramica (2);1;16,50;consegnato
+13/11/2025;ORD-1142;Sito;Tè e tisane;Tè verde sencha 100 g;1;7,80;annullato
+13/11/2025;ORD-1142;Sito;Tè e tisane;Tè verde sencha 100 g;2;7,80;annullato
+13/11/2025;ORD-1142;Sito;Accessori;Macinino manuale;1;49,90;annullato
+13/11/2025;ORD-1168;Marketplace;Caffè;Decaffeinato 500 g;3;11,20;consegnato
+13/11/2025;ORD-1168;Marketplace;Dolci;Cantucci 250 g;2;6,40;consegnato
+13/11/2025;ORD-1197;Marketplace;Caffè;Monorigine Etiopia 250 g;2;9,50;consegnato
+14/11/2025;ORD-1091;Sito;Caffè;Monorigine Etiopia 250 g;1;9,50;consegnato
+14/11/2025;ORD-1091;Sito;Accessori;Macinino manuale;1;49,90;consegnato
+14/11/2025;ORD-1189;Marketplace;Tè e tisane;Tisana notte 20 filtri;3;4,90;spedito
+15/11/2025;ORD-1003;Sito;Tè e tisane;Tè verde sencha 100 g;1;7,80;spedito
+15/11/2025;ORD-1118;Negozio;Accessori;Macinino manuale;1;49,90;consegnato
+15/11/2025;ORD-1223;Sito;Dolci;Cantucci 250 g;3;6,40;consegnato
+15/11/2025;ORD-1223;Sito;Tè e tisane;Tè verde sencha 100 g;1;7,80;consegnato
+15/11/2025;ORD-1223;Sito;Accessori;Macinino manuale;1;49,90;consegnato
+16/11/2025;ORD-1033;Sito;Caffè;Miscela Classica 1 kg;3;18,90;consegnato
+16/11/2025;ORD-1092;Sito;Tè e tisane;Tisana notte 20 filtri;1;4,90;consegnato
+16/11/2025;ORD-1145;Marketplace;Dolci;Cantucci 250 g;2;6,40;consegnato
+16/11/2025;ORD-1196;Marketplace;Dolci;Cantucci 250 g;2;6,40;spedito
+16/11/2025;ORD-1196;Marketplace;Tè e tisane;Tè verde sencha 100 g;1;7,80;spedito
+18/11/2025;ORD-1030;Sito;Caffè;Miscela Classica 1 kg;1;18,90;consegnato
+18/11/2025;ORD-1107;Negozio;Dolci;Cioccolato fondente 70%;1;3,90;consegnato
+19/11/2025;ORD-1094;Sito;Tè e tisane;Tè verde sencha 100 g;1;7,80;consegnato
+19/11/2025;ORD-1094;Sito;Tè e tisane;Tisana notte 20 filtri;2;4,90;consegnato
+19/11/2025;ORD-1115;Negozio;Accessori;Tazze in ceramica (2);1;16,50;consegnato
+21/11/2025;ORD-1086;Sito;Dolci;Cioccolato fondente 70%;2;3,90;spedito
+21/11/2025;ORD-1217;Sito;Tè e tisane;Tisana notte 20 filtri;4;4,90;consegnato
+22/11/2025;ORD-1113;Negozio;Accessori;Moka 3 tazze;2;27,00;spedito
+22/11/2025;ORD-1163;Sito;Accessori;Moka 3 tazze;1;27,00;consegnato
+22/11/2025;ORD-1163;Sito;Dolci;Cantucci 250 g;1;6,40;consegnato
+22/11/2025;ORD-1198;Sito;Accessori;Moka 3 tazze;1;27,00;consegnato
+23/11/2025;ORD-1042;Marketplace;Caffè;Decaffeinato 500 g;1;11,20;annullato
+24/11/2025;ORD-1083;Negozio;Tè e tisane;Tisana notte 20 filtri;1;4,90;consegnato
+24/11/2025;ORD-1083;Negozio;Caffè;Monorigine Etiopia 250 g;1;9,50;consegnato
+24/11/2025;ORD-1155;Negozio;Tè e tisane;Tisana notte 20 filtri;1;4,90;consegnato
+24/11/2025;ORD-1155;Negozio;Tè e tisane;Tisana notte 20 filtri;2;4,90;consegnato
+24/11/2025;ORD-1155;Negozio;Accessori;Macinino manuale;2;49,90;consegnato
+25/11/2025;ORD-1128;Sito;Dolci;Cioccolato fondente 70%;2;3,90;consegnato
+25/11/2025;ORD-1128;Sito;Caffè;Miscela Classica 1 kg;1;18,90;consegnato
+25/11/2025;ORD-1128;Sito;Tè e tisane;Tisana notte 20 filtri;2;4,90;consegnato
+26/11/2025;ORD-1034;Sito;Tè e tisane;Tè verde sencha 100 g;1;7,80;spedito
+26/11/2025;ORD-1034;Sito;Dolci;Cantucci 250 g;4;6,40;spedito
+26/11/2025;ORD-1034;Sito;Tè e tisane;Tè verde sencha 100 g;2;7,80;spedito
+27/11/2025;ORD-1090;Sito;Tè e tisane;Tè verde sencha 100 g;1;7,80;consegnato
+29/11/2025;ORD-1080;Marketplace;Caffè;Miscela Classica 1 kg;1;18,90;spedito
+29/11/2025;ORD-1080;Marketplace;Tè e tisane;Tisana notte 20 filtri;1;4,90;spedito
+29/11/2025;ORD-1140;Negozio;Accessori;Macinino manuale;2;49,90;consegnato
+29/11/2025;ORD-1199;Negozio;Accessori;Macinino manuale;1;49,90;consegnato
+29/11/2025;ORD-1199;Negozio;Tè e tisane;Tè verde sencha 100 g;1;7,80;consegnato
+01/12/2025;ORD-1065;Sito;Accessori;Macinino manuale;2;49,90;consegnato
+01/12/2025;ORD-1146;Negozio;Tè e tisane;Tè verde sencha 100 g;1;7,80;consegnato
+01/12/2025;ORD-1146;Negozio;Accessori;Macinino manuale;2;49,90;consegnato
+02/12/2025;ORD-1078;Marketplace;Tè e tisane;Tisana notte 20 filtri;1;4,90;consegnato
+02/12/2025;ORD-1078;Marketplace;Accessori;Moka 3 tazze;4;27,00;consegnato
+03/12/2025;ORD-1070;Negozio;Caffè;Monorigine Etiopia 250 g;3;9,50;consegnato
+03/12/2025;ORD-1070;Negozio;Dolci;Cioccolato fondente 70%;2;3,90;consegnato
+03/12/2025;ORD-1127;Sito;Tè e tisane;Tè verde sencha 100 g;2;7,80;consegnato
+04/12/2025;ORD-1134;Negozio;Tè e tisane;Tè verde sencha 100 g;1;7,80;consegnato
+04/12/2025;ORD-1134;Negozio;Accessori;Moka 3 tazze;1;27,00;consegnato
+04/12/2025;ORD-1239;Sito;Caffè;Decaffeinato 500 g;1;11,20;consegnato
+05/12/2025;ORD-1075;Sito;Tè e tisane;Tisana notte 20 filtri;1;4,90;consegnato
+05/12/2025;ORD-1075;Sito;Tè e tisane;Tè verde sencha 100 g;4;7,80;consegnato
+05/12/2025;ORD-1075;Sito;Accessori;Moka 3 tazze;1;27,00;consegnato
+06/12/2025;ORD-1089;Negozio;Caffè;Miscela Classica 1 kg;1;18,90;consegnato
+07/12/2025;ORD-1081;Marketplace;Caffè;Miscela Classica 1 kg;1;18,90;annullato
+07/12/2025;ORD-1095;Sito;Tè e tisane;Tè verde sencha 100 g;1;7,80;consegnato
+07/12/2025;ORD-1095;Sito;Tè e tisane;Tè verde sencha 100 g;1;7,80;consegnato
+07/12/2025;ORD-1121;Sito;Accessori;Tazze in ceramica (2);2;16,50;consegnato
+08/12/2025;ORD-1131;Negozio;Caffè;Decaffeinato 500 g;3;11,20;consegnato
+08/12/2025;ORD-1131;Negozio;Caffè;Miscela Classica 1 kg;1;18,90;consegnato
+08/12/2025;ORD-1131;Negozio;Caffè;Miscela Classica 1 kg;1;18,90;consegnato
+09/12/2025;ORD-1226;Negozio;Caffè;Decaffeinato 500 g;3;11,20;consegnato
+09/12/2025;ORD-1226;Negozio;Dolci;Cioccolato fondente 70%;2;3,90;consegnato
+11/12/2025;ORD-1167;Sito;Dolci;Cantucci 250 g;1;6,40;annullato
+12/12/2025;ORD-1054;Marketplace;Dolci;Cioccolato fondente 70%;2;3,90;consegnato
+12/12/2025;ORD-1235;Marketplace;Dolci;Cantucci 250 g;1;6,40;consegnato
+12/12/2025;ORD-1235;Marketplace;Tè e tisane;Tè verde sencha 100 g;1;7,80;consegnato
+13/12/2025;ORD-1195;Negozio;Dolci;Cioccolato fondente 70%;1;3,90;consegnato
+13/12/2025;ORD-1195;Negozio;Dolci;Cantucci 250 g;1;6,40;consegnato
+13/12/2025;ORD-1208;Sito;Accessori;Moka 3 tazze;1;27,00;consegnato
+13/12/2025;ORD-1208;Sito;Accessori;Tazze in ceramica (2);1;16,50;consegnato
+16/12/2025;ORD-1149;Negozio;Caffè;Decaffeinato 500 g;1;11,20;annullato
+17/12/2025;ORD-1050;Negozio;Dolci;Cantucci 250 g;3;6,40;consegnato
+17/12/2025;ORD-1050;Negozio;Caffè;Decaffeinato 500 g;1;11,20;consegnato
+17/12/2025;ORD-1096;Negozio;Accessori;Macinino manuale;2;49,90;consegnato
+17/12/2025;ORD-1156;Negozio;Accessori;Macinino manuale;1;49,90;consegnato
+17/12/2025;ORD-1156;Negozio;Caffè;Decaffeinato 500 g;3;11,20;consegnato
+18/12/2025;ORD-1026;Marketplace;Tè e tisane;Tè verde sencha 100 g;1;7,80;consegnato
+18/12/2025;ORD-1026;Marketplace;Accessori;Tazze in ceramica (2);1;16,50;consegnato
+18/12/2025;ORD-1085;Negozio;Caffè;Decaffeinato 500 g;2;11,20;consegnato
+19/12/2025;ORD-1110;Negozio;Tè e tisane;Tè verde sencha 100 g;3;7,80;consegnato
+19/12/2025;ORD-1110;Negozio;Caffè;Miscela Classica 1 kg;1;18,90;consegnato
+19/12/2025;ORD-1110;Negozio;Dolci;Cioccolato fondente 70%;4;3,90;consegnato
+19/12/2025;ORD-1132;Negozio;Caffè;Decaffeinato 500 g;1;11,20;consegnato
+19/12/2025;ORD-1135;Negozio;Caffè;Monorigine Etiopia 250 g;2;9,50;consegnato
+20/12/2025;ORD-1037;Sito;Accessori;Macinino manuale;1;49,90;consegnato
+20/12/2025;ORD-1037;Sito;Dolci;Cioccolato fondente 70%;1;3,90;consegnato
+20/12/2025;ORD-1073;Sito;Caffè;Decaffeinato 500 g;2;11,20;consegnato
+22/12/2025;ORD-1029;Sito;Caffè;Decaffeinato 500 g;1;11,20;consegnato
+22/12/2025;ORD-1029;Sito;Dolci;Cantucci 250 g;3;6,40;consegnato
+22/12/2025;ORD-1175;Negozio;Dolci;Cioccolato fondente 70%;2;3,90;consegnato
+22/12/2025;ORD-1175;Negozio;Accessori;Moka 3 tazze;2;27,00;consegnato
+23/12/2025;ORD-1169;Marketplace;Dolci;Cantucci 250 g;1;6,40;consegnato
+25/12/2025;ORD-1039;Sito;Caffè;Monorigine Etiopia 250 g;4;9,50;consegnato
+25/12/2025;ORD-1125;Sito;Dolci;Cantucci 250 g;1;6,40;spedito
+25/12/2025;ORD-1228;Negozio;Dolci;Cioccolato fondente 70%;2;3,90;spedito
+25/12/2025;ORD-1228;Negozio;Accessori;Tazze in ceramica (2);1;16,50;spedito
+26/12/2025;ORD-1009;Negozio;Dolci;Cioccolato fondente 70%;1;3,90;consegnato
+26/12/2025;ORD-1016;Sito;Accessori;Tazze in ceramica (2);1;16,50;consegnato
+26/12/2025;ORD-1016;Sito;Caffè;Miscela Classica 1 kg;2;18,90;consegnato
+26/12/2025;ORD-1088;Sito;Caffè;Decaffeinato 500 g;1;11,20;consegnato
+26/12/2025;ORD-1088;Sito;Tè e tisane;Tè verde sencha 100 g;1;7,80;consegnato
+27/12/2025;ORD-1176;Negozio;Accessori;Macinino manuale;2;49,90;spedito
+27/12/2025;ORD-1180;Negozio;Caffè;Miscela Classica 1 kg;2;18,90;spedito
+27/12/2025;ORD-1180;Negozio;Accessori;Tazze in ceramica (2);1;16,50;spedito
+28/12/2025;ORD-1201;Negozio;Accessori;Moka 3 tazze;1;27,00;annullato
+29/12/2025;ORD-1227;Negozio;Dolci;Cantucci 250 g;1;6,40;consegnato
+30/12/2025;ORD-1120;Marketplace;Caffè;Decaffeinato 500 g;1;11,20;consegnato
+30/12/2025;ORD-1194;Negozio;Accessori;Moka 3 tazze;3;27,00;consegnato
+31/12/2025;ORD-1051;Negozio;Tè e tisane;Tisana notte 20 filtri;4;4,90;consegnato
+31/12/2025;ORD-1105;Negozio;Tè e tisane;Tè verde sencha 100 g;1;7,80;consegnato
+31/12/2025;ORD-1158;Sito;Tè e tisane;Tè verde sencha 100 g;1;7,80;consegnato
+31/12/2025;ORD-1158;Sito;Dolci;Cioccolato fondente 70%;2;3,90;consegnato

@@ -26,8 +26,11 @@ export function installMockLumo(rounds: string[]): { requests: Recorded[]; resto
         const headers = Object.fromEntries(Object.entries((init.headers ?? {}) as Record<string, string>));
         const body = init.body ? JSON.parse(String(init.body)) : undefined;
         requests.push({ url, method: init.method ?? 'GET', headers, body });
-        if (url.endsWith('/ai/v1/chat/completions')) {
+        if (url.endsWith('/ai/v1/chat/completions') || url.endsWith('/v1/chat/completions')) {
             const payload = rounds[round++] ?? sse([{ choices: [{ delta: { content: 'fine' }, finish_reason: 'stop' }] }]);
+            // "HTTP 400 {...}": answer that round with an HTTP error instead of a stream.
+            const http = /^HTTP (\d{3}) ([\s\S]*)$/.exec(payload);
+            if (http) return new Response(http[2], { status: Number(http[1]), headers: { 'content-type': 'application/json' } });
             // Split into small chunks to exercise the line splitter.
             const bytes = new TextEncoder().encode(payload);
             const stream = new ReadableStream<Uint8Array>({

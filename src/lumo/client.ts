@@ -6,8 +6,10 @@ import { randomBytes, randomUUID } from 'node:crypto';
 
 import type { LumoApi } from '../auth/api.js';
 import { buildBody, CHAT_ENDPOINT, LIMITS_ENDPOINT, MODELS_ENDPOINT, type BodyOptions } from './body.js';
+import { CREDITS_PER_MILLION, spending } from './credits.js';
 import { RequestEncryption } from './crypto.js';
 import { LineSplitter, StreamParser, type RawEvent } from './stream.js';
+import { isTransientNetworkError } from './network.js';
 import type { LumoEvent, RemainingLimits, StreamUsage, ToolCall, Turn } from './types.js';
 
 export interface CompletionResult {
@@ -17,6 +19,8 @@ export interface CompletionResult {
     usage?: StreamUsage;
     model?: string;
     error?: { code: string; message: string };
+    /** The model's own reason for stopping, when the stream says it (`stop`, `tool_calls`, `length`). */
+    finishReason?: string;
 }
 
 export class LumoError extends Error {
@@ -148,6 +152,9 @@ export async function runCompletion(
                 result.error = { code: ev.code, message: ev.message };
                 onEvent({ type: 'error', code: ev.code, message: ev.message });
                 return;
+            case 'finish':
+                result.finishReason = ev.reason;
+                return;
             case 'tool_calls_finish':
             case 'done':
                 return;
@@ -192,13 +199,22 @@ export async function runCompletion(
         // Only a broken connection is resumed; a stream that closes cleanly is taken as complete.
         if (failure === undefined) break;
         if (signal?.aborted || !opts.job || attempt >= MAX_RESUMES) throw failure;
-        onEvent({ type: 'reconnecting', attempt: attempt + 1 });
-        await new Promise((r) => setTimeout(r, RESUME_DELAY_MS * (attempt + 1)));
-        const again = await api.request(`ai/v1/jobs/${encodeURIComponent(opts.job.id)}/resume`, {
-            method: 'GET',
-            headers: { Accept: 'text/event-stream', 'x-lumo-resume-token': opts.job.token },
-            ...(signal ? { signal } : {}),
-        });
+        // The resume request can fail too while the network is down: that is one more attempt, not the end.
+        let again: Response;
+        for (;;) {
+            onEvent({ type: 'reconnecting', attempt: attempt + 1 });
+            await new Promise((r) => setTimeout(r, RESUME_DELAY_MS * (attempt + 1)));
+            try {
+                again = await api.request(`ai/v1/jobs/${encodeURIComponent(opts.job.id)}/resume`, {
+                    method: 'GET',
+                    headers: { Accept: 'text/event-stream', 'x-lumo-resume-token': opts.job.token },
+                    ...(signal ? { signal } : {}),
+                });
+                break;
+            } catch (error) {
+                if (signal?.aborted || !isTransientNetworkError(error) || ++attempt >= MAX_RESUMES) throw error;
+            }
+        }
         if (!again.body) throw new LumoError('no_body', 'Lumo returned an empty response on resume');
         stream = again.body;
         lines = new LineSplitter();
@@ -215,6 +231,11 @@ export async function runCompletion(
         }
         if (!isJson(args)) continue;
         result.toolCalls.push({ id: call.id || `call_${index}`, name: call.name, arguments: args });
+    }
+    // A step made with an API key costs credits: count it for the meter.
+    if (api.mode === 'api-key' && result.usage) {
+        // Priced by the model that answered when it has a price, else by the one asked for.
+        spending.add(result.model && CREDITS_PER_MILLION[result.model] ? result.model : String(body.model), result.usage);
     }
 
     return result;
