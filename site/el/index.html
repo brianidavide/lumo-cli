@@ -2,7 +2,7 @@
 <html lang="el" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="lumo-cli-version" content="0.18.0">
+<meta name="lumo-cli-version" content="0.18.1">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="text-scale" content="scale">
 <title>lumo-cli | Ανεπίσημος πράκτορας τερματικού για Proton Lumo</title>
@@ -78,7 +78,7 @@
 <meta name="twitter:description" content="Proton Lumo σε Linux, macOS ή Windows. Διαβάστε και αλλάξτε τοπικά αρχεία με το ανεξάρτητο CLI. Προεπιλογή το πρόγραμμά σας, αλλιώς κλειδί API με μονάδες.">
 <meta name="twitter:image" content="https://brianidavide.github.io/lumo-cli/assets/og.png">
 <meta name="twitter:image:alt" content="lumo-cli. Ανεπίσημος πράκτορας τερματικού για Proton Lumo.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.18.0","description":"Ανεπίσημος πράκτορας τερματικού για το Proton Lumo. Διαβάζει και επεξεργάζεται αρχεία, κάνει αναζητήσεις στον κώδικα και στον ιστό και εκτελεί εντολές κελύφους για συγγραφή, έρευνα και ανάπτυξη λογισμικού. Χρησιμοποιήστε το πρόγραμμά σας στο Lumo ή κλειδί API του Lumo.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"Λήψη του lumo-cli","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/el/","inLanguage":"el","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.18.1","description":"Ανεπίσημος πράκτορας τερματικού για το Proton Lumo. Διαβάζει και επεξεργάζεται αρχεία, κάνει αναζητήσεις στον κώδικα και στον ιστό και εκτελεί εντολές κελύφους για συγγραφή, έρευνα και ανάπτυξη λογισμικού. Χρησιμοποιήστε το πρόγραμμά σας στο Lumo ή κλειδί API του Lumo.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"Λήψη του lumo-cli","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/el/","inLanguage":"el","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Έχει κόστος το lumo-cli ή απαιτεί πιστωτικές μονάδες API;","acceptedAnswer":{"@type":"Answer","text":"Το CLI είναι δωρεάν και έχει ανοικτό κώδικα. Από προεπιλογή, μοιράζεται το όριο χρήσης του προγράμματος με την εφαρμογή ιστού του Lumo. Η χρήση κλειδιού API του Lumo καταναλώνει πιστωτικές μονάδες API."}},{"@type":"Question","name":"Ποιος διαχειρίζεται τον κωδικό πρόσβασής μου στην Proton;","acceptedAnswer":{"@type":"Answer","text":"Συνδέεστε στην Proton από το πρόγραμμα περιήγησης. Η Proton διαχειρίζεται τον κωδικό πρόσβασής σας, τον έλεγχο ταυτότητας δύο παραγόντων και τα κλειδιά πρόσβασης (passkeys). Το CLI λαμβάνει διακριτικά συνεδρίας."}},{"@type":"Question","name":"Πού αποθηκεύει το CLI τα διακριτικά σύνδεσής μου;","acceptedAnswer":{"@type":"Answer","text":"Το CLI χρησιμοποιεί το macOS Keychain ή το Linux Secret Service όταν είναι διαθέσιμα. Στα Windows ή αν δεν υπάρχει κλειδοθήκη, αποθηκεύει τα διακριτικά στο ~/.config/lumo-cli/session.json. Το κλειδί API του Lumo αποθηκεύεται με τον ίδιο τρόπο. Όταν το CLI χρησιμοποιεί αρχείο, το κλειδί αποθηκεύεται στο api-key.json. Εκτελέστε lumo-cli status για να δείτε πού αποθηκεύονται."}}],"url":"https://brianidavide.github.io/lumo-cli/el/","inLanguage":"el"}</script>
 <link rel="stylesheet" href="../assets/fonts.css?v=2b8a0a0f">
 <link rel="stylesheet" href="../assets/tokens.css?v=a325ab0b">
@@ -90,10 +90,10 @@
 <a class="salta" href="#principale">Μετάβαση στο περιεχόμενο</a>
 
 <header class="testata entra" style="--i:0">
-  <a class="marchio" href="./" aria-label="lumo-cli v0.18.0">
+  <a class="marchio" href="./" aria-label="lumo-cli v0.18.1">
     <span class="marchio__gatto" aria-hidden="true"> /\_/\
 ( •ᴥ• )</span>
-    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.18.0</span></span>
+    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.18.1</span></span>
   </a>
   <div class="testata__voci">
     <nav class="menu" aria-label="Ενότητες σελίδας" data-aperto="false">
@@ -151,7 +151,7 @@
 <section class="eroe" aria-labelledby="titolo">
   <div class="eroe__testo">
     <h1 class="titolo entra" id="titolo" style="--i:1"><span class="titolo__nome">lumo-cli</span>, ανεπίσημος πράκτορας τερματικού για το Proton Lumo</h1>
-    <p class="guida entra" style="--i:2">Το <span class="intero">lumo-cli</span> είναι ανεξάρτητο έργο και δεν συνδέεται με την Proton. Με το πρόγραμμά σας στο Lumo ή με ένα κλειδί API του Lumo μπορείτε να διαβάζετε και να επεξεργάζεστε αρχεία του έργου, να αναζητάτε κώδικα και να εκτελείτε εντολές. Ο οδηγός καλύπτει την έκδοση v0.18.0.</p>
+    <p class="guida entra" style="--i:2">Το <span class="intero">lumo-cli</span> είναι ανεξάρτητο έργο και δεν συνδέεται με την Proton. Με το πρόγραμμά σας στο Lumo ή με ένα κλειδί API του Lumo μπορείτε να διαβάζετε και να επεξεργάζεστε αρχεία του έργου, να αναζητάτε κώδικα και να εκτελείτε εντολές. Ο οδηγός καλύπτει την έκδοση v0.18.1.</p>
     <div class="azioni entra" style="--i:3">
       <a class="comando" href="#installtitle">Εγκατάσταση για Linux, macOS ή Windows <span class="comando__freccia" aria-hidden="true">↓</span></a>
       <div class="riga-comando"><code class="riga-comando__testo" id="cmd-npm">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm" aria-label="Αντιγραφή στο πρόχειρο"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
@@ -169,8 +169,8 @@
           <span class="banner__largo banner__gatto"><span class="t-violetto">  /\_/\  </span>
 <span class="t-viola"> ( •ᴥ• ) </span>
 <span class="t-viola"> ╰─────╯ </span></span>
-          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.0</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
-          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.0</span>
+          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.1</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
+          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.1</span>
 lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span>
         </div>
         <div data-righe>
@@ -229,7 +229,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
           <div class="riga-comando riga-comando--largo"><code class="riga-comando__testo" id="cmd-npm-2">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm-2" aria-label="Αντιγραφή στο πρόχειρο"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
         </div>
         <div class="schede__pannello" role="tabpanel" id="p-arch" aria-labelledby="s-arch" tabindex="0">
-          <p>Για εγκατάσταση χωρίς Node.js, <a href="https://github.com/brianidavide/lumo-cli/releases/latest">κατεβάστε το συμπιεσμένο αρχείο της έκδοσης v0.18.0 για το σύστημά σας</a>.</p>
+          <p>Για εγκατάσταση χωρίς Node.js, <a href="https://github.com/brianidavide/lumo-cli/releases/latest">κατεβάστε το συμπιεσμένο αρχείο της έκδοσης v0.18.1 για το σύστημά σας</a>.</p>
           <table class="archivi">
             <thead><tr><th scope="col">Σύστημα</th><th scope="col">Κατάληξη ονόματος αρχείου</th></tr></thead>
             <tbody>
@@ -244,7 +244,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
         </div>
         <div class="schede__pannello" role="tabpanel" id="p-src" aria-labelledby="s-src" tabindex="0">
           <p>Μεταγλωττίστε αυτή την έκδοση από τον πηγαίο κώδικα με Node.js 22 ή νεότερο.</p>
-          <div class="blocco-comandi"><pre><code id="cmd-src">git clone --branch v0.18.0 https://github.com/brianidavide/lumo-cli.git
+          <div class="blocco-comandi"><pre><code id="cmd-src">git clone --branch v0.18.1 https://github.com/brianidavide/lumo-cli.git
 cd lumo-cli
 npm install
 npm run build
@@ -298,7 +298,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
           <p class="riga"><span class="t-debole">$</span> lumo-cli status</p>
           <p class="riga">Session: <span class="t-debole">…</span> · stored in <span class="t-debole">…</span></p>
           <p class="riga"><span class="t-debole">$</span> lumo-cli</p>
-          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.0</span></p>
+          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.1</span></p>
           <p class="riga">lumo-max <span class="t-debole">·</span> ask <span class="t-debole">·</span> <span class="t-debole">~/project</span></p>
         </div>
       </div>
@@ -377,7 +377,7 @@ lumo-cli export --json</code></pre><button class="copia" type="button" data-copi
       <div class="viaggio__lato viaggio__lato--la">
         <p class="viaggio__dove">Αποστέλλεται στο Lumo <code>lumo.proton.me</code></p>
         <p>Σε μια συνεδρία Lumo, τα εργαλεία αρχείων και κελύφους εκτελούνται τοπικά και επιστρέφουν αποτελέσματα στο Lumo. Για κάθε αίτημα συνομιλίας, το CLI κρυπτογραφεί το περιεχόμενο του μηνύματος με νέο κλειδί <span class="intero">AES-GCM</span> και κρυπτογραφεί το ίδιο το κλειδί για το Lumo.</p>
-        <p>Οι ορισμοί των εργαλείων, μαζί με εκείνους του MCP, μεταδίδονται έξω από το κρυπτογραφημένο περιεχόμενο. Μη συμπεριλαμβάνετε σε αυτούς απόρρητα στοιχεία. Τα hooks και οι διακομιστές MCP μπορούν να επικοινωνούν με άλλες υπηρεσίες. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.0/docs/protocollo-lumo.md">Σημειώσεις για το πρωτόκολλο (στα ιταλικά)</a></p>
+        <p>Οι ορισμοί των εργαλείων, μαζί με εκείνους του MCP, μεταδίδονται έξω από το κρυπτογραφημένο περιεχόμενο. Μη συμπεριλαμβάνετε σε αυτούς απόρρητα στοιχεία. Τα hooks και οι διακομιστές MCP μπορούν να επικοινωνούν με άλλες υπηρεσίες. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/protocollo-lumo.md">Σημειώσεις για το πρωτόκολλο (στα ιταλικά)</a></p>
         <p>Με το <code>--provider</code>, η επιλεγμένη υπηρεσία που είναι συμβατή με το OpenAI λαμβάνει τα μηνύματα και τα αποτελέσματα των εργαλείων σε JSON, χωρίς την κρυπτογράφηση μηνυμάτων του Lumo. Για παράδειγμα, δείτε τα μοντέλα του Ollama και ξεκινήστε μια συνεδρία.</p>
         <div class="blocco-comandi"><pre><code id="cmd-providers">lumo-cli models --provider ollama
 lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="button" data-copia="cmd-providers" aria-label="Αντιγραφή στο πρόχειρο"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
@@ -411,7 +411,7 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
       </div>
       <p>Προγράμματα που χρησιμοποιούν τη μορφή του Claude Code με μία εγγραφή JSON ανά γραμμή μπορούν να εκκινήσουν το CLI με αυτές τις επιλογές.</p>
       <div class="riga-comando"><code class="riga-comando__testo" id="cmd-stream">lumo-cli --input-format stream-json --output-format stream-json</code><button class="copia" type="button" data-copia="cmd-stream" aria-label="Αντιγραφή στο πρόχειρο"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.0/integrations/reasonance/lumo.json">Παράδειγμα ρύθμισης για το Reasonance</a></p>
+      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/integrations/reasonance/lumo.json">Παράδειγμα ρύθμισης για το Reasonance</a></p>
     </div>
   </div>
 </section>
@@ -449,7 +449,7 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
       <p>Στο πρόγραμμά σας κάθε γύρος καταναλώνει ένα μήνυμα, όπως και κάθε βήμα ενός υποπράκτορα. Ο αυτόματος τίτλος κοστίζει ένα μήνυμα Lite. Χρησιμοποιήστε το <code>--no-title</code> για να παραλείψετε τη δημιουργία τίτλου. Πληκτρολογήστε <code>/limits</code> για να ελέγξετε το υπόλοιπο του προγράμματός σας.</p>
         <p>Το Lumo χρησιμοποιεί εργαλεία μέχρι να μπορεί να απαντήσει. Από προεπιλογή δεν υπάρχει όριο στον αριθμό των βημάτων. Σταματά στην πέμπτη πανομοιότυπη κλήση με το ίδιο αποτέλεσμα. Σταματά επίσης όταν τα μηνύματα που απομένουν στο πρόγραμμα φτάσουν στο απόθεμα ή πέσουν κάτω από αυτό. Το προεπιλεγμένο απόθεμα είναι 50 μηνύματα. Στις διαδραστικές συνεδρίες, το CLI σας ρωτά αν θέλετε να συνεχίσετε. Ορίστε το απόθεμα με <code>--quota-reserve &lt;n&gt;</code> ή το όριο βημάτων με <code>--max-turns &lt;n&gt;</code>.</p>
         <p>Το Lumo συνεχίζει τις απαντήσεις που διακόπηκαν λόγω του ορίου μήκους. Η γραμμή κατάστασης δείχνει πόσο από το παράθυρο συμφραζομένων καταλαμβάνουν το κείμενο και οι εικόνες. Όταν η χρήση φτάσει το 85% (προεπιλογή), το CLI διαγράφει παλαιότερες εικόνες και αποτελέσματα εργαλείων χωρίς χρέωση μηνύματος. Αν χρειαστεί, συνοψίζει παλαιότερες ανταλλαγές με κόστος ένα μήνυμα του προγράμματος και διατηρεί το αίτημα και τα τελευταία βήματα. Αν ένα βήμα εξακολουθεί να υπερβαίνει το παράθυρο συμφραζομένων, το CLI ελευθερώνει χώρο και το επαναλαμβάνει. Κατά τη συνεδρία το <code>read_output</code> ανακτά τμήματα μεγάλων αποτελεσμάτων που παραλείφθηκαν.</p>
-      <p>Το έργο προειδοποιεί ότι η χρήση που υπερβαίνει κατά πολύ τα συνήθη επίπεδα μπορεί να θεωρηθεί υπερβολική. Αλλαγές στην υπηρεσία μπορούν να διακόψουν τη λειτουργία του CLI. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.0/docs/ROADMAP.md">Σχέδιο ανάπτυξης του έργου</a></p>
+      <p>Το έργο προειδοποιεί ότι η χρήση που υπερβαίνει κατά πολύ τα συνήθη επίπεδα μπορεί να θεωρηθεί υπερβολική. Αλλαγές στην υπηρεσία μπορούν να διακόψουν τη λειτουργία του CLI. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/ROADMAP.md">Σχέδιο ανάπτυξης του έργου</a></p>
         <p>Αν χρησιμοποιείτε πρόγραμμα, αξιολογήστε την τελευταία απάντηση με <code>/feedback up</code> ή <code>/feedback down</code>. Η Proton λαμβάνει το αίτημα και την απάντηση μόνο με τη συγκατάθεσή σας. Με το <code>/sign on</code> προσθέτετε το Lumo ως συνδημιουργό στις απλές εντολές <code>git commit</code>.</p>
     </div>
   </div>
@@ -465,19 +465,19 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
         <caption class="solo-lettori">Ο πίνακας συγκρίνει τη μέση βαθμολογία στην τυφλή αξιολόγηση και τη μέση θέση τεσσάρων πρακτόρων σε δέκα εργασίες και αναφέρει τα μοντέλα και τους τρόπους πρόσβασης.</caption>
         <thead role="rowgroup"><tr role="row" style="--r:1"><th scope="col" role="columnheader">Πράκτορας</th><th scope="col" role="columnheader" data-col="media">Βαθμός στην τυφλή αξιολόγηση (0–10)</th><th scope="col" role="columnheader">Μέση θέση</th><th scope="col" role="columnheader">Μοντέλο και πρόσβαση</th></tr></thead>
         <tbody role="rowgroup">
-          <tr role="row" style="--r:2"><th scope="row" role="rowheader">Claude Code 2.1.353</th><td role="cell" data-col="media" data-barra="0.89">8,9</td><td role="cell">1,6</td><td role="cell">Opus</td></tr>
-          <tr role="row" style="--r:3"><th scope="row" role="rowheader">Codex CLI 0.179.0</th><td role="cell" data-col="media" data-barra="0.8400000000000001">8,4</td><td role="cell">2,4</td><td role="cell"><span class="intero">gpt-6</span>.<span class="intero">2-astra</span>, effort high</td></tr>
-          <tr role="row" style="--r:4"><th scope="row" role="rowheader"><span class="intero">lumo-cli</span> 0.17.2</th><td role="cell" data-col="media" data-barra="0.8099999999999999">8,1</td><td role="cell">2,5</td><td role="cell"><code>lumo-max</code>, Lumo plan</td></tr>
-          <tr role="row" style="--r:5"><th scope="row" role="rowheader">Lumo Code 0.6.10 (Proton)</th><td role="cell" data-col="media" data-barra="0.73">7,3</td><td role="cell">3,5</td><td role="cell"><code>lumo-max</code>, Lumo API key</td></tr>
+          <tr role="row" style="--r:2"><th scope="row" role="rowheader">Claude Code 2.1.353</th><td role="cell" data-col="media" data-barra="0.89">8,9</td><td role="cell">1,9</td><td role="cell">Opus</td></tr>
+          <tr role="row" style="--r:3"><th scope="row" role="rowheader"><span class="intero">lumo-cli</span> 0.18.1</th><td role="cell" data-col="media" data-barra="0.86">8,6</td><td role="cell">2,2</td><td role="cell"><code>lumo-max</code>, Lumo plan</td></tr>
+          <tr role="row" style="--r:4"><th scope="row" role="rowheader">Codex CLI 0.179.0</th><td role="cell" data-col="media" data-barra="0.8300000000000001">8,3</td><td role="cell">2,5</td><td role="cell"><span class="intero">gpt-6</span>.<span class="intero">2-astra</span>, effort high</td></tr>
+          <tr role="row" style="--r:5"><th scope="row" role="rowheader">Lumo Code 0.6.10 (Proton)</th><td role="cell" data-col="media" data-barra="0.73">7,3</td><td role="cell">3,4</td><td role="cell"><code>lumo-max</code>, Lumo API key</td></tr>
         </tbody>
       </table>
     </div>
-    <p>Στις <span class="intero">19 Δεκεμβρίου 2026</span>, το <span class="intero">lumo-cli</span> κατετάγη πίσω από το Claude Code και το Codex και μπροστά από το Lumo Code στις δέκα αυτές εργασίες. Στη σύγκριση τριών πρακτόρων, το <span class="intero">lumo-cli</span> 0.17.1 είχε μέσο βαθμό 7,9 σε δύο εκτελέσεις. Με τις διορθώσεις της έκδοσης 0.17.2 πήρε 8,0 και στην επανάληψη 8,3. Στη σύγκριση τεσσάρων πρακτόρων η έκδοση 0.17.2 πήρε 8,1.</p>
-    <p>Οι αξιολογητές εντόπισαν ισχυρισμούς που έρχονταν σε αντίθεση με τα δεδομένα του CSV, λανθασμένους αριθμούς στον πίνακα ελέγχου και ένα εύρημα που το <span class="intero">lumo-cli</span> έχασε μεταξύ βημάτων. Κάθε σειρά περιλάμβανε μία ή δύο εκτελέσεις. Οι αξιολογητές διαφώνησαν και ο βαθμός της ίδιας δουλειάς διέφερε έως και κατά 0,2 μονάδες από σύγκριση σε σύγκριση. Στη σύγκριση της 19ης Δεκεμβρίου χρησιμοποιήθηκαν ξανά οι εκτελέσεις του Claude Code και του Codex της 18ης Δεκεμβρίου.</p>
-    <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md#benchmark">Αναλυτική μέθοδος και αποτελέσματα της σύγκρισης</a></p>
+    <p>Η σύγκριση της 20ής Δεκεμβρίου 2026 κάλυψε δέκα εργασίες. Κάθε πράκτορας εκτέλεσε καθεμία δύο φορές. Με βάση τη μέση βαθμολογία των δύο αξιολογητών, το <span class="intero">lumo-cli</span> κατέλαβε τη δεύτερη θέση, πίσω από το Claude Code και μπροστά από το Codex και το Lumo Code. Ήταν η πρώτη φορά που το <span class="intero">lumo-cli</span> ξεπέρασε το Codex. Στη σύγκριση τριών πρακτόρων, το <span class="intero">lumo-cli</span> 0.17.1 είχε μέσο βαθμό 7,9. Η έκδοση 0.17.2 πήρε 8,0 και στην επανάληψη 8,3. Στη σύγκριση τεσσάρων πρακτόρων, η έκδοση 0.17.2 πήρε 8,1 και η 0.18.1 πήρε 8,6.</p>
+    <p>Στην έκθεση του <span class="intero">lumo-cli</span> οι αξιολογητές εντόπισαν έναν λανθασμένο μέσο όρο και μια λεζάντα που ανέφερε λάθος κατηγορία. Στον πίνακα ελέγχου υπήρχαν αριθμοί γραμμένοι απευθείας στον κώδικα. Με περίπου 23 λεπτά για τις δέκα εργασίες, το <span class="intero">lumo-cli</span> παρέμεινε ο πιο αργός πράκτορας. Το Claude Code έδωσε 8,4 στο <span class="intero">lumo-cli</span> και 7,1 στο Codex. Το Codex έδωσε 9,4 στον εαυτό του και 8,8 στο <span class="intero">lumo-cli</span>. Στη σύγκριση χρησιμοποιήθηκαν ξανά οι δύο εκτελέσεις του Claude Code και οι δύο του Codex από τις 18 Δεκεμβρίου, καθώς και μία εκτέλεση του Lumo Code από τις 19 Δεκεμβρίου.</p>
+    <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#benchmark">Αναλυτική μέθοδος και αποτελέσματα της σύγκρισης</a></p>
     <h3 class="banco__sottotitolo">Επόμενα βήματα της δοκιμής</h3>
-    <p>Η έκδοση 0.17.2 πρόσθεσε ελέγχους πριν δηλωθεί ότι η εργασία ολοκληρώθηκε και μετρήσεις σελίδων από πλάτος 320 εικονοστοιχείων. Η έκδοση 0.18.0 διατηρεί σημειώσεις εργασίας μεταξύ βημάτων, ομαδοποιεί ανεξάρτητες κλήσεις εργαλείων σε μία απάντηση και προειδοποιεί για επαναλαμβανόμενες κλήσεις.</p>
-        <p>Όταν ανανεωθεί το όριο χρήσης του προγράμματος, το έργο προβλέπει δύο εκτελέσεις για κάθε παραλλαγή της έκδοσης 0.18. Στα σχέδια περιλαμβάνονται επίσης ο έλεγχος των ισχυρισμών με βάση τα δεδομένα, λιγότερα βήματα στις μεγάλες εργασίες και η βελτίωση του τρόπου με τον οποίο το Lumo διαβάζει εικόνες. Το έργο δεν προσαρμόζει ποτέ τις αλλαγές στις εργασίες της δοκιμής. Διατηρεί τις αλλαγές γενικής εφαρμογής μόνο αν οι βαθμοί στην τυφλή αξιολόγηση παραμείνουν σταθεροί ή βελτιωθούν.</p>
+    <p>Η έκδοση 0.17.2 πρόσθεσε ελέγχους πριν δηλωθεί ότι η εργασία ολοκληρώθηκε και μετρήσεις σελίδων από πλάτος 320 εικονοστοιχείων. Η έκδοση 0.18 διατηρεί σημειώσεις εργασίας μεταξύ βημάτων, ομαδοποιεί ανεξάρτητες κλήσεις εργαλείων σε μία απάντηση και προειδοποιεί για επαναλαμβανόμενες κλήσεις.</p>
+        <p>Η ομάδα σχεδιάζει να ελέγχει τους αριθμούς και τους ισχυρισμούς με βάση τους υπολογισμούς. Σκοπεύει επίσης να μειώσει τα βήματα και τον χρόνο που απαιτούν οι μεγάλες εργασίες και να βελτιώσει τον τρόπο που το Lumo διαβάζει εικόνες. Δεν προσαρμόζει ποτέ τις αλλαγές στις εργασίες της δοκιμής. Διατηρεί τις αλλαγές γενικής εφαρμογής μόνο αν οι βαθμοί στην τυφλή αξιολόγηση παραμείνουν σταθεροί ή βελτιωθούν.</p>
   </div>
 </section>
 
@@ -518,7 +518,7 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
     </div>
     <ul class="piede__collegamenti">
       <li><a href="https://github.com/brianidavide/lumo-cli">Πηγαίος κώδικας</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md">Εντολές της έκδοσης v0.18.0</a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md">Εντολές της έκδοσης v0.18.1</a></li>
       <li><a href="https://github.com/brianidavide/lumo-cli/releases">Εκδόσεις</a></li>
       <li><a href="https://github.com/brianidavide/lumo-cli/issues">Αναφορά προβλήματος</a></li>
       <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md">Οδηγός συνεισφοράς</a></li>

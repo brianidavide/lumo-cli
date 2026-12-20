@@ -350,14 +350,14 @@ Chaque agent reçoit la même demande et les mêmes fichiers dans un nouveau dos
 
 | Agent | Note à l’aveugle (0–10) | Rang moyen | Modèle et accès |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8,9 | 1,6 | Opus |
-| Codex CLI 0.179.0 | 8,4 | 2,4 | gpt-6.2-astra, effort high |
-| lumo-cli 0.17.2 | 8,1 | 2,5 | `lumo-max`, Lumo plan |
-| Lumo Code 0.6.10 (Proton) | 7,3 | 3,5 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8,9 | 1,9 | Opus |
+| lumo-cli 0.18.1 | 8,6 | 2,2 | `lumo-max`, Lumo plan |
+| Codex CLI 0.179.0 | 8,3 | 2,5 | gpt-6.2-astra, effort high |
+| Lumo Code 0.6.10 (Proton) | 7,3 | 3,4 | `lumo-max`, Lumo API key |
 
-Le 19 décembre 2026, sur ces dix tâches, lumo-cli s’est classé derrière Claude Code et Codex, devant Lumo Code. Dans la comparaison à trois agents, lumo-cli 0.17.1 a obtenu une moyenne de 7,9 sur deux essais. Avec les correctifs de la version 0.17.2, sa note est passée à 8,0, puis à 8,3 lors d’un nouvel essai. Dans la comparaison à quatre agents, la version 0.17.2 a obtenu 8,1.
+La comparaison du 20 décembre 2026 portait sur dix tâches, avec deux essais par tâche et par agent. D’après la moyenne des notes des deux juges, lumo-cli s’est classé deuxième, derrière Claude Code et devant Codex et Lumo Code. C’est la première fois qu’il devance Codex. Dans la comparaison à trois agents, lumo-cli 0.17.1 a obtenu une moyenne de 7,9 et la version 0.17.2 a obtenu 8,0, puis 8,3 lors d’un nouvel essai. Dans la comparaison à quatre agents, la version 0.17.2 a obtenu 8,1 et la version 0.18.1 a obtenu 8,6.
 
-Les juges ont relevé des affirmations qui contredisaient le fichier CSV, des chiffres erronés dans le tableau de bord et un fait que lumo-cli avait oublié d’une étape à l’autre. Chaque série comptait un ou deux essais. Les avis des juges divergeaient et la note d’un même travail a varié de 0,2 point au maximum d’une comparaison à l’autre. La comparaison du 19 décembre a repris les essais de Claude Code et de Codex du 18 décembre.
+Dans le rapport de lumo-cli, les juges ont relevé une moyenne erronée et une légende qui désignait la mauvaise catégorie. Dans le tableau de bord, des chiffres étaient inscrits en dur. Avec environ 23 minutes pour dix tâches, lumo-cli restait le plus lent. Claude Code a donné 8,4 à lumo-cli et 7,1 à Codex. Codex s’est donné 9,4 et a attribué 8,8 à lumo-cli. La comparaison a repris les deux essais du 18 décembre pour chacun des agents Claude Code et Codex, ainsi qu’un essai de Lumo Code du 19 décembre.
 
 [Méthode et résultats détaillés de la comparaison](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
 
@@ -367,9 +367,9 @@ Feuille de route
 
 ## benchmark.roadmap
 
-La version 0.17.2 vérifie le travail avant de l’annoncer comme terminé et mesure les pages à partir de 320 pixels de large. La version 0.18.0 conserve des notes de travail d’une étape à l’autre, regroupe les appels d’outils indépendants dans une même réponse et signale les appels répétés.
+La version 0.17.2 vérifie le travail avant de l’annoncer comme terminé et mesure les pages à partir de 320 pixels de large. La version 0.18 conserve des notes de travail d’une étape à l’autre, regroupe les appels d’outils indépendants dans une même réponse et signale les appels répétés.
 
-Après le renouvellement du quota du forfait, le projet prévoit deux essais par variante de la version 0.18. Il prévoit aussi de vérifier les affirmations à partir des données, de réduire le nombre d’étapes pour les tâches longues et d’améliorer la lecture des images par Lumo. Le projet n’adapte jamais les modifications aux tâches de la comparaison. Il ne retient les modifications de portée générale que si les notes à l’aveugle se maintiennent ou progressent.
+Le projet prévoit de vérifier les chiffres et les affirmations sur les données en les comparant aux résultats des calculs. Il prévoit aussi de réduire le nombre d’étapes et le temps consacré aux tâches longues, et d’améliorer la lecture des images par Lumo. Le projet n’adapte jamais les modifications aux tâches de la comparaison. Il ne retient les modifications de portée générale que si les notes à l’aveugle se maintiennent ou progressent.
 
 ## faq.title
 

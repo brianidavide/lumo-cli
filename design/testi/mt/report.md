@@ -30,3 +30,9 @@ F’`seo.json` inbidlet biss id-deskrizzjoni ta’ `SoftwareApplication`. Għand
 Qrajt is-seba’ blokok maġenb is-sors Ingliż. Żewġ blokok ġodda jkopru l-pjan ta’ ħidma. Iċċekkjajt l-erba’ ringieli tat-tabella, it-tmien valuri numeriċi u l-ismijiet tal-aġenti, il-verżjonijiet, il-mudelli u l-metodi ta’ aċċess. It-titlu jaqbel mat-tikketta fil-menu. Il-link fir-riżultati u dak fir-riga aġġornata ta’ `llms.txt` iwasslu għall-istess taqsima tar-README.
 
 “Blind grade” saret “marka fuq xogħol anonimu”. It-test jispjega li l-evalwaturi ma kinux jafu ta’ min kien ix-xogħol. Żammejt it-tieni persuna fl-istruzzjonijiet dwar iċ-ċavetta u ċċekkjajt il-kmandi mas-sors. `controlli.py` ma jappoġġjax il-Malti. Ma fadalx mistoqsijiet miftuħa.
+
+## Aggiornamento 20/12 (benchmark 0.18)
+
+Qrajt iż-żewġ blokok maġenb is-sors Ingliż. Iċċekkjajt l-erba’ ringieli tat-tabella, it-tmien valuri numeriċi, il-marki taż-żewġ evalwaturi u d-dati tal-provi li reġgħu ntużaw. Il-link iwassal għall-istess taqsima tar-README.
+
+“Hardcoded dashboard figures” saret “ċifri miktuba direttament fil-kodiċi tal-pannell”. Il-pjan ta’ ħidma juża “beħsiebu” għall-bidliet ippjanati. `controlli.py` ma jappoġġjax il-Malti. Ma fadalx mistoqsijiet miftuħa.

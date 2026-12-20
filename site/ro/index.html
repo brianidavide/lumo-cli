@@ -2,7 +2,7 @@
 <html lang="ro" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="lumo-cli-version" content="0.18.0">
+<meta name="lumo-cli-version" content="0.18.1">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="text-scale" content="scale">
 <title>lumo-cli | Agent neoficial pentru Proton Lumo în terminal</title>
@@ -78,7 +78,7 @@
 <meta name="twitter:description" content="Citește și editează fișiere locale cu Lumo pe Linux, macOS sau Windows. CLI independent, cu planul Lumo implicit sau o cheie API care consumă credite.">
 <meta name="twitter:image" content="https://brianidavide.github.io/lumo-cli/assets/og.png">
 <meta name="twitter:image:alt" content="lumo-cli. Agent neoficial pentru Proton Lumo în terminal.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.18.0","description":"Agent CLI neoficial pentru Proton Lumo (plan/cheie API). Scrii, cercetezi și codezi. Citești și editezi fișiere, cauți în cod și pe web, dai comenzi shell.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"Descărcare lumo-cli","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/ro/","inLanguage":"ro","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.18.1","description":"Agent CLI neoficial pentru Proton Lumo (plan/cheie API). Scrii, cercetezi și codezi. Citești și editezi fișiere, cauți în cod și pe web, dai comenzi shell.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"Descărcare lumo-cli","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/ro/","inLanguage":"ro","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"lumo-cli costă bani sau necesită credite API?","acceptedAnswer":{"@type":"Answer","text":"CLI-ul este gratuit și are codul sursă deschis. Implicit, folosește aceeași cotă din plan ca aplicația web Lumo. Dacă folosești o cheie API Lumo, consumi credite API."}},{"@type":"Question","name":"Cine gestionează parola mea Proton?","acceptedAnswer":{"@type":"Answer","text":"Te autentifici la Proton în browser. Proton gestionează parola, autentificarea cu doi factori și cheile de acces. CLI-ul primește tokenurile de sesiune."}},{"@type":"Question","name":"Unde păstrează CLI-ul tokenurile mele de autentificare?","acceptedAnswer":{"@type":"Answer","text":"CLI-ul folosește macOS Keychain sau Linux Secret Service când sunt disponibile. Pe Windows sau în lipsa unui manager de chei, salvează tokenurile în ~/.config/lumo-cli/session.json. Cheile API Lumo salvate folosesc același sistem de stocare, iar pentru stocarea în fișier se folosește api-key.json. Rulează lumo-cli status pentru a verifica unde sunt păstrate."}}],"url":"https://brianidavide.github.io/lumo-cli/ro/","inLanguage":"ro"}</script>
 <link rel="stylesheet" href="../assets/fonts.css?v=2b8a0a0f">
 <link rel="stylesheet" href="../assets/tokens.css?v=a325ab0b">
@@ -90,10 +90,10 @@
 <a class="salta" href="#principale">Sari la conținut</a>
 
 <header class="testata entra" style="--i:0">
-  <a class="marchio" href="./" aria-label="lumo-cli v0.18.0">
+  <a class="marchio" href="./" aria-label="lumo-cli v0.18.1">
     <span class="marchio__gatto" aria-hidden="true"> /\_/\
 ( •ᴥ• )</span>
-    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.18.0</span></span>
+    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.18.1</span></span>
   </a>
   <div class="testata__voci">
     <nav class="menu" aria-label="Secțiunile paginii" data-aperto="false">
@@ -151,7 +151,7 @@
 <section class="eroe" aria-labelledby="titolo">
   <div class="eroe__testo">
     <h1 class="titolo entra" id="titolo" style="--i:1"><span class="titolo__nome">lumo-cli</span>, un agent neoficial pentru Proton Lumo în terminal</h1>
-    <p class="guida entra" style="--i:2"><span class="intero">lumo-cli</span> este un proiect independent, fără afiliere la Proton. Cu planul tău Lumo sau cu o cheie API Lumo poți citi și edita fișierele proiectului, căuta în cod și rula comenzi. Ghidul descrie versiunea v0.18.0.</p>
+    <p class="guida entra" style="--i:2"><span class="intero">lumo-cli</span> este un proiect independent, fără afiliere la Proton. Cu planul tău Lumo sau cu o cheie API Lumo poți citi și edita fișierele proiectului, căuta în cod și rula comenzi. Ghidul descrie versiunea v0.18.1.</p>
     <div class="azioni entra" style="--i:3">
       <a class="comando" href="#installtitle">Instalează pe Linux, macOS sau Windows <span class="comando__freccia" aria-hidden="true">↓</span></a>
       <div class="riga-comando"><code class="riga-comando__testo" id="cmd-npm">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
@@ -169,8 +169,8 @@
           <span class="banner__largo banner__gatto"><span class="t-violetto">  /\_/\  </span>
 <span class="t-viola"> ( •ᴥ• ) </span>
 <span class="t-viola"> ╰─────╯ </span></span>
-          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.0</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
-          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.0</span>
+          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.1</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
+          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.1</span>
 lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span>
         </div>
         <div data-righe>
@@ -229,7 +229,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
           <div class="riga-comando riga-comando--largo"><code class="riga-comando__testo" id="cmd-npm-2">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm-2" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
         </div>
         <div class="schede__pannello" role="tabpanel" id="p-arch" aria-labelledby="s-arch" tabindex="0">
-          <p>Pentru instalare fără Node.js, <a href="https://github.com/brianidavide/lumo-cli/releases/latest">descarcă arhiva v0.18.0 pentru sistemul tău</a>.</p>
+          <p>Pentru instalare fără Node.js, <a href="https://github.com/brianidavide/lumo-cli/releases/latest">descarcă arhiva v0.18.1 pentru sistemul tău</a>.</p>
           <table class="archivi">
             <thead><tr><th scope="col">Sistem</th><th scope="col">Sufixul numelui arhivei</th></tr></thead>
             <tbody>
@@ -244,7 +244,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
         </div>
         <div class="schede__pannello" role="tabpanel" id="p-src" aria-labelledby="s-src" tabindex="0">
           <p>Compilează această versiune din codul sursă cu Node.js 22 sau o versiune ulterioară.</p>
-          <div class="blocco-comandi"><pre><code id="cmd-src">git clone --branch v0.18.0 https://github.com/brianidavide/lumo-cli.git
+          <div class="blocco-comandi"><pre><code id="cmd-src">git clone --branch v0.18.1 https://github.com/brianidavide/lumo-cli.git
 cd lumo-cli
 npm install
 npm run build
@@ -298,7 +298,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
           <p class="riga"><span class="t-debole">$</span> lumo-cli status</p>
           <p class="riga">Session: <span class="t-debole">…</span> · stored in <span class="t-debole">…</span></p>
           <p class="riga"><span class="t-debole">$</span> lumo-cli</p>
-          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.0</span></p>
+          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.1</span></p>
           <p class="riga">lumo-max <span class="t-debole">·</span> ask <span class="t-debole">·</span> <span class="t-debole">~/project</span></p>
         </div>
       </div>
@@ -377,7 +377,7 @@ lumo-cli export --json</code></pre><button class="copia" type="button" data-copi
       <div class="viaggio__lato viaggio__lato--la">
         <p class="viaggio__dove">Date trimise către Lumo <code>lumo.proton.me</code></p>
         <p><span class="intero">Într-o</span> sesiune Lumo, instrumentele pentru fișiere și shell rulează local și trimit rezultatele către Lumo. Pentru fiecare cerere din conversație, <span class="intero">CLI-ul</span> criptează conținutul mesajelor cu o nouă cheie <span class="intero">AES-GCM</span>, apoi criptează cheia pentru Lumo.</p>
-        <p>Definițiile instrumentelor, inclusiv cele MCP, se transmit în afara conținutului criptat. Nu include secrete în ele. <span class="intero">Hook-urile</span> și serverele MCP pot contacta alte servicii. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.0/docs/protocollo-lumo.md">Note despre protocol (în italiană)</a></p>
+        <p>Definițiile instrumentelor, inclusiv cele MCP, se transmit în afara conținutului criptat. Nu include secrete în ele. <span class="intero">Hook-urile</span> și serverele MCP pot contacta alte servicii. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/protocollo-lumo.md">Note despre protocol (în italiană)</a></p>
         <p>Cu <code>--provider</code>, serviciul compatibil cu OpenAI pe care îl alegi primește mesajele și rezultatele instrumentelor în format JSON, fără criptarea mesajelor oferită de Lumo. De exemplu, poți afișa modelele Ollama și începe o sesiune.</p>
         <div class="blocco-comandi"><pre><code id="cmd-providers">lumo-cli models --provider ollama
 lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="button" data-copia="cmd-providers" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
@@ -411,7 +411,7 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
       </div>
       <p>Programele care folosesc formatul JSON al Claude Code, cu câte un obiect pe linie, pot porni <span class="intero">CLI-ul</span> cu aceste opțiuni.</p>
       <div class="riga-comando"><code class="riga-comando__testo" id="cmd-stream">lumo-cli --input-format stream-json --output-format stream-json</code><button class="copia" type="button" data-copia="cmd-stream" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.0/integrations/reasonance/lumo.json">Exemplu de configurare pentru Reasonance</a></p>
+      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/integrations/reasonance/lumo.json">Exemplu de configurare pentru Reasonance</a></p>
     </div>
   </div>
 </section>
@@ -449,7 +449,7 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
       <p>Pe un plan Lumo, fiecare rundă consumă un mesaj, inclusiv fiecare pas al unui subagent. Generarea automată a unui titlu costă un mesaj Lite. Folosește <code>--no-title</code> pentru a omite titlurile automate. Introdu <code>/limits</code> pentru a vedea soldul planului.</p>
         <p>Lumo folosește instrumentele până când poate răspunde. Implicit, numărul de pași este nelimitat. Lumo se oprește la al cincilea apel identic cu același rezultat sau când numărul de mesaje rămase în plan ajunge la nivelul rezervei ori scade sub el. Rezerva implicită este de 50 de mesaje. În sesiunile interactive, <span class="intero">CLI-ul</span> te întreabă dacă vrei să continui. Stabilește rezerva cu <code>--quota-reserve &lt;n&gt;</code> sau limita de pași cu <code>--max-turns &lt;n&gt;</code>.</p>
         <p>Lumo continuă răspunsurile întrerupte la atingerea limitei de lungime. Linia de stare arată cât din context este ocupat, inclusiv de imagini. La pragul implicit de 85%, <span class="intero">CLI-ul</span> elimină imaginile vechi și rezultatele vechi ale instrumentelor fără să consume mesaje. Dacă este necesar, rezumă schimburile anterioare, folosind un mesaj din plan, și păstrează cererea și ultimii pași. Dacă un pas depășește și acum fereastra de context, <span class="intero">CLI-ul</span> eliberează spațiu și reîncearcă pasul. În timpul sesiunii, <code>read_output</code> recuperează părțile omise din rezultatele lungi.</p>
-      <p>Proiectul avertizează că o utilizare mult peste nivelul obișnuit poate fi considerată excesivă. Modificările serviciului pot întrerupe funcționarea <span class="intero">CLI-ului</span>. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.0/docs/ROADMAP.md">Planul de dezvoltare al proiectului</a></p>
+      <p>Proiectul avertizează că o utilizare mult peste nivelul obișnuit poate fi considerată excesivă. Modificările serviciului pot întrerupe funcționarea <span class="intero">CLI-ului</span>. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/ROADMAP.md">Planul de dezvoltare al proiectului</a></p>
         <p>Dacă folosești un plan, poți evalua ultimul răspuns cu <code>/feedback up</code> sau <code>/feedback down</code>. Proton primește cererea și răspunsul numai cu acordul tău. Folosește <code>/sign on</code> pentru a adăuga Lumo drept coautor la comenzile <code>git commit</code> simple.</p>
     </div>
   </div>
@@ -465,19 +465,19 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
         <caption class="solo-lettori">Tabelul compară patru agenți după nota medie la evaluarea în orb și poziția medie în clasament pentru zece sarcini și indică modelele și metodele de acces.</caption>
         <thead role="rowgroup"><tr role="row" style="--r:1"><th scope="col" role="columnheader">Agent</th><th scope="col" role="columnheader" data-col="media">Notă în orb (0–10)</th><th scope="col" role="columnheader">Poziție medie</th><th scope="col" role="columnheader">Model și acces</th></tr></thead>
         <tbody role="rowgroup">
-          <tr role="row" style="--r:2"><th scope="row" role="rowheader">Claude Code 2.1.353</th><td role="cell" data-col="media" data-barra="0.89">8,9</td><td role="cell">1,6</td><td role="cell">Opus</td></tr>
-          <tr role="row" style="--r:3"><th scope="row" role="rowheader">Codex CLI 0.179.0</th><td role="cell" data-col="media" data-barra="0.8400000000000001">8,4</td><td role="cell">2,4</td><td role="cell"><span class="intero">gpt-6</span>.<span class="intero">2-astra</span>, effort high</td></tr>
-          <tr role="row" style="--r:4"><th scope="row" role="rowheader"><span class="intero">lumo-cli</span> 0.17.2</th><td role="cell" data-col="media" data-barra="0.8099999999999999">8,1</td><td role="cell">2,5</td><td role="cell"><code>lumo-max</code>, Lumo plan</td></tr>
-          <tr role="row" style="--r:5"><th scope="row" role="rowheader">Lumo Code 0.6.10 (Proton)</th><td role="cell" data-col="media" data-barra="0.73">7,3</td><td role="cell">3,5</td><td role="cell"><code>lumo-max</code>, Lumo API key</td></tr>
+          <tr role="row" style="--r:2"><th scope="row" role="rowheader">Claude Code 2.1.353</th><td role="cell" data-col="media" data-barra="0.89">8,9</td><td role="cell">1,9</td><td role="cell">Opus</td></tr>
+          <tr role="row" style="--r:3"><th scope="row" role="rowheader"><span class="intero">lumo-cli</span> 0.18.1</th><td role="cell" data-col="media" data-barra="0.86">8,6</td><td role="cell">2,2</td><td role="cell"><code>lumo-max</code>, Lumo plan</td></tr>
+          <tr role="row" style="--r:4"><th scope="row" role="rowheader">Codex CLI 0.179.0</th><td role="cell" data-col="media" data-barra="0.8300000000000001">8,3</td><td role="cell">2,5</td><td role="cell"><span class="intero">gpt-6</span>.<span class="intero">2-astra</span>, effort high</td></tr>
+          <tr role="row" style="--r:5"><th scope="row" role="rowheader">Lumo Code 0.6.10 (Proton)</th><td role="cell" data-col="media" data-barra="0.73">7,3</td><td role="cell">3,4</td><td role="cell"><code>lumo-max</code>, Lumo API key</td></tr>
         </tbody>
       </table>
     </div>
-    <p>Pe <span class="intero">19 decembrie 2026</span>, la cele zece sarcini, <span class="intero">lumo-cli</span> <span class="intero">s-a</span> clasat după Claude Code și Codex și înaintea agentului Lumo Code. În comparația între trei agenți, <span class="intero">lumo-cli</span> 0.17.1 a obținut media 7,9 în două rulări. Cu corecțiile din versiunea 0.17.2, a obținut 8,0, apoi 8,3 la repetarea testului. În comparația între patru agenți, versiunea 0.17.2 a primit 8,1.</p>
-    <p>Evaluatorii au găsit afirmații contrazise de datele din fișierul CSV, cifre greșite în tabloul de bord și o constatare pe care <span class="intero">lumo-cli</span> a <span class="intero">pierdut-o</span> între pași. Fiecare serie a avut una sau două rulări. Evaluatorii au dat note diferite, iar nota aceleiași lucrări a variat cu până la 0,2 puncte între comparații. Comparația din 19 decembrie a folosit din nou rezultatele rulărilor Claude Code și Codex din 18 decembrie.</p>
-    <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md#benchmark">Metoda de evaluare și rezultatele complete</a></p>
+    <p>Comparația din <span class="intero">20 decembrie 2026</span> a cuprins zece sarcini. Fiecare agent a executat fiecare sarcină de două ori. După media notelor celor doi evaluatori, <span class="intero">lumo-cli</span> <span class="intero">s-a</span> clasat pe locul al doilea, după Claude Code și înaintea agenților Codex și Lumo Code. A fost prima dată când <span class="intero">lumo-cli</span> a depășit Codex. În comparația între trei agenți, <span class="intero">lumo-cli</span> 0.17.1 a obținut media 7,9, iar versiunea 0.17.2 a obținut 8,0, apoi 8,3 la repetarea testului. În comparația între patru agenți, versiunea 0.17.2 a obținut 8,1, iar versiunea 0.18.1 a obținut 8,6.</p>
+    <p>Evaluatorii au găsit o medie greșită în raportul întocmit de <span class="intero">lumo-cli</span>, o legendă care indica altă categorie și cifre scrise direct în codul tabloului de bord. Cu aproximativ 23 de minute pentru zece sarcini, <span class="intero">lumo-cli</span> a rămas cel mai lent. Claude Code <span class="intero">i-a</span> dat nota 8,4 lui <span class="intero">lumo-cli</span> și 7,1 lui Codex. Codex <span class="intero">și-a</span> dat nota 9,4, iar lui <span class="intero">lumo-cli</span> <span class="intero">i-a</span> dat 8,8. Comparația a refolosit rezultatele din 18 decembrie pentru ambele rulări ale fiecăruia dintre agenții Claude Code și Codex, precum și rezultatele unei rulări Lumo Code din 19 decembrie.</p>
+    <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#benchmark">Metoda de evaluare și rezultatele complete</a></p>
     <h3 class="banco__sottotitolo">Etapele evaluării</h3>
-    <p>Versiunea 0.17.2 a introdus verificări înainte ca agentul să declare lucrul încheiat și măsurători ale paginilor începând de la o lățime de 320 de pixeli. Versiunea 0.18.0 păstrează notițele de lucru între pași, grupează apelurile independente la instrumente în același răspuns și semnalează apelurile repetate.</p>
-        <p>După resetarea cotei planului, proiectul prevede două rulări pentru fiecare variantă a versiunii 0.18. Alte îmbunătățiri planificate includ verificarea afirmațiilor pe baza datelor, reducerea numărului de pași la sarcinile lungi și îmbunătățirea modului în care Lumo citește imaginile. Proiectul nu adaptează niciodată modificările la sarcinile din evaluare și păstrează modificările cu aplicare generală doar dacă notele în orb se mențin sau cresc.</p>
+    <p>Versiunea 0.17.2 a introdus verificări înainte ca agentul să declare lucrul încheiat și măsurători ale paginilor începând de la o lățime de 320 de pixeli. Versiunea 0.18 păstrează notițele de lucru între pași, grupează apelurile independente la instrumente în același răspuns și semnalează apelurile repetate.</p>
+        <p>Proiectul urmărește să verifice cifrele și afirmațiile pe baza calculelor, să reducă numărul de pași și timpul necesar pentru sarcinile lungi și să îmbunătățească modul în care Lumo citește imaginile. Proiectul nu adaptează niciodată modificările la sarcinile din evaluare și păstrează modificările cu aplicare generală doar dacă notele în orb se mențin sau cresc.</p>
   </div>
 </section>
 
@@ -518,7 +518,7 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
     </div>
     <ul class="piede__collegamenti">
       <li><a href="https://github.com/brianidavide/lumo-cli">Cod sursă</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md">Ghidul comenzilor pentru v0.18.0</a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md">Ghidul comenzilor pentru v0.18.1</a></li>
       <li><a href="https://github.com/brianidavide/lumo-cli/releases">Versiuni publicate</a></li>
       <li><a href="https://github.com/brianidavide/lumo-cli/issues">Raportează o problemă</a></li>
       <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md">Ghid pentru contribuții</a></li>

@@ -6,15 +6,15 @@ La CLI fonctionne sous Linux, macOS et Windows. Elle chiffre le contenu des mess
 
 ## Installation et utilisation
 
-- [Installation et commandes](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md) : instructions pour la version v0.18.0 sur les tâches planifiées, Proton Mail Bridge, les plugins Proton, les fournisseurs et les clés API Lumo.
+- [Installation et commandes](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md) : instructions pour la version v0.18.1 sur les tâches planifiées, Proton Mail Bridge, les plugins Proton, les fournisseurs et les clés API Lumo.
 - [Versions publiées](https://github.com/brianidavide/lumo-cli/releases) : notes de version et exécutables autonomes pour Linux, macOS et Windows.
 
 ## Documentation technique
 
-- [Notes sur le protocole](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/docs/protocollo-lumo.md) : connexion, chiffrement des conversations, quotas et traitement des images. En italien.
-- [Guide des plugins](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/docs/plugin.md) : installer des plugins depuis un répertoire, un dépôt Git ou un catalogue et configurer un plugin pour lumo-cli.
-- La [comparaison des agents](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md#benchmark) présente les notes attribuées à l’aveugle à quatre agents sur dix tâches et les travaux prévus.
-- [Feuille de route](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/docs/ROADMAP.md) : jalons datés et limites connues.
+- [Notes sur le protocole](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/protocollo-lumo.md) : connexion, chiffrement des conversations, quotas et traitement des images. En italien.
+- [Guide des plugins](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/plugin.md) : installer des plugins depuis un répertoire, un dépôt Git ou un catalogue et configurer un plugin pour lumo-cli.
+- La [comparaison des agents](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#benchmark) présente les notes attribuées à l’aveugle à quatre agents sur dix tâches et les travaux prévus.
+- [Feuille de route](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/ROADMAP.md) : jalons datés et limites connues.
 
 ## Projet
 
@@ -24,6 +24,6 @@ La CLI fonctionne sous Linux, macOS et Windows. Elle chiffre le contenu des mess
 
 ## Questions fréquentes
 
-- [lumo-cli est-il payant ou faut-il des crédits API ?](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md#with-an-api-key): La CLI est gratuite et open source. Par défaut, elle partage le quota du forfait avec l’application web de Lumo. Utiliser une clé API Lumo consomme des crédits API.
-- [Qui gère mon mot de passe Proton ?](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md#how-it-works): Vous vous connectez à Proton dans votre navigateur. Proton gère votre mot de passe, l’authentification à deux facteurs et les clés d’accès. La CLI reçoit des jetons de session.
-- [Où la CLI conserve-t-elle mes jetons de connexion ?](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md#where-the-session-is-stored): La CLI utilise macOS Keychain ou Linux Secret Service selon leur disponibilité. Sous Windows ou en l’absence de trousseau, elle enregistre les jetons dans ~/.config/lumo-cli/session.json. Elle conserve les clés API Lumo au même endroit. En cas de stockage dans un fichier, elle utilise api-key.json. Exécutez lumo-cli status pour vérifier le stockage utilisé.
+- [lumo-cli est-il payant ou faut-il des crédits API ?](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#with-an-api-key): La CLI est gratuite et open source. Par défaut, elle partage le quota du forfait avec l’application web de Lumo. Utiliser une clé API Lumo consomme des crédits API.
+- [Qui gère mon mot de passe Proton ?](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#how-it-works): Vous vous connectez à Proton dans votre navigateur. Proton gère votre mot de passe, l’authentification à deux facteurs et les clés d’accès. La CLI reçoit des jetons de session.
+- [Où la CLI conserve-t-elle mes jetons de connexion ?](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#where-the-session-is-stored): La CLI utilise macOS Keychain ou Linux Secret Service selon leur disponibilité. Sous Windows ou en l’absence de trousseau, elle enregistre les jetons dans ~/.config/lumo-cli/session.json. Elle conserve les clés API Lumo au même endroit. En cas de stockage dans un fichier, elle utilise api-key.json. Exécutez lumo-cli status pour vérifier le stockage utilisé.

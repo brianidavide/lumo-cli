@@ -350,14 +350,14 @@ Mindegyik ügynök új mappában kapja meg ugyanazt a kérést és ugyanazokat a
 
 | Ügynök | Pontszám a vakteszten (0–10) | Átlagos helyezés | Modell és hozzáférés |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8,9 | 1,6 | Opus |
-| Codex CLI 0.179.0 | 8,4 | 2,4 | gpt-6.2-astra, effort high |
-| lumo-cli 0.17.2 | 8,1 | 2,5 | `lumo-max`, Lumo plan |
-| Lumo Code 0.6.10 (Proton) | 7,3 | 3,5 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8,9 | 1,9 | Opus |
+| lumo-cli 0.18.1 | 8,6 | 2,2 | `lumo-max`, Lumo plan |
+| Codex CLI 0.179.0 | 8,3 | 2,5 | gpt-6.2-astra, effort high |
+| Lumo Code 0.6.10 (Proton) | 7,3 | 3,4 | `lumo-max`, Lumo API key |
 
-2026. december 19-én ezen a tíz feladaton a lumo-cli a Claude Code és a Codex mögött, a Lumo Code előtt végzett. A három ügynök összehasonlításakor a lumo-cli 0.17.1 két futás átlagában 7,9 pontot ért el. A 0.17.2 javításaival 8,0, az ismétléskor 8,3 pontot kapott. A négy ügynök összehasonlításakor a 0.17.2 pontszáma 8,1 volt.
+A 2026. december 20-i összehasonlításban mindegyik ügynök kétszer végezte el mind a tíz feladatot. A két értékelő pontszámainak átlaga alapján a lumo-cli a második helyen végzett, a Claude Code mögött, a Codex és a Lumo Code előtt. Ekkor előzte meg először a Codexet. Három ügynök összehasonlításakor a lumo-cli 0.17.1 átlagosan 7,9 pontot ért el. A 0.17.2 először 8,0, majd az ismétléskor 8,3 pontot kapott. Négy ügynök összehasonlításakor a 0.17.2 pontszáma 8,1, a 0.18.1 pontszáma 8,6 volt.
 
-Az értékelők találtak a CSV adataival ellentétes állításokat és hibás számokat az irányítópulton. A lumo-cli egy korábbi lépésben megállapított tényt is elfelejtett. Sorozatonként egy vagy két futás volt. Az értékelők véleménye eltért, és ugyanannak a munkának a pontszáma az összehasonlítások között akár 0,2 ponttal is változott. A december 19-i összehasonlításhoz a Claude Code és a Codex december 18-i futásait használták fel újra.
+Az értékelők szerint a lumo-cli jelentésében hibás volt egy átlag, és az egyik ábrafelirat téves kategóriát nevezett meg. Az irányítópulton egyes számok közvetlenül a kódba kerültek. Tíz feladathoz körülbelül 23 percre volt szüksége a lumo-cli-nek, így továbbra is ez volt a leglassabb ügynök. A Claude Code a lumo-cli-nek 8,4, a Codexnek 7,1 pontot adott. A Codex saját munkáját 9,4, a lumo-cli munkáját 8,8 pontra értékelte. Az összehasonlításhoz a Claude Code és a Codex két-két december 18-i futását, valamint a Lumo Code egyik december 19-i futását használták fel újra.
 
 [A mérés módszerei és részletes eredményei](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
 
@@ -367,9 +367,9 @@ A mérések ütemterve
 
 ## benchmark.roadmap
 
-A 0.17.2 ellenőrzi a munkát, mielőtt késznek nyilvánítaná, és már 320 pixel szélességtől méri az oldalakat. A 0.18.0 megőrzi a munkajegyzeteket a lépések között, egy válaszba csoportosítja a független eszközhívásokat, és jelzi az ismétlődő hívásokat.
+A 0.17.2 ellenőrzi a munkát, mielőtt késznek nyilvánítaná, és már 320 pixel szélességtől méri az oldalakat. A 0.18 megőrzi a munkajegyzeteket a lépések között, egy válaszba csoportosítja a független eszközhívásokat, és jelzi az ismétlődő hívásokat.
 
-A csomag keretének megújulása után a fejlesztők a 0.18 minden változatával két futást terveznek. További terveik szerint összevetik az állításokat az adatokkal, csökkentik a hosszú feladatok lépésszámát és javítják a Lumo képfeldolgozását. A módosításokat soha nem szabják a mérés feladataira. Az általános módosításokat is csak akkor tartják meg, ha a vakteszten kapott pontszámok nem romlanak.
+A fejlesztők tervei között szerepel, hogy a számokat és az adatokról tett állításokat összevetik a számítások eredményével. A hosszú feladatoknál csökkenteni tervezik a lépések számát és a futásidőt, és javítani szeretnék a Lumo képfeldolgozását. A módosításokat soha nem szabják a mérés feladataira. Az általános módosításokat is csak akkor tartják meg, ha a vakteszten kapott pontszámok nem romlanak.
 
 ## faq.title
 

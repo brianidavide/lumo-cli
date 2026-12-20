@@ -350,14 +350,14 @@ Jeder Agent erhält dieselbe Aufgabe und dieselben Dateien in einem neuen Ordner
 
 | Agent | Blindbewertung (0–10) | Mittlerer Rang | Modell und Zugang |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8,9 | 1,6 | Opus |
-| Codex CLI 0.179.0 | 8,4 | 2,4 | gpt-6.2-astra, effort high |
-| lumo-cli 0.17.2 | 8,1 | 2,5 | `lumo-max`, Lumo plan |
-| Lumo Code 0.6.10 (Proton) | 7,3 | 3,5 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8,9 | 1,9 | Opus |
+| lumo-cli 0.18.1 | 8,6 | 2,2 | `lumo-max`, Lumo plan |
+| Codex CLI 0.179.0 | 8,3 | 2,5 | gpt-6.2-astra, effort high |
+| Lumo Code 0.6.10 (Proton) | 7,3 | 3,4 | `lumo-max`, Lumo API key |
 
-Am 19. Dezember 2026 lag lumo-cli bei diesen zehn Aufgaben hinter Claude Code und Codex und vor Lumo Code. Beim Vergleich mit drei Agenten erzielte lumo-cli 0.17.1 in zwei Durchläufen im Schnitt 7,9 Punkte. Mit den Korrekturen in Version 0.17.2 waren es 8,0 und bei einer Wiederholung 8,3 Punkte. Im Vergleich mit vier Agenten erhielt 0.17.2 dann 8,1 Punkte.
+Der Vergleich vom 20. Dezember 2026 umfasste zehn Aufgaben, die jeder Agent zweimal bearbeitete. Im Mittel der beiden Bewertungen belegte lumo-cli den zweiten Platz hinter Claude Code und vor Codex und Lumo Code. Damit lag lumo-cli erstmals vor Codex. Beim Vergleich mit drei Agenten erzielte lumo-cli 0.17.1 im Schnitt 7,9 Punkte. Version 0.17.2 kam auf 8,0 und bei einer Wiederholung auf 8,3 Punkte. Im Vergleich mit vier Agenten erhielt Version 0.17.2 dann 8,1 Punkte und Version 0.18.1 8,6 Punkte.
 
-Die Prüfer fanden Aussagen, die den CSV-Daten widersprachen, falsche Zahlen im Dashboard und eine Erkenntnis, die lumo-cli zwischen zwei Schritten verlor. Jede Serie umfasste einen oder zwei Durchläufe. Die Prüfer urteilten unterschiedlich. Die Punktzahl für dieselbe Arbeit schwankte zwischen den Vergleichen um bis zu 0,2 Punkte. In den Vergleich vom 19. Dezember flossen für Claude Code und Codex die Durchläufe vom 18. Dezember ein.
+Die Prüfer fanden im Bericht von lumo-cli einen falsch berechneten Mittelwert und eine Bildunterschrift, die die falsche Kategorie nannte. Im Dashboard waren Zahlen fest im Code hinterlegt. Mit rund 23 Minuten für zehn Aufgaben blieb lumo-cli der langsamste Agent. Claude Code gab lumo-cli 8,4 Punkte und Codex 7,1. Codex gab sich selbst 9,4 Punkte und lumo-cli 8,8. In den Vergleich flossen für Claude Code und Codex jeweils beide Durchläufe vom 18. Dezember ein, für Lumo Code ein Durchlauf vom 19. Dezember.
 
 [Vollständige Methodik und Ergebnisse](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
 
@@ -367,9 +367,9 @@ Entwicklungsplan
 
 ## benchmark.roadmap
 
-Seit Version 0.17.2 prüft lumo-cli die Arbeit, bevor es eine Aufgabe als erledigt meldet, und vermisst Seiten ab 320 Pixel Breite. Version 0.18.0 bewahrt Arbeitsnotizen zwischen den Schritten auf, bündelt unabhängige Werkzeugaufrufe in einer Antwort und warnt vor wiederholten Aufrufen.
+Seit Version 0.17.2 prüft lumo-cli die Arbeit, bevor es eine Aufgabe als erledigt meldet, und vermisst Seiten ab 320 Pixel Breite. Version 0.18 bewahrt Arbeitsnotizen zwischen den Schritten auf, bündelt unabhängige Werkzeugaufrufe in einer Antwort und warnt vor wiederholten Aufrufen.
 
-Sobald das Tarifkontingent wieder zur Verfügung steht, plant das Projekt zwei Durchläufe je Variante von Version 0.18. Außerdem will es Aussagen mit den zugrunde liegenden Daten abgleichen, die Schrittzahl bei langen Aufgaben senken und verbessern, wie Lumo Bilder liest. Das Projekt schneidet Änderungen nie auf die Benchmarkaufgaben zu. Es behält allgemeine Änderungen nur bei, wenn die Punktzahlen in der Blindbewertung gleich bleiben oder steigen.
+Das Projekt plant, Zahlen und Aussagen anhand der Berechnungen zu prüfen. Bei langen Aufgaben soll lumo-cli mit weniger Schritten und weniger Zeit auskommen. Außerdem soll Lumo Bilder besser lesen können. Das Projekt schneidet Änderungen nie auf die Benchmarkaufgaben zu. Es behält allgemeine Änderungen nur bei, wenn die Punktzahlen in der Blindbewertung gleich bleiben oder steigen.
 
 ## faq.title
 

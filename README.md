@@ -262,7 +262,7 @@ Supported: new and saved sessions (`session/load` replays the conversation), tex
 
 ## Benchmark
 
-We compare lumo-cli with Claude Code, Codex and Proton's Lumo Code on real tasks, judged blind. We want to see whether Lumo Code with the API produces a better result than lumo-cli on the plan and whether we can take ideas from it to improve lumo-cli, or whether we did better. The aim is to bring lumo-cli to a decent level next to the better-known tools and Lumo Code itself. On 10 tasks lumo-cli is behind Claude Code and Codex, and ahead of Lumo Code.
+We compare lumo-cli with Claude Code, Codex and Proton's Lumo Code on real tasks, judged blind. We want to see whether Lumo Code with the API produces a better result than lumo-cli on the plan and whether we can take ideas from it to improve lumo-cli, or whether we did better. The aim is to bring lumo-cli to a decent level next to the better-known tools and Lumo Code itself. On 10 tasks on 20 December 2026, averaging both judges, lumo-cli 0.18.1 is behind Claude Code and ahead of Codex and Lumo Code.
 
 **How.** There are 41 tasks in `bench/comportamento/compiti/`; the comparisons below use 10, each a request written as a user would write it, in Italian. Each agent gets the same request in its own fresh folder, with the same files and, where needed, the same browser (Chrome DevTools MCP). There is no time or step limit and no questions are asked. All run as they come, without the person's plugins, hooks or MCP servers:
 
@@ -282,14 +282,15 @@ There are two measures. Automatic checks per task, 0 to 1 (hidden tests, numbers
 | 19 Dec 2026 | lumo-cli 0.17.2, second repetition | 8.9 (1.6) | 8.6 (2.2) | 8.3 (2.3) | |
 | 19 Dec 2026 | four agents, lumo-cli 0.17.2 | 8.9 (1.6) | 8.4 (2.4) | 8.1 (2.5) | 7.3 (3.5) |
 | 19 Dec 2026 | lumo-cli 0.17.2 with six ideas from Lumo Code | 8.8 (1.9) | 8.3 (2.5) | 8.1 (2.8); 0.17.2 8.0 (2.9) | |
+| 20 Dec 2026 | four agents, lumo-cli 0.18.1, 2 repetitions each | 8.9 (1.9) | 8.3 (2.5) | 8.6 (2.2) | 7.3 (3.4) |
 
-Lumo Code was last for both judges. In the automatic checks most tasks are passed by all (18 December: lumo-cli 0.99, Claude Code 1.0, Codex 0.93); the blind judgment is what separates them. Against lumo-cli the judges found sentences about data that the CSV contradicts, wrong numbers, and a fact lost between steps, because the model's reasoning was not carried from one step to the next.
+On 20 December lumo-cli was ahead of Codex in the average for the first time; Lumo Code was last for both judges, as on 19 December. In the automatic checks most tasks are passed by all (20 December: lumo-cli 0.99, Claude Code 1.0, Codex 0.93, Lumo Code 0.93); the blind judgment is what separates them. On 19 December the judges found, against lumo-cli, sentences about data that the CSV contradicts, wrong numbers, and a fact lost between steps, because the model's reasoning was not carried from one step to the next. On 20 December they still found a calculation error and a caption about the wrong category in the PDF report. They also found a hand-written "page 1 of 2" on a one-page document, and dates accepted in formats other than YYYY-MM-DD. lumo-cli is still the slowest: 147 plan messages and about 23 minutes for the 10 tasks (0.17.2: 180 and about 27). Claude Code and Codex take about 95 messages and 8 minutes.
 
-**Limits.** 1 or 2 repetitions per series. The same work graded in two different comparisons moved by up to 0.2. The judges disagree, especially on Codex: on 19 December the Codex judge gives Codex 9.5, the Claude judge 7.3. The Claude Code and Codex runs of 18 December were reused on 19 December.
+**Limits.** 1 or 2 repetitions per series. The same work graded in two different comparisons moved by up to 0.2. The judges disagree, especially on Codex: on 19 December the Codex judge gives Codex 9.5, the Claude judge 7.3. On 20 December the Claude judge gives Codex 7.1 and lumo-cli 8.4. The Codex judge gives Codex 9.4 and lumo-cli 8.8, so for that judge Codex is still ahead. The Claude Code and Codex runs of 18 December were reused on 19 and 20 December, and the first Lumo Code run of 19 December on 20 December.
 
 **What changed in lumo-cli.** 0.17.2 has the rules from the 18 December judgment: one script that builds the whole result, numbers and sentences about data taken from its output, a check before saying "done", pages measured from 320 px wide. 0.18.0 (19 December 2026) has the six ideas from Lumo Code and independent calls in the same response. It also has working notes: the reasoning of each step goes back to the model, so a fact found at one step is not lost later.
 
-**Next (planned).** We want to win where Lumo Code beat us without losing where we won. First, measure the 0.18 changes with two repetitions per variant after the plan quota resets. Then the next weak points: sentences about data checked against the numbers, fewer steps on long tasks, Lumo's sight of images. Every change is general, never tuned on the benchmark's tasks, and kept only if the blind judgment does not get worse.
+**Next (planned).** We want to win where Lumo Code beat us without losing where we won. We measured the 0.18 changes on 20 December. Next: numbers and sentences about data checked against the calculations, fewer steps and less time on long tasks, Lumo's sight of images. Every change is general, never tuned on the benchmark's tasks, and kept only if the blind judgment does not get worse.
 
 **Run it.** Claude Code, Codex and Lumo Code must be installed (`claude`, `codex`, `lumo`).
 

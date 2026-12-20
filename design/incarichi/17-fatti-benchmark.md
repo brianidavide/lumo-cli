@@ -26,9 +26,9 @@ informative with a finding: on 10 real tasks, judged blind, lumo-cli on lumo-max
 ## Owner's answers
 
 ## Sources
-- /workspace/LUMO CLI/.prova-chiavi/bench/comportamento.mjs — how runs are made (header comment, launch())
-- /workspace/LUMO CLI/.prova-chiavi/bench/giudizio.mjs — blind judgment (header, CRITERIA)
-- /workspace/LUMO CLI/.prova-chiavi/bench/comportamento/compiti — the tasks (one folder each, prompt.md)
+- /workspace/LUMO CLI/bench/comportamento.mjs — how runs are made (header comment, launch())
+- /workspace/LUMO CLI/bench/giudizio.mjs — blind judgment (header, CRITERIA)
+- /workspace/LUMO CLI/bench/comportamento/compiti — the tasks (one folder each, prompt.md)
 - ~/.cache/lumo-bench/*/_giudizi/riepilogo.md — the grades
 - ~/.cache/lumo-bench/*/results.json — scores, messages, credits
 

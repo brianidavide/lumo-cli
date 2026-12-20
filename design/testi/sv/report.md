@@ -42,3 +42,9 @@ Inga öppna frågor.
 Sju avsnitt i `site.md` har kontrollerats mot engelskan, däribland de två nya avsnitten om färdplanen. Styckeindelning, länkmål och koduttryck stämmer i alla sju. Menylänken har samma text som rubriken. Tabellens fyra datarader har samma agentnamn, versioner och åtta mätvärden som förlagan. Decimaltalen skrivs med komma. Kolumnen ”Modell och åtkomst” behåller de fyra engelska värden som byggverktyget jämför ordagrant. I nyckelavsnittet har alla sju kommandon kontrollerats. En rad i `llms.txt` länkar nu till jämförelsen i README.
 
 ”Blind grade” återges med ”betyg vid blindbedömning”. Instruktionerna för API-nycklar använder samma du-tilltal som tidigare. `controlli.py` saknar språkregler för svenska, så texten har granskats manuellt. Inga nya sakuppgifter eller öppna frågor.
+
+## Aggiornamento 20/12 (benchmark 0.18)
+
+I de två uppdaterade avsnitten stämmer styckeindelningen, alla tal och README-länkens mål med den engelska förlagan. Tabellens fyra rader har kontrollerats i ordning. De åtta mätvärdena har svenskt decimalkomma. Agentnamn, versioner och de fyra värdena för modell och åtkomst följer förlagan ordagrant.
+
+”Hardcoded dashboard figures” återges med ”hårdkodade siffror i en översiktsvy”, i linje med sidans tidigare ordval. De två bedömarnas betyg redovisas var för sig. Ordet ”planerar” markerar vilka ändringar som återstår. Texten har granskats manuellt eftersom `controlli.py` saknar svenska språkregler. Inga öppna frågor.

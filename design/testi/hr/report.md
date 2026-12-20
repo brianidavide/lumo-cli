@@ -36,3 +36,7 @@ Izraz »steers the current reply« prenesen je glagolskim izrazom »uzeti u obzi
 Provjereno je sedam blokova, svih devet isječaka koda u njima i nova poveznica u datoteci `llms.txt`. Raspored odlomaka odgovara izvorniku. Tablica ima četiri retka s agentima i osam brojčanih vrijednosti, zapisanih s decimalnim zarezom. Vrijednosti u posljednjem stupcu ostale su na engleskom jer ih skripta za izgradnju stranice uspoređuje s izvornikom.
 
 Izraz »ocjena naslijepo« označava ocjenu rada iz kojeg je uklonjeno ime agenta. Upute za ključ i dalje su u drugom licu množine. Alat `controlli.py` ne podržava hrvatski. Tekst je ručno pročitan, a brojke, ograničenja mjerenja i planirani rad uspoređeni su s engleskim izvornikom. Otvorenih pitanja nema.
+
+## Aggiornamento 20/12 (benchmark 0.18)
+
+U oba bloka provjereni su redoslijed odlomaka, poveznica na README te četiri retka tablice s osam brojčanih vrijednosti. Ocjene i prosječna mjesta imaju decimalni zarez, a model i pristup zapisani su kao u izvorniku. Izraz »upisane izravno u kôd« opisuje kako su brojke dospjele na nadzornu ploču. Alat `controlli.py` ne podržava hrvatski. Ručno su provjerene ocjene svakog ocjenjivača, datumi ponovno upotrijebljenih izvođenja i razlika između izmjerenih rezultata i planiranih provjera. Otvorenih pitanja nema.

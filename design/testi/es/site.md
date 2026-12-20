@@ -350,14 +350,14 @@ Cada agente recibe la misma petición y los mismos archivos en una carpeta nueva
 
 | Agente | Nota a ciegas (0–10) | Puesto medio | Modelo y acceso |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8,9 | 1,6 | Opus |
-| Codex CLI 0.179.0 | 8,4 | 2,4 | gpt-6.2-astra, effort high |
-| lumo-cli 0.17.2 | 8,1 | 2,5 | `lumo-max`, Lumo plan |
-| Lumo Code 0.6.10 (Proton) | 7,3 | 3,5 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8,9 | 1,9 | Opus |
+| lumo-cli 0.18.1 | 8,6 | 2,2 | `lumo-max`, Lumo plan |
+| Codex CLI 0.179.0 | 8,3 | 2,5 | gpt-6.2-astra, effort high |
+| Lumo Code 0.6.10 (Proton) | 7,3 | 3,4 | `lumo-max`, Lumo API key |
 
-El 19 de diciembre de 2026, lumo-cli quedó por detrás de Claude Code y Codex y por delante de Lumo Code en estas diez tareas. En la comparación entre tres agentes, lumo-cli 0.17.1 obtuvo una media de 7,9 en dos ejecuciones. Con las correcciones de la versión 0.17.2 obtuvo un 8,0 y, al repetir la prueba, un 8,3. En la comparación entre cuatro agentes, la versión 0.17.2 obtuvo un 8,1.
+La comparativa del 20 de diciembre de 2026 abarcó diez tareas. Cada agente realizó cada tarea dos veces. Según la nota media de los dos evaluadores, lumo-cli quedó segundo, por detrás de Claude Code y por delante de Codex y Lumo Code. Fue la primera vez que lumo-cli superó a Codex. En la comparación entre tres agentes, lumo-cli 0.17.1 obtuvo una media de 7,9. La versión 0.17.2 obtuvo un 8,0 y, al repetir la prueba, un 8,3. En la comparación entre cuatro agentes, la versión 0.17.2 obtuvo un 8,1 y la 0.18.1, un 8,6.
 
-Los evaluadores detectaron afirmaciones que contradecían el CSV, cifras erróneas en el panel y un hallazgo que lumo-cli perdió de un paso al siguiente. Cada serie constó de una o dos ejecuciones. Los evaluadores discreparon y la nota de un mismo trabajo varió hasta 0,2 puntos de una comparación a otra. La comparación del 19 de diciembre reutilizó las ejecuciones de Claude Code y Codex del 18 de diciembre.
+Los evaluadores detectaron una media mal calculada en el informe de lumo-cli y un pie de figura que indicaba una categoría equivocada. En el panel encontraron cifras escritas directamente en el código. Con unos 23 minutos para las diez tareas, lumo-cli siguió siendo el agente más lento. Claude Code dio un 8,4 a lumo-cli y un 7,1 a Codex. Codex se dio un 9,4 y puntuó a lumo-cli con un 8,8. La comparativa reutilizó las dos ejecuciones de Claude Code y las dos de Codex del 18 de diciembre, además de una de Lumo Code del 19 de diciembre.
 
 [Método y resultados completos de la comparativa](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
 
@@ -367,9 +367,9 @@ Hoja de ruta de la comparativa
 
 ## benchmark.roadmap
 
-La versión 0.17.2 incorporó comprobaciones antes de dar el trabajo por terminado y mediciones de páginas a partir de 320 píxeles de ancho. La versión 0.18.0 conserva notas de trabajo entre pasos, agrupa llamadas independientes a herramientas en una misma respuesta y avisa cuando se repite una llamada.
+La versión 0.17.2 incorporó comprobaciones antes de dar el trabajo por terminado y mediciones de páginas a partir de 320 píxeles de ancho. La versión 0.18 conserva notas de trabajo entre pasos, agrupa llamadas independientes a herramientas en una misma respuesta y avisa cuando se repite una llamada.
 
-Cuando se renueve la cuota del plan, el proyecto prevé dos ejecuciones por cada variante de la versión 0.18. También prevé contrastar las afirmaciones con los datos, reducir los pasos en las tareas largas y mejorar la lectura de imágenes por parte de Lumo. El proyecto nunca adapta los cambios a las tareas de la prueba. Solo conserva cambios generales si las notas a ciegas se mantienen o mejoran.
+El proyecto prevé contrastar las cifras y las afirmaciones con los cálculos, reducir los pasos y el tiempo que requieren las tareas largas y mejorar la forma en que Lumo lee las imágenes. El proyecto nunca adapta los cambios a las tareas de la prueba. Solo conserva cambios generales si las notas a ciegas se mantienen o mejoran.
 
 ## faq.title
 

@@ -31,3 +31,9 @@ Inglise lauses „Use `/memory` to see them“ viitab „them“ projekti otsust
 Kontrollisin seitset leheplokki ja faili `llms.txt` uut võrdlusrida. Kõigi nelja tabelirea kaheksa arvulist tulemust vastavad ingliskeelsele allikale. Hinnetes ja keskmistes kohtades kasutan kümnendkoma. Seitsme ploki üheksa tekstisisest koodilõiku ja kümme lingisihtkohta kattuvad lähtefailiga. Mudeli ja ligipääsu veeru neli väärtust jäid ingliskeelseks, sest saidi koostamisel võrreldakse neid lähteandmetega.
 
 Juhistes säilib ainsuse teine pööre. Pealkiri „Edasine töö“ hõlmab nii versioonidesse jõudnud muudatusi kui ka alles kavandatavaid katseid. `controlli.py` eesti keelt ei toeta. Lugesin teksti üle ning kontrollisin hindamise korda, katsete arvu ja API-krediidi näitude tingimusi ingliskeelse allika järgi. Lahtisi küsimusi ei jäänud.
+
+## Aggiornamento 20/12 (benchmark 0.18)
+
+Kontrollisin kahte uuendatud plokki. Tabeli nelja rea järjekord, kaheksa arvulist tulemust, mudelid ja ligipääsuviisid vastavad ingliskeelsele allikale. Hinnetes ja keskmistes kohtades kasutan kümnendkoma. Kontrollisin ka README lingi sihtkohta.
+
+Hindajate lahkarvamuse näitamiseks on kummagi antud hinded eraldi lauses. Sõna „kavas“ eristab edasist tööd versioonis 0.18 juba tehtud muudatustest. `controlli.py` eesti keelt ei toeta. Lugesin mõlemad plokid üle ja võrdlesin neid lähtetekstiga.

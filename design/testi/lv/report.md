@@ -34,3 +34,7 @@ Frāze *steers the current reply* izteikta ar vārdiem “lai nākamajā solī L
 Pārbaudīti septiņi lapas bloki un viena mainītā rinda failā `llms.txt`. Tabulas četru aģentu nosaukumi, versijas, astoņas skaitliskās vērtības un modeļu un piekļuves ieraksti sakrīt ar angļu avotu. Decimāldaļām lietots komats. Sakrīt arī rindkopu skaits, komandu teksts un saišu adreses.
 
 “Aklajā vērtējumā” vērtētājs nezina darba autoru, bet “vidējā vieta” apzīmē iegūto vietu vidējo vērtību. Izvēlnē un sadaļas virsrakstā lietots viens nosaukums “Aģentu salīdzinājums”. Rīks `controlli.py` neatbalsta latviešu valodu, tādēļ teksts pārlasīts un salīdzināts ar avotu. Neatrisinātu jautājumu nav.
+
+## Aggiornamento 20/12 (benchmark 0.18)
+
+Abi atjauninātie bloki pārlasīti un salīdzināti ar angļu tekstu, jo `controlli.py` neatbalsta latviešu valodu. Sakrīt rindkopu skaits, tabulas četras datu rindas, visas astoņas vidējo vērtējumu un vietu vērtības un README saites adrese. Frāze *hardcoded dashboard figures* atveidota, norādot, ka informācijas paneļa skaitļi bija ierakstīti tieši kodā. Neatrisinātu jautājumu nav.

@@ -350,14 +350,14 @@ Kukin agentti saa saman pyynnön ja samat tiedostot uuteen kansioon. Aikaa tai v
 
 | Agentti | Sokkoarvosana (0–10) | Keskimääräinen sijoitus | Malli ja käyttötapa |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8,9 | 1,6 | Opus |
-| Codex CLI 0.179.0 | 8,4 | 2,4 | gpt-6.2-astra, effort high |
-| lumo-cli 0.17.2 | 8,1 | 2,5 | `lumo-max`, Lumo plan |
-| Lumo Code 0.6.10 (Proton) | 7,3 | 3,5 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8,9 | 1,9 | Opus |
+| lumo-cli 0.18.1 | 8,6 | 2,2 | `lumo-max`, Lumo plan |
+| Codex CLI 0.179.0 | 8,3 | 2,5 | gpt-6.2-astra, effort high |
+| Lumo Code 0.6.10 (Proton) | 7,3 | 3,4 | `lumo-max`, Lumo API key |
 
-Joulukuun 19. päivänä 2026 lumo-cli sijoittui näissä kymmenessä tehtävässä Claude Coden ja Codexin jälkeen mutta Lumo Coden edelle. Kolmen agentin vertailussa lumo-cli 0.17.1 sai kahden ajon keskiarvoksi 7,9. Version 0.17.2 korjausten jälkeen arvosana oli 8,0 ja uusinta-ajossa 8,3. Neljän agentin vertailussa versio 0.17.2 sai arvosanan 8,1.
+Joulukuun 20. päivän 2026 vertailussa kukin agentti teki kaikki kymmenen tehtävää kahdesti. Kahden arvioijan arvosanojen keskiarvon perusteella lumo-cli sijoittui toiseksi Claude Coden jälkeen ja Codexin ja Lumo Coden edelle. Tämä oli ensimmäinen kerta, kun lumo-cli sijoittui Codexin edelle. Kolmen agentin vertailussa lumo-cli 0.17.1 sai keskiarvoksi 7,9. Versio 0.17.2 sai arvosanan 8,0 ja uusinta-ajossa 8,3. Neljän agentin vertailussa versio 0.17.2 sai arvosanan 8,1 ja versio 0.18.1 arvosanan 8,6.
 
-Arvioijat löysivät väitteitä, jotka olivat ristiriidassa CSV-tiedoston tietojen kanssa, sekä virheellisiä lukuja koontinäytöstä. Lisäksi lumo-cli kadotti yhden havaintonsa vaiheiden välillä. Kussakin koesarjassa oli yksi tai kaksi ajoa. Arvioijat olivat eri mieltä, ja saman työn arvosana vaihteli vertailusta toiseen enimmillään 0,2 pistettä. Joulukuun 19. päivän vertailussa käytettiin uudelleen Claude Coden ja Codexin edellisen päivän ajoja.
+Arvioijat löysivät lumo-cli:n raportista väärin lasketun keskiarvon ja kuvatekstin, jossa mainittiin väärä luokka. Koontinäytön luvut oli kirjoitettu suoraan koodiin. Kymmeneen tehtävään kului lumo-cli:ltä noin 23 minuuttia, ja se oli edelleen hitain agentti. Claude Code antoi lumo-cli:lle arvosanan 8,4 ja Codexille 7,1. Codex antoi itselleen arvosanan 9,4 ja lumo-cli:lle 8,8. Vertailussa käytettiin uudelleen Claude Coden ja Codexin molempia ajoja joulukuun 18. päivältä sekä yhtä Lumo Coden ajoa joulukuun 19. päivältä.
 
 [Vertailumenetelmät ja kaikki tulokset](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
 
@@ -367,9 +367,9 @@ Kehityssuunnitelma
 
 ## benchmark.roadmap
 
-Versiosta 0.17.2 alkaen lumo-cli tarkistaa työn ennen kuin ilmoittaa sen valmistuneen ja mittaa sivuja 320 pikselin leveydestä alkaen. Versio 0.18.0 säilyttää muistiinpanot vaiheiden välillä, kokoaa toisistaan riippumattomat työkalukutsut samaan vastaukseen ja varoittaa toistuvista kutsuista.
+Versiosta 0.17.2 alkaen lumo-cli tarkistaa työn ennen kuin ilmoittaa sen valmistuneen ja mittaa sivuja 320 pikselin leveydestä alkaen. Versio 0.18 säilyttää muistiinpanot vaiheiden välillä, kokoaa toisistaan riippumattomat työkalukutsut samaan vastaukseen ja varoittaa toistuvista kutsuista.
 
-Kun tilauksen kiintiö uusiutuu, tarkoituksena on tehdä kaksi ajoa kustakin version 0.18 muunnelmasta. Suunnitelmissa on myös tarkistaa väitteet aineiston luvuista, vähentää vaiheita pitkissä tehtävissä ja parantaa Lumon kykyä tulkita kuvia. Projekti tekee vain yleiskäyttöisiä muutoksia eikä sovita niitä vertailutehtäviin. Muutos pidetään vain, jos sokkoarvosanat pysyvät ennallaan tai paranevat.
+Suunnitelmissa on tarkistaa luvut ja aineistoa koskevat väitteet laskelmista, vähentää pitkien tehtävien vaiheita, lyhentää niihin kuluvaa aikaa ja parantaa Lumon kykyä tulkita kuvia. Projekti tekee vain yleiskäyttöisiä muutoksia eikä sovita niitä vertailutehtäviin. Muutos pidetään vain, jos sokkoarvosanat pysyvät ennallaan tai paranevat.
 
 ## faq.title
 

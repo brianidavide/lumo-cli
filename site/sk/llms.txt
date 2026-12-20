@@ -6,15 +6,15 @@ CLI beží v Linuxe, macOS a vo Windows. V každej požiadavke na Lumo šifruje 
 
 ## Inštalácia a používanie
 
-- [Inštalácia a príkazy](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md): Návod k verzii v0.18.0 na plánovanie úloh, používanie Proton Mail Bridge, pluginov Proton, poskytovateľov a kľúčov k API Lumo.
+- [Inštalácia a príkazy](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md): Návod k verzii v0.18.1 na plánovanie úloh, používanie Proton Mail Bridge, pluginov Proton, poskytovateľov a kľúčov k API Lumo.
 - [Vydané verzie](https://github.com/brianidavide/lumo-cli/releases): Poznámky k vydaniam a samostatné programy na stiahnutie pre Linux, macOS a Windows.
 
 ## Technická dokumentácia
 
-- [Poznámky k protokolu](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/docs/protocollo-lumo.md): Prihlásenie, šifrovanie chatu, kvóty a práca s obrázkami. Po taliansky.
-- [Príručka k pluginom](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/docs/plugin.md): Ako nainštalovať plugin z priečinka, repozitára Git alebo katalógu a nastaviť ho pre lumo-cli.
-- [Porovnanie agentov](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md#benchmark) porovnáva hodnotenia štyroch agentov naslepo v desiatich úlohách a opisuje plánované zmeny.
-- [Plán vývoja](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/docs/ROADMAP.md): Míľniky s termínmi a známe obmedzenia.
+- [Poznámky k protokolu](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/protocollo-lumo.md): Prihlásenie, šifrovanie chatu, kvóty a práca s obrázkami. Po taliansky.
+- [Príručka k pluginom](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/plugin.md): Ako nainštalovať plugin z priečinka, repozitára Git alebo katalógu a nastaviť ho pre lumo-cli.
+- [Porovnanie agentov](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#benchmark) porovnáva hodnotenia štyroch agentov naslepo v desiatich úlohách a opisuje plánované zmeny.
+- [Plán vývoja](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/ROADMAP.md): Míľniky s termínmi a známe obmedzenia.
 
 ## Projekt
 
@@ -24,6 +24,6 @@ CLI beží v Linuxe, macOS a vo Windows. V každej požiadavke na Lumo šifruje 
 
 ## Časté otázky
 
-- [Platí sa za lumo-cli alebo potrebujem kredity API?](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md#with-an-api-key): CLI je bezplatné a má otvorený zdrojový kód. V predvolenom nastavení čerpá z rovnakej kvóty ako webová aplikácia Lumo v rámci vášho plánu. Pri použití kľúča k API Lumo sa odpočítavajú kredity API.
-- [Kto spracúva moje heslo k účtu Proton?](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md#how-it-works): Do účtu Proton sa prihlasujete v prehliadači. Heslo, dvojfaktorové overenie aj prístupové kľúče spracúva Proton. CLI dostane tokeny relácie.
-- [Kam CLI ukladá moje prihlasovacie tokeny?](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md#where-the-session-is-stored): Ak je k dispozícii macOS Keychain alebo Linux Secret Service, CLI použije toto úložisko. Vo Windows alebo bez kľúčenky ukladá tokeny do ~/.config/lumo-cli/session.json. Kľúč k API Lumo ukladá CLI do rovnakého úložiska. Ak používa súbory, kľúč zapíše do api-key.json. Použité úložisko zistíte príkazom lumo-cli status.
+- [Platí sa za lumo-cli alebo potrebujem kredity API?](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#with-an-api-key): CLI je bezplatné a má otvorený zdrojový kód. V predvolenom nastavení čerpá z rovnakej kvóty ako webová aplikácia Lumo v rámci vášho plánu. Pri použití kľúča k API Lumo sa odpočítavajú kredity API.
+- [Kto spracúva moje heslo k účtu Proton?](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#how-it-works): Do účtu Proton sa prihlasujete v prehliadači. Heslo, dvojfaktorové overenie aj prístupové kľúče spracúva Proton. CLI dostane tokeny relácie.
+- [Kam CLI ukladá moje prihlasovacie tokeny?](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#where-the-session-is-stored): Ak je k dispozícii macOS Keychain alebo Linux Secret Service, CLI použije toto úložisko. Vo Windows alebo bez kľúčenky ukladá tokeny do ~/.config/lumo-cli/session.json. Kľúč k API Lumo ukladá CLI do rovnakého úložiska. Ak používa súbory, kľúč zapíše do api-key.json. Použité úložisko zistíte príkazom lumo-cli status.

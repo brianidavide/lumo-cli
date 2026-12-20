@@ -350,14 +350,14 @@ Elke agent krijgt hetzelfde verzoek en dezelfde bestanden in een nieuwe map, zon
 
 | Agent | Cijfer bij blinde beoordeling (0–10) | Gemiddelde plaats | Model en toegang |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8,9 | 1,6 | Opus |
-| Codex CLI 0.179.0 | 8,4 | 2,4 | gpt-6.2-astra, effort high |
-| lumo-cli 0.17.2 | 8,1 | 2,5 | `lumo-max`, Lumo plan |
-| Lumo Code 0.6.10 (Proton) | 7,3 | 3,5 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8,9 | 1,9 | Opus |
+| lumo-cli 0.18.1 | 8,6 | 2,2 | `lumo-max`, Lumo plan |
+| Codex CLI 0.179.0 | 8,3 | 2,5 | gpt-6.2-astra, effort high |
+| Lumo Code 0.6.10 (Proton) | 7,3 | 3,4 | `lumo-max`, Lumo API key |
 
-Op 19 december 2026 eindigde lumo-cli op deze tien taken achter Claude Code en Codex en voor Lumo Code. In de vergelijking met drie agenten haalde lumo-cli 0.17.1 gemiddeld een 7,9 over twee uitvoeringen. Met de correcties in 0.17.2 werd dat een 8,0 en bij herhaling een 8,3. In de vergelijking met vier agenten kreeg 0.17.2 een 8,1.
+In de vergelijking van 20 december 2026 voerde elke agent elk van de tien taken twee keer uit. Op basis van de gemiddelde cijfers van beide beoordelaars werd lumo-cli tweede, achter Claude Code en voor Codex en Lumo Code. Voor het eerst eindigde lumo-cli voor Codex. In de vergelijking met drie agenten haalde lumo-cli 0.17.1 gemiddeld een 7,9. Versie 0.17.2 kreeg een 8,0 en bij herhaling een 8,3. Met vier agenten kreeg 0.17.2 een 8,1 en 0.18.1 een 8,6.
 
-De beoordelaars vonden beweringen die in strijd waren met de CSV-gegevens, onjuiste cijfers op het dashboard en een bevinding die lumo-cli tussen twee stappen kwijtraakte. Elke reeks omvatte één of twee uitvoeringen. De beoordelaars verschilden van oordeel. Het cijfer voor hetzelfde werk verschilde tussen vergelijkingen tot 0,2 punt. De vergelijking van 19 december gebruikte voor Claude Code en Codex opnieuw de uitvoeringen van 18 december.
+De beoordelaars vonden bij lumo-cli een verkeerd berekend gemiddelde in het rapport, een bijschrift dat de verkeerde categorie noemde en cijfers die rechtstreeks in de code van het dashboard stonden. Met ongeveer 23 minuten per tien taken bleef lumo-cli de langzaamste. Claude Code gaf lumo-cli een 8,4 en Codex een 7,1. Codex gaf zichzelf een 9,4 en lumo-cli een 8,8. De vergelijking gebruikte voor Claude Code en Codex telkens beide uitvoeringen van 18 december opnieuw en voor Lumo Code één uitvoering van 19 december.
 
 [Volledige methode en resultaten van de benchmark](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
 
@@ -367,9 +367,9 @@ Planning voor de benchmark
 
 ## benchmark.roadmap
 
-Sinds versie 0.17.2 controleert lumo-cli het werk voordat het meldt dat de taak klaar is en meet het pagina’s vanaf een breedte van 320 pixels. Versie 0.18.0 bewaart werkaantekeningen tussen stappen, groepeert onafhankelijke aanroepen van hulpmiddelen in één antwoord en waarschuwt bij herhaalde aanroepen.
+Sinds versie 0.17.2 controleert lumo-cli het werk voordat het meldt dat de taak klaar is en meet het pagina’s vanaf een breedte van 320 pixels. Versie 0.18 bewaart werkaantekeningen tussen stappen, groepeert onafhankelijke aanroepen van hulpmiddelen in één antwoord en waarschuwt bij herhaalde aanroepen.
 
-Zodra het quotum van het abonnement weer beschikbaar is, wil het project elke variant van 0.18 twee keer testen. Verder wil het beweringen toetsen aan de gegevens, het aantal stappen bij lange taken verminderen en verbeteren hoe Lumo afbeeldingen leest. Het project stemt wijzigingen nooit af op de benchmarktaken. Het behoudt algemene wijzigingen alleen als de cijfers bij de blinde beoordeling gelijk blijven of stijgen.
+Het project wil cijfers en beweringen toetsen aan berekeningen, lange taken in minder stappen en minder tijd uitvoeren en verbeteren hoe Lumo afbeeldingen leest. Het project stemt wijzigingen nooit af op de benchmarktaken. Het behoudt algemene wijzigingen alleen als de cijfers bij de blinde beoordeling gelijk blijven of stijgen.
 
 ## faq.title
 

@@ -354,14 +354,14 @@ Each agent gets the same request and files in a fresh folder, with no time or st
 
 | Agent | Blind grade (0–10) | Average rank | Model and access |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8.9 | 1.6 | Opus |
-| Codex CLI 0.179.0 | 8.4 | 2.4 | gpt-6.2-astra, effort high |
-| lumo-cli 0.17.2 | 8.1 | 2.5 | `lumo-max`, Lumo plan |
-| Lumo Code 0.6.10 (Proton) | 7.3 | 3.5 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8.9 | 1.9 | Opus |
+| lumo-cli 0.18.1 | 8.6 | 2.2 | `lumo-max`, Lumo plan |
+| Codex CLI 0.179.0 | 8.3 | 2.5 | gpt-6.2-astra, effort high |
+| Lumo Code 0.6.10 (Proton) | 7.3 | 3.4 | `lumo-max`, Lumo API key |
 
-On 19 December 2026, lumo-cli placed behind Claude Code and Codex and ahead of Lumo Code across these ten tasks. In the three-agent comparison, lumo-cli 0.17.1 averaged 7.9 across two runs. With the 0.17.2 fixes it scored 8.0, then 8.3 on a repeat. The four-agent comparison gave 0.17.2 an 8.1.
+The 20 December 2026 comparison covered ten tasks, each run twice per agent. On the average of both judges, lumo-cli placed second, behind Claude Code and ahead of Codex and Lumo Code. This was its first lead over Codex. With three agents, lumo-cli 0.17.1 averaged 7.9 and 0.17.2 scored 8.0, then 8.3 on a repeat. With four agents, 0.17.2 scored 8.1 and 0.18.1 scored 8.6.
 
-The judges found claims that contradicted the CSV, wrong dashboard figures and a finding lumo-cli lost between steps. Each series had one or two runs. The judges disagreed, and the grade for the same work shifted by up to 0.2 between comparisons. The 19 December comparison reused Claude Code and Codex runs from 18 December.
+The judges found a wrong average in lumo-cli’s report, a caption naming the wrong category and hardcoded dashboard figures. At about 23 minutes per ten tasks, lumo-cli remained the slowest. Claude Code rated lumo-cli above Codex (8.4 to 7.1). Codex rated itself above lumo-cli (9.4 to 8.8). The comparison reused both Claude Code and Codex runs from 18 December and one Lumo Code run from 19 December.
 
 [Full benchmark methods and results](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
 
@@ -371,9 +371,9 @@ Benchmark roadmap
 
 ## benchmark.roadmap
 
-Version 0.17.2 added checks before declaring work complete and page measurements from 320 pixels wide. Version 0.18.0 keeps working notes between steps, groups independent tool calls in one response and warns about repeated calls.
+Version 0.17.2 added checks before declaring work complete and page measurements from 320 pixels wide. Version 0.18 keeps working notes between steps, groups independent tool calls in one response and warns about repeated calls.
 
-After the plan quota resets, the project plans two runs per 0.18 variant. Other plans include checking claims against data, reducing steps on long tasks and improving how Lumo reads images. The project never tailors changes to benchmark tasks and keeps general changes only if blind grades hold or improve.
+Plans include checking figures and claims against calculations, reducing steps and time on long tasks and improving how Lumo reads images. The project never tailors changes to benchmark tasks and keeps general changes only if blind grades hold or improve.
 
 ## faq.title
 

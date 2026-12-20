@@ -43,3 +43,7 @@ Pri kontrole nezostali otvorené otázky.
 Skontrolovaných bolo sedem blokov stránky vrátane dvoch nových blokov o pláne testov a jeden riadok v `llms.txt`. Všetky štyri riadky tabuľky sa v číslach zhodujú s anglickým zdrojom. Hodnoty v stĺpci „Model a prístup“ zostávajú v angličtine, pretože ich pri zostavení stránky nástroj porovnáva doslovne. Desatinné čísla používajú čiarku.
 
 Návod zachováva vykanie. Výraz „blind grade“ prekladám ako „hodnotenie naslepo“. Štruktúra odsekov, odkazy a úseky kódu v siedmich blokoch zodpovedajú originálu. Nástroj `controlli.py` nemá pravidlá pre slovenčinu, text preto prešiel ručnou kontrolou. Otvorené otázky: 0.
+
+## Aggiornamento 20/12 (benchmark 0.18)
+
+Oba bloky prešli ručnou jazykovou kontrolou, pretože nástroj `controlli.py` nepodporuje slovenčinu. Všetky štyri riadky tabuľky, poradie odsekov aj cieľ odkazu na README zodpovedajú anglickému textu. Hodnotenia a priemerné poradie majú desatinnú čiarku. Výraz „čísla zapísané priamo v kóde“ opisuje, ako sa hodnoty dostali do prehľadu.

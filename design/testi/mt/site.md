@@ -350,14 +350,14 @@ Kull aġent jirċievi l-istess talba u l-istess fajls f’folder ġdid, bla limi
 
 | Aġent | Marka fuq xogħol anonimu (0–10) | Pożizzjoni medja | Mudell u aċċess |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8.9 | 1.6 | Opus |
-| Codex CLI 0.179.0 | 8.4 | 2.4 | gpt-6.2-astra, effort high |
-| lumo-cli 0.17.2 | 8.1 | 2.5 | `lumo-max`, Lumo plan |
-| Lumo Code 0.6.10 (Proton) | 7.3 | 3.5 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8.9 | 1.9 | Opus |
+| lumo-cli 0.18.1 | 8.6 | 2.2 | `lumo-max`, Lumo plan |
+| Codex CLI 0.179.0 | 8.3 | 2.5 | gpt-6.2-astra, effort high |
+| Lumo Code 0.6.10 (Proton) | 7.3 | 3.4 | `lumo-max`, Lumo API key |
 
-Fid-19 ta’ Diċembru 2026, lumo-cli ġie wara Claude Code u Codex u qabel Lumo Code f’dawn l-għaxar kompiti. Fit-tqabbil bejn tliet aġenti, lumo-cli 0.17.1 kiseb medja ta’ 7.9 f’żewġ provi. Wara l-korrezzjonijiet tal-verżjoni 0.17.2, il-marka telgħet għal 8.0 u mbagħad għal 8.3 fit-tieni prova. Fit-tqabbil bejn erba’ aġenti, il-verżjoni 0.17.2 kisbet 8.1.
+Fit-tqabbil tal-20 ta’ Diċembru 2026, kull aġent għamel kull wieħed mill-għaxar kompiti darbtejn. Skont il-medja tal-marki taż-żewġ evalwaturi, lumo-cli ġie t-tieni, wara Claude Code u qabel Codex u Lumo Code. Din kienet l-ewwel darba li lumo-cli ġie qabel Codex. Fit-tqabbil bejn tliet aġenti, lumo-cli 0.17.1 kiseb medja ta’ 7.9 u l-verżjoni 0.17.2 kisbet 8.0, imbagħad 8.3 fit-tieni prova. Fit-tqabbil bejn erba’ aġenti, il-verżjoni 0.17.2 kisbet 8.1 u l-verżjoni 0.18.1 kisbet 8.6.
 
-L-evalwaturi sabu stqarrijiet li kienu jikkontradixxu d-data fil-fajl CSV, ċifri żbaljati fil-pannell u fatt li lumo-cli tilef minn pass għal ieħor. Kull sensiela kellha prova waħda jew tnejn. L-evalwaturi ma qablux, u l-marka tal-istess xogħol inbidlet sa 0.2 punti bejn tqabbil u ieħor. Fit-tqabbil tad-19 ta’ Diċembru reġgħu ntużaw il-provi li Claude Code u Codex kienu għamlu fit-18 ta’ Diċembru.
+L-evalwaturi sabu medja żbaljata fir-rapport ta’ lumo-cli, didaskalija li semmiet il-kategorija żbaljata u ċifri miktuba direttament fil-kodiċi tal-pannell. B’madwar 23 minuta għal kull għaxar kompiti, lumo-cli baqa’ l-aktar aġent bil-mod. Claude Code ta 8.4 lil lumo-cli u 7.1 lil Codex. Codex ta 9.4 lilu nnifsu u 8.8 lil lumo-cli. Għal dan it-tqabbil reġgħu ntużaw iż-żewġ provi li kull wieħed minn Claude Code u Codex għamel fit-18 ta’ Diċembru, kif ukoll prova waħda ta’ Lumo Code mid-19 ta’ Diċembru.
 
 [Il-metodu u r-riżultati sħaħ tat-tqabbil](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
 
@@ -367,9 +367,9 @@ Pjan ta’ ħidma
 
 ## benchmark.roadmap
 
-Il-verżjoni 0.17.2 żiedet kontrolli qabel ma l-aġent jgħid li lesta x-xogħol, kif ukoll kejl tal-paġni minn wisa’ ta’ 320 pixel ’il fuq. Il-verżjoni 0.18.0 iżżomm in-noti tax-xogħol minn pass għal ieħor, tiġbor sejħiet indipendenti lill-għodod fi tweġiba waħda u twissi meta s-sejħiet jirrepetu ruħhom.
+Il-verżjoni 0.17.2 żiedet kontrolli qabel ma l-aġent jgħid li lesta x-xogħol, kif ukoll kejl tal-paġni minn wisa’ ta’ 320 pixel ’il fuq. Il-verżjoni 0.18 iżżomm in-noti tax-xogħol minn pass għal ieħor, tiġbor sejħiet indipendenti lill-għodod fi tweġiba waħda u twissi meta s-sejħiet jirrepetu ruħhom.
 
-Meta tiġġedded il-kwota tal-pjan, il-proġett beħsiebu jagħmel żewġ provi għal kull varjant tal-verżjoni 0.18. Il-proġett beħsiebu wkoll jivverifika l-istqarrijiet mad-data, inaqqas l-għadd ta’ passi f’kompiti twal u jtejjeb il-mod kif Lumo jaqra l-immaġnijiet. Il-proġett qatt ma jadatta l-bidliet għall-kompiti tat-tqabbil. Iżomm bidliet ta’ applikazzjoni ġenerali biss jekk il-marki mogħtija bla ma jkun magħruf l-awtur jibqgħu l-istess jew jitjiebu.
+Il-proġett beħsiebu jqabbel iċ-ċifri u l-istqarrijiet dwar id-data mal-kalkoli, inaqqas l-għadd ta’ passi u l-ħin meħtieġ għal kompiti twal, u jtejjeb il-mod kif Lumo jaqra l-immaġnijiet. Il-proġett qatt ma jadatta l-bidliet għall-kompiti tat-tqabbil. Iżomm bidliet ta’ applikazzjoni ġenerali biss jekk il-marki mogħtija bla ma jkun magħruf l-awtur jibqgħu l-istess jew jitjiebu.
 
 ## faq.title
 

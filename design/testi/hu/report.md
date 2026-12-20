@@ -40,3 +40,9 @@ A „fall to or below the reserve” fordításában a „legfeljebb annyi üzen
 A hét érintett blokkot és a `llms.txt` módosított sorát összevetettem az angol szöveggel. Mind a négy ügynök neve, mind a nyolc pontszám és helyezés egyezik az eredetivel. A táblázat tizedesvesszőt használ. A „Modell és hozzáférés” oszlop négy cellája angol maradt, mert a webhely összeállításakor a program ellenőrzi a pontos szövegüket. Az API-kulcsról szóló rész hét parancsa egyezik a forrással.
 
 A magázó forma megmaradt. A „vakteszt” itt azt jelenti, hogy az értékelők nem látják, melyik ügynök készítette az egyes munkákat. A `controlli.py` a magyar nyelvet nem támogatja. Kézzel ellenőriztem, milyen feltétellel láthatók a kreditek, milyen sorrendben futottak a mérések, és mely változtatások szerepelnek még csak a tervekben. Nyitott kérdés nem maradt.
+
+## Aggiornamento 20/12 (benchmark 0.18)
+
+A két blokk bekezdéseinek sorrendje és a README-hivatkozás célja egyezik az angol eredetivel. A táblázat négy ügynökneve, verziószáma és a hozzáférés leírása is egyezik a forrással. A nyolc pontszám és helyezés tizedesvesszővel szerepel.
+
+A `controlli.py` a magyar nyelvet nem támogatja. Kézzel ellenőriztem az értékelők pontszámait és a korábbi futások dátumát. A „közvetlenül a kódba kerültek” az irányítópultba beírt számokra utal. Az ütemterv külön bekezdésben ismerteti a további terveket. Nyitott kérdés nem maradt.

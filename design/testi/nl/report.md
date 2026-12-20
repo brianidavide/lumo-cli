@@ -50,3 +50,7 @@ Toegevoegde productclaims: 0. Open vragen: 0.
 De zeven gewijzigde of nieuwe blokken en de benchmarkregel in `llms.txt` zijn handmatig nagelezen. De stijlcontrole `controlli.py` ondersteunt alleen Engels en Italiaans. De alinea-indeling, de vier gegevensrijen, de opdrachten en de linkdoelen zijn vergeleken met de Engelse bron.
 
 ‘Blinde beoordeling’ beschrijft hoe de beoordelaars het anonieme werk beoordelen. ‘Gemiddelde plaats’ geeft de positie op de ranglijst aan. ‘Werkaantekeningen’ zijn de notities die versie 0.18.0 tussen stappen bewaart. Cijfers en plaatsen gebruiken de decimale komma. De gegevenskolom voor model en toegang behoudt de oorspronkelijke Engelse aanduidingen. De instructies over API-tegoed gebruiken de je-vorm. Geen open vragen.
+
+## Aggiornamento 20/12 (benchmark 0.18)
+
+De twee bijgewerkte blokken zijn handmatig vergeleken met het Engels. De vier tabelrijen, de acht cijfers en plaatsen en de afzonderlijke cijfers van de twee beoordelaars zijn gecontroleerd. De decimale komma en de modelnamen volgen de eerdere tabel. ‘Rechtstreeks in de code van het dashboard’ geeft aan waar de cijfers vastlagen. De stijlcontrole `controlli.py` ondersteunt geen Nederlands. Geen open vragen.
