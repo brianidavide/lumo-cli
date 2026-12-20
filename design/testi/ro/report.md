@@ -44,3 +44,7 @@ Revizia a cuprins șapte blocuri din `site.md` și un rând din `llms.txt`. Cele
 „Evaluare în orb” indică notarea fără identificarea agenților. „Poziție medie” redă locul ocupat în clasament. Am folosit virgula zecimală și am păstrat persoana a doua singular în instrucțiuni. `controlli.py` acceptă doar italiana și engleza. Revizia textului românesc s-a făcut prin lectură. Nicio întrebare deschisă.
 
 Cele patru valori din coloana „Model și acces” păstrează formularea în engleză cerută la verificarea pentru publicare.
+
+## Aggiornamento 20/12 (benchmark 0.18)
+
+Am revizuit cele două blocuri despre rezultate și planuri. Am verificat cele opt note și poziții medii din cele patru rânduri ale tabelului, cele patru note individuale ale evaluatorilor, versiunile, datele și linkul către README. Am păstrat virgula zecimală și denumirile din coloana „Model și acces”. „Cifre scrise direct în codul tabloului de bord” redă sensul expresiei „hardcoded dashboard figures”. Am recitit textul în română. `controlli.py` are reguli doar pentru engleză și italiană. Nicio întrebare deschisă.

@@ -48,3 +48,7 @@ Für *Enter steers the current reply* beschreibt die Anleitung, wann Lumo die Na
 Die sieben betroffenen Blöcke und der Benchmarkeintrag in `llms.txt` wurden in der bisherigen Du-Form von Hand geprüft. `controlli.py` unterstützt Deutsch nicht. Die Zählroutinen des Werkzeugs ergaben 486 Wörter und 36 Satzsegmente, keines länger als 28 Wörter. Linktexte sind mitgezählt, Linkziele, Code und Tabelle ausgenommen.
 
 „Mittlerer Rang“ bezeichnet die Platzierung über die zehn Aufgaben. „Blindbewertung“ bezieht sich auf die Prüfung der anonymisierten Ergebnisse. Die vier Datenzeilen entsprechen der Vorlage, mit Dezimalkomma bei Punkten und Rang. Befehle, Linkziele und Absatzanzahl wurden mit der englischen Fassung abgeglichen. Es sind keine Fragen offen.
+
+## Aggiornamento 20/12 (benchmark 0.18)
+
+Beide Blöcke wurden mit der englischen Fassung abgeglichen. Der Ergebnisblock enthält vier Absätze und eine Tabelle mit vier Datenzeilen, der Entwicklungsplan zwei Absätze. Alle acht Zahlenwerte der Tabelle und das Linkziel im README wurden geprüft. Der sachliche Ton und die Begriffe „Blindbewertung“ und „mittlerer Rang“ wurden beibehalten. Die sprachliche Prüfung erfolgte von Hand, da `controlli.py` Deutsch nicht unterstützt.

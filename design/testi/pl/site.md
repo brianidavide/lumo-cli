@@ -350,14 +350,14 @@ Każdy agent otrzymuje to samo polecenie i te same pliki w nowym folderze, bez o
 
 | Agent | Ocena anonimowej pracy (0–10) | Średnie miejsce | Model i sposób dostępu |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8,9 | 1,6 | Opus |
-| Codex CLI 0.179.0 | 8,4 | 2,4 | gpt-6.2-astra, effort high |
-| lumo-cli 0.17.2 | 8,1 | 2,5 | `lumo-max`, Lumo plan |
-| Lumo Code 0.6.10 (Proton) | 7,3 | 3,5 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8,9 | 1,9 | Opus |
+| lumo-cli 0.18.1 | 8,6 | 2,2 | `lumo-max`, Lumo plan |
+| Codex CLI 0.179.0 | 8,3 | 2,5 | gpt-6.2-astra, effort high |
+| Lumo Code 0.6.10 (Proton) | 7,3 | 3,4 | `lumo-max`, Lumo API key |
 
-19 grudnia 2026 r. w tych dziesięciu zadaniach lumo-cli zajął miejsce za Claude Code i Codex, a przed Lumo Code. W porównaniu trzech agentów lumo-cli 0.17.1 uzyskał średnio 7,9 w dwóch przebiegach. Po poprawkach w wersji 0.17.2 otrzymał 8,0, a w powtórzeniu 8,3. W porównaniu czterech agentów wersja 0.17.2 uzyskała 8,1.
+W porównaniu z 20 grudnia 2026 r. każdy agent dwukrotnie wykonał każde z dziesięciu zadań. Według średniej ocen obu sędziów lumo-cli zajął drugie miejsce, za Claude Code, a przed Codex i Lumo Code. Po raz pierwszy wyprzedził Codex. W porównaniu trzech agentów lumo-cli 0.17.1 uzyskał średnio 7,9, a wersja 0.17.2 uzyskała 8,0 i po powtórzeniu 8,3. W porównaniu czterech agentów wersja 0.17.2 uzyskała 8,1, a wersja 0.18.1 uzyskała 8,6.
 
-Oceniający znaleźli stwierdzenia sprzeczne z danymi w pliku CSV, błędne liczby na pulpicie oraz ustalenie, które lumo-cli zgubił między krokami. Każda seria obejmowała jeden lub dwa przebiegi. Oceny obu sędziów się różniły, a ocena tej samej pracy zmieniała się między porównaniami nawet o 0,2 punktu. W porównaniu z 19 grudnia ponownie wykorzystano wyniki przebiegów Claude Code i Codex z 18 grudnia.
+W pracach lumo-cli sędziowie znaleźli błędnie obliczoną średnią w raporcie, podpis wskazujący niewłaściwą kategorię oraz liczby wpisane na stałe w kodzie pulpitu. Wykonanie dziesięciu zadań zajmowało lumo-cli około 23 minut. Nadal był najwolniejszy. Claude Code przyznał lumo-cli ocenę 8,4, a agentowi Codex 7,1. Codex przyznał sobie 9,4, a lumo-cli 8,8. W porównaniu ponownie wykorzystano po dwa przebiegi Claude Code i Codex z 18 grudnia oraz jeden przebieg Lumo Code z 19 grudnia.
 
 [Pełny opis metody i wyniki porównania](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
 
@@ -367,9 +367,9 @@ Plan dalszych prac
 
 ## benchmark.roadmap
 
-Od wersji 0.17.2 agent sprawdza wyniki przed zgłoszeniem ukończenia pracy i mierzy strony od szerokości 320 pikseli. Wersja 0.18.0 zachowuje notatki robocze między krokami, grupuje niezależne wywołania narzędzi w jednej odpowiedzi i ostrzega o powtarzających się wywołaniach.
+Od wersji 0.17.2 agent sprawdza wyniki przed zgłoszeniem ukończenia pracy i mierzy strony od szerokości 320 pikseli. Wersja 0.18 zachowuje notatki robocze między krokami, grupuje niezależne wywołania narzędzi w jednej odpowiedzi i ostrzega o powtarzających się wywołaniach.
 
-Po odnowieniu limitu planu zespół planuje dwa przebiegi dla każdego wariantu wersji 0.18. Kolejne plany obejmują weryfikację stwierdzeń na podstawie danych, zmniejszenie liczby kroków przy długich zadaniach i poprawę odczytu obrazów przez Lumo. Zespół nigdy nie dostosowuje zmian do zadań testowych. Zachowuje zmiany o ogólnym zastosowaniu tylko wtedy, gdy oceny anonimowych prac utrzymują się lub rosną.
+Zespół planuje sprawdzać zgodność liczb i stwierdzeń z wynikami obliczeń, zmniejszyć liczbę kroków i skrócić czas wykonywania długich zadań oraz poprawić odczyt obrazów przez Lumo. Zespół nigdy nie dostosowuje zmian do zadań testowych. Zachowuje zmiany o ogólnym zastosowaniu tylko wtedy, gdy oceny anonimowych prac utrzymują się lub rosną.
 
 ## faq.title
 

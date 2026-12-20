@@ -350,14 +350,14 @@ Ogni agente riceve la stessa richiesta e gli stessi file in una cartella nuova, 
 
 | Agente | Voto alla cieca (0–10) | Posizione media | Modello e accesso |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8,9 | 1,6 | Opus |
-| Codex CLI 0.179.0 | 8,4 | 2,4 | gpt-6.2-astra, effort high |
-| lumo-cli 0.17.2 | 8,1 | 2,5 | `lumo-max`, Lumo plan |
-| Lumo Code 0.6.10 (Proton) | 7,3 | 3,5 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8,9 | 1,9 | Opus |
+| lumo-cli 0.18.1 | 8,6 | 2,2 | `lumo-max`, Lumo plan |
+| Codex CLI 0.179.0 | 8,3 | 2,5 | gpt-6.2-astra, effort high |
+| Lumo Code 0.6.10 (Proton) | 7,3 | 3,4 | `lumo-max`, Lumo API key |
 
-Il 19 dicembre 2026, su questi dieci compiti, lumo-cli si è classificato dietro Claude Code e Codex e davanti a Lumo Code. Nel confronto a tre, lumo-cli 0.17.1 ha ottenuto una media di 7,9 su due esecuzioni. Con le correzioni della 0.17.2 il voto è salito a 8,0 e poi a 8,3 nella prova successiva. Nel confronto a quattro la 0.17.2 ha ottenuto 8,1.
+Nel confronto del 20 dicembre 2026 ogni agente ha svolto due volte ciascuno dei dieci compiti. In base alla media dei voti dei due giudici, lumo-cli è arrivato secondo, dietro Claude Code e davanti a Codex e Lumo Code. È la prima volta che supera Codex. Nel confronto fra tre agenti, la media di lumo-cli 0.17.1 era di 7,9. La 0.17.2 ha ottenuto 8,0, poi 8,3 nella prova successiva. Nel confronto a quattro il voto è stato di 8,1 per la 0.17.2 e di 8,6 per la 0.18.1.
 
-I giudici hanno trovato affermazioni in contrasto con i dati del CSV e cifre errate nel cruscotto. Hanno anche rilevato che lumo-cli ha perso un dato tra un passaggio e l’altro. Ogni serie comprendeva una o due esecuzioni. I giudici hanno espresso valutazioni diverse e lo stesso lavoro ha ricevuto voti che variavano fino a 0,2 punti da un confronto all’altro. Il confronto del 19 dicembre ha riutilizzato le esecuzioni di Claude Code e Codex del 18 dicembre.
+I giudici hanno trovato nei lavori di lumo-cli una media errata nel report e una didascalia che indicava la categoria sbagliata. Nel cruscotto alcune cifre erano inserite direttamente nel codice. Con circa 23 minuti per dieci compiti, lumo-cli è rimasto il più lento. Claude Code ha dato 8,4 a lumo-cli e 7,1 a Codex. Codex ha dato 9,4 a sé stesso e 8,8 a lumo-cli. Il confronto ha riutilizzato entrambe le prove del 18 dicembre per Claude Code e per Codex e una prova di Lumo Code del 19 dicembre.
 
 [Metodo e risultati completi del benchmark](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
 
@@ -367,9 +367,9 @@ Roadmap del benchmark
 
 ## benchmark.roadmap
 
-Con la versione 0.17.2 lumo-cli verifica il lavoro prima di dichiararlo concluso e misura le pagine a partire da 320 pixel di larghezza. La versione 0.18.0 conserva gli appunti di lavoro tra i passaggi, raggruppa le chiamate indipendenti agli strumenti in una risposta e segnala le chiamate ripetute.
+Con la versione 0.17.2 lumo-cli verifica il lavoro prima di dichiararlo concluso e misura le pagine a partire da 320 pixel di larghezza. La versione 0.18 conserva gli appunti di lavoro tra i passaggi, raggruppa le chiamate indipendenti agli strumenti in una risposta e segnala le chiamate ripetute.
 
-Quando si rinnova la quota del piano, il progetto prevede due esecuzioni per ciascuna variante della 0.18. Il progetto prevede anche di verificare le affermazioni sui dati confrontandole con i numeri. Vuole ridurre i passaggi nei compiti lunghi e migliorare il modo in cui Lumo legge le immagini. Il progetto introduce solo modifiche di carattere generale, senza adattarle ai compiti del benchmark. Le mantiene solo se i voti alla cieca restano stabili o migliorano.
+Il progetto prevede di verificare cifre e affermazioni sui dati confrontandole con i calcoli. Prevede anche di ridurre i passaggi e i tempi nei compiti lunghi e migliorare il modo in cui Lumo legge le immagini. Introduce solo modifiche di carattere generale, senza adattarle ai compiti del benchmark. Le mantiene solo se i voti alla cieca restano stabili o migliorano.
 
 ## faq.title
 

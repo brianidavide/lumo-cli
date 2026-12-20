@@ -40,3 +40,7 @@ Pri pregledu ni ostalo nobeno odprto vprašanje.
 Pregledanih je bilo sedem blokov strani, med njimi dva nova o načrtu preizkusov, in ena vrstica v datoteki `llms.txt`. Številke v vseh štirih vrsticah tabele se ujemajo z angleškim virom. Vrednosti v stolpcu »Model in dostop« ostajajo v angleščini, ker jih orodje ob gradnji strani primerja dobesedno. Decimalno ločilo je vejica.
 
 Navodila ohranjajo vikanje. Izraz »blind grade« je v tabeli preveden kot »slepa ocena«, potek ocenjevanja pa je opisan pred tabelo. Zgradba odstavkov, cilji povezav in odseki kode v sedmih blokih se ujemajo z izvirnikom. Orodje `controlli.py` ne podpira slovenščine, zato je bilo besedilo pregledano ročno. Odprta vprašanja: 0.
+
+## Aggiornamento 20/12 (benchmark 0.18)
+
+Oba bloka sta bila jezikovno pregledana ročno, ker `controlli.py` ne podpira slovenščine. Vse štiri vrstice tabele, zaporedje odstavkov in cilj povezave do dokumentacije README se ujemajo z angleškim besedilom. Ocene in povprečne uvrstitve so zapisane z decimalno vejico. Izraz »številke, zapisane neposredno v kodi nadzorne plošče« pojasnjuje, kako so bile te vrednosti vnesene.

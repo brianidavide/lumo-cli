@@ -350,14 +350,14 @@ Každý agent dostane rovnaké zadanie a súbory v novom priečinku. Čas ani po
 
 | Agent | Hodnotenie naslepo (0–10) | Priemerné poradie | Model a prístup |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8,9 | 1,6 | Opus |
-| Codex CLI 0.179.0 | 8,4 | 2,4 | gpt-6.2-astra, effort high |
-| lumo-cli 0.17.2 | 8,1 | 2,5 | `lumo-max`, Lumo plan |
-| Lumo Code 0.6.10 (Proton) | 7,3 | 3,5 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8,9 | 1,9 | Opus |
+| lumo-cli 0.18.1 | 8,6 | 2,2 | `lumo-max`, Lumo plan |
+| Codex CLI 0.179.0 | 8,3 | 2,5 | gpt-6.2-astra, effort high |
+| Lumo Code 0.6.10 (Proton) | 7,3 | 3,4 | `lumo-max`, Lumo API key |
 
-V týchto desiatich úlohách sa 19. decembra 2026 lumo-cli umiestnil za agentmi Claude Code a Codex a pred Lumo Code. V porovnaní troch agentov dosiahol lumo-cli 0.17.1 v dvoch behoch priemer 7,9 bodu. Po opravách vo verzii 0.17.2 získal 8,0 bodu a pri opakovaní 8,3 bodu. V porovnaní štyroch agentov získala verzia 0.17.2 hodnotenie 8,1 bodu.
+V porovnaní z 20. decembra 2026 riešil každý agent každú z desiatich úloh dvakrát. Podľa priemeru bodov od oboch hodnotiteľov sa lumo-cli umiestnil na druhom mieste za Claude Code a pred agentmi Codex a Lumo Code. Codex predstihol prvýkrát. V porovnaní troch agentov dosiahol lumo-cli 0.17.1 priemer 7,9 bodu. Verzia 0.17.2 získala 8,0 bodu a pri opakovaní 8,3 bodu. V porovnaní štyroch agentov získala verzia 0.17.2 hodnotenie 8,1 bodu a verzia 0.18.1 hodnotenie 8,6 bodu.
 
-Hodnotitelia našli tvrdenia, ktoré odporovali údajom v súbore CSV, a nesprávne čísla v prehľade. Jedno zistenie lumo-cli medzi krokmi stratil. Každá séria mala jeden alebo dva behy. Hodnotitelia sa nezhodli a hodnotenie tej istej práce sa medzi porovnaniami líšilo až o 0,2 bodu. Porovnanie z 19. decembra použilo pre Claude Code a Codex výsledky behov z 18. decembra.
+Hodnotitelia našli v správe od lumo-cli nesprávny priemer, v popise nesprávne uvedenú kategóriu a v prehľade čísla zapísané priamo v kóde. Na desať úloh potreboval lumo-cli približne 23 minút a zostal najpomalší. Claude Code ohodnotil lumo-cli vyššie ako Codex (8,4 oproti 7,1). Codex ohodnotil seba vyššie ako lumo-cli (9,4 oproti 8,8). V porovnaní sa opäť použili výsledky oboch behov každého z agentov Claude Code a Codex z 18. decembra a jedného behu Lumo Code z 19. decembra.
 
 [Podrobný postup a výsledky porovnania](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
 
@@ -367,9 +367,9 @@ Plán ďalších testov
 
 ## benchmark.roadmap
 
-Od verzie 0.17.2 lumo-cli kontroluje výsledok pred oznámením, že prácu dokončil, a meria stránky už pri šírke 320 pixelov. Verzia 0.18.0 uchováva pracovné poznámky medzi krokmi, spája nezávislé volania nástrojov do jednej odpovede a upozorňuje na opakované volania.
+Od verzie 0.17.2 lumo-cli kontroluje výsledok pred oznámením, že prácu dokončil, a meria stránky už pri šírke 320 pixelov. Verzia 0.18 uchováva pracovné poznámky medzi krokmi, spája nezávislé volania nástrojov do jednej odpovede a upozorňuje na opakované volania.
 
-Po obnovení kvóty plánu chce projekt otestovať každý variant verzie 0.18 dvakrát. Ďalej plánuje overovať tvrdenia podľa údajov, znížiť počet krokov pri dlhých úlohách a zlepšiť spôsob, akým Lumo číta obrázky. Projekt nikdy neprispôsobuje zmeny úlohám testu. Všeobecné zmeny ponechá iba vtedy, ak hodnotenie naslepo zostane rovnaké alebo sa zlepší.
+Projekt plánuje porovnávať čísla a tvrdenia o údajoch s výsledkami výpočtov, znížiť počet krokov aj čas potrebný na dlhé úlohy a zlepšiť spôsob, akým Lumo číta obrázky. Projekt nikdy neprispôsobuje zmeny úlohám testu. Všeobecné zmeny ponechá iba vtedy, ak hodnotenie naslepo zostane rovnaké alebo sa zlepší.
 
 ## faq.title
 

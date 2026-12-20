@@ -6,15 +6,15 @@ CLI veikia „Linux“, „macOS“ ir „Windows“ sistemose. Ji užšifruoja 
 
 ## Diegimas ir naudojimas
 
-- [Diegimas ir komandos](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md): v0.18.0 instrukcijos apie užduočių planavimą, Proton Mail Bridge, Proton papildinius, paslaugų teikėjus ir Lumo API raktus.
+- [Diegimas ir komandos](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md): v0.18.1 instrukcijos apie užduočių planavimą, Proton Mail Bridge, Proton papildinius, paslaugų teikėjus ir Lumo API raktus.
 - [Paskelbtos laidos](https://github.com/brianidavide/lumo-cli/releases): Laidų aprašai ir savarankiškai veikiančios programos, skirtos „Linux“, „macOS“ ir „Windows“ sistemoms.
 
 ## Techninė dokumentacija
 
-- [Protokolo aprašas](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/docs/protocollo-lumo.md): Prisijungimas, pokalbių šifravimas, kvota ir paveikslų apdorojimas. Italų kalba.
-- [Papildinių vadovas](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/docs/plugin.md): Kaip įdiegti papildinius iš aplanko, Git saugyklos ar papildinių katalogo ir sukonfigūruoti papildinį darbui su lumo-cli.
-- [Agentų palyginimas](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md#benchmark) pateikia keturių agentų aklojo vertinimo balus už dešimt užduočių ir aprašo planuojamus darbus.
-- [Projekto planas](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/docs/ROADMAP.md): Projekto etapai, jų datos ir žinomi apribojimai.
+- [Protokolo aprašas](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/protocollo-lumo.md): Prisijungimas, pokalbių šifravimas, kvota ir paveikslų apdorojimas. Italų kalba.
+- [Papildinių vadovas](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/plugin.md): Kaip įdiegti papildinius iš aplanko, Git saugyklos ar papildinių katalogo ir sukonfigūruoti papildinį darbui su lumo-cli.
+- [Agentų palyginimas](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#benchmark) pateikia keturių agentų aklojo vertinimo balus už dešimt užduočių ir aprašo planuojamus darbus.
+- [Projekto planas](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/ROADMAP.md): Projekto etapai, jų datos ir žinomi apribojimai.
 
 ## Projektas
 
@@ -24,6 +24,6 @@ CLI veikia „Linux“, „macOS“ ir „Windows“ sistemose. Ji užšifruoja 
 
 ## Dažniausiai užduodami klausimai
 
-- [Ar lumo-cli yra mokama, ar jai reikia API kreditų?](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md#with-an-api-key): CLI yra nemokama atvirojo kodo programa. Pagal numatytąsias nuostatas CLI ir Lumo žiniatinklio programa naudoja tą pačią plano kvotą. Naudojant Lumo API raktą išskaičiuojami API kreditai.
-- [Kas tvarko mano Proton slaptažodį?](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md#how-it-works): Prie Proton prisijungiate naršyklėje. Proton tvarko jūsų slaptažodį, dviejų veiksnių tapatumo patvirtinimą ir prieigos raktus. CLI gauna seanso atpažinimo ženklus.
-- [Kur CLI saugo mano prisijungimo atpažinimo ženklus?](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md#where-the-session-is-stored): Jei prieinama macOS Keychain arba Linux Secret Service saugykla, CLI ją naudoja. „Windows“ sistemoje arba kai raktinės nėra, CLI įrašo atpažinimo ženklus į ~/.config/lumo-cli/session.json. Įrašytam Lumo API raktui naudojama ta pati saugykla, o saugant faile naudojamas api-key.json. Norėdami patikrinti, kuri saugykla naudojama, įvykdykite lumo-cli status.
+- [Ar lumo-cli yra mokama, ar jai reikia API kreditų?](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#with-an-api-key): CLI yra nemokama atvirojo kodo programa. Pagal numatytąsias nuostatas CLI ir Lumo žiniatinklio programa naudoja tą pačią plano kvotą. Naudojant Lumo API raktą išskaičiuojami API kreditai.
+- [Kas tvarko mano Proton slaptažodį?](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#how-it-works): Prie Proton prisijungiate naršyklėje. Proton tvarko jūsų slaptažodį, dviejų veiksnių tapatumo patvirtinimą ir prieigos raktus. CLI gauna seanso atpažinimo ženklus.
+- [Kur CLI saugo mano prisijungimo atpažinimo ženklus?](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#where-the-session-is-stored): Jei prieinama macOS Keychain arba Linux Secret Service saugykla, CLI ją naudoja. „Windows“ sistemoje arba kai raktinės nėra, CLI įrašo atpažinimo ženklus į ~/.config/lumo-cli/session.json. Įrašytam Lumo API raktui naudojama ta pati saugykla, o saugant faile naudojamas api-key.json. Norėdami patikrinti, kuri saugykla naudojama, įvykdykite lumo-cli status.

@@ -41,3 +41,9 @@ Le due segnalazioni di sintassi riguardano «disponibilità di Preview» e «gen
 Sui sette blocchi aggiornati o nuovi e sulla riga del benchmark in `llms.txt`, `controlli.py --lang it --tone sobrio` conta 566 parole e 33 frasi. Segnala una frase lunga nel menu, dove conta insieme le nove voci. Sintesi, prosa e vocabolario hanno zero segnalazioni.
 
 «Voto alla cieca» indica il giudizio sul lavoro anonimo, «posizione media» il posto in classifica. «Appunti di lavoro» indica ciò che la versione 0.18.0 conserva tra i passaggi. I voti e le posizioni usano la virgola decimale. Le quattro righe conservano nomi, versioni e diciture inglesi per modello e accesso. I comandi e le destinazioni dei link corrispondono alla fonte. Nessun dubbio aperto.
+
+## Aggiornamento 20/12 (benchmark 0.18)
+
+Sui due blocchi aggiornati, `controlli.py --lang it --tone sobrio` conta 407 parole e 24 frasi. Le due segnalazioni di sintesi riguardano i nomi ripetuti nel confronto fra i giudici e nella frase sulle prove riutilizzate. I nomi servono a distinguere chi ha assegnato ciascun voto e quali prove provengono dalle serie precedenti. Sintassi, prosa e vocabolario hanno zero segnalazioni.
+
+«Nel cruscotto alcune cifre erano inserite direttamente nel codice» rende *hardcoded dashboard figures*. I voti e le posizioni usano la virgola decimale. La roadmap distingue le funzioni già presenti dagli interventi previsti. Nessun dubbio aperto.

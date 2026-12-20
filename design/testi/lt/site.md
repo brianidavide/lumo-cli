@@ -350,14 +350,14 @@ Kiekvienas agentas gauna tą pačią užklausą ir tuos pačius failus naujame a
 
 | Agentas | Aklojo vertinimo balas (0–10) | Vidutinė vieta | Modelis ir prieiga |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8,9 | 1,6 | Opus |
-| Codex CLI 0.179.0 | 8,4 | 2,4 | gpt-6.2-astra, effort high |
-| lumo-cli 0.17.2 | 8,1 | 2,5 | `lumo-max`, Lumo plan |
-| Lumo Code 0.6.10 (Proton) | 7,3 | 3,5 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8,9 | 1,9 | Opus |
+| lumo-cli 0.18.1 | 8,6 | 2,2 | `lumo-max`, Lumo plan |
+| Codex CLI 0.179.0 | 8,3 | 2,5 | gpt-6.2-astra, effort high |
+| Lumo Code 0.6.10 (Proton) | 7,3 | 3,4 | `lumo-max`, Lumo API key |
 
-2026 m. gruodžio 19 d. pagal šių dešimties užduočių rezultatus lumo-cli atsiliko nuo Claude Code ir Codex, bet aplenkė Lumo Code. Lyginant tris agentus, lumo-cli 0.17.1 dviejų bandymų vidurkis buvo 7,9 balo. Įdiegus 0.17.2 versijos pataisas, įvertinimas siekė 8,0 balo, o pakartojus bandymą – 8,3. Lyginant keturis agentus, 0.17.2 versija gavo 8,1 balo.
+2026 m. gruodžio 20 d. palyginimas apėmė dešimt užduočių. Kiekvienas agentas kiekvieną užduotį atliko po du kartus. Pagal abiejų vertintojų balų vidurkį lumo-cli užėmė antrą vietą po Claude Code, aplenkusi Codex ir Lumo Code. Tai pirmas kartas, kai lumo-cli aplenkė Codex. Lyginant tris agentus, lumo-cli 0.17.1 vidutiniškai gavo 7,9 balo, o 0.17.2 – 8,0 balo ir 8,3 balo pakartojus bandymą. Lyginant keturis agentus, 0.17.2 gavo 8,1 balo, o 0.18.1 – 8,6 balo.
 
-Vertintojai aptiko teiginių, prieštaraujančių CSV duomenims, ir klaidingų skaičių suvestinėje. Jie taip pat pastebėjo, kad tarp žingsnių lumo-cli pametė ankstesnę išvadą. Kiekvienoje serijoje buvo vienas arba du bandymai. Vertintojų nuomonės skyrėsi, o lyginant pakartotinai to paties darbo įvertinimas kito iki 0,2 balo. Gruodžio 19 d. palyginimui panaudoti gruodžio 18 d. Claude Code ir Codex bandymų rezultatai.
+Vertintojai lumo-cli ataskaitoje rado klaidingą vidurkį, o iliustracijos apraše buvo nurodyta ne ta kategorija. Suvestinės skaičiai buvo įrašyti tiesiai į kodą. Dešimčiai užduočių lumo-cli ir toliau sugaišo daugiausia laiko – apie 23 minutes. Claude Code skyrė lumo-cli 8,4 balo, o Codex – 7,1. Codex sau skyrė 9,4 balo, o lumo-cli – 8,8. Palyginimui pakartotinai panaudoti abiejų gruodžio 18 d. Claude Code bandymų, abiejų tos pačios dienos Codex bandymų ir vieno gruodžio 19 d. Lumo Code bandymo rezultatai.
 
 [Išsamus palyginimo metodikos ir rezultatų aprašas](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
 
@@ -367,9 +367,9 @@ Tolesnių darbų planas
 
 ## benchmark.roadmap
 
-Nuo 0.17.2 versijos lumo-cli patikrina darbą prieš pranešdama, kad jį baigė, ir matuoja puslapius nuo 320 pikselių pločio. 0.18.0 versija išsaugo darbo užrašus tarp žingsnių, nepriklausomus įrankių iškvietimus sugrupuoja viename atsakyme ir įspėja apie pasikartojančius iškvietimus.
+Nuo 0.17.2 versijos lumo-cli patikrina darbą prieš pranešdama, kad jį baigė, ir matuoja puslapius nuo 320 pikselių pločio. 0.18 versija išsaugo darbo užrašus tarp žingsnių, nepriklausomus įrankių iškvietimus sugrupuoja viename atsakyme ir įspėja apie pasikartojančius iškvietimus.
 
-Atsinaujinus plano kvotai, projekto autoriai numato po du bandymus su kiekvienu 0.18 variantu. Jie taip pat planuoja tikrinti teiginius pagal duomenis, mažinti žingsnių skaičių ilgose užduotyse ir tobulinti Lumo gebėjimą skaityti vaizdus. Pakeitimų autoriai niekada nederina prie palyginimo užduočių. Bendro pobūdžio pakeitimus jie palieka tik tada, kai aklojo vertinimo balai išlieka tokie patys arba pagerėja.
+Projekto autoriai planuoja pagal skaičiavimus tikrinti skaičius ir teiginius, mažinti ilgų užduočių žingsnių skaičių bei trukmę ir tobulinti Lumo gebėjimą skaityti vaizdus. Pakeitimų autoriai niekada nederina prie palyginimo užduočių. Bendro pobūdžio pakeitimus jie palieka tik tada, kai aklojo vertinimo balai išlieka tokie patys arba pagerėja.
 
 ## faq.title
 

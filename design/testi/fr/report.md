@@ -36,3 +36,9 @@ Dans le passage sur la touche Enter, « votre message devient la requête suivan
 Les sept blocs concernés et la ligne de `llms.txt` ont été comparés à l’anglais. Les quatre agents et les huit valeurs de note et de rang concordent, avec la virgule décimale en français. Les quatre cellules « Modèle et accès » gardent les libellés anglais que vérifie la compilation. Les sept commandes du passage sur la clé API sont identiques à celles de la source.
 
 Le texte conserve le vouvoiement. « Note à l’aveugle » indique que les juges ignorent quel agent a produit chaque résultat. Le français ne figure pas parmi les langues de `controlli.py`. La relecture a porté sur les conditions d’affichage des crédits, la chronologie des essais et la distinction entre versions publiées et travaux prévus. Aucun doute en suspens.
+
+## Aggiornamento 20/12 (benchmark 0.18)
+
+Les deux blocs suivent la structure de l’anglais. Les quatre lignes du tableau conservent les noms, les versions et les libellés d’accès de la source. Les huit valeurs de note et de rang utilisent la virgule décimale. Le lien mène à la même section du README.
+
+Le français ne figure pas parmi les langues de `controlli.py`. La relecture a porté sur les deux essais par agent, les notes attribuées par chaque juge et les dates des essais réutilisés. « Inscrits en dur » désigne les chiffres saisis directement dans le tableau de bord. Le verbe « prévoir » distingue les travaux à venir des changements déjà livrés. Aucun doute en suspens.
