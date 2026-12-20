@@ -6,15 +6,15 @@ Käsureaprogramm töötab Linuxis, macOS-is ja Windowsis. See krüptib iga Lumol
 
 ## Paigaldamine ja kasutamine
 
-- [Paigaldamine ja käsud](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md): versiooni v0.18.0 juhised ajastatud tööde, Proton Mail Bridge’i, Protoni pistikprogrammide, teenusepakkujate ja Lumo API-võtmete kasutamiseks.
+- [Paigaldamine ja käsud](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md): versiooni v0.18.1 juhised ajastatud tööde, Proton Mail Bridge’i, Protoni pistikprogrammide, teenusepakkujate ja Lumo API-võtmete kasutamiseks.
 - [Väljalasked](https://github.com/brianidavide/lumo-cli/releases): väljalaskemärkmed ja eraldiseisvad programmid Linuxile, macOS-ile ja Windowsile.
 
 ## Tehniline dokumentatsioon
 
-- [Protokolli kirjeldus](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/docs/protocollo-lumo.md): sisselogimine, vestluse krüptimine, kvoot ja piltide töötlemine. Itaalia keeles.
-- [Pistikprogrammide juhend](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/docs/plugin.md): kuidas paigaldada pistikprogramme kaustast, Giti hoidlast või pistikprogrammide kataloogist ja seadistada pistikprogrammi lumo-cli jaoks.
-- [Agentide võrdlus](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md#benchmark) annab ülevaate nelja agendi pimehindamise tulemustest kümnel ülesandel ja edasistest plaanidest.
-- [Tegevuskava](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/docs/ROADMAP.md): kuupäevadega vahe-eesmärgid ja teadaolevad piirangud.
+- [Protokolli kirjeldus](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/protocollo-lumo.md): sisselogimine, vestluse krüptimine, kvoot ja piltide töötlemine. Itaalia keeles.
+- [Pistikprogrammide juhend](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/plugin.md): kuidas paigaldada pistikprogramme kaustast, Giti hoidlast või pistikprogrammide kataloogist ja seadistada pistikprogrammi lumo-cli jaoks.
+- [Agentide võrdlus](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#benchmark) annab ülevaate nelja agendi pimehindamise tulemustest kümnel ülesandel ja edasistest plaanidest.
+- [Tegevuskava](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/ROADMAP.md): kuupäevadega vahe-eesmärgid ja teadaolevad piirangud.
 
 ## Projekt
 
@@ -24,6 +24,6 @@ Käsureaprogramm töötab Linuxis, macOS-is ja Windowsis. See krüptib iga Lumol
 
 ## Korduma kippuvad küsimused
 
-- [Kas lumo-cli on tasuline või vajab API-krediiti?](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md#with-an-api-key): Käsureaprogramm on tasuta ja avatud lähtekoodiga. Vaikimisi kasutab see Lumo veebirakendusega sama paketikvooti. Lumo API-võtmega kulub API-krediiti.
-- [Kes töötleb minu Protoni parooli?](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md#how-it-works): Logid brauseris oma Protoni kontole sisse. Parooli, kaheastmelise autentimise ja pääsuvõtmetega tegeleb Proton. Käsureaprogramm saab seansitõendid.
-- [Kus hoiab käsureaprogramm minu sisselogimistõendeid?](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md#where-the-session-is-stored): Võimaluse korral kasutab käsureaprogramm teenust macOS Keychain või Linux Secret Service. Windowsis või võtmehoidla puudumisel salvestab programm tõendid faili ~/.config/lumo-cli/session.json. Salvestatud Lumo API-võtit hoitakse samas hoidlas, faili salvestamisel on kasutusel api-key.json. Hoidlat saad kontrollida käsuga lumo-cli status.
+- [Kas lumo-cli on tasuline või vajab API-krediiti?](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#with-an-api-key): Käsureaprogramm on tasuta ja avatud lähtekoodiga. Vaikimisi kasutab see Lumo veebirakendusega sama paketikvooti. Lumo API-võtmega kulub API-krediiti.
+- [Kes töötleb minu Protoni parooli?](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#how-it-works): Logid brauseris oma Protoni kontole sisse. Parooli, kaheastmelise autentimise ja pääsuvõtmetega tegeleb Proton. Käsureaprogramm saab seansitõendid.
+- [Kus hoiab käsureaprogramm minu sisselogimistõendeid?](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#where-the-session-is-stored): Võimaluse korral kasutab käsureaprogramm teenust macOS Keychain või Linux Secret Service. Windowsis või võtmehoidla puudumisel salvestab programm tõendid faili ~/.config/lumo-cli/session.json. Salvestatud Lumo API-võtit hoitakse samas hoidlas, faili salvestamisel on kasutusel api-key.json. Hoidlat saad kontrollida käsuga lumo-cli status.

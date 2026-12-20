@@ -38,3 +38,7 @@ Ingen nye faktuelle oplysninger eller åbne spørgsmål.
 De syv berørte blokke og benchmarklinjen i `llms.txt` er gennemlæst manuelt i samme du-form som resten af siden. `controlli.py` understøtter ikke dansk. Værktøjets tællerutiner gav 480 ord og 32 sætningssegmenter, ingen over 28 ord. Optællingen omfatter linktekster, men udelader linkmål, kode og tabellen.
 
 »Point ved blindbedømmelse« angiver både, hvad tallet måler, og hvordan bedømmerne fik resultaterne forelagt. De fire datarækker svarer til de engelske, med decimalkomma i point og placeringer. Kommandoer, linkmål og antal afsnit er kontrolleret mod den engelske tekst. Ingen åbne spørgsmål.
+
+## Aggiornamento 20/12 (benchmark 0.18)
+
+Begge blokke er sammenholdt med den engelske tekst. Resultaterne har fire afsnit og en tabel med fire datarækker. Planen har to afsnit. Alle otte tal i tabellen og linket til README er kontrolleret. Teksten bevarer den nøgterne tone og betegnelserne »point ved blindbedømmelse« og »gennemsnitlig placering«. Den sproglige gennemgang er foretaget manuelt, da `controlli.py` ikke understøtter dansk.

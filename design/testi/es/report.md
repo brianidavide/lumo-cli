@@ -54,3 +54,7 @@ Se mantuvo el tuteo. «Steers the current reply» se tradujo como «Lumo tiene e
 Se revisaron siete bloques de la página y una línea de `llms.txt`. Los siete bloques suman 522 palabras y la línea del índice, 20. El recuento incluye las etiquetas de los enlaces, excluye la tabla y los destinos de los enlaces y cuenta cada fragmento de código en línea como una palabra. Los otros 65 bloques de la página conservan su texto. Las cuatro filas y las dos columnas de cifras coinciden con el original, con coma decimal en español.
 
 Se mantuvo el tuteo en las instrucciones sobre la clave. «Nota a ciegas» es la nota que asigna cada evaluador sin saber qué agente entregó el trabajo. «Puesto medio» indica la posición en la clasificación. Los valores de la columna «Modelo y acceso» conservan la forma inglesa. Como `controlli.py` no admite español, la revisión lingüística se hizo por lectura y cotejo con el original. No quedan dudas de traducción.
+
+## Aggiornamento 20/12 (benchmark 0.18)
+
+Se cotejaron los dos bloques con el original inglés. El bloque de resultados tiene cuatro párrafos y una tabla con cuatro filas de datos. La hoja de ruta tiene dos párrafos. Se comprobaron los ocho valores numéricos de la tabla y el destino del enlace al README. Se mantuvieron el tono sobrio y los términos «nota a ciegas» y «puesto medio». La revisión lingüística se hizo por lectura, ya que `controlli.py` no admite español.

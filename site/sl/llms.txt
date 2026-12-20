@@ -6,15 +6,15 @@ CLI deluje v sistemih Linux, macOS in Windows. Pri vsaki zahtevi za Lumo šifrir
 
 ## Namestitev in uporaba
 
-- [Namestitev in ukazi](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md): Navodila za v0.18.0 za načrtovana opravila, Proton Mail Bridge, vtičnike Proton, ponudnike in ključe za Lumo API.
+- [Namestitev in ukazi](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md): Navodila za v0.18.1 za načrtovana opravila, Proton Mail Bridge, vtičnike Proton, ponudnike in ključe za Lumo API.
 - [Objavljene izdaje](https://github.com/brianidavide/lumo-cli/releases): Opombe ob izdajah in samostojne različice za prenos za Linux, macOS in Windows.
 
 ## Tehnična dokumentacija
 
-- [Opombe o protokolu](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/docs/protocollo-lumo.md): Prijava, šifriranje klepeta, kvote in obdelava slik. V italijanščini.
-- [Vodnik za vtičnike](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/docs/plugin.md): Kako namestite vtičnik iz mape ali repozitorija Git ali pa s tržnice in ga nastavite za lumo-cli.
-- [Primerjava agentov](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md#benchmark) primerja slepe ocene štirih agentov pri desetih nalogah in opisuje načrtovano delo.
-- [Načrt razvoja](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/docs/ROADMAP.md): Mejniki z datumi in znane omejitve.
+- [Opombe o protokolu](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/protocollo-lumo.md): Prijava, šifriranje klepeta, kvote in obdelava slik. V italijanščini.
+- [Vodnik za vtičnike](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/plugin.md): Kako namestite vtičnik iz mape ali repozitorija Git ali pa s tržnice in ga nastavite za lumo-cli.
+- [Primerjava agentov](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#benchmark) primerja slepe ocene štirih agentov pri desetih nalogah in opisuje načrtovano delo.
+- [Načrt razvoja](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/ROADMAP.md): Mejniki z datumi in znane omejitve.
 
 ## Projekt
 
@@ -24,6 +24,6 @@ CLI deluje v sistemih Linux, macOS in Windows. Pri vsaki zahtevi za Lumo šifrir
 
 ## Pogosta vprašanja
 
-- [Ali je lumo-cli plačljiv in ali zanj potrebujem dobroimetje za API?](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md#with-an-api-key): CLI je brezplačen in odprtokoden. Privzeto uporablja isto kvoto paketa kot spletna aplikacija Lumo. Uporaba ključa za Lumo API porablja dobroimetje za API.
-- [Kdo obdeluje moje geslo za Proton?](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md#how-it-works): V račun Proton se prijavite v brskalniku. Za geslo, dvofaktorsko preverjanje pristnosti in ključe za dostop poskrbi Proton. CLI prejme žetone seje.
-- [Kje CLI hrani moje prijavne žetone?](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md#where-the-session-is-stored): CLI uporablja macOS Keychain ali Linux Secret Service, če je ustrezna storitev na voljo. V sistemu Windows ali brez shrambe ključev žetone shrani v ~/.config/lumo-cli/session.json. Shranjeni ključ za Lumo API uporablja isto shrambo, pri shranjevanju v datoteko pa api-key.json. Z ukazom lumo-cli status preverite, katera shramba je v uporabi.
+- [Ali je lumo-cli plačljiv in ali zanj potrebujem dobroimetje za API?](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#with-an-api-key): CLI je brezplačen in odprtokoden. Privzeto uporablja isto kvoto paketa kot spletna aplikacija Lumo. Uporaba ključa za Lumo API porablja dobroimetje za API.
+- [Kdo obdeluje moje geslo za Proton?](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#how-it-works): V račun Proton se prijavite v brskalniku. Za geslo, dvofaktorsko preverjanje pristnosti in ključe za dostop poskrbi Proton. CLI prejme žetone seje.
+- [Kje CLI hrani moje prijavne žetone?](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#where-the-session-is-stored): CLI uporablja macOS Keychain ali Linux Secret Service, če je ustrezna storitev na voljo. V sistemu Windows ali brez shrambe ključev žetone shrani v ~/.config/lumo-cli/session.json. Shranjeni ključ za Lumo API uporablja isto shrambo, pri shranjevanju v datoteko pa api-key.json. Z ukazom lumo-cli status preverite, katera shramba je v uporabi.

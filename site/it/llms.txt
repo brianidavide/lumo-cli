@@ -6,15 +6,15 @@ La CLI funziona su Linux, macOS e Windows. Cifra il contenuto dei messaggi in og
 
 ## Installazione e uso
 
-- [Installazione e comandi](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md): istruzioni per la versione v0.18.0 su attività pianificate, Proton Mail Bridge, plugin Proton, fornitori e chiavi API Lumo.
+- [Installazione e comandi](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md): istruzioni per la versione v0.18.1 su attività pianificate, Proton Mail Bridge, plugin Proton, fornitori e chiavi API Lumo.
 - [Versioni pubblicate](https://github.com/brianidavide/lumo-cli/releases): note di rilascio ed eseguibili autonomi per Linux, macOS e Windows.
 
 ## Documentazione tecnica
 
-- [Note sul protocollo](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/docs/protocollo-lumo.md): accesso, cifratura della chat, quote e gestione delle immagini. In italiano.
-- [Guida ai plugin](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/docs/plugin.md): come installare un plugin da una cartella, da un repository Git o da un marketplace e configurarlo per lumo-cli.
-- Il [benchmark degli agenti](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md#benchmark) confronta i voti assegnati alla cieca a quattro agenti su dieci compiti e descrive il lavoro previsto.
-- [Roadmap](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/docs/ROADMAP.md): tappe con relative date e limiti noti.
+- [Note sul protocollo](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/protocollo-lumo.md): accesso, cifratura della chat, quote e gestione delle immagini. In italiano.
+- [Guida ai plugin](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/plugin.md): come installare un plugin da una cartella, da un repository Git o da un marketplace e configurarlo per lumo-cli.
+- Il [benchmark degli agenti](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#benchmark) confronta i voti assegnati alla cieca a quattro agenti su dieci compiti e descrive il lavoro previsto.
+- [Roadmap](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/ROADMAP.md): tappe con relative date e limiti noti.
 
 ## Progetto
 
@@ -24,6 +24,6 @@ La CLI funziona su Linux, macOS e Windows. Cifra il contenuto dei messaggi in og
 
 ## Domande frequenti
 
-- [lumo-cli è a pagamento o richiede crediti API?](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md#with-an-api-key): La CLI è gratuita e open source. Per impostazione predefinita condivide la quota del piano con l’app web di Lumo. Se usi una chiave API Lumo, consumi crediti API.
-- [Chi gestisce la mia password Proton?](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md#how-it-works): Accedi a Proton dal browser. Proton gestisce la password, l’autenticazione a due fattori e le passkey. La CLI riceve i token di sessione.
-- [Dove salva la CLI i miei token di accesso?](https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md#where-the-session-is-stored): La CLI usa macOS Keychain o Linux Secret Service quando disponibili. Su Windows o in assenza di un portachiavi, salva i token in ~/.config/lumo-cli/session.json. Per le chiavi API Lumo usa lo stesso archivio e, se salva su file, usa api-key.json. Esegui lumo-cli status per verificare quale archivio è in uso.
+- [lumo-cli è a pagamento o richiede crediti API?](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#with-an-api-key): La CLI è gratuita e open source. Per impostazione predefinita condivide la quota del piano con l’app web di Lumo. Se usi una chiave API Lumo, consumi crediti API.
+- [Chi gestisce la mia password Proton?](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#how-it-works): Accedi a Proton dal browser. Proton gestisce la password, l’autenticazione a due fattori e le passkey. La CLI riceve i token di sessione.
+- [Dove salva la CLI i miei token di accesso?](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#where-the-session-is-stored): La CLI usa macOS Keychain o Linux Secret Service quando disponibili. Su Windows o in assenza di un portachiavi, salva i token in ~/.config/lumo-cli/session.json. Per le chiavi API Lumo usa lo stesso archivio e, se salva su file, usa api-key.json. Esegui lumo-cli status per verificare quale archivio è in uso.

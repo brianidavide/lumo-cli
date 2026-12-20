@@ -2,7 +2,7 @@
 <html lang="ga" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="lumo-cli-version" content="0.18.0">
+<meta name="lumo-cli-version" content="0.18.1">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="text-scale" content="scale">
 <title>lumo-cli | Gníomhaire CLI neamhoifigiúil do Proton Lumo</title>
@@ -78,7 +78,7 @@
 <meta name="twitter:description" content="Léigh is athraigh comhaid áitiúla le Proton Lumo ar Linux, macOS nó Windows. CLI neamhspleách. Plean mar réamhshocrú nó eochair API a ídíonn creidiúintí.">
 <meta name="twitter:image" content="https://brianidavide.github.io/lumo-cli/assets/og.png">
 <meta name="twitter:image:alt" content="lumo-cli. Gníomhaire neamhoifigiúil teirminéil do Proton Lumo.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.18.0","description":"Gníomhaire CLI neamhoifigiúil Proton Lumo. Léamh is leasú comhad, cuardach cóid is gréasáin, rith orduithe. Scríobh, taighde, forbairt. Plean/eochair API.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"Íoslódáil lumo-cli","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/ga/","inLanguage":"ga","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.18.1","description":"Gníomhaire CLI neamhoifigiúil Proton Lumo. Léamh is leasú comhad, cuardach cóid is gréasáin, rith orduithe. Scríobh, taighde, forbairt. Plean/eochair API.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"Íoslódáil lumo-cli","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/ga/","inLanguage":"ga","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"An gcosnaíonn lumo-cli airgead nó an dteastaíonn creidiúintí API uaidh?","acceptedAnswer":{"@type":"Answer","text":"Tá an CLI saor in aisce agus tá a chód foinseach oscailte. De réir réamhshocraithe, úsáideann sé an cuóta céanna ón bplean agus a úsáideann aip ghréasáin Lumo. Má úsáideann tú eochair API Lumo, ídítear creidiúintí API."}},{"@type":"Question","name":"Cé a láimhseálann m’fhocal faire Proton?","acceptedAnswer":{"@type":"Answer","text":"Síníonn tú isteach le Proton i mbrabhsálaí. Láimhseálann Proton d’fhocal faire, fíordheimhniú dhá fhachtóir agus d’eochracha rochtana. Faigheann an CLI comharthaí seisiúin."}},{"@type":"Question","name":"Cá gcoinníonn an CLI mo chomharthaí sínithe isteach?","acceptedAnswer":{"@type":"Answer","text":"Úsáideann an CLI macOS Keychain nó Linux Secret Service nuair atá siad ar fáil. Ar Windows, nó mura bhfuil fáinne eochracha ar fáil, sábhálann sé na comharthaí in ~/.config/lumo-cli/session.json. Úsáidtear an stór céanna d’eochair API Lumo a shábhálann tú. Má úsáidtear comhad, sábháltar an eochair in api-key.json. Rith lumo-cli status chun an stór a sheiceáil."}}],"url":"https://brianidavide.github.io/lumo-cli/ga/","inLanguage":"ga"}</script>
 <link rel="stylesheet" href="../assets/fonts.css?v=2b8a0a0f">
 <link rel="stylesheet" href="../assets/tokens.css?v=a325ab0b">
@@ -90,10 +90,10 @@
 <a class="salta" href="#principale">Léim go dtí an <span class="intero">t-ábhar</span></a>
 
 <header class="testata entra" style="--i:0">
-  <a class="marchio" href="./" aria-label="lumo-cli v0.18.0">
+  <a class="marchio" href="./" aria-label="lumo-cli v0.18.1">
     <span class="marchio__gatto" aria-hidden="true"> /\_/\
 ( •ᴥ• )</span>
-    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.18.0</span></span>
+    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.18.1</span></span>
   </a>
   <div class="testata__voci">
     <nav class="menu" aria-label="Rannáin an leathanaigh" data-aperto="false">
@@ -151,7 +151,7 @@
 <section class="eroe" aria-labelledby="titolo">
   <div class="eroe__testo">
     <h1 class="titolo entra" id="titolo" style="--i:1"><span class="titolo__nome">lumo-cli</span>, gníomhaire neamhoifigiúil do Proton Lumo sa teirminéal</h1>
-    <p class="guida entra" style="--i:2">Is tionscadal neamhspleách é <span class="intero">lumo-cli</span> agus níl sé cleamhnaithe le Proton. Le do phlean Lumo nó le heochair API Lumo, is féidir leat comhaid tionscadail a léamh agus a chur in eagar, an cód a chuardach agus orduithe a rith. Baineann an treoir seo le v0.18.0.</p>
+    <p class="guida entra" style="--i:2">Is tionscadal neamhspleách é <span class="intero">lumo-cli</span> agus níl sé cleamhnaithe le Proton. Le do phlean Lumo nó le heochair API Lumo, is féidir leat comhaid tionscadail a léamh agus a chur in eagar, an cód a chuardach agus orduithe a rith. Baineann an treoir seo le v0.18.1.</p>
     <div class="azioni entra" style="--i:3">
       <a class="comando" href="#installtitle">Suiteáil ar Linux, macOS nó Windows <span class="comando__freccia" aria-hidden="true">↓</span></a>
       <div class="riga-comando"><code class="riga-comando__testo" id="cmd-npm">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm" aria-label="Cóipeáil go dtí an ghearrthaisce"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
@@ -169,8 +169,8 @@
           <span class="banner__largo banner__gatto"><span class="t-violetto">  /\_/\  </span>
 <span class="t-viola"> ( •ᴥ• ) </span>
 <span class="t-viola"> ╰─────╯ </span></span>
-          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.0</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
-          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.0</span>
+          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.1</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
+          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.1</span>
 lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span>
         </div>
         <div data-righe>
@@ -229,7 +229,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
           <div class="riga-comando riga-comando--largo"><code class="riga-comando__testo" id="cmd-npm-2">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm-2" aria-label="Cóipeáil go dtí an ghearrthaisce"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
         </div>
         <div class="schede__pannello" role="tabpanel" id="p-arch" aria-labelledby="s-arch" tabindex="0">
-          <p>Chun é a shuiteáil gan Node.js, <a href="https://github.com/brianidavide/lumo-cli/releases/latest">íoslódáil cartlann v0.18.0 do do chóras</a>.</p>
+          <p>Chun é a shuiteáil gan Node.js, <a href="https://github.com/brianidavide/lumo-cli/releases/latest">íoslódáil cartlann v0.18.1 do do chóras</a>.</p>
           <table class="archivi">
             <thead><tr><th scope="col">Córas</th><th scope="col">Deireadh ainm na cartlainne</th></tr></thead>
             <tbody>
@@ -244,7 +244,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
         </div>
         <div class="schede__pannello" role="tabpanel" id="p-src" aria-labelledby="s-src" tabindex="0">
           <p>Tóg an leagan seo ón gcód foinseach le Node.js 22 nó leagan níos déanaí.</p>
-          <div class="blocco-comandi"><pre><code id="cmd-src">git clone --branch v0.18.0 https://github.com/brianidavide/lumo-cli.git
+          <div class="blocco-comandi"><pre><code id="cmd-src">git clone --branch v0.18.1 https://github.com/brianidavide/lumo-cli.git
 cd lumo-cli
 npm install
 npm run build
@@ -298,7 +298,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
           <p class="riga"><span class="t-debole">$</span> lumo-cli status</p>
           <p class="riga">Session: <span class="t-debole">…</span> · stored in <span class="t-debole">…</span></p>
           <p class="riga"><span class="t-debole">$</span> lumo-cli</p>
-          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.0</span></p>
+          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.1</span></p>
           <p class="riga">lumo-max <span class="t-debole">·</span> ask <span class="t-debole">·</span> <span class="t-debole">~/project</span></p>
         </div>
       </div>
@@ -377,7 +377,7 @@ lumo-cli export --json</code></pre><button class="copia" type="button" data-copi
       <div class="viaggio__lato viaggio__lato--la">
         <p class="viaggio__dove">Sonraí a sheoltar chuig Lumo <code>lumo.proton.me</code></p>
         <p>I seisiún Lumo, ritheann na huirlisí comhad agus blaoisce go háitiúil agus seolann siad na torthaí ar ais chuig Lumo. I gcás gach iarratais sa chomhrá, criptíonn an CLI ábhar na dteachtaireachtaí le heochair nua <span class="intero">AES-GCM</span> agus criptíonn sé an eochair sin do Lumo.</p>
-        <p>Seoltar sainmhínithe na <span class="intero">n-uirlisí</span>, sainmhínithe MCP san áireamh, lasmuigh den ábhar criptithe. Ná cuir rúin iontu. Is féidir le crúcaí agus freastalaithe MCP teagmháil a dhéanamh le seirbhísí eile. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.0/docs/protocollo-lumo.md">Nótaí faoin bprótacal (in Iodáilis)</a></p>
+        <p>Seoltar sainmhínithe na <span class="intero">n-uirlisí</span>, sainmhínithe MCP san áireamh, lasmuigh den ábhar criptithe. Ná cuir rúin iontu. Is féidir le crúcaí agus freastalaithe MCP teagmháil a dhéanamh le seirbhísí eile. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/protocollo-lumo.md">Nótaí faoin bprótacal (in Iodáilis)</a></p>
         <p>Le <code>--provider</code>, faigheann an tseirbhís atá comhoiriúnach le OpenAI a roghnaíonn tú na teachtaireachtaí agus torthaí na <span class="intero">n-uirlisí</span> mar JSON, gan criptiú teachtaireachtaí Lumo. Mar shampla, is féidir leat samhlacha Ollama a liostú agus seisiún a thosú.</p>
         <div class="blocco-comandi"><pre><code id="cmd-providers">lumo-cli models --provider ollama
 lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="button" data-copia="cmd-providers" aria-label="Cóipeáil go dtí an ghearrthaisce"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
@@ -411,7 +411,7 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
       </div>
       <p>Is féidir le cláir a úsáideann formáid JSON Claude Code, le líne ar leith do gach oibiacht, an CLI a thosú leis na roghanna seo.</p>
       <div class="riga-comando"><code class="riga-comando__testo" id="cmd-stream">lumo-cli --input-format stream-json --output-format stream-json</code><button class="copia" type="button" data-copia="cmd-stream" aria-label="Cóipeáil go dtí an ghearrthaisce"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.0/integrations/reasonance/lumo.json">Sampla cumraíochta do Reasonance</a></p>
+      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/integrations/reasonance/lumo.json">Sampla cumraíochta do Reasonance</a></p>
     </div>
   </div>
 </section>
@@ -449,7 +449,7 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
       <p>Má tá plean in úsáid agat, ídítear teachtaireacht amháin in aghaidh gach babhta, gach céim de chuid foghníomhaire san áireamh. Cosnaíonn teideal uathoibríoch teachtaireacht Lite amháin. Úsáid <code>--no-title</code> chun na teidil sin a fhágáil ar lár. Cuir isteach <code>/limits</code> chun iarmhéid an phlean a sheiceáil.</p>
         <p>Úsáideann Lumo uirlisí go dtí gur féidir leis freagra a thabhairt. De réir réamhshocraithe, níl teorainn le líon na gcéimeanna. Stopann sé má dhéantar an glao céanna den chúigiú huair agus má fhaightear an toradh céanna. Stopann sé freisin má bhíonn líon na dteachtaireachtaí atá fágtha ar an bplean cothrom leis an gcúlchiste (50 de réir réamhshocraithe) nó faoina bhun. I seisiún idirghníomhach, fiafraíonn an CLI díot ar mhaith leat leanúint ar aghaidh. Socraigh an cúlchiste le <code>--quota-reserve &lt;n&gt;</code> nó cuir teorainn le líon na gcéimeanna le <code>--max-turns &lt;n&gt;</code>.</p>
         <p>Má chuirtear isteach ar fhreagra toisc an teorainn faid a bheith sroichte, leanann Lumo leis. Léiríonn an líne stádais cé mhéad den chomhthéacs atá in úsáid, íomhánna san áireamh. Ag 85% de réir réamhshocraithe, glanann an CLI seaníomhánna agus <span class="intero">sean-aschur</span> na <span class="intero">n-uirlisí</span> gan teachtaireacht a ídiú. Más gá, déanann sé achoimre ar na teachtaireachtaí níos sine ar chostas teachtaireachta amháin ón bplean agus coinníonn sé an <span class="intero">t-iarratas</span> agus na céimeanna is déanaí. Má bhíonn céim fós rófhada don fhuinneog chomhthéacs, déanann an CLI spás agus baineann sé triail eile aisti. Le linn an tseisiúin, aisghabhann <code>read_output</code> na codanna a fágadh ar lár i dtorthaí fada.</p>
-      <p>Deir an tionscadal go bhféadfaí úsáid atá i bhfad thar an ngnáthleibhéal a mheas mar úsáid iomarcach. Féadfaidh athruithe ar an tseirbhís cur isteach ar oibriú an CLI. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.0/docs/ROADMAP.md">Plean forbartha an tionscadail</a></p>
+      <p>Deir an tionscadal go bhféadfaí úsáid atá i bhfad thar an ngnáthleibhéal a mheas mar úsáid iomarcach. Féadfaidh athruithe ar an tseirbhís cur isteach ar oibriú an CLI. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/ROADMAP.md">Plean forbartha an tionscadail</a></p>
         <p>Má tá plean in úsáid agat, déan an freagra deireanach a rátáil le <code>/feedback up</code> nó <code>/feedback down</code>. Ní fhaigheann Proton an <span class="intero">t-iarratas</span> agus an freagra ach le do thoiliú. Úsáid <code>/sign on</code> chun Lumo a chur leis mar chomhúdar nuair a ritheann tú gnáthordú <code>git commit</code>.</p>
     </div>
   </div>
@@ -465,19 +465,19 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
         <caption class="solo-lettori">Léiríonn an tábla meánghrád an mheasúnaithe dhaill agus meánáit gach ceann de na ceithre ghníomhaire ar dheich dtasc, mar aon lena shamhail agus a mhodh rochtana.</caption>
         <thead role="rowgroup"><tr role="row" style="--r:1"><th scope="col" role="columnheader">Gníomhaire</th><th scope="col" role="columnheader" data-col="media">Grád sa mheasúnú dall (0–10)</th><th scope="col" role="columnheader">Meánáit</th><th scope="col" role="columnheader">Samhail agus rochtain</th></tr></thead>
         <tbody role="rowgroup">
-          <tr role="row" style="--r:2"><th scope="row" role="rowheader">Claude Code 2.1.353</th><td role="cell" data-col="media" data-barra="0.89">8.9</td><td role="cell">1.6</td><td role="cell">Opus</td></tr>
-          <tr role="row" style="--r:3"><th scope="row" role="rowheader">Codex CLI 0.179.0</th><td role="cell" data-col="media" data-barra="0.8400000000000001">8.4</td><td role="cell">2.4</td><td role="cell"><span class="intero">gpt-6</span>.<span class="intero">2-astra</span>, effort high</td></tr>
-          <tr role="row" style="--r:4"><th scope="row" role="rowheader"><span class="intero">lumo-cli</span> 0.17.2</th><td role="cell" data-col="media" data-barra="0.8099999999999999">8.1</td><td role="cell">2.5</td><td role="cell"><code>lumo-max</code>, Lumo plan</td></tr>
-          <tr role="row" style="--r:5"><th scope="row" role="rowheader">Lumo Code 0.6.10 (Proton)</th><td role="cell" data-col="media" data-barra="0.73">7.3</td><td role="cell">3.5</td><td role="cell"><code>lumo-max</code>, Lumo API key</td></tr>
+          <tr role="row" style="--r:2"><th scope="row" role="rowheader">Claude Code 2.1.353</th><td role="cell" data-col="media" data-barra="0.89">8.9</td><td role="cell">1.9</td><td role="cell">Opus</td></tr>
+          <tr role="row" style="--r:3"><th scope="row" role="rowheader"><span class="intero">lumo-cli</span> 0.18.1</th><td role="cell" data-col="media" data-barra="0.86">8.6</td><td role="cell">2.2</td><td role="cell"><code>lumo-max</code>, Lumo plan</td></tr>
+          <tr role="row" style="--r:4"><th scope="row" role="rowheader">Codex CLI 0.179.0</th><td role="cell" data-col="media" data-barra="0.8300000000000001">8.3</td><td role="cell">2.5</td><td role="cell"><span class="intero">gpt-6</span>.<span class="intero">2-astra</span>, effort high</td></tr>
+          <tr role="row" style="--r:5"><th scope="row" role="rowheader">Lumo Code 0.6.10 (Proton)</th><td role="cell" data-col="media" data-barra="0.73">7.3</td><td role="cell">3.4</td><td role="cell"><code>lumo-max</code>, Lumo API key</td></tr>
         </tbody>
       </table>
     </div>
-    <p>Ar an <span class="intero">19 Nollaig 2026</span>, tháinig <span class="intero">lumo-cli</span> i ndiaidh Claude Code agus Codex ach roimh Lumo Code ar na deich dtasc seo. Sa chomparáid idir trí ghníomhaire, fuair <span class="intero">lumo-cli</span> 0.17.1 meánghrád 7.9 thar dhá rith. Le ceartúcháin 0.17.2, fuair sé 8.0 agus ansin 8.3 sa dara rith. Fuair 0.17.2 grád 8.1 sa chomparáid idir ceithre ghníomhaire.</p>
-    <p>Thug na moltóirí faoi deara go raibh ráitis ag teacht salach ar na sonraí sa chomhad CSV, go raibh figiúirí míchearta ar an deais agus gur chaill <span class="intero">lumo-cli</span> toradh idir céimeanna. Rith nó dhó a bhí i ngach sraith. Bhí na moltóirí ar mhalairt tuairime, agus d’athraigh an grád don obair chéanna suas le 0.2 pointe ó chomparáid go chéile. Sa chomparáid ar an 19 Nollaig, úsáideadh rití Claude Code agus Codex ón 18 Nollaig arís.</p>
-    <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md#benchmark">Modhanna agus torthaí iomlána na comparáide</a></p>
+    <p>Sa chomparáid ar an <span class="intero">20 Nollaig 2026</span>, rinne gach gníomhaire gach ceann de na deich dtasc faoi dhó. Ar mheán na ngrád ón dá mholtóir, tháinig <span class="intero">lumo-cli</span> sa dara háit, i ndiaidh Claude Code agus roimh Codex agus Lumo Code. Ba í seo an chéad uair a tháinig <span class="intero">lumo-cli</span> chun tosaigh ar Codex. Sa chomparáid idir trí ghníomhaire, fuair <span class="intero">lumo-cli</span> 0.17.1 meánghrád 7.9 agus fuair 0.17.2 grád 8.0, ansin 8.3 sa dara rith. Sa chomparáid idir ceithre ghníomhaire, fuair 0.17.2 grád 8.1 agus fuair 0.18.1 grád 8.6.</p>
+    <p>Fuair na moltóirí meán mícheart i dtuarascáil <span class="intero">lumo-cli</span>. Luadh an chatagóir mhícheart sa téacs faoi fhíor agus bhí figiúirí scríofa go díreach i gcód na deaise. Ba é <span class="intero">lumo-cli</span> an gníomhaire ba mhoille fós. Thóg na deich dtasc thart ar 23 nóiméad air. Thug Claude Code 8.4 do <span class="intero">lumo-cli</span> agus 7.1 do Codex. Thug Codex 9.4 dó féin agus 8.8 do <span class="intero">lumo-cli</span>. Úsáideadh an dá rith a rinne Claude Code agus an dá rith a rinne Codex ar an 18 Nollaig arís, mar aon le rith amháin a rinne Lumo Code ar an 19 Nollaig.</p>
+    <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#benchmark">Modhanna agus torthaí iomlána na comparáide</a></p>
     <h3 class="banco__sottotitolo">Plean oibre na comparáide</h3>
-    <p>Ó leagan 0.17.2, déanann <span class="intero">lumo-cli</span> seiceálacha sula ndeir sé go bhfuil an obair críochnaithe agus tomhaiseann sé leathanaigh ag leithid ó 320 picteilín ar aghaidh. Coinníonn leagan 0.18.0 nótaí oibre idir céimeanna, cuireann sé glaonna neamhspleácha ar uirlisí san aon fhreagra amháin agus tugann sé rabhadh má dhéantar glaonna arís.</p>
-        <p>Nuair a athshocrófar cuóta an phlean, tá sé beartaithe ag an tionscadal gach malairt de 0.18 a rith faoi dhó. Tá sé beartaithe freisin ráitis a sheiceáil i gcoinne na sonraí, líon na gcéimeanna i dtascanna fada a laghdú agus feabhas a chur ar an gcaoi a léann Lumo íomhánna. Ní chuirtear athruithe in oiriúint do thascanna na comparáide riamh. Ní choinnítear athrú ginearálta ach amháin má fhanann na gráid sa mheasúnú dall mar atá nó má fheabhsaíonn siad.</p>
+    <p>Ó leagan 0.17.2, déanann <span class="intero">lumo-cli</span> seiceálacha sula ndeir sé go bhfuil an obair críochnaithe agus tomhaiseann sé leathanaigh ag leithid ó 320 picteilín ar aghaidh. Coinníonn leagan 0.18 nótaí oibre idir céimeanna, cuireann sé glaonna neamhspleácha ar uirlisí in aon fhreagra amháin agus tugann sé rabhadh má dhéantar glaonna arís.</p>
+        <p>Tá sé beartaithe figiúirí agus ráitis faoi na sonraí a sheiceáil i gcoinne na ríomhanna, líon na gcéimeanna agus an <span class="intero">t-am</span> a chaitear ar thascanna fada a laghdú, agus feabhas a chur ar an gcaoi a léann Lumo íomhánna. Ní chuirtear athruithe in oiriúint do thascanna na comparáide riamh. Ní choinnítear athrú ginearálta ach amháin má fhanann na gráid sa mheasúnú dall mar atá nó má fheabhsaíonn siad.</p>
   </div>
 </section>
 
@@ -518,7 +518,7 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
     </div>
     <ul class="piede__collegamenti">
       <li><a href="https://github.com/brianidavide/lumo-cli">Cód foinseach</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.0/README.md">Treoir na n-orduithe do v0.18.0</a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md">Treoir na n-orduithe do v0.18.1</a></li>
       <li><a href="https://github.com/brianidavide/lumo-cli/releases">Leaganacha foilsithe</a></li>
       <li><a href="https://github.com/brianidavide/lumo-cli/issues">Tuairiscigh fadhb</a></li>
       <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md">Treoir do rannpháirtithe</a></li>

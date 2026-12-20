@@ -40,3 +40,7 @@ W `seo.json` zmienił się wyłącznie opis `SoftwareApplication` (155 znaków).
 Sprawdzono siedem bloków względem angielskiego źródła, w tym dwa nowe bloki o planie dalszych prac. Zweryfikowano cztery wiersze tabeli, osiem wartości liczbowych oraz nazwy agentów, wersje, modele i sposoby dostępu. Etykieta w menu odpowiada tytułowi sekcji. Odsyłacze w wynikach i w zmienionym wierszu `llms.txt` prowadzą do tej samej sekcji README.
 
 „Blind grade” oddano przez „ocena anonimowej pracy”, a „average rank” przez „średnie miejsce”. Zastosowano przecinki dziesiętne w ocenach i miejscach. W instrukcjach dotyczących klucza zachowano formy bezosobowe i sprawdzono zapis poleceń. `controlli.py` nie obsługuje polskiego, dlatego tekst sprawdzono ręcznie. Brak otwartych pytań.
+
+## Aggiornamento 20/12 (benchmark 0.18)
+
+Dwa zmienione bloki porównano ręcznie z angielskim źródłem. Sprawdzono cztery wiersze tabeli, osiem wartości liczbowych i oceny przyznane przez każdego z sędziów. Zachowano przecinki dziesiętne i dotychczasowe nazwy modeli. „Wpisane na stałe w kodzie pulpitu” oddaje znaczenie „hardcoded dashboard figures”. `controlli.py` nie obsługuje polskiego. Brak otwartych pytań.

@@ -350,14 +350,14 @@ Iga agent saab sama päringu ja samad failid uues kaustas. Aega ega sammude arvu
 
 | Agent | Pimehindamise hinne (0–10) | Keskmine koht | Mudel ja ligipääs |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8,9 | 1,6 | Opus |
-| Codex CLI 0.179.0 | 8,4 | 2,4 | gpt-6.2-astra, effort high |
-| lumo-cli 0.17.2 | 8,1 | 2,5 | `lumo-max`, Lumo plan |
-| Lumo Code 0.6.10 (Proton) | 7,3 | 3,5 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8,9 | 1,9 | Opus |
+| lumo-cli 0.18.1 | 8,6 | 2,2 | `lumo-max`, Lumo plan |
+| Codex CLI 0.179.0 | 8,3 | 2,5 | gpt-6.2-astra, effort high |
+| Lumo Code 0.6.10 (Proton) | 7,3 | 3,4 | `lumo-max`, Lumo API key |
 
-19. detsembril 2026 jäi lumo-cli nende kümne ülesande kokkuvõttes Claude Code’i ja Codexi järel kolmandaks, edestades Lumo Code’i. Kolme agendi võrdluses sai lumo-cli 0.17.1 kahe katse keskmiseks hindeks 7,9. Versiooni 0.17.2 parandustega oli hinne 8,0 ja korduskatsel 8,3. Nelja agendi võrdluses sai versioon 0.17.2 hindeks 8,1.
+20. detsembri 2026 võrdluses lahendas iga agent kõiki kümmet ülesannet kaks korda. Kahe hindaja hinnete keskmise järgi jäi lumo-cli Claude Code’i järel teiseks ning edestas Codexit ja Lumo Code’i. See oli esimene võrdlus, kus lumo-cli edestas Codexit. Kolme agendi võrdluses sai lumo-cli 0.17.1 keskmiseks hindeks 7,9. Versioon 0.17.2 sai hindeks 8,0 ja korduskatsel 8,3. Nelja agendi võrdluses sai versioon 0.17.2 hindeks 8,1 ja versioon 0.18.1 hindeks 8,6.
 
-Hindajad leidsid CSV andmetega vastuolus olevaid väiteid ja koondvaates valesid arve. Ühe järelduse unustas lumo-cli järgmiste sammude käigus. Igas katseseerias oli üks või kaks katset. Hindajate arvamused erinesid ning sama töö hinne muutus võrdluste vahel kuni 0,2 punkti. 19. detsembri võrdluses kasutati uuesti Claude Code’i ja Codexi 18. detsembri katsete tulemusi.
+Hindajad leidsid lumo-cli aruandest valesti arvutatud keskmise ja joonise allkirja, kus oli nimetatud vale kategooria. Koondvaate arvud olid otse koodi kirjutatud. Kümne ülesande peale kulus lumo-cli-l umbes 23 minutit ja see oli endiselt kõige aeglasem agent. Claude Code andis lumo-cli-le 8,4 ja Codexile 7,1 punkti. Codex andis endale 9,4 ja lumo-cli-le 8,8 punkti. Võrdluses kasutati uuesti Claude Code’i ja Codexi mõlema 18. detsembri katse tulemusi ning Lumo Code’i ühe 19. detsembri katse tulemusi.
 
 [Võrdluse metoodika ja kõik tulemused](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
 
@@ -367,9 +367,9 @@ Edasine töö
 
 ## benchmark.roadmap
 
-Alates versioonist 0.17.2 kontrollib lumo-cli tulemust enne töö valminuks kuulutamist ja mõõdab lehti alates 320 piksli laiusest. Versioon 0.18.0 säilitab sammude vahel töömärkmed, koondab sõltumatud tööriistakutsed ühte vastusesse ja hoiatab korduvate kutsete eest.
+Alates versioonist 0.17.2 kontrollib lumo-cli tulemust enne töö valminuks kuulutamist ja mõõdab lehti alates 320 piksli laiusest. Versioon 0.18 säilitab sammude vahel töömärkmed, koondab sõltumatud tööriistakutsed ühte vastusesse ja hoiatab korduvate kutsete eest.
 
-Pärast paketi kvoodi uuenemist on kavas iga 0.18 variandiga teha kaks katset. Samuti on plaanis kontrollida väidete vastavust andmetele, vähendada pikkade ülesannete sammude arvu ja parandada Lumo pilditõlgendust. Projektis tehakse ainult üldisi muudatusi, neid ei kohandata võrdlusülesannete järgi. Muudatus jääb alles ainult siis, kui pimehindamise hinded püsivad või paranevad.
+Kavas on võrrelda arve ja andmete kohta esitatud väiteid arvutuste tulemustega, vähendada pikkade ülesannete sammude arvu ja ajakulu ning parandada Lumo pilditõlgendust. Projektis tehakse üldisi muudatusi ega kohandata neid võrdlusülesannete järgi. Muudatus jääb alles ainult siis, kui pimehindamise hinded püsivad või paranevad.
 
 ## faq.title
 

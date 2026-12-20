@@ -350,14 +350,14 @@ Faigheann gach gníomhaire an t-iarratas céanna agus na comhaid chéanna i bhfi
 
 | Gníomhaire | Grád sa mheasúnú dall (0–10) | Meánáit | Samhail agus rochtain |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8.9 | 1.6 | Opus |
-| Codex CLI 0.179.0 | 8.4 | 2.4 | gpt-6.2-astra, effort high |
-| lumo-cli 0.17.2 | 8.1 | 2.5 | `lumo-max`, Lumo plan |
-| Lumo Code 0.6.10 (Proton) | 7.3 | 3.5 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8.9 | 1.9 | Opus |
+| lumo-cli 0.18.1 | 8.6 | 2.2 | `lumo-max`, Lumo plan |
+| Codex CLI 0.179.0 | 8.3 | 2.5 | gpt-6.2-astra, effort high |
+| Lumo Code 0.6.10 (Proton) | 7.3 | 3.4 | `lumo-max`, Lumo API key |
 
-Ar an 19 Nollaig 2026, tháinig lumo-cli i ndiaidh Claude Code agus Codex ach roimh Lumo Code ar na deich dtasc seo. Sa chomparáid idir trí ghníomhaire, fuair lumo-cli 0.17.1 meánghrád 7.9 thar dhá rith. Le ceartúcháin 0.17.2, fuair sé 8.0 agus ansin 8.3 sa dara rith. Fuair 0.17.2 grád 8.1 sa chomparáid idir ceithre ghníomhaire.
+Sa chomparáid ar an 20 Nollaig 2026, rinne gach gníomhaire gach ceann de na deich dtasc faoi dhó. Ar mheán na ngrád ón dá mholtóir, tháinig lumo-cli sa dara háit, i ndiaidh Claude Code agus roimh Codex agus Lumo Code. Ba í seo an chéad uair a tháinig lumo-cli chun tosaigh ar Codex. Sa chomparáid idir trí ghníomhaire, fuair lumo-cli 0.17.1 meánghrád 7.9 agus fuair 0.17.2 grád 8.0, ansin 8.3 sa dara rith. Sa chomparáid idir ceithre ghníomhaire, fuair 0.17.2 grád 8.1 agus fuair 0.18.1 grád 8.6.
 
-Thug na moltóirí faoi deara go raibh ráitis ag teacht salach ar na sonraí sa chomhad CSV, go raibh figiúirí míchearta ar an deais agus gur chaill lumo-cli toradh idir céimeanna. Rith nó dhó a bhí i ngach sraith. Bhí na moltóirí ar mhalairt tuairime, agus d’athraigh an grád don obair chéanna suas le 0.2 pointe ó chomparáid go chéile. Sa chomparáid ar an 19 Nollaig, úsáideadh rití Claude Code agus Codex ón 18 Nollaig arís.
+Fuair na moltóirí meán mícheart i dtuarascáil lumo-cli. Luadh an chatagóir mhícheart sa téacs faoi fhíor agus bhí figiúirí scríofa go díreach i gcód na deaise. Ba é lumo-cli an gníomhaire ba mhoille fós. Thóg na deich dtasc thart ar 23 nóiméad air. Thug Claude Code 8.4 do lumo-cli agus 7.1 do Codex. Thug Codex 9.4 dó féin agus 8.8 do lumo-cli. Úsáideadh an dá rith a rinne Claude Code agus an dá rith a rinne Codex ar an 18 Nollaig arís, mar aon le rith amháin a rinne Lumo Code ar an 19 Nollaig.
 
 [Modhanna agus torthaí iomlána na comparáide](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
 
@@ -367,9 +367,9 @@ Plean oibre na comparáide
 
 ## benchmark.roadmap
 
-Ó leagan 0.17.2, déanann lumo-cli seiceálacha sula ndeir sé go bhfuil an obair críochnaithe agus tomhaiseann sé leathanaigh ag leithid ó 320 picteilín ar aghaidh. Coinníonn leagan 0.18.0 nótaí oibre idir céimeanna, cuireann sé glaonna neamhspleácha ar uirlisí san aon fhreagra amháin agus tugann sé rabhadh má dhéantar glaonna arís.
+Ó leagan 0.17.2, déanann lumo-cli seiceálacha sula ndeir sé go bhfuil an obair críochnaithe agus tomhaiseann sé leathanaigh ag leithid ó 320 picteilín ar aghaidh. Coinníonn leagan 0.18 nótaí oibre idir céimeanna, cuireann sé glaonna neamhspleácha ar uirlisí in aon fhreagra amháin agus tugann sé rabhadh má dhéantar glaonna arís.
 
-Nuair a athshocrófar cuóta an phlean, tá sé beartaithe ag an tionscadal gach malairt de 0.18 a rith faoi dhó. Tá sé beartaithe freisin ráitis a sheiceáil i gcoinne na sonraí, líon na gcéimeanna i dtascanna fada a laghdú agus feabhas a chur ar an gcaoi a léann Lumo íomhánna. Ní chuirtear athruithe in oiriúint do thascanna na comparáide riamh. Ní choinnítear athrú ginearálta ach amháin má fhanann na gráid sa mheasúnú dall mar atá nó má fheabhsaíonn siad.
+Tá sé beartaithe figiúirí agus ráitis faoi na sonraí a sheiceáil i gcoinne na ríomhanna, líon na gcéimeanna agus an t-am a chaitear ar thascanna fada a laghdú, agus feabhas a chur ar an gcaoi a léann Lumo íomhánna. Ní chuirtear athruithe in oiriúint do thascanna na comparáide riamh. Ní choinnítear athrú ginearálta ach amháin má fhanann na gráid sa mheasúnú dall mar atá nó má fheabhsaíonn siad.
 
 ## faq.title
 

@@ -37,3 +37,7 @@ Změnilo se 10 ze 70 bloků stránky. Oba příklady příkazů a všech 63 úse
 Pět původních bloků se změnilo a dva bloky o dalším vývoji přibyly. V sedmi blocích odpovídá anglické předloze všech devět úseků kódu v řádku, deset cílů odkazů a členění na odstavce. U všech čtyř agentů byly ověřeny obě číselné hodnoty i údaje o modelu a přístupu. V `llms.txt` byl nahrazen jeden řádek s odkazem na výsledky v README.
 
 Nástroj `controlli.py` nemá pravidla pro češtinu. Text prošel ruční jazykovou a věcnou kontrolou. Návod čtenáři vyká. Výraz „blind grade“ překládám jako „známka naslepo“. Desetinné hodnoty mají českou čárku. Žádné otevřené otázky.
+
+## Aggiornamento 20/12 (benchmark 0.18)
+
+Oba bloky byly porovnány s anglickou předlohou. Výsledky mají čtyři odstavce a tabulku se čtyřmi řádky pro agenty, plán dalšího vývoje má dva odstavce. Kontrola zahrnovala všech osm číselných hodnot v tabulce i cíl odkazu na README. Text zachovává dosavadní věcný tón a výrazy „známka naslepo“ a „průměrné umístění“. Jazyková kontrola proběhla ručně, protože `controlli.py` nemá pravidla pro češtinu.

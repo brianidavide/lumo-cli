@@ -350,14 +350,14 @@ Fiecare agent primește aceeași cerere și aceleași fișiere într-un director
 
 | Agent | Notă în orb (0–10) | Poziție medie | Model și acces |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8,9 | 1,6 | Opus |
-| Codex CLI 0.179.0 | 8,4 | 2,4 | gpt-6.2-astra, effort high |
-| lumo-cli 0.17.2 | 8,1 | 2,5 | `lumo-max`, Lumo plan |
-| Lumo Code 0.6.10 (Proton) | 7,3 | 3,5 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8,9 | 1,9 | Opus |
+| lumo-cli 0.18.1 | 8,6 | 2,2 | `lumo-max`, Lumo plan |
+| Codex CLI 0.179.0 | 8,3 | 2,5 | gpt-6.2-astra, effort high |
+| Lumo Code 0.6.10 (Proton) | 7,3 | 3,4 | `lumo-max`, Lumo API key |
 
-Pe 19 decembrie 2026, la cele zece sarcini, lumo-cli s-a clasat după Claude Code și Codex și înaintea agentului Lumo Code. În comparația între trei agenți, lumo-cli 0.17.1 a obținut media 7,9 în două rulări. Cu corecțiile din versiunea 0.17.2, a obținut 8,0, apoi 8,3 la repetarea testului. În comparația între patru agenți, versiunea 0.17.2 a primit 8,1.
+Comparația din 20 decembrie 2026 a cuprins zece sarcini. Fiecare agent a executat fiecare sarcină de două ori. După media notelor celor doi evaluatori, lumo-cli s-a clasat pe locul al doilea, după Claude Code și înaintea agenților Codex și Lumo Code. A fost prima dată când lumo-cli a depășit Codex. În comparația între trei agenți, lumo-cli 0.17.1 a obținut media 7,9, iar versiunea 0.17.2 a obținut 8,0, apoi 8,3 la repetarea testului. În comparația între patru agenți, versiunea 0.17.2 a obținut 8,1, iar versiunea 0.18.1 a obținut 8,6.
 
-Evaluatorii au găsit afirmații contrazise de datele din fișierul CSV, cifre greșite în tabloul de bord și o constatare pe care lumo-cli a pierdut-o între pași. Fiecare serie a avut una sau două rulări. Evaluatorii au dat note diferite, iar nota aceleiași lucrări a variat cu până la 0,2 puncte între comparații. Comparația din 19 decembrie a folosit din nou rezultatele rulărilor Claude Code și Codex din 18 decembrie.
+Evaluatorii au găsit o medie greșită în raportul întocmit de lumo-cli, o legendă care indica altă categorie și cifre scrise direct în codul tabloului de bord. Cu aproximativ 23 de minute pentru zece sarcini, lumo-cli a rămas cel mai lent. Claude Code i-a dat nota 8,4 lui lumo-cli și 7,1 lui Codex. Codex și-a dat nota 9,4, iar lui lumo-cli i-a dat 8,8. Comparația a refolosit rezultatele din 18 decembrie pentru ambele rulări ale fiecăruia dintre agenții Claude Code și Codex, precum și rezultatele unei rulări Lumo Code din 19 decembrie.
 
 [Metoda de evaluare și rezultatele complete](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
 
@@ -367,9 +367,9 @@ Etapele evaluării
 
 ## benchmark.roadmap
 
-Versiunea 0.17.2 a introdus verificări înainte ca agentul să declare lucrul încheiat și măsurători ale paginilor începând de la o lățime de 320 de pixeli. Versiunea 0.18.0 păstrează notițele de lucru între pași, grupează apelurile independente la instrumente în același răspuns și semnalează apelurile repetate.
+Versiunea 0.17.2 a introdus verificări înainte ca agentul să declare lucrul încheiat și măsurători ale paginilor începând de la o lățime de 320 de pixeli. Versiunea 0.18 păstrează notițele de lucru între pași, grupează apelurile independente la instrumente în același răspuns și semnalează apelurile repetate.
 
-După resetarea cotei planului, proiectul prevede două rulări pentru fiecare variantă a versiunii 0.18. Alte îmbunătățiri planificate includ verificarea afirmațiilor pe baza datelor, reducerea numărului de pași la sarcinile lungi și îmbunătățirea modului în care Lumo citește imaginile. Proiectul nu adaptează niciodată modificările la sarcinile din evaluare și păstrează modificările cu aplicare generală doar dacă notele în orb se mențin sau cresc.
+Proiectul urmărește să verifice cifrele și afirmațiile pe baza calculelor, să reducă numărul de pași și timpul necesar pentru sarcinile lungi și să îmbunătățească modul în care Lumo citește imaginile. Proiectul nu adaptează niciodată modificările la sarcinile din evaluare și păstrează modificările cu aplicare generală doar dacă notele în orb se mențin sau cresc.
 
 ## faq.title
 

@@ -38,3 +38,7 @@ Sa leagan «in aghaidh gach céime ina bhfuil íomhánna nua», baineann an cost
 Seiceáladh na seacht mbloc, na naoi mír chóid iontu agus an nasc nua in `llms.txt` i gcoinne an Bhéarla. Coinníodh na míreanna san ord céanna. Tá ceithre ghníomhaire agus ocht luach uimhriúla i gcorp an tábla. Tá téacs na colúine deireanaí mar atá sa Bhéarla mar go seiceálann an uirlis tógála na luachanna sin.
 
 Úsáidtear «measúnú dall» ar an ngrádú a dhéantar tar éis ainmneacha na ngníomhairí a bhaint de na torthaí. Coinníodh an dara pearsa uatha sna treoracha don eochair API. Ní thacaíonn `controlli.py` leis an nGaeilge. Rinneadh athléamh ar an téacs agus seiceáladh na huimhreacha, na teorainneacha agus na pleananna de réir an Bhéarla. Níl aon cheist oscailte ann.
+
+## Aggiornamento 20/12 (benchmark 0.18)
+
+Seiceáladh an dá bhloc i gcoinne an Bhéarla, idir ord na míreanna, na ceithre shraith sa tábla, na hocht luach uimhriúla agus an nasc leis an README. Coinníodh an pointe deachúil agus téacs na colúine deireanaí. Léiríonn «scríofa go díreach i gcód na deaise» an chaoi ar cuireadh na figiúirí ar an deais. Ní thacaíonn `controlli.py` leis an nGaeilge. Seiceáladh de láimh na gráid a thug gach moltóir, dátaí na rití a úsáideadh arís agus an méid atá beartaithe. Níl aon cheist oscailte ann.

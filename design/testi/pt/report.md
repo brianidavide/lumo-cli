@@ -48,3 +48,7 @@ A revisão abrangeu sete blocos de `site.md` e uma linha de `llms.txt`. As oito 
 Usou-se «avaliação cega» para a atribuição de notas sem identificação dos agentes e «posição média» para o lugar na ordenação. Nesta atualização usa-se a vírgula decimal. Mantiveram-se o português europeu e o tratamento por «tu». O `controlli.py` só aceita italiano e inglês. O texto foi revisto por leitura. Sem dúvidas em aberto.
 
 Os quatro valores da coluna «Modelo e acesso» mantêm a redação inglesa exigida pela verificação da publicação.
+
+## Aggiornamento 20/12 (benchmark 0.18)
+
+Revimos os dois blocos de resultados e planos. Conferimos as oito notas e posições médias das quatro linhas do quadro, as quatro notas individuais dos avaliadores, as versões, as datas e a ligação ao README. Mantivemos a vírgula decimal e os nomes dos modelos e das modalidades de acesso tal como aparecem no quadro inglês. «Valores inscritos diretamente no código do painel» descreve a forma como os números foram incluídos. O texto foi relido em português europeu. O `controlli.py` só abrange inglês e italiano. Sem dúvidas em aberto.

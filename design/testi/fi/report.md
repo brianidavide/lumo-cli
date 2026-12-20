@@ -30,3 +30,9 @@ Ilmauksessa ”Jos vastaus valmistuu ensin” verbi ”valmistuu” kertoo, ett�
 Tarkistin seitsemän sivulohkoa ja tiedoston `llms.txt` uuden vertailurivin. Taulukon neljän rivin kahdeksan lukuarvoa vastaavat englanninkielistä lähdettä. Arvosanoissa ja sijoituksissa käytän desimaalipilkkua. Seitsemän lohkon yhdeksän rivinsisäistä koodimerkintää ja kymmenen linkkikohdetta vastaavat lähdettä. Mallin ja käyttötavan sarakkeen neljä arvoa säilyivät englanninkielisinä, koska sivuston koontiohjelma vertaa niitä lähdearvoihin.
 
 Ohjeet puhuttelevat lukijaa yksikön toisessa persoonassa. ”Sokkoarvosana” on lyhyt taulukko-otsikko. Edeltävä kappale kertoo, että arvioijat näkevät tulokset nimettöminä. `controlli.py` ei tue suomea. Luin tekstin läpi ja vertasin arviointimenetelmää, ajokertoja ja krediittitietojen näkyvyyttä englanninkieliseen lähteeseen. Avoimia kysymyksiä ei jäänyt.
+
+## Aggiornamento 20/12 (benchmark 0.18)
+
+Tarkistin kaksi päivitettyä lohkoa. Taulukon neljän rivin järjestys, kahdeksan lukuarvoa, mallit ja käyttötavat vastaavat englanninkielistä lähdettä. Arvosanoissa ja sijoituksissa käytän desimaalipilkkua. Tarkistin myös README-linkin kohteen.
+
+Kummankin arvioijan antamat arvosanat ovat omassa virkkeessään. Ilmaus ”Suunnitelmissa on” erottaa tulevat muutokset version 0.18 nykyisistä ominaisuuksista. `controlli.py` ei tue suomea. Luin molemmat lohkot läpi ja vertasin niitä lähdetekstiin.

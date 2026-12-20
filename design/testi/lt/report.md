@@ -34,3 +34,7 @@ Frazė *steers the current reply* nusako, kada Lumo atsižvelgia į žinutę. Ve
 Patikrinti septyni puslapio blokai ir viena pakeista failo `llms.txt` eilutė. Lentelės keturių agentų pavadinimai, versijos, aštuonios skaitinės reikšmės ir modelių bei prieigos įrašai sutampa su anglišku šaltiniu. Skaičiams vartojamas dešimtainis kablelis. Taip pat sutampa pastraipų skaičius, komandų tekstas ir nuorodų adresai.
 
 „Aklojo vertinimo balas“ nusako balą, skirtą nežinant darbo autoriaus, o „vidutinė vieta“ – vietų vidurkį. Meniu ir skyriaus antraštėje vartojamas tas pats pavadinimas „Agentų palyginimas“. Kadangi `controlli.py` lietuvių kalbos nepalaiko, tekstas perskaitytas lyginant su originalu. Neišspręstų klausimų nėra.
+
+## Aggiornamento 20/12 (benchmark 0.18)
+
+Abu atnaujinti blokai perskaityti ir palyginti su anglišku tekstu, nes `controlli.py` nepalaiko lietuvių kalbos. Sutampa pastraipų skaičius, keturios lentelės duomenų eilutės, visi aštuoni balų ir vietų vidurkiai bei README nuoroda. Frazė *hardcoded dashboard figures* perteikta nurodant, kad suvestinės skaičiai buvo įrašyti tiesiai į kodą. Neišspręstų klausimų nėra.

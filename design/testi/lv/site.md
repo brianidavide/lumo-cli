@@ -350,14 +350,14 @@ Katrs aģents saņem vienu un to pašu pieprasījumu un failus jaunā mapē. Lai
 
 | Aģents | Aklais vērtējums (0–10) | Vidējā vieta | Modelis un piekļuve |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8,9 | 1,6 | Opus |
-| Codex CLI 0.179.0 | 8,4 | 2,4 | gpt-6.2-astra, effort high |
-| lumo-cli 0.17.2 | 8,1 | 2,5 | `lumo-max`, Lumo plan |
-| Lumo Code 0.6.10 (Proton) | 7,3 | 3,5 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8,9 | 1,9 | Opus |
+| lumo-cli 0.18.1 | 8,6 | 2,2 | `lumo-max`, Lumo plan |
+| Codex CLI 0.179.0 | 8,3 | 2,5 | gpt-6.2-astra, effort high |
+| Lumo Code 0.6.10 (Proton) | 7,3 | 3,4 | `lumo-max`, Lumo API key |
 
-2026. gada 19. decembrī šo desmit uzdevumu kopvērtējumā lumo-cli atpalika no Claude Code un Codex, bet apsteidza Lumo Code. Trīs aģentu salīdzinājumā lumo-cli 0.17.1 divos mēģinājumos ieguva vidēji 7,9 punktus. Pēc 0.17.2 versijas labojumiem vērtējums bija 8,0 punkti, bet atkārtotā mēģinājumā – 8,3. Četru aģentu salīdzinājumā 0.17.2 versija saņēma 8,1 punktu.
+2026. gada 20. decembra salīdzinājumā katrs aģents katru no desmit uzdevumiem izpildīja divreiz. Pēc abu vērtētāju piešķirto punktu vidējā skaita lumo-cli ieņēma otro vietu aiz Claude Code, apsteidzot Codex un Lumo Code. Šī bija pirmā reize, kad lumo-cli apsteidza Codex. Trīs aģentu salīdzinājumā lumo-cli 0.17.1 vidēji ieguva 7,9 punktus, bet 0.17.2 ieguva 8,0 punktus un atkārtotā mēģinājumā – 8,3. Četru aģentu salīdzinājumā 0.17.2 saņēma 8,1 punktu, bet 0.18.1 – 8,6.
 
-Vērtētāji atrada apgalvojumus, kas bija pretrunā CSV datiem, un kļūdainus skaitļus informācijas panelī. Viņi arī pamanīja, ka lumo-cli starp soļiem pazaudēja iepriekšējo secinājumu. Katrā sērijā bija viens vai divi mēģinājumi. Vērtētāju viedokļi atšķīrās, un viena un tā paša darba vērtējums dažādos salīdzinājumos mainījās pat par 0,2 punktiem. Salīdzinājumā 19. decembrī atkārtoti izmantoja Claude Code un Codex 18. decembra mēģinājumu rezultātus.
+Vērtētāji lumo-cli pārskatā atrada kļūdaini aprēķinātu vidējo vērtību, bet attēla parakstā bija norādīta nepareiza kategorija. Informācijas paneļa skaitļi bija ierakstīti tieši kodā. Desmit uzdevumiem lumo-cli patērēja aptuveni 23 minūtes un joprojām bija lēnākais aģents. Claude Code piešķīra lumo-cli 8,4 punktus, bet Codex – 7,1. Codex sev piešķīra 9,4 punktus, bet lumo-cli – 8,8. Salīdzinājumā atkārtoti izmantoja abu 18. decembra Claude Code mēģinājumu, abu tās pašas dienas Codex mēģinājumu un viena 19. decembra Lumo Code mēģinājuma rezultātus.
 
 [Pilns salīdzināšanas metožu un rezultātu apraksts](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
 
@@ -367,9 +367,9 @@ Turpmāko darbu plāns
 
 ## benchmark.roadmap
 
-Kopš 0.17.2 versijas lumo-cli pārbauda darbu, pirms ziņo, ka tas ir pabeigts, un mēra lapas platumā no 320 pikseļiem. Versija 0.18.0 saglabā darba piezīmes starp soļiem, apvieno neatkarīgus rīku izsaukumus vienā atbildē un brīdina par atkārtotiem izsaukumiem.
+Kopš 0.17.2 versijas lumo-cli pārbauda darbu, pirms ziņo, ka tas ir pabeigts, un mēra lapas platumā no 320 pikseļiem. Versija 0.18 saglabā darba piezīmes starp soļiem, apvieno neatkarīgus rīku izsaukumus vienā atbildē un brīdina par atkārtotiem izsaukumiem.
 
-Kad plāna kvota atjaunosies, projekta autori katru 0.18 variantu plāno pārbaudīt divreiz. Viņi arī plāno salīdzināt apgalvojumus ar datiem, samazināt soļu skaitu garos uzdevumos un uzlabot Lumo spēju nolasīt attēlus. Autori nekad nepielāgo izmaiņas salīdzinājuma uzdevumiem. Vispārīgas izmaiņas viņi patur tikai tad, ja aklie vērtējumi paliek tādi paši vai uzlabojas.
+Projekta autori plāno pārbaudīt skaitļus un apgalvojumus pēc aprēķiniem, samazināt soļu skaitu un izpildes laiku garos uzdevumos un uzlabot Lumo spēju nolasīt attēlus. Autori nekad nepielāgo izmaiņas salīdzinājuma uzdevumiem. Vispārīgas izmaiņas viņi patur tikai tad, ja aklie vērtējumi paliek tādi paši vai uzlabojas.
 
 ## faq.title
 

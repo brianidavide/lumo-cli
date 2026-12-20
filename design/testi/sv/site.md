@@ -350,14 +350,14 @@ Varje agent får samma instruktion och filer i en ny mapp, utan gräns för tid 
 
 | Agent | Betyg vid blindbedömning (0–10) | Genomsnittlig placering | Modell och åtkomst |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8,9 | 1,6 | Opus |
-| Codex CLI 0.179.0 | 8,4 | 2,4 | gpt-6.2-astra, effort high |
-| lumo-cli 0.17.2 | 8,1 | 2,5 | `lumo-max`, Lumo plan |
-| Lumo Code 0.6.10 (Proton) | 7,3 | 3,5 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8,9 | 1,9 | Opus |
+| lumo-cli 0.18.1 | 8,6 | 2,2 | `lumo-max`, Lumo plan |
+| Codex CLI 0.179.0 | 8,3 | 2,5 | gpt-6.2-astra, effort high |
+| Lumo Code 0.6.10 (Proton) | 7,3 | 3,4 | `lumo-max`, Lumo API key |
 
-Den 19 december 2026 placerade sig lumo-cli efter Claude Code och Codex och före Lumo Code på de tio uppgifterna. I jämförelsen med tre agenter fick lumo-cli 0.17.1 i genomsnitt 7,9 över två körningar. Med rättningarna i 0.17.2 blev betyget 8,0 och vid nästa körning 8,3. I jämförelsen med fyra agenter fick 0.17.2 betyget 8,1.
+I jämförelsen den 20 december 2026 gjorde varje agent tio uppgifter två gånger vardera. Sett till medelvärdet av de båda bedömarnas betyg kom lumo-cli på andra plats, efter Claude Code och före Codex och Lumo Code. Det var första gången lumo-cli placerade sig före Codex. I jämförelsen med tre agenter fick lumo-cli 0.17.1 i genomsnitt 7,9. Version 0.17.2 fick 8,0 och vid nästa körning 8,3. Med fyra agenter fick 0.17.2 betyget 8,1 och 0.18.1 fick 8,6.
 
-Bedömarna hittade påståenden som stred mot uppgifterna i CSV-filen, felaktiga siffror i en översiktsvy och ett resultat som lumo-cli tappade bort mellan två steg. Varje serie omfattade en eller två körningar. Bedömarna var oense. Betyget för samma arbete skilde sig med upp till 0,2 mellan jämförelserna. I jämförelsen den 19 december återanvändes körningarna för Claude Code och Codex från den 18 december.
+Bedömarna hittade ett felaktigt medelvärde i rapporten från lumo-cli, en bildtext som angav fel kategori och hårdkodade siffror i en översiktsvy. Med cirka 23 minuter för tio uppgifter var lumo-cli fortfarande långsammast. Claude Code gav lumo-cli 8,4 och Codex 7,1. Codex gav sig självt 9,4 och lumo-cli 8,8. Jämförelsen återanvände båda körningarna från den 18 december för såväl Claude Code som Codex, och en körning från den 19 december för Lumo Code.
 
 [Metod och fullständiga resultat](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
 
@@ -367,9 +367,9 @@ Färdplan för jämförelsen
 
 ## benchmark.roadmap
 
-Version 0.17.2 införde kontroller innan agenten meddelar att arbetet är klart och mätningar av webbsidor från 320 pixlars bredd. Version 0.18.0 sparar arbetsanteckningar mellan stegen, samlar oberoende verktygsanrop i samma svar och varnar för upprepade anrop.
+Version 0.17.2 införde kontroller innan agenten meddelar att arbetet är klart och mätningar av webbsidor från 320 pixlars bredd. Version 0.18 sparar arbetsanteckningar mellan stegen, samlar oberoende verktygsanrop i samma svar och varnar för upprepade anrop.
 
-När abonnemangets kvot återställs planerar projektet två körningar per variant av 0.18. I planerna ingår också att kontrollera påståenden mot underlaget, använda färre steg för långa uppgifter och förbättra Lumos bildtolkning. Projektet anpassar aldrig ändringarna till testuppgifterna och behåller generella ändringar bara om betygen vid blindbedömning är oförändrade eller högre.
+Projektet planerar att kontrollera siffror och påståenden mot beräkningarna, minska antalet steg och tidsåtgången för långa uppgifter och förbättra Lumos bildtolkning. Projektet anpassar aldrig ändringarna till testuppgifterna och behåller generella ändringar bara om betygen vid blindbedömning är oförändrade eller högre.
 
 ## faq.title
 
