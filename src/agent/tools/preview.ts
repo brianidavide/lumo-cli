@@ -24,6 +24,10 @@ import { str, type LocalTool, type ToolResult } from './types.js';
 
 export const PREVIEW_TOOL_NAME = 'preview';
 const MAX_PDF_PAGES = 8;
+/** 1.6 ≈ 115 dpi. At 1.1 the eyes misread small digits and Lumo redrew every page itself to check (seen 20/12/2026). */
+const PDF_SCALE = 1.6;
+/** Characters of each PDF page's exact text given with the preview. */
+const PAGE_TEXT = 1800;
 
 type Image = { data: string; mimeType: string };
 
@@ -70,13 +74,16 @@ const SVG_FACTS = `(() => {
   return { width: Math.round(box.width), height: Math.round(box.height), texts: texts.length, overlaps: overlaps.slice(0, 8), outside: outside.slice(0, 8) };
 })()`;
 
-async function previewPage(h: Headless, file: string): Promise<{ text: string; images: Image[] }> {
+async function previewPage(h: Headless, file: string, widths: number[] = []): Promise<{ text: string; images: Image[] }> {
     const lines: string[] = [];
     const images: Image[] = [];
-    for (const [name, w, hgt, mobile] of [
-        ['computer', 1440, 900, false],
-        ['phone', 390, 844, true],
-    ] as const) {
+    const shots: (readonly [string, number, number, boolean])[] = widths.length
+        ? widths.map((w) => [w < 900 ? 'phone/tablet' : 'computer', w, w < 900 ? Math.round(w * 2) : 900, w < 900] as const)
+        : [
+              ['computer', 1440, 900, false],
+              ['phone', 390, 844, true],
+          ];
+    for (const [name, w, hgt, mobile] of shots) {
         await h.viewport(w, hgt, mobile);
         await h.open(pathToFileURL(file).href);
         const f = await h.eval<{ width: number; height: number; wide: string[]; smallest: number | null; tiny: number; tinyText: string[]; broken: string[]; cut: number }>(PAGE_FACTS(w));
@@ -142,7 +149,7 @@ try {
   for (let i = ${from}; i <= Math.min(doc.numPages, ${from + max - 1}); i++) {
     const p = await doc.getPage(i);
     const base = p.getViewport({ scale: 1 });
-    const vp = p.getViewport({ scale: 1.1 });
+    const vp = p.getViewport({ scale: ${PDF_SCALE} });
     const c = document.createElement('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
     const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
     await p.render({ canvasContext: ctx, viewport: vp }).promise;
@@ -155,9 +162,9 @@ try {
     }
     const tc = await p.getTextContent();
     const sizes = tc.items.filter((t) => t.str && t.str.trim()).map((t) => Math.hypot(t.transform[2], t.transform[3]));
-    const text = tc.items.map((t) => t.str).join(' ');
+    const text = tc.items.map((t) => t.str + (t.hasEOL ? '\\n' : ' ')).join('').replace(/[ \\t]+\\n/g, '\\n').replace(/ {2,}/g, ' ').trim();
     pages.push({ n: i, w: Math.round(base.width), h: Math.round(base.height), top: top < 0 ? null : top / c.height, bottom: bottom < 0 ? null : bottom / c.height, gap: gap / c.height, gapAt: gapAt / c.height,
-      smallest: sizes.length ? Math.min(...sizes) : null, chars: text.replace(/\\s/g, '').length, missing: (text.match(/[\\uFFFD\\u25A1]/g) || []).length,
+      smallest: sizes.length ? Math.min(...sizes) : null, chars: text.replace(/\\s/g, '').length, missing: (text.match(/[\\uFFFD\\u25A1]/g) || []).length, text,
       image: c.toDataURL('image/png').split(',')[1] });
   }
   window.__pdf = { pages: doc.numPages, list: pages };
@@ -188,7 +195,7 @@ async function previewPdf(h: Headless, file: string, from = 1): Promise<{ text: 
     try {
         const port = (server.address() as { port: number }).port;
         await h.open(`http://127.0.0.1:${port}/`);
-        let out: { pages?: number; error?: string; list?: { n: number; w: number; h: number; top: number | null; bottom: number | null; gap: number; gapAt: number; smallest: number | null; chars: number; missing: number; image: string }[] } | undefined;
+        let out: { pages?: number; error?: string; list?: { n: number; w: number; h: number; top: number | null; bottom: number | null; gap: number; gapAt: number; smallest: number | null; chars: number; missing: number; text: string; image: string }[] } | undefined;
         for (let i = 0; i < 150 && !out; i++) {
             await new Promise((r) => setTimeout(r, 200));
             out = await h.eval('window.__pdf || null');
@@ -203,7 +210,8 @@ async function previewPdf(h: Headless, file: string, from = 1): Promise<{ text: 
                 const used = Math.round((p.bottom - (p.top ?? 0)) * 100);
                 notes.push(`content from ${Math.round((p.top ?? 0) * 100)}% to ${Math.round(p.bottom * 100)}% of the height`);
                 if (p.n < out.pages! && p.bottom < 0.6) notes.push(`not the last page, yet ${100 - Math.round(p.bottom * 100)}% of it is empty at the bottom`);
-                if (used > 0 && p.bottom > 0.97) notes.push('content runs to the bottom edge (cut or no margin?)');
+                // 0.97 flagged every page with a running footer in the bottom margin (seen 21/12/2026: footer at 97.7%).
+                if (used > 0 && p.bottom > 0.985) notes.push('content runs to the bottom edge (cut or no margin?)');
                 if (p.gap > 0.25) notes.push(`an empty band of ${Math.round(p.gap * 100)}% of the page from ${Math.round(p.gapAt * 100)}% down`);
             }
             if (p.smallest !== null && p.smallest < 7) notes.push(`text as small as ${p.smallest.toFixed(1)}pt`);
@@ -211,6 +219,9 @@ async function previewPdf(h: Headless, file: string, from = 1): Promise<{ text: 
             if (!p.chars && p.bottom !== null) notes.push('no text layer (only images)');
             lines.push(`page ${p.n}: ${notes.join('; ')}`);
         }
+        // The exact text, so numbers and wording are checked against the file and not against a picture.
+        const texts = out.list!.filter((p) => p.text).map((p) => `--- page ${p.n} ---\n${p.text.length > PAGE_TEXT ? `${p.text.slice(0, PAGE_TEXT)} […${p.text.length - PAGE_TEXT} more characters]` : p.text}`);
+        if (texts.length) lines.push(`Exact text of the pages (from the file, reliable; the description of the pictures can misread small digits):\n${texts.join('\n')}`);
         if (out.pages! > from + MAX_PDF_PAGES - 1) lines.push(`pages ${from + MAX_PDF_PAGES}-${out.pages} not drawn: call preview again with "from_page"`);
         return { text: lines.join('\n'), images: out.list!.map((p) => ({ data: p.image, mimeType: 'image/png' })) };
     } finally {
@@ -286,12 +297,21 @@ export const previewTool: LocalTool = {
                 'Look at a file the way a person will see it, with measured facts: a web page (.html) at computer and phone width, ' +
                 'an SVG drawing, PDF pages, slides and documents (.pptx/.docx, drawn when LibreOffice is installed), images. ' +
                 'Use it on everything you make or change that people will look at, before you say it is done, and compare what you ' +
-                'see with the request. Never claim a layout, page count or look you have not checked this way.',
+                'see with the request. Never claim a layout, page count or look you have not checked this way. ' +
+                'It draws every page (or the widths you ask for) in one call and gives a PDF\'s exact text: do not take your own ' +
+                'screenshots or extract the text of the same file again.',
             parameters: {
                 type: 'object',
                 properties: {
                     path: { type: 'string', description: 'The file to look at.' },
                     from_page: { type: 'number', description: 'PDF/documents: first page to draw (8 pages per call). Default 1.' },
+                    widths: {
+                        type: 'array',
+                        items: { type: 'number' },
+                        description:
+                            'Web pages: the screen widths in px to picture, all in this one call (for example [320, 768, 1024]); up to 4. ' +
+                            'Default: 1440 and 390. Other common widths are always measured for sideways scrolling.',
+                    },
                 },
                 required: ['path'],
             },
@@ -302,6 +322,10 @@ export const previewTool: LocalTool = {
         const rel = str(args, 'path');
         const file = isAbsolute(rel) ? rel : resolve(ctx.cwd, rel);
         const from = Math.max(1, Math.floor(Number(args.from_page ?? 1)) || 1);
+        const widths = (Array.isArray(args.widths) ? args.widths : [])
+            .map((w) => Math.round(Number(w)))
+            .filter((w) => w >= 240 && w <= 3840)
+            .slice(0, 4);
         const ext = extname(file).toLowerCase();
         const info = await stat(file).catch(() => undefined);
         if (!info?.isFile()) return { content: `${rel} does not exist`, isError: true };
@@ -328,7 +352,7 @@ export const previewTool: LocalTool = {
         let h: Headless | undefined;
         try {
             h = await Headless.start();
-            const r = ext === '.svg' ? await previewSvg(h, file) : ext === '.pdf' || converted ? await previewPdf(h, converted?.pdf ?? file, from) : await previewPage(h, file);
+            const r = ext === '.svg' ? await previewSvg(h, file) : ext === '.pdf' || converted ? await previewPdf(h, converted?.pdf ?? file, from) : await previewPage(h, file, widths);
             const lead = converted ? `${rel} (drawn through LibreOffice as PDF)` : rel;
             return {
                 content: `${lead}\n${r.text}\nThe image(s) are attached: compare them with the request (layout, hierarchy, readability, overflow, numbers) and fix what is wrong before answering.`,

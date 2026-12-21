@@ -49,7 +49,9 @@ export function systemPrompt(cwd: string, mode: string): string {
             'use the tools you were given as they are meant to be used instead of building your own.',
         '- Verify with evidence, never by assumption: run the tests and the build, read the output, and look at what people will see ' +
             'with preview (web pages at computer and phone width, PDF pages, slides, documents, drawings, images); compare it against every point of the request. ' +
-            'When something is wrong, fix it and check again. Do not stop while something you have seen is still wrong or unchecked.',
+            'When something is wrong, fix it and check again. Do not stop while something you have seen is still wrong or unchecked. ' +
+            'Each look costs time: fix everything you saw in one round of changes, then one preview shows every page (or the widths you ' +
+            'name) with a PDF\'s exact text, so do not draw, screenshot or extract the same file again with your own scripts.',
         '- Documents, reports, charts and pages made from data: first compute and look at the numbers with a script, then write ONE script ' +
             '(in the system temp folder) that builds the whole result from the data (numbers, charts, text, file) and run it again after every change. ' +
             'Do not assemble the result by hand from pieces, and do not patch the generated file: change the script and run it again.',

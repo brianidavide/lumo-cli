@@ -87,7 +87,7 @@ const EYES_PROMPT = [
     'You are the eyes of an agent whose model cannot see images. It decides what to do from your description alone and cannot ask you again, so be exact and complete.',
     'For each image, in order:',
     '1. Inventory: list every element, also the thin and faint ones (lines, connectors, rules, borders, dots, icons, shadows, outlines), with its position and size as fractions of the width and height (for example "title from 10% to 90% of the width, at 30% of the height").',
-    '2. Every piece of visible text, verbatim, where it is, and whether anything is drawn over it, crosses it or cuts it.',
+    '2. Visible text: where it is, and whether anything is drawn over it, crosses it or cuts it. When the tool output above already gives the exact text (for example a PDF page\'s text), do not copy it out again: name only the text that is cut, covered, overlapping, too small, illegible or different from that output. Otherwise give the text verbatim.',
     '3. Crossings and contacts: for each line or shape, say what it passes over or through. Look at the places where elements meet; do not assume a layout is clean.',
     '4. Shapes, bars, lines and charts: measure their proportions from the drawing itself, never from the labels next to them (if a bar labelled -75% is only a quarter filled, say so).',
     '5. Anything cut off, outside the margins or off the edge, illegible, too small, low in contrast, broken (empty boxes in place of characters, artifacts), and large empty areas.',
@@ -506,10 +506,18 @@ export class Agent {
             .filter((t) => t.role === 'tool_call')
             .map((t) => t.content.slice(0, 400))
             .slice(-4);
+        // What the tool measured and extracted with the images (a PDF's exact text, widths, overflows):
+        // the eyes need not transcribe it, which keeps the description short and the step fast.
+        const results = before
+            .slice(-12)
+            .filter((t) => t.role === 'tool_result' && t.content.trim())
+            .map((t) => t.content.slice(0, 6000))
+            .slice(-2);
         const brief = [
             `The user's task:\n${task.slice(0, 3000) || '(not given)'}`,
             thought ? `What the agent said before looking:\n${thought.slice(-1500)}` : '',
             calls.length ? `The calls that produced or opened the images:\n${calls.join('\n')}` : '',
+            results.length ? `What those tools returned with the images (measured facts and exact text):\n${results.join('\n…\n')}` : '',
             `${turn.images!.length} image(s) follow, in order.`,
         ]
             .filter(Boolean)
