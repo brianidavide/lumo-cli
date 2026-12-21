@@ -104,6 +104,38 @@ async function refresh(session: StoredSession): Promise<StoredSession> {
     throw new Error(`Session expired and could not be refreshed (${lastError}). Run \`lumo-cli login\` again.`);
 }
 
+/**
+ * One refresh at a time. Proton rotates the refresh token, so two refreshes with the same token make
+ * the second fail ("Invalid refresh token", seen on 21/12/2026: `lumo-cli status` asks for limits and
+ * models at once). Requests of this process share the refresh under way; and since other lumo-cli
+ * processes (parallel runs) may have refreshed already, the saved session is read first and again
+ * after a failure.
+ */
+const refreshing = new Map<string, Promise<StoredSession>>();
+export function renewSession(session: StoredSession): Promise<StoredSession> {
+    const key = session.refreshToken;
+    let p = refreshing.get(key);
+    if (!p) {
+        p = (async () => {
+            const newer = async () => {
+                const disk = await loadSession().catch(() => null);
+                return disk && disk.uid === session.uid && disk.refreshToken !== session.refreshToken ? disk : undefined;
+            };
+            const saved = await newer();
+            if (saved && Date.parse(saved.expiresAt) - Date.now() > 60_000) return saved;
+            try {
+                return await refresh(saved ?? session);
+            } catch (error) {
+                const later = await newer();
+                if (later) return later;
+                throw error;
+            }
+        })().finally(() => setTimeout(() => refreshing.delete(key), 1000));
+        refreshing.set(key, p);
+    }
+    return p;
+}
+
 export class LumoApi {
     private constructor(
         private session: StoredSession | null,
@@ -225,11 +257,11 @@ export class LumoApi {
             });
 
         if (this.session && Date.parse(this.session.expiresAt) - Date.now() < 60_000) {
-            this.session = await refresh(this.session);
+            this.session = await renewSession(this.session);
         }
         let res = await doFetch();
         if (res.status === 401 && this.session) {
-            this.session = await refresh(this.session);
+            this.session = await renewSession(this.session);
             res = await doFetch();
         }
         if (!res.ok) {
