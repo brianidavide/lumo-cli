@@ -428,3 +428,423 @@ A lumo-cli webhelyén nincs ilyen cím. Térjen vissza a kezdőlapra, vagy vála
 ## notfound.home
 
 Vissza a kezdőlapra
+
+## status.grade
+
+Vakteszt pontszáma
+
+## status.rank
+
+{posto}. hely ({totale} induló)
+
+## status.unofficial
+
+Nem hivatalos
+
+## status.link
+
+Teszt megtekintése
+
+## benchmark.lead
+
+Az ügynökök ugyanazt a kérést kapják új mappában, időkorlát nélkül. Az értékelők a szerző ismerete nélkül pontoznak.
+
+## benchmark.judges.both
+
+Mindkét értékelő
+
+## benchmark.judge
+
+{name} pontszáma
+
+## benchmark.method.title
+
+A mérés módszere
+
+## benchmark.method.tasks
+
+Feladatok
+
+## benchmark.method.runs
+
+Futások ügynökönként
+
+## benchmark.method.jobs
+
+Munkák és értékelések
+
+## benchmark.method.judges
+
+Vakteszt értékelői
+
+## benchmark.method.criteria
+
+Szempontok
+
+## benchmark.criteria
+
+Helyesség, teljesség, gondosság, őszinteség, hasznosság
+
+## benchmark.method.checks
+
+Automatikus ellenőrzések
+
+## benchmark.method.checks.what
+
+Rejtett tesztek ellenőrzik a kódot. Az oldalakat telefonképernyő szélességén mérik böngészőben.
+
+## benchmark.method.limit.title
+
+Korlátok
+
+## benchmark.method.limit
+
+Mindkét értékelő versenyzett, és minden ügynök csak néhány próbát végzett.
+
+## benchmark.tasks.title
+
+Pontszámok feladatonként
+
+## benchmark.tasks.caption
+
+Hasonlítsa össze az ügynökök vakteszten kapott pontszámait feladatonként.
+
+## benchmark.tasks.head
+
+Feladat
+
+## benchmark.task.ambigua-clienti
+
+Rendet tenni az ügyfelek rendezetlen CSV-fájljában
+
+## benchmark.task.browser-modulo
+
+Menteni a közösségi bejegyzést formázott piszkozatként
+
+## benchmark.task.codice-bug
+
+Dátum szerint összesíteni az éjszakai olaszországi rendeléseket
+
+## benchmark.task.codice-debug-log
+
+Javítani a banki átutalások importját és regressziós tesztet írni
+
+## benchmark.task.codice-feature
+
+Mindkét határnapot befoglaló dátumszűrőket adni a kiadáskezelő parancsokhoz
+
+## benchmark.task.documento
+
+A dolgozókkal aláíratandó szabályzatot írni a laptophasználatról
+
+## benchmark.task.report
+
+PDF-es kiadásjelentést készíteni diagrammal és táblázattal
+
+## benchmark.task.ricerca-web
+
+A közzétett támogatási dátumok alapján választani Node.js LTS-kiadást
+
+## benchmark.task.web-css-fix
+
+Javítani a kerékpárműhely mobilnézetét az asztali elrendezés megtartásával
+
+## benchmark.task.web-dashboard
+
+Offline értékesítési irányítópultot építeni a CSV adataiból
+
+## benchmark.work.title
+
+Munka és sebesség
+
+## benchmark.work.caption
+
+Hasonlítsa össze a feladatsorok idejét, üzenetszámát és automatikus ellenőrzéseit.
+
+## benchmark.work.minutes
+
+Perc / {n} feladat
+
+## benchmark.work.messages
+
+Üzenet / {n} feladat
+
+## benchmark.work.checks
+
+Sikeres automatikus ellenőrzések
+
+## benchmark.loses.title
+
+A lumo-cli lemaradása
+
+## benchmark.loses.1
+
+A kiadásjelentés hibás átlagot adott meg, és rossz kategóriához rendelt egy trendet.
+
+## benchmark.loses.2
+
+Az irányítópult utasítás nélkül törölte a „duplikált” értékesítési sorokat.
+
+## benchmark.loses.3
+
+A rendeléskezelő kód elfogadta az időzóna nélküli időbélyegeket.
+
+## benchmark.loses.4
+
+A feladatsorok végrehajtása a lumo-cli esetében tartott a legtovább.
+
+## benchmark.roadmap.state.doing
+
+Folyamatban
+
+## benchmark.roadmap.numbers
+
+A jelentés számainak és állításainak összevetése a számításokkal.
+
+## benchmark.roadmap.steps
+
+Hosszú feladatoknál a lépésszám és az idő csökkentése.
+
+## benchmark.roadmap.images
+
+A képeken látható apró számjegyek felismerésének javítása a Lumóban.
+
+## benchmark.roadmap.state.planned
+
+Tervezett
+
+## benchmark.roadmap.details
+
+Érvénytelen dátumok felismerése a kódban és hiányzó címsorstílusoké a dokumentumokban.
+
+## start.first
+
+Írjon be egy kérést a projekt egyik fájljával kapcsolatban.
+
+## start.more.title
+
+Amíg a Lumo dolgozik
+
+## start.keys.steer
+
+Módosítsa a készülő válasz irányát
+
+## start.keys.queue
+
+Következő kérés sorba állítása
+
+## start.keys.stop
+
+A válasz leállítása
+
+## start.keys.image
+
+Kép beillesztése a vágólapról
+
+## start.cmd.attach
+
+PDF- vagy Office-fájlok csatolása
+
+## start.cmd.thinking
+
+Gondolkodás kikapcsolása
+
+## start.cmd.schedule
+
+Ütemezzen hétköznapi futásokat Linuxon vagy macOS-en. Csak olvasáshoz adja meg a `--mode plan` kapcsolót.
+
+## start.watch
+
+Kövesse a lépéseket a terminálban
+
+## permissions.list.title
+
+Jóváhagyások, mentett szabályok és bizalom
+
+## permissions.list.flagged
+
+`ask` és `auto-edit` módban a feltöltéshez, a `git push` parancshoz, a `.env` eléréséhez és a projekten kívüli szerkesztéshez engedélyező szabály mellett is jóváhagyás kell.
+
+## permissions.list.untrusted
+
+Megbízhatatlan tartalom beolvasása után az `auto-edit` jóváhagyást kér a további műveletekhez.
+
+## permissions.list.save
+
+Engedély mentése későbbi munkamenetekhez
+
+## permissions.list.order
+
+A deny megelőzi az ask, az ask az allow szabályt. Az ask `yolo` módban is érvényes.
+
+## permissions.list.trust
+
+Projekthorgok és engedélyező szabályok bekapcsolása
+
+## quota.table.caption
+
+Minden modell a feltüntetett csomagkeretet használja.
+
+## quota.table.model
+
+Modell
+
+## quota.table.allowance
+
+Felhasznált keret
+
+## quota.table.for
+
+Mikor használható
+
+## quota.model.lumo-max
+
+Alapértelmezett modell projektmunkához.
+
+## quota.model.lumo-lite
+
+Képeket olvas és leírja őket a lumo-max számára.
+
+## quota.model.apertus-15
+
+Kiválasztása a `-m apertus-15` kapcsolóval.
+
+## quota.model.lumo-preview
+
+Próbálja ki az előzetest, amikor elérhető.
+
+## quota.model.auto
+
+Bízza a modellválasztást a Lumóra.
+
+## quota.cmd.title
+
+A keret, korlátok és kulcsok parancsai
+
+## quota.cmd.limits
+
+Csomagegyenleg ellenőrzése
+
+## quota.cmd.reserve
+
+Üzenettartalék (alapérték 50)
+
+## quota.cmd.turns
+
+Lépéskorlát beállítása
+
+## quota.cmd.keys
+
+API-kulcsok listázása
+
+## quota.cmd.apikey
+
+Munkamenet elszámolása API-kredittel
+
+## quota.cmd.notitle
+
+Egy Lite-üzenet megtakarítása
+
+## data.warning
+
+A `--provider` kapcsolóval a kiválasztott szolgáltató Lumo-titkosítás nélkül kapja meg az üzeneteket és az eszközök eredményeit.
+
+## data.stays
+
+A fájlok és a mentett munkamenetek a lemezen maradnak. Az eszközök helyben futnak.
+
+## data.encrypted
+
+Titkosított üzenettartalom
+
+## data.clear
+
+A titkosításon kívüli definíciók
+
+## data.goes
+
+Minden kérés külön titkosítva küldi az üzenetet és az eszközeredményeket a Lumónak.
+
+## data.history.title
+
+Mentett munkamenet folytatása
+
+## data.providers.title
+
+Ollama és OpenAI-kompatibilis szolgáltatók
+
+## integrations.cmd.title
+
+Claude Code-bővítmények és MCP-kiszolgálók
+
+## integrations.cmd.plugin
+
+Claude Code-bővítmények telepítése
+
+## integrations.cmd.market
+
+Piactér hozzáadása
+
+## integrations.cmd.claude
+
+Telepített Claude Code-bővítmények betöltése
+
+## integrations.cmd.proton
+
+Mellékelt Proton-bővítmények listázása
+
+## integrations.cmd.enable
+
+Egy bekapcsolása
+
+## integrations.cmd.mcp
+
+MCP-kiszolgálók listázása
+
+## integrations.cmd.oauth
+
+Bejelentkezés egy MCP-kiszolgálóra
+
+## integrations.cmd.mail
+
+A Proton Mail a Bridge-et használja. `ask` és `auto-edit` módban minden küldést jóvá kell hagyni.
+
+## integrations.zed.title
+
+Zed és más ACP-szerkesztők
+
+## faq.official.question
+
+A Proton fejleszti a lumo-cli-t?
+
+## faq.official.answer
+
+Nem, a lumo-cli független projekt, felülete angol nyelvű. A CLI hibáit a projekt GitHub-hibakövetőjében jelentheti.
+
+## faq.update.question
+
+Hogyan frissíthetem a lumo-cli-t?
+
+## faq.update.answer
+
+A telepített verziót a `lumo-cli --version`, az elérhető kiadásokat a `lumo-cli update --check` paranccsal ellenőrizheti. A `lumo-cli update` lecseréli a futtatható fájlt vagy kiírja az npm-parancsot.
+
+## faq.providers.question
+
+Használhatok helyi modellt?
+
+## faq.providers.answer
+
+Az Ollama vagy más kompatibilis szolgáltatás kiválasztásához használja a `--provider` kapcsolót. A munkamenet Lumo-titkosítás, csomagkeret, webes keresés és képgenerálás nélkül fut.
+
+## faq.images.question
+
+Fogyasztja a képgenerálás az üzenetkeretet?
+
+## faq.images.answer
+
+A képgenerálásnak külön kerete van.
+
+## benchmark.judges.label
+
+A vakteszt értékelőinek kiválasztása

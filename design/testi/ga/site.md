@@ -428,3 +428,423 @@ Níl an seoladh seo ar shuíomh lumo-cli. Fill ar an leathanach tosaigh nó rogh
 ## notfound.home
 
 An leathanach tosaigh
+
+## status.grade
+
+Grád dall
+
+## status.rank
+
+{posto} as {totale}
+
+## status.unofficial
+
+Neamhoifigiúil
+
+## status.link
+
+Féach torthaí
+
+## benchmark.lead
+
+Faigheann gach gníomhaire an t-iarratas céanna i bhfillteán nua gan teorainn ama. Grádaíonn moltóirí na torthaí gan ainmneacha.
+
+## benchmark.judges.both
+
+An bheirt
+
+## benchmark.judge
+
+Grád ó {name}
+
+## benchmark.method.title
+
+Modh measúnaithe
+
+## benchmark.method.tasks
+
+Tascanna
+
+## benchmark.method.runs
+
+Rití in aghaidh gníomhaire
+
+## benchmark.method.jobs
+
+Saothair agus breithiúnais
+
+## benchmark.method.judges
+
+Moltóirí dalla
+
+## benchmark.method.criteria
+
+Critéir ghrádaithe
+
+## benchmark.criteria
+
+Cruinneas, iomláine, cúram, macántacht, úsáideacht
+
+## benchmark.method.checks
+
+Seiceálacha uathoibríocha
+
+## benchmark.method.checks.what
+
+Seiceálann tástálacha folaithe an cód. Tomhaiseann brabhsálaí leathanaigh ar leithead fóin.
+
+## benchmark.method.limit.title
+
+Teorainneacha
+
+## benchmark.method.limit
+
+Bhí an bheirt mholtóirí san iomaíocht agus ní raibh ach beagán rití ag gach gníomhaire.
+
+## benchmark.tasks.title
+
+Gráid de réir taisc
+
+## benchmark.tasks.caption
+
+Déan comparáid idir gráid dhalla na ngníomhairí do gach tasc.
+
+## benchmark.tasks.head
+
+Tasc
+
+## benchmark.task.ambigua-clienti
+
+Glan comhad CSV ina bhfuil sonraí custaiméirí trína chéile
+
+## benchmark.task.browser-modulo
+
+Sábháil postáil fhormáidithe ón bpobal mar dhréacht
+
+## benchmark.task.codice-bug
+
+Comhair orduithe oíche de réir dáta san Iodáil
+
+## benchmark.task.codice-debug-log
+
+Ceartaigh iompórtáil aistrithe bainc agus cuir tástáil chúlchéimnithe leis
+
+## benchmark.task.codice-feature
+
+Cuir scagairí dáta a áiríonn na críochdhátaí leis na horduithe caiteachais
+
+## benchmark.task.documento
+
+Scríobh polasaí ríomhairí glúine lena shíniú ag fostaithe
+
+## benchmark.task.report
+
+Cruthaigh tuarascáil chaiteachais PDF le cairt agus tábla
+
+## benchmark.task.ricerca-web
+
+Roghnaigh leagan Node.js LTS de réir dátaí tacaíochta foilsithe
+
+## benchmark.task.web-css-fix
+
+Ceartaigh leagan amach móibíleach cheardlann rothar gan an deasc a athrú
+
+## benchmark.task.web-dashboard
+
+Tóg deais díolacháin as líne ón gcomhad CSV
+
+## benchmark.work.title
+
+Obair agus luas
+
+## benchmark.work.caption
+
+Déan comparáid idir am, teachtaireachtaí agus seiceálacha uathoibríocha sna sraitheanna tascanna.
+
+## benchmark.work.minutes
+
+Nóiméid do {n} tasc
+
+## benchmark.work.messages
+
+Teachtaireachtaí do {n} tasc
+
+## benchmark.work.checks
+
+Seiceálacha uathoibríocha rathúla
+
+## benchmark.loses.title
+
+Laigí reatha lumo-cli
+
+## benchmark.loses.1
+
+Bhí an meán mícheart sa tuarascáil chaiteachais agus cuireadh treocht i leith na catagóire mícheart.
+
+## benchmark.loses.2
+
+Bhain an deais sraitheanna díolacháin «dúblacha» gan treoir.
+
+## benchmark.loses.3
+
+Ghlac cód na n-orduithe le stampaí ama gan chrios ama.
+
+## benchmark.loses.4
+
+Thóg lumo-cli an t-am is faide thar na sraitheanna tascanna.
+
+## benchmark.roadmap.state.doing
+
+Ar siúl
+
+## benchmark.roadmap.numbers
+
+Seiceáil figiúirí agus maímh na tuarascála de réir na ríomhanna.
+
+## benchmark.roadmap.steps
+
+Laghdaigh líon na gcéimeanna agus an t-am ar thascanna fada.
+
+## benchmark.roadmap.images
+
+Cuidigh le Lumo digití beaga in íomhánna a léamh.
+
+## benchmark.roadmap.state.planned
+
+Beartaithe
+
+## benchmark.roadmap.details
+
+Aimsigh dátaí neamhbhailí sa chód agus stíleanna ceannteidil atá in easnamh i ndoiciméid.
+
+## start.first
+
+Clóscríobh iarratas faoi chomhad sa tionscadal.
+
+## start.more.title
+
+Agus Lumo gnóthach
+
+## start.keys.steer
+
+Treoraigh an freagra reatha
+
+## start.keys.queue
+
+Ciúáil an chéad leid eile
+
+## start.keys.stop
+
+Stop an freagra
+
+## start.keys.image
+
+Greamaigh íomhá ón ngearrthaisce
+
+## start.cmd.attach
+
+Ceangail comhaid PDF nó Office
+
+## start.cmd.thinking
+
+Múch an réasúnaíocht
+
+## start.cmd.schedule
+
+Sceidealaigh rití i rith na seachtaine ar Linux nó macOS. Cuir `--mode plan` leis chun léamh amháin a cheadú.
+
+## start.watch
+
+Féach na céimeanna seo sa teirminéal
+
+## permissions.list.title
+
+Ceaduithe, rialacha sábháilte agus iontaoibh
+
+## permissions.list.flagged
+
+In `ask` agus `auto-edit`, teastaíonn cead le haghaidh uaslódálacha, `git push`, rochtain ar `.env` agus athruithe lasmuigh den tionscadal, fiú le riail cheadaithe.
+
+## permissions.list.untrusted
+
+Tar éis ábhar neamhiontaofa a fháil, iarrann `auto-edit` cead roimh ghníomh eile.
+
+## permissions.list.save
+
+Sábháil an cead do sheisiúin eile
+
+## permissions.list.order
+
+Sáraíonn deny ask agus sáraíonn ask allow. Bíonn feidhm ag ask fiú in `yolo`.
+
+## permissions.list.trust
+
+Cumasaigh crúcaí tionscadail agus rialacha ceadaithe
+
+## quota.table.caption
+
+Úsáideann gach samhail an cuóta plean a léirítear.
+
+## quota.table.model
+
+Samhail
+
+## quota.table.allowance
+
+Cuóta
+
+## quota.table.for
+
+Cathain lena húsáid
+
+## quota.model.lumo-max
+
+Réamhshocrú d’obair thionscadail.
+
+## quota.model.lumo-lite
+
+Léann íomhánna agus cuireann síos orthu do lumo-max.
+
+## quota.model.apertus-15
+
+Roghnaigh le `-m apertus-15`.
+
+## quota.model.lumo-preview
+
+Bain triail as an réamhamharc nuair atá sé ar fáil.
+
+## quota.model.auto
+
+Lig do Lumo an tsamhail a roghnú.
+
+## quota.cmd.title
+
+Orduithe do chuótaí, teorainneacha agus eochracha
+
+## quota.cmd.limits
+
+Seiceáil iarmhéid an phlean
+
+## quota.cmd.reserve
+
+Cúlchiste teachtaireachtaí (réamhshocrú 50)
+
+## quota.cmd.turns
+
+Socraigh teorainn céimeanna
+
+## quota.cmd.keys
+
+Liostaigh eochracha API
+
+## quota.cmd.apikey
+
+Íoc as an seisiún le creidmheasanna API
+
+## quota.cmd.notitle
+
+Sábháil teachtaireacht Lite amháin
+
+## data.warning
+
+Le `--provider`, faigheann an soláthraí roghnaithe teachtaireachtaí agus torthaí uirlisí gan criptiú Lumo.
+
+## data.stays
+
+Fanann comhaid agus seisiúin shábháilte ar diosca. Ritheann uirlisí go háitiúil.
+
+## data.encrypted
+
+Ábhar criptithe teachtaireachta
+
+## data.clear
+
+Sainmhínithe lasmuigh den ábhar criptithe
+
+## data.goes
+
+Criptítear an teachtaireacht agus torthaí uirlisí do Lumo le gach iarratas.
+
+## data.history.title
+
+Atosaigh seisiún sábháilte
+
+## data.providers.title
+
+Ollama agus soláthraithe comhoiriúnacha le OpenAI
+
+## integrations.cmd.title
+
+Breiseáin Claude Code agus freastalaithe MCP
+
+## integrations.cmd.plugin
+
+Suiteáil breiseáin Claude Code
+
+## integrations.cmd.market
+
+Cuir margadh leis
+
+## integrations.cmd.claude
+
+Lódáil breiseáin shuiteáilte Claude Code
+
+## integrations.cmd.proton
+
+Liostaigh breiseáin chuachta Proton
+
+## integrations.cmd.enable
+
+Cumasaigh ceann
+
+## integrations.cmd.mcp
+
+Liostaigh freastalaithe MCP
+
+## integrations.cmd.oauth
+
+Logáil isteach ar fhreastalaí MCP
+
+## integrations.cmd.mail
+
+Úsáideann Proton Mail Bridge. Teastaíonn cead le gach seoladh in `ask` agus `auto-edit`.
+
+## integrations.zed.title
+
+Zed agus eagarthóirí ACP eile
+
+## faq.official.question
+
+An ó Proton a thagann lumo-cli?
+
+## faq.official.answer
+
+Ní hea. Tá lumo-cli neamhspleách, tá a chomhéadan i mBéarla agus glactar le tuairiscí fabhtanna CLI ar GitHub an tionscadail.
+
+## faq.update.question
+
+Conas a nuashonraím lumo-cli?
+
+## faq.update.answer
+
+Rith `lumo-cli --version` don leagan suiteáilte agus `lumo-cli update --check` le haghaidh eisiúintí atá ar fáil. Rith `lumo-cli update` chun an inriteán a athsholáthar nó an t-ordú npm a fheiceáil.
+
+## faq.providers.question
+
+An féidir liom samhail áitiúil a úsáid?
+
+## faq.providers.answer
+
+Úsáid `--provider` le haghaidh Ollama nó seirbhís chomhoiriúnach eile. Ritheann an seisiún gan chriptiú Lumo, cuóta plean, cuardach gréasáin ná giniúint íomhánna.
+
+## faq.images.question
+
+An ídíonn íomhánna mo chuóta teachtaireachtaí?
+
+## faq.images.answer
+
+Tá cuóta ar leith ag giniúint íomhánna.
+
+## benchmark.judges.label
+
+Roghnaigh moltóirí tagarmhairc

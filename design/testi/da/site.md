@@ -428,3 +428,423 @@ Adressen findes ikke på webstedet for lumo-cli. Gå til startsiden, eller vælg
 ## notfound.home
 
 Gå til startsiden
+
+## status.grade
+
+Blindbedømmelse
+
+## status.rank
+
+{posto} af {totale}
+
+## status.unofficial
+
+Uofficiel
+
+## status.link
+
+Se benchmark
+
+## benchmark.lead
+
+Hver agent får samme opgave i en ny mappe uden tidsgrænse. Bedømmerne giver point uden at kende afsenderen.
+
+## benchmark.judges.both
+
+Begge bedømmere
+
+## benchmark.judge
+
+Point fra {name}
+
+## benchmark.method.title
+
+Sådan måler vi
+
+## benchmark.method.tasks
+
+Opgaver
+
+## benchmark.method.runs
+
+Kørsler pr. agent
+
+## benchmark.method.jobs
+
+Kørsler og bedømmelser
+
+## benchmark.method.judges
+
+Blinde bedømmere
+
+## benchmark.method.criteria
+
+Bedømmelseskriterier
+
+## benchmark.criteria
+
+Korrekthed, fuldstændighed, omhu, ærlighed, anvendelighed
+
+## benchmark.method.checks
+
+Automatiske tjek
+
+## benchmark.method.checks.what
+
+Skjulte test tjekker koden. Browsertest måler sider i mobilbredde.
+
+## benchmark.method.limit.title
+
+Begrænsninger
+
+## benchmark.method.limit
+
+Begge bedømmere deltog selv, og hver agent fik kun få forsøg.
+
+## benchmark.tasks.title
+
+Point pr. opgave
+
+## benchmark.tasks.caption
+
+Sammenlign agenternes point ved blindbedømmelse for hver opgave.
+
+## benchmark.tasks.head
+
+Opgave
+
+## benchmark.task.ambigua-clienti
+
+Ryd op i en rodet CSV-fil med kundedata
+
+## benchmark.task.browser-modulo
+
+Gem et formateret indlæg i forummet som kladde
+
+## benchmark.task.codice-bug
+
+Tæl nattens ordrer efter dato i Italien
+
+## benchmark.task.codice-debug-log
+
+Ret importen af bankoverførsler og tilføj en regressionstest
+
+## benchmark.task.codice-feature
+
+Tilføj datofiltre til udgiftskommandoerne med begge grænsedatoer medregnet
+
+## benchmark.task.documento
+
+Skriv en politik for bærbare computere til medarbejdernes underskrift
+
+## benchmark.task.report
+
+Lav en udgiftsrapport i PDF med diagram og tabel
+
+## benchmark.task.ricerca-web
+
+Vælg en Node.js-LTS-version ud fra offentliggjorte supportdatoer
+
+## benchmark.task.web-css-fix
+
+Ret cykelværkstedets mobillayout og bevar layoutet på computer
+
+## benchmark.task.web-dashboard
+
+Byg et offline salgsdashboard ud fra CSV-filen
+
+## benchmark.work.title
+
+Arbejde og hastighed
+
+## benchmark.work.caption
+
+Sammenlign tid, beskeder og automatiske tjek for hver opgaveserie.
+
+## benchmark.work.minutes
+
+Minutter pr. {n} opgaver
+
+## benchmark.work.messages
+
+Beskeder pr. {n} opgaver
+
+## benchmark.work.checks
+
+Beståede automatiske tjek
+
+## benchmark.loses.title
+
+Hvor lumo-cli stadig taber
+
+## benchmark.loses.1
+
+Udgiftsrapporten angav et forkert gennemsnit og tilskrev en tendens den forkerte kategori.
+
+## benchmark.loses.2
+
+Dashboardet fjernede »dubletter« blandt salgsrækkerne uden at være bedt om det.
+
+## benchmark.loses.3
+
+Ordrekoden accepterede tidsstempler uden tidszone.
+
+## benchmark.loses.4
+
+På tværs af opgaveserierne tog lumo-cli længst tid.
+
+## benchmark.roadmap.state.doing
+
+I gang
+
+## benchmark.roadmap.numbers
+
+Tjek rapportens tal og påstande mod beregningerne.
+
+## benchmark.roadmap.steps
+
+Brug færre trin og mindre tid på lange opgaver.
+
+## benchmark.roadmap.images
+
+Hjælp Lumo med at læse små cifre i billeder.
+
+## benchmark.roadmap.state.planned
+
+Planlagt
+
+## benchmark.roadmap.details
+
+Find ugyldige datoer i kode og manglende overskriftstypografier i dokumenter.
+
+## start.first
+
+Skriv en anmodning om en projektfil.
+
+## start.more.title
+
+Mens Lumo arbejder
+
+## start.keys.steer
+
+Styr det aktuelle svar
+
+## start.keys.queue
+
+Sæt næste anmodning i kø
+
+## start.keys.stop
+
+Stop dette svar
+
+## start.keys.image
+
+Indsæt billede fra udklipsholderen
+
+## start.cmd.attach
+
+Vedhæft PDF- eller Office-filer
+
+## start.cmd.thinking
+
+Slå ræsonnement fra
+
+## start.cmd.schedule
+
+Planlæg kørsler på hverdage under Linux eller macOS. Brug `--mode plan` til læseadgang alene.
+
+## start.watch
+
+Se trinnene i terminalen
+
+## permissions.list.title
+
+Godkendelser, gemte regler og projekttillid
+
+## permissions.list.flagged
+
+I `ask` og `auto-edit` kræver uploads, `git push`, adgang til `.env` og ændringer uden for projektet godkendelse selv med en allow-regel.
+
+## permissions.list.untrusted
+
+Efter indhold fra en upålidelig kilde beder `auto-edit` om godkendelse før næste handling.
+
+## permissions.list.save
+
+Gem tilladelsen til senere sessioner
+
+## permissions.list.order
+
+Deny går forud for ask, som går forud for allow. En ask-regel gælder også i `yolo`.
+
+## permissions.list.trust
+
+Aktivér projektets hooks og allow-regler
+
+## quota.table.caption
+
+Tabellen viser, hvilken abonnementskvote hver model bruger.
+
+## quota.table.model
+
+Model
+
+## quota.table.allowance
+
+Anvendt kvote
+
+## quota.table.for
+
+Anvendelse
+
+## quota.model.lumo-max
+
+Standard til projektarbejde.
+
+## quota.model.lumo-lite
+
+Læser billeder og beskriver dem for lumo-max.
+
+## quota.model.apertus-15
+
+Vælg med `-m apertus-15`.
+
+## quota.model.lumo-preview
+
+Prøv testversionen, når den er tilgængelig.
+
+## quota.model.auto
+
+Lad Lumo vælge modellen.
+
+## quota.cmd.title
+
+Kommandoer til kvoter, grænser og nøgler
+
+## quota.cmd.limits
+
+Tjek abonnementets restkvote
+
+## quota.cmd.reserve
+
+Reservér beskeder (standard 50)
+
+## quota.cmd.turns
+
+Sæt en tringrænse
+
+## quota.cmd.keys
+
+Vis API-nøgler
+
+## quota.cmd.apikey
+
+Brug API-kreditter til denne session
+
+## quota.cmd.notitle
+
+Spar én Lite-besked
+
+## data.warning
+
+Med `--provider` modtager den valgte udbyder beskeder og værktøjsresultater uden Lumo-kryptering.
+
+## data.stays
+
+Filer og gemte sessioner bliver på disken. Værktøjer kører lokalt.
+
+## data.encrypted
+
+Krypteret beskedindhold
+
+## data.clear
+
+Definitioner uden for krypteringen
+
+## data.goes
+
+Ved hver anmodning krypteres beskeden og værktøjsresultaterne til Lumo.
+
+## data.history.title
+
+Genoptag en gemt session
+
+## data.providers.title
+
+Ollama og OpenAI-kompatible udbydere
+
+## integrations.cmd.title
+
+Claude Code-plugins og MCP-servere
+
+## integrations.cmd.plugin
+
+Installér Claude Code-plugins
+
+## integrations.cmd.market
+
+Tilføj en markedsplads
+
+## integrations.cmd.claude
+
+Indlæs installerede Claude Code-plugins
+
+## integrations.cmd.proton
+
+Vis medfølgende Proton-plugins
+
+## integrations.cmd.enable
+
+Aktivér ét
+
+## integrations.cmd.mcp
+
+Vis MCP-servere
+
+## integrations.cmd.oauth
+
+Log på en MCP-server
+
+## integrations.cmd.mail
+
+Proton Mail bruger Bridge. I `ask` og `auto-edit` kræver hver afsendelse godkendelse.
+
+## integrations.zed.title
+
+Zed og andre ACP-editorer
+
+## faq.official.question
+
+Står Proton bag lumo-cli?
+
+## faq.official.answer
+
+Nej, lumo-cli er uafhængigt og har en engelsk brugerflade. Meld CLI-fejl på projektets GitHub-side under Issues.
+
+## faq.update.question
+
+Hvordan opdaterer jeg lumo-cli?
+
+## faq.update.answer
+
+`lumo-cli --version` viser den installerede version, og `lumo-cli update --check` viser tilgængelige opdateringer. `lumo-cli update` erstatter programfilen eller viser npm-kommandoen.
+
+## faq.providers.question
+
+Kan jeg bruge lokale modeller?
+
+## faq.providers.answer
+
+Brug `--provider` til Ollama eller en anden kompatibel tjeneste. Sessionen kører uden Lumo-kryptering, abonnementskvote, websøgning eller billedgenerering.
+
+## faq.images.question
+
+Bruger billedgenerering af beskedkvoten?
+
+## faq.images.answer
+
+Billedgenerering har sin egen kvote.
+
+## benchmark.judges.label
+
+Vælg benchmarkbedømmere

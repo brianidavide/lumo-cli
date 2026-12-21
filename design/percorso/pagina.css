@@ -5,7 +5,6 @@
 .tratto--terminale { background: var(--colore-terminale); color: var(--colore-terminale-testo); border-top: var(--linea) solid var(--colore-terminale-riga); border-bottom: var(--linea) solid var(--colore-terminale-riga); }
 .tratto--superficie { background: var(--colore-superficie); }
 .tratto--superficie .riga-comando, .tratto--superficie .file { background: var(--colore-fondo); }
-.tratto--superficie .tabella-banco th, .tratto--superficie .tabella-banco td { border-bottom-color: var(--colore-bordo); }
 .tratto__dentro { max-width: var(--larghezza-pagina); margin: 0 auto; padding: 0 var(--margine-pagina); }
 .tratto__titolo { margin: 0 0 var(--spazio-6); font-size: var(--testo-tratto); line-height: var(--interlinea-titolo); letter-spacing: var(--spaziatura-titolo); font-weight: var(--peso-titolo); text-wrap: balance; max-width: var(--larghezza-lettura); overflow-wrap: break-word; }
 :where(.tratto) p { max-width: var(--larghezza-lettura); color: var(--colore-testo-secondario); margin: 0 0 var(--spazio-4); }
@@ -48,7 +47,8 @@
 .permessi__prova .finestra { font-size: var(--testo-terminale-stretto); }
 .permessi__prova .finestra__barra { flex-wrap: wrap; row-gap: var(--spazio-2); } /* il titolo non si stringe a due righe accanto ai quattro tasti: sotto i 30rem i tasti vanno sotto di lui */
 .permessi__web { padding: 0 var(--spazio-4) var(--spazio-3); }
-.permessi__limite { color: var(--colore-terminale-testo); font-weight: var(--peso-forte); }
+.permessi__limite { color: var(--colore-terminale-testo); font-weight: var(--peso-forte); margin-bottom: var(--spazio-3); }
+.permessi__guardie .comandi { margin: 0; }
 
 /* ---------- 4. dati: la richiesta attraversa la strada fra le due colonne ---------- */
 .viaggio { display: grid; gap: var(--spazio-6); }
@@ -65,7 +65,29 @@
 .js .viaggio[data-fase="via"] .pacco { animation: viaggio var(--durata-viaggio) var(--curva-uscita) both; }
 @keyframes viaggio { from { transform: translateX(-35%); opacity: 0; } 20% { opacity: 1; } }
 .viaggio__strada::after { content: "→"; position: absolute; right: var(--spazio-2); top: var(--spazio-1); color: var(--colore-testo-debole); font-family: var(--font-terminale); }
-.ripeti--viaggio { justify-self: end; }
+.ripeti--viaggio { flex: none; margin-left: auto; }
+.pacco__piede { display: flex; align-items: center; gap: var(--spazio-3); }
+/* a riposo il diagramma dice già che cosa è cifrato e che cosa no: una legenda con lo stesso segno pieno o tratteggiato delle due righe */
+.pacco__legenda { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--spazio-2) var(--spazio-5); font-size: var(--testo-piccolo); color: var(--colore-testo-secondario); }
+.pacco__legenda li { display: flex; gap: var(--spazio-2); align-items: center; }
+.pacco__segno { flex: none; inline-size: var(--spazio-4); block-size: var(--spazio-3); border: var(--linea) solid var(--colore-aggiunta); border-radius: var(--linea); } /* lo stesso bordo pieno o tratteggiato delle due righe del pacco */
+.pacco__segno--chiara { border-color: var(--colore-domanda); border-style: dashed; }
+.viaggio__riga { margin: 0 0 var(--spazio-2); }
+.viaggio__dove { margin-bottom: var(--spazio-3); }
+/* l'avviso su --provider: in cima al tratto, con il segno giallo delle domande del terminale */
+.avviso { display: flex; gap: var(--spazio-3); align-items: baseline; max-width: var(--larghezza-lettura); padding: var(--spazio-3) var(--spazio-4); margin: 0 0 var(--spazio-6); border: var(--linea) dashed var(--colore-domanda); border-radius: var(--raggio-tasto); color: var(--colore-testo); }
+.avviso__segno { font-family: var(--font-terminale); color: var(--colore-domanda); font-weight: var(--peso-forte); }
+/* ciò che si legge solo se serve: sezioni richiudibili con lo stesso segno ▸ del comando del terminale */
+.dati__altro { display: grid; gap: 0; margin-top: var(--spazio-6); }
+.apri { border-top: var(--linea) solid var(--colore-bordo); }
+.apri:last-child { border-bottom: var(--linea) solid var(--colore-bordo); }
+.apri__titolo { list-style: none; cursor: pointer; display: flex; gap: var(--spazio-3); align-items: center; min-height: var(--tasto-dito); padding: var(--spazio-2) 0; color: var(--colore-testo); }
+.apri__titolo::-webkit-details-marker { display: none; }
+.apri__titolo::before { content: "▸" / ""; color: var(--colore-accento-chiaro); font-family: var(--font-terminale); transition: transform var(--durata-breve) var(--curva-entrata); }
+.apri[open] > .apri__titolo::before { transform: rotate(90deg); }
+.apri__titolo:hover { color: var(--colore-accento-chiaro); }
+.apri__dentro { padding: 0 0 var(--spazio-5); }
+.apri__dentro .blocco-comandi { margin-bottom: var(--spazio-4); max-width: var(--larghezza-lettura); }
 
 /* ---------- 5. integrazioni ---------- */
 .integra { display: grid; gap: var(--spazio-7); }
@@ -84,6 +106,7 @@
 
 /* ---------- 6. modelli e quota ---------- */
 .quota { display: grid; gap: var(--spazio-6); }
+.tratto--superficie .quota__scena { background: var(--colore-terminale); color: var(--colore-terminale-testo); }
 .quota__scena { font-family: var(--font-terminale); font-size: var(--testo-cifra); border: var(--linea) solid var(--colore-terminale-riga); border-radius: var(--raggio-finestra); padding: var(--spazio-5); display: grid; gap: var(--spazio-5);  grid-template-columns: minmax(0, 1fr); }
 .quota__modelli { display: flex; flex-wrap: wrap; gap: var(--spazio-2); font-size: var(--testo-piccolo); }
 .quota__modelli .modo { min-height: var(--tasto-dito); padding: 0 var(--spazio-3); }
@@ -102,26 +125,15 @@
 /* ---------- 7. benchmark ---------- */
 /* la roadmap sotto i risultati: un sottotitolo con i gettoni esistenti (guida, peso del titolo), niente stile nuovo */
 .banco__sottotitolo { margin: var(--spazio-6) 0 var(--spazio-4); font-size: var(--testo-guida); font-weight: var(--peso-titolo); line-height: var(--interlinea-titolo); max-width: var(--larghezza-lettura); color: var(--colore-testo); }
-.banco__tabella { overflow-x: auto; max-width: 100%; margin-bottom: var(--spazio-5); }
-.tabella-banco { border-collapse: collapse; font-size: var(--testo-piccolo); min-width: 100%; font-variant-numeric: tabular-nums; }
-.tabella-banco th, .tabella-banco td { padding: var(--spazio-3) var(--spazio-4) var(--spazio-3) 0; text-align: right; border-bottom: var(--linea) solid var(--colore-bordo); white-space: nowrap; }
-.tabella-banco thead th { color: var(--colore-testo-debole); font-weight: var(--peso-normale); vertical-align: bottom; white-space: normal; }
-.tabella-banco th[scope="row"], .tabella-banco thead th:first-child { text-align: left; font-weight: var(--peso-normale); }
-.tabella-banco th[scope="row"] { color: var(--colore-testo); }
-.tabella-banco td { color: var(--colore-testo-secondario); font-family: var(--font-terminale); }
-/* al telefono la media con le barre sta subito dopo il nome della configurazione (decisione 2 del 13/12/2026, §8): la tabella diventa una griglia sola
-   (le righe e i gruppi spariscono come scatole, i ruoli nella pagina tengono la tabella per i lettori di schermo) e «Mean score» passa in seconda colonna */
-@media (max-width: 39.99rem) {
-  .tabella-banco { display: grid; grid-template-columns: repeat(var(--colonne, 9), max-content); width: max-content; min-width: 100%; }
-  .tabella-banco thead, .tabella-banco tbody, .tabella-banco tr { display: contents; }
-  .tabella-banco th, .tabella-banco td { grid-row: var(--r); }
-  .tabella-banco [data-col="media"] { grid-column: 2; }
-}
-.barra-cella { display: inline-block; margin-right: var(--spazio-2); color: var(--colore-accento-chiaro); letter-spacing: 0; }
-.barra-cella__vuota { color: var(--colore-terminale-riga); }
-.tabella-banco td[data-barra] { color: var(--colore-testo); }
-/* l'ultima colonna (modello e accesso) è testo, non numeri: a sinistra, con lo spazio prima */
-.tabella-banco td:last-child, .tabella-banco thead th:last-child { text-align: left; padding-left: var(--spazio-5); }
+/* ---------- 2. benchmark: la classifica viva, la scheda del metodo, i compiti, il lavoro, dove perde, la roadmap ---------- */
+.banco { display: grid; gap: var(--spazio-7) var(--spazio-8); grid-template-columns: minmax(0, 1fr); }
+.banco__testa .tratto__titolo { margin-bottom: var(--spazio-3); }
+.banco__quando { color: var(--colore-testo-secondario); margin: 0; }
+.banco__quando time { font-family: var(--font-terminale); font-size: var(--testo-piccolo); color: var(--colore-testo); }
+.banco .banco__sottotitolo { margin-top: 0; }
+.banco__link { margin-top: var(--spazio-4); font-size: var(--testo-piccolo); }
+.compiti__riquadro { overflow-x: auto; }
+.banco__perde, .banco__tappe, .banco__lavoro { min-width: 0; }
 
 /* ---------- 8. domande ---------- */
 .domande { display: grid; gap: var(--spazio-6); }
@@ -143,8 +155,7 @@
 .piede__invito { margin: 0 0 var(--spazio-5); overflow-wrap: break-word; font-size: var(--testo-tratto); line-height: var(--interlinea-titolo); letter-spacing: var(--spaziatura-titolo); font-weight: var(--peso-titolo); }
 .piede__invito a { color: inherit; text-decoration-thickness: var(--linea-fuoco); text-decoration-color: var(--colore-accento-chiaro); text-underline-offset: var(--spazio-2); transition: color var(--durata-breve) var(--curva-uscita); }
 .piede__invito a:hover { color: var(--colore-accento-chiaro); }
-.piede__progetto { display: flex; flex-wrap: wrap; gap: var(--spazio-3) var(--spazio-5); align-items: center; color: var(--colore-testo-secondario); font-size: var(--testo-piccolo); }
-.piede__progetto p { margin: 0; max-width: var(--larghezza-lettura); }
+.piede__collegamenti .piede__gatto { white-space: pre; margin-right: var(--spazio-3); }
 .piede__gatto { white-space: pre; font-family: var(--font-terminale); font-size: var(--testo-minimo); line-height: 1.15; }
 .piede__collegamenti { list-style: none; margin: 0; padding: var(--spazio-5) 0 0; border-top: var(--linea) solid var(--colore-bordo); display: flex; flex-wrap: wrap; gap: var(--spazio-2) var(--spazio-5); font-size: var(--testo-piccolo); }
 .piede__collegamenti a { color: var(--colore-testo-secondario); text-underline-offset: var(--spazio-1); display: inline-flex; align-items: center; min-height: var(--tasto-dito); }
@@ -155,15 +166,23 @@
 @media (min-width: 64rem) {
   .installa { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; }
   .avvio { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
-  .avvio__terminale { position: sticky; top: var(--spazio-6); align-self: start; }
+  .avvio__terminale { position: sticky; top: calc(var(--altezza-testata) + var(--spazio-5)); align-self: start; } /* sotto la testata fissa */
   .finestra--appesa { position: static; }
   .permessi { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
-  .permessi__guardie { grid-column: 1 / -1; columns: 2; column-gap: var(--spazio-7); }
-  .permessi__guardie p { break-inside: avoid; }
+  .permessi__prova { grid-row: span 2; position: sticky; top: calc(var(--altezza-testata) + var(--spazio-5)); align-self: start; }
+  .permessi__guardie { grid-column: 1; } /* l'elenco compatto sotto le modalità, accanto alla finestra: niente fascia in più sotto */
   .viaggio { grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr); align-items: start; }
+  .dati__altro { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--spazio-7); }
+  .dati__altro .apri:last-child { border-bottom: 0; }
+  .dati__altro .apri { border-bottom: var(--linea) solid var(--colore-bordo); align-self: start; }
   .integra { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: start; }
   .quota { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; }
   .quota .tratto__titolo { grid-column: 1 / -1; }
+  .quota__scena { position: sticky; top: calc(var(--altezza-testata) + var(--spazio-5)); } /* la scena accompagna la tabella e i comandi invece di lasciare vuota la colonna (revisione, problema 5) */
+  .banco { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-areas: "testa testa" "classifica metodo" "compiti lavoro" "compiti perde" "compiti tappe"; align-items: start; }
+  .banco__testa { grid-area: testa; } .banco__classifica { grid-area: classifica; } .banco__metodo { grid-area: metodo; }
+  .banco__compiti { grid-area: compiti; } .banco__lavoro { grid-area: lavoro; } .banco__perde { grid-area: perde; } .banco__tappe { grid-area: tappe; }
+  .compiti__riquadro { overflow: visible; }
   .domande { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; }
   .piede__dentro { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; }
   .piede__collegamenti { grid-column: 1 / -1; }
@@ -172,7 +191,40 @@
   .finestra--appesa { position: static; }
 }
 @media (max-width: 39.99rem) {
-  .tratto { padding: var(--spazio-8) 0; }
+  .tratto { padding: var(--spazio-5) 0 var(--spazio-6); } /* 24 px sopra e 32 sotto invece di 64 sopra e sotto ogni tratto al telefono, perché la pagina a 390 stia sotto i dieci schermi; il cambio di fondo segna il passaggio */
+  /* la prima sessione al telefono: il terminale subito dopo i passi che stampa, prima dei comandi del lavoro (revisione, problema 4) */
+  .avvio__passi { display: contents; }
+  .avvio .tratto__titolo { order: 1; } .avvio .passi { order: 2; } .avvio > .richiudi__etichetta, .avvio__terminale { order: 3; } .avvio .comandi__titolo { order: 4; margin-top: 0; margin-bottom: 0; } .avvio__comandi { order: 5; } .avvio .comandi { margin-bottom: 0; }
+  /* i titoli che diventano pulsanti: niente margine sotto, la riga del pulsante fa da separatore */
+  [data-richiudi] { margin-bottom: 0; }
+  .banco { row-gap: var(--spazio-5); }
+  .tratto__titolo { margin-bottom: var(--spazio-5); }
+  .domanda summary { padding-block: var(--spazio-3); }
+  /* la legenda dei segni dei giudici: al telefono la fanno i tasti del selettore (| Claude Code, ¦ Codex); resta per i lettori di schermo */
+  .classifica__legenda { position: absolute; width: var(--linea); height: var(--linea); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* due blocchi richiusi uno dopo l'altro fanno un elenco solo, senza la fessura fra i tratti */
+  .banco__metodo:has([aria-expanded="false"]) + .banco__compiti:has([aria-expanded="false"]) { margin-top: calc(-1 * var(--spazio-5) - var(--linea)); }
+  .piede__invito { font-size: var(--testo-guida); }
+  /* i dati al telefono: le tre parti una sotto l'altra, più vicine; la freccia segue la lettura e va in giù */
+  .viaggio { gap: var(--spazio-4); }
+  .viaggio__strada { padding: var(--spazio-4) 0; }
+  .viaggio__strada::after { content: "↓"; }
+  /* al telefono la finestra dei permessi viene subito dopo le modalità: la frase che invita a sceglierne una è la sua barra */
+  .js .permessi__prova-guida { display: none; }
+  .js .permessi .modi { margin-bottom: 0; }
+  .permessi { row-gap: var(--spazio-5); }
+  /* al telefono la tabella dei modelli è anche la scelta del modello della scena: i cinque tasti sopra la scena non servono due volte */
+  .js .quota__modelli { display: none; }
+  /* il piede al telefono: meno aria, i collegamenti in due colonne accanto al gattino */
+  .piede { padding: var(--spazio-7) 0 var(--spazio-6); }
+  .piede__dentro { gap: var(--spazio-5); }
+  .piede__collegamenti { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--spazio-4); row-gap: 0; align-items: center; }
+  .piede__collegamenti .piede__gatto { grid-row: span 3; margin-right: 0; }
+  /* le modalità: al telefono si legge solo quella scelta nella finestra accanto (le quattro restano per i lettori di schermo e senza script) */
+  .js .modi > div:not([data-scelto="true"]) { display: none; }
+  .avvio { gap: var(--spazio-3); }
+  .compiti__riquadro { overflow: visible; }
+  .lavoro__barra { display: none; }
   .chiamata { grid-template-columns: minmax(0, 1fr); }
   .chiamata__esito { padding-left: var(--spazio-4); }
 }
@@ -183,6 +235,6 @@
   .js .schede__pannello:not([hidden]) { animation: none; }
   .js .viaggio[data-fase="via"] .pacco, .quota__conto[data-scende="true"] [data-n], .chiamata[data-segnata="true"] .chiamata__esito { animation: none; }
   .domanda[open] summary::after { animation: none; }
-  .modi > div, .domanda summary { transition-duration: 0s; }
+  .modi > div, .domanda summary, .apri__titolo::before { transition-duration: 0s; }
   .js .tratto[data-visto="true"] .tratto__titolo, .js [data-zed] .zed__riga--nuova { transition-duration: 0s; transition-delay: 0s; }
 }

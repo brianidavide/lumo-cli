@@ -428,3 +428,423 @@ Ta naslov na spletišču lumo-cli ne obstaja. Vrnite se na začetno stran ali iz
 ## notfound.home
 
 Na začetno stran
+
+## status.grade
+
+Slepa ocena
+
+## status.rank
+
+{posto} od {totale}
+
+## status.unofficial
+
+Neuradno
+
+## status.link
+
+Prikaži rezultate
+
+## benchmark.lead
+
+Vsak agent dobi isto zahtevo v novi mapi brez časovne omejitve. Ocenjevalca izdelke ocenita na slepo.
+
+## benchmark.judges.both
+
+Oba ocenjevalca
+
+## benchmark.judge
+
+Ocena ({name})
+
+## benchmark.method.title
+
+Kako merimo
+
+## benchmark.method.tasks
+
+Naloge
+
+## benchmark.method.runs
+
+Izvedbe na agenta
+
+## benchmark.method.jobs
+
+Izdelki in ocene
+
+## benchmark.method.judges
+
+Ocenjevalca slepega preizkusa
+
+## benchmark.method.criteria
+
+Merila ocenjevanja
+
+## benchmark.criteria
+
+Pravilnost, popolnost, skrbnost, poštenost, uporabnost
+
+## benchmark.method.checks
+
+Samodejna preverjanja
+
+## benchmark.method.checks.what
+
+Skriti testi preverijo kodo. Brskalnik izmeri strani pri širini zaslona telefona.
+
+## benchmark.method.limit.title
+
+Omejitve
+
+## benchmark.method.limit
+
+Ocenjevalca sta tudi tekmovala, vsak agent pa je imel le malo poskusov.
+
+## benchmark.tasks.title
+
+Ocene po nalogah
+
+## benchmark.tasks.caption
+
+Primerjajte slepe ocene agentov pri posameznih nalogah.
+
+## benchmark.tasks.head
+
+Naloga
+
+## benchmark.task.ambigua-clienti
+
+Urediti nepregledno datoteko CSV s podatki strank
+
+## benchmark.task.browser-modulo
+
+Shraniti oblikovano objavo za skupnost kot osnutek
+
+## benchmark.task.codice-bug
+
+Šteti nočna naročila po krajevnem datumu v Italiji
+
+## benchmark.task.codice-debug-log
+
+Popraviti uvoz bančnih nakazil in dodati regresijski test
+
+## benchmark.task.codice-feature
+
+Ukazom za stroške dodati datumski filter z vključenima mejama
+
+## benchmark.task.documento
+
+Napisati pravila uporabe prenosnikov, ki jih podpišejo zaposleni
+
+## benchmark.task.report
+
+Pripraviti poročilo o stroških v PDF z grafom in tabelo
+
+## benchmark.task.ricerca-web
+
+Izbrati različico Node.js LTS po objavljenih rokih podpore
+
+## benchmark.task.web-css-fix
+
+Popraviti mobilni prikaz kolesarske delavnice in ohraniti namiznega
+
+## benchmark.task.web-dashboard
+
+Iz CSV ustvariti prodajno nadzorno ploščo za delo brez povezave
+
+## benchmark.work.title
+
+Delo in hitrost
+
+## benchmark.work.caption
+
+Primerjajte čas, sporočila in samodejna preverjanja za vsako serijo nalog.
+
+## benchmark.work.minutes
+
+Minute za {n} nalog
+
+## benchmark.work.messages
+
+Sporočila za {n} nalog
+
+## benchmark.work.checks
+
+Uspešna samodejna preverjanja
+
+## benchmark.loses.title
+
+Kje lumo-cli zaostaja
+
+## benchmark.loses.1
+
+Poročilo o stroških je navedlo napačno povprečje in pripisalo trend napačni kategoriji.
+
+## benchmark.loses.2
+
+Nadzorna plošča je brez navodil odstranila »podvojene« prodajne vrstice.
+
+## benchmark.loses.3
+
+Koda za naročila je sprejela časovne žige brez časovnega pasu.
+
+## benchmark.loses.4
+
+Za serijo nalog je lumo-cli porabil največ časa.
+
+## benchmark.roadmap.state.doing
+
+V teku
+
+## benchmark.roadmap.numbers
+
+Preveriti številke in trditve v poročilih z izračuni.
+
+## benchmark.roadmap.steps
+
+Skrajšati dolge naloge in zmanjšati število korakov.
+
+## benchmark.roadmap.images
+
+Pomagati orodju Lumo prebrati drobne številke na slikah.
+
+## benchmark.roadmap.state.planned
+
+Načrtovano
+
+## benchmark.roadmap.details
+
+Zaznati neveljavne datume v kodi in manjkajoče sloge naslovov v dokumentih.
+
+## start.first
+
+Vnesite zahtevo glede datoteke v projektu.
+
+## start.more.title
+
+Med delom Luma
+
+## start.keys.steer
+
+Usmerite odgovor med nastajanjem
+
+## start.keys.queue
+
+Uvrstite naslednjo zahtevo v vrsto
+
+## start.keys.stop
+
+Ustavite odgovor
+
+## start.keys.image
+
+Prilepite sliko iz odložišča
+
+## start.cmd.attach
+
+Priložite PDF ali Officeove datoteke
+
+## start.cmd.thinking
+
+Izklopite sklepanje
+
+## start.cmd.schedule
+
+Načrtujte zagone ob delavnikih v Linuxu ali macOS. Za dostop samo za branje dodajte `--mode plan`.
+
+## start.watch
+
+Oglejte si postopek v terminalu
+
+## permissions.list.title
+
+Odobritve, shranjena pravila in zaupanje
+
+## permissions.list.flagged
+
+V načinih `ask` in `auto-edit` nalaganje podatkov, `git push`, dostop do `.env` in spremembe zunaj projekta zahtevajo odobritev tudi ob pravilu allow.
+
+## permissions.list.untrusted
+
+Po prejemu nezaupanja vredne vsebine `auto-edit` za nadaljnja dejanja zahteva odobritev.
+
+## permissions.list.save
+
+Shranite dovoljenje za prihodnje seje
+
+## permissions.list.order
+
+Deny prevlada nad ask, ask pa nad allow. Pravilo ask velja tudi v `yolo`.
+
+## permissions.list.trust
+
+Omogočite projektne sprožilce in pravila allow
+
+## quota.table.caption
+
+Vsak model uporablja prikazano kvoto paketa.
+
+## quota.table.model
+
+Model
+
+## quota.table.allowance
+
+Uporabljena kvota
+
+## quota.table.for
+
+Kdaj uporabiti
+
+## quota.model.lumo-max
+
+Privzeti model za projektno delo.
+
+## quota.model.lumo-lite
+
+Bere slike in jih opisuje modelu lumo-max.
+
+## quota.model.apertus-15
+
+Izberite z `-m apertus-15`.
+
+## quota.model.lumo-preview
+
+Preizkusite predogledno različico, ko je na voljo.
+
+## quota.model.auto
+
+Izbiro modela prepustite orodju Lumo.
+
+## quota.cmd.title
+
+Ukazi za kvote, omejitve in ključe
+
+## quota.cmd.limits
+
+Preverite preostalo kvoto paketa
+
+## quota.cmd.reserve
+
+Rezerva sporočil (privzeto 50)
+
+## quota.cmd.turns
+
+Omejite število korakov
+
+## quota.cmd.keys
+
+Izpišite ključe API
+
+## quota.cmd.apikey
+
+Sejo poravnajte z dobroimetjem API
+
+## quota.cmd.notitle
+
+Prihranite eno sporočilo Lite
+
+## data.warning
+
+Z možnostjo `--provider` izbrani ponudnik prejme sporočila in rezultate orodij brez šifriranja Lumo.
+
+## data.stays
+
+Datoteke in shranjene seje ostanejo na disku. Orodja se izvajajo lokalno.
+
+## data.encrypted
+
+Šifrirana vsebina sporočil
+
+## data.clear
+
+Definicije zunaj šifrirane vsebine
+
+## data.goes
+
+Vsaka zahteva šifrira sporočilo in rezultate orodij za Lumo.
+
+## data.history.title
+
+Nadaljujte shranjeno sejo
+
+## data.providers.title
+
+Ollama in ponudniki, združljivi z OpenAI
+
+## integrations.cmd.title
+
+Vtičniki Claude Code in strežniki MCP
+
+## integrations.cmd.plugin
+
+Namestite vtičnike Claude Code
+
+## integrations.cmd.market
+
+Dodajte tržnico
+
+## integrations.cmd.claude
+
+Naložite nameščene vtičnike Claude Code
+
+## integrations.cmd.proton
+
+Izpišite priložene vtičnike Proton
+
+## integrations.cmd.enable
+
+Omogočite vtičnik
+
+## integrations.cmd.mcp
+
+Izpišite strežnike MCP
+
+## integrations.cmd.oauth
+
+Prijavite se v strežnik MCP
+
+## integrations.cmd.mail
+
+Proton Mail uporablja Bridge. Pošiljanje v načinih `ask` in `auto-edit` vsakič zahteva odobritev.
+
+## integrations.zed.title
+
+Zed in drugi urejevalniki ACP
+
+## faq.official.question
+
+Ali lumo-cli razvija Proton?
+
+## faq.official.answer
+
+Ne, lumo-cli je neodvisen projekt z angleškim vmesnikom. Težave s CLI prijavite na projektni strani na GitHubu.
+
+## faq.update.question
+
+Kako posodobim lumo-cli?
+
+## faq.update.answer
+
+Z `lumo-cli --version` preverite nameščeno različico, z `lumo-cli update --check` pa razpoložljive izdaje. Ukaz `lumo-cli update` zamenja izvedljivo datoteko ali izpiše ukaz npm.
+
+## faq.providers.question
+
+Lahko uporabim lokalni model?
+
+## faq.providers.answer
+
+Za Ollamo ali drugo združljivo storitev uporabite `--provider`. Seja deluje brez šifriranja Lumo, kvote paketa, spletnega iskanja in ustvarjanja slik.
+
+## faq.images.question
+
+Ali slike porabljajo kvoto sporočil?
+
+## faq.images.answer
+
+Za ustvarjanje slik velja ločena kvota.
+
+## benchmark.judges.label
+
+Izberite ocenjevalca preizkusa

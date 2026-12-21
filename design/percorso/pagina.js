@@ -214,21 +214,108 @@
     inVista(quota, gira);
   }
 
-  // ---- 7. benchmark: la media si disegna con le celle della barra del contesto (▰▱ di screen.ts) ----
-  const banco = document.querySelector('[data-banco]');
-  if (banco) {
-    const celle = [...banco.querySelectorAll('[data-barra]')];
-    const CELLE = 10;
-    celle.forEach((c) => { const b = document.createElement('span'); b.className = 'barra-cella'; b.setAttribute('aria-hidden', 'true'); b.innerHTML = `<span class="barra-cella__piena"></span><span class="barra-cella__vuota">${'▱'.repeat(CELLE)}</span>`; c.prepend(b); });
-    const riempi = async () => {
-      for (const c of celle) {
-        const piene = Math.floor(Number(c.dataset.barra) * CELLE + 1e-9);
-        const p = c.querySelector('.barra-cella__piena'); const v = c.querySelector('.barra-cella__vuota');
-        for (let i = 1; i <= piene; i++) { p.textContent = '▰'.repeat(i); v.textContent = '▱'.repeat(CELLE - i); await dormi(T.battuta); }
-        await dormi(T.riga);
-      }
+  // ---- la classifica: all'arrivo le celle si riempiono a scatti; scegliendo un giudice le barre vanno al suo voto e le righe
+  //      si riordinano (FLIP), così si vede che i due giudici non sono d'accordo. Senza script: le barre e i segni sono già al loro posto.
+  const classifica = document.querySelector('[data-classifica]');
+  if (classifica) {
+    const elenco = classifica.querySelector('.classifica');
+    const righe = [...elenco.children];
+    const scelte = [...classifica.querySelectorAll('[data-giudice-scelto]')];
+    const fmt = new Intl.NumberFormat(document.documentElement.lang || 'en', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    classifica.dataset.visto = 'false';
+    const arriva = () => {
+      classifica.dataset.arrivo = 'true'; void classifica.offsetWidth; classifica.dataset.visto = 'true';
+      const fine = ms('--durata-barra') + righe.length * T.riga + ms('--durata-media');
+      setTimeout(() => { delete classifica.dataset.arrivo; }, ridotto.matches ? 0 : fine);
     };
-    // la tabella può essere più larga del suo riquadro scorrevole (telefoni): si osserva il riquadro
-    inVista(banco.closest('.banco__tabella') || banco, riempi);
+    inVista(classifica, arriva, 0.3);
+    // per il catalogo: rivedere l'arrivo (le barre tornano vuote e si riempiono di nuovo)
+    window.lumoClassifica = { arrivo: () => { delete classifica.dataset.arrivo; classifica.dataset.visto = 'false'; setTimeout(arriva, 120); } };
+    const scegli = (b) => {
+      const g = b.dataset.giudiceScelto;
+      scelte.forEach((x) => { const si = x === b; x.setAttribute('aria-checked', String(si)); x.tabIndex = si ? 0 : -1; });
+      classifica.dataset.giudice = g;
+      delete classifica.dataset.arrivo;
+      const voto = (r) => Number(g === 'both' ? r.dataset.voto : r.dataset[g]);
+      const prima = new Map(righe.map((r) => [r, r.getBoundingClientRect().top]));
+      righe.forEach((r) => {
+        r.style.setProperty('--v', voto(r));
+        const t = r.querySelector('[data-voto-testo]');
+        const nuovo = fmt.format(voto(r));
+        if (t.textContent !== nuovo) { t.textContent = nuovo; r.dataset.votoCambiato = 'false'; void r.offsetWidth; r.dataset.votoCambiato = 'true'; }
+      });
+      // a parità di voto resta l'ordine di prima (quello della media)
+      [...righe].sort((a, b2) => voto(b2) - voto(a) || righe.indexOf(a) - righe.indexOf(b2)).forEach((r) => elenco.append(r));
+      if (ridotto.matches) return;
+      righe.forEach((r) => {
+        const d = prima.get(r) - r.getBoundingClientRect().top;
+        if (!d) { delete r.dataset.sale; return; }
+        r.dataset.sale = String(d > 0);
+        r.style.transition = 'none'; r.style.transform = `translateY(${d}px)`; void r.offsetWidth;
+        r.style.transition = ''; r.style.transform = '';
+      });
+    };
+    scelte.forEach((b) => b.addEventListener('click', () => scegli(b)));
+    frecce(scelte, scegli);
   }
+
+  // ---- la tabella dei modelli segue la scelta della scena ----
+  const righeModelli = [...document.querySelectorAll('[data-riga-modello]')];
+  if (righeModelli.length) {
+    // segue aria-checked, così vale per il clic, il tocco e le frecce
+    const segui = () => { const b = document.querySelector('[data-modello][aria-checked="true"]'); if (b) righeModelli.forEach((r) => { r.dataset.scelta = String(r.dataset.rigaModello === b.dataset.modello); }); };
+    // il nome del modello nella riga diventa un tasto che sceglie quel modello nella scena (aria-pressed: la tabella resta una tabella)
+    const gruppo = righeModelli[0].closest('tbody');
+    const tasti = righeModelli.map((r) => {
+      const th = r.querySelector('th'); const b = document.createElement('button');
+      b.type = 'button'; b.className = 'modelli__scegli'; b.dataset.sceltaModello = r.dataset.rigaModello;
+      b.append(...th.childNodes); th.append(b);
+      b.addEventListener('click', () => document.querySelector(`[data-modello="${r.dataset.rigaModello}"]`)?.click());
+      return b;
+    });
+    const seguiTasti = () => tasti.forEach((b) => b.setAttribute('aria-pressed', String(b.closest('tr').dataset.scelta === 'true')));
+    new MutationObserver(seguiTasti).observe(gruppo, { subtree: true, attributes: true, attributeFilter: ['data-scelta'] });
+    seguiTasti();
+    const o = new MutationObserver(segui);
+    document.querySelectorAll('[data-modello]').forEach((b) => o.observe(b, { attributes: true, attributeFilter: ['aria-checked'] }));
+  }
+
+  // ---- richiudibili al telefono: sotto i 40rem il titolo (o l'etichetta) di un blocco lungo diventa il pulsante che lo apre;
+  //      chiusi all'inizio, così la pagina al telefono resta corta. Al computer e senza script tutto è aperto. ----
+  const telefono = matchMedia('(max-width: 39.99rem)');
+  const richiudibili = [...document.querySelectorAll('[data-richiudi]')].map((el) => ({ el, corpo: document.getElementById(el.dataset.richiudi), aperto: false, etichetta: el.classList.contains('richiudi__etichetta') }));
+  const metti = () => {
+    for (const r of richiudibili) {
+      if (!r.corpo) continue;
+      let b = r.el.querySelector(':scope > .richiudi__pulsante');
+      if (telefono.matches) {
+        if (!b) {
+          b = document.createElement('button'); b.type = 'button'; b.className = 'richiudi__pulsante'; b.setAttribute('aria-controls', r.corpo.id);
+          b.append(...r.el.childNodes);
+          if (r.el.dataset.n && !b.querySelector('.richiudi__n')) { const n = document.createElement('span'); n.className = 'richiudi__n'; n.textContent = r.el.dataset.n; b.append(' ', n); }
+          r.el.append(b);
+          b.addEventListener('click', () => {
+            r.aperto = !r.aperto;
+            // apre con l'entrata dei pannelli (400 ms dall'alto, curva di entrata); chiude sfumando in 300 ms (Suno: le risposte si chiudono in 366 ms)
+            if (!ridotto.matches && !r.aperto) {
+              b.setAttribute('aria-expanded', 'false');
+              const a = r.corpo.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateY(calc(-1 * ${css.getPropertyValue('--spazio-2')}))` }], { duration: ms('--durata-uscita'), easing: css.getPropertyValue('--curva-uscita') });
+              a.onfinish = metti; return;
+            }
+            metti();
+            if (!ridotto.matches && r.aperto) r.corpo.animate([{ opacity: 0, transform: `translateY(calc(-1 * ${css.getPropertyValue('--spazio-2')}))` }, { opacity: 1, transform: 'none' }], { duration: ms('--durata-lunga'), easing: css.getPropertyValue('--curva-entrata') });
+          });
+        }
+        r.el.hidden = false;
+        b.setAttribute('aria-expanded', String(r.aperto));
+        r.corpo.hidden = !r.aperto;
+      } else {
+        if (b) { b.querySelector(':scope > .richiudi__n')?.previousSibling?.remove(); if (r.el.dataset.n) b.querySelector(':scope > .richiudi__n')?.remove(); r.el.append(...b.childNodes); b.remove(); }
+        r.el.hidden = r.etichetta;
+        r.corpo.hidden = false;
+      }
+    }
+  };
+  telefono.addEventListener('change', metti);
+  metti();
 })();

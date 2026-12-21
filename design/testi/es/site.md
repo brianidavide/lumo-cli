@@ -428,3 +428,423 @@ Esta dirección no existe en el sitio de lumo-cli. Vuelve a la página de inicio
 ## notfound.home
 
 Volver al inicio
+
+## status.grade
+
+Nota a ciegas
+
+## status.rank
+
+{posto} de {totale}
+
+## status.unofficial
+
+No oficial
+
+## status.link
+
+Ver comparativa
+
+## benchmark.lead
+
+Cada agente recibe la misma petición en una carpeta nueva, sin límite de tiempo. Los jueces puntúan a ciegas.
+
+## benchmark.judges.both
+
+Ambos jueces
+
+## benchmark.judge
+
+Nota de {name}
+
+## benchmark.method.title
+
+Cómo medimos
+
+## benchmark.method.tasks
+
+Tareas
+
+## benchmark.method.runs
+
+Pruebas por agente
+
+## benchmark.method.jobs
+
+Ejecuciones y evaluaciones
+
+## benchmark.method.judges
+
+Jueces a ciegas
+
+## benchmark.method.criteria
+
+Criterios evaluados
+
+## benchmark.criteria
+
+Corrección, exhaustividad, cuidado, honestidad, utilidad
+
+## benchmark.method.checks
+
+Comprobaciones automáticas
+
+## benchmark.method.checks.what
+
+Pruebas ocultas del código y mediciones en el navegador al ancho de un móvil.
+
+## benchmark.method.limit.title
+
+Límites
+
+## benchmark.method.limit
+
+Ambos jueces también compitieron y hubo pocas pruebas por agente.
+
+## benchmark.tasks.title
+
+Notas por tarea
+
+## benchmark.tasks.caption
+
+Compara las notas a ciegas por agente y tarea.
+
+## benchmark.tasks.head
+
+Tarea
+
+## benchmark.task.ambigua-clienti
+
+Limpiar un archivo CSV con datos desordenados de clientes
+
+## benchmark.task.browser-modulo
+
+Guardar como borrador una publicación con formato para la comunidad
+
+## benchmark.task.codice-bug
+
+Contar los pedidos nocturnos según la fecha en Italia
+
+## benchmark.task.codice-debug-log
+
+Corregir la importación de transferencias y añadir una prueba de regresión
+
+## benchmark.task.codice-feature
+
+Filtrar gastos por fechas incluyendo ambos extremos
+
+## benchmark.task.documento
+
+Redactar normas sobre portátiles para que las firme el personal
+
+## benchmark.task.report
+
+Crear un informe PDF de gastos con gráfico y tabla
+
+## benchmark.task.ricerca-web
+
+Elegir Node.js LTS según las fechas de soporte publicadas
+
+## benchmark.task.web-css-fix
+
+Arreglar la web móvil del taller manteniendo la versión de escritorio
+
+## benchmark.task.web-dashboard
+
+Crear desde el CSV un panel de ventas sin conexión
+
+## benchmark.work.title
+
+Trabajo y velocidad
+
+## benchmark.work.caption
+
+Compara tiempos, mensajes y comprobaciones automáticas por serie de tareas.
+
+## benchmark.work.minutes
+
+Minutos por {n} tareas
+
+## benchmark.work.messages
+
+Mensajes por {n} tareas
+
+## benchmark.work.checks
+
+Comprobaciones automáticas superadas
+
+## benchmark.loses.title
+
+Dónde sigue perdiendo lumo-cli
+
+## benchmark.loses.1
+
+El informe de gastos daba una media incorrecta y atribuía una tendencia a la categoría equivocada.
+
+## benchmark.loses.2
+
+El panel eliminó ventas «duplicadas» sin que se le pidiera.
+
+## benchmark.loses.3
+
+El código de pedidos aceptaba marcas de tiempo sin zona horaria.
+
+## benchmark.loses.4
+
+En la serie completa, lumo-cli fue el más lento.
+
+## benchmark.roadmap.state.doing
+
+En curso
+
+## benchmark.roadmap.numbers
+
+Contrastar las cifras y afirmaciones del informe con los cálculos.
+
+## benchmark.roadmap.steps
+
+Reducir los pasos y el tiempo de las tareas largas.
+
+## benchmark.roadmap.images
+
+Ayudar a Lumo a leer cifras pequeñas en imágenes.
+
+## benchmark.roadmap.state.planned
+
+Previsto
+
+## benchmark.roadmap.details
+
+Detectar fechas no válidas en el código y títulos sin estilo en los documentos.
+
+## start.first
+
+Escribe una petición sobre un archivo del proyecto.
+
+## start.more.title
+
+Mientras Lumo trabaja
+
+## start.keys.steer
+
+Orienta la respuesta en curso
+
+## start.keys.queue
+
+Encola la siguiente petición
+
+## start.keys.stop
+
+Detén esta respuesta
+
+## start.keys.image
+
+Pega una imagen del portapapeles
+
+## start.cmd.attach
+
+Adjunta archivos PDF o de Office
+
+## start.cmd.thinking
+
+Desactiva el razonamiento
+
+## start.cmd.schedule
+
+Programa ejecuciones de lunes a viernes en Linux o macOS. Añade `--mode plan` para solo lectura.
+
+## start.watch
+
+Mira estos pasos en el terminal
+
+## permissions.list.title
+
+Aprobaciones, reglas guardadas y confianza
+
+## permissions.list.flagged
+
+En `ask` y `auto-edit`, las subidas, `git push`, el acceso a `.env` y las ediciones fuera del proyecto requieren aprobación incluso con una regla allow.
+
+## permissions.list.untrusted
+
+Tras recibir contenido externo no fiable, `auto-edit` vuelve a pedir aprobación.
+
+## permissions.list.save
+
+Guarda este permiso para futuras sesiones
+
+## permissions.list.order
+
+deny prevalece sobre ask y ask sobre allow. Una regla ask sigue vigente en `yolo`.
+
+## permissions.list.trust
+
+Activa hooks y reglas allow del proyecto
+
+## quota.table.caption
+
+Cada modelo consume la cuota del plan indicada.
+
+## quota.table.model
+
+Modelo
+
+## quota.table.allowance
+
+Cuota utilizada
+
+## quota.table.for
+
+Cuándo usarlo
+
+## quota.model.lumo-max
+
+Predeterminado para el proyecto.
+
+## quota.model.lumo-lite
+
+Lee las imágenes y se las describe a lumo-max.
+
+## quota.model.apertus-15
+
+Selecciónalo con `-m apertus-15`.
+
+## quota.model.lumo-preview
+
+Prueba la versión preliminar si está disponible.
+
+## quota.model.auto
+
+Deja que Lumo elija el modelo.
+
+## quota.cmd.title
+
+Comandos de cuota, límites y claves
+
+## quota.cmd.limits
+
+Consulta el saldo del plan
+
+## quota.cmd.reserve
+
+Reserva de mensajes (predeterminada 50)
+
+## quota.cmd.turns
+
+Limita el número de pasos
+
+## quota.cmd.keys
+
+Lista las claves API
+
+## quota.cmd.apikey
+
+Usa créditos API para esta sesión
+
+## quota.cmd.notitle
+
+Ahorra un mensaje Lite
+
+## data.warning
+
+Con `--provider`, el proveedor elegido recibe mensajes y resultados de herramientas sin el cifrado de Lumo.
+
+## data.stays
+
+Archivos y sesiones guardadas permanecen en disco. Las herramientas se ejecutan localmente.
+
+## data.encrypted
+
+Contenido del mensaje cifrado
+
+## data.clear
+
+Definiciones fuera del contenido cifrado
+
+## data.goes
+
+Cada petición cifra el mensaje y los resultados de herramientas para Lumo.
+
+## data.history.title
+
+Reanuda una sesión guardada
+
+## data.providers.title
+
+Ollama y proveedores compatibles con OpenAI
+
+## integrations.cmd.title
+
+Plugins de Claude Code y servidores MCP
+
+## integrations.cmd.plugin
+
+Instala plugins de Claude Code
+
+## integrations.cmd.market
+
+Añade un catálogo
+
+## integrations.cmd.claude
+
+Carga plugins de Claude Code instalados
+
+## integrations.cmd.proton
+
+Lista los plugins Proton incluidos
+
+## integrations.cmd.enable
+
+Activa uno
+
+## integrations.cmd.mcp
+
+Lista los servidores MCP
+
+## integrations.cmd.oauth
+
+Inicia sesión en un servidor MCP
+
+## integrations.cmd.mail
+
+Proton Mail usa Bridge. En `ask` y `auto-edit`, cada envío requiere aprobación.
+
+## integrations.zed.title
+
+Zed y otros editores ACP
+
+## faq.official.question
+
+¿Proton desarrolla lumo-cli?
+
+## faq.official.answer
+
+No, lumo-cli es independiente y su interfaz está en inglés. Comunica los problemas de la CLI en el repositorio del proyecto en GitHub.
+
+## faq.update.question
+
+¿Cómo actualizo lumo-cli?
+
+## faq.update.answer
+
+Usa `lumo-cli --version` para ver la versión instalada y `lumo-cli update --check` para buscar actualizaciones. Ejecuta `lumo-cli update` para sustituir el ejecutable o ver el comando npm.
+
+## faq.providers.question
+
+¿Puedo usar un modelo local?
+
+## faq.providers.answer
+
+Usa `--provider` con Ollama u otro servicio compatible. La sesión pierde el cifrado de Lumo, la cuota del plan, la búsqueda web y la generación de imágenes.
+
+## faq.images.question
+
+¿Generar imágenes consume mensajes?
+
+## faq.images.answer
+
+La generación de imágenes tiene una cuota aparte.
+
+## benchmark.judges.label
+
+Selecciona los jueces

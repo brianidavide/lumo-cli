@@ -428,3 +428,423 @@ Această adresă nu există pe site-ul lumo-cli. Revino la pagina de start sau a
 ## notfound.home
 
 Pagina de start
+
+## status.grade
+
+Notă în orb
+
+## status.rank
+
+{posto} din {totale}
+
+## status.unofficial
+
+Neoficial
+
+## status.link
+
+Vezi rezultatele
+
+## benchmark.lead
+
+Fiecare agent primește aceeași cerere într-un dosar nou, fără limită de timp. Evaluatorii notează în orb.
+
+## benchmark.judges.both
+
+Ambii evaluatori
+
+## benchmark.judge
+
+Nota de la {name}
+
+## benchmark.method.title
+
+Cum măsurăm
+
+## benchmark.method.tasks
+
+Sarcini
+
+## benchmark.method.runs
+
+Rulări per agent
+
+## benchmark.method.jobs
+
+Rulări și evaluări
+
+## benchmark.method.judges
+
+Evaluatori în orb
+
+## benchmark.method.criteria
+
+Criterii evaluate
+
+## benchmark.criteria
+
+Corectitudine, exhaustivitate, atenție, onestitate, utilitate
+
+## benchmark.method.checks
+
+Verificări automate
+
+## benchmark.method.checks.what
+
+Teste ascunse pentru cod și măsurători în browser la lățimea unui telefon.
+
+## benchmark.method.limit.title
+
+Limite
+
+## benchmark.method.limit
+
+Ambii evaluatori au concurat, iar fiecare agent a avut puține încercări.
+
+## benchmark.tasks.title
+
+Note pe sarcină
+
+## benchmark.tasks.caption
+
+Compară notele obținute în orb de agenți la fiecare sarcină.
+
+## benchmark.tasks.head
+
+Sarcină
+
+## benchmark.task.ambigua-clienti
+
+Curățarea unui fișier CSV cu date dezordonate despre clienți
+
+## benchmark.task.browser-modulo
+
+Salvarea unei postări formatate pentru comunitate ca schiță
+
+## benchmark.task.codice-bug
+
+Numărarea comenzilor nocturne după data locală din Italia
+
+## benchmark.task.codice-debug-log
+
+Repararea importului de transferuri și adăugarea unui test de regresie
+
+## benchmark.task.codice-feature
+
+Filtrarea cheltuielilor după dată, inclusiv capetele intervalului
+
+## benchmark.task.documento
+
+Redactarea unui regulament privind laptopurile pentru semnarea de către angajați
+
+## benchmark.task.report
+
+Crearea unui raport PDF de cheltuieli cu grafic și tabel
+
+## benchmark.task.ricerca-web
+
+Alegerea versiunii LTS de Node.js după calendarul public de suport
+
+## benchmark.task.web-css-fix
+
+Corectarea paginii atelierului de biciclete pe mobil, păstrând versiunea desktop
+
+## benchmark.task.web-dashboard
+
+Crearea unui tablou de bord offline pentru vânzările din CSV
+
+## benchmark.work.title
+
+Volum și viteză
+
+## benchmark.work.caption
+
+Compară durata, mesajele și verificările automate pentru fiecare serie de sarcini.
+
+## benchmark.work.minutes
+
+Minute pentru {n} sarcini
+
+## benchmark.work.messages
+
+Mesaje pentru {n} sarcini
+
+## benchmark.work.checks
+
+Verificări automate trecute
+
+## benchmark.loses.title
+
+Unde pierde încă lumo-cli
+
+## benchmark.loses.1
+
+Raportul de cheltuieli indica o medie greșită și atribuia o tendință altei categorii.
+
+## benchmark.loses.2
+
+Tabloul de bord a eliminat nejustificat vânzări considerate „duplicate”.
+
+## benchmark.loses.3
+
+Codul pentru comenzi accepta marcaje temporale fără fus orar.
+
+## benchmark.loses.4
+
+Dintre agenți, lumo-cli a terminat seria cel mai târziu.
+
+## benchmark.roadmap.state.doing
+
+În lucru
+
+## benchmark.roadmap.numbers
+
+Verificarea cifrelor și afirmațiilor din rapoarte pe baza calculelor.
+
+## benchmark.roadmap.steps
+
+Reducerea numărului de pași și a duratei sarcinilor lungi.
+
+## benchmark.roadmap.images
+
+Îmbunătățirea citirii cifrelor mici din imagini de către Lumo.
+
+## benchmark.roadmap.state.planned
+
+Planificat
+
+## benchmark.roadmap.details
+
+Detectarea datelor nevalide în cod și a titlurilor fără stil în documente.
+
+## start.first
+
+Scrie o cerere despre un fișier din proiect.
+
+## start.more.title
+
+Cât lucrează Lumo
+
+## start.keys.steer
+
+Ghidează răspunsul în curs
+
+## start.keys.queue
+
+Pune cererea următoare în așteptare
+
+## start.keys.stop
+
+Oprește răspunsul curent
+
+## start.keys.image
+
+Lipește o imagine din clipboard
+
+## start.cmd.attach
+
+Atașează fișiere PDF sau Office
+
+## start.cmd.thinking
+
+Dezactivează raționamentul
+
+## start.cmd.schedule
+
+Programează rulări în zilele lucrătoare pe Linux sau macOS. Adaugă `--mode plan` pentru acces doar în citire.
+
+## start.watch
+
+Vezi acești pași în terminal
+
+## permissions.list.title
+
+Aprobări, reguli salvate și încredere
+
+## permissions.list.flagged
+
+În `ask` și `auto-edit`, încărcările, `git push`, accesul la `.env` și modificările din afara proiectului cer aprobare chiar și cu o regulă allow.
+
+## permissions.list.untrusted
+
+După primirea de conținut extern fără încredere, `auto-edit` cere din nou aprobare.
+
+## permissions.list.save
+
+Salvează permisiunea pentru sesiunile viitoare
+
+## permissions.list.order
+
+deny prevalează asupra ask, iar ask asupra allow. Regula ask se aplică și în `yolo`.
+
+## permissions.list.trust
+
+Activează hookurile și regulile allow ale proiectului
+
+## quota.table.caption
+
+Fiecare model folosește cota indicată din plan.
+
+## quota.table.model
+
+Model
+
+## quota.table.allowance
+
+Cotă folosită
+
+## quota.table.for
+
+Când se folosește
+
+## quota.model.lumo-max
+
+Implicit pentru lucrul la proiect.
+
+## quota.model.lumo-lite
+
+Citește imaginile și le descrie pentru lumo-max.
+
+## quota.model.apertus-15
+
+Selectează-l cu `-m apertus-15`.
+
+## quota.model.lumo-preview
+
+Încearcă versiunea preliminară când este disponibilă.
+
+## quota.model.auto
+
+Lasă Lumo să aleagă modelul.
+
+## quota.cmd.title
+
+Comenzi pentru cotă, limite și chei
+
+## quota.cmd.limits
+
+Verifică soldul planului
+
+## quota.cmd.reserve
+
+Rezervă de mesaje (implicit 50)
+
+## quota.cmd.turns
+
+Limitează numărul de pași
+
+## quota.cmd.keys
+
+Listează cheile API
+
+## quota.cmd.apikey
+
+Folosește credite API pentru sesiune
+
+## quota.cmd.notitle
+
+Economisește un mesaj Lite
+
+## data.warning
+
+Cu `--provider`, furnizorul ales primește mesajele și rezultatele instrumentelor fără criptarea Lumo.
+
+## data.stays
+
+Fișierele și sesiunile salvate rămân pe disc. Instrumentele rulează local.
+
+## data.encrypted
+
+Conținutul mesajelor este criptat
+
+## data.clear
+
+Definiții în afara conținutului criptat
+
+## data.goes
+
+Fiecare cerere criptează mesajul și rezultatele instrumentelor pentru Lumo.
+
+## data.history.title
+
+Reia o sesiune salvată
+
+## data.providers.title
+
+Ollama și furnizori compatibili cu OpenAI
+
+## integrations.cmd.title
+
+Pluginuri Claude Code și servere MCP
+
+## integrations.cmd.plugin
+
+Instalează pluginuri Claude Code
+
+## integrations.cmd.market
+
+Adaugă un catalog
+
+## integrations.cmd.claude
+
+Încarcă pluginurile Claude Code deja instalate
+
+## integrations.cmd.proton
+
+Listează pluginurile Proton incluse
+
+## integrations.cmd.enable
+
+Activează unul
+
+## integrations.cmd.mcp
+
+Listează serverele MCP
+
+## integrations.cmd.oauth
+
+Autentifică-te pe un server MCP
+
+## integrations.cmd.mail
+
+Proton Mail folosește Bridge. Fiecare trimitere cere aprobare în `ask` și `auto-edit`.
+
+## integrations.zed.title
+
+Zed și alte editoare ACP
+
+## faq.official.question
+
+Proton dezvoltă lumo-cli?
+
+## faq.official.answer
+
+Nu, lumo-cli este independent și are interfața în engleză. Raportează problemele CLI în secțiunea Issues a proiectului pe GitHub.
+
+## faq.update.question
+
+Cum actualizez lumo-cli?
+
+## faq.update.answer
+
+Află versiunea instalată cu `lumo-cli --version` și verifică actualizările cu `lumo-cli update --check`. Rulează `lumo-cli update` pentru a înlocui executabilul sau a vedea comanda npm.
+
+## faq.providers.question
+
+Pot folosi un model local?
+
+## faq.providers.answer
+
+Folosește `--provider` cu Ollama sau alt serviciu compatibil. Sesiunea pierde criptarea Lumo, cota planului, căutarea web și generarea de imagini.
+
+## faq.images.question
+
+Generarea imaginilor consumă mesaje?
+
+## faq.images.answer
+
+Generarea imaginilor are o cotă separată.
+
+## benchmark.judges.label
+
+Selectează evaluatorii

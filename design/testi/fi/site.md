@@ -428,3 +428,423 @@ Tätä osoitetta ei ole lumo-cli-sivustolla. Palaa etusivulle tai valitse kieli.
 ## notfound.home
 
 Siirry etusivulle
+
+## status.grade
+
+Sokkoarvosana
+
+## status.rank
+
+{posto}/{totale}
+
+## status.unofficial
+
+Epävirallinen
+
+## status.link
+
+Katso vertailu
+
+## benchmark.lead
+
+Kukin agentti saa saman tehtävän uudessa kansiossa ilman aikarajaa. Arvioijat pisteyttävät työt sokkona.
+
+## benchmark.judges.both
+
+Molemmat arvioijat
+
+## benchmark.judge
+
+Arvosana ({name})
+
+## benchmark.method.title
+
+Näin mittaamme
+
+## benchmark.method.tasks
+
+Tehtävät
+
+## benchmark.method.runs
+
+Ajoja agenttia kohti
+
+## benchmark.method.jobs
+
+Ajot ja arviot
+
+## benchmark.method.judges
+
+Sokkoarvioijat
+
+## benchmark.method.criteria
+
+Arviointiperusteet
+
+## benchmark.criteria
+
+Oikeellisuus, kattavuus, huolellisuus, rehellisyys, hyödyllisyys
+
+## benchmark.method.checks
+
+Automaattiset tarkistukset
+
+## benchmark.method.checks.what
+
+Piilotestit tarkistavat koodin. Selaintestit mittaavat sivuja puhelimen näytön leveydellä.
+
+## benchmark.method.limit.title
+
+Rajoitukset
+
+## benchmark.method.limit
+
+Molemmat arvioijat osallistuivat myös kilpailijoina, ja kullakin agentilla oli vain muutama yritys.
+
+## benchmark.tasks.title
+
+Arvosanat tehtävittäin
+
+## benchmark.tasks.caption
+
+Vertaa agenttien sokkoarvosanoja kussakin tehtävässä.
+
+## benchmark.tasks.head
+
+Tehtävä
+
+## benchmark.task.ambigua-clienti
+
+Siisti asiakkaiden tiedot sekavasta CSV-tiedostosta käyttöä varten
+
+## benchmark.task.browser-modulo
+
+Tallenna yhteisön palstalle muotoiltu viesti luonnoksena
+
+## benchmark.task.codice-bug
+
+Laske yöaikaan tehdyt tilaukset Italian päivämäärän mukaan
+
+## benchmark.task.codice-debug-log
+
+Korjaa tilisiirtojen tuonti ja lisää sille regressiotesti
+
+## benchmark.task.codice-feature
+
+Lisää kulukomentoihin päivämääräsuodattimet, jotka sisältävät myös rajapäivät
+
+## benchmark.task.documento
+
+Laadi kannettavien tietokoneiden käytöstä ohje työntekijöiden allekirjoitettavaksi
+
+## benchmark.task.report
+
+Laadi PDF-kuluraportti, joka sisältää kaavion ja taulukon
+
+## benchmark.task.ricerca-web
+
+Valitse Node.js:n LTS-versio julkaistujen tukipäivämäärien perusteella
+
+## benchmark.task.web-css-fix
+
+Korjaa pyöräkorjaamon sivun mobiiliasettelu ja säilytä työpöytänäkymä
+
+## benchmark.task.web-dashboard
+
+Rakenna CSV-tiedostosta myynnin koontinäyttö, joka toimii verkotta
+
+## benchmark.work.title
+
+Työmäärä ja nopeus
+
+## benchmark.work.caption
+
+Vertaa kunkin tehtäväsarjan aikaa, viestejä ja automaattisia tarkistuksia.
+
+## benchmark.work.minutes
+
+Minuutteja / {n} tehtävää
+
+## benchmark.work.messages
+
+Viestejä / {n} tehtävää
+
+## benchmark.work.checks
+
+Läpäistyt automaattiset tarkistukset
+
+## benchmark.loses.title
+
+Missä lumo-cli jää jälkeen
+
+## benchmark.loses.1
+
+Kuluraportissa keskiarvo oli väärin ja kehityssuunta yhdistettiin väärään luokkaan.
+
+## benchmark.loses.2
+
+Koontinäyttö poisti myyntirivejä pyytämättä ”kaksoiskappaleina”.
+
+## benchmark.loses.3
+
+Tilauskoodi hyväksyi aikaleimat ilman aikavyöhykettä.
+
+## benchmark.loses.4
+
+Tehtäväsarjoissa lumo-cli käytti eniten aikaa.
+
+## benchmark.roadmap.state.doing
+
+Työn alla
+
+## benchmark.roadmap.numbers
+
+Vertaa raportin lukuja ja väitteitä laskelmiin.
+
+## benchmark.roadmap.steps
+
+Vähennä pitkien tehtävien vaiheita ja ajankäyttöä.
+
+## benchmark.roadmap.images
+
+Auta Lumoa lukemaan kuvista pieniä numeroita.
+
+## benchmark.roadmap.state.planned
+
+Suunnitteilla
+
+## benchmark.roadmap.details
+
+Tunnista virheelliset päivämäärät koodissa ja puuttuvat otsikkotyylit asiakirjoissa.
+
+## start.first
+
+Kirjoita johonkin projektin tiedostoon liittyvä pyyntö.
+
+## start.more.title
+
+Kun Lumo työskentelee
+
+## start.keys.steer
+
+Ohjaa vastausta sen aikana
+
+## start.keys.queue
+
+Lisää seuraava pyyntö jonoon
+
+## start.keys.stop
+
+Pysäytä tämä vastaus
+
+## start.keys.image
+
+Liitä kuva leikepöydältä
+
+## start.cmd.attach
+
+Liitä PDF- tai Office-tiedostoja
+
+## start.cmd.thinking
+
+Poista päättely käytöstä
+
+## start.cmd.schedule
+
+Ajasta arkipäivien ajot Linuxissa tai macOS:ssä. Rajaa käyttö lukuoikeuteen valitsimella `--mode plan`.
+
+## start.watch
+
+Seuraa vaiheita päätteessä
+
+## permissions.list.title
+
+Hyväksynnät, tallennetut säännöt ja luottamus
+
+## permissions.list.flagged
+
+Tiloissa `ask` ja `auto-edit` lähetykset, `git push`, `.env`-tiedoston käyttö ja projektin ulkopuoliset muokkaukset vaativat hyväksynnän sallivasta säännöstä huolimatta.
+
+## permissions.list.untrusted
+
+Epäluotettavan sisällön saavuttua istuntoon `auto-edit` pyytää luvan jatkotoimiin.
+
+## permissions.list.save
+
+Tallenna lupa myöhempiä istuntoja varten
+
+## permissions.list.order
+
+Deny ohittaa ask-säännön ja ask ohittaa allow-säännön. Ask pätee myös tilassa `yolo`.
+
+## permissions.list.trust
+
+Ota projektin koukut ja sallivat säännöt käyttöön
+
+## quota.table.caption
+
+Taulukko näyttää, mitä tilauskiintiötä kukin malli käyttää.
+
+## quota.table.model
+
+Malli
+
+## quota.table.allowance
+
+Käytetty kiintiö
+
+## quota.table.for
+
+Käyttötarkoitus
+
+## quota.model.lumo-max
+
+Projektityön oletusmalli.
+
+## quota.model.lumo-lite
+
+Lukee kuvia ja kuvailee ne lumo-max-mallille.
+
+## quota.model.apertus-15
+
+Valitse komennon valitsimella `-m apertus-15`.
+
+## quota.model.lumo-preview
+
+Kokeile ennakkoversiota, kun se on saatavilla.
+
+## quota.model.auto
+
+Anna Lumon valita malli.
+
+## quota.cmd.title
+
+Kiintiöiden, rajojen ja avainten komennot
+
+## quota.cmd.limits
+
+Tarkista tilauksen jäljellä oleva kiintiö
+
+## quota.cmd.reserve
+
+Varaa viestejä (oletus 50)
+
+## quota.cmd.turns
+
+Aseta vaiheraja
+
+## quota.cmd.keys
+
+Listaa API-avaimet
+
+## quota.cmd.apikey
+
+Maksa istunto API-krediiteillä
+
+## quota.cmd.notitle
+
+Säästä yksi Lite-viesti
+
+## data.warning
+
+Valitsimella `--provider` valittu palveluntarjoaja saa viestit ja työkalujen tulokset ilman Lumon salausta.
+
+## data.stays
+
+Tiedostot ja tallennetut istunnot säilyvät levyllä. Työkalut suoritetaan paikallisesti.
+
+## data.encrypted
+
+Salattu viestisisältö
+
+## data.clear
+
+Määritykset salatun sisällön ulkopuolella
+
+## data.goes
+
+Jokaisen pyynnön viesti ja työkalujen tulokset salataan Lumoa varten.
+
+## data.history.title
+
+Jatka tallennettua istuntoa
+
+## data.providers.title
+
+Ollama ja OpenAI-yhteensopivat palveluntarjoajat
+
+## integrations.cmd.title
+
+Claude Code -lisäosat ja MCP-palvelimet
+
+## integrations.cmd.plugin
+
+Asenna Claude Code -lisäosia
+
+## integrations.cmd.market
+
+Lisää kauppapaikka
+
+## integrations.cmd.claude
+
+Lataa asennetut Claude Code -lisäosat
+
+## integrations.cmd.proton
+
+Listaa mukana tulevat Proton-lisäosat
+
+## integrations.cmd.enable
+
+Aktivoi lisäosa
+
+## integrations.cmd.mcp
+
+Listaa MCP-palvelimet
+
+## integrations.cmd.oauth
+
+Kirjaudu MCP-palvelimelle
+
+## integrations.cmd.mail
+
+Proton Mail käyttää Bridgeä. Tiloissa `ask` ja `auto-edit` jokainen lähetys vaatii hyväksynnän.
+
+## integrations.zed.title
+
+Zed ja muut ACP-editorit
+
+## faq.official.question
+
+Onko lumo-cli Protonin tekemä?
+
+## faq.official.answer
+
+Ei, lumo-cli on itsenäinen projekti ja sen käyttöliittymä on englanninkielinen. Ilmoita CLI:n ongelmista projektin GitHub-ongelmaseurantaan.
+
+## faq.update.question
+
+Miten päivitän lumo-cli:n?
+
+## faq.update.answer
+
+`lumo-cli --version` näyttää asennetun version ja `lumo-cli update --check` saatavilla olevat päivitykset. `lumo-cli update` korvaa ohjelmatiedoston tai näyttää npm-komennon.
+
+## faq.providers.question
+
+Voinko käyttää paikallista mallia?
+
+## faq.providers.answer
+
+Käytä Ollamaa tai muuta yhteensopivaa palvelua valitsimella `--provider`. Istunnosta puuttuvat Lumon salaus, tilauskiintiö, verkkohaku ja kuvien luonti.
+
+## faq.images.question
+
+Kuluttaako kuvien luonti viestikiintiötä?
+
+## faq.images.answer
+
+Kuvien luonnilla on oma kiintiönsä.
+
+## benchmark.judges.label
+
+Valitse vertailun arvioijat
