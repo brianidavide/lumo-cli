@@ -428,3 +428,423 @@ Dan l-indirizz ma jeżistix fuq is-sit ta’ lumo-cli. Erġa’ lura għall-paġ
 ## notfound.home
 
 Mur fil-paġna ewlenija
+
+## status.grade
+
+Marka anonima
+
+## status.rank
+
+{posto} minn {totale}
+
+## status.unofficial
+
+Mhux uffiċjali
+
+## status.link
+
+Ara l-paragun
+
+## benchmark.lead
+
+Kull aġent jirċievi l-istess talba f’folder ġdid bla limitu ta’ ħin. L-evalwaturi jimmarkaw ix-xogħol mingħajr ma jafu ta’ min hu.
+
+## benchmark.judges.both
+
+Iż-żewġ evalwaturi
+
+## benchmark.judge
+
+Marka minn {name}
+
+## benchmark.method.title
+
+Kif inkejlu
+
+## benchmark.method.tasks
+
+Kompiti
+
+## benchmark.method.runs
+
+Provi għal kull aġent
+
+## benchmark.method.jobs
+
+Xogħlijiet u evalwazzjonijiet
+
+## benchmark.method.judges
+
+Evalwaturi tal-anonimi
+
+## benchmark.method.criteria
+
+Kriterji
+
+## benchmark.criteria
+
+Korrettezza, kompletezza, reqqa, onestà, utilità
+
+## benchmark.method.checks
+
+Kontrolli awtomatiċi
+
+## benchmark.method.checks.what
+
+Testijiet moħbija jiċċekkjaw il-kodiċi. Il-browser ikejjel il-paġni fil-wisa’ ta’ skrin tat-telefon.
+
+## benchmark.method.limit.title
+
+Limiti
+
+## benchmark.method.limit
+
+Iż-żewġ evalwaturi kkompetew, u kull aġent għamel ftit provi biss.
+
+## benchmark.tasks.title
+
+Marki skont il-kompitu
+
+## benchmark.tasks.caption
+
+Qabbel il-marki mogħtija lix-xogħol anonimu tal-aġenti f’kull kompitu.
+
+## benchmark.tasks.head
+
+Kompitu
+
+## benchmark.task.ambigua-clienti
+
+Naddaf fajl CSV b’data mħawda dwar il-klijenti
+
+## benchmark.task.browser-modulo
+
+Issejvja abbozz ta’ post ifformattjat għall-komunità
+
+## benchmark.task.codice-bug
+
+Għodd l-ordnijiet ta’ billejl skont id-data fl-Italja
+
+## benchmark.task.codice-debug-log
+
+Sewwi l-importazzjoni tat-trasferimenti bankarji u żid test tar-rigressjoni
+
+## benchmark.task.codice-feature
+
+Żid filtri tad-data li jinkludu l-estremi mal-kmandi tal-ispejjeż
+
+## benchmark.task.documento
+
+Ikteb politika dwar il-laptops biex jiffirmawha l-impjegati
+
+## benchmark.task.report
+
+Oħloq rapport tal-ispejjeż f’PDF bi grafika u tabella
+
+## benchmark.task.ricerca-web
+
+Agħżel verżjoni Node.js LTS mid-dati ppubblikati tal-appoġġ
+
+## benchmark.task.web-css-fix
+
+Sewwi t-tqassim mobbli tal-ħanut tar-roti u żomm id-desktop
+
+## benchmark.task.web-dashboard
+
+Ibni pannell tal-bejgħ li jaħdem offline mis-CSV
+
+## benchmark.work.title
+
+Xogħol u veloċità
+
+## benchmark.work.caption
+
+Qabbel il-ħin, il-messaġġi u l-kontrolli awtomatiċi għal kull sensiela ta’ kompiti.
+
+## benchmark.work.minutes
+
+Minuti għal {n} kompiti
+
+## benchmark.work.messages
+
+Messaġġi għal {n} kompiti
+
+## benchmark.work.checks
+
+Kontrolli awtomatiċi mgħoddija
+
+## benchmark.loses.title
+
+Fejn jitlef lumo-cli
+
+## benchmark.loses.1
+
+Ir-rapport tal-ispejjeż ta medja żbaljata u attribwixxa xejra lill-kategorija żbaljata.
+
+## benchmark.loses.2
+
+Il-pannell neħħa ringieli tal-bejgħ “duplikati” mingħajr struzzjonijiet.
+
+## benchmark.loses.3
+
+Il-kodiċi tal-ordnijiet aċċetta marki tal-ħin mingħajr żona tal-ħin.
+
+## benchmark.loses.4
+
+Fis-sensiliet ta’ kompiti, lumo-cli ħa l-iktar ħin.
+
+## benchmark.roadmap.state.doing
+
+Għaddej
+
+## benchmark.roadmap.numbers
+
+Ivverifika ċ-ċifri u l-istqarrijiet tar-rapport mal-kalkoli.
+
+## benchmark.roadmap.steps
+
+Naqqas il-passi u l-ħin għall-kompiti twal.
+
+## benchmark.roadmap.images
+
+Għin lil Lumo jaqra ċifri żgħar fl-immaġnijiet.
+
+## benchmark.roadmap.state.planned
+
+Ippjanat
+
+## benchmark.roadmap.details
+
+Sib dati invalidi fil-kodiċi u stili nieqsa mill-intestaturi tad-dokumenti.
+
+## start.first
+
+Ikteb talba dwar fajl fil-proġett.
+
+## start.more.title
+
+Waqt il-ħidma
+
+## start.keys.steer
+
+Idderieġi t-tweġiba li qed tinkiteb
+
+## start.keys.queue
+
+Qiegħed it-talba li jmiss fil-kju
+
+## start.keys.stop
+
+Waqqaf din it-tweġiba
+
+## start.keys.image
+
+Waħħal immaġni mill-clipboard
+
+## start.cmd.attach
+
+Ehmeż fajls PDF jew Office
+
+## start.cmd.thinking
+
+Itfi r-raġunament
+
+## start.cmd.schedule
+
+Skeda l-eżekuzzjonijiet mit-Tnejn sal-Ġimgħa fuq Linux jew macOS. Żid `--mode plan` għal qari biss.
+
+## start.watch
+
+Ara dawn il-passi fit-terminal
+
+## permissions.list.title
+
+Approvazzjonijiet, regoli ssejvjati u fiduċja
+
+## permissions.list.flagged
+
+F’`ask` u `auto-edit`, it-tlugħ ta’ fajls, `git push`, l-aċċess għal `.env` u l-bidliet barra l-proġett jeħtieġu approvazzjoni anke b’regola li tippermettihom.
+
+## permissions.list.untrusted
+
+Wara li jidħol kontenut mhux fdat fis-sessjoni, `auto-edit` jitlob approvazzjoni qabel azzjonijiet oħra.
+
+## permissions.list.save
+
+Issejvja l-permess għal sessjonijiet oħra
+
+## permissions.list.order
+
+Deny jieħu preċedenza fuq ask u ask fuq allow. Regola ask tapplika wkoll f’`yolo`.
+
+## permissions.list.trust
+
+Attiva l-hooks u r-regoli allow tal-proġett
+
+## quota.table.caption
+
+Kull mudell juża l-kwota tal-pjan indikata.
+
+## quota.table.model
+
+Mudell
+
+## quota.table.allowance
+
+Kwota użata
+
+## quota.table.for
+
+Meta tużah
+
+## quota.model.lumo-max
+
+Għażla prestabbilita għall-proġetti.
+
+## quota.model.lumo-lite
+
+Jaqra l-immaġnijiet u jiddeskrivihom għal lumo-max.
+
+## quota.model.apertus-15
+
+Agħżlu b’`-m apertus-15`.
+
+## quota.model.lumo-preview
+
+Ipprova l-verżjoni preliminari meta tkun disponibbli.
+
+## quota.model.auto
+
+Ħalli lil Lumo jagħżel il-mudell.
+
+## quota.cmd.title
+
+Kmandi għall-kwota, il-limiti u ċ-ċwievet
+
+## quota.cmd.limits
+
+Iċċekkja l-bilanċ tal-pjan
+
+## quota.cmd.reserve
+
+Riżerva ta’ messaġġi (normalment 50)
+
+## quota.cmd.turns
+
+Issettja limitu ta’ passi
+
+## quota.cmd.keys
+
+Elenka ċ-ċwievet API
+
+## quota.cmd.apikey
+
+Uża krediti API għal din is-sessjoni
+
+## quota.cmd.notitle
+
+Iffranka messaġġ Lite wieħed
+
+## data.warning
+
+B’`--provider`, il-fornitur magħżul jirċievi l-messaġġi u r-riżultati tal-għodod mingħajr il-kriptaġġ ta’ Lumo.
+
+## data.stays
+
+Il-fajls u s-sessjonijiet issejvjati jibqgħu fuq id-diska. L-għodod jaħdmu lokalment.
+
+## data.encrypted
+
+Kontenut kriptat tal-messaġġi
+
+## data.clear
+
+Definizzjonijiet barra l-kontenut kriptat
+
+## data.goes
+
+Għal kull talba, il-messaġġ u r-riżultati tal-għodod jintbagħtu kriptati lil Lumo.
+
+## data.history.title
+
+Kompli sessjoni ssejvjata
+
+## data.providers.title
+
+Ollama u fornituri kompatibbli ma’ OpenAI
+
+## integrations.cmd.title
+
+Plugins ta’ Claude Code u servers MCP
+
+## integrations.cmd.plugin
+
+Installa plugins ta’ Claude Code
+
+## integrations.cmd.market
+
+Żid suq tal-plugins
+
+## integrations.cmd.claude
+
+Tagħbija tal-plugins installati ta’ Claude Code
+
+## integrations.cmd.proton
+
+Elenka l-plugins inklużi ta’ Proton
+
+## integrations.cmd.enable
+
+Attiva wieħed
+
+## integrations.cmd.mcp
+
+Elenka s-servers MCP
+
+## integrations.cmd.oauth
+
+Idħol f’server MCP
+
+## integrations.cmd.mail
+
+Proton Mail juża Bridge. Kull darba li tibgħat messaġġ f’`ask` u `auto-edit` tintalab approvazzjoni.
+
+## integrations.zed.title
+
+Zed u edituri ACP oħra
+
+## faq.official.question
+
+lumo-cli huwa prodott ta’ Proton?
+
+## faq.official.answer
+
+Le, lumo-cli huwa indipendenti u l-interfaċċa tiegħu hi bl-Ingliż. Irrapporta problemi bis-CLI fit-tracker tal-proġett fuq GitHub.
+
+## faq.update.question
+
+Kif naġġorna lumo-cli?
+
+## faq.update.answer
+
+Ħaddem `lumo-cli --version` għall-verżjoni installata u `lumo-cli update --check` għall-verżjonijiet disponibbli. Ħaddem `lumo-cli update` biex tibdel l-eżekutibbli jew tara l-kmand npm.
+
+## faq.providers.question
+
+Nista’ nuża mudell lokali?
+
+## faq.providers.answer
+
+Uża `--provider` għal Ollama jew servizz kompatibbli ieħor. Is-sessjoni taħdem mingħajr il-kriptaġġ ta’ Lumo, il-kwota tal-pjan, it-tfittxija fuq il-web jew il-ġenerazzjoni tal-immaġnijiet.
+
+## faq.images.question
+
+L-immaġnijiet jużaw il-kwota tal-messaġġi?
+
+## faq.images.answer
+
+Il-ġenerazzjoni tal-immaġnijiet għandha kwota separata.
+
+## benchmark.judges.label
+
+Agħżel l-evalwaturi tal-paragun

@@ -298,8 +298,7 @@ export const previewTool: LocalTool = {
                 'an SVG drawing, PDF pages, slides and documents (.pptx/.docx, drawn when LibreOffice is installed), images. ' +
                 'Use it on everything you make or change that people will look at, before you say it is done, and compare what you ' +
                 'see with the request. Never claim a layout, page count or look you have not checked this way. ' +
-                'It draws every page (or the widths you ask for) in one call and gives a PDF\'s exact text: do not take your own ' +
-                'screenshots or extract the text of the same file again.',
+                'It draws every page (or the widths you ask for) in one call and gives a PDF\'s exact text.',
             parameters: {
                 type: 'object',
                 properties: {

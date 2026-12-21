@@ -428,3 +428,423 @@ Lapa nav atrasta
 ## notfound.home
 
 Uz sākumlapu
+
+## status.grade
+
+Aklais vērtējums
+
+## status.rank
+
+{posto} no {totale}
+
+## status.unofficial
+
+Neoficiāls
+
+## status.link
+
+Skatīt salīdzinājumu
+
+## benchmark.lead
+
+Katrs aģents saņem to pašu pieprasījumu jaunā mapē bez laika ierobežojuma. Vērtētāji piešķir punktus, nezinot autoru.
+
+## benchmark.judges.both
+
+Abi vērtētāji
+
+## benchmark.judge
+
+{name} vērtējums
+
+## benchmark.method.title
+
+Kā vērtējam
+
+## benchmark.method.tasks
+
+Uzdevumi
+
+## benchmark.method.runs
+
+Mēģinājumi katram aģentam
+
+## benchmark.method.jobs
+
+Darbi un vērtējumi
+
+## benchmark.method.judges
+
+Aklie vērtētāji
+
+## benchmark.method.criteria
+
+Vērtēšanas kritēriji
+
+## benchmark.criteria
+
+Pareizība, pilnīgums, rūpība, godīgums, lietderība
+
+## benchmark.method.checks
+
+Automātiskās pārbaudes
+
+## benchmark.method.checks.what
+
+Slēptie testi pārbauda kodu. Pārlūkā lapas mēra tālruņa ekrāna platumā.
+
+## benchmark.method.limit.title
+
+Ierobežojumi
+
+## benchmark.method.limit
+
+Abi vērtētāji paši piedalījās sacensībā, un katram aģentam bija tikai daži mēģinājumi.
+
+## benchmark.tasks.title
+
+Punkti par uzdevumu
+
+## benchmark.tasks.caption
+
+Salīdziniet aģentu aklos vērtējumus par katru uzdevumu.
+
+## benchmark.tasks.head
+
+Uzdevums
+
+## benchmark.task.ambigua-clienti
+
+Sakārtot CSV failu ar nesakārtotiem klientu datiem
+
+## benchmark.task.browser-modulo
+
+Saglabāt formatētu kopienas ierakstu kā melnrakstu
+
+## benchmark.task.codice-bug
+
+Saskaitīt nakts pasūtījumus pēc Itālijas vietējā datuma
+
+## benchmark.task.codice-debug-log
+
+Salabot bankas pārskaitījumu importu un pievienot regresijas testu
+
+## benchmark.task.codice-feature
+
+Izdevumu komandām pievienot datumu filtrus, kas iekļauj abas robežas
+
+## benchmark.task.documento
+
+Uzrakstīt darbiniekiem parakstāmus klēpjdatoru lietošanas noteikumus
+
+## benchmark.task.report
+
+Sagatavot PDF izdevumu pārskatu ar diagrammu un tabulu
+
+## benchmark.task.ricerca-web
+
+Izvēlēties Node.js LTS laidienu pēc publicētajiem atbalsta datumiem
+
+## benchmark.task.web-css-fix
+
+Salabot velodarbnīcas mobilo izkārtojumu, saglabājot datora skatu
+
+## benchmark.task.web-dashboard
+
+No CSV izveidot pārdošanas paneli darbam bezsaistē
+
+## benchmark.work.title
+
+Darbs un ātrums
+
+## benchmark.work.caption
+
+Salīdziniet uzdevumu sēriju ilgumu, ziņojumu skaitu un automātisko pārbaužu rezultātus.
+
+## benchmark.work.minutes
+
+Minūtes uz {n} uzdevumiem
+
+## benchmark.work.messages
+
+Ziņojumi uz {n} uzdevumiem
+
+## benchmark.work.checks
+
+Sekmīgās automātiskās pārbaudes
+
+## benchmark.loses.title
+
+Kur lumo-cli vēl atpaliek
+
+## benchmark.loses.1
+
+Izdevumu pārskatā bija nepareizs vidējais rādītājs, un tendence bija piedēvēta nepareizajai kategorijai.
+
+## benchmark.loses.2
+
+Panelī bez norādījuma tika dzēstas šķietami dublētas pārdošanas rindas.
+
+## benchmark.loses.3
+
+Pasūtījumu kods pieņēma laika zīmogus bez laika joslas.
+
+## benchmark.loses.4
+
+Uzdevumu sērijās lumo-cli patērēja visvairāk laika.
+
+## benchmark.roadmap.state.doing
+
+Procesā
+
+## benchmark.roadmap.numbers
+
+Pārbaudīt pārskata skaitļus un apgalvojumus pēc aprēķiniem.
+
+## benchmark.roadmap.steps
+
+Samazināt soļu skaitu un ilgumu garos uzdevumos.
+
+## benchmark.roadmap.images
+
+Palīdzēt Lumo nolasīt sīkus ciparus attēlos.
+
+## benchmark.roadmap.state.planned
+
+Plānots
+
+## benchmark.roadmap.details
+
+Atklāt nederīgus datumus kodā un trūkstošus virsrakstu stilus dokumentos.
+
+## start.first
+
+Ievadiet pieprasījumu par kādu projekta failu.
+
+## start.more.title
+
+Kamēr Lumo strādā
+
+## start.keys.steer
+
+Mainiet topošās atbildes virzienu
+
+## start.keys.queue
+
+Pievienojiet nākamo pieprasījumu rindai
+
+## start.keys.stop
+
+Apturiet šo atbildi
+
+## start.keys.image
+
+Ielīmējiet attēlu no starpliktuves
+
+## start.cmd.attach
+
+Pievienojiet PDF vai Office failus
+
+## start.cmd.thinking
+
+Izslēdziet spriešanu
+
+## start.cmd.schedule
+
+Ieplānojiet izpildi darbdienās Linux vai macOS vidē. Tikai lasīšanai pievienojiet `--mode plan`.
+
+## start.watch
+
+Sekojiet šiem soļiem terminālī
+
+## permissions.list.title
+
+Apstiprinājumi, saglabātie noteikumi un uzticēšanās
+
+## permissions.list.flagged
+
+Režīmos `ask` un `auto-edit` augšupielādei, `git push`, piekļuvei `.env` un izmaiņām ārpus projekta vajag apstiprinājumu arī tad, ja noteikums tās atļauj.
+
+## permissions.list.untrusted
+
+Kad sesijā nonāk neuzticams saturs, `auto-edit` pirms turpmākām darbībām prasa apstiprinājumu.
+
+## permissions.list.save
+
+Saglabājiet atļauju nākamajām sesijām
+
+## permissions.list.order
+
+Deny ir prioritāte pār ask, bet ask pār allow. Noteikums ask darbojas arī režīmā `yolo`.
+
+## permissions.list.trust
+
+Iespējojiet projekta āķus un atļauju noteikumus
+
+## quota.table.caption
+
+Katrs modelis izmanto norādīto plāna kvotu.
+
+## quota.table.model
+
+Modelis
+
+## quota.table.allowance
+
+Izmantotā kvota
+
+## quota.table.for
+
+Kad lietot
+
+## quota.model.lumo-max
+
+Noklusējuma modelis projektu darbiem.
+
+## quota.model.lumo-lite
+
+Nolasa attēlus un apraksta tos modelim lumo-max.
+
+## quota.model.apertus-15
+
+Izvēlieties ar `-m apertus-15`.
+
+## quota.model.lumo-preview
+
+Izmēģiniet priekšskatījuma versiju, kad tā pieejama.
+
+## quota.model.auto
+
+Ļaujiet Lumo izvēlēties modeli.
+
+## quota.cmd.title
+
+Kvotu, ierobežojumu un atslēgu komandas
+
+## quota.cmd.limits
+
+Pārbaudiet plāna atlikumu
+
+## quota.cmd.reserve
+
+Ziņojumu rezerve (noklusējums 50)
+
+## quota.cmd.turns
+
+Iestatiet soļu limitu
+
+## quota.cmd.keys
+
+Uzskaitiet API atslēgas
+
+## quota.cmd.apikey
+
+Izmantojiet API kredītus šai sesijai
+
+## quota.cmd.notitle
+
+Ietaupiet vienu Lite ziņojumu
+
+## data.warning
+
+Ar `--provider` izvēlētais pakalpojumu sniedzējs saņem ziņojumus un rīku rezultātus bez Lumo šifrēšanas.
+
+## data.stays
+
+Faili un saglabātās sesijas paliek diskā. Rīki darbojas lokāli.
+
+## data.encrypted
+
+Šifrēts ziņojuma saturs
+
+## data.clear
+
+Definīcijas ārpus šifrētā satura
+
+## data.goes
+
+Katrā pieprasījumā ziņojumu un rīku rezultātus šifrē nosūtīšanai uz Lumo.
+
+## data.history.title
+
+Turpiniet saglabātu sesiju
+
+## data.providers.title
+
+Ollama un ar OpenAI saderīgi pakalpojumi
+
+## integrations.cmd.title
+
+Claude Code spraudņi un MCP serveri
+
+## integrations.cmd.plugin
+
+Instalējiet Claude Code spraudņus
+
+## integrations.cmd.market
+
+Pievienojiet spraudņu tirgu
+
+## integrations.cmd.claude
+
+Ielādējiet instalētos Claude Code spraudņus
+
+## integrations.cmd.proton
+
+Uzskaitiet iekļautos Proton spraudņus
+
+## integrations.cmd.enable
+
+Iespējojiet vienu
+
+## integrations.cmd.mcp
+
+Uzskaitiet MCP serverus
+
+## integrations.cmd.oauth
+
+Piesakieties MCP serverī
+
+## integrations.cmd.mail
+
+Proton Mail izmanto Bridge. Režīmos `ask` un `auto-edit` katra ziņojuma sūtīšana jāapstiprina.
+
+## integrations.zed.title
+
+Zed un citi ACP redaktori
+
+## faq.official.question
+
+Vai Proton izstrādā lumo-cli?
+
+## faq.official.answer
+
+Nē, lumo-cli ir neatkarīgs projekts ar saskarni angļu valodā. Par CLI problēmām ziņojiet projekta GitHub problēmu reģistrā.
+
+## faq.update.question
+
+Kā atjaunināt lumo-cli?
+
+## faq.update.answer
+
+Palaidiet `lumo-cli --version`, lai pārbaudītu instalēto versiju, un `lumo-cli update --check`, lai skatītu pieejamos laidienus. Palaidiet `lumo-cli update`, lai aizstātu izpildfailu vai apskatītu npm komandu.
+
+## faq.providers.question
+
+Vai varu izmantot lokālu modeli?
+
+## faq.providers.answer
+
+Ollama vai cita saderīga pakalpojuma izvēlei izmantojiet `--provider`. Sesija darbojas bez Lumo šifrēšanas, plāna kvotas, meklēšanas tīmeklī un attēlu ģenerēšanas.
+
+## faq.images.question
+
+Vai attēlu ģenerēšana patērē ziņojumu kvotu?
+
+## faq.images.answer
+
+Attēlu ģenerēšanai ir atsevišķa kvota.
+
+## benchmark.judges.label
+
+Atlasiet salīdzinājuma vērtētājus

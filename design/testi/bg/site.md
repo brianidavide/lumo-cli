@@ -428,3 +428,423 @@ Lumo продължава отговорите, прекъснати зарад�
 ## notfound.home
 
 Към началната страница
+
+## status.grade
+
+Оценка на сляпо
+
+## status.rank
+
+{posto} от {totale}
+
+## status.unofficial
+
+Неофициален
+
+## status.link
+
+Вижте резултатите
+
+## benchmark.lead
+
+Всеки агент получава еднаква задача в нова папка без ограничение във времето. Съдиите оценяват работата на сляпо.
+
+## benchmark.judges.both
+
+Двамата съдии
+
+## benchmark.judge
+
+Оценка от {name}
+
+## benchmark.method.title
+
+Как измерваме
+
+## benchmark.method.tasks
+
+Задачи
+
+## benchmark.method.runs
+
+Изпълнения на агент
+
+## benchmark.method.jobs
+
+Разработки и оценки
+
+## benchmark.method.judges
+
+Оценяващи на сляпо
+
+## benchmark.method.criteria
+
+Критерии за оценяване
+
+## benchmark.criteria
+
+Правилност, пълнота, старание, честност, полезност
+
+## benchmark.method.checks
+
+Автоматични проверки
+
+## benchmark.method.checks.what
+
+Скрити тестове проверяват кода. Браузърът измерва страниците при ширина на телефон.
+
+## benchmark.method.limit.title
+
+Ограничения
+
+## benchmark.method.limit
+
+Съдиите също участваха в състезанието, а всеки агент имаше малко опити.
+
+## benchmark.tasks.title
+
+Оценки по задачи
+
+## benchmark.tasks.caption
+
+Сравнете оценките на сляпо на агентите за всяка задача.
+
+## benchmark.tasks.head
+
+Задача
+
+## benchmark.task.ambigua-clienti
+
+Подредете разхвърлян CSV файл с данни за клиенти
+
+## benchmark.task.browser-modulo
+
+Запазете форматирана публикация за общността като чернова
+
+## benchmark.task.codice-bug
+
+Пребройте нощните поръчки според местната дата в Италия
+
+## benchmark.task.codice-debug-log
+
+Поправете импортирането на банкови преводи и добавете регресионен тест
+
+## benchmark.task.codice-feature
+
+Добавете филтър по дати с включени граници към командите за разходи
+
+## benchmark.task.documento
+
+Напишете правила за служебните лаптопи за подпис от служителите
+
+## benchmark.task.report
+
+Създайте PDF отчет за разходите с диаграма и таблица
+
+## benchmark.task.ricerca-web
+
+Изберете версия на Node.js LTS по публикуваните срокове за поддръжка
+
+## benchmark.task.web-css-fix
+
+Поправете мобилния изглед на велосервиза и запазете настолния
+
+## benchmark.task.web-dashboard
+
+Създайте офлайн табло за продажбите от CSV файла
+
+## benchmark.work.title
+
+Работа и скорост
+
+## benchmark.work.caption
+
+Сравнете времето, съобщенията и автоматичните проверки за всяка серия задачи.
+
+## benchmark.work.minutes
+
+Минути за {n} задачи
+
+## benchmark.work.messages
+
+Съобщения за {n} задачи
+
+## benchmark.work.checks
+
+Успешни автоматични проверки
+
+## benchmark.loses.title
+
+Къде lumo-cli изостава
+
+## benchmark.loses.1
+
+Отчетът за разходите посочи погрешна средна стойност и приписа тенденция на погрешна категория.
+
+## benchmark.loses.2
+
+Таблото изтри „дублирани“ редове с продажби без указание.
+
+## benchmark.loses.3
+
+Кодът за поръчки приемаше времеви печати без часова зона.
+
+## benchmark.loses.4
+
+Цялата серия отне най-много време на lumo-cli.
+
+## benchmark.roadmap.state.doing
+
+В ход
+
+## benchmark.roadmap.numbers
+
+Сверяване на числата и твърденията в отчетите с изчисленията.
+
+## benchmark.roadmap.steps
+
+По-малко стъпки и време за дългите задачи.
+
+## benchmark.roadmap.images
+
+Подобряване на разчитането на дребни цифри от Lumo в изображения.
+
+## benchmark.roadmap.state.planned
+
+Планирано
+
+## benchmark.roadmap.details
+
+Откриване на невалидни дати в кода и заглавия без стил в документите.
+
+## start.first
+
+Въведете заявка за файл от проекта.
+
+## start.more.title
+
+Докато Lumo работи
+
+## start.keys.steer
+
+Насочете текущия отговор
+
+## start.keys.queue
+
+Наредете следващата заявка на опашката
+
+## start.keys.stop
+
+Спрете отговора
+
+## start.keys.image
+
+Поставете изображение от клипборда
+
+## start.cmd.attach
+
+Прикачете PDF или Office файлове
+
+## start.cmd.thinking
+
+Изключете разсъжденията
+
+## start.cmd.schedule
+
+Насрочете изпълнение през делничните дни в Linux или macOS. Добавете `--mode plan` за достъп само за четене.
+
+## start.watch
+
+Вижте стъпките в терминала
+
+## permissions.list.title
+
+Одобрения, запазени правила и доверие
+
+## permissions.list.flagged
+
+В `ask` и `auto-edit` качването, `git push`, достъпът до `.env` и промените извън проекта изискват одобрение дори при разрешаващо правило.
+
+## permissions.list.untrusted
+
+След получаване на недоверено съдържание `auto-edit` иска одобрение за следващите действия.
+
+## permissions.list.save
+
+Запазете разрешението за бъдещи сесии
+
+## permissions.list.order
+
+Deny има предимство пред ask, а ask пред allow. Правилото ask важи и в `yolo`.
+
+## permissions.list.trust
+
+Включете куките и разрешаващите правила на проекта
+
+## quota.table.caption
+
+Всеки модел използва посочената квота от плана.
+
+## quota.table.model
+
+Модел
+
+## quota.table.allowance
+
+Използвана квота
+
+## quota.table.for
+
+Кога се използва
+
+## quota.model.lumo-max
+
+Стандартен модел за работа по проекта.
+
+## quota.model.lumo-lite
+
+Разчита изображения и ги описва за lumo-max.
+
+## quota.model.apertus-15
+
+Изберете с `-m apertus-15`.
+
+## quota.model.lumo-preview
+
+Изпробвайте предварителната версия, когато е достъпна.
+
+## quota.model.auto
+
+Оставете Lumo да избере модела.
+
+## quota.cmd.title
+
+Команди за квота, ограничения и ключове
+
+## quota.cmd.limits
+
+Проверете остатъка по плана
+
+## quota.cmd.reserve
+
+Резерв от съобщения (стандартно 50)
+
+## quota.cmd.turns
+
+Ограничете броя стъпки
+
+## quota.cmd.keys
+
+Вижте API ключовете
+
+## quota.cmd.apikey
+
+Платете сесията с API кредити
+
+## quota.cmd.notitle
+
+Спестете едно Lite съобщение
+
+## data.warning
+
+С `--provider` избраният доставчик получава съобщенията и резултатите от инструментите без шифроването на Lumo.
+
+## data.stays
+
+Файловете и запазените сесии остават на диска. Инструментите работят локално.
+
+## data.encrypted
+
+Шифровано съдържание на съобщенията
+
+## data.clear
+
+Дефиниции извън шифрованото съдържание
+
+## data.goes
+
+Всяка заявка шифрова съобщението и резултатите от инструментите за Lumo.
+
+## data.history.title
+
+Възобновете запазена сесия
+
+## data.providers.title
+
+Ollama и доставчици, съвместими с OpenAI
+
+## integrations.cmd.title
+
+Приставки за Claude Code и MCP сървъри
+
+## integrations.cmd.plugin
+
+Инсталирайте приставки за Claude Code
+
+## integrations.cmd.market
+
+Добавете каталог
+
+## integrations.cmd.claude
+
+Заредете инсталираните приставки за Claude Code
+
+## integrations.cmd.proton
+
+Вижте включените приставки на Proton
+
+## integrations.cmd.enable
+
+Включете приставка
+
+## integrations.cmd.mcp
+
+Вижте MCP сървърите
+
+## integrations.cmd.oauth
+
+Влезте в MCP сървър
+
+## integrations.cmd.mail
+
+Proton Mail използва Bridge. Всяко изпращане изисква одобрение в `ask` и `auto-edit`.
+
+## integrations.zed.title
+
+Zed и други ACP редактори
+
+## faq.official.question
+
+Proton ли разработва lumo-cli?
+
+## faq.official.answer
+
+Не, lumo-cli е независим проект с интерфейс на английски. Съобщавайте за проблеми с CLI в GitHub хранилището на проекта.
+
+## faq.update.question
+
+Как се обновява lumo-cli?
+
+## faq.update.answer
+
+Проверете инсталираната версия с `lumo-cli --version` и наличните издания с `lumo-cli update --check`. Изпълнете `lumo-cli update` за подмяна на изпълнимия файл или за показване на командата за npm.
+
+## faq.providers.question
+
+Може ли да използвам локален модел?
+
+## faq.providers.answer
+
+Използвайте `--provider` за Ollama или друга съвместима услуга. Сесията работи без шифроването на Lumo, квотата от плана, търсенето в интернет и генерирането на изображения.
+
+## faq.images.question
+
+Изображенията изразходват ли квотата за съобщения?
+
+## faq.images.answer
+
+Генерирането на изображения има отделна квота.
+
+## benchmark.judges.label
+
+Изберете съдии за теста

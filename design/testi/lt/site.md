@@ -428,3 +428,423 @@ Tokio adreso lumo-cli svetainėje nėra. Grįžkite į pradžios puslapį arba p
 ## notfound.home
 
 Į pradžios puslapį
+
+## status.grade
+
+Aklasis balas
+
+## status.rank
+
+{posto} iš {totale}
+
+## status.unofficial
+
+Neoficialus
+
+## status.link
+
+Žiūrėti palyginimą
+
+## benchmark.lead
+
+Kiekvienas agentas gauna tą pačią užklausą naujame aplanke be laiko apribojimų. Vertintojai balus skiria nežinodami autorių.
+
+## benchmark.judges.both
+
+Abu vertintojai
+
+## benchmark.judge
+
+Vertintojo {name} balas
+
+## benchmark.method.title
+
+Vertinimo metodika
+
+## benchmark.method.tasks
+
+Užduotys
+
+## benchmark.method.runs
+
+Bandymų agentui
+
+## benchmark.method.jobs
+
+Darbai ir vertinimai
+
+## benchmark.method.judges
+
+Aklieji vertintojai
+
+## benchmark.method.criteria
+
+Vertinimo kriterijai
+
+## benchmark.criteria
+
+Teisingumas, išsamumas, kruopštumas, sąžiningumas, naudingumas
+
+## benchmark.method.checks
+
+Automatinės patikros
+
+## benchmark.method.checks.what
+
+Paslėpti testai tikrina kodą. Naršyklėje puslapiai matuojami telefono ekrano pločiu.
+
+## benchmark.method.limit.title
+
+Ribotumai
+
+## benchmark.method.limit
+
+Abu vertintojai patys varžėsi, o kiekvienas agentas atliko vos kelis bandymus.
+
+## benchmark.tasks.title
+
+Balai pagal užduotį
+
+## benchmark.tasks.caption
+
+Palyginkite agentų aklojo vertinimo balus pagal užduotį.
+
+## benchmark.tasks.head
+
+Užduotis
+
+## benchmark.task.ambigua-clienti
+
+Sutvarkyti netvarkingą CSV failą su klientų duomenimis
+
+## benchmark.task.browser-modulo
+
+Išsaugoti suformatuotą bendruomenės įrašą kaip juodraštį
+
+## benchmark.task.codice-bug
+
+Suskaičiuoti naktinius užsakymus pagal datą Italijos laiku
+
+## benchmark.task.codice-debug-log
+
+Pataisyti banko pavedimų importą ir pridėti regresijos testą
+
+## benchmark.task.codice-feature
+
+Pridėti išlaidų komandoms pradžios ir pabaigos datas įtraukiančius filtrus
+
+## benchmark.task.documento
+
+Parašyti nešiojamųjų kompiuterių naudojimo taisykles darbuotojams pasirašyti
+
+## benchmark.task.report
+
+Parengti PDF išlaidų ataskaitą su diagrama ir lentele
+
+## benchmark.task.ricerca-web
+
+Pasirinkti Node.js LTS laidą pagal paskelbtas palaikymo datas
+
+## benchmark.task.web-css-fix
+
+Pataisyti dviračių dirbtuvių mobiliąją svetainę išsaugant kompiuterio rodinį
+
+## benchmark.task.web-dashboard
+
+Iš CSV sukurti be interneto veikiančią pardavimo suvestinę
+
+## benchmark.work.title
+
+Darbas ir sparta
+
+## benchmark.work.caption
+
+Palyginkite užduočių serijų trukmę, pranešimų skaičių ir automatines patikras.
+
+## benchmark.work.minutes
+
+Minutės per {n} užduočių
+
+## benchmark.work.messages
+
+Pranešimai per {n} užduočių
+
+## benchmark.work.checks
+
+Sėkmingos automatinės patikros
+
+## benchmark.loses.title
+
+Kur lumo-cli dar atsilieka
+
+## benchmark.loses.1
+
+Išlaidų ataskaitoje vidurkis buvo klaidingas, o tendencija priskirta kitai kategorijai.
+
+## benchmark.loses.2
+
+Iš pardavimo suvestinės be nurodymo pašalintos „pasikartojančios“ eilutės.
+
+## benchmark.loses.3
+
+Užsakymų kodas priėmė laiko žymas be laiko juostos.
+
+## benchmark.loses.4
+
+Užduočių serijas lumo-cli atliko lėčiausiai.
+
+## benchmark.roadmap.state.doing
+
+Vykdoma
+
+## benchmark.roadmap.numbers
+
+Tikrinti ataskaitos skaičius ir teiginius pagal skaičiavimus.
+
+## benchmark.roadmap.steps
+
+Mažinti ilgų užduočių žingsnių skaičių ir trukmę.
+
+## benchmark.roadmap.images
+
+Padėti Lumo perskaityti smulkius skaitmenis vaizduose.
+
+## benchmark.roadmap.state.planned
+
+Planuojama
+
+## benchmark.roadmap.details
+
+Aptikti netinkamas datas kode ir trūkstamus antraščių stilius dokumentuose.
+
+## start.first
+
+Įveskite užklausą apie projekto failą.
+
+## start.more.title
+
+Kol Lumo dirba
+
+## start.keys.steer
+
+Pakreipkite rengiamą atsakymą kita linkme
+
+## start.keys.queue
+
+Įtraukite kitą užklausą į eilę
+
+## start.keys.stop
+
+Sustabdykite šį atsakymą
+
+## start.keys.image
+
+Įklijuokite vaizdą iš iškarpinės
+
+## start.cmd.attach
+
+Pridėkite PDF arba Office failus
+
+## start.cmd.thinking
+
+Išjunkite samprotavimą
+
+## start.cmd.schedule
+
+Suplanuokite vykdymą darbo dienomis Linux arba macOS sistemoje. Tik skaitymui pridėkite `--mode plan`.
+
+## start.watch
+
+Stebėkite šiuos žingsnius terminale
+
+## permissions.list.title
+
+Patvirtinimai, išsaugotos taisyklės ir pasitikėjimas
+
+## permissions.list.flagged
+
+Režimais `ask` ir `auto-edit` failams įkelti, vykdyti `git push`, pasiekti `.env` ar redaguoti už projekto ribų reikia patvirtinimo net turint leidimo taisyklę.
+
+## permissions.list.untrusted
+
+Į seansą patekus nepatikimam turiniui, `auto-edit` prieš tolesnius veiksmus prašo patvirtinimo.
+
+## permissions.list.save
+
+Išsaugokite leidimą būsimiems seansams
+
+## permissions.list.order
+
+Deny svarbiau už ask, o ask – už allow. Taisyklė ask galioja ir režimu `yolo`.
+
+## permissions.list.trust
+
+Įjunkite projekto kablius ir leidimo taisykles
+
+## quota.table.caption
+
+Kiekvienas modelis naudoja nurodytą plano kvotą.
+
+## quota.table.model
+
+Modelis
+
+## quota.table.allowance
+
+Naudojama kvota
+
+## quota.table.for
+
+Kada naudoti
+
+## quota.model.lumo-max
+
+Numatytasis darbui su projektais.
+
+## quota.model.lumo-lite
+
+Skaito vaizdus ir aprašo juos modeliui lumo-max.
+
+## quota.model.apertus-15
+
+Pasirinkite naudodami `-m apertus-15`.
+
+## quota.model.lumo-preview
+
+Išbandykite peržiūros versiją, kai ji prieinama.
+
+## quota.model.auto
+
+Leiskite Lumo pasirinkti modelį.
+
+## quota.cmd.title
+
+Kvotų, ribų ir raktų komandos
+
+## quota.cmd.limits
+
+Patikrinkite plano likutį
+
+## quota.cmd.reserve
+
+Pranešimų rezervas (numatyta 50)
+
+## quota.cmd.turns
+
+Nustatykite žingsnių ribą
+
+## quota.cmd.keys
+
+Išvardykite API raktus
+
+## quota.cmd.apikey
+
+Už seansą mokėkite API kreditais
+
+## quota.cmd.notitle
+
+Sutaupykite vieną Lite pranešimą
+
+## data.warning
+
+Naudojant `--provider`, pasirinktas teikėjas gauna pranešimus ir įrankių rezultatus be Lumo šifravimo.
+
+## data.stays
+
+Failai ir išsaugoti seansai lieka diske. Įrankiai veikia vietoje.
+
+## data.encrypted
+
+Šifruotas pranešimų turinys
+
+## data.clear
+
+Aprašai už šifruoto turinio ribų
+
+## data.goes
+
+Kiekvienoje užklausoje pranešimas ir įrankių rezultatai užšifruojami Lumo.
+
+## data.history.title
+
+Tęskite išsaugotą seansą
+
+## data.providers.title
+
+Ollama ir su OpenAI suderinami teikėjai
+
+## integrations.cmd.title
+
+Claude Code papildiniai ir MCP serveriai
+
+## integrations.cmd.plugin
+
+Įdiekite Claude Code papildinius
+
+## integrations.cmd.market
+
+Pridėkite papildinių prekyvietę
+
+## integrations.cmd.claude
+
+Įkelkite įdiegtus Claude Code papildinius
+
+## integrations.cmd.proton
+
+Išvardykite pridėtus Proton papildinius
+
+## integrations.cmd.enable
+
+Įjunkite vieną
+
+## integrations.cmd.mcp
+
+Išvardykite MCP serverius
+
+## integrations.cmd.oauth
+
+Prisijunkite prie MCP serverio
+
+## integrations.cmd.mail
+
+Proton Mail naudoja Bridge. Režimais `ask` ir `auto-edit` kiekvieną siuntimą reikia patvirtinti.
+
+## integrations.zed.title
+
+Zed ir kiti ACP redaktoriai
+
+## faq.official.question
+
+Ar lumo-cli sukūrė Proton?
+
+## faq.official.answer
+
+Ne, lumo-cli yra nepriklausomas projektas su angliška sąsaja. Apie CLI problemas praneškite projekto GitHub klaidų sekimo sistemoje.
+
+## faq.update.question
+
+Kaip atnaujinti lumo-cli?
+
+## faq.update.answer
+
+Įdiegtą versiją patikrinkite komanda `lumo-cli --version`, naujas laidas – `lumo-cli update --check`. Paleiskite `lumo-cli update`, kad pakeistumėte vykdomąjį failą arba peržiūrėtumėte npm komandą.
+
+## faq.providers.question
+
+Ar galiu naudoti vietinį modelį?
+
+## faq.providers.answer
+
+Pasirinkite Ollama ar kitą suderinamą paslaugą naudodami `--provider`. Seansas veiks be Lumo šifravimo, plano kvotos, paieškos žiniatinklyje ir vaizdų generavimo.
+
+## faq.images.question
+
+Ar vaizdų generavimas eikvoja pranešimų kvotą?
+
+## faq.images.answer
+
+Vaizdų generavimui skirta atskira kvota.
+
+## benchmark.judges.label
+
+Pasirinkite palyginimo vertintojus

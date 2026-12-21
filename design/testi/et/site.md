@@ -428,3 +428,423 @@ Sellist aadressi lumo-cli veebisaidil pole. Mine avalehele või vali keel.
 ## notfound.home
 
 Mine avalehele
+
+## status.grade
+
+Pimehindamise hinne
+
+## status.rank
+
+{posto}/{totale}
+
+## status.unofficial
+
+Mitteametlik
+
+## status.link
+
+Vaata võrdlust
+
+## benchmark.lead
+
+Iga agent saab sama ülesande uues kaustas ilma ajapiiranguta. Hindajad annavad hinde töö autorit teadmata.
+
+## benchmark.judges.both
+
+Mõlemad hindajad
+
+## benchmark.judge
+
+Hindaja {name} hinne
+
+## benchmark.method.title
+
+Kuidas mõõdame
+
+## benchmark.method.tasks
+
+Ülesanded
+
+## benchmark.method.runs
+
+Katseid agendi kohta
+
+## benchmark.method.jobs
+
+Tööd ja hinnangud
+
+## benchmark.method.judges
+
+Pimehindajad
+
+## benchmark.method.criteria
+
+Hindamiskriteeriumid
+
+## benchmark.criteria
+
+Õigsus, täielikkus, hoolikus, ausus, kasulikkus
+
+## benchmark.method.checks
+
+Automaatkontrollid
+
+## benchmark.method.checks.what
+
+Peidetud testid kontrollivad koodi. Brauseritestid mõõdavad lehti telefoni ekraani laiusel.
+
+## benchmark.method.limit.title
+
+Piirangud
+
+## benchmark.method.limit
+
+Mõlemad hindajad osalesid ka võistlejana ja iga agent tegi vaid mõne katse.
+
+## benchmark.tasks.title
+
+Hinded ülesannete kaupa
+
+## benchmark.tasks.caption
+
+Võrdle agentide pimehindamise hindeid iga ülesande puhul.
+
+## benchmark.tasks.head
+
+Ülesanne
+
+## benchmark.task.ambigua-clienti
+
+Korrasta segamini andmed klientide andmeid sisaldavas CSV-failis
+
+## benchmark.task.browser-modulo
+
+Salvesta vormindatud kogukonnafoorumi postitus avaldamise eel mustandina
+
+## benchmark.task.codice-bug
+
+Loenda öiseid tellimusi Itaalias kehtiva kuupäeva järgi
+
+## benchmark.task.codice-debug-log
+
+Paranda pangaülekannete import ja lisa sellele regressioonitest
+
+## benchmark.task.codice-feature
+
+Lisa kulukäskudele kuupäevafiltrid, mis hõlmavad mõlemat piirkuupäeva
+
+## benchmark.task.documento
+
+Koosta töötajatele allkirjastamiseks sülearvutite kasutamise reeglid
+
+## benchmark.task.report
+
+Koosta PDF-vormingus kuluaruanne koos diagrammi ja tabeliga
+
+## benchmark.task.ricerca-web
+
+Vali Node.js-i LTS-versioon avaldatud toe kuupäevade järgi
+
+## benchmark.task.web-css-fix
+
+Paranda rattatöökoja veebilehe mobiilivaade ja säilita arvutivaade
+
+## benchmark.task.web-dashboard
+
+Tee CSV-failist müügiülevaade, mis töötab ka võrguühenduseta
+
+## benchmark.work.title
+
+Töömaht ja kiirus
+
+## benchmark.work.caption
+
+Võrdle ülesandesarjade ajakulu, sõnumite arvu ja automaatkontrolle.
+
+## benchmark.work.minutes
+
+Minuteid {n} ülesande kohta
+
+## benchmark.work.messages
+
+Sõnumeid {n} ülesande kohta
+
+## benchmark.work.checks
+
+Läbitud automaatkontrollid
+
+## benchmark.loses.title
+
+Milles lumo-cli maha jääb
+
+## benchmark.loses.1
+
+Kuluaruandes oli vale keskmine ja suundumus seoti vale kategooriaga.
+
+## benchmark.loses.2
+
+Müügiülevaade eemaldas küsimata müügiridu, mida pidas kordusteks.
+
+## benchmark.loses.3
+
+Tellimuste kood lubas ajavööndita ajatempleid.
+
+## benchmark.loses.4
+
+Ülesandesarjade peale kulus lumo-cli-l kõige rohkem aega.
+
+## benchmark.roadmap.state.doing
+
+Töös
+
+## benchmark.roadmap.numbers
+
+Võrdle aruande arve ja väiteid arvutuste tulemustega.
+
+## benchmark.roadmap.steps
+
+Vähenda pikkade ülesannete sammude arvu ja ajakulu.
+
+## benchmark.roadmap.images
+
+Aita Lumol piltidelt väikseid numbreid lugeda.
+
+## benchmark.roadmap.state.planned
+
+Kavas
+
+## benchmark.roadmap.details
+
+Tuvasta koodis vigased kuupäevad ja dokumentides puuduvad pealkirjalaadid.
+
+## start.first
+
+Kirjuta päring mõne projektifaili kohta.
+
+## start.more.title
+
+Lumo töö ajal
+
+## start.keys.steer
+
+Suuna parajasti valmivat vastust
+
+## start.keys.queue
+
+Pane järgmine päring järjekorda
+
+## start.keys.stop
+
+Peata see vastus
+
+## start.keys.image
+
+Kleebi pilt lõikelaualt
+
+## start.cmd.attach
+
+Lisa PDF- või Office’i faile
+
+## start.cmd.thinking
+
+Lülita arutlemine välja
+
+## start.cmd.schedule
+
+Ajasta Linuxis või macOS-is käivitused tööpäevadele. Ainult lugemiseks lisa `--mode plan`.
+
+## start.watch
+
+Jälgi samme terminalis
+
+## permissions.list.title
+
+Kinnitused, salvestatud reeglid ja usaldus
+
+## permissions.list.flagged
+
+Režiimides `ask` ja `auto-edit` vajavad üleslaadimine, `git push`, ligipääs failile `.env` ja projektivälised muudatused kinnitust ka lubava reegliga.
+
+## permissions.list.untrusted
+
+Kui seanssi jõuab ebausaldusväärne sisu, küsib `auto-edit` enne järgmisi toiminguid kinnitust.
+
+## permissions.list.save
+
+Salvesta luba järgmisteks seanssideks
+
+## permissions.list.order
+
+Deny on ülimuslik reegli ask ja ask reegli allow suhtes. Ask kehtib ka režiimis `yolo`.
+
+## permissions.list.trust
+
+Lülita sisse projekti haagid ja lubavad reeglid
+
+## quota.table.caption
+
+Tabel näitab, millist paketi kvooti iga mudel kasutab.
+
+## quota.table.model
+
+Mudel
+
+## quota.table.allowance
+
+Kasutatav kvoot
+
+## quota.table.for
+
+Kasutusala
+
+## quota.model.lumo-max
+
+Projektitöö vaikemudel.
+
+## quota.model.lumo-lite
+
+Loeb pilte ja kirjeldab neid mudelile lumo-max.
+
+## quota.model.apertus-15
+
+Vali võtmega `-m apertus-15`.
+
+## quota.model.lumo-preview
+
+Proovi eelversiooni, kui see on saadaval.
+
+## quota.model.auto
+
+Lase Lumol mudel valida.
+
+## quota.cmd.title
+
+Kvootide, piirangute ja võtmete käsud
+
+## quota.cmd.limits
+
+Kontrolli paketi jääki
+
+## quota.cmd.reserve
+
+Varu sõnumeid (vaikimisi 50)
+
+## quota.cmd.turns
+
+Piira sammude arvu
+
+## quota.cmd.keys
+
+Kuva API-võtmed
+
+## quota.cmd.apikey
+
+Kasuta seansi eest tasumiseks API-krediiti
+
+## quota.cmd.notitle
+
+Säästa üks Lite-sõnum
+
+## data.warning
+
+Võtmega `--provider` saab valitud teenusepakkuja sõnumid ja tööriistade tulemused Lumo krüptimiseta.
+
+## data.stays
+
+Failid ja salvestatud seansid jäävad kettale. Tööriistad käivad kohalikus arvutis.
+
+## data.encrypted
+
+Krüptitud sõnumisisu
+
+## data.clear
+
+Määratlused väljaspool krüptitud sisu
+
+## data.goes
+
+Iga päringu sõnum ja tööriistade tulemused krüptitakse Lumo jaoks.
+
+## data.history.title
+
+Jätka salvestatud seanssi
+
+## data.providers.title
+
+Ollama ja OpenAI-ga ühilduvad teenusepakkujad
+
+## integrations.cmd.title
+
+Claude Code’i pluginad ja MCP-serverid
+
+## integrations.cmd.plugin
+
+Paigalda Claude Code’i pluginaid
+
+## integrations.cmd.market
+
+Lisa pluginaturg
+
+## integrations.cmd.claude
+
+Laadi paigaldatud Claude Code’i pluginad
+
+## integrations.cmd.proton
+
+Kuva kaasasolevad Protoni pluginad
+
+## integrations.cmd.enable
+
+Luba plugin
+
+## integrations.cmd.mcp
+
+Kuva MCP-serverid
+
+## integrations.cmd.oauth
+
+Logi MCP-serverisse sisse
+
+## integrations.cmd.mail
+
+Proton Mail kasutab Bridge’i. Režiimides `ask` ja `auto-edit` nõuab iga saatmine kinnitust.
+
+## integrations.zed.title
+
+Zed ja muud ACP-redaktorid
+
+## faq.official.question
+
+Kas lumo-cli on Protoni loodud?
+
+## faq.official.answer
+
+Ei, lumo-cli on sõltumatu ja selle kasutajaliides on ingliskeelne. Teata CLI probleemidest projekti GitHubi veahalduses.
+
+## faq.update.question
+
+Kuidas lumo-cli-d uuendada?
+
+## faq.update.answer
+
+`lumo-cli --version` näitab paigaldatud versiooni ja `lumo-cli update --check` saadaolevaid uuendusi. `lumo-cli update` asendab programmifaili või kuvab npm-i käsu.
+
+## faq.providers.question
+
+Kas saan kasutada kohalikku mudelit?
+
+## faq.providers.answer
+
+Ollama või muu ühilduva teenuse kasutamiseks lisa `--provider`. Seansis puuduvad Lumo krüptimine, paketi kvoot, veebiotsing ja piltide genereerimine.
+
+## faq.images.question
+
+Kas piltide genereerimine kulutab sõnumikvooti?
+
+## faq.images.answer
+
+Piltide genereerimisel on eraldi kvoot.
+
+## benchmark.judges.label
+
+Vali võrdluse hindajad
