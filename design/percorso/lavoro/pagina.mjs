@@ -43,10 +43,46 @@ export function renderPagina(c) {
   const comando = (id, cmd, largo = false) => (cmd.includes('\n') ? blocco(id, cmd) : riga(id, cmd, largo));
   const scena = leggiScena(T);
 
+  // ---- incarico 20: testi che la struttura nuova chiede e che site.md non ha ancora ----
+  // Se il blocco c'è si usa; se no un segnaposto marcato che dice che cosa serve (richieste-testi.md, «21/12/2026»).
+  const ha = (id) => (T.ha ? T.ha(id) : false);
+  const buco = (id, cosa) => `<span class="segnaposto" data-testo="${esc(id)}">[[TESTO: ${esc(cosa)}]]</span>`;
+  const tx = (id, cosa, n = 0) => (ha(id) && T.ps(id)[n] !== undefined ? inline(T.p(id, n)) : buco(id, cosa));
+  const txs = (id) => (ha(id) ? semplice(T.p(id)) : '');
+  // un modello con {segnaposti} riempiti dai dati: «{posto} of {totale}»
+  const modello = (id, cosa, valori) => (ha(id) ? inline(T.p(id)).replace(/\{(\w+)\}/g, (m, k) => (k in valori ? valori[k] : m)) : buco(id, cosa));
+  const B = c.banco || { agents: [], perTask: [], judges: [] };
+  const lumoB = B.agents.find((a) => a.key === 'lumo-cli');
+  const postoLumo = lumoB ? B.agents.indexOf(lumoB) + 1 : null;
+  const cifra = (v, d = 1) => (v == null ? '–' : new Intl.NumberFormat(lang, { minimumFractionDigits: d, maximumFractionDigits: d }).format(v));
+  const data = B.date ? new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${B.date}T00:00:00Z`)) : '';
+  const linkBanco = (T.ps('benchmark.results').map((p) => collegamenti(p)).flat()[0]) || null;
+  // un elenco di comandi: [{id, cosa, cmd, tasti}] → righe «che cosa · comando da copiare» (o tasti, che non si copiano)
+  let nCmd = 0;
+  const elencoComandi = (voci, classe = '') => `<ul class="comandi${classe ? ` ${classe}` : ''}">
+        ${voci.map((v) => {
+    const cosa = v.testo ? inline(v.testo) : tx(v.id, v.cosa);
+    const destra = !v.tasti && !v.cmd ? ''
+      : v.tasti
+      ? `<span class="comandi__tasti"${lingua}>${v.tasti.map((k) => `<kbd>${esc(k)}</kbd>`).join(' ')}</span>`
+      : v.sessione ? riga(`cmd-l${++nCmd}`, v.cmd).replace('class="riga-comando"', 'class="riga-comando riga-comando--sessione"') : riga(`cmd-l${++nCmd}`, v.cmd);
+    return `<li class="comandi__voce${destra ? '' : ' comandi__voce--sola'}"><span class="comandi__cosa">${cosa}</span>${destra}</li>`;
+  }).join('\n        ')}
+      </ul>`;
+
+  // ---- richiudibili al telefono: un'etichetta (o il titolo che c'è già) che sotto i 40rem diventa il pulsante che apre il blocco
+  // [data-richiudi=id del blocco]; senza script e al computer il blocco è aperto e l'etichetta che non è un titolo non si vede.
+  const etichetta = (idCorpo, testo, n) => `<p class="richiudi__etichetta" data-richiudi="${idCorpo}" hidden>${testo}${n ? ` <span class="richiudi__n">${n}</span>` : ''}</p>`;
+  const nVoci = (html) => (html.match(/class="comandi__voce/g) || []).length;
+
   // ---- la testata: le voci in riga al computer (nav.sections), tutte nel menu sotto i 64rem (nav.all) ----
-  const tutte = collegamenti(T.p('nav.all'));
-  const brevi = new Set(collegamenti(T.p('nav.sections')).map((l) => l.href));
-  const voci = tutte.map((l) => `<li${brevi.has(l.href) ? '' : ' class="testata__voce--menu"'}><a href="${esc(l.href)}">${esc(l.testo)}</a></li>`).join('\n        ');
+  // incarico 20: le voci nell'ordine nuovo della pagina; al computer si vedono anche Install e il benchmark (revisione, problema 9),
+  // da 100rem anche modelli e integrazioni; l'esempio è il primo schermo e resta solo nel menu
+  const ORDINE = ['#installtitle', '#benchmarktitle', '#starttitle', '#exampletitle', '#permissionstitle', '#quotatitle', '#datatitle', '#integrationstitle', '#faqtitle'];
+  const tutte = collegamenti(T.p('nav.all')).sort((a, b) => ORDINE.indexOf(a.href) - ORDINE.indexOf(b.href));
+  const brevi = new Set([...collegamenti(T.p('nav.sections')).map((l) => l.href), '#installtitle', '#benchmarktitle']);
+  const larghe = new Set(['#quotatitle', '#integrationstitle']);
+  const voci = tutte.map((l) => `<li${brevi.has(l.href) ? '' : larghe.has(l.href) ? ' class="testata__voce--largo"' : ' class="testata__voce--menu"'}><a href="${esc(l.href)}">${esc(l.testo)}</a></li>`).join('\n        ');
   const elencoLingue = LINGUE.map(([k, nome]) => {
     if (k === lang) return `<li><a lang="${k}" href="${esc(pubbl.get(k))}" aria-current="true">${esc(nome)}</a></li>`;
     if (pubbl.has(k)) return `<li><a lang="${k}" hreflang="${k}" href="${esc(pubbl.get(k))}">${esc(nome)}</a></li>`;
@@ -77,43 +113,199 @@ export function renderPagina(c) {
   const schede = sp('install.tabs').split(/\s+·\s+/);
   const tabBin = T.tab('install.binary');
 
-  // ---- benchmark ----
-  // La tabella: agente, voto alla cieca 0-10 (con le barre del terminale), posizione media, modello e accesso.
-  // La colonna delle barre è la seconda; il voto si disegna in decimi (BARRA_SCALA).
-  const tb = T.tab('benchmark.results');
-  const numero = (s) => Number(String(s).replace(',', '.').replace(/[^\d.]/g, ''));
-  const BARRA = 1, BARRA_SCALA = 10;
-  const intest = tb[0].map((x, i) => `<th scope="col" role="columnheader"${i === BARRA ? ' data-col="media"' : ''}>${inline(x)}</th>`).join('');
-  const righeBanco = tb.slice(1).map((r, n) => {
-    const celle = r.map((x, i) => {
-      if (i === 0) return `<th scope="row" role="rowheader">${inline(x)}</th>`;
-      if (i === BARRA) return `<td role="cell" data-col="media" data-barra="${numero(x) / BARRA_SCALA}">${esc(x)}</td>`;
-      return `<td role="cell">${inline(x)}</td>`;
-    }).join('');
-    return `<tr role="row" style="--r:${n + 2}">${celle}</tr>`;
-  }).join('\n          ');
-  const colonneBanco = tb[0].length;
-
   // ---- domande ----
-  const faq = [...T.ids()].filter((id) => /^faq\..+\.question$/.test(id)).map((id) => {
-    const r = id.replace(/\.question$/, '.answer');
-    return `<details class="domanda" name="faq">
-        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">${h(id)}</span></summary>
-        <div class="domanda__risposta"><p>${h(r)}</p></div>
+  // 6-8 domande richiudibili: quelle di site.md, poi quelle che la pagina non dice più altrove (segnaposto per Codex)
+  const DOMANDE_NUOVE = [ // la sincronizzazione con l'app web è già nei dettagli delle sessioni salvate (Dati)
+    ['official', 'is lumo-cli made by Proton?', 'no, independent; what that means for support, 2 sentences'],
+    ['update', 'how do I update it?', 'lumo-cli --version, update --check, update (from footer.project), 2 sentences'],
+    ['providers', 'can I use another model or a local one?', '--provider: what you lose (encryption, quota, web search, images), 2 sentences'],
+    ['images', 'does image generation use my quota?', 'its separate allowance (from quota.models), 1-2 sentences'],
+  ];
+  const vecchie = [...T.ids()].filter((id) => /^faq\..+\.question$/.test(id)).map((id) => [id, id.replace(/\.question$/, '.answer')]);
+  const voceFaq = (q, r) => `<details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">${q}</span></summary>
+        <div class="domanda__risposta"><p>${r}</p></div>
       </details>`;
-  }).join('\n      ');
+  const faq = [
+    ...vecchie.map(([q, r]) => voceFaq(h(q), h(r))),
+    ...DOMANDE_NUOVE.filter(([k]) => !vecchie.some(([q]) => q === `faq.${k}.question`)).slice(0, Math.max(0, 8 - vecchie.length))
+      .map(([k, dq, dr]) => voceFaq(tx(`faq.${k}.question`, `question: ${dq}, at most 6 words`), tx(`faq.${k}.answer`, dr))),
+  ].join('\n      ');
 
   // ---- piede ----
   const colleg = T.ps('footer.project')[1] ? collegamenti(T.ps('footer.project')[1]) : [];
   const zed = T.code('integrations.zed').split('\n');
   const guardie = T.ps('permissions.guards');
+  const linkProtocollo = T.ps('data.network').map((p) => collegamenti(p)).flat()[0] || null;
   // l'ultima frase del primo paragrafo (il limite: «non è una sandbox») sta in evidenza, come nella direzione scelta
-  const guardiaPrima = (() => {
-    const md = guardie[0];
-    const pezzi = md.split(/(?<=[.!?。])\s+/);
-    if (pezzi.length < 2 || pezzi.at(-1).length > 120) return inline(md);
-    return `${inline(pezzi.slice(0, -1).join(' '))} <strong class="permessi__limite">${inline(pezzi.at(-1))}</strong>`;
+  // il limite («non è una sandbox»), l'ultima frase del primo paragrafo, resta in evidenza sopra l'elenco compatto
+  const limite = (() => {
+    const pezzi = (guardie[0] || '').split(/(?<=[.!?。])\s+/);
+    return pezzi.length > 1 && pezzi.at(-1).length <= 120 ? inline(pezzi.at(-1)) : '';
   })();
+
+  // ================= incarico 20 =================
+  // ---- la striscia di stato del primo schermo: versione, voto e posto nell'ultimo benchmark, «non ufficiale», il collegamento ----
+  // Parla la lingua della riga di stato del terminale (◆ … │ …); è tutta un collegamento alla sezione del benchmark.
+  const striscia = `<a class="stato-progetto entra" style="--i:4" href="#benchmarktitle" data-striscia>
+      <span class="t-viola stato-progetto__rombo" aria-hidden="true">◆</span><span class="stato-progetto__voce stato-progetto__voce--versione"><span${lingua}>lumo-cli v${esc(versione)}</span></span><span class="stato-progetto__sep stato-progetto__voce--versione" aria-hidden="true">│</span>
+      ${lumoB ? `<span class="stato-progetto__voce">${tx('status.grade', 'grade, 2 w.')} <strong class="stato-progetto__cifra">${cifra(lumoB.grade)}</strong>/10</span><span class="stato-progetto__sep" aria-hidden="true">│</span>
+      <span class="stato-progetto__voce">${modello('status.rank', '{posto} of {totale}', { posto: `<strong class="stato-progetto__cifra">${postoLumo}</strong>`, totale: B.agents.length })}${ha('status.rank') ? '' : ` <strong class="stato-progetto__cifra">${postoLumo}</strong>/${B.agents.length}`}</span><span class="stato-progetto__sep" aria-hidden="true">│</span>
+      <span class="stato-progetto__voce stato-progetto__data"><time datetime="${esc(B.date)}">${esc(data)}</time></span><span class="stato-progetto__sep stato-progetto__data" aria-hidden="true">│</span>` : ''}
+      <span class="stato-progetto__voce">${tx('status.unofficial', 'unofficial')}</span>
+      <span class="stato-progetto__vai">${tx('status.link', 'see bench, 2 w.')} <span aria-hidden="true">↓</span></span>
+    </a>`;
+
+  // ---- il benchmark (spostato dopo l'installazione): tutto disegnato da site/assets/benchmark.json ----
+  const intestBanco = T.tab('benchmark.results')[0].map((x) => inline(x)); // Agent · Blind grade (0–10) · Average rank · Model and access
+  const giudici = [{ k: 'claude', nome: B.judges[0] || 'Claude Code' }, { k: 'codex', nome: B.judges[1] || 'Codex' }];
+  const segnoGiudice = { claude: 'solido', codex: 'tratteggiato' };
+  const nomeAgente = (a) => `<span class="classifica__nome"${lingua}>${esc(a.name)}${a.version ? ` <span class="classifica__versione">${esc(a.version)}</span>` : a.key === 'lumo-cli' ? ` <span class="classifica__versione">${esc(versione)}</span>` : ''}</span>`;
+  const righeClassifica = B.agents.map((a, i) => `<li class="classifica__riga${a.key === 'lumo-cli' ? ' classifica__riga--noi' : ''}" data-agente="${esc(a.key)}" data-voto="${a.grade}" data-claude="${a.byJudge.claude}" data-codex="${a.byJudge.codex}" style="--v:${a.grade};--i:${i}">
+            <span class="classifica__chi">${nomeAgente(a)}<span class="classifica__modello"${lingua}>${esc(a.model)}</span></span>
+            <span class="barra" aria-hidden="true"><span class="barra__piena"></span>${giudici.map((g) => `<span class="barra__giudice barra__giudice--${segnoGiudice[g.k]}" data-giudice="${g.k}" style="--g:${a.byJudge[g.k]}"></span>`).join('')}</span>
+            <span class="classifica__voto"><span data-voto-testo>${cifra(a.grade)}</span><span class="solo-lettori"> / 10 (${giudici.map((g) => `${esc(g.nome)} ${cifra(a.byJudge[g.k])}`).join(', ')})</span></span>
+            <span class="classifica__posto">${cifra(a.place)}</span>
+          </li>`).join('\n          ');
+  const sceltaGiudice = `<div class="scelta-modo scelta-giudice" role="radiogroup" aria-label="${esc(txs('benchmark.judges.label') || 'Judges')}">
+          <button class="modo" type="button" role="radio" aria-checked="true" data-giudice-scelto="both"><span class="modo__nome">${tx('benchmark.judges.both', 'both judges, 2 words')}</span></button>
+          ${giudici.map((g) => `<button class="modo" type="button" role="radio" aria-checked="false" tabindex="-1" data-giudice-scelto="${g.k}"><span class="modo__segno modo__segno--${segnoGiudice[g.k]}" aria-hidden="true"></span><span class="modo__nome"${lingua}>${esc(g.nome)}</span></button>`).join('\n          ')}
+        </div>`;
+  const criteri = Object.keys(lumoB?.criteria || {});
+  const scheda = `<dl class="metodo">
+          <div><dt>${tx('benchmark.method.tasks', 'tasks, 1 word')}</dt><dd><strong>${B.tasks}</strong> × ${B.repetitions} <span class="metodo__nota">${tx('benchmark.method.runs', 'runs per agent, 3 words')}</span></dd></div>
+          <div><dt>${tx('benchmark.method.jobs', 'jobs and blind judgements, 3 words')}</dt><dd><strong>${B.jobs}</strong> · <strong>${B.judgements}</strong></dd></div>
+          <div><dt>${tx('benchmark.method.judges', 'blind judges, 2 words')}</dt><dd${lingua}>${B.judges.map(esc).join(' · ')}</dd></div>
+          <div><dt>${tx('benchmark.method.criteria', 'graded on, 2 words')}</dt><dd>${ha('benchmark.criteria') ? inline(T.p('benchmark.criteria')) : `<span${lingua}>${criteri.map(esc).join(' · ')}</span> ${buco('benchmark.criteria', 'the 5 criteria translated, 5 words')}`}</dd></div>
+          <div><dt>${tx('benchmark.method.checks', 'automatic checks, 2 words')}</dt><dd>${tx('benchmark.method.checks.what', 'what they do: hidden tests, page at 320 px, 1 line')}</dd></div>
+          <div class="metodo__limite"><dt>${tx('benchmark.method.limit.title', 'limits, 1 word')}</dt><dd>${tx('benchmark.method.limit', 'judges are two of the agents compared; 2 runs only, 1 sentence')}</dd></div>
+        </dl>`;
+  const ordineCompiti = ['lumo-cli', ...B.agents.map((a) => a.key).filter((k) => k !== 'lumo-cli')];
+  const nomeDi = Object.fromEntries(B.agents.map((a) => [a.key, a.name]));
+  const compiti = `<table class="compiti">
+          <caption class="solo-lettori">${tx('benchmark.tasks.caption', 'table: blind grade per task and agent, 1 sentence')}</caption>
+          <thead><tr><th scope="col">${tx('benchmark.tasks.head', 'task, 1 word')}</th>${ordineCompiti.map((k) => `<th scope="col"${k === 'lumo-cli' ? ' class="compiti__noi"' : ''}${lingua}>${esc(nomeDi[k])}</th>`).join('')}</tr></thead>
+          <tbody>
+            ${B.perTask.map((t) => {
+    const max = Math.max(...Object.values(t.grades));
+    return `<tr><th scope="row"><code class="compiti__chiave">${esc(t.task)}</code><span class="compiti__cosa">${tx(`benchmark.task.${t.task}`, 'task name: what it asks, 6-10 words')}</span></th>${ordineCompiti.map((k) => {
+      const v = t.grades[k]; const primo = v === max;
+      return `<td class="${k === 'lumo-cli' ? 'compiti__noi' : ''}${primo ? ' compiti__primo' : ''}" style="--v:${v}"><span class="compiti__voto">${cifra(v)}${primo ? '<span class="compiti__segno" aria-hidden="true">▲</span>' : ''}</span><span class="compiti__barra" aria-hidden="true"></span></td>`;
+    }).join('')}</tr>`;
+  }).join('\n            ')}
+          </tbody>
+        </table>`;
+  const maxMin = Math.max(...B.agents.map((a) => a.minutes || 0)); const maxMsg = Math.max(...B.agents.map((a) => a.messages || 0));
+  const lavoro = `<table class="lavoro">
+          <caption class="solo-lettori">${tx('benchmark.work.caption', 'table: minutes, messages and checks per series of tasks, 1 sentence')}</caption>
+          <thead><tr><th scope="col">${intestBanco[0]}</th><th scope="col">${tx('benchmark.work.minutes', 'minutes per 10 tasks, 4 words')}</th><th scope="col">${tx('benchmark.work.messages', 'messages per 10 tasks, 4 words')}</th><th scope="col">${tx('benchmark.work.checks', 'automatic checks passed, 3 words')}</th></tr></thead>
+          <tbody>
+            ${B.agents.map((a) => `<tr${a.key === 'lumo-cli' ? ' class="lavoro__noi"' : ''}><th scope="row"${lingua}>${esc(a.name)}</th><td style="--q:${(a.minutes || 0) / maxMin}"><span class="lavoro__cifra">${cifra(a.minutes)}</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:${(a.messages || 0) / maxMsg}"><span class="lavoro__cifra">${a.messages ?? '–'}</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:${a.checks ?? 0}"><span class="lavoro__cifra">${a.checks == null ? '–' : `${Math.round(a.checks * 100)}%`}</span><span class="lavoro__barra" aria-hidden="true"></span></td></tr>`).join('\n            ')}
+          </tbody>
+        </table>`;
+  // la roadmap viene dai dati (benchmark.json → roadmap: [{key, status}]); le etichette sono testi benchmark.roadmap.<key>
+  const STATI = { done: ['✓', 'done'], doing: ['◐', 'in progress'], planned: ['○', 'planned'] };
+  const tappeDati = Array.isArray(B.roadmap) && B.roadmap.length ? B.roadmap : [];
+  if (!tappeDati.length) console.error('benchmark.json: manca roadmap, la lista delle tappe resta vuota');
+  const roadmap = tappeDati.filter((t) => STATI[t.status]).map((t) => `<li class="tappe__voce" data-stato="${esc(t.status)}"><span class="tappe__stato"><span aria-hidden="true">${STATI[t.status][0]}</span> ${tx(`benchmark.roadmap.state.${t.status}`, `«${STATI[t.status][1]}», 1-2 words`)}</span><span class="tappe__cosa">${tx(`benchmark.roadmap.${t.key}`, `what «${t.key}» changes, 1 line`)}</span></li>`).join('\n          ');
+  const perde = [1, 2, 3, 4].map((n) => `<li>${tx(`benchmark.loses.${n}`, 'where lumo-cli loses: task and what went wrong, 1 line')}</li>`).join('\n          ');
+  const sezioneBanco = `<!-- 2. Benchmark: quanto funziona, subito dopo l'installazione; tutti i numeri da assets/benchmark.json -->
+<section class="tratto tratto--superficie" aria-labelledby="benchmarktitle" data-tratto>
+  <div class="tratto__dentro banco">
+    <div class="banco__testa">
+      <h2 class="tratto__titolo" id="benchmarktitle">${h('benchmark.title')}</h2>
+      <p class="banco__quando"><time datetime="${esc(B.date)}">${esc(data)}</time> · ${tx('benchmark.lead', 'one line: same request, fresh folder, no time limit, graded blind', 0)}</p>
+    </div>
+    <div class="banco__classifica">
+      <div class="finestra finestra--classifica" data-classifica>
+        <div class="finestra__barra">
+          <span class="finestra__titolo" id="classifica-tit">${intestBanco[1]}</span>
+          ${sceltaGiudice}
+        </div>
+        <div class="classifica__scala" aria-hidden="true"><span style="--g:0">0</span><span style="--g:5">5</span><span style="--g:10">10</span><span class="classifica__intest">${intestBanco[2]}</span></div>
+        <ol class="classifica" aria-labelledby="classifica-tit" aria-describedby="classifica-nota">
+          ${righeClassifica}
+        </ol>
+        <p class="classifica__legenda" id="classifica-nota">${giudici.map((g) => `<span><span class="modo__segno modo__segno--${segnoGiudice[g.k]}" aria-hidden="true"></span> ${modello('benchmark.judge', '«{name}\'s grade», 3 words', { name: esc(g.nome) })}${ha('benchmark.judge') ? '' : ` <span${lingua}>${esc(g.nome)}</span>`}</span>`).join(' ')}</p>
+      </div>
+    </div>
+    <div class="banco__metodo">
+      <h3 class="banco__sottotitolo" data-richiudi="banco-metodo">${tx('benchmark.method.title', 'how we measure, 3 words')}</h3>
+      <div id="banco-metodo">
+      ${scheda}
+      ${linkBanco ? `<p class="banco__link"><a href="${esc(linkBanco.href)}">${esc(linkBanco.testo)}</a></p>` : ''}
+      </div>
+    </div>
+    <div class="banco__compiti">
+      <h3 class="banco__sottotitolo" data-richiudi="compiti-riquadro" data-n="${B.perTask.length}">${tx('benchmark.tasks.title', 'grade per task, 3 words')}</h3>
+      <div class="compiti__riquadro" id="compiti-riquadro" tabindex="0" role="region" aria-label="${esc(txs('benchmark.tasks.title') || 'Tasks')}">
+        ${compiti}
+      </div>
+    </div>
+    <div class="banco__lavoro">
+      <h3 class="banco__sottotitolo">${tx('benchmark.work.title', 'work and speed, 3 words')}</h3>
+      ${lavoro}
+    </div>
+    <div class="banco__perde">
+      <h3 class="banco__sottotitolo">${tx('benchmark.loses.title', 'where it still loses, 4 words')}</h3>
+      <ul class="perde">
+          ${perde}
+      </ul>
+    </div>
+    <div class="banco__tappe">
+      <h3 class="banco__sottotitolo" data-richiudi="banco-tappe" data-n="${tappeDati.length}">${h('benchmark.roadmap.title')}</h3>
+      <ol class="tappe" id="banco-tappe">
+          ${roadmap}
+      </ol>
+    </div>
+  </div>
+</section>`;
+
+  // ---- accedi e avvia: passi numerati con il comando di ogni passo, poi i comandi del lavoro in un elenco compatto ----
+  const passiAvvio = `<ol class="passi">
+        <li class="passi__passo" data-passo-avvio="login"><p>${h('start.login', 0)}</p>${comando('cmd-login', T.code('start.login'))}<p class="passi__nota">${h('start.login', 1)}</p></li>
+        <li class="passi__passo" data-passo-avvio="status"><p>${h('start.run', 0)}</p>${comando('cmd-run', T.code('start.run'))}</li>
+        <li class="passi__passo" data-passo-avvio="lavoro"><p>${tx('start.first', 'type a first request in the project, 1 sentence')}</p></li>
+      </ol>`;
+  const comandiAvvio = elencoComandi([
+    { id: 'start.keys.steer', cosa: 'steer the reply while it works, 4-6 words', tasti: ['Enter'] },
+    { id: 'start.keys.queue', cosa: 'queue for the next reply, 4 words', tasti: ['Alt+Enter'] },
+    { id: 'start.keys.stop', cosa: 'stop the reply, 3 words', tasti: ['Esc'] },
+    { id: 'start.keys.image', cosa: 'attach a clipboard image, 4 words', tasti: ['Ctrl+V'] },
+    { id: 'start.cmd.attach', cosa: 'attach a PDF or Office file, 5 words', cmd: '@report.pdf', sessione: true },
+    { id: 'start.cmd.thinking', cosa: 'switch reasoning off, 3 words', cmd: '/thinking', sessione: true },
+    { id: 'start.cmd.schedule', cosa: 'schedule a weekday run (Linux, macOS); add --mode plan for read-only, 1 line', cmd: T.code('work.schedules') },
+  ], 'comandi--avvio');
+
+  // ---- integrazioni: un paragrafo, poi i comandi per gruppo ----
+  const comandiIntegra = elencoComandi([
+    { id: 'integrations.cmd.plugin', cosa: 'install a Claude Code plugin, 4 words', cmd: 'lumo-cli plugin add owner/repo' },
+    { id: 'integrations.cmd.market', cosa: 'add a plugin marketplace, 3 words', cmd: 'lumo-cli plugin marketplace add owner/repo' },
+    { id: 'integrations.cmd.claude', cosa: 'use plugins installed in Claude Code, 5 words', cmd: 'lumo-cli --claude-plugins' },
+    { id: 'integrations.cmd.proton', cosa: 'list the bundled Proton plugins, 4 words', cmd: 'lumo-cli proton-plugins' },
+    { id: 'integrations.cmd.enable', cosa: 'enable one, 2 words', cmd: 'lumo-cli proton-plugins enable engineering' },
+    { id: 'integrations.cmd.mcp', cosa: 'check MCP servers, 3 words', cmd: 'lumo-cli mcp list' },
+    { id: 'integrations.cmd.oauth', cosa: 'sign in to an MCP server, 5 words', cmd: 'lumo-cli mcp login <name>' },
+    { id: 'integrations.cmd.mail', cosa: 'Proton Mail through Bridge; sending asks each time, 1 line', cmd: 'lumo-cli mcp add proton-mail' },
+  ], 'comandi--integra');
+
+  // ---- modelli: la tabella è anche il selettore della scena (scegli una riga, il conto giusto scende) ----
+  const MODELLI = [['lumo-max', 'max'], ['lumo-lite', 'lite'], ['apertus-15', 'lite'], ['lumo-preview', 'lite'], ['auto', 'lite']];
+  const tabellaModelli = `<table class="modelli">
+        <caption class="solo-lettori">${tx('quota.table.caption', 'table: models and which allowance they use, 1 sentence')}</caption>
+        <thead><tr><th scope="col">${tx('quota.table.model', 'model, 1 word')}</th><th scope="col">${tx('quota.table.allowance', 'allowance used, 2 words')}</th><th scope="col">${tx('quota.table.for', 'when to use it, 3 words')}</th></tr></thead>
+        <tbody>
+          ${MODELLI.map(([m, conto], i) => `<tr data-riga-modello="${m}"${i === 0 ? ' data-scelta="true"' : ''}><th scope="row"><code>${m}</code></th><td><span class="modelli__conto modelli__conto--${conto}"${lingua}>${conto === 'max' ? 'Max' : 'Lite'}</span></td><td>${tx(`quota.model.${m}`, i === 0 ? 'default; strongest, 1 line' : 'what it is good for, 1 line')}</td></tr>`).join('\n          ')}
+        </tbody>
+      </table>`;
+  const comandiQuota = elencoComandi([
+    { id: 'quota.cmd.limits', cosa: 'check the plan balance, 4 words', cmd: '/limits', sessione: true },
+    { id: 'quota.cmd.reserve', cosa: 'stop before the reserve (50), 4 words', cmd: 'lumo-cli --quota-reserve <n>' },
+    { id: 'quota.cmd.turns', cosa: 'set a step limit, 4 words', cmd: 'lumo-cli --max-turns <n>' },
+    { id: 'quota.cmd.keys', cosa: 'list API keys, 3 words', cmd: 'lumo-cli keys' },
+    { id: 'quota.cmd.apikey', cosa: 'use API credits instead of the plan, 6 words', cmd: 'lumo-cli --auth api-key' },
+    { id: 'quota.cmd.notitle', cosa: 'skip automatic titles (1 Lite message), 4 words', cmd: 'lumo-cli --no-title' },
+  ], 'comandi--quota');
 
   return `<!DOCTYPE html>
 <html lang="${lang}" dir="ltr">
@@ -164,6 +356,7 @@ ${head}
       <a class="comando" href="${esc(inst.href)}">${esc(inst.testo)} <span class="comando__freccia" aria-hidden="true">↓</span></a>
       ${riga('cmd-npm', cmdNpm)}
     </div>
+    ${striscia}
   </div>
 
   <div class="sessione entra" style="--i:2" data-sessione data-etichette-modo="${esc(JSON.stringify(etichetteModo))}">
@@ -256,30 +449,19 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
   </div>
 </section>
 
-<!-- 2. Prima sessione: i passi a sinistra, il terminale che li stampa a destra -->
+${sezioneBanco}
+
+<!-- 3. Prima sessione: passi numerati a sinistra, il terminale che li stampa a destra; sotto, i comandi del lavoro -->
 <section class="tratto" aria-labelledby="starttitle" data-tratto>
   <div class="tratto__dentro avvio">
     <div class="avvio__passi">
       <h2 class="tratto__titolo" id="starttitle">${h('start.title')}</h2>
-      <div class="passo" data-passo-avvio="login">
-        <p>${h('start.login', 0)}</p>
-        ${comando('cmd-login', T.code('start.login'))}
-        <p>${h('start.login', 1)}</p>
-      </div>
-      <div class="passo" data-passo-avvio="status">
-        <p>${h('start.run', 0)}</p>
-        ${comando('cmd-run', T.code('start.run'))}
-        <p>${h('start.run', 1)}</p>
-        <p>${h('start.run', 2)}</p>
-      </div>
-      <div class="passo" data-passo-avvio="lavoro">
-        ${ps('work.files')}
-        <p>${h('work.schedules', 0)}</p>
-        ${comando('cmd-schedule', T.code('work.schedules'))}
-        <p>${h('work.schedules', 1)}</p>
-      </div>
+      ${passiAvvio}
+      <h3 class="comandi__titolo" data-richiudi="avvio-comandi" data-n="${nVoci(comandiAvvio)}">${tx('start.more.title', 'while it works, 3 words')}</h3>
+      <div class="avvio__comandi" id="avvio-comandi">${comandiAvvio}</div>
     </div>
-    <div class="avvio__terminale">
+    ${etichetta('avvio-terminale', tx('start.watch', 'see these steps in the terminal, 6 words'))}
+    <div class="avvio__terminale" id="avvio-terminale">
       <div class="finestra finestra--appesa" data-avvio>
         <div class="finestra__barra"><span class="finestra__titolo">~/project</span></div>
         <div class="schermo schermo--avvio" data-avvio-schermo${lingua}>
@@ -304,7 +486,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
   </div>
 </section>
 
-<!-- 3. Permessi: le stesse sei chiamate, rifatte in ogni modalità -->
+<!-- 4. Permessi: le stesse sei chiamate, rifatte in ogni modalità -->
 <section class="tratto tratto--terminale" aria-labelledby="permissionstitle" data-tratto>
   <div class="tratto__dentro permessi">
     <div class="permessi__testo">
@@ -313,7 +495,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
       <dl class="modi" data-modi-testo>
         ${modi.map((m) => `<div data-per="${esc(m.chiave)}"><dt>${m.dt}</dt><dd>${m.dd}</dd></div>`).join('\n        ')}
       </dl>
-      <p>${h('permissions.try')}</p>
+      <p class="permessi__prova-guida">${h('permissions.try')}</p>
     </div>
     <div class="permessi__prova">
       <div class="finestra" data-permessi>
@@ -338,67 +520,21 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
       </div>
     </div>
     <div class="permessi__guardie">
-      <p>${guardiaPrima}</p>
-      ${guardie.slice(1).map((md) => `<p>${inline(md)}</p>`).join('\n      ')}
-      <p>${h('permissions.rules')}</p>
-      <p>${h('permissions.trust')}</p>
+      ${limite ? `<p class="permessi__limite">${limite}</p>` : ''}
+      ${etichetta('permessi-elenco', tx('permissions.list.title', 'approvals, saved rules and trust, 5 words'), 5)}
+      <div id="permessi-elenco">${elencoComandi([
+    { id: 'permissions.list.flagged', cosa: 'flagged actions (git push, uploads, .env, outside the project) ask even with an allow rule, 1 line' },
+    { id: 'permissions.list.untrusted', cosa: 'after outside content enters, auto-edit asks again, 1 line' },
+    { id: 'permissions.list.save', cosa: 'save an allow rule for later sessions, 6 words', tasti: ['s'] },
+    { id: 'permissions.list.order', cosa: 'deny beats ask, ask beats allow; an ask rule holds in yolo, 1 line' },
+    { id: 'permissions.list.trust', cosa: 'enable this project\'s hooks and allow rules, 6 words', cmd: 'lumo-cli trust' },
+  ], 'comandi--permessi')}</div>
     </div>
   </div>
 </section>
 
-<!-- 4. Dati: che cosa resta sul disco, che cosa parte e come -->
-<section class="tratto" aria-labelledby="datatitle" data-tratto>
-  <div class="tratto__dentro dati">
-    <h2 class="tratto__titolo" id="datatitle">${h('data.title')}</h2>
-    <div class="viaggio" data-viaggio>
-      <div class="viaggio__lato viaggio__lato--qui">
-        <p class="viaggio__dove">${h('data.machine')} <code>~/project</code></p>
-        <p>${h('data.history', 0)}</p>
-        ${comando('cmd-history', T.code('data.history'))}
-        <p>${h('data.history', 1)}</p>
-      </div>
-      <div class="viaggio__strada">
-        <div class="pacco" data-pacco aria-hidden="true"${lingua}>
-          <p class="pacco__riga pacco__riga--cifrata"><span class="pacco__chiave">AES-GCM</span> <span data-cifra>${esc(scena.richiesta)}</span></p>
-          <p class="pacco__riga pacco__riga--chiara"><span class="pacco__chiave">tools</span> read_file, edit, run_shell_command, mcp__…</p>
-        </div>
-        <button class="ripeti ripeti--viaggio" type="button" aria-label="${esc(sp('data.replay'))}" data-ripeti-viaggio>↻</button>
-      </div>
-      <div class="viaggio__lato viaggio__lato--la">
-        <p class="viaggio__dove">${h('data.lumo')} <code>lumo.proton.me</code></p>
-        ${ps('data.network')}
-        <p>${h('data.providers', 0)}</p>
-        ${comando('cmd-providers', T.code('data.providers'))}
-        <p>${h('data.providers', 1)}</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 5. Integrazioni: il file di Zed riceve la voce di Lumo come un diff -->
-<section class="tratto tratto--superficie" aria-labelledby="integrationstitle" data-tratto>
-  <div class="tratto__dentro integra">
-    <div class="integra__testo">
-      <h2 class="tratto__titolo" id="integrationstitle">${h('integrations.title')}</h2>
-      ${ps('integrations.claude')}
-      <p>${h('integrations.mail')}</p>
-    </div>
-    <div class="integra__zed">
-      <p>${h('integrations.zed')}</p>
-      <div class="file file--codice" data-zed>
-        <span class="file__nome">settings.json</span>
-        <pre class="file__codice"><code>${zed.map((r, i) => `<span class="zed__riga${i === 0 || i === zed.length - 1 ? '' : ' zed__riga--nuova'}">${esc(r)}</span>`).join('')}</code></pre>
-        <button class="copia file__copia" type="button" data-copia-testo="${esc(zed.join('\n'))}" aria-label="${esc(copiaLabel)}">${ICONA}<span class="copia__fatto" aria-hidden="true">✓</span></button>
-      </div>
-      <p>${h('integrations.hosts', 0)}</p>
-      ${comando('cmd-stream', T.code('integrations.hosts'))}
-      <p>${h('integrations.hosts', 1)}</p>
-    </div>
-  </div>
-</section>
-
-<!-- 6. Modelli e quota: la riga di stato in grande, un giro un messaggio -->
-<section class="tratto tratto--terminale" aria-labelledby="quotatitle" data-tratto>
+<!-- 5. Modelli e quota: la tabella dei modelli accanto alla riga di stato in grande, un giro un messaggio -->
+<section class="tratto tratto--superficie" aria-labelledby="quotatitle" data-tratto>
   <div class="tratto__dentro quota">
     <h2 class="tratto__titolo" id="quotatitle">${h('quota.title')}</h2>
     <div class="quota__scena" data-quota>
@@ -425,31 +561,86 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
       </div>
     </div>
     <div class="quota__testo">
-      <p>${h('quota.models')}</p>
-      <p>${h('quota.apikey')}</p>
-      ${ps('quota.rounds')}
-      ${ps('quota.limits')}
+      ${tabellaModelli}
+      <p>${h('quota.rounds', 0)}</p>
+      ${etichetta('quota-comandi', tx('quota.cmd.title', 'commands for quota, limits and keys, 6 words'), nVoci(comandiQuota))}
+      <div id="quota-comandi">${comandiQuota}
+      <p>${h('quota.limits', 0)}</p></div>
     </div>
   </div>
 </section>
 
-<!-- 7. Benchmark: la tabella vera, con le barre del terminale -->
-<section class="tratto tratto--superficie" aria-labelledby="benchmarktitle" data-tratto>
-  <div class="tratto__dentro banco">
-    <h2 class="tratto__titolo" id="benchmarktitle">${h('benchmark.title')}</h2>
-    <p class="banco__guida">${h('benchmark.results', 0)}</p>
-    <div class="banco__tabella" tabindex="0" role="region" aria-labelledby="benchmarktitle">
-      <table class="tabella-banco" role="table" data-banco style="--colonne:${colonneBanco}">
-        <caption class="solo-lettori">${h('benchmark.caption')}</caption>
-        <thead role="rowgroup"><tr role="row" style="--r:1">${intest}</tr></thead>
-        <tbody role="rowgroup">
-          ${righeBanco}
-        </tbody>
-      </table>
+<!-- 6. Dati: che cosa resta sul disco, che cosa parte e come -->
+<section class="tratto" aria-labelledby="datatitle" data-tratto>
+  <div class="tratto__dentro dati">
+    <h2 class="tratto__titolo" id="datatitle">${h('data.title')}</h2>
+    <p class="avviso"><span class="avviso__segno" aria-hidden="true">!</span> <span>${tx('data.warning', 'with --provider, messages and tool results leave without Lumo encryption, 1 sentence')}</span></p>
+    <div class="viaggio" data-viaggio>
+      <div class="viaggio__lato viaggio__lato--qui">
+        <p class="viaggio__dove">${h('data.machine')} <code>~/project</code></p>
+        <p class="viaggio__riga">${tx('data.stays', 'stays on disk: files, tool runs, saved sessions, 1 line')}</p>
+      </div>
+      <div class="viaggio__strada">
+        <div class="pacco" data-pacco aria-hidden="true"${lingua}>
+          <p class="pacco__riga pacco__riga--cifrata"><span class="pacco__chiave">AES-GCM</span> <span data-cifra>${esc(scena.richiesta)}</span></p>
+          <p class="pacco__riga pacco__riga--chiara"><span class="pacco__chiave">tools</span> read_file, edit, run_shell_command, mcp__…</p>
+        </div>
+        <div class="pacco__piede">
+        <ul class="pacco__legenda">
+          <li><span class="pacco__segno pacco__segno--cifrata" aria-hidden="true"></span> ${tx('data.encrypted', 'message content: encrypted, 3 words')}</li>
+          <li><span class="pacco__segno pacco__segno--chiara" aria-hidden="true"></span> ${tx('data.clear', 'tool definitions: in clear, 4 words')}</li>
+        </ul>
+        <button class="ripeti ripeti--viaggio" type="button" aria-label="${esc(sp('data.replay'))}" data-ripeti-viaggio>↻</button>
+        </div>
+      </div>
+      <div class="viaggio__lato viaggio__lato--la">
+        <p class="viaggio__dove">${h('data.lumo')} <code>lumo.proton.me</code></p>
+        <p class="viaggio__riga">${tx('data.goes', 'goes to Lumo: your message and tool results, encrypted per request, 1 line')}</p>
+        ${linkProtocollo ? `<p class="viaggio__riga"><a href="${esc(linkProtocollo.href)}">${esc(linkProtocollo.testo)}</a></p>` : ''}
+      </div>
     </div>
-    ${T.ps('benchmark.results').slice(1).map((md) => `<p>${inline(md)}</p>`).join('\n    ')}
-    <h3 class="banco__sottotitolo">${h('benchmark.roadmap.title')}</h3>
-    ${ps('benchmark.roadmap')}
+    <div class="dati__altro">
+      <details class="apri">
+        <summary class="apri__titolo">${tx('data.history.title', 'saved sessions and resuming, 4 words')}</summary>
+        <div class="apri__dentro">
+          <p>${h('data.history', 0)}</p>
+          ${comando('cmd-history', T.code('data.history'))}
+          <p>${h('data.history', 1)}</p>
+        </div>
+      </details>
+      <details class="apri">
+        <summary class="apri__titolo">${tx('data.providers.title', 'other providers (Ollama, OpenAI-compatible), 4 words')}</summary>
+        <div class="apri__dentro">
+          <p>${h('data.providers', 0)}</p>
+          ${comando('cmd-providers', T.code('data.providers'))}
+          <p>${h('data.providers', 1)}</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Integrazioni: un paragrafo e i comandi da copiare; il file di Zed riceve la voce di Lumo come un diff -->
+<section class="tratto tratto--superficie" aria-labelledby="integrationstitle" data-tratto>
+  <div class="tratto__dentro integra">
+    <div class="integra__testo">
+      <h2 class="tratto__titolo" id="integrationstitle">${h('integrations.title')}</h2>
+      <p>${h('integrations.claude', 0)}</p>
+      ${etichetta('integra-comandi', tx('integrations.cmd.title', 'Claude Code plugins and MCP servers, 6 words'), nVoci(comandiIntegra))}
+      <div id="integra-comandi">${comandiIntegra}</div>
+    </div>
+    ${etichetta('integra-zed', tx('integrations.zed.title', 'Zed and other ACP editors, 5 words'))}
+    <div class="integra__zed" id="integra-zed">
+      <p>${h('integrations.zed')}</p>
+      <div class="file file--codice" data-zed>
+        <span class="file__nome">settings.json</span>
+        <pre class="file__codice"><code>${zed.map((r, i) => `<span class="zed__riga${i === 0 || i === zed.length - 1 ? '' : ' zed__riga--nuova'}">${esc(r)}</span>`).join('')}</code></pre>
+        <button class="copia file__copia" type="button" data-copia-testo="${esc(zed.join('\n'))}" aria-label="${esc(copiaLabel)}">${ICONA}<span class="copia__fatto" aria-hidden="true">✓</span></button>
+      </div>
+      <p>${h('integrations.hosts', 0)}</p>
+      ${comando('cmd-stream', T.code('integrations.hosts'))}
+      <p>${h('integrations.hosts', 1)}</p>
+    </div>
   </div>
 </section>
 
@@ -471,13 +662,10 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
       <p class="piede__invito">${h('footer.install')}</p>
       ${riga('cmd-npm-3', cmdNpm, true)}
     </div>
-    <div class="piede__progetto">
-      <span class="piede__gatto t-violetto" aria-hidden="true">  /\\_/\\
- ( •ᴥ• )
- ╰─────╯</span>
-      <p>${h('footer.project', 0)}</p>
-    </div>
     <ul class="piede__collegamenti">
+      <li class="piede__gatto t-violetto" aria-hidden="true">  /\\_/\\
+ ( •ᴥ• )
+ ╰─────╯</li>
       ${colleg.map((l) => `<li><a href="${esc(l.href)}">${esc(l.testo)}</a></li>`).join('\n      ')}
     </ul>
   </div>

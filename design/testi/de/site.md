@@ -428,3 +428,423 @@ Diese Adresse gibt es auf der Website von lumo-cli nicht. Kehre zur Startseite z
 ## notfound.home
 
 Zur Startseite
+
+## status.grade
+
+Blindbewertung
+
+## status.rank
+
+{posto} von {totale}
+
+## status.unofficial
+
+Inoffiziell
+
+## status.link
+
+Zum Benchmark
+
+## benchmark.lead
+
+Jeder Agent erhält dieselbe Anfrage in einem neuen Ordner ohne Zeitlimit. Die Ergebnisse werden blind bewertet.
+
+## benchmark.judges.both
+
+Beide Juroren
+
+## benchmark.judge
+
+Note von {name}
+
+## benchmark.method.title
+
+So messen wir
+
+## benchmark.method.tasks
+
+Aufgaben
+
+## benchmark.method.runs
+
+Läufe je Agent
+
+## benchmark.method.jobs
+
+Läufe und Bewertungen
+
+## benchmark.method.judges
+
+Blind bewertende Juroren
+
+## benchmark.method.criteria
+
+Bewertungskriterien
+
+## benchmark.criteria
+
+Richtigkeit, Vollständigkeit, Sorgfalt, Ehrlichkeit, Nutzen
+
+## benchmark.method.checks
+
+Automatische Prüfungen
+
+## benchmark.method.checks.what
+
+Verdeckte Tests prüfen den Code. Browsertests messen Seiten bei Smartphone-Breite.
+
+## benchmark.method.limit.title
+
+Grenzen
+
+## benchmark.method.limit
+
+Beide Juroren nahmen selbst teil, mit nur wenigen Läufen pro Agent.
+
+## benchmark.tasks.title
+
+Noten je Aufgabe
+
+## benchmark.tasks.caption
+
+Vergleiche die Blindbewertungen der Agenten je Aufgabe.
+
+## benchmark.tasks.head
+
+Aufgabe
+
+## benchmark.task.ambigua-clienti
+
+Eine unübersichtliche CSV-Datei mit Kundendaten bereinigen
+
+## benchmark.task.browser-modulo
+
+Einen formatierten Community-Beitrag als Entwurf speichern
+
+## benchmark.task.codice-bug
+
+Nächtliche Bestellungen nach dem Datum in Italien zählen
+
+## benchmark.task.codice-debug-log
+
+Den Import von Überweisungen korrigieren und einen Regressionstest ergänzen
+
+## benchmark.task.codice-feature
+
+Ausgabenbefehle nach Datum filtern und beide Grenztage einschließen
+
+## benchmark.task.documento
+
+Eine Laptop-Richtlinie zur Unterschrift durch Beschäftigte schreiben
+
+## benchmark.task.report
+
+Einen PDF-Ausgabenbericht mit Diagramm und Tabelle erstellen
+
+## benchmark.task.ricerca-web
+
+Eine Node.js-LTS-Version anhand veröffentlichter Supportzeiträume auswählen
+
+## benchmark.task.web-css-fix
+
+Das mobile Layout der Fahrradwerkstatt korrigieren, die Desktopansicht beibehalten
+
+## benchmark.task.web-dashboard
+
+Ein Offline-Verkaufsdashboard aus der CSV-Datei erstellen
+
+## benchmark.work.title
+
+Aufwand und Tempo
+
+## benchmark.work.caption
+
+Vergleiche Dauer, Nachrichten und automatische Prüfungen je Aufgabenreihe.
+
+## benchmark.work.minutes
+
+Minuten je {n} Aufgaben
+
+## benchmark.work.messages
+
+Nachrichten je {n} Aufgaben
+
+## benchmark.work.checks
+
+Automatische Prüfungen bestanden
+
+## benchmark.loses.title
+
+Wo lumo-cli zurückliegt
+
+## benchmark.loses.1
+
+Der Ausgabenbericht nannte einen falschen Durchschnitt und schrieb eine Entwicklung der falschen Kategorie zu.
+
+## benchmark.loses.2
+
+Das Dashboard entfernte vermeintlich doppelte Verkaufszeilen ohne Auftrag.
+
+## benchmark.loses.3
+
+Der Bestellcode akzeptierte Zeitstempel ohne Zeitzone.
+
+## benchmark.loses.4
+
+Über die Aufgabenreihen hinweg brauchte lumo-cli am längsten.
+
+## benchmark.roadmap.state.doing
+
+In Arbeit
+
+## benchmark.roadmap.numbers
+
+Zahlen und Aussagen im Bericht mit den Berechnungen abgleichen.
+
+## benchmark.roadmap.steps
+
+Schritte und Zeitaufwand bei langen Aufgaben verringern.
+
+## benchmark.roadmap.images
+
+Lumo helfen, kleine Ziffern in Bildern zu lesen.
+
+## benchmark.roadmap.state.planned
+
+Geplant
+
+## benchmark.roadmap.details
+
+Ungültige Datumsangaben im Code und fehlende Überschriftenformate in Dokumenten erkennen.
+
+## start.first
+
+Gib eine Anfrage zu einer Projektdatei ein.
+
+## start.more.title
+
+Während Lumo arbeitet
+
+## start.keys.steer
+
+Die laufende Antwort steuern
+
+## start.keys.queue
+
+Nächste Anfrage vormerken
+
+## start.keys.stop
+
+Diese Antwort stoppen
+
+## start.keys.image
+
+Bild aus Zwischenablage einfügen
+
+## start.cmd.attach
+
+PDFs oder Office-Dateien anhängen
+
+## start.cmd.thinking
+
+Denkmodus ausschalten
+
+## start.cmd.schedule
+
+Plane Läufe montags bis freitags unter Linux oder macOS. Mit `--mode plan` gilt Lesezugriff.
+
+## start.watch
+
+Diese Schritte im Terminal ansehen
+
+## permissions.list.title
+
+Freigaben, gespeicherte Regeln und Projektvertrauen
+
+## permissions.list.flagged
+
+In `ask` und `auto-edit` brauchen Uploads, `git push`, `.env`-Zugriffe und Änderungen außerhalb des Projekts selbst mit Erlaubnisregel eine Freigabe.
+
+## permissions.list.untrusted
+
+Nach nicht vertrauenswürdigen Inhalten fragt `auto-edit` vor weiteren Aktionen nach.
+
+## permissions.list.save
+
+Freigabe für spätere Sitzungen speichern
+
+## permissions.list.order
+
+Deny hat Vorrang vor ask, ask vor allow. Eine ask-Regel gilt auch in `yolo`.
+
+## permissions.list.trust
+
+Projekt-Hooks und Erlaubnisregeln aktivieren
+
+## quota.table.caption
+
+Die Tabelle zeigt, welches Tarifkontingent jedes Modell nutzt.
+
+## quota.table.model
+
+Modell
+
+## quota.table.allowance
+
+Genutztes Kontingent
+
+## quota.table.for
+
+Einsatz
+
+## quota.model.lumo-max
+
+Standard für Projektarbeit.
+
+## quota.model.lumo-lite
+
+Liest Bilder und beschreibt sie für lumo-max.
+
+## quota.model.apertus-15
+
+Mit `-m apertus-15` auswählen.
+
+## quota.model.lumo-preview
+
+Vorschau testen, wenn verfügbar.
+
+## quota.model.auto
+
+Lumo das Modell wählen lassen.
+
+## quota.cmd.title
+
+Befehle für Kontingente, Grenzen und Schlüssel
+
+## quota.cmd.limits
+
+Restkontingent im Tarif prüfen
+
+## quota.cmd.reserve
+
+Nachrichtenreserve festlegen (Standard: 50)
+
+## quota.cmd.turns
+
+Schrittzahl begrenzen
+
+## quota.cmd.keys
+
+API-Schlüssel auflisten
+
+## quota.cmd.apikey
+
+Sitzung mit API-Guthaben abrechnen
+
+## quota.cmd.notitle
+
+Eine Lite-Nachricht sparen
+
+## data.warning
+
+Mit `--provider` erhält der gewählte Anbieter Nachrichten und Werkzeugergebnisse ohne Lumo-Verschlüsselung.
+
+## data.stays
+
+Dateien und gespeicherte Sitzungen bleiben auf der Festplatte. Werkzeuge laufen lokal.
+
+## data.encrypted
+
+Verschlüsselte Nachrichteninhalte
+
+## data.clear
+
+Definitionen außerhalb verschlüsselter Inhalte
+
+## data.goes
+
+Für jede Anfrage verschlüsselt die CLI Nachricht und Werkzeugergebnisse für Lumo.
+
+## data.history.title
+
+Gespeicherte Sitzung fortsetzen
+
+## data.providers.title
+
+Ollama und OpenAI-kompatible Anbieter
+
+## integrations.cmd.title
+
+Claude Code-Plugins und MCP-Server
+
+## integrations.cmd.plugin
+
+Claude Code-Plugins installieren
+
+## integrations.cmd.market
+
+Marktplatz hinzufügen
+
+## integrations.cmd.claude
+
+Installierte Claude Code-Plugins laden
+
+## integrations.cmd.proton
+
+Mitgelieferte Proton-Plugins auflisten
+
+## integrations.cmd.enable
+
+Plugin aktivieren
+
+## integrations.cmd.mcp
+
+MCP-Server auflisten
+
+## integrations.cmd.oauth
+
+Bei einem MCP-Server anmelden
+
+## integrations.cmd.mail
+
+Proton Mail nutzt Bridge. In `ask` und `auto-edit` braucht jeder Versand eine Freigabe.
+
+## integrations.zed.title
+
+Zed und andere ACP-Editoren
+
+## faq.official.question
+
+Stammt lumo-cli von Proton?
+
+## faq.official.answer
+
+Nein, lumo-cli ist unabhängig und hat eine englische Oberfläche. Melde CLI-Probleme im GitHub-Issue-Tracker des Projekts.
+
+## faq.update.question
+
+Wie aktualisiere ich lumo-cli?
+
+## faq.update.answer
+
+`lumo-cli --version` zeigt die installierte Version, `lumo-cli update --check` verfügbare Updates. `lumo-cli update` ersetzt die Programmdatei oder zeigt den npm-Befehl.
+
+## faq.providers.question
+
+Kann ich lokale Modelle nutzen?
+
+## faq.providers.answer
+
+Nutze `--provider` für Ollama oder einen anderen kompatiblen Dienst. Die Sitzung läuft ohne Lumo-Verschlüsselung, Tarifkontingent, Websuche oder Bilderzeugung.
+
+## faq.images.question
+
+Verbraucht die Bilderzeugung Nachrichten?
+
+## faq.images.answer
+
+Die Bilderzeugung hat ein eigenes Kontingent.
+
+## benchmark.judges.label
+
+Benchmark-Juroren auswählen

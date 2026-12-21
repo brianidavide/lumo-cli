@@ -98,3 +98,7 @@ html.ridotto-forzato * { transition-duration: 0s !important; animation: none !im
 .esito--no { color: var(--colore-rimozione); }
 .esito--na { color: var(--colore-testo-debole); }
 @media (max-width: 63.99rem) { .dispositivi { grid-template-columns: minmax(0, 1fr); } }
+/* incarico 20: stati forzati della striscia di stato */
+.forza-sopra.stato-progetto { border-color: var(--colore-accento); }
+.forza-sopra.stato-progetto .stato-progetto__vai { text-decoration: underline; text-underline-offset: var(--spazio-1); }
+.stati figure:has(> .comandi) { inline-size: 100%; grid-column: 1 / -1; } /* incarico 20: l'elenco di comandi alla sua larghezza vera */

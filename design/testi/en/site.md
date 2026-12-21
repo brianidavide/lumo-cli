@@ -412,3 +412,423 @@ The CLI uses macOS Keychain or Linux Secret Service when available. On Windows o
 Run `lumo-cli --version` for the installed version or `lumo-cli update --check` for newer releases. `lumo-cli update` replaces the standalone executable or prints the npm command. CLI commands, messages and help are in English.
 
 [Source code](https://github.com/brianidavide/lumo-cli) · [v0.12.0 command reference](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md) · [Releases](https://github.com/brianidavide/lumo-cli/releases) · [Report an issue](https://github.com/brianidavide/lumo-cli/issues) · [Contributing guide](https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md) · [GPL-3.0-only license](https://github.com/brianidavide/lumo-cli/blob/main/LICENSE)
+
+## status.grade
+
+Blind grade
+
+## status.rank
+
+{posto} of {totale}
+
+## status.unofficial
+
+Unofficial
+
+## status.link
+
+See benchmark
+
+## benchmark.lead
+
+Each agent gets the same request in a fresh folder with no time limit. Judges grade the work blind.
+
+## benchmark.judges.both
+
+Both judges
+
+## benchmark.judge
+
+Grade from {name}
+
+## benchmark.method.title
+
+How we measure
+
+## benchmark.method.tasks
+
+Tasks
+
+## benchmark.method.runs
+
+Runs per agent
+
+## benchmark.method.jobs
+
+Jobs and judgements
+
+## benchmark.method.judges
+
+Blind judges
+
+## benchmark.method.criteria
+
+Graded on
+
+## benchmark.criteria
+
+Correctness, completeness, care, honesty, usefulness
+
+## benchmark.method.checks
+
+Automatic checks
+
+## benchmark.method.checks.what
+
+Hidden tests check code. Browser checks measure pages at phone width.
+
+## benchmark.method.limit.title
+
+Limits
+
+## benchmark.method.limit
+
+Both judges competed, and each agent ran only a small number of trials.
+
+## benchmark.tasks.title
+
+Grades by task
+
+## benchmark.tasks.caption
+
+Compare the agents’ blind grades for each task.
+
+## benchmark.tasks.head
+
+Task
+
+## benchmark.task.ambigua-clienti
+
+Clean up a messy customer CSV file
+
+## benchmark.task.browser-modulo
+
+Save a formatted community post as a draft
+
+## benchmark.task.codice-bug
+
+Count overnight orders by date in Italy
+
+## benchmark.task.codice-debug-log
+
+Fix the bank transfer import and add a regression test
+
+## benchmark.task.codice-feature
+
+Add inclusive date filters to the expense commands
+
+## benchmark.task.documento
+
+Write a laptop policy for employees to sign
+
+## benchmark.task.report
+
+Create a PDF expense report with a chart and table
+
+## benchmark.task.ricerca-web
+
+Choose a Node.js LTS release using published support dates
+
+## benchmark.task.web-css-fix
+
+Fix the bike workshop’s mobile layout while preserving desktop
+
+## benchmark.task.web-dashboard
+
+Build an offline sales dashboard from the CSV
+
+## benchmark.work.title
+
+Work and speed
+
+## benchmark.work.caption
+
+Compare time, messages and automatic checks across each series of tasks.
+
+## benchmark.work.minutes
+
+Minutes per {n} tasks
+
+## benchmark.work.messages
+
+Messages per {n} tasks
+
+## benchmark.work.checks
+
+Automatic checks passed
+
+## benchmark.loses.title
+
+Where lumo-cli still loses
+
+## benchmark.loses.1
+
+The expense report gave a wrong average and attributed a trend to the wrong category.
+
+## benchmark.loses.2
+
+The dashboard removed “duplicate” sales rows without instructions.
+
+## benchmark.loses.3
+
+The order code accepted timestamps without a time zone.
+
+## benchmark.loses.4
+
+Across the task series, lumo-cli took the longest.
+
+## benchmark.roadmap.state.doing
+
+In progress
+
+## benchmark.roadmap.numbers
+
+Check report figures and claims against the calculations.
+
+## benchmark.roadmap.steps
+
+Reduce steps and time spent on long tasks.
+
+## benchmark.roadmap.images
+
+Help Lumo read small digits in images.
+
+## benchmark.roadmap.state.planned
+
+Planned
+
+## benchmark.roadmap.details
+
+Catch invalid dates in code and missing heading styles in documents.
+
+## start.first
+
+Type a request about a file in the project.
+
+## start.more.title
+
+While Lumo works
+
+## start.keys.steer
+
+Steer the current reply
+
+## start.keys.queue
+
+Queue the next prompt
+
+## start.keys.stop
+
+Stop this reply
+
+## start.keys.image
+
+Paste a clipboard image
+
+## start.cmd.attach
+
+Attach PDFs or Office files
+
+## start.cmd.thinking
+
+Turn reasoning off
+
+## start.cmd.schedule
+
+Schedule weekday runs on Linux or macOS. Add `--mode plan` for read-only access.
+
+## start.watch
+
+Watch these steps in the terminal
+
+## permissions.list.title
+
+Approvals, saved rules and trust
+
+## permissions.list.flagged
+
+In `ask` and `auto-edit`, uploads, `git push`, `.env` access and edits outside the project need approval even with an allow rule.
+
+## permissions.list.untrusted
+
+After untrusted content enters a session, `auto-edit` asks before further actions.
+
+## permissions.list.save
+
+Save this permission for later sessions
+
+## permissions.list.order
+
+Deny overrides ask, which overrides allow. An ask rule still applies in `yolo`.
+
+## permissions.list.trust
+
+Enable project hooks and allow rules
+
+## quota.table.caption
+
+Each model draws from the plan allowance shown.
+
+## quota.table.model
+
+Model
+
+## quota.table.allowance
+
+Allowance used
+
+## quota.table.for
+
+When to use
+
+## quota.model.lumo-max
+
+Default for project work.
+
+## quota.model.lumo-lite
+
+Reads images and describes them for lumo-max.
+
+## quota.model.apertus-15
+
+Select with `-m apertus-15`.
+
+## quota.model.lumo-preview
+
+Try the preview when available.
+
+## quota.model.auto
+
+Let Lumo choose the model.
+
+## quota.cmd.title
+
+Commands for quota, limits and keys
+
+## quota.cmd.limits
+
+Check the plan balance
+
+## quota.cmd.reserve
+
+Reserve messages (default 50)
+
+## quota.cmd.turns
+
+Set a step limit
+
+## quota.cmd.keys
+
+List API keys
+
+## quota.cmd.apikey
+
+Charge this session to API credits
+
+## quota.cmd.notitle
+
+Save one Lite message
+
+## data.warning
+
+With `--provider`, the selected provider receives messages and tool results without Lumo encryption.
+
+## data.stays
+
+Files and saved sessions stay on disk. Tools run locally.
+
+## data.encrypted
+
+Encrypted message content
+
+## data.clear
+
+Definitions outside encrypted content
+
+## data.goes
+
+Each request encrypts the message and tool results for Lumo.
+
+## data.history.title
+
+Resume a saved session
+
+## data.providers.title
+
+Ollama and OpenAI-compatible providers
+
+## integrations.cmd.title
+
+Claude Code plugins and MCP servers
+
+## integrations.cmd.plugin
+
+Install Claude Code plugins
+
+## integrations.cmd.market
+
+Add a marketplace
+
+## integrations.cmd.claude
+
+Load installed Claude Code plugins
+
+## integrations.cmd.proton
+
+List bundled Proton plugins
+
+## integrations.cmd.enable
+
+Enable one
+
+## integrations.cmd.mcp
+
+List MCP servers
+
+## integrations.cmd.oauth
+
+Sign into an MCP server
+
+## integrations.cmd.mail
+
+Proton Mail uses Bridge. Sending requires approval each time in `ask` and `auto-edit`.
+
+## integrations.zed.title
+
+Zed and other ACP editors
+
+## faq.official.question
+
+Does Proton make lumo-cli?
+
+## faq.official.answer
+
+No, lumo-cli is independent and its interface is in English. Report CLI issues on the project’s GitHub tracker.
+
+## faq.update.question
+
+How do I update lumo-cli?
+
+## faq.update.answer
+
+Run `lumo-cli --version` for the installed version and `lumo-cli update --check` for available releases. Run `lumo-cli update` to replace the executable or see the npm command.
+
+## faq.providers.question
+
+Can I use a local model?
+
+## faq.providers.answer
+
+Use `--provider` for Ollama or another compatible service. The session runs without Lumo encryption, plan quota, web search or image generation.
+
+## faq.images.question
+
+Does generating images use message quota?
+
+## faq.images.answer
+
+Image generation has a separate allowance.
+
+## benchmark.judges.label
+
+Select benchmark judges

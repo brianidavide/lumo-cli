@@ -1,4 +1,4 @@
-// Generato da lavoro/genera-catalogo.mjs il 2026-12-13T17:24:28.063Z dai log delle corse: non modificare a mano.
+// Generato da lavoro/genera-catalogo.mjs il 2026-12-21T16:32:47.914Z dai log delle corse: non modificare a mano.
 window.PROVE = {
  "dispositivi": [
   {
@@ -100,29 +100,29 @@ window.PROVE = {
   "Telefono": {
    "chromium": {
     "stato": "note",
-    "testo": "1 segnalazioni note (1 sessione sotto la piega) in 16 casi"
+    "testo": "33 segnalazioni note (31 intestazioni della tabella a due righe, 2 sessione sotto la piega) in 16 casi"
    },
    "firefox": {
     "stato": "note",
-    "testo": "1 segnalazioni note (1 sessione sotto la piega) in 16 casi"
+    "testo": "33 segnalazioni note (31 intestazioni della tabella a due righe, 2 sessione sotto la piega) in 16 casi"
    },
    "webkit": {
     "stato": "difetti",
-    "testo": "3 segnalazioni in 16 casi: 1 sessione sotto la piega, 2 TASTI SOPRA"
+    "testo": "35 segnalazioni in 16 casi: 31 intestazioni della tabella a due righe, 2 sessione sotto la piega, 2 TASTI SOPRA"
    }
   },
   "Telefono piccolo": {
    "chromium": {
-    "stato": "difetti",
-    "testo": "8 segnalazioni in 16 casi: 3 sessione sotto la piega, 4 scena più alta dello schermo, 1 SPEZZATA"
+    "stato": "note",
+    "testo": "38 segnalazioni note (31 intestazioni della tabella a due righe, 3 sessione sotto la piega, 4 scena più alta dello schermo) in 16 casi"
    },
    "firefox": {
-    "stato": "difetti",
-    "testo": "6 segnalazioni in 16 casi: 3 sessione sotto la piega, 2 scena più alta dello schermo, 1 SPEZZATA"
+    "stato": "note",
+    "testo": "36 segnalazioni note (31 intestazioni della tabella a due righe, 3 sessione sotto la piega, 2 scena più alta dello schermo) in 16 casi"
    },
    "webkit": {
     "stato": "difetti",
-    "testo": "11 segnalazioni in 16 casi: 3 sessione sotto la piega, 1 scena più alta dello schermo, 1 SPEZZATA, 6 TASTI SOPRA"
+    "testo": "41 segnalazioni in 16 casi: 31 intestazioni della tabella a due righe, 3 sessione sotto la piega, 1 scena più alta dello schermo, 6 TASTI SOPRA"
    }
   },
   "Telefono girato": {
@@ -141,44 +141,44 @@ window.PROVE = {
   },
   "Galaxy Z Fold chiuso": {
    "chromium": {
-    "stato": "ok",
-    "testo": "16 casi puliti"
+    "stato": "note",
+    "testo": "31 segnalazioni note (31 intestazioni della tabella a due righe) in 16 casi"
    },
    "firefox": {
-    "stato": "ok",
-    "testo": "16 casi puliti"
+    "stato": "note",
+    "testo": "31 segnalazioni note (31 intestazioni della tabella a due righe) in 16 casi"
    },
    "webkit": {
     "stato": "difetti",
-    "testo": "2 segnalazioni in 16 casi: 2 TASTI SOPRA"
+    "testo": "34 segnalazioni in 16 casi: 31 intestazioni della tabella a due righe, 2 TASTI SOPRA, 1 COPERTO"
    }
   },
   "Galaxy Z Fold aperto": {
    "chromium": {
     "stato": "note",
-    "testo": "33 segnalazioni note (31 intestazioni della tabella a due righe, 2 sessione sotto la piega) in 16 casi"
+    "testo": "34 segnalazioni note (31 intestazioni della tabella a due righe, 3 sessione sotto la piega) in 16 casi"
    },
    "firefox": {
     "stato": "note",
-    "testo": "33 segnalazioni note (31 intestazioni della tabella a due righe, 2 sessione sotto la piega) in 16 casi"
+    "testo": "34 segnalazioni note (31 intestazioni della tabella a due righe, 3 sessione sotto la piega) in 16 casi"
    },
    "webkit": {
     "stato": "difetti",
-    "testo": "39 segnalazioni in 16 casi: 31 intestazioni della tabella a due righe, 2 sessione sotto la piega, 6 TASTI SOPRA"
+    "testo": "40 segnalazioni in 16 casi: 31 intestazioni della tabella a due righe, 3 sessione sotto la piega, 6 TASTI SOPRA"
    }
   },
   "iPhone Duo chiuso": {
    "chromium": {
     "stato": "note",
-    "testo": "3 segnalazioni note (3 sessione sotto la piega) in 16 casi"
+    "testo": "34 segnalazioni note (31 intestazioni della tabella a due righe, 3 sessione sotto la piega) in 16 casi"
    },
    "firefox": {
     "stato": "note",
-    "testo": "3 segnalazioni note (3 sessione sotto la piega) in 16 casi"
+    "testo": "34 segnalazioni note (31 intestazioni della tabella a due righe, 3 sessione sotto la piega) in 16 casi"
    },
    "webkit": {
     "stato": "difetti",
-    "testo": "5 segnalazioni in 16 casi: 3 sessione sotto la piega, 2 TASTI SOPRA"
+    "testo": "36 segnalazioni in 16 casi: 31 intestazioni della tabella a due righe, 3 sessione sotto la piega, 2 TASTI SOPRA"
    }
   },
   "iPhone Duo aperto": {
@@ -197,58 +197,58 @@ window.PROVE = {
   },
   "Huawei Pura X chiuso": {
    "chromium": {
-    "stato": "difetti",
-    "testo": "9 segnalazioni in 16 casi: 4 sessione sotto la piega, 4 scena più alta dello schermo, 1 SPEZZATA"
+    "stato": "note",
+    "testo": "38 segnalazioni note (31 intestazioni della tabella a due righe, 4 sessione sotto la piega, 3 scena più alta dello schermo) in 16 casi"
    },
    "firefox": {
-    "stato": "difetti",
-    "testo": "9 segnalazioni in 16 casi: 4 sessione sotto la piega, 4 scena più alta dello schermo, 1 SPEZZATA"
+    "stato": "note",
+    "testo": "39 segnalazioni note (31 intestazioni della tabella a due righe, 4 sessione sotto la piega, 4 scena più alta dello schermo) in 16 casi"
    },
    "webkit": {
     "stato": "difetti",
-    "testo": "15 segnalazioni in 16 casi: 4 sessione sotto la piega, 4 scena più alta dello schermo, 1 SPEZZATA, 6 TASTI SOPRA"
+    "testo": "47 segnalazioni in 16 casi: 31 intestazioni della tabella a due righe, 4 sessione sotto la piega, 3 scena più alta dello schermo, 6 TASTI SOPRA, 3 STRETTO"
    }
   },
   "Huawei Pura X aperto": {
    "chromium": {
     "stato": "note",
-    "testo": "3 segnalazioni note (3 sessione sotto la piega) in 16 casi"
+    "testo": "34 segnalazioni note (31 intestazioni della tabella a due righe, 3 sessione sotto la piega) in 16 casi"
    },
    "firefox": {
     "stato": "note",
-    "testo": "3 segnalazioni note (3 sessione sotto la piega) in 16 casi"
+    "testo": "34 segnalazioni note (31 intestazioni della tabella a due righe, 3 sessione sotto la piega) in 16 casi"
    },
    "webkit": {
     "stato": "difetti",
-    "testo": "5 segnalazioni in 16 casi: 3 sessione sotto la piega, 2 TASTI SOPRA"
+    "testo": "36 segnalazioni in 16 casi: 31 intestazioni della tabella a due righe, 3 sessione sotto la piega, 2 TASTI SOPRA"
    }
   },
   "Huawei Pura X View": {
    "chromium": {
     "stato": "note",
-    "testo": "3 segnalazioni note (3 sessione sotto la piega) in 16 casi"
+    "testo": "36 segnalazioni note (31 intestazioni della tabella a due righe, 5 sessione sotto la piega) in 16 casi"
    },
    "firefox": {
     "stato": "note",
-    "testo": "3 segnalazioni note (3 sessione sotto la piega) in 16 casi"
+    "testo": "36 segnalazioni note (31 intestazioni della tabella a due righe, 5 sessione sotto la piega) in 16 casi"
    },
    "webkit": {
     "stato": "difetti",
-    "testo": "7 segnalazioni in 16 casi: 3 sessione sotto la piega, 1 scena più alta dello schermo, 2 TASTI SOPRA, 1 COPERTO"
+    "testo": "37 segnalazioni in 16 casi: 31 intestazioni della tabella a due righe, 3 sessione sotto la piega, 2 TASTI SOPRA, 1 COPERTO"
    }
   },
   "Huawei Pura X Max chiuso": {
    "chromium": {
     "stato": "note",
-    "testo": "7 segnalazioni note (3 sessione sotto la piega, 4 scena più alta dello schermo) in 16 casi"
+    "testo": "38 segnalazioni note (31 intestazioni della tabella a due righe, 3 sessione sotto la piega, 4 scena più alta dello schermo) in 16 casi"
    },
    "firefox": {
     "stato": "note",
-    "testo": "5 segnalazioni note (3 sessione sotto la piega, 2 scena più alta dello schermo) in 16 casi"
+    "testo": "36 segnalazioni note (31 intestazioni della tabella a due righe, 3 sessione sotto la piega, 2 scena più alta dello schermo) in 16 casi"
    },
    "webkit": {
     "stato": "difetti",
-    "testo": "6 segnalazioni in 16 casi: 3 sessione sotto la piega, 1 scena più alta dello schermo, 2 TASTI SOPRA"
+    "testo": "37 segnalazioni in 16 casi: 31 intestazioni della tabella a due righe, 3 sessione sotto la piega, 1 scena più alta dello schermo, 2 TASTI SOPRA"
    }
   },
   "Huawei Pura X Max aperto": {
@@ -281,30 +281,30 @@ window.PROVE = {
   },
   "Tablet girato": {
    "chromium": {
-    "stato": "difetti",
-    "testo": "1 segnalazioni in 14 casi: 1 SPEZZATA"
+    "stato": "ok",
+    "testo": "14 casi puliti, 2 stati assenti a questa misura"
    },
    "firefox": {
-    "stato": "difetti",
-    "testo": "1 segnalazioni in 14 casi: 1 SPEZZATA"
+    "stato": "ok",
+    "testo": "14 casi puliti, 2 stati assenti a questa misura"
    },
    "webkit": {
     "stato": "difetti",
-    "testo": "4 segnalazioni in 14 casi: 1 SPEZZATA, 3 TASTI SOPRA"
+    "testo": "3 segnalazioni in 14 casi: 3 TASTI SOPRA"
    }
   },
   "Computer": {
    "chromium": {
-    "stato": "difetti",
-    "testo": "1 segnalazioni in 14 casi: 1 SPEZZATA"
+    "stato": "ok",
+    "testo": "14 casi puliti, 2 stati assenti a questa misura"
    },
    "firefox": {
-    "stato": "difetti",
-    "testo": "1 segnalazioni in 14 casi: 1 SPEZZATA"
+    "stato": "ok",
+    "testo": "14 casi puliti, 2 stati assenti a questa misura"
    },
    "webkit": {
     "stato": "difetti",
-    "testo": "4 segnalazioni in 14 casi: 1 SPEZZATA, 3 TASTI SOPRA"
+    "testo": "3 segnalazioni in 14 casi: 3 TASTI SOPRA"
    }
   }
  },
@@ -312,205 +312,149 @@ window.PROVE = {
   {
    "prova": "Contrasto del testo reso (minimi 4,5 e 3)",
    "motore": "chromium",
-   "esito": "7 testi sotto il minimo o errori su 10393 testi misurati (minimi del progetto 4.5:1 e 3:1) · codice 1",
+   "esito": "Dettagli in /workspace/LUMO CLI/design/percorso/prove/completamento/qa-3/contrasto/chromium/risultati.json. Il contrasto misurato non sostituisce la revisione visiva. · codice 1",
    "ok": null,
-   "dove": "prove/lingue-seo/corse/finale-2/c-contrasto.log"
+   "dove": "prove/completamento/corse/finale-3/c-contrasto.log"
   },
   {
    "prova": "Controlli del completamento (tastiera, senza script, ridotto, copia, scheda in secondo piano…)",
    "motore": "chromium",
-   "esito": "chromium · .: 70 controlli passati, 0 non passati",
+   "esito": "chromium · .: 50 controlli passati, 0 non passati",
    "ok": true,
-   "dove": "prove/lingue-seo/corse/finale-2/c-controlli.log"
+   "dove": "prove/completamento/corse/finale-3/c-controlli.log"
   },
   {
    "prova": "Quindici dispositivi × pagina e quattordici stati",
    "motore": "chromium",
-   "esito": "176 cose da guardare su 236 casi (236 in questo giro; foto in /workspace/LUMO CLI/design/percorso/prove/lingue-seo/qa-2/dispositivi/chromium). Sono simulazioni, non telefoni veri. · codice 1",
+   "esito": "423 cose da guardare su 236 casi (236 in questo giro; foto in /workspace/LUMO CLI/design/percorso/prove/completamento/qa-3/dispositivi/chromium). Sono simulazioni, non telefoni veri. · codice 1",
    "ok": false,
-   "dove": "prove/lingue-seo/corse/finale-2/c-dispositivi.log"
+   "dove": "prove/completamento/corse/finale-3/c-dispositivi.log"
   },
   {
    "prova": "Esame dell'impaginazione, testo del browser al 125, 150, 200%",
    "motore": "chromium",
-   "esito": "513 cose da guardare; 334 limiti dichiarati, elencati a parte e non contati · codice 1",
+   "esito": "596 cose da guardare; 334 limiti dichiarati, elencati a parte e non contati · codice 1",
    "ok": false,
-   "dove": "prove/lingue-seo/corse/finale-2/c-esame-carattere.log"
+   "dove": "prove/completamento/corse/finale-3/c-esame-carattere.log"
   },
   {
    "prova": "Esame dell'impaginazione, testo 100%, larghezze delle soglie e dei dispositivi",
    "motore": "chromium",
-   "esito": "361 cose da guardare; 848 limiti dichiarati, elencati a parte e non contati · codice 1",
+   "esito": "561 cose da guardare; 532 limiti dichiarati, elencati a parte e non contati · codice 1",
    "ok": false,
-   "dove": "prove/lingue-seo/corse/finale-2/c-esame-normale.log"
+   "dove": "prove/completamento/corse/finale-3/c-esame-normale.log"
   },
   {
    "prova": "Esame dell'impaginazione, testo del sistema (Chrome 146+)",
    "motore": "chromium",
-   "esito": "443 cose da guardare; 318 limiti dichiarati, elencati a parte e non contati · codice 1",
+   "esito": "523 cose da guardare; 318 limiti dichiarati, elencati a parte e non contati · codice 1",
    "ok": false,
-   "dove": "prove/lingue-seo/corse/finale-2/c-esame-sistema.log"
+   "dove": "prove/completamento/corse/finale-3/c-esame-sistema.log"
   },
   {
    "prova": "Esame dell'impaginazione, zoom al 125, 150, 200%",
    "motore": "chromium",
-   "esito": "453 cose da guardare; 286 limiti dichiarati, elencati a parte e non contati · codice 1",
+   "esito": "524 cose da guardare; 286 limiti dichiarati, elencati a parte e non contati · codice 1",
    "ok": false,
-   "dove": "prove/lingue-seo/corse/finale-2/c-esame-zoom.log"
-  },
-  {
-   "prova": "lingue-alfabeti",
-   "motore": "chromium",
-   "esito": "Ogni lettera delle 24 lingue la disegna un carattere del sistema",
-   "ok": true,
-   "dove": "prove/lingue-seo/corse/finale-2/c-lingue-alfabeti.log"
-  },
-  {
-   "prova": "lingue-esame",
-   "motore": "chromium",
-   "esito": "1353 cose da guardare; 3696 limiti dichiarati, elencati a parte e non contati · codice 1",
-   "ok": false,
-   "dove": "prove/lingue-seo/corse/finale-2/c-lingue-esame.log"
-  },
-  {
-   "prova": "lingue-sito",
-   "motore": "chromium",
-   "esito": "Sito /workspace/LUMO CLI/design/percorso/prove/lingue-seo/site-2: 1330 controlli passano, 0 no · 24 lingue",
-   "ok": true,
-   "dove": "prove/lingue-seo/corse/finale-2/c-lingue-sito.log"
-  },
-  {
-   "prova": "pages",
-   "motore": "chromium",
-   "esito": "chromium: 251 controlli passano, 0 no · 24 lingue sotto /lumo-cli/",
-   "ok": true,
-   "dove": "prove/lingue-seo/corse/finale-2/c-pages.log"
+   "dove": "prove/completamento/corse/finale-3/c-esame-zoom.log"
   },
   {
    "prova": "Pulsanti finti",
    "motore": "chromium",
    "esito": "Nessun conflitto rilevato con i pulsanti osservati",
    "ok": true,
-   "dove": "prove/lingue-seo/corse/finale-2/c-pulsanti-finti.log"
+   "dove": "prove/completamento/corse/finale-3/c-pulsanti-finti.log"
   },
   {
    "prova": "Menu e lingue sopra la pagina, la pagina torna com'era",
    "motore": "chromium",
    "esito": "102 ok, 0 NO",
    "ok": true,
-   "dove": "prove/lingue-seo/corse/finale-2/c-sopra.log"
+   "dove": "prove/completamento/corse/finale-3/c-sopra.log"
   },
   {
    "prova": "Transizioni cancellate",
    "motore": "chromium",
    "esito": "32 casi puliti",
    "ok": true,
-   "dove": "prove/lingue-seo/corse/finale-2/c-transizioni.log"
+   "dove": "prove/completamento/corse/finale-3/c-transizioni.log"
   },
   {
    "prova": "Controlli del completamento (tastiera, senza script, ridotto, copia, scheda in secondo piano…)",
    "motore": "firefox",
-   "esito": "firefox · .: 67 controlli passati, 0 non passati",
+   "esito": "firefox · .: 47 controlli passati, 0 non passati",
    "ok": true,
-   "dove": "prove/lingue-seo/corse/finale-2/f-controlli.log"
+   "dove": "prove/completamento/corse/finale-3/f-controlli.log"
   },
   {
    "prova": "Quindici dispositivi × pagina e quattordici stati",
    "motore": "firefox",
-   "esito": "172 cose da guardare su 236 casi (236 in questo giro; foto in /workspace/LUMO CLI/design/percorso/prove/lingue-seo/qa-2/dispositivi/firefox). Sono simulazioni, non telefoni veri. · codice 1",
+   "esito": "420 cose da guardare su 236 casi (236 in questo giro; foto in /workspace/LUMO CLI/design/percorso/prove/completamento/qa-3/dispositivi/firefox). Sono simulazioni, non telefoni veri. · codice 1",
    "ok": false,
-   "dove": "prove/lingue-seo/corse/finale-2/f-dispositivi.log"
+   "dove": "prove/completamento/corse/finale-3/f-dispositivi.log"
   },
   {
    "prova": "Esame dell'impaginazione, testo del browser al 125, 150, 200%",
    "motore": "firefox",
-   "esito": "496 cose da guardare; 334 limiti dichiarati, elencati a parte e non contati · codice 1",
+   "esito": "591 cose da guardare; 334 limiti dichiarati, elencati a parte e non contati · codice 1",
    "ok": false,
-   "dove": "prove/lingue-seo/corse/finale-2/f-esame-carattere.log"
+   "dove": "prove/completamento/corse/finale-3/f-esame-carattere.log"
   },
   {
    "prova": "Esame dell'impaginazione, testo 100%, larghezze delle soglie e dei dispositivi",
    "motore": "firefox",
-   "esito": "358 cose da guardare; 848 limiti dichiarati, elencati a parte e non contati · codice 1",
+   "esito": "558 cose da guardare; 532 limiti dichiarati, elencati a parte e non contati · codice 1",
    "ok": false,
-   "dove": "prove/lingue-seo/corse/finale-2/f-esame-normale.log"
+   "dove": "prove/completamento/corse/finale-3/f-esame-normale.log"
   },
   {
    "prova": "Esame dell'impaginazione, zoom al 125, 150, 200%",
    "motore": "firefox",
-   "esito": "455 cose da guardare; 286 limiti dichiarati, elencati a parte e non contati · codice 1",
+   "esito": "524 cose da guardare; 286 limiti dichiarati, elencati a parte e non contati · codice 1",
    "ok": false,
-   "dove": "prove/lingue-seo/corse/finale-2/f-esame-zoom.log"
-  },
-  {
-   "prova": "lingue-esame",
-   "motore": "firefox",
-   "esito": "1355 cose da guardare; 3696 limiti dichiarati, elencati a parte e non contati · codice 1",
-   "ok": false,
-   "dove": "prove/lingue-seo/corse/finale-2/f-lingue-esame.log"
-  },
-  {
-   "prova": "pages",
-   "motore": "firefox",
-   "esito": "firefox: 251 controlli passano, 0 no · 24 lingue sotto /lumo-cli/",
-   "ok": true,
-   "dove": "prove/lingue-seo/corse/finale-2/f-pages.log"
+   "dove": "prove/completamento/corse/finale-3/f-esame-zoom.log"
   },
   {
    "prova": "Menu e lingue sopra la pagina, la pagina torna com'era",
    "motore": "firefox",
    "esito": "102 ok, 0 NO",
    "ok": true,
-   "dove": "prove/lingue-seo/corse/finale-2/f-sopra.log"
+   "dove": "prove/completamento/corse/finale-3/f-sopra.log"
   },
   {
    "prova": "Controlli del completamento (tastiera, senza script, ridotto, copia, scheda in secondo piano…)",
    "motore": "webkit",
-   "esito": "66 su 67; il non passato è «copia non riuscita» (Playwright ripeteva il clic sotto carico dopo uno spostamento di 1,7 px all'arrivo della sessione). Il controllo ora aspetta la fine dell'arrivo: 4 su 4 in WebKit per 3 volte, e in Chromium e Firefox (prove/lingue-seo/mirate/)",
-   "ok": null,
-   "dove": "prove/lingue-seo/corse/finale-2/w-controlli.log"
+   "esito": "webkit · .: 47 controlli passati, 0 non passati",
+   "ok": true,
+   "dove": "prove/completamento/corse/finale-3/w-controlli.log"
   },
   {
    "prova": "Quindici dispositivi × pagina e quattordici stati",
    "motore": "webkit",
-   "esito": "228 cose da guardare su 236 casi (236 in questo giro; foto in /workspace/LUMO CLI/design/percorso/prove/lingue-seo/qa-2/dispositivi/webkit). Sono simulazioni, non telefoni veri. · codice 1",
+   "esito": "476 cose da guardare su 236 casi (236 in questo giro; foto in /workspace/LUMO CLI/design/percorso/prove/completamento/qa-3/dispositivi/webkit). Sono simulazioni, non telefoni veri. · codice 1",
    "ok": false,
-   "dove": "prove/lingue-seo/corse/finale-2/w-dispositivi.log"
+   "dove": "prove/completamento/corse/finale-3/w-dispositivi.log"
   },
   {
    "prova": "Esame dell'impaginazione, testo 100%, larghezze delle soglie e dei dispositivi",
    "motore": "webkit",
-   "esito": "507 cose da guardare; 848 limiti dichiarati, elencati a parte e non contati · codice 1",
+   "esito": "670 cose da guardare; 532 limiti dichiarati, elencati a parte e non contati · codice 1",
    "ok": false,
-   "dove": "prove/lingue-seo/corse/finale-2/w-esame-normale.log"
+   "dove": "prove/completamento/corse/finale-3/w-esame-normale.log"
   },
   {
    "prova": "Esame dell'impaginazione, zoom al 125, 150, 200%",
    "motore": "webkit",
-   "esito": "497 cose da guardare; 286 limiti dichiarati, elencati a parte e non contati · codice 1",
+   "esito": "552 cose da guardare; 286 limiti dichiarati, elencati a parte e non contati · codice 1",
    "ok": false,
-   "dove": "prove/lingue-seo/corse/finale-2/w-esame-zoom.log"
-  },
-  {
-   "prova": "lingue-esame",
-   "motore": "webkit",
-   "esito": "5680 cose da guardare; 3696 limiti dichiarati, elencati a parte e non contati · codice 1",
-   "ok": false,
-   "dove": "prove/lingue-seo/corse/finale-2/w-lingue-esame.log"
-  },
-  {
-   "prova": "pages",
-   "motore": "webkit",
-   "esito": "webkit: 251 controlli passano, 0 no · 24 lingue sotto /lumo-cli/",
-   "ok": true,
-   "dove": "prove/lingue-seo/corse/finale-2/w-pages.log"
+   "dove": "prove/completamento/corse/finale-3/w-esame-zoom.log"
   },
   {
    "prova": "Menu e lingue sopra la pagina, la pagina torna com'era",
    "motore": "webkit",
    "esito": "102 ok, 0 NO",
    "ok": true,
-   "dove": "prove/lingue-seo/corse/finale-2/w-sopra.log"
+   "dove": "prove/completamento/corse/finale-3/w-sopra.log"
   }
  ]
 };

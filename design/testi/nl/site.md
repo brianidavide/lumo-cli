@@ -428,3 +428,423 @@ Dit adres bestaat niet op de website van lumo-cli. Ga terug naar de startpagina 
 ## notfound.home
 
 Naar de startpagina
+
+## status.grade
+
+Blinde beoordeling
+
+## status.rank
+
+{posto} van {totale}
+
+## status.unofficial
+
+Onofficieel
+
+## status.link
+
+Bekijk benchmark
+
+## benchmark.lead
+
+Elke agent krijgt dezelfde opdracht in een nieuwe map zonder tijdslimiet. De beoordelaars geven blind een cijfer.
+
+## benchmark.judges.both
+
+Beide beoordelaars
+
+## benchmark.judge
+
+Cijfer van {name}
+
+## benchmark.method.title
+
+Hoe we meten
+
+## benchmark.method.tasks
+
+Taken
+
+## benchmark.method.runs
+
+Rondes per agent
+
+## benchmark.method.jobs
+
+Uitvoeringen en beoordelingen
+
+## benchmark.method.judges
+
+Blinde beoordelaars
+
+## benchmark.method.criteria
+
+Beoordelingscriteria
+
+## benchmark.criteria
+
+Juistheid, volledigheid, zorgvuldigheid, eerlijkheid, bruikbaarheid
+
+## benchmark.method.checks
+
+Automatische controles
+
+## benchmark.method.checks.what
+
+Verborgen tests controleren de code. Browsertests meten pagina’s op telefoonbreedte.
+
+## benchmark.method.limit.title
+
+Beperkingen
+
+## benchmark.method.limit
+
+Beide beoordelaars deden zelf mee en elke agent kreeg maar enkele pogingen.
+
+## benchmark.tasks.title
+
+Cijfers per taak
+
+## benchmark.tasks.caption
+
+Vergelijk de blinde beoordelingen per taak en agent.
+
+## benchmark.tasks.head
+
+Taak
+
+## benchmark.task.ambigua-clienti
+
+Een rommelig CSV-bestand met klantgegevens opschonen
+
+## benchmark.task.browser-modulo
+
+Een opgemaakt bericht voor de community als concept opslaan
+
+## benchmark.task.codice-bug
+
+Nachtelijke bestellingen tellen per datum in Italië
+
+## benchmark.task.codice-debug-log
+
+De import van overschrijvingen herstellen en een regressietest toevoegen
+
+## benchmark.task.codice-feature
+
+Uitgavenopdrachten filteren op datum, inclusief begin- en einddatum
+
+## benchmark.task.documento
+
+Een laptopbeleid opstellen dat medewerkers kunnen ondertekenen
+
+## benchmark.task.report
+
+Een PDF-uitgavenrapport met grafiek en tabel maken
+
+## benchmark.task.ricerca-web
+
+Een Node.js-LTS-versie kiezen op basis van gepubliceerde ondersteuningsdata
+
+## benchmark.task.web-css-fix
+
+De mobiele indeling van de fietsenwerkplaats herstellen met behoud van desktopweergave
+
+## benchmark.task.web-dashboard
+
+Een offline verkoopdashboard bouwen met het CSV-bestand
+
+## benchmark.work.title
+
+Werk en snelheid
+
+## benchmark.work.caption
+
+Vergelijk tijd, berichten en automatische controles per takenreeks.
+
+## benchmark.work.minutes
+
+Minuten per {n} taken
+
+## benchmark.work.messages
+
+Berichten per {n} taken
+
+## benchmark.work.checks
+
+Automatische controles geslaagd
+
+## benchmark.loses.title
+
+Waar lumo-cli achterblijft
+
+## benchmark.loses.1
+
+Het uitgavenrapport gaf een verkeerd gemiddelde en schreef een trend aan de verkeerde categorie toe.
+
+## benchmark.loses.2
+
+Het dashboard verwijderde ongevraagd ‘dubbele’ verkoopregels.
+
+## benchmark.loses.3
+
+De bestelcode accepteerde tijdstempels zonder tijdzone.
+
+## benchmark.loses.4
+
+Over de takenreeksen heen had lumo-cli de meeste tijd nodig.
+
+## benchmark.roadmap.state.doing
+
+In uitvoering
+
+## benchmark.roadmap.numbers
+
+Cijfers en beweringen in het rapport toetsen aan de berekeningen.
+
+## benchmark.roadmap.steps
+
+Het aantal stappen en de duur van lange taken beperken.
+
+## benchmark.roadmap.images
+
+Lumo helpen kleine cijfers in afbeeldingen te lezen.
+
+## benchmark.roadmap.state.planned
+
+Gepland
+
+## benchmark.roadmap.details
+
+Ongeldige datums in code en ontbrekende kopstijlen in documenten opsporen.
+
+## start.first
+
+Typ een verzoek over een projectbestand.
+
+## start.more.title
+
+Terwijl Lumo werkt
+
+## start.keys.steer
+
+Stuur het lopende antwoord bij
+
+## start.keys.queue
+
+Zet je verzoek klaar
+
+## start.keys.stop
+
+Stop dit antwoord
+
+## start.keys.image
+
+Plak een klembordafbeelding
+
+## start.cmd.attach
+
+Voeg PDF’s of Office-bestanden toe
+
+## start.cmd.thinking
+
+Zet redeneren uit
+
+## start.cmd.schedule
+
+Plan runs op werkdagen onder Linux of macOS. Gebruik `--mode plan` voor alleen-lezen.
+
+## start.watch
+
+Bekijk deze stappen in de terminal
+
+## permissions.list.title
+
+Goedkeuring, opgeslagen regels en projectvertrouwen
+
+## permissions.list.flagged
+
+In `ask` en `auto-edit` vereisen uploads, `git push`, toegang tot `.env` en wijzigingen buiten het project goedkeuring, ook met een allow-regel.
+
+## permissions.list.untrusted
+
+Na onbetrouwbare inhoud vraagt `auto-edit` toestemming voor verdere acties.
+
+## permissions.list.save
+
+Bewaar toestemming voor latere sessies
+
+## permissions.list.order
+
+Deny gaat voor ask en ask voor allow. Een ask-regel geldt ook in `yolo`.
+
+## permissions.list.trust
+
+Activeer projecthooks en allow-regels
+
+## quota.table.caption
+
+De tabel toont welk abonnementstegoed elk model gebruikt.
+
+## quota.table.model
+
+Model
+
+## quota.table.allowance
+
+Gebruikt tegoed
+
+## quota.table.for
+
+Wanneer gebruiken
+
+## quota.model.lumo-max
+
+Standaard voor projectwerk.
+
+## quota.model.lumo-lite
+
+Leest afbeeldingen en beschrijft ze voor lumo-max.
+
+## quota.model.apertus-15
+
+Selecteer met `-m apertus-15`.
+
+## quota.model.lumo-preview
+
+Probeer de preview zodra die beschikbaar is.
+
+## quota.model.auto
+
+Laat Lumo het model kiezen.
+
+## quota.cmd.title
+
+Opdrachten voor quota, limieten en sleutels
+
+## quota.cmd.limits
+
+Controleer je abonnementstegoed
+
+## quota.cmd.reserve
+
+Reserveer berichten (standaard 50)
+
+## quota.cmd.turns
+
+Beperk het aantal stappen
+
+## quota.cmd.keys
+
+Toon API-sleutels
+
+## quota.cmd.apikey
+
+Betaal deze sessie met API-tegoed
+
+## quota.cmd.notitle
+
+Bespaar één Lite-bericht
+
+## data.warning
+
+Met `--provider` ontvangt de gekozen aanbieder berichten en toolresultaten zonder Lumo-versleuteling.
+
+## data.stays
+
+Bestanden en opgeslagen sessies blijven op schijf. Tools draaien lokaal.
+
+## data.encrypted
+
+Versleutelde berichtinhoud
+
+## data.clear
+
+Definities buiten versleutelde inhoud
+
+## data.goes
+
+Bij elk verzoek worden het bericht en de toolresultaten voor Lumo versleuteld.
+
+## data.history.title
+
+Hervat een opgeslagen sessie
+
+## data.providers.title
+
+Ollama en OpenAI-compatibele aanbieders
+
+## integrations.cmd.title
+
+Claude Code-plug-ins en MCP-servers
+
+## integrations.cmd.plugin
+
+Installeer Claude Code-plug-ins
+
+## integrations.cmd.market
+
+Voeg een marktplaats toe
+
+## integrations.cmd.claude
+
+Laad geïnstalleerde Claude Code-plug-ins
+
+## integrations.cmd.proton
+
+Toon meegeleverde Proton-plug-ins
+
+## integrations.cmd.enable
+
+Activeer er een
+
+## integrations.cmd.mcp
+
+Toon MCP-servers
+
+## integrations.cmd.oauth
+
+Meld je bij een MCP-server aan
+
+## integrations.cmd.mail
+
+Proton Mail gebruikt Bridge. In `ask` en `auto-edit` moet je elke verzending goedkeuren.
+
+## integrations.zed.title
+
+Zed en andere ACP-editors
+
+## faq.official.question
+
+Maakt Proton lumo-cli?
+
+## faq.official.answer
+
+Nee, lumo-cli is onafhankelijk en heeft een Engelstalige interface. Meld CLI-problemen in de GitHub-issuetracker van het project.
+
+## faq.update.question
+
+Hoe werk ik lumo-cli bij?
+
+## faq.update.answer
+
+`lumo-cli --version` toont de geïnstalleerde versie en `lumo-cli update --check` de beschikbare updates. `lumo-cli update` vervangt het uitvoerbare bestand of toont de npm-opdracht.
+
+## faq.providers.question
+
+Kan ik lokale modellen gebruiken?
+
+## faq.providers.answer
+
+Gebruik `--provider` voor Ollama of een andere compatibele dienst. De sessie draait zonder Lumo-versleuteling, abonnementstegoed, zoekfunctie voor het web of beeldgeneratie.
+
+## faq.images.question
+
+Kost beeldgeneratie berichten?
+
+## faq.images.answer
+
+Beeldgeneratie heeft een eigen quotum.
+
+## benchmark.judges.label
+
+Kies benchmarkbeoordelaars

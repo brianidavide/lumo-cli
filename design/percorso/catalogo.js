@@ -29,6 +29,7 @@
   document.getElementById('ridotto').addEventListener('change', (e) => document.documentElement.classList.toggle('ridotto-forzato', e.target.checked));
   const attendi = (cond) => new Promise((r) => { const t = setInterval(() => { if (cond()) { clearInterval(t); r(); } }, 50); });
   for (const b of document.querySelectorAll('[data-azione]')) {
+    const b0 = b;
     b.addEventListener('click', async () => {
       const a = b.dataset.azione;
       if (a === 'titoli') { // rivedere l'entrata dei titoli di tratto: escono e rientrano come alla prima vista
@@ -37,6 +38,8 @@
         setTimeout(() => t.forEach((x) => { x.dataset.visto = 'true'; }), 120);
         return;
       }
+      if (a === 'barre') { window.lumoClassifica?.arrivo(); return; } // incarico 20: la classifica del benchmark
+      if (a === 'giudice') { const b = document.querySelector('#tratti [data-giudice-scelto="' + b0.dataset.giudice + '"]'); b?.click(); b?.scrollIntoView({block: 'center'}); return; }
       const s = window.lumoSessione; if (!s) return;
       if (a === 'arrivo') s.arrivo();
       else if (a === 'modo') s.modo();

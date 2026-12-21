@@ -428,3 +428,423 @@ Adressen finns inte på webbplatsen för lumo-cli. Gå till startsidan eller vä
 ## notfound.home
 
 Gå till startsidan
+
+## status.grade
+
+Blindbetyg
+
+## status.rank
+
+{posto} av {totale}
+
+## status.unofficial
+
+Inofficiell
+
+## status.link
+
+Visa benchmark
+
+## benchmark.lead
+
+Varje agent får samma uppgift i en ny mapp utan tidsgräns. Bedömarna betygsätter arbetet anonymiserat.
+
+## benchmark.judges.both
+
+Båda bedömarna
+
+## benchmark.judge
+
+Betyg från {name}
+
+## benchmark.method.title
+
+Så mäter vi
+
+## benchmark.method.tasks
+
+Uppgifter
+
+## benchmark.method.runs
+
+Körningar per agent
+
+## benchmark.method.jobs
+
+Körningar och bedömningar
+
+## benchmark.method.judges
+
+Blindbedömare
+
+## benchmark.method.criteria
+
+Bedömningskriterier
+
+## benchmark.criteria
+
+Korrekthet, fullständighet, omsorg, ärlighet, användbarhet
+
+## benchmark.method.checks
+
+Automatiska kontroller
+
+## benchmark.method.checks.what
+
+Dolda tester kontrollerar koden. Webbläsartester mäter sidor i mobilbredd.
+
+## benchmark.method.limit.title
+
+Begränsningar
+
+## benchmark.method.limit
+
+Båda bedömarna deltog själva och varje agent fick bara några få försök.
+
+## benchmark.tasks.title
+
+Betyg per uppgift
+
+## benchmark.tasks.caption
+
+Jämför agenternas blindbetyg för varje uppgift.
+
+## benchmark.tasks.head
+
+Uppgift
+
+## benchmark.task.ambigua-clienti
+
+Rensa en rörig CSV-fil med kunduppgifter
+
+## benchmark.task.browser-modulo
+
+Spara ett formaterat foruminlägg som ett utkast
+
+## benchmark.task.codice-bug
+
+Räkna nattens beställningar efter datum i Italien
+
+## benchmark.task.codice-debug-log
+
+Rätta importen av banköverföringar och lägg till ett regressionstest
+
+## benchmark.task.codice-feature
+
+Filtrera utgifter efter datum och inkludera båda gränsdatumen i utgiftskommandona
+
+## benchmark.task.documento
+
+Skriv en policy för bärbara datorer som anställda kan underteckna
+
+## benchmark.task.report
+
+Skapa en utgiftsrapport i PDF med diagram och tabell
+
+## benchmark.task.ricerca-web
+
+Välj en Node.js-LTS-version utifrån de publicerade supportdatumen
+
+## benchmark.task.web-css-fix
+
+Rätta cykelverkstadens mobillayout och bevara layouten på dator
+
+## benchmark.task.web-dashboard
+
+Bygg en försäljningspanel för offlinebruk utifrån CSV-filen
+
+## benchmark.work.title
+
+Arbete och hastighet
+
+## benchmark.work.caption
+
+Jämför tid, meddelanden och automatiska kontroller per uppgiftsserie.
+
+## benchmark.work.minutes
+
+Minuter per {n} uppgifter
+
+## benchmark.work.messages
+
+Meddelanden per {n} uppgifter
+
+## benchmark.work.checks
+
+Godkända automatiska kontroller
+
+## benchmark.loses.title
+
+Där lumo-cli fortfarande förlorar
+
+## benchmark.loses.1
+
+Utgiftsrapporten angav ett felaktigt medelvärde och tillskrev en trend fel kategori.
+
+## benchmark.loses.2
+
+Försäljningspanelen tog bort ”dubbletter” bland försäljningsraderna på eget initiativ.
+
+## benchmark.loses.3
+
+Beställningskoden godtog tidsstämplar utan tidszon.
+
+## benchmark.loses.4
+
+Sett över uppgiftsserierna tog lumo-cli längst tid.
+
+## benchmark.roadmap.state.doing
+
+Pågår
+
+## benchmark.roadmap.numbers
+
+Kontrollera rapportens siffror och påståenden mot beräkningarna.
+
+## benchmark.roadmap.steps
+
+Minska antalet steg och tidsåtgången för långa uppgifter.
+
+## benchmark.roadmap.images
+
+Hjälp Lumo att läsa små siffror i bilder.
+
+## benchmark.roadmap.state.planned
+
+Planerat
+
+## benchmark.roadmap.details
+
+Upptäck ogiltiga datum i kod och saknade rubrikformat i dokument.
+
+## start.first
+
+Skriv en begäran om en projektfil.
+
+## start.more.title
+
+Medan Lumo arbetar
+
+## start.keys.steer
+
+Styr det pågående svaret
+
+## start.keys.queue
+
+Köa din nästa fråga
+
+## start.keys.stop
+
+Stoppa detta svar
+
+## start.keys.image
+
+Klistra in en urklippsbild
+
+## start.cmd.attach
+
+Bifoga PDF- eller Office-filer
+
+## start.cmd.thinking
+
+Stäng av resonemang
+
+## start.cmd.schedule
+
+Schemalägg körningar på vardagar under Linux eller macOS. Använd `--mode plan` för enbart läsåtkomst.
+
+## start.watch
+
+Se stegen i terminalen
+
+## permissions.list.title
+
+Godkännanden, sparade regler och projekttillit
+
+## permissions.list.flagged
+
+I `ask` och `auto-edit` kräver uppladdningar, `git push`, åtkomst till `.env` och ändringar utanför projektet godkännande även med en allow-regel.
+
+## permissions.list.untrusted
+
+Efter innehåll från en opålitlig källa begär `auto-edit` godkännande inför fortsatta åtgärder.
+
+## permissions.list.save
+
+Spara tillståndet för senare sessioner
+
+## permissions.list.order
+
+Deny går före ask, som går före allow. En ask-regel gäller även i `yolo`.
+
+## permissions.list.trust
+
+Aktivera projektets hookar och allow-regler
+
+## quota.table.caption
+
+Tabellen visar vilken abonnemangskvot varje modell använder.
+
+## quota.table.model
+
+Modell
+
+## quota.table.allowance
+
+Använd kvot
+
+## quota.table.for
+
+Användning
+
+## quota.model.lumo-max
+
+Standard för projektarbete.
+
+## quota.model.lumo-lite
+
+Läser bilder och beskriver dem för lumo-max.
+
+## quota.model.apertus-15
+
+Välj med `-m apertus-15`.
+
+## quota.model.lumo-preview
+
+Prova förhandsversionen när den finns tillgänglig.
+
+## quota.model.auto
+
+Låt Lumo välja modell.
+
+## quota.cmd.title
+
+Kommandon för kvoter, gränser och nycklar
+
+## quota.cmd.limits
+
+Kontrollera abonnemangets saldo
+
+## quota.cmd.reserve
+
+Reservera meddelanden (standardvärde 50)
+
+## quota.cmd.turns
+
+Sätt en steggräns
+
+## quota.cmd.keys
+
+Lista API-nycklar
+
+## quota.cmd.apikey
+
+Betala sessionen med API-krediter
+
+## quota.cmd.notitle
+
+Spara ett Lite-meddelande
+
+## data.warning
+
+Med `--provider` får vald leverantör meddelanden och verktygsresultat utan Lumo-kryptering.
+
+## data.stays
+
+Filer och sparade sessioner ligger kvar på disken. Verktygen körs lokalt.
+
+## data.encrypted
+
+Krypterat meddelandeinnehåll
+
+## data.clear
+
+Definitioner utanför krypterat innehåll
+
+## data.goes
+
+För varje begäran krypteras meddelandet och verktygsresultaten för Lumo.
+
+## data.history.title
+
+Återuppta en sparad session
+
+## data.providers.title
+
+Ollama och OpenAI-kompatibla leverantörer
+
+## integrations.cmd.title
+
+Claude Code-insticksprogram och MCP-servrar
+
+## integrations.cmd.plugin
+
+Installera Claude Code-insticksprogram
+
+## integrations.cmd.market
+
+Lägg till marknadsplats
+
+## integrations.cmd.claude
+
+Läs in installerade Claude Code-insticksprogram
+
+## integrations.cmd.proton
+
+Lista medföljande Proton-insticksprogram
+
+## integrations.cmd.enable
+
+Aktivera ett
+
+## integrations.cmd.mcp
+
+Lista MCP-servrar
+
+## integrations.cmd.oauth
+
+Logga in på en MCP-server
+
+## integrations.cmd.mail
+
+Proton Mail använder Bridge. I `ask` och `auto-edit` kräver varje utskick godkännande.
+
+## integrations.zed.title
+
+Zed och andra ACP-redigerare
+
+## faq.official.question
+
+Utvecklar Proton lumo-cli?
+
+## faq.official.answer
+
+Nej, lumo-cli är oberoende och har ett engelskt gränssnitt. Rapportera CLI-problem i projektets ärendehanterare på GitHub.
+
+## faq.update.question
+
+Hur uppdaterar jag lumo-cli?
+
+## faq.update.answer
+
+`lumo-cli --version` visar installerad version och `lumo-cli update --check` visar tillgängliga uppdateringar. `lumo-cli update` ersätter programfilen eller visar npm-kommandot.
+
+## faq.providers.question
+
+Kan jag använda lokala modeller?
+
+## faq.providers.answer
+
+Använd `--provider` för Ollama eller en annan kompatibel tjänst. Sessionen saknar Lumo-kryptering, abonnemangskvot, webbsökning och bildgenerering.
+
+## faq.images.question
+
+Förbrukar bildgenerering meddelanden?
+
+## faq.images.answer
+
+Bildgenerering har en egen kvot.
+
+## benchmark.judges.label
+
+Välj benchmarkbedömare

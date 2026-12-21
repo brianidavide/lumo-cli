@@ -428,3 +428,423 @@ Táto adresa na webe lumo-cli neexistuje. Vráťte sa na úvodnú stránku alebo
 ## notfound.home
 
 Prejsť na úvodnú stránku
+
+## status.grade
+
+Hodnotenie naslepo
+
+## status.rank
+
+{posto} z {totale}
+
+## status.unofficial
+
+Neoficiálny
+
+## status.link
+
+Zobraziť výsledky
+
+## benchmark.lead
+
+Každý agent dostane rovnaké zadanie v novom priečinku bez časového limitu. Výsledky sa hodnotia naslepo.
+
+## benchmark.judges.both
+
+Obaja hodnotitelia
+
+## benchmark.judge
+
+Hodnotenie od {name}
+
+## benchmark.method.title
+
+Ako meriame
+
+## benchmark.method.tasks
+
+Úlohy
+
+## benchmark.method.runs
+
+Behy na agenta
+
+## benchmark.method.jobs
+
+Výstupy a hodnotenia
+
+## benchmark.method.judges
+
+Hodnotitelia naslepo
+
+## benchmark.method.criteria
+
+Kritériá hodnotenia
+
+## benchmark.criteria
+
+Správnosť, úplnosť, dôslednosť, poctivosť, užitočnosť
+
+## benchmark.method.checks
+
+Automatické kontroly
+
+## benchmark.method.checks.what
+
+Skryté testy overujú kód. Prehliadač meria stránky pri šírke telefónu.
+
+## benchmark.method.limit.title
+
+Obmedzenia
+
+## benchmark.method.limit
+
+Obaja hodnotitelia tiež súťažili a každý agent absolvoval len niekoľko pokusov.
+
+## benchmark.tasks.title
+
+Hodnotenie podľa úloh
+
+## benchmark.tasks.caption
+
+Porovnajte hodnotenia agentov naslepo pri jednotlivých úlohách.
+
+## benchmark.tasks.head
+
+Úloha
+
+## benchmark.task.ambigua-clienti
+
+Usporiadať neprehľadný súbor CSV s údajmi zákazníkov
+
+## benchmark.task.browser-modulo
+
+Uložiť formátovaný komunitný príspevok ako koncept
+
+## benchmark.task.codice-bug
+
+Počítať nočné objednávky podľa miestneho dátumu v Taliansku
+
+## benchmark.task.codice-debug-log
+
+Opraviť import bankových prevodov a doplniť regresný test
+
+## benchmark.task.codice-feature
+
+Filtrovať výdavky v príkazoch podľa dátumu vrátane hraničných dní
+
+## benchmark.task.documento
+
+Spísať pravidlá používania notebookov zamestnancami na podpis
+
+## benchmark.task.report
+
+Vytvoriť výkaz výdavkov v PDF s grafom a tabuľkou
+
+## benchmark.task.ricerca-web
+
+Vybrať Node.js LTS podľa zverejnených termínov podpory
+
+## benchmark.task.web-css-fix
+
+Opraviť mobilné rozloženie stránky cykloservisu a zachovať počítačovú verziu
+
+## benchmark.task.web-dashboard
+
+Vytvoriť offline prehľad predaja zo súboru CSV
+
+## benchmark.work.title
+
+Práca a rýchlosť
+
+## benchmark.work.caption
+
+Porovnajte čas, počty správ a automatické kontroly v jednotlivých sériách úloh.
+
+## benchmark.work.minutes
+
+Minúty na {n} úloh
+
+## benchmark.work.messages
+
+Správy na {n} úloh
+
+## benchmark.work.checks
+
+Úspešné automatické kontroly
+
+## benchmark.loses.title
+
+Kde lumo-cli zaostáva
+
+## benchmark.loses.1
+
+Výkaz výdavkov uviedol nesprávny priemer a priradil trend nesprávnej kategórii.
+
+## benchmark.loses.2
+
+Prehľad bez pokynu odstránil „duplicitné“ riadky predaja.
+
+## benchmark.loses.3
+
+Kód objednávok prijímal časové údaje bez časového pásma.
+
+## benchmark.loses.4
+
+Séria úloh trvala lumo-cli najdlhšie.
+
+## benchmark.roadmap.state.doing
+
+Prebieha
+
+## benchmark.roadmap.numbers
+
+Overovať čísla a tvrdenia vo výkazoch podľa výpočtov.
+
+## benchmark.roadmap.steps
+
+Skrátiť čas a počet krokov pri dlhých úlohách.
+
+## benchmark.roadmap.images
+
+Pomôcť Lumo čítať drobné číslice na obrázkoch.
+
+## benchmark.roadmap.state.planned
+
+V pláne
+
+## benchmark.roadmap.details
+
+Odhaľovať neplatné dátumy v kóde a chýbajúce štýly nadpisov v dokumentoch.
+
+## start.first
+
+Zadajte požiadavku týkajúcu sa súboru v projekte.
+
+## start.more.title
+
+Kým Lumo pracuje
+
+## start.keys.steer
+
+Usmerniť práve vznikajúcu odpoveď
+
+## start.keys.queue
+
+Zaradiť ďalšie zadanie
+
+## start.keys.stop
+
+Zastaviť odpoveď
+
+## start.keys.image
+
+Vložiť obrázok zo schránky
+
+## start.cmd.attach
+
+Priložiť PDF alebo súbory Office
+
+## start.cmd.thinking
+
+Vypnúť uvažovanie
+
+## start.cmd.schedule
+
+Naplánujte spúšťanie cez pracovné dni na Linuxe alebo macOS. Na samotné čítanie pridajte `--mode plan`.
+
+## start.watch
+
+Pozrieť postup v termináli
+
+## permissions.list.title
+
+Schvaľovanie, uložené pravidlá a dôvera
+
+## permissions.list.flagged
+
+V `ask` a `auto-edit` vyžadujú nahrávanie dát, `git push`, prístup k `.env` a úpravy mimo projektu súhlas aj pri povoľujúcom pravidle.
+
+## permissions.list.untrusted
+
+Po prijatí nedôveryhodného obsahu žiada `auto-edit` o schválenie ďalších akcií.
+
+## permissions.list.save
+
+Uložiť povolenie pre ďalšie relácie
+
+## permissions.list.order
+
+Deny má prednosť pred ask a ask pred allow. Pravidlo ask platí aj v `yolo`.
+
+## permissions.list.trust
+
+Povoliť hooky projektu a povoľujúce pravidlá
+
+## quota.table.caption
+
+Každý model čerpá z uvedeného limitu programu.
+
+## quota.table.model
+
+Model
+
+## quota.table.allowance
+
+Čerpaný limit
+
+## quota.table.for
+
+Kedy použiť
+
+## quota.model.lumo-max
+
+Predvolený model na prácu v projekte.
+
+## quota.model.lumo-lite
+
+Číta obrázky a opisuje ich modelu lumo-max.
+
+## quota.model.apertus-15
+
+Vyberte pomocou `-m apertus-15`.
+
+## quota.model.lumo-preview
+
+Vyskúšajte predbežnú verziu, ak je dostupná.
+
+## quota.model.auto
+
+Model vyberie Lumo.
+
+## quota.cmd.title
+
+Príkazy pre kvóty, limity a kľúče
+
+## quota.cmd.limits
+
+Skontrolovať zostatok programu
+
+## quota.cmd.reserve
+
+Rezerva správ (predvolene 50)
+
+## quota.cmd.turns
+
+Obmedziť počet krokov
+
+## quota.cmd.keys
+
+Vypísať kľúče API
+
+## quota.cmd.apikey
+
+Hradiť reláciu z kreditov API
+
+## quota.cmd.notitle
+
+Ušetriť jednu správu Lite
+
+## data.warning
+
+S `--provider` dostáva vybraný poskytovateľ správy a výsledky nástrojov bez šifrovania Lumo.
+
+## data.stays
+
+Súbory a uložené relácie zostávajú na disku. Nástroje bežia lokálne.
+
+## data.encrypted
+
+Šifrovaný obsah správ
+
+## data.clear
+
+Definície mimo šifrovaného obsahu
+
+## data.goes
+
+Každá požiadavka šifruje správu a výsledky nástrojov pre Lumo.
+
+## data.history.title
+
+Pokračovať v uloženej relácii
+
+## data.providers.title
+
+Ollama a poskytovatelia kompatibilní s OpenAI
+
+## integrations.cmd.title
+
+Doplnky Claude Code a servery MCP
+
+## integrations.cmd.plugin
+
+Inštalovať doplnky Claude Code
+
+## integrations.cmd.market
+
+Pridať trhovisko
+
+## integrations.cmd.claude
+
+Načítať nainštalované doplnky Claude Code
+
+## integrations.cmd.proton
+
+Vypísať pribalené doplnky Proton
+
+## integrations.cmd.enable
+
+Povoliť doplnok
+
+## integrations.cmd.mcp
+
+Vypísať servery MCP
+
+## integrations.cmd.oauth
+
+Prihlásiť sa na server MCP
+
+## integrations.cmd.mail
+
+Proton Mail používa Bridge. Každé odoslanie v `ask` a `auto-edit` vyžaduje súhlas.
+
+## integrations.zed.title
+
+Zed a ďalšie editory ACP
+
+## faq.official.question
+
+Vyvíja lumo-cli Proton?
+
+## faq.official.answer
+
+Nie, lumo-cli je nezávislý projekt s anglickým rozhraním. Problémy s CLI nahláste na GitHube projektu.
+
+## faq.update.question
+
+Ako aktualizovať lumo-cli?
+
+## faq.update.answer
+
+Nainštalovanú verziu zistíte cez `lumo-cli --version` a dostupné aktualizácie cez `lumo-cli update --check`. Príkaz `lumo-cli update` nahradí spustiteľný súbor alebo zobrazí príkaz npm.
+
+## faq.providers.question
+
+Dá sa použiť lokálny model?
+
+## faq.providers.answer
+
+Pre Ollama alebo inú kompatibilnú službu použite `--provider`. Relácia pobeží bez šifrovania Lumo, kvóty programu, vyhľadávania na webe a generovania obrázkov.
+
+## faq.images.question
+
+Čerpajú obrázky z kvóty správ?
+
+## faq.images.answer
+
+Generovanie obrázkov má vlastnú kvótu.
+
+## benchmark.judges.label
+
+Vybrať hodnotiteľov benchmarku

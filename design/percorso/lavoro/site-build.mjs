@@ -131,6 +131,8 @@ function costruisciT(x, en, lang) {
     p: (id, n = 0) => { const v = T.ps(id)[n]; if (v === undefined) throw new Error(`${id}: manca il paragrafo ${n}`); return v; },
     code: (id, n = 0) => { const v = parti(id).filter((p) => p.k === 'code')[n]; if (!v) throw new Error(`${id}: manca la recinzione ${n}`); return v.testo; },
     tab: (id, n = 0) => { const v = parti(id).filter((p) => p.k === 'tab')[n]; if (!v) throw new Error(`${id}: manca la tabella ${n}`); return v.righe; },
+    // il blocco esiste (in questa lingua, nell'inglese o fra i nuovi)? Se no la pagina mette un segnaposto [[TESTO: …]] (incarico 20)
+    ha: (id) => x.blocchi.has(id) || en.blocchi.has(id) || en.nuovi.has(id),
   };
   return T;
 }
@@ -334,6 +336,10 @@ if (!MODO_PERCORSO) {
   scrivi(join(USCITA, '.nojekyll'), '');
 }
 const T_en = costruisciT({ ...x_en }, en, 'en');
+// I numeri del benchmark (incarico 20): un file solo, generato da dati-benchmark.py; la pagina li disegna, nessun numero nei testi.
+const FILE_BANCO = resolve(arg('banco', join(REPO, 'site/assets/benchmark.json')));
+const BANCO = existsSync(FILE_BANCO) ? JSON.parse(leggi(FILE_BANCO)) : null;
+if (!BANCO) errore(`manca ${FILE_BANCO}: la sezione del benchmark resta vuota`);
 const mancaImmagine = !existsSync(join(USCITA, 'assets/og.png')) || !existsSync(join(USCITA, 'assets/apple-touch-icon.png'));
 if (!MODO_PERCORSO && (flag('og') || mancaImmagine)) {
   try { await rifaiImmagini(T_en); console.log('immagine OG e icona: rifatte'); } catch (e) { errore(`immagine OG: ${e.message} (serve PLAYWRIGHT=/…/playwright/index.mjs)`); }
@@ -345,7 +351,7 @@ for (const k of pubblicate) {
   const T = k === 'en' ? T_en : costruisciT(x, en, k);
   const pubbl = hrefLingua(k);
   const html = renderPagina({
-    T, lang: k, versione: VERSIONE, pubbl,
+    T, lang: k, versione: VERSIONE, pubbl, banco: BANCO,
     head: capo({ lang: k, seo: x.seo, pubbl: hreflangTutte, T, aiuto: (nome) => assetUrl(k, nome), mtime: x.mtime }),
     asset: (nome) => assetUrl(k, nome),
   });
