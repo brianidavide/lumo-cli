@@ -20,7 +20,7 @@ version = sys.argv[3]
 ROADMAP = [
     {"key": "numbers", "status": "doing"},   # numbers and statements about data checked against the calculations
     {"key": "steps", "status": "done"},      # fewer steps and less time on long tasks
-    {"key": "images", "status": "doing"},    # how Lumo sees images
+    {"key": "images", "status": "done"},     # how Lumo sees images
     {"key": "details", "status": "planned"}, # smaller defects the judges still find
 ]
 # lumo-cli's blind grade by version, each from its own judged series (bench/giudizio.mjs; 0.17.x judged

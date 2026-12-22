@@ -8,7 +8,7 @@ Ritheann an CLI ar Linux, macOS agus Windows. Criptíonn sé ábhar na dteachtai
 
 21 Nollaig 2026. Faigheann gach gníomhaire an t-iarratas céanna i bhfillteán nua gan teorainn ama. Grádaíonn moltóirí na torthaí gan ainmneacha.
 
-- lumo-cli v0.18.2 · Grád dall 8.6/10 · 2 as 4 · Neamhoifigiúil
+- lumo-cli v0.19.0 · Grád dall 8.6/10 · 2 as 4 · Neamhoifigiúil
 - Claude Code 2.1.353 (Opus): 8.8/10 · Meánáit 1.8 · Claude Code 8.7, Codex 9.0
 - lumo-cli 0.18.2 (lumo-max, Lumo plan): 8.6/10 · Meánáit 2.4 · Claude Code 8.2, Codex 9.0
 - Codex CLI 0.179.0 (gpt-6.2-astra, effort high): 8.4/10 · Meánáit 2.3 · Claude Code 7.3, Codex 9.4
@@ -25,22 +25,22 @@ Ritheann an CLI ar Linux, macOS agus Windows. Criptíonn sé ábhar na dteachtai
 
 - ◐ Ar siúl: Seiceáil figiúirí agus maímh na tuarascála de réir na ríomhanna.
 - ✓ Críochnaithe: Níos lú teachtaireachtaí agus níos lú ama sa tástáil.
-- ◐ Ar siúl: Cuidigh le Lumo digití beaga in íomhánna a léamh.
+- ✓ Críochnaithe: Cuidigh le Lumo digití beaga in íomhánna a léamh.
 - ○ Beartaithe: Aimsigh dátaí neamhbhailí sa chód agus stíleanna ceannteidil atá in easnamh i ndoiciméid.
 
 [Féach torthaí](https://brianidavide.github.io/lumo-cli/ga/#benchmarktitle)
 
 ## Suiteáil agus úsáid
 
-- [Suiteáil agus orduithe](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md): treoracha do v0.18.2 maidir le jabanna sceidealaithe, Proton Mail Bridge, breiseáin Proton, soláthraithe agus eochracha API Lumo.
+- [Suiteáil agus orduithe](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md): treoracha do v0.19.0 maidir le jabanna sceidealaithe, Proton Mail Bridge, breiseáin Proton, soláthraithe agus eochracha API Lumo.
 - [Leaganacha foilsithe](https://github.com/brianidavide/lumo-cli/releases): nótaí eisiúna agus pacáistí neamhspleácha le híoslódáil do Linux, macOS agus Windows.
 
 ## Doiciméadacht theicniúil
 
-- [Nótaí faoin bprótacal](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/docs/protocollo-lumo.md): síniú isteach, criptiú comhráite, cuótaí agus láimhseáil íomhánna. In Iodáilis.
-- [Treoir maidir le breiseáin](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/docs/plugin.md): conas breiseáin a shuiteáil ó fhillteán, ó stór Git nó ó mhargadh breiseán agus breiseán a chumrú do lumo-cli.
-- [Comparáid idir gníomhairí](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#benchmark). Cuirtear na gráid a fuair ceithre ghníomhaire sa mheasúnú dall ar dheich dtasc i gcomparáid agus tugtar cuntas ar an obair atá beartaithe.
-- [Plean forbartha](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/docs/ROADMAP.md): clocha míle agus a ndátaí, agus teorainneacha atá ar eolas.
+- [Nótaí faoin bprótacal](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/docs/protocollo-lumo.md): síniú isteach, criptiú comhráite, cuótaí agus láimhseáil íomhánna. In Iodáilis.
+- [Treoir maidir le breiseáin](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/docs/plugin.md): conas breiseáin a shuiteáil ó fhillteán, ó stór Git nó ó mhargadh breiseán agus breiseán a chumrú do lumo-cli.
+- [Comparáid idir gníomhairí](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md#benchmark). Cuirtear na gráid a fuair ceithre ghníomhaire sa mheasúnú dall ar dheich dtasc i gcomparáid agus tugtar cuntas ar an obair atá beartaithe.
+- [Plean forbartha](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/docs/ROADMAP.md): clocha míle agus a ndátaí, agus teorainneacha atá ar eolas.
 
 ## An tionscadal
 
@@ -50,6 +50,6 @@ Ritheann an CLI ar Linux, macOS agus Windows. Criptíonn sé ábhar na dteachtai
 
 ## Ceisteanna coitianta
 
-- [An gcosnaíonn lumo-cli airgead nó an dteastaíonn creidiúintí API uaidh?](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#with-an-api-key): Tá an CLI saor in aisce agus tá a chód foinseach oscailte. De réir réamhshocraithe, úsáideann sé an cuóta céanna ón bplean agus a úsáideann aip ghréasáin Lumo. Má úsáideann tú eochair API Lumo, ídítear creidiúintí API.
-- [Cé a láimhseálann m’fhocal faire Proton?](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#how-it-works): Síníonn tú isteach le Proton i mbrabhsálaí. Láimhseálann Proton d’fhocal faire, fíordheimhniú dhá fhachtóir agus d’eochracha rochtana. Faigheann an CLI comharthaí seisiúin.
-- [Cá gcoinníonn an CLI mo chomharthaí sínithe isteach?](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#where-the-session-is-stored): Úsáideann an CLI macOS Keychain nó Linux Secret Service nuair atá siad ar fáil. Ar Windows, nó mura bhfuil fáinne eochracha ar fáil, sábhálann sé na comharthaí in ~/.config/lumo-cli/session.json. Úsáidtear an stór céanna d’eochair API Lumo a shábhálann tú. Má úsáidtear comhad, sábháltar an eochair in api-key.json. Rith lumo-cli status chun an stór a sheiceáil.
+- [An gcosnaíonn lumo-cli airgead nó an dteastaíonn creidiúintí API uaidh?](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md#with-an-api-key): Tá an CLI saor in aisce agus tá a chód foinseach oscailte. De réir réamhshocraithe, úsáideann sé an cuóta céanna ón bplean agus a úsáideann aip ghréasáin Lumo. Má úsáideann tú eochair API Lumo, ídítear creidiúintí API.
+- [Cé a láimhseálann m’fhocal faire Proton?](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md#how-it-works): Síníonn tú isteach le Proton i mbrabhsálaí. Láimhseálann Proton d’fhocal faire, fíordheimhniú dhá fhachtóir agus d’eochracha rochtana. Faigheann an CLI comharthaí seisiúin.
+- [Cá gcoinníonn an CLI mo chomharthaí sínithe isteach?](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md#where-the-session-is-stored): Úsáideann an CLI macOS Keychain nó Linux Secret Service nuair atá siad ar fáil. Ar Windows, nó mura bhfuil fáinne eochracha ar fáil, sábhálann sé na comharthaí in ~/.config/lumo-cli/session.json. Úsáidtear an stór céanna d’eochair API Lumo a shábhálann tú. Má úsáidtear comhad, sábháltar an eochair in api-key.json. Rith lumo-cli status chun an stór a sheiceáil.
