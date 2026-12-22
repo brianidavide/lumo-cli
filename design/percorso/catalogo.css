@@ -101,4 +101,5 @@ html.ridotto-forzato * { transition-duration: 0s !important; animation: none !im
 /* incarico 20: stati forzati della striscia di stato */
 .forza-sopra.stato-progetto { border-color: var(--colore-accento); }
 .forza-sopra.stato-progetto .stato-progetto__vai { text-decoration: underline; text-underline-offset: var(--spazio-1); }
+.stati figure:has(> .testata) { max-inline-size: 100%; overflow-x: auto; } /* incarico 25 (build): la testata con tutte le voci è più larga di un telefono: scorre dentro il suo riquadro (focalizzabile) e non fa scorrere il catalogo */
 .stati figure:has(> .comandi) { inline-size: 100%; grid-column: 1 / -1; } /* incarico 20: l'elenco di comandi alla sua larghezza vera */

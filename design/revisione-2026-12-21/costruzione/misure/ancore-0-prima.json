@@ -1,0 +1,59 @@
+[
+ {
+  "lingua": "en",
+  "larghezza": 1440,
+  "male": [
+   "#installtitle: titolo a 60 (testata fino a 72)",
+   "#benchmarktitle: titolo a 60 (testata fino a 72)",
+   "#starttitle: titolo a 60 (testata fino a 72)",
+   "#permissionstitle: titolo a 60 (testata fino a 72)",
+   "#quotatitle: titolo a 60 (testata fino a 72)",
+   "#datatitle: titolo a 60 (testata fino a 72)",
+   "#integrationstitle: titolo a 60 (testata fino a 72)",
+   "#faqtitle: titolo a 60 (testata fino a 72)"
+  ]
+ },
+ {
+  "lingua": "el",
+  "larghezza": 1440,
+  "male": [
+   "#installtitle: titolo a 60 (testata fino a 72)",
+   "#benchmarktitle: titolo a 60 (testata fino a 72)",
+   "#starttitle: titolo a 60 (testata fino a 72)",
+   "#permissionstitle: titolo a 60 (testata fino a 72)",
+   "#quotatitle: titolo a 60 (testata fino a 72)",
+   "#datatitle: titolo a 60 (testata fino a 72)",
+   "#integrationstitle: titolo a 60 (testata fino a 72)",
+   "#faqtitle: titolo a 60 (testata fino a 72)"
+  ]
+ },
+ {
+  "lingua": "de",
+  "larghezza": 1440,
+  "male": [
+   "#installtitle: titolo a 60 (testata fino a 72)",
+   "#benchmarktitle: titolo a 60 (testata fino a 72)",
+   "#starttitle: titolo a 60 (testata fino a 72)",
+   "#permissionstitle: titolo a 60 (testata fino a 72)",
+   "#quotatitle: titolo a 60 (testata fino a 72)",
+   "#datatitle: titolo a 60 (testata fino a 72)",
+   "#integrationstitle: titolo a 60 (testata fino a 72)",
+   "#faqtitle: titolo a 60 (testata fino a 72)"
+  ]
+ },
+ {
+  "lingua": "en",
+  "larghezza": 390,
+  "male": []
+ },
+ {
+  "lingua": "el",
+  "larghezza": 390,
+  "male": []
+ },
+ {
+  "lingua": "de",
+  "larghezza": 390,
+  "male": []
+ }
+]

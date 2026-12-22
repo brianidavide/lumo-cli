@@ -547,7 +547,7 @@ Escolher uma versão LTS de Node.js pelas datas de suporte
 
 ## benchmark.task.web-css-fix
 
-Corrigir o site móvel da cicloficina preservando a versão para computador
+Corrigir o site móvel da cicloficina preservando a versão desktop
 
 ## benchmark.task.web-dashboard
 
@@ -593,6 +593,10 @@ O código das encomendas aceitava datas e horas sem fuso horário.
 
 Na série completa, o lumo-cli foi o mais lento.
 
+## benchmark.roadmap.state.done
+
+Concluído
+
 ## benchmark.roadmap.state.doing
 
 Em curso
@@ -603,7 +607,7 @@ Conferir números e afirmações dos relatórios com os cálculos.
 
 ## benchmark.roadmap.steps
 
-Reduzir os passos e o tempo das tarefas longas.
+Menos mensagens e menos tempo no teste.
 
 ## benchmark.roadmap.images
 
@@ -848,3 +852,43 @@ A geração de imagens tem uma quota própria.
 ## benchmark.judges.label
 
 Seleciona os avaliadores
+
+## benchmark.history.title
+
+Notas por versão (lumo-cli)
+
+## benchmark.history.note
+
+Os avaliadores classificaram cada versão às cegas numa série própria e as notas atribuídas ao mesmo trabalho variaram até duas décimas de ponto entre séries.
+
+## faq.limits.question
+
+O que pode interromper uma tarefa?
+
+## faq.limits.answer
+
+Uma tarefa pode parar quando se esgota a quota diária de mensagens do plano Lumo. Alterações no serviço usado pela aplicação Web do Lumo também podem interromper o funcionamento do lumo-cli.
+
+## faq.security.question
+
+A que pode aceder o lumo-cli?
+
+## faq.security.answer
+
+O Lumo pode ler e editar ficheiros e executar comandos da shell sem uma sandbox. O modo predefinido `ask` pede confirmação antes de editar ficheiros ou executar comandos, enquanto o modo `plan` permite apenas ler e pesquisar.
+
+## faq.windows.question
+
+O lumo-cli funciona no Windows?
+
+## faq.windows.answer
+
+Sim, o [executável para Windows x64](#installtitle) funciona sem Node.js. As tarefas agendadas só estão disponíveis no Linux e no macOS.
+
+## faq.compare.question
+
+Como se compara o lumo-cli?
+
+## faq.compare.answer
+
+O [teste comparativo](#benchmarktitle) compara o lumo-cli com o Claude Code, o Codex e o Lumo Code nas mesmas tarefas. Apresenta as notas de cada avaliador e os resultados por tarefa.

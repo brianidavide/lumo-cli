@@ -2,7 +2,7 @@
 <html lang="cs" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="lumo-cli-version" content="0.18.1">
+<meta name="lumo-cli-version" content="0.18.2">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="text-scale" content="scale">
 <title>lumo-cli | Neoficiální agent pro Proton Lumo v terminálu</title>
@@ -78,42 +78,43 @@
 <meta name="twitter:description" content="S Proton Lumo čtete a upravujete místní soubory v Linuxu, macOS i Windows. Nezávislé CLI standardně čerpá z tarifu Lumo, s klíčem k API z kreditů.">
 <meta name="twitter:image" content="https://brianidavide.github.io/lumo-cli/assets/og.png">
 <meta name="twitter:image:alt" content="lumo-cli. Neoficiální agent pro Proton Lumo v terminálu.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.18.1","description":"Neoficiální agent pro Proton Lumo v terminálu. Čte a upravuje soubory, prohledává kód i web a spouští příkazy shellu při psaní, rešerších a vývoji. Můžete použít tarif Lumo nebo klíč k API Lumo.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"Stažení programu lumo-cli","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/cs/","inLanguage":"cs","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Platí se za lumo-cli nebo potřebuji kredity API?","acceptedAnswer":{"@type":"Answer","text":"CLI je zdarma a má otevřený zdrojový kód. Ve výchozím nastavení čerpá ze stejné kvóty jako webová aplikace Lumo v rámci vašeho tarifu. Při použití klíče k API Lumo se odečítají kredity API."}},{"@type":"Question","name":"Kdo zpracovává moje heslo k účtu Proton?","acceptedAnswer":{"@type":"Answer","text":"K účtu Proton se přihlašujete v prohlížeči. Heslo, dvoufaktorové ověření i přístupové klíče zpracovává Proton. CLI obdrží tokeny relace."}},{"@type":"Question","name":"Kam CLI ukládá moje přihlašovací tokeny?","acceptedAnswer":{"@type":"Answer","text":"Pokud je k dispozici macOS Keychain nebo Linux Secret Service, CLI použije toto úložiště. Ve Windows nebo bez klíčenky ukládá tokeny do ~/.config/lumo-cli/session.json. Klíč k API Lumo ukládá CLI do stejného úložiště. Pokud používá soubory, klíč zapíše do api-key.json. Použité úložiště zjistíte příkazem lumo-cli status."}}],"url":"https://brianidavide.github.io/lumo-cli/cs/","inLanguage":"cs"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.18.2","description":"Neoficiální agent pro Proton Lumo v terminálu. Čte a upravuje soubory, prohledává kód i web a spouští příkazy shellu při psaní, rešerších a vývoji. Můžete použít tarif Lumo nebo klíč k API Lumo.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"Stažení programu lumo-cli","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/cs/","inLanguage":"cs","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Platí se za lumo-cli nebo potřebuji kredity API?","acceptedAnswer":{"@type":"Answer","text":"CLI je zdarma a má otevřený zdrojový kód. Ve výchozím nastavení čerpá ze stejné kvóty jako webová aplikace Lumo v rámci vašeho tarifu. Při použití klíče k API Lumo se odečítají kredity API."}},{"@type":"Question","name":"Kdo zpracovává moje heslo k účtu Proton?","acceptedAnswer":{"@type":"Answer","text":"K účtu Proton se přihlašujete v prohlížeči. Heslo, dvoufaktorové ověření i přístupové klíče zpracovává Proton. CLI obdrží tokeny relace."}},{"@type":"Question","name":"Kam CLI ukládá moje přihlašovací tokeny?","acceptedAnswer":{"@type":"Answer","text":"Pokud je k dispozici macOS Keychain nebo Linux Secret Service, CLI použije toto úložiště. Ve Windows nebo bez klíčenky ukládá tokeny do ~/.config/lumo-cli/session.json. Klíč k API Lumo ukládá CLI do stejného úložiště. Pokud používá soubory, klíč zapíše do api-key.json. Použité úložiště zjistíte příkazem lumo-cli status."}},{"@type":"Question","name":"Vyvíjí lumo-cli Proton?","acceptedAnswer":{"@type":"Answer","text":"Ne, lumo-cli je nezávislý projekt s anglickým rozhraním. Problémy s CLI hlaste na GitHubu projektu."}},{"@type":"Question","name":"Jak aktualizovat lumo-cli?","acceptedAnswer":{"@type":"Answer","text":"Nainstalovanou verzi zjistíte pomocí lumo-cli --version a dostupné aktualizace pomocí lumo-cli update --check. Příkaz lumo-cli update nahradí spustitelný soubor nebo zobrazí příkaz npm."}},{"@type":"Question","name":"Lze použít místní model?","acceptedAnswer":{"@type":"Answer","text":"Pro službu Ollama či jinou kompatibilní službu použijte --provider. Relace poběží bez šifrování Lumo, kvóty tarifu, vyhledávání na webu a generování obrázků."}},{"@type":"Question","name":"Čerpají obrázky z kvóty zpráv?","acceptedAnswer":{"@type":"Answer","text":"Generování obrázků má vlastní kvótu."}},{"@type":"Question","name":"Co může přerušit úlohu?","acceptedAnswer":{"@type":"Answer","text":"Úloha se může zastavit po vyčerpání denní kvóty zpráv v tarifu Lumo. Chod lumo-cli mohou přerušit také změny služby, kterou využívá webová aplikace Lumo."}},{"@type":"Question","name":"K čemu má lumo-cli přístup?","acceptedAnswer":{"@type":"Answer","text":"Lumo může číst a upravovat soubory a spouštět příkazy shellu bez izolace v sandboxu. Ve výchozím nastavení si režim ask před úpravami a spouštěním příkazů vyžádá souhlas, zatímco plan povoluje pouze čtení a vyhledávání."}},{"@type":"Question","name":"Funguje lumo-cli ve Windows?","acceptedAnswer":{"@type":"Answer","text":"Ano, spustitelný soubor pro Windows x64 funguje bez Node.js. Plánované úlohy jsou dostupné pouze v Linuxu a macOS."}},{"@type":"Question","name":"Jak obstojí lumo-cli ve srovnání?","acceptedAnswer":{"@type":"Answer","text":"Srovnávací test porovnává lumo-cli, Claude Code, Codex a Lumo Code na stejných úlohách. Uvádí známky jednotlivých hodnotitelů i výsledky podle úloh."}}],"url":"https://brianidavide.github.io/lumo-cli/cs/","inLanguage":"cs"}</script>
 <link rel="stylesheet" href="../assets/fonts.css?v=2b8a0a0f">
-<link rel="stylesheet" href="../assets/tokens.css?v=a325ab0b">
-<link rel="stylesheet" href="../assets/componenti.css?v=0019e607">
-<link rel="stylesheet" href="../assets/pagina.css?v=43b53a65">
+<link rel="stylesheet" href="../assets/tokens.css?v=2977a5d5">
+<link rel="stylesheet" href="../assets/componenti.css?v=135b5427">
+<link rel="stylesheet" href="../assets/pagina.css?v=701efe2e">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-copia-fatta="Zkopírováno do schránky" data-copia-fallita="Kopírování se nezdařilo. Vyberte text a zkopírujte ho ručně.">
 <a class="salta" href="#principale">Přejít na obsah</a>
 
 <header class="testata entra" style="--i:0">
-  <a class="marchio" href="./" aria-label="lumo-cli v0.18.1">
+  <a class="marchio" href="./" aria-label="lumo-cli v0.18.2">
     <span class="marchio__gatto" aria-hidden="true"> /\_/\
 ( •ᴥ• )</span>
-    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.18.1</span></span>
+    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.18.2</span></span>
   </a>
   <div class="testata__voci">
     <nav class="menu" aria-label="Části stránky" data-aperto="false">
-      <button class="menu__pulsante" type="button" aria-expanded="false" aria-controls="sezioni" aria-label="Sekce"><span class="menu__icona" aria-hidden="true"><span></span><span></span></span></button>
+      <ul class="testata__fisse"><li class="testata__fissa" data-fissa="installtitle"><a href="#installtitle">Instalace lumo-cli</a></li><li class="testata__fissa" data-fissa="benchmarktitle"><a href="#benchmarktitle">Srovnání agentů</a></li></ul>
+      <button class="menu__pulsante" type="button" aria-expanded="false" aria-controls="sezioni"><span class="menu__icona" aria-hidden="true"><span></span><span></span></span><span class="menu__nome">Sekce</span></button>
       <ul class="testata__sezioni" id="sezioni">
-        <li class="testata__voce--menu"><a href="#installtitle">Instalace lumo-cli</a></li>
+        <li><a href="#installtitle">Instalace lumo-cli</a></li>
+        <li><a href="#benchmarktitle">Srovnání agentů</a></li>
         <li><a href="#starttitle">První relace</a></li>
-        <li class="testata__voce--menu"><a href="#exampletitle">Příklad úpravy</a></li>
+        <li><a href="#exampletitle">Příklad úpravy</a></li>
         <li><a href="#permissionstitle">Oprávnění</a></li>
+        <li><a href="#quotatitle">Modely a kvóty</a></li>
         <li><a href="#datatitle">Data a úložiště</a></li>
-        <li class="testata__voce--menu"><a href="#integrationstitle">Integrace</a></li>
-        <li class="testata__voce--menu"><a href="#quotatitle">Modely a kvóty</a></li>
-        <li class="testata__voce--menu"><a href="#benchmarktitle">Srovnání agentů</a></li>
+        <li><a href="#integrationstitle">Integrace</a></li>
         <li><a href="#faqtitle">Časté dotazy</a></li>
       </ul>
     </nav>
     <div class="lingua" data-aperto="false">
       <button class="lingua__pulsante" type="button" aria-expanded="false" aria-controls="lingue">
         <span class="lingua__etichetta">Jazyk stránky</span>
-        <span>Čeština</span>
+        <span class="lingua__nome">Čeština</span><span class="lingua__codice" aria-hidden="true">CS</span>
         <span class="lingua__freccia" aria-hidden="true">▾</span>
       </button>
       <ul class="lingua__elenco" id="lingue">
@@ -141,7 +142,7 @@
         <li><a lang="sk" hreflang="sk" href="../sk/">slovenčina</a></li>
         <li><a lang="sl" hreflang="sl" href="../sl/">slovenščina</a></li>
         <li><a lang="sv" hreflang="sv" href="../sv/">svenska</a></li>
-        <li class="lingua__nota">Překlad zatím není k dispozici</li>
+        
       </ul>
     </div>
   </div>
@@ -151,10 +152,20 @@
 <section class="eroe" aria-labelledby="titolo">
   <div class="eroe__testo">
     <h1 class="titolo entra" id="titolo" style="--i:1"><span class="titolo__nome">lumo-cli</span>, neoficiální agent pro práci s Proton Lumo v terminálu</h1>
-    <p class="guida entra" style="--i:2"><span class="intero">lumo-cli</span> je nezávislý projekt bez vazby na společnost Proton. S tarifem Lumo nebo klíčem k API Lumo můžete číst a upravovat soubory projektu, prohledávat kód a spouštět příkazy. Tato příručka popisuje verzi v0.18.1.</p>
+    <p class="guida entra" style="--i:2"><span class="intero">lumo-cli</span> je nezávislý projekt bez vazby na společnost Proton. S tarifem Lumo nebo klíčem k API Lumo můžete číst a upravovat soubory projektu, prohledávat kód a spouštět příkazy. Tato příručka popisuje verzi v0.18.2.</p>
+    <div class="eroe__avvio">
     <div class="azioni entra" style="--i:3">
       <a class="comando" href="#installtitle">Instalace pro Linux, macOS nebo Windows <span class="comando__freccia" aria-hidden="true">↓</span></a>
       <div class="riga-comando"><code class="riga-comando__testo" id="cmd-npm">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm" aria-label="Zkopírovat do schránky"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+    </div>
+    <a class="stato-progetto entra" style="--i:4" href="#benchmarktitle" data-striscia>
+      <span class="stato-progetto__dentro"><span class="t-viola stato-progetto__rombo" aria-hidden="true">◆</span><span class="stato-progetto__voce stato-progetto__voce--versione"><span lang="en">lumo-cli v0.18.2</span></span>
+      <span class="stato-progetto__voce stato-progetto__voce--dopo-versione">Známka naslepo <strong class="stato-progetto__cifra">8,6</strong>/10</span>
+      <span class="stato-progetto__voce"><strong class="stato-progetto__cifra">2</strong> z 4</span>
+      <span class="stato-progetto__voce stato-progetto__data"><time datetime="2026-12-21">21. 12. 2026</time></span>
+      <span class="stato-progetto__voce">Neoficiální</span>
+      <span class="stato-progetto__vai">Zobrazit výsledky <span aria-hidden="true">↓</span></span></span>
+    </a>
     </div>
   </div>
 
@@ -169,8 +180,8 @@
           <span class="banner__largo banner__gatto"><span class="t-violetto">  /\_/\  </span>
 <span class="t-viola"> ( •ᴥ• ) </span>
 <span class="t-viola"> ╰─────╯ </span></span>
-          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.1</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
-          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.1</span>
+          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.2</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
+          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.2</span>
 lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span>
         </div>
         <div data-righe>
@@ -229,7 +240,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
           <div class="riga-comando riga-comando--largo"><code class="riga-comando__testo" id="cmd-npm-2">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm-2" aria-label="Zkopírovat do schránky"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
         </div>
         <div class="schede__pannello" role="tabpanel" id="p-arch" aria-labelledby="s-arch" tabindex="0">
-          <p>Pro instalaci bez Node.js si <a href="https://github.com/brianidavide/lumo-cli/releases/latest">stáhněte archiv verze v0.18.1 pro svůj systém</a>.</p>
+          <p>Pro instalaci bez Node.js si <a href="https://github.com/brianidavide/lumo-cli/releases/latest">stáhněte archiv verze v0.18.2 pro svůj systém</a>.</p>
           <table class="archivi">
             <thead><tr><th scope="col">Systém</th><th scope="col">Konec názvu archivu</th></tr></thead>
             <tbody>
@@ -244,7 +255,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
         </div>
         <div class="schede__pannello" role="tabpanel" id="p-src" aria-labelledby="s-src" tabindex="0">
           <p>Tuto verzi sestavíte ze zdrojového kódu pomocí Node.js 22 nebo novější verze.</p>
-          <div class="blocco-comandi"><pre><code id="cmd-src">git clone --branch v0.18.1 https://github.com/brianidavide/lumo-cli.git
+          <div class="blocco-comandi"><pre><code id="cmd-src">git clone --branch v0.18.2 https://github.com/brianidavide/lumo-cli.git
 cd lumo-cli
 npm install
 npm run build
@@ -255,33 +266,156 @@ npm link</code></pre><button class="copia" type="button" data-copia="cmd-src" ar
   </div>
 </section>
 
-<!-- 2. Prima sessione: i passi a sinistra, il terminale che li stampa a destra -->
+<!-- 2. Benchmark: quanto funziona, subito dopo l'installazione; tutti i numeri da assets/benchmark.json -->
+<section class="tratto tratto--superficie" aria-labelledby="benchmarktitle" data-tratto>
+  <div class="tratto__dentro banco">
+    <div class="banco__testa">
+      <h2 class="tratto__titolo" id="benchmarktitle">Srovnání agentů</h2>
+      <p class="banco__quando"><time datetime="2026-12-21">21. 12. 2026</time> · Každý agent dostane stejné zadání v nové složce bez časového limitu. Výsledky se hodnotí naslepo.</p>
+    </div>
+    <div class="banco__classifica">
+      <div class="finestra finestra--classifica" data-classifica>
+        <div class="finestra__barra">
+          <span class="finestra__titolo" id="classifica-tit">Známka naslepo (0–10)</span>
+          <div class="scelta-modo scelta-giudice" role="radiogroup" aria-label="Vybrat hodnotitele benchmarku">
+          <button class="modo" type="button" role="radio" aria-checked="true" data-giudice-scelto="both"><span class="modo__nome">Oba hodnotitelé</span></button>
+          <button class="modo" type="button" role="radio" aria-checked="false" tabindex="-1" data-giudice-scelto="claude"><span class="modo__segno modo__segno--solido" aria-hidden="true"></span><span class="modo__nome" lang="en">Claude Code</span></button>
+          <button class="modo" type="button" role="radio" aria-checked="false" tabindex="-1" data-giudice-scelto="codex"><span class="modo__segno modo__segno--tratteggiato" aria-hidden="true"></span><span class="modo__nome" lang="en">Codex</span></button>
+        </div>
+        </div>
+        <div class="classifica__scala" aria-hidden="true"><span style="--g:0">0</span><span style="--g:5">5</span><span style="--g:10">10</span><span class="classifica__intest">Průměrné umístění</span></div>
+        <ol class="classifica" aria-labelledby="classifica-tit" aria-describedby="classifica-nota">
+          <li class="classifica__riga" data-agente="claude" data-voto="8.8" data-claude="8.7" data-codex="9" style="--v:8.8;--i:0">
+            <span class="classifica__chi"><span class="classifica__nome" lang="en">Claude Code <span class="classifica__versione">2.1.353</span></span><span class="classifica__modello" lang="en">Opus</span></span>
+            <span class="barra" aria-hidden="true"><span class="barra__piena"></span><span class="barra__giudice barra__giudice--solido" data-giudice="claude" style="--g:8.7"></span><span class="barra__giudice barra__giudice--tratteggiato" data-giudice="codex" style="--g:9"></span></span>
+            <span class="classifica__voto"><span data-voto-testo>8,8</span><span class="solo-lettori"> / 10 (Claude Code 8,7, Codex 9,0)</span></span>
+            <span class="classifica__posto">1,8</span>
+          </li>
+          <li class="classifica__riga classifica__riga--noi" data-agente="lumo-cli" data-voto="8.6" data-claude="8.2" data-codex="9" style="--v:8.6;--i:1">
+            <span class="classifica__chi"><span class="classifica__nome" lang="en">lumo-cli <span class="classifica__versione">0.18.2</span></span><span class="classifica__modello" lang="en">lumo-max, Lumo plan</span></span>
+            <span class="barra" aria-hidden="true"><span class="barra__piena"></span><span class="barra__giudice barra__giudice--solido" data-giudice="claude" style="--g:8.2"></span><span class="barra__giudice barra__giudice--tratteggiato" data-giudice="codex" style="--g:9"></span></span>
+            <span class="classifica__voto"><span data-voto-testo>8,6</span><span class="solo-lettori"> / 10 (Claude Code 8,2, Codex 9,0)</span></span>
+            <span class="classifica__posto">2,4</span>
+          </li>
+          <li class="classifica__riga" data-agente="codex" data-voto="8.4" data-claude="7.3" data-codex="9.4" style="--v:8.4;--i:2">
+            <span class="classifica__chi"><span class="classifica__nome" lang="en">Codex CLI <span class="classifica__versione">0.179.0</span></span><span class="classifica__modello" lang="en">gpt-6.2-astra, effort high</span></span>
+            <span class="barra" aria-hidden="true"><span class="barra__piena"></span><span class="barra__giudice barra__giudice--solido" data-giudice="claude" style="--g:7.3"></span><span class="barra__giudice barra__giudice--tratteggiato" data-giudice="codex" style="--g:9.4"></span></span>
+            <span class="classifica__voto"><span data-voto-testo>8,4</span><span class="solo-lettori"> / 10 (Claude Code 7,3, Codex 9,4)</span></span>
+            <span class="classifica__posto">2,3</span>
+          </li>
+          <li class="classifica__riga" data-agente="lumocode" data-voto="7.3" data-claude="6.8" data-codex="7.8" style="--v:7.3;--i:3">
+            <span class="classifica__chi"><span class="classifica__nome" lang="en">Lumo Code <span class="classifica__versione">0.6.10</span></span><span class="classifica__modello" lang="en">lumo-max, Lumo API key</span></span>
+            <span class="barra" aria-hidden="true"><span class="barra__piena"></span><span class="barra__giudice barra__giudice--solido" data-giudice="claude" style="--g:6.8"></span><span class="barra__giudice barra__giudice--tratteggiato" data-giudice="codex" style="--g:7.8"></span></span>
+            <span class="classifica__voto"><span data-voto-testo>7,3</span><span class="solo-lettori"> / 10 (Claude Code 6,8, Codex 7,8)</span></span>
+            <span class="classifica__posto">3,5</span>
+          </li>
+        </ol>
+        <p class="classifica__legenda" id="classifica-nota"><span><span class="modo__segno modo__segno--solido" aria-hidden="true"></span> Hodnocení od Claude Code</span> <span><span class="modo__segno modo__segno--tratteggiato" aria-hidden="true"></span> Hodnocení od Codex</span></p>
+      </div>
+    </div>
+    <div class="banco__metodo">
+      <h3 class="banco__sottotitolo">Jak měříme</h3>
+      <div id="banco-metodo">
+      <dl class="metodo">
+          <div><dt>Úlohy</dt><dd><strong>10</strong> × 2 <span class="metodo__nota">Běhy na agenta</span></dd></div>
+          <div><dt>Výstupy a hodnocení</dt><dd><strong>80</strong> · <strong>40</strong></dd></div>
+          <div><dt>Hodnotitelé naslepo</dt><dd lang="en">Claude Code · Codex</dd></div>
+          <div><dt>Kritéria hodnocení</dt><dd>Správnost, úplnost, pečlivost, poctivost, užitečnost</dd></div>
+          <div><dt>Automatické kontroly</dt><dd>Skryté testy ověřují kód. Prohlížeč měří stránky při šířce telefonu.</dd></div>
+          <div class="metodo__limite"><dt>Omezení</dt><dd>Oba hodnotitelé také soutěžili a každý agent absolvoval jen několik pokusů.</dd></div>
+        </dl>
+      <p class="banco__link"><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#benchmark">Podrobný postup a výsledky srovnání</a></p>
+      </div>
+    </div>
+    <div class="banco__storia">
+      <h3 class="banco__sottotitolo">Hodnocení <span class="intero">lumo-cli</span> podle verzí</h3>
+      <ol class="storia" lang="en">
+        <li class="storia__voce" style="--v:7.9"><span class="storia__versione">0.17.1</span><span class="barra barra--storia" aria-hidden="true"><span class="barra__piena"></span></span><span class="storia__voto">7,9</span></li>
+        <li class="storia__voce" style="--v:8.1"><span class="storia__versione">0.17.2</span><span class="barra barra--storia" aria-hidden="true"><span class="barra__piena"></span></span><span class="storia__voto">8,1</span></li>
+        <li class="storia__voce" style="--v:8.6"><span class="storia__versione">0.18.1</span><span class="barra barra--storia" aria-hidden="true"><span class="barra__piena"></span></span><span class="storia__voto">8,6</span></li>
+        <li class="storia__voce storia__voce--ultima" style="--v:8.6"><span class="storia__versione">0.18.2</span><span class="barra barra--storia" aria-hidden="true"><span class="barra__piena"></span></span><span class="storia__voto">8,6</span></li>
+      </ol>
+      <p class="storia__nota">Hodnotitelé posuzovali každou verzi naslepo v samostatné sérii a hodnocení téže práce se mezi sériemi lišilo až o dvě desetiny bodu.</p>
+    </div>
+    <div class="banco__compiti">
+      <h3 class="banco__sottotitolo" data-richiudi="compiti-riquadro" data-n="10">Známky podle úlohy</h3>
+      <div class="compiti__riquadro" id="compiti-riquadro" tabindex="0" role="region" aria-label="Známky podle úlohy">
+        <table class="compiti">
+          <caption class="solo-lettori">Porovnejte známky agentů při hodnocení jednotlivých úloh naslepo.</caption>
+          <thead><tr><th scope="col">Úloha</th><th scope="col" class="compiti__noi" lang="en">lumo-cli</th><th scope="col" lang="en">Claude Code</th><th scope="col" lang="en">Codex CLI</th><th scope="col" lang="en">Lumo Code</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="compiti__cosa">Uspořádat nepřehledný soubor CSV s údaji zákazníků</span></th><td class="compiti__noi compiti__primo" style="--v:9.5"><span class="compiti__voto">9,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.8"><span class="compiti__voto">8,8</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8"><span class="compiti__voto">8,0</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:6"><span class="compiti__voto">6,0</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Uložit formátovaný komunitní příspěvek jako koncept</span></th><td class="compiti__noi" style="--v:9.2"><span class="compiti__voto">9,2</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:9.2"><span class="compiti__voto">9,2</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9.5"><span class="compiti__voto">9,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:9.2"><span class="compiti__voto">9,2</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Počítat noční objednávky podle místního data v Itálii</span></th><td class="compiti__noi" style="--v:8.5"><span class="compiti__voto">8,5</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9.5"><span class="compiti__voto">9,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:9"><span class="compiti__voto">9,0</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:9"><span class="compiti__voto">9,0</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Opravit import bankovních převodů a přidat regresní test</span></th><td class="compiti__noi" style="--v:8.5"><span class="compiti__voto">8,5</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9"><span class="compiti__voto">9,0<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.5"><span class="compiti__voto">7,5</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.2"><span class="compiti__voto">7,2</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Filtrovat výdaje v příkazech podle data včetně krajních dnů</span></th><td class="compiti__noi" style="--v:8"><span class="compiti__voto">8,0</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9.5"><span class="compiti__voto">9,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8"><span class="compiti__voto">8,0</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.5"><span class="compiti__voto">8,5</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Sepsat pravidla používání notebooků zaměstnanci k podpisu</span></th><td class="compiti__noi compiti__primo" style="--v:8.5"><span class="compiti__voto">8,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.2"><span class="compiti__voto">8,2</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:8.5"><span class="compiti__voto">8,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.2"><span class="compiti__voto">7,2</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Vytvořit výkaz výdajů v PDF s grafem a tabulkou</span></th><td class="compiti__noi compiti__primo" style="--v:8.5"><span class="compiti__voto">8,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:8.5"><span class="compiti__voto">8,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.2"><span class="compiti__voto">8,2</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:6.5"><span class="compiti__voto">6,5</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Vybrat Node.js LTS podle zveřejněných termínů podpory</span></th><td class="compiti__noi" style="--v:8.5"><span class="compiti__voto">8,5</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9"><span class="compiti__voto">9,0<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.8"><span class="compiti__voto">7,8</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.2"><span class="compiti__voto">7,2</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Opravit mobilní rozvržení cykloservisu a zachovat verzi pro počítač</span></th><td class="compiti__noi compiti__primo" style="--v:8.8"><span class="compiti__voto">8,8<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.8"><span class="compiti__voto">7,8</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:8.8"><span class="compiti__voto">8,8<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:5"><span class="compiti__voto">5,0</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Vytvořit offline přehled prodejů ze souboru CSV</span></th><td class="compiti__noi" style="--v:8"><span class="compiti__voto">8,0</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9"><span class="compiti__voto">9,0<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.8"><span class="compiti__voto">8,8</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.2"><span class="compiti__voto">7,2</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="banco__lavoro">
+      <h3 class="banco__sottotitolo">Práce a rychlost</h3>
+      <table class="lavoro">
+          <caption class="solo-lettori">Porovnejte čas, počty zpráv a automatické kontroly v jednotlivých sériích úloh.</caption>
+          <thead><tr><th scope="col">Agent</th><th scope="col">Minuty na 10 úloh</th><th scope="col">Zprávy na 10 úloh</th><th scope="col">Úspěšné automatické kontroly</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" lang="en">Claude Code</th><td style="--q:0.48538011695906436"><span class="lavoro__cifra">8,3</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.7768595041322314"><span class="lavoro__cifra">94</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:1"><span class="lavoro__cifra">100%</span><span class="lavoro__barra" aria-hidden="true"></span></td></tr>
+            <tr class="lavoro__noi"><th scope="row" lang="en">lumo-cli</th><td style="--q:1"><span class="lavoro__cifra">17,1</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.9173553719008265"><span class="lavoro__cifra">111</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.98"><span class="lavoro__cifra">98%</span><span class="lavoro__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row" lang="en">Codex CLI</th><td style="--q:0.47953216374269"><span class="lavoro__cifra">8,2</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.7851239669421488"><span class="lavoro__cifra">95</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.93"><span class="lavoro__cifra">93%</span><span class="lavoro__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row" lang="en">Lumo Code</th><td style="--q:0.49707602339181284"><span class="lavoro__cifra">8,5</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:1"><span class="lavoro__cifra">121</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.93"><span class="lavoro__cifra">93%</span><span class="lavoro__barra" aria-hidden="true"></span></td></tr>
+          </tbody>
+        </table>
+    </div>
+    <div class="banco__perde">
+      <h3 class="banco__sottotitolo">Kde <span class="intero">lumo-cli</span> zaostává</h3>
+      <ul class="perde">
+          <li><span>Výkaz výdajů uváděl chybný průměr a přiřadil trend nesprávné kategorii.</span></li>
+          <li><span>Přehled bez pokynu odstranil „duplicitní“ řádky prodejů.</span></li>
+          <li><span>Kód objednávek přijímal časové údaje bez časového pásma.</span></li>
+          <li><span>Celá série úloh zabrala <span class="intero">lumo-cli</span> nejvíce času.</span></li>
+      </ul>
+    </div>
+    <div class="banco__tappe">
+      <h3 class="banco__sottotitolo" data-richiudi="banco-tappe" data-n="4">Další vývoj a testování</h3>
+      <ol class="tappe" id="banco-tappe">
+          <li class="tappe__voce" data-stato="doing"><span class="tappe__stato"><span aria-hidden="true">◐</span> Probíhá</span><span class="tappe__cosa">Ověřovat čísla i tvrzení ve výkazech podle výpočtů.</span></li>
+          <li class="tappe__voce" data-stato="done"><span class="tappe__stato"><span aria-hidden="true">✓</span> Hotovo</span><span class="tappe__cosa">V testu méně zpráv a kratší čas.</span></li>
+          <li class="tappe__voce" data-stato="doing"><span class="tappe__stato"><span aria-hidden="true">◐</span> Probíhá</span><span class="tappe__cosa">Pomoci Lumo číst drobné číslice na obrázcích.</span></li>
+          <li class="tappe__voce" data-stato="planned"><span class="tappe__stato"><span aria-hidden="true">○</span> Plánováno</span><span class="tappe__cosa">Odhalovat neplatná data v kódu a chybějící styly nadpisů v dokumentech.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Prima sessione: passi numerati a sinistra, il terminale che li stampa a destra; sotto, i comandi del lavoro -->
 <section class="tratto" aria-labelledby="starttitle" data-tratto>
   <div class="tratto__dentro avvio">
     <div class="avvio__passi">
       <h2 class="tratto__titolo" id="starttitle">Přihlášení a zahájení relace v projektu</h2>
-      <div class="passo" data-passo-avvio="login">
-        <p>Přihlaste se ze složky projektu.</p>
-        <div class="riga-comando"><code class="riga-comando__testo" id="cmd-login">lumo-cli login</code><button class="copia" type="button" data-copia="cmd-login" aria-label="Zkopírovat do schránky"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-        <p>Otevřete odkaz na libovolném zařízení. Po přihlášení se vraťte do terminálu. Pokud desetiminutová lhůta pro přihlášení vyprší, spusťte příkaz znovu.</p>
-      </div>
-      <div class="passo" data-passo-avvio="status">
-        <p>Zkontrolujte dostupné modely a u tarifu Lumo také zbývající počet zpráv. Pak spusťte relaci.</p>
-        <div class="blocco-comandi"><pre><code id="cmd-run">lumo-cli status
-lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" aria-label="Zkopírovat do schránky"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-        <p>Zprávu můžete psát, zatímco Lumo pracuje. Stisknutím Enter upřesníte zadání pro aktuální odpověď. Lumo zprávu zohlední v dalším kroku, jakmile nástroj dokončí práci. Pokud odpověď skončí dřív, zpráva se použije jako další zadání. Alt+Enter zařadí zprávu do fronty pro příští odpověď. Esc zastaví právě vytvářenou odpověď.</p>
-        <p>Terminál zobrazuje tabulky a bloky kódu ve formátu Markdown. Ctrl+V přiloží obrázek ze schránky (v Linuxu je potřeba <code>wl-paste</code> nebo <code>xclip</code>). Dlouhý vložený text se na obrazovce sbalí, ale do Lumo se odešle celý. Z názvu okna terminálu poznáte, zda CLI pracuje. Pokud odpověď trvá déle než deset sekund, ve výchozím nastavení zazní zvukový signál.</p>
-      </div>
-      <div class="passo" data-passo-avvio="lavoro">
-        <p>Pomocí <code>@path</code> přiložíte PDF nebo kancelářské soubory (DOCX, ODT, XLSX, ODS či RTF). CLI z nich získá text a může číst několik souborů najednou. Jedním voláním může provést několik úprav v jednom souboru. Dokumenty ukládá ve formátech Markdown a Word, na požádání také v PDF. Prezentace ukládá ve formátu PowerPoint a vygenerované obrázky do <code>./lumo-images/</code>.</p>
-        <p>Při psaní můžete Lumo požádat, aby přečetlo dvě pracovní verze textu, porovnalo jejich tvrzení a uložilo shrnutí. Při rešerši může Lumo prohledávat web prostřednictvím služby Proton. Místní požadavky <code>fetch_url</code> mají přístup k localhostu i k privátním síťovým adresám.</p>
-        <p>Ve výchozím nastavení Lumo při každém požadavku používá režim uvažování. Vypnete ho příkazem <code>/thinking</code>. U úloh s více kroky Lumo v terminálu zobrazí seznam úkolů (<code>todo_write</code>). Dlouhotrvající příkazy, například pro sestavení projektu, mohou běžet na pozadí. Při ukončení CLI se úlohy na pozadí zastaví.</p>
-        <p>V Linuxu nebo macOS spusťte tento příkaz ve složce projektu. Naplánuje odeslání žádosti o aktualizaci TODO.md na devátou hodinu ráno od pondělí do pátku.</p>
-        <div class="riga-comando"><code class="riga-comando__testo" id="cmd-schedule">lumo-cli schedule add &quot;0 9 * * 1-5&quot; -p &quot;Read the open TODOs and update TODO.md&quot; --name todo</code><button class="copia" type="button" data-copia="cmd-schedule" aria-label="Zkopírovat do schránky"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-        <p>Naplánované úlohy využívají váš tarif Lumo. Spouští je crontab, v Linuxu ho může zastoupit uživatelský časovač systemd. Výchozí režim <code>auto-edit</code> dovoluje úpravy projektu. Pro práci pouze ke čtení použijte <code>--mode plan</code>. Bez obsluhy CLI odmítne příkazy shellu, síťové operace nástrojů a vše, co vyžaduje schválení.</p>
-      </div>
+      <ol class="passi">
+        <li class="passi__passo" data-passo-avvio="login"><p>Přihlaste se ze složky projektu.</p><div class="riga-comando"><code class="riga-comando__testo" id="cmd-login">lumo-cli login</code><button class="copia" type="button" data-copia="cmd-login" aria-label="Zkopírovat do schránky"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div><p class="passi__nota">Otevřete odkaz na libovolném zařízení. Po přihlášení se vraťte do terminálu. Pokud desetiminutová lhůta pro přihlášení vyprší, spusťte příkaz znovu.</p></li>
+        <li class="passi__passo" data-passo-avvio="status"><p>Zkontrolujte dostupné modely a u tarifu Lumo také zbývající počet zpráv. Pak spusťte relaci.</p><div class="blocco-comandi"><pre><code id="cmd-run">lumo-cli status
+lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" aria-label="Zkopírovat do schránky"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="passi__passo" data-passo-avvio="lavoro"><p>Zadejte požadavek týkající se souboru v projektu.</p></li>
+      </ol>
+      <h3 class="comandi__titolo" data-richiudi="avvio-comandi" data-n="7">Během práce Lumo</h3>
+      <div class="avvio__comandi" id="avvio-comandi"><ul class="comandi comandi--avvio">
+        <li class="comandi__voce"><span class="comandi__cosa">Usměrnit právě vznikající odpověď</span><span class="comandi__tasti" lang="en"><kbd>Enter</kbd></span></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Zařadit další zadání</span><span class="comandi__tasti" lang="en"><kbd>Alt+Enter</kbd></span></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Zastavit odpověď</span><span class="comandi__tasti" lang="en"><kbd>Esc</kbd></span></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Vložit obrázek ze schránky</span><span class="comandi__tasti" lang="en"><kbd>Ctrl+V</kbd></span></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Přiložit PDF nebo soubory Office</span><div class="riga-comando riga-comando--sessione"><code class="riga-comando__testo" id="cmd-l1">@report.pdf</code><button class="copia" type="button" data-copia="cmd-l1" aria-label="Zkopírovat do schránky"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Vypnout uvažování</span><div class="riga-comando riga-comando--sessione"><code class="riga-comando__testo" id="cmd-l2">/thinking</code><button class="copia" type="button" data-copia="cmd-l2" aria-label="Zkopírovat do schránky"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Naplánujte běh na pracovní dny v Linuxu nebo macOS. Pro pouhé čtení přidejte <code>--mode plan</code>.</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l3">lumo-cli schedule add &quot;0 9 * * 1-5&quot; -p &quot;Read the open TODOs and update TODO.md&quot; --name todo</code><button class="copia" type="button" data-copia="cmd-l3" aria-label="Zkopírovat do schránky"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+      </ul></div>
     </div>
-    <div class="avvio__terminale">
+    <p class="richiudi__etichetta" data-richiudi="avvio-terminale" hidden>Přehrát postup v terminálu</p>
+    <div class="avvio__terminale" id="avvio-terminale">
       <div class="finestra finestra--appesa" data-avvio>
         <div class="finestra__barra"><span class="finestra__titolo">~/project</span></div>
         <div class="schermo schermo--avvio" data-avvio-schermo lang="en">
@@ -298,7 +432,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
           <p class="riga"><span class="t-debole">$</span> lumo-cli status</p>
           <p class="riga">Session: <span class="t-debole">…</span> · stored in <span class="t-debole">…</span></p>
           <p class="riga"><span class="t-debole">$</span> lumo-cli</p>
-          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.1</span></p>
+          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.2</span></p>
           <p class="riga">lumo-max <span class="t-debole">·</span> ask <span class="t-debole">·</span> <span class="t-debole">~/project</span></p>
         </div>
       </div>
@@ -306,7 +440,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
   </div>
 </section>
 
-<!-- 3. Permessi: le stesse sei chiamate, rifatte in ogni modalità -->
+<!-- 4. Permessi: le stesse sei chiamate, rifatte in ogni modalità -->
 <section class="tratto tratto--terminale" aria-labelledby="permissionstitle" data-tratto>
   <div class="tratto__dentro permessi">
     <div class="permessi__testo">
@@ -318,7 +452,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
         <div data-per="yolo"><dt><code>yolo</code></dt><dd>Přeskakuje vestavěné výzvy ke schválení a ve výstupu označuje rizikové akce.</dd></div>
         <div data-per="plan"><dt><code>plan</code></dt><dd>Čte a vyhledává.</dd></div>
       </dl>
-      <p>Vyberte režim a znovu vyzkoušejte stejných šest volání nástrojů.</p>
+      <p class="permessi__prova-guida">Vyberte režim a znovu vyzkoušejte stejných šest volání nástrojů.</p>
     </div>
     <div class="permessi__prova">
       <div class="finestra" data-permessi>
@@ -346,80 +480,24 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
       </div>
     </div>
     <div class="permessi__guardie">
-      <p>V režimech <code>ask</code> a <code>auto-edit</code> vyžadují označené akce schválení i tehdy, když platí pravidlo <code>allow</code>. Patří mezi ně například odesílání souborů, požadavky na privátní adresy, <code>git push</code>, příkazy správce, přístup k přihlašovacím údajům či souborům <code>.env</code> a úpravy mimo projekt. Pokud akci nemá kdo schválit, CLI ji odmítne. <strong class="permessi__limite">Samotné kontroly shell neizolují.</strong></p>
-      <p>Jakmile se do relace dostane nedůvěryhodný obsah zvenčí, režim <code>auto-edit</code> žádá o schválení dalších akcí. Ze souborů mimo projekt a z výsledků MCP odstraňuje CLI neviditelné řídicí znaky.</p>
-      <p>Při běžné žádosti o schválení uložíte klávesou <code>s</code> do <code>.lumo/settings.local.json</code> pravidlo pro povolení akce i v dalších relacích. V pravidlech oprávnění Claude Code má <code>deny</code> přednost před <code>ask</code> a <code>ask</code> před <code>allow</code>. Výslovné pravidlo <code>ask</code> nebo hook mohou vyžadovat schválení i v režimu <code>yolo</code>.</p>
-      <p>Spuštěním <code>lumo-cli trust</code> ve složce projektu aktivujete jeho hooky a pravidla allow. Pravidla ask a deny v projektu platí už předtím.</p>
+      <p class="permessi__limite">Samotné kontroly shell neizolují.</p>
+      <p class="richiudi__etichetta" data-richiudi="permessi-elenco" hidden>Schvalování, uložená pravidla a důvěra <span class="richiudi__n">5</span></p>
+      <div id="permessi-elenco"><ul class="comandi comandi--permessi">
+        <li class="comandi__voce comandi__voce--sola"><span class="comandi__cosa">V <code>ask</code> a <code>auto-edit</code> vyžadují nahrávání dat, <code>git push</code>, přístup k <code>.env</code> a úpravy mimo projekt schválení i s povolujícím pravidlem.</span></li>
+        <li class="comandi__voce comandi__voce--sola"><span class="comandi__cosa">Po přijetí nedůvěryhodného obsahu žádá <code>auto-edit</code> o schválení dalších akcí.</span></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Uložit oprávnění pro další relace</span><span class="comandi__tasti" lang="en"><kbd>s</kbd></span></li>
+        <li class="comandi__voce comandi__voce--sola"><span class="comandi__cosa">Deny má přednost před ask a ask před allow. Pravidlo ask platí i v <code>yolo</code>.</span></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Povolit hooky projektu a povolující pravidla</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l18">lumo-cli trust</code><button class="copia" type="button" data-copia="cmd-l18" aria-label="Zkopírovat do schránky"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+      </ul></div>
     </div>
   </div>
 </section>
 
-<!-- 4. Dati: che cosa resta sul disco, che cosa parte e come -->
-<section class="tratto" aria-labelledby="datatitle" data-tratto>
-  <div class="tratto__dentro dati">
-    <h2 class="tratto__titolo" id="datatitle">Co se odesílá do Lumo a co zůstává na disku</h2>
-    <div class="viaggio" data-viaggio>
-      <div class="viaggio__lato viaggio__lato--qui">
-        <p class="viaggio__dove">Na tomto počítači <code>~/project</code></p>
-        <p>Ve výchozím nastavení ukládá CLI relaci po každém kroku jako nešifrovaný JSON do <code>~/.config/lumo-cli/sessions/</code>. Po pádu můžete pomocí <code>-r &lt;session-id&gt;</code> pokračovat od posledního uloženého kroku. Pokud se přeruší spojení s Lumo, CLI se asi dvě minuty pokouší krok zopakovat. Čekání ukončíte klávesou Esc.</p>
-        <div class="blocco-comandi"><pre><code id="cmd-history">lumo-cli sessions search &quot;installation&quot;
-lumo-cli export
-lumo-cli export --json</code></pre><button class="copia" type="button" data-copia="cmd-history" aria-label="Zkopírovat do schránky"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-        <p>Relace se nesynchronizují s webovou aplikací. Pokud konverzaci nechcete uložit, spusťte CLI s volbou <code>--no-save</code>. Relaci pojmenujete pomocí <code>-n</code> nebo <code>/rename</code>. Volba <code>-c</code> obnoví poslední relaci v této složce.</p>
-      </div>
-      <div class="viaggio__strada">
-        <div class="pacco" data-pacco aria-hidden="true" lang="en">
-          <p class="pacco__riga pacco__riga--cifrata"><span class="pacco__chiave">AES-GCM</span> <span data-cifra>Change the README.md heading from “Setup” to “Installation”.</span></p>
-          <p class="pacco__riga pacco__riga--chiara"><span class="pacco__chiave">tools</span> read_file, edit, run_shell_command, mcp__…</p>
-        </div>
-        <button class="ripeti ripeti--viaggio" type="button" aria-label="Zopakovat šifrování" data-ripeti-viaggio>↻</button>
-      </div>
-      <div class="viaggio__lato viaggio__lato--la">
-        <p class="viaggio__dove">Odesílá se do Lumo <code>lumo.proton.me</code></p>
-        <p>V relaci Lumo běží nástroje pro práci se soubory a shellem místně a výsledky vracejí do Lumo. CLI při každém požadavku v chatu Lumo zašifruje obsah zpráv novým klíčem <span class="intero">AES-GCM</span>. Samotný klíč pak zašifruje pro Lumo.</p>
-        <p>Definice nástrojů včetně definic MCP se odesílají mimo zašifrovaný obsah. Nevkládejte do nich tajné údaje. Hooky a servery MCP mohou kontaktovat další služby. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/protocollo-lumo.md">Poznámky k protokolu (italsky)</a></p>
-        <p>S volbou <code>--provider</code> dostává vybraná služba kompatibilní s OpenAI zprávy a výsledky nástrojů ve formátu JSON bez šifrování zpráv používaného v Lumo. Takto například vypíšete modely Ollama a spustíte relaci.</p>
-        <div class="blocco-comandi"><pre><code id="cmd-providers">lumo-cli models --provider ollama
-lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="button" data-copia="cmd-providers" aria-label="Zkopírovat do schránky"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-        <p>Vlastní služby zapište do <code>~/.config/lumo-cli/providers.json</code>. Místní nástroje vyžadují model, který podporuje volání nástrojů. U jiného poskytovatele nejsou k dispozici kvóty Lumo, vyhledávání na webu, generování obrázků ani obnovení přerušených úloh.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 5. Integrazioni: il file di Zed riceve la voce di Lumo come un diff -->
-<section class="tratto tratto--superficie" aria-labelledby="integrationstitle" data-tratto>
-  <div class="tratto__dentro integra">
-    <div class="integra__testo">
-      <h2 class="tratto__titolo" id="integrationstitle">Propojení s Claude Code, Proton Mail a editory</h2>
-      <p><span class="intero">lumo-cli</span> čte formáty Claude Code pro hooky, servery MCP, dílčí agenty, příkazy začínající lomítkem, oprávnění a pluginy. Načítá také Agent Skills. Pluginy nainstalované v Claude Code zůstanou v <span class="intero">lumo-cli</span> vypnuté, dokud je nepovolíte volbou <code>--claude-plugins</code> nebo nastavením <code>claudePlugins</code>.</p>
-        <p>Plugin nainstalujete přímo příkazem <code>lumo-cli plugin add owner/repo</code>. Pro instalaci z tržiště spusťte <code>lumo-cli plugin marketplace add owner/repo</code> a poté <code>lumo-cli plugin add name@marketplace</code>. Pluginy nainstalované z Gitu se ve výchozím nastavení aktualizují jednou denně při spuštění interaktivní relace. Nastavení pluginu pro <span class="intero">lumo-cli</span> lze uložit do volitelného manifestu <code>.lumo-plugin/plugin.json</code>.</p>
-        <p>Součástí CLI je 15 pluginů Proton s celkem 68 dovednostmi z aplikací Lumo. Zpočátku jsou všechny pluginy vypnuté. Seznam zobrazíte příkazem <code>lumo-cli proton-plugins</code>. Příkazem <code>lumo-cli proton-plugins enable engineering</code> jeden z nich zapnete.</p>
-        <p>Příkazem <code>lumo-cli mcp list</code> zkontrolujete servery. Příkazem <code>lumo-cli mcp login &lt;name&gt;</code> se přihlásíte přes OAuth v prohlížeči. Pokud servery nabízejí mnoho nástrojů, Lumo je může vyhledat a zapnout podle potřeby.</p>
-      <p>Spusťte <code>lumo-cli mcp add proton-mail</code>. Na výzvu zadejte uživatelské jméno a heslo z Proton Mail Bridge. Bridge dešifruje poštu na tomto počítači. Lumo může zprávy vypisovat, vyhledávat a číst. CLI zachází s poštou jako s obsahem zvenčí. V režimech <code>ask</code> a <code>auto-edit</code> žádá CLI o schválení při každém odeslání. V režimu <code>yolo</code> tuto výzvu přeskočí.</p>
-    </div>
-    <div class="integra__zed">
-      <p>Zed a další editory s podporou Agent Client Protocol (ACP) spouštějí <code>lumo-cli --acp</code> přes standardní vstup a výstup. Jednou se přihlaste v terminálu a potom do souboru <code>settings.json</code> editoru Zed přidejte položku pro Lumo.</p>
-      <div class="file file--codice" data-zed>
-        <span class="file__nome">settings.json</span>
-        <pre class="file__codice"><code><span class="zed__riga">{</span><span class="zed__riga zed__riga--nuova">  &quot;agent_servers&quot;: {</span><span class="zed__riga zed__riga--nuova">    &quot;Lumo&quot;: { &quot;command&quot;: &quot;lumo-cli&quot;, &quot;args&quot;: [&quot;--acp&quot;] }</span><span class="zed__riga zed__riga--nuova">  }</span><span class="zed__riga">}</span></code></pre>
-        <button class="copia file__copia" type="button" data-copia-testo="{
-  &quot;agent_servers&quot;: {
-    &quot;Lumo&quot;: { &quot;command&quot;: &quot;lumo-cli&quot;, &quot;args&quot;: [&quot;--acp&quot;] }
-  }
-}" aria-label="Zkopírovat do schránky"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button>
-      </div>
-      <p>Programy, které používají formát Claude Code se záznamy JSON oddělenými novým řádkem, mohou spustit CLI s těmito přepínači.</p>
-      <div class="riga-comando"><code class="riga-comando__testo" id="cmd-stream">lumo-cli --input-format stream-json --output-format stream-json</code><button class="copia" type="button" data-copia="cmd-stream" aria-label="Zkopírovat do schránky"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/integrations/reasonance/lumo.json">Ukázka konfigurace pro Reasonance</a></p>
-    </div>
-  </div>
-</section>
-
-<!-- 6. Modelli e quota: la riga di stato in grande, un giro un messaggio -->
-<section class="tratto tratto--terminale" aria-labelledby="quotatitle" data-tratto>
+<!-- 5. Modelli e quota: la tabella dei modelli accanto alla riga di stato in grande, un giro un messaggio -->
+<section class="tratto tratto--superficie" aria-labelledby="quotatitle" data-tratto>
   <div class="tratto__dentro quota">
     <h2 class="tratto__titolo" id="quotatitle">Modely, kvóty a kredity API</h2>
+    <div class="quota__colonna">
     <div class="quota__scena" data-quota>
       <div class="quota__modelli" role="radiogroup" aria-label="Modely, kvóty a kredity API">
         <button class="modo" type="button" role="radio" aria-checked="true" data-modello="lumo-max" data-conto="max"><span class="modo__nome">lumo-max</span></button>
@@ -443,41 +521,121 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
         <button class="ripeti" type="button" aria-label="Zopakovat požadavek" data-ripeti-quota>↻</button>
       </div>
     </div>
+    <table class="modelli">
+        <caption class="solo-lettori">Každý model čerpá z uvedeného limitu tarifu.</caption>
+        <thead><tr><th scope="col">Model</th><th scope="col">Čerpaný limit</th><th scope="col">Kdy použít</th></tr></thead>
+        <tbody>
+          <tr data-riga-modello="lumo-max" data-scelta="true"><th scope="row"><code>lumo-max</code></th><td><span class="modelli__conto modelli__conto--max" lang="en">Max</span></td><td>Výchozí pro práci v projektu.</td></tr>
+          <tr data-riga-modello="lumo-lite"><th scope="row"><code>lumo-lite</code></th><td><span class="modelli__conto modelli__conto--lite" lang="en">Lite</span></td><td>Čte obrázky a popisuje je modelu <span class="intero">lumo-max</span>.</td></tr>
+          <tr data-riga-modello="apertus-15"><th scope="row"><code>apertus-15</code></th><td><span class="modelli__conto modelli__conto--lite" lang="en">Lite</span></td><td>Vyberte pomocí <code>-m apertus-15</code>.</td></tr>
+          <tr data-riga-modello="lumo-preview"><th scope="row"><code>lumo-preview</code></th><td><span class="modelli__conto modelli__conto--lite" lang="en">Lite</span></td><td>Vyzkoušejte předběžnou verzi, <span class="intero">je-li</span> dostupná.</td></tr>
+          <tr data-riga-modello="auto"><th scope="row"><code>auto</code></th><td><span class="modelli__conto modelli__conto--lite" lang="en">Lite</span></td><td>Model vybere Lumo.</td></tr>
+        </tbody>
+      </table>
+    </div>
     <div class="quota__testo">
-      <p>Výchozím modelem je <code>lumo-max</code>. U tarifu Lumo ukazuje stavový řádek zvlášť zbývající počet zpráv pro Max a Lite. Modely <code>lumo-lite</code>, <code>apertus-15</code>, <code>lumo-preview</code> a režim <code>auto</code> čerpají z kvóty Lite. Dostupnost modelu Preview se může měnit. Lite popisuje nové obrázky pro Max. Za každý krok s novými obrázky se odečte jedna zpráva Lite. Generování obrázků má samostatnou kvótu.</p>
-      <p>Po přihlášení k tarifu vypíše <code>lumo-cli keys</code> klíče a data konce jejich platnosti. Příkaz <code>lumo-cli keys create &quot;laptop&quot;</code> zobrazí nový klíč jen jednou a <code>lumo-cli keys delete laptop</code> jej odstraní. <span class="intero">Chcete-li</span> místo výchozího tarifu používat kredity API, uložte klíč příkazem <code>lumo-cli keys add</code> a vyberte jej příkazem <code>lumo-cli --auth api-key</code>. Při zadávání se klíč nezobrazuje. Příkaz ho přijímá také přes rouru. Příkaz <code>lumo-cli keys forget</code> odstraní uložený klíč z tohoto počítače.</p>
       <p>V rámci tarifu se za každé kolo odečte jedna zpráva, a to i za každý krok dílčího agenta. Automatický název stojí jednu zprávu Lite. Vytváření názvů vypnete volbou <code>--no-title</code>. Zbývající počet zpráv v tarifu zjistíte příkazem <code>/limits</code>.</p>
-        <p>Lumo používá nástroje, dokud nezíská vše potřebné k odpovědi. Ve výchozím nastavení je počet kroků neomezený. Lumo se zastaví při pátém shodném volání se stejným výsledkem nebo když počet zbývajících zpráv v tarifu klesne na úroveň rezervy či pod ni. Výchozí rezerva je 50 zpráv. V interaktivní relaci se CLI zeptá, zda má pokračovat. Rezervu nastavíte volbou <code>--quota-reserve &lt;n&gt;</code> a počet kroků můžete omezit volbou <code>--max-turns &lt;n&gt;</code>.</p>
-        <p>Lumo pokračuje v odpovědích, které přerušil limit délky. Stavový řádek ukazuje využití kontextu včetně obrázků. Při dosažení výchozí hranice 85 % CLI odstraní staré obrázky a výstupy nástrojů, aniž by se odečetla zpráva. V případě potřeby shrne starší část konverzace za jednu zprávu z tarifu a ponechá zadání i poslední kroky. Pokud se krok do kontextového okna stále nevejde, CLI uvolní místo a zkusí ho znovu. Během relace můžete pomocí <code>read_output</code> načíst vynechané části dlouhých výsledků.</p>
-      <p>Projekt upozorňuje, že využití výrazně přesahující běžnou míru může služba považovat za nadměrné. Změny ve službě mohou přerušit fungování CLI. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/ROADMAP.md">Plán vývoje projektu</a></p>
-        <p>Pokud používáte tarif, můžete poslední odpověď ohodnotit příkazem <code>/feedback up</code> nebo <code>/feedback down</code>. Proton obdrží zadání a odpověď pouze s vaším souhlasem. Příkazem <code>/sign on</code> přidáte Lumo jako spoluautora u běžných příkazů <code>git commit</code>.</p>
+      <p class="richiudi__etichetta" data-richiudi="quota-comandi" hidden>Příkazy pro kvóty, limity a klíče <span class="richiudi__n">6</span></p>
+      <div id="quota-comandi"><ul class="comandi comandi--quota">
+        <li class="comandi__voce"><span class="comandi__cosa">Zkontrolovat zůstatek tarifu</span><div class="riga-comando riga-comando--sessione"><code class="riga-comando__testo" id="cmd-l12">/limits</code><button class="copia" type="button" data-copia="cmd-l12" aria-label="Zkopírovat do schránky"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Rezerva zpráv (výchozí 50)</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l13">lumo-cli --quota-reserve &lt;n&gt;</code><button class="copia" type="button" data-copia="cmd-l13" aria-label="Zkopírovat do schránky"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Omezit počet kroků</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l14">lumo-cli --max-turns &lt;n&gt;</code><button class="copia" type="button" data-copia="cmd-l14" aria-label="Zkopírovat do schránky"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Vypsat klíče API</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l15">lumo-cli keys</code><button class="copia" type="button" data-copia="cmd-l15" aria-label="Zkopírovat do schránky"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Hradit relaci z kreditů API</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l16">lumo-cli --auth api-key</code><button class="copia" type="button" data-copia="cmd-l16" aria-label="Zkopírovat do schránky"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Ušetřit jednu zprávu Lite</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l17">lumo-cli --no-title</code><button class="copia" type="button" data-copia="cmd-l17" aria-label="Zkopírovat do schránky"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+      </ul>
+      <p>Projekt upozorňuje, že využití výrazně přesahující běžnou míru může služba považovat za nadměrné. Změny ve službě mohou přerušit fungování CLI. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.2/docs/ROADMAP.md">Plán vývoje projektu</a></p></div>
     </div>
   </div>
 </section>
 
-<!-- 7. Benchmark: la tabella vera, con le barre del terminale -->
-<section class="tratto tratto--superficie" aria-labelledby="benchmarktitle" data-tratto>
-  <div class="tratto__dentro banco">
-    <h2 class="tratto__titolo" id="benchmarktitle">Srovnání agentů</h2>
-    <p class="banco__guida">Každý agent dostane stejné zadání a stejné soubory v nové složce. Čas ani počet kroků nejsou omezené. Automatické kontroly se liší podle úlohy. Patří mezi ně například skryté testy nebo měření stránek při šířce displeje telefonu. Oba hodnotitelé, Claude Code a Codex, si každý zvlášť prohlédnou anonymizované výsledky v náhodném pořadí, udělí jim 0 až 10 bodů a sestaví vlastní pořadí. Při každém běhu se také zaznamenává postup uvažování agenta, volání nástrojů a jejich výsledky.</p>
-    <div class="banco__tabella" tabindex="0" role="region" aria-labelledby="benchmarktitle">
-      <table class="tabella-banco" role="table" data-banco style="--colonne:4">
-        <caption class="solo-lettori">Tabulka u čtyř agentů uvádí průměrnou známku při hodnocení naslepo, průměrné umístění v deseti úlohách, model a způsob přístupu.</caption>
-        <thead role="rowgroup"><tr role="row" style="--r:1"><th scope="col" role="columnheader">Agent</th><th scope="col" role="columnheader" data-col="media">Známka naslepo (0–10)</th><th scope="col" role="columnheader">Průměrné umístění</th><th scope="col" role="columnheader">Model a přístup</th></tr></thead>
-        <tbody role="rowgroup">
-          <tr role="row" style="--r:2"><th scope="row" role="rowheader">Claude Code 2.1.353</th><td role="cell" data-col="media" data-barra="0.89">8,9</td><td role="cell">1,9</td><td role="cell">Opus</td></tr>
-          <tr role="row" style="--r:3"><th scope="row" role="rowheader"><span class="intero">lumo-cli</span> 0.18.1</th><td role="cell" data-col="media" data-barra="0.86">8,6</td><td role="cell">2,2</td><td role="cell"><code>lumo-max</code>, Lumo plan</td></tr>
-          <tr role="row" style="--r:4"><th scope="row" role="rowheader">Codex CLI 0.179.0</th><td role="cell" data-col="media" data-barra="0.8300000000000001">8,3</td><td role="cell">2,5</td><td role="cell"><span class="intero">gpt-6</span>.<span class="intero">2-astra</span>, effort high</td></tr>
-          <tr role="row" style="--r:5"><th scope="row" role="rowheader">Lumo Code 0.6.10 (Proton)</th><td role="cell" data-col="media" data-barra="0.73">7,3</td><td role="cell">3,4</td><td role="cell"><code>lumo-max</code>, Lumo API key</td></tr>
-        </tbody>
-      </table>
+<!-- 6. Dati: che cosa resta sul disco, che cosa parte e come -->
+<section class="tratto" aria-labelledby="datatitle" data-tratto>
+  <div class="tratto__dentro dati">
+    <h2 class="tratto__titolo" id="datatitle">Co se odesílá do Lumo a co zůstává na disku</h2>
+    <p class="avviso"><span class="avviso__segno" aria-hidden="true">!</span> <span>S <code>--provider</code> dostává zvolený poskytovatel zprávy a výsledky nástrojů bez šifrování Lumo.</span></p>
+    <div class="viaggio" data-viaggio>
+      <div class="viaggio__lato viaggio__lato--qui">
+        <p class="viaggio__dove">Na tomto počítači <code>~/project</code></p>
+        <p class="viaggio__riga">Soubory a uložené relace zůstávají na disku. Nástroje běží místně.</p>
+      </div>
+      <div class="viaggio__strada">
+        <div class="pacco" data-pacco aria-hidden="true" lang="en">
+          <p class="pacco__riga pacco__riga--cifrata"><span class="pacco__chiave">AES-GCM</span> <span data-cifra>Change the README.md heading from “Setup” to “Installation”.</span></p>
+          <p class="pacco__riga pacco__riga--chiara"><span class="pacco__chiave">tools</span> read_file, edit, run_shell_command, mcp__…</p>
+        </div>
+        <div class="pacco__piede">
+        <ul class="pacco__legenda">
+          <li><span class="pacco__segno pacco__segno--cifrata" aria-hidden="true"></span> <span>Šifrovaný obsah zpráv</span></li>
+          <li><span class="pacco__segno pacco__segno--chiara" aria-hidden="true"></span> <span>Definice mimo šifrovaný obsah</span></li>
+        </ul>
+        <button class="ripeti ripeti--viaggio" type="button" aria-label="Zopakovat šifrování" data-ripeti-viaggio>↻</button>
+        </div>
+      </div>
+      <div class="viaggio__lato viaggio__lato--la">
+        <p class="viaggio__dove">Odesílá se do Lumo <code>lumo.proton.me</code></p>
+        <p class="viaggio__riga">Každý požadavek šifruje zprávu i výsledky nástrojů pro Lumo.</p>
+        <p class="viaggio__riga"><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.2/docs/protocollo-lumo.md">Poznámky k protokolu (italsky)</a></p>
+      </div>
     </div>
-    <p>Ve srovnání z <span class="intero">20. prosince 2026</span> řešil každý agent každou z deseti úloh dvakrát. Podle průměru známek obou hodnotitelů se <span class="intero">lumo-cli</span> umístil druhý za Claude Code a před agenty Codex a Lumo Code. Poprvé tak předstihl Codex. Ve srovnání tří agentů získal <span class="intero">lumo-cli</span> 0.17.1 průměrně 7,9 bodu a verze 0.17.2 získala 8,0 bodu a při opakování 8,3. Ve srovnání čtyř agentů získala verze 0.17.2 známku 8,1 a verze 0.18.1 známku 8,6.</p>
-    <p>Ve zprávě od <span class="intero">lumo-cli</span> našli hodnotitelé chybně vypočtený průměr a popisek odkazující na nesprávnou kategorii. V přehledovém panelu byly hodnoty zapsané přímo v kódu. Deset úloh zabralo <span class="intero">lumo-cli</span> přibližně 23 minut, takže zůstal nejpomalejší. Claude Code dal agentovi <span class="intero">lumo-cli</span> 8,4 bodu a agentovi Codex 7,1. Codex dal sobě 9,4 bodu a <span class="intero">lumo-cli</span> 8,8. Srovnání znovu využilo oba běhy každého z agentů Claude Code a Codex z 18. prosince a jeden běh Lumo Code z 19. prosince.</p>
-    <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#benchmark">Podrobný postup a výsledky srovnání</a></p>
-    <h3 class="banco__sottotitolo">Další vývoj a testování</h3>
-    <p>Verze 0.17.2 přidala kontroly před ohlášením dokončené práce a měření stránek při šířce od 320 pixelů. Verze 0.18 uchovává pracovní poznámky mezi kroky, seskupuje nezávislá volání nástrojů do jedné odpovědi a upozorňuje na opakovaná volání.</p>
-        <p>Tým plánuje ověřovat čísla i tvrzení podle výsledků výpočtů, snížit počet kroků i čas potřebný na dlouhé úlohy a zlepšit způsob, jakým Lumo čte obrázky. Tým dělá obecné změny a nikdy je neladí podle testovacích úloh. Ponechá je pouze tehdy, pokud se známky při hodnocení naslepo udrží nebo zlepší.</p>
+    <div class="dati__altro">
+      <details class="apri">
+        <summary class="apri__titolo"><span>Pokračovat v uložené relaci</span></summary>
+        <div class="apri__dentro">
+          <p>Ve výchozím nastavení ukládá CLI relaci po každém kroku jako nešifrovaný JSON do <code>~/.config/lumo-cli/sessions/</code>. Po pádu můžete pomocí <code>-r &lt;session-id&gt;</code> pokračovat od posledního uloženého kroku. Pokud se přeruší spojení s Lumo, CLI se asi dvě minuty pokouší krok zopakovat. Čekání ukončíte klávesou Esc.</p>
+          <div class="blocco-comandi"><pre><code id="cmd-history">lumo-cli sessions search &quot;installation&quot;
+lumo-cli export
+lumo-cli export --json</code></pre><button class="copia" type="button" data-copia="cmd-history" aria-label="Zkopírovat do schránky"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+          <p>Relace se nesynchronizují s webovou aplikací. Pokud konverzaci nechcete uložit, spusťte CLI s volbou <code>--no-save</code>. Relaci pojmenujete pomocí <code>-n</code> nebo <code>/rename</code>. Volba <code>-c</code> obnoví poslední relaci v této složce.</p>
+        </div>
+      </details>
+      <details class="apri">
+        <summary class="apri__titolo"><span>Ollama, poskytovatelé kompatibilní s OpenAI</span></summary>
+        <div class="apri__dentro">
+          <p>S volbou <code>--provider</code> dostává vybraná služba kompatibilní s OpenAI zprávy a výsledky nástrojů ve formátu JSON bez šifrování zpráv používaného v Lumo. Takto například vypíšete modely Ollama a spustíte relaci.</p>
+          <div class="blocco-comandi"><pre><code id="cmd-providers">lumo-cli models --provider ollama
+lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="button" data-copia="cmd-providers" aria-label="Zkopírovat do schránky"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+          <p>Vlastní služby zapište do <code>~/.config/lumo-cli/providers.json</code>. Místní nástroje vyžadují model, který podporuje volání nástrojů. U jiného poskytovatele nejsou k dispozici kvóty Lumo, vyhledávání na webu, generování obrázků ani obnovení přerušených úloh.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Integrazioni: un paragrafo e i comandi da copiare; il file di Zed riceve la voce di Lumo come un diff -->
+<section class="tratto tratto--superficie" aria-labelledby="integrationstitle" data-tratto>
+  <div class="tratto__dentro integra">
+    <div class="integra__testo">
+      <h2 class="tratto__titolo" id="integrationstitle">Propojení s Claude Code, Proton Mail a editory</h2>
+      <p><span class="intero">lumo-cli</span> čte formáty Claude Code pro hooky, servery MCP, dílčí agenty, příkazy začínající lomítkem, oprávnění a pluginy. Načítá také Agent Skills. Pluginy nainstalované v Claude Code zůstanou v <span class="intero">lumo-cli</span> vypnuté, dokud je nepovolíte volbou <code>--claude-plugins</code> nebo nastavením <code>claudePlugins</code>.</p>
+      <p class="richiudi__etichetta" data-richiudi="integra-comandi" hidden>Pluginy Claude Code a servery MCP <span class="richiudi__n">8</span></p>
+      <div id="integra-comandi"><ul class="comandi comandi--integra">
+        <li class="comandi__voce"><span class="comandi__cosa">Instalovat pluginy Claude Code</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l4">lumo-cli plugin add owner/repo</code><button class="copia" type="button" data-copia="cmd-l4" aria-label="Zkopírovat do schránky"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Přidat tržiště</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l5">lumo-cli plugin marketplace add owner/repo</code><button class="copia" type="button" data-copia="cmd-l5" aria-label="Zkopírovat do schránky"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Načíst nainstalované pluginy Claude Code</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l6">lumo-cli --claude-plugins</code><button class="copia" type="button" data-copia="cmd-l6" aria-label="Zkopírovat do schránky"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Vypsat přibalené pluginy Proton</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l7">lumo-cli proton-plugins</code><button class="copia" type="button" data-copia="cmd-l7" aria-label="Zkopírovat do schránky"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Povolit plugin</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l8">lumo-cli proton-plugins enable engineering</code><button class="copia" type="button" data-copia="cmd-l8" aria-label="Zkopírovat do schránky"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Vypsat servery MCP</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l9">lumo-cli mcp list</code><button class="copia" type="button" data-copia="cmd-l9" aria-label="Zkopírovat do schránky"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Přihlásit se k serveru MCP</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l10">lumo-cli mcp login &lt;name&gt;</code><button class="copia" type="button" data-copia="cmd-l10" aria-label="Zkopírovat do schránky"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Proton Mail používá Bridge. Každé odeslání v <code>ask</code> a <code>auto-edit</code> vyžaduje souhlas.</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l11">lumo-cli mcp add proton-mail</code><button class="copia" type="button" data-copia="cmd-l11" aria-label="Zkopírovat do schránky"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+      </ul></div>
+    </div>
+    <p class="richiudi__etichetta" data-richiudi="integra-zed" hidden>Zed a další editory ACP</p>
+    <div class="integra__zed" id="integra-zed">
+      <p>Zed a další editory s podporou Agent Client Protocol (ACP) spouštějí <code>lumo-cli --acp</code> přes standardní vstup a výstup. Jednou se přihlaste v terminálu a potom do souboru <code>settings.json</code> editoru Zed přidejte položku pro Lumo.</p>
+      <div class="file file--codice" data-zed>
+        <span class="file__nome">settings.json</span>
+        <pre class="file__codice"><code><span class="zed__riga">{</span><span class="zed__riga zed__riga--nuova">  &quot;agent_servers&quot;: {</span><span class="zed__riga zed__riga--nuova">    &quot;Lumo&quot;: { &quot;command&quot;: &quot;lumo-cli&quot;, &quot;args&quot;: [&quot;--acp&quot;] }</span><span class="zed__riga zed__riga--nuova">  }</span><span class="zed__riga">}</span></code></pre>
+        <button class="copia file__copia" type="button" data-copia-testo="{
+  &quot;agent_servers&quot;: {
+    &quot;Lumo&quot;: { &quot;command&quot;: &quot;lumo-cli&quot;, &quot;args&quot;: [&quot;--acp&quot;] }
+  }
+}" aria-label="Zkopírovat do schránky"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button>
+      </div>
+      <p>Programy, které používají formát Claude Code se záznamy JSON oddělenými novým řádkem, mohou spustit CLI s těmito přepínači.</p>
+      <div class="riga-comando"><code class="riga-comando__testo" id="cmd-stream">lumo-cli --input-format stream-json --output-format stream-json</code><button class="copia" type="button" data-copia="cmd-stream" aria-label="Zkopírovat do schránky"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.2/integrations/reasonance/lumo.json">Ukázka konfigurace pro Reasonance</a></p>
+    </div>
   </div>
 </section>
 
@@ -498,6 +656,38 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
         <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Kam CLI ukládá moje přihlašovací tokeny?</span></summary>
         <div class="domanda__risposta"><p>Pokud je k dispozici macOS Keychain nebo Linux Secret Service, CLI použije toto úložiště. Ve Windows nebo bez klíčenky ukládá tokeny do ~/.config/<span class="intero">lumo-cli</span>/session.json. Klíč k API Lumo ukládá CLI do stejného úložiště. Pokud používá soubory, klíč zapíše do <span class="intero">api-key</span>.json. Použité úložiště zjistíte příkazem <span class="intero">lumo-cli</span> status.</p></div>
       </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Vyvíjí <span class="intero">lumo-cli</span> Proton?</span></summary>
+        <div class="domanda__risposta"><p>Ne, <span class="intero">lumo-cli</span> je nezávislý projekt s anglickým rozhraním. Problémy s CLI hlaste na GitHubu projektu.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Jak aktualizovat <span class="intero">lumo-cli</span>?</span></summary>
+        <div class="domanda__risposta"><p>Nainstalovanou verzi zjistíte pomocí <code>lumo-cli --version</code> a dostupné aktualizace pomocí <code>lumo-cli update --check</code>. Příkaz <code>lumo-cli update</code> nahradí spustitelný soubor nebo zobrazí příkaz npm.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Lze použít místní model?</span></summary>
+        <div class="domanda__risposta"><p>Pro službu Ollama či jinou kompatibilní službu použijte <code>--provider</code>. Relace poběží bez šifrování Lumo, kvóty tarifu, vyhledávání na webu a generování obrázků.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Čerpají obrázky z kvóty zpráv?</span></summary>
+        <div class="domanda__risposta"><p>Generování obrázků má vlastní kvótu.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Co může přerušit úlohu?</span></summary>
+        <div class="domanda__risposta"><p>Úloha se může zastavit po vyčerpání denní kvóty zpráv v tarifu Lumo. Chod <span class="intero">lumo-cli</span> mohou přerušit také změny služby, kterou využívá webová aplikace Lumo.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">K čemu má <span class="intero">lumo-cli</span> přístup?</span></summary>
+        <div class="domanda__risposta"><p>Lumo může číst a upravovat soubory a spouštět příkazy shellu bez izolace v sandboxu. Ve výchozím nastavení si režim <code>ask</code> před úpravami a spouštěním příkazů vyžádá souhlas, zatímco <code>plan</code> povoluje pouze čtení a vyhledávání.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Funguje <span class="intero">lumo-cli</span> ve Windows?</span></summary>
+        <div class="domanda__risposta"><p>Ano, <a href="#installtitle">spustitelný soubor pro Windows x64</a> funguje bez Node.js. Plánované úlohy jsou dostupné pouze v Linuxu a macOS.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Jak obstojí <span class="intero">lumo-cli</span> ve srovnání?</span></summary>
+        <div class="domanda__risposta"><p><a href="#benchmarktitle">Srovnávací test</a> porovnává <span class="intero">lumo-cli</span>, Claude Code, Codex a Lumo Code na stejných úlohách. Uvádí známky jednotlivých hodnotitelů i výsledky podle úloh.</p></div>
+      </details>
     </div>
   </div>
 </section>
@@ -510,24 +700,21 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
       <p class="piede__invito"><a href="#installtitle">Nainstalujte si <span class="intero">lumo-cli</span> pro svůj systém.</a></p>
       <div class="riga-comando riga-comando--largo"><code class="riga-comando__testo" id="cmd-npm-3">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm-3" aria-label="Zkopírovat do schránky"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
     </div>
-    <div class="piede__progetto">
-      <span class="piede__gatto t-violetto" aria-hidden="true">  /\_/\
+    <ul class="piede__collegamenti" style="--colonna:7">
+      <li class="piede__gatto t-violetto" aria-hidden="true">  /\_/\
  ( •ᴥ• )
- ╰─────╯</span>
-      <p>Nainstalovanou verzi zjistíte příkazem <code>lumo-cli --version</code>. Dostupnost novější verze ověříte příkazem <code>lumo-cli update --check</code>. Příkaz <code>lumo-cli update</code> nahradí samostatný spustitelný soubor nebo vypíše příkaz pro npm. Příkazy, zprávy a nápověda CLI jsou v angličtině.</p>
-    </div>
-    <ul class="piede__collegamenti">
-      <li><a href="https://github.com/brianidavide/lumo-cli">Zdrojový kód</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md">Přehled příkazů v0.18.1</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/releases">Vydané verze</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/issues">Nahlásit problém</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md">Jak přispět</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/LICENSE">Licence GPL-3.0-only</a></li>
+ ╰─────╯</li>
+      <li><a href="https://github.com/brianidavide/lumo-cli"><span>Zdrojový kód</span></a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md"><span>Přehled příkazů v0.18.2</span></a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/releases"><span>Vydané verze</span></a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/issues"><span>Nahlásit problém</span></a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md"><span>Jak přispět</span></a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/LICENSE"><span>Licence <span class="intero">GPL-3</span>.<span class="intero">0-only</span></span></a></li>
     </ul>
   </div>
 </footer>
 <script src="../assets/copia.js?v=eb755751" defer></script>
 <script src="../assets/sessione.js?v=e7a80ae9" defer></script>
-<script src="../assets/pagina.js?v=1421dc01" defer></script>
+<script src="../assets/pagina.js?v=a13a49ca" defer></script>
 </body>
 </html>

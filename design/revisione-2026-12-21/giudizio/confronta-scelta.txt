@@ -1,0 +1,130 @@
+CONFRONTO 1440×900: 65 differenze su 71 cose nello schermo · pixel diversi 4,96%
+  SPOSTATE 6 cose della stessa quantità, y +28,5 px: a «Install for Linux, macOS or Windows» · span «↓» · div.riga-comando …
+  MANCA span «v0.4.0»: era a 203.5,26.5, 48×18
+  COLORE span «Page language»: rgb(138, 135, 133) → rgb(141, 138, 136)
+  MANCA h1 «Unofficial terminal agent for Proton Lumo»: era a 63.5,136, 527×249.5
+  MANCA span «|»: era a 301,131, 18×72
+  MANCA p «lumo-cli is an independent project with no affil»: era a 63.5,409.5, 527×85.5
+  COLORE h2 «An example of approving a file edit»: rgb(121, 121, 124) → rgb(122, 122, 125)
+  SPOSTATO span «lumo-max»: y 175→199 (+24)
+  MISURA span «lumo-max»: 607×72 → 607×24
+  SPOSTATO span «lumo-cli» #3: x 752.5→63.5 (-689), y 177→409.5 (+232,5)
+  MISURA span «lumo-cli» #3: 72×20 → 74×28.5
+  CARATTERE span «lumo-cli» #3: JetBrains Mono 700 15px → Inter 400 19px
+  COLORE span «lumo-cli» #3: rgb(228, 228, 231) → rgb(163, 163, 163)
+  MANCA span «v0.4.0» #2: era a 833.5,177, 54×20
+  COLORE span «·»: rgb(121, 121, 124) → rgb(122, 122, 125)
+  COLORE span «·» #2: rgb(121, 121, 124) → rgb(122, 122, 125)
+  COLORE span «~/project»: rgb(121, 121, 124) → rgb(122, 122, 125)
+  SPOSTATO span «/help commands · @file attach · ! shell · ⇧⇥ mod»: y 225→223 (-2)
+  MISURA span «/help commands · @file attach · ! shell · ⇧⇥ mod»: 567×20 → 607×24
+  COLORE span «/help commands · @file attach · ! shell · ⇧⇥ mod»: rgb(121, 121, 124) → rgb(122, 122, 125)
+  COLORE p «1 # Setup»: rgb(121, 121, 124) → rgb(122, 122, 125)
+  MISURA p «Allow ? [ ]es / [ ]o / [ ]lways for edit / [ ] a»: 704×50 → 704×52
+  SPOSTATO span «◆»: x 655.5→76.5 (-579), y 553→716.5 (+163,5)
+  MISURA span «◆»: 9×24 → 16×21
+  CARATTERE span «◆»: JetBrains Mono 400 15px → JetBrains Mono 400 13px
+  COLORE span «│»: rgb(121, 121, 124) → rgb(122, 122, 125)
+  COLORE span «mode»: rgb(121, 121, 124) → rgb(122, 122, 125)
+  COLORE span «(⇧⇥)»: rgb(121, 121, 124) → rgb(122, 122, 125)
+  COLORE span «│» #2: rgb(121, 121, 124) → rgb(122, 122, 125)
+  COLORE span «▱▱▱▱»: rgb(121, 121, 124) → rgb(122, 122, 125)
+  COLORE span «▱▱▱▱▱»: rgb(121, 121, 124) → rgb(122, 122, 125)
+  COLORE span «README.md»: rgb(138, 135, 133) → rgb(141, 138, 136)
+  MANCA p «Enter to apply the edit or to keep the original »: era a 638.5,666, 738×39
+  MANCA code «y»: era a 675.5,666, 8×18
+  MANCA code «n»: era a 808.5,666, 8×18
+  MANCA code «/mode»: era a 1147,666, 39×18
+  MANCA div#seguito: era a 0,769, 1440×956.5
+  MANCA p «[direzione: sotto il primo schermo la pagina non»: era a 63.5,847, 1313.5×19.5
+  IN PIÙ header.testata.entra: a 0,0, 1440×72
+  IN PIÙ span «v0.18.2»: a 203.5,26.5, 56×18
+  IN PIÙ a «Install lumo-cli»: a 528.5,27.5, 93×17
+  IN PIÙ a «Agent benchmark»: a 645.5,27.5, 118×17
+  IN PIÙ h1 «, an unofficial terminal agent for Proton Lumo»: a 63.5,136, 527×249.5
+  IN PIÙ p «is independent and unaffiliated with Proton. Rea»: a 63.5,409.5, 527×114
+  IN PIÙ a.stato-progetto.entra: a 63.5,707.5, 527×63.5
+  IN PIÙ span «lumo-cli v0.18.2»: a 92.5,717.5, 128×17
+  IN PIÙ span «Blind grade /10»: a 220.5,716.5, 192×21
+  IN PIÙ strong «8.6»: a 340.5,717.5, 24×17
+  IN PIÙ span «of 4»: a 388.5,716.5, 96×21
+  IN PIÙ strong «2»: a 412.5,717.5, 8×17
+  IN PIÙ time «Dec 21, 2026»: a 76.5,742.5, 96×17
+  IN PIÙ span «Unofficial»: a 172.5,741.5, 128×21
+  IN PIÙ span «See benchmark»: a 457.5,741.5, 120×21
+  IN PIÙ span «↓» #2: a 569.5,742.5, 8×17
+  IN PIÙ span «lumo-cli» #4: a 752.5,177, 72×20
+  IN PIÙ span «v0.18.2» #2: a 833.5,177, 63×20
+  IN PIÙ button «s»: a 808.5,457, 19×26
+  IN PIÙ span «◆» #2: a 655.5,553, 9×24
+  IN PIÙ p «Try y to apply the edit, n to decline, or switch»: a 638.5,666, 738×19.5
+  IN PIÙ section.tratto.tratto--terminale: a 0,835, 1440×464
+  si muove, non confrontato: span «_»
+CONFRONTO 390×844: 79 differenze su 32 cose nello schermo · pixel diversi 25,75%
+  SPOSTATE 4 cose della stessa quantità, y -177,5 px: div.riga-comando · code «npm install -g @brianidavide/lumo-cli» · button.copia …
+  SPOSTATE 12 cose della stessa quantità, y -209,5 px: div.finestra · h2 «An example of approving a file edit» · span «lumo-max» …
+  MANCA span «v0.4.0»: era a 92,26.5, 48×18
+  MANCA h1 «Unofficial terminal agent for Proton Lumo»: era a 20,104, 350×112.5
+  SPOSTATO span «lumo-cli» #2: y 100→77 (-23)
+  MISURA span «lumo-cli» #2: 136.5×44 → 122.5×39
+  CARATTERE span «lumo-cli» #2: Inter 650 36px → Inter 650 32px
+  MANCA span «|»: era a 164.5,100, 11×44
+  MANCA p «lumo-cli is an independent project with no affil»: era a 20,240.5, 350×142.5
+  MANCA a «Install for Linux, macOS or Windows»: era a 20,415, 350×50
+  SPOSTATO span «↓»: x 331→349 (+18), y 428→254.5 (-173,5)
+  MISURA span «↓»: 14×24 → 8×17
+  CARATTERE span «↓»: Inter 600 16px → JetBrains Mono 400 13px
+  COLORE span «↓»: rgb(24, 23, 22) → rgb(192, 132, 252)
+  MISURA div.finestra: 350×416.5 → 350×477.5
+  COLORE h2 «An example of approving a file edit»: rgb(121, 121, 124) → rgb(122, 122, 125)
+  SPOSTATO span «◆»: x 37→33 (-4), y 646.5→229 (-417,5)
+  MISURA span «◆»: 8×17 → 16×21
+  COLORE span «◆»: rgb(192, 132, 252) → rgb(139, 92, 246)
+  MANCA span «v0.4.0» #2: era a 125,646.5, 48×17
+  COLORE span «·»: rgb(121, 121, 124) → rgb(122, 122, 125)
+  COLORE span «·» #2: rgb(121, 121, 124) → rgb(122, 122, 125)
+  COLORE span «~/project»: rgb(121, 121, 124) → rgb(122, 122, 125)
+  SPOSTATO span «›»: y 704→495 (-209)
+  SPOSTATO span «Change the README.md heading from “Setup” to “In»: y 704→495 (-209)
+  COLORE p «1 # Setup»: rgb(121, 121, 124) → rgb(122, 122, 125)
+  SPOSTATO p «@@ -1,1 +1,1 @@»: y 807→598 (-209)
+  IN PIÙ header.testata.entra: a 0,0, 390×72
+  IN PIÙ span «v0.18.2»: a 92,26.5, 56×18
+  IN PIÙ button.menu__pulsante: a 227,14, 44×44
+  IN PIÙ h1 «, an unofficial terminal agent for Proton Lumo»: a 20,80, 350×100
+  IN PIÙ a.stato-progetto.entra: a 20,220, 350×63.5
+  IN PIÙ span «Blind grade /10»: a 49,229, 168×21
+  IN PIÙ strong «8.6»: a 145,230, 24×17
+  IN PIÙ span «of 4»: a 193,229, 96×21
+  IN PIÙ strong «2»: a 217,230, 8×17
+  IN PIÙ span «Unofficial»: a 9,253.5, 128×21
+  IN PIÙ span «See benchmark»: a 237,253.5, 120×21
+  IN PIÙ span «◆» #2: a 37,437, 8×17
+  IN PIÙ span «v0.18.2» #2: a 125,437, 56×17
+  IN PIÙ p «+# Installation»: a 37,639.5, 316×21
+  IN PIÙ p «Allow ? [ ]es / [ ]o / [ ]lways for edit / [ ] a»: a 37,660, 316×68.5
+  IN PIÙ span «?»: a 37,662, 8×17
+  IN PIÙ span «edit README.md»: a 101,662, 112×17
+  IN PIÙ button «y»: a 245,660, 18×23
+  IN PIÙ button «n»: a 319,660, 18×23
+  IN PIÙ button «a»: a 61,683, 18×23
+  IN PIÙ button «f»: a 231,683, 18×23
+  IN PIÙ button «s»: a 141,706, 18×23
+  IN PIÙ div.tasti: a 21,753, 348×61
+  IN PIÙ button «y» #2: a 33,762, 50.5×44
+  IN PIÙ button «n» #2: a 87.5,762, 50.5×44
+  IN PIÙ button «a» #2: a 142.5,762, 50.5×44
+  IN PIÙ button «f» #2: a 197,762, 50.5×44
+  IN PIÙ button «s» #2: a 251.5,762, 50.5×44
+  IN PIÙ button «⇧⇥»: a 306.5,762, 50.5×44
+  IN PIÙ div.stato: a 21,814, 348×44
+  IN PIÙ span «◆» #3: a 37,824, 8×21
+  IN PIÙ span «lumo-max» #2: a 53,824, 64×21
+  IN PIÙ span «│»: a 125,824, 8×21
+  IN PIÙ span «ask» #2: a 146,824, 24×21
+  IN PIÙ span «│» #2: a 183,824, 8×21
+  IN PIÙ span «3%»: a 199,824, 74×21
+  IN PIÙ span «▰»: a 199,825, 10×17
+  IN PIÙ span «▱▱▱▱»: a 209,825, 40×17
+  si muove, non confrontato: span «_»
+Il confronto con la scelta non regge a 2 misure (foto e differenze in /workspace/LUMO CLI/design/revisione-2026-12-21/giudizio/confronta-scelta)

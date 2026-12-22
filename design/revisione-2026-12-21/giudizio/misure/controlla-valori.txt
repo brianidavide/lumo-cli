@@ -1,0 +1,15 @@
+TRACCIATO durata --pausa-riga 110ms: nel campo misurato (75-6000 ms)
+TRACCIATO durata --pausa-pensiero 900ms: nel campo misurato (75-6000 ms)
+TRACCIATO durata --durata-traccia 1200ms: nel campo misurato (75-6000 ms)
+TRACCIATO durata --lampeggio 1060ms: nel campo misurato (75-6000 ms)
+TRACCIATO durata --durata-viaggio 1600ms: nel campo misurato (75-6000 ms)
+TRACCIATO durata --ritardo-vista 200ms: nel campo misurato (75-6000 ms)
+TRACCIATO durata --durata-copia 2500ms: nel campo misurato (75-6000 ms)
+TRACCIATO durata --durata-errore 6000ms: nel campo misurato (75-6000 ms)
+TRACCIATO colore --colore-evidenza #392c5c: variante della tinta di #cfb8ff (dich-fashion)
+TRACCIATO durata --durata-barra 1040ms: nel campo misurato (75-6000 ms)
+STILE DI DEFAULT colore --colore-testo #f5f0eb: fondo chiaro caldo, crema o carta (giudizio.md, parte E); viene da base: #f5f0eb (ottografie, jesko-jets, suno-studio, dich-fashion): il giudice lo guarda
+STILE DI DEFAULT colore --colore-accento #8b5cf6: viola o indaco (giudizio.md, parte E); viene da variante della tinta di #cfb8ff (dich-fashion): il giudice lo guarda
+STILE DI DEFAULT colore --colore-accento-chiaro #c084fc: viola o indaco (giudizio.md, parte E); viene da variante della tinta di #ecddff (aws-builder): il giudice lo guarda
+STILE DI DEFAULT carattere --font-testo Inter: carattere di default dei modelli (Inter, Roboto, Arial, di sistema, Space Grotesk) (giudizio.md, parte E); viene da misurato in shopify-renaissance, tailscale: il giudice lo guarda
+riepilogo: 19 colori e 2 caratteri; 19 tracciati, 2 dichiarati, 0 senza fonte

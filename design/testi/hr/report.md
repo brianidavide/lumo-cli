@@ -40,3 +40,9 @@ Izraz »ocjena naslijepo« označava ocjenu rada iz kojeg je uklonjeno ime agent
 ## Aggiornamento 20/12 (benchmark 0.18)
 
 U oba bloka provjereni su redoslijed odlomaka, poveznica na README te četiri retka tablice s osam brojčanih vrijednosti. Ocjene i prosječna mjesta imaju decimalni zarez, a model i pristup zapisani su kao u izvorniku. Izraz »upisane izravno u kôd« opisuje kako su brojke dospjele na nadzornu ploču. Alat `controlli.py` ne podržava hrvatski. Ručno su provjerene ocjene svakog ocjenjivača, datumi ponovno upotrijebljenih izvođenja i razlika između izmjerenih rezultata i planiranih provjera. Otvorenih pitanja nema.
+
+## Aggiornamento 21/12 (sito nuovo)
+
+Upute zadržavaju obraćanje u množini i izraz „ocjena naslijepo”. Ručno su provjereni nazivi zadataka, stilske oznake dokumenata te razlika između kvote paketa i API kredita.
+
+105/105 · Provjereni su redoslijed, naredbe, predlošci i broj riječi. Jezična je provjera ručna jer controlli.py ne podržava hrvatski.

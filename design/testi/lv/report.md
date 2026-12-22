@@ -38,3 +38,9 @@ Pārbaudīti septiņi lapas bloki un viena mainītā rinda failā `llms.txt`. Ta
 ## Aggiornamento 20/12 (benchmark 0.18)
 
 Abi atjauninātie bloki pārlasīti un salīdzināti ar angļu tekstu, jo `controlli.py` neatbalsta latviešu valodu. Sakrīt rindkopu skaits, tabulas četras datu rindas, visas astoņas vidējo vērtējumu un vietu vērtības un README saites adrese. Frāze *hardcoded dashboard figures* atveidota, norādot, ka informācijas paneļa skaitļi bija ierakstīti tieši kodā. Neatrisinātu jautājumu nav.
+
+## Aggiornamento 21/12 (sito nuovo)
+
+Norādījumos saglabāta pieklājības daudzskaitļa forma un nosaukums “aklais vērtējums”. Ar angļu avotu salīdzināti visi 105 bloki, arī uzdevumu nosaukumi, apstiprinājumu nosacījumi un plāna kvotas atšķirība no API kredītiem. Komandas un mainīgie pārbaudīti automātiski. `controlli.py` latviešu valodu neatbalsta.
+
+Jaunajos blokos ir 601 vārdi.

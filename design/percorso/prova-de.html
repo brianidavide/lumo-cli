@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr"><head>
 <meta charset="utf-8">
+<meta name="lumo-cli-version" content="0.18.2">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="text-scale" content="scale">
 <title>[de] prova di lunghezza · lumo-cli | Unofficial terminal agent for Proton Lumo</title>
@@ -29,8 +30,8 @@
 <meta name="twitter:description" content="Read and edit local files with Proton Lumo on Linux, macOS or Windows. This independent CLI uses your Lumo plan by default or a Lumo API key billed in credits.">
 <meta name="twitter:image" content="https://brianidavide.github.io/lumo-cli/assets/og.png">
 <meta name="twitter:image:alt" content="lumo-cli. Unofficial terminal agent for Proton Lumo.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.12.0","description":"An unofficial terminal agent for developers who use Proton Lumo. It reads and edits files, searches code and runs shell commands. Use your Lumo plan or a Lumo API key.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"lumo-cli software download","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/","inLanguage":"en","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does lumo-cli cost anything or require API credits?","acceptedAnswer":{"@type":"Answer","text":"The CLI is free and open source. By default it shares the Lumo web app’s plan quota. Using a Lumo API key spends API credits."}},{"@type":"Question","name":"Who handles my Proton password?","acceptedAnswer":{"@type":"Answer","text":"You sign in with Proton in a browser. Proton handles your password, two-factor authentication and passkeys. The CLI receives session tokens."}},{"@type":"Question","name":"Where does the CLI keep my sign-in tokens?","acceptedAnswer":{"@type":"Answer","text":"The CLI uses macOS Keychain or Linux Secret Service when available. On Windows or without a keychain, it saves tokens in ~/.config/lumo-cli/session.json. A saved Lumo API key uses the same store, with api-key.json for file storage. Run lumo-cli status to check the store."}}],"url":"https://brianidavide.github.io/lumo-cli/","inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.18.2","description":"An unofficial terminal agent for Proton Lumo. It reads and edits files, searches code and the web, and runs shell commands for writing, research and development. Use your Lumo plan or a Lumo API key.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"lumo-cli software download","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/","inLanguage":"en","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does lumo-cli cost anything or require API credits?","acceptedAnswer":{"@type":"Answer","text":"The CLI is free and open source. By default it shares the Lumo web app’s plan quota. Using a Lumo API key spends API credits."}},{"@type":"Question","name":"Who handles my Proton password?","acceptedAnswer":{"@type":"Answer","text":"You sign in with Proton in a browser. Proton handles your password, two-factor authentication and passkeys. The CLI receives session tokens."}},{"@type":"Question","name":"Where does the CLI keep my sign-in tokens?","acceptedAnswer":{"@type":"Answer","text":"The CLI uses macOS Keychain or Linux Secret Service when available. On Windows or without a keychain, it saves tokens in ~/.config/lumo-cli/session.json. A saved Lumo API key uses the same store, with api-key.json for file storage. Run lumo-cli status to check the store."}},{"@type":"Question","name":"Does Proton make lumo-cli?","acceptedAnswer":{"@type":"Answer","text":"No, lumo-cli is independent and its interface is in English. Report CLI issues on the project’s GitHub tracker."}},{"@type":"Question","name":"How do I update lumo-cli?","acceptedAnswer":{"@type":"Answer","text":"Run lumo-cli --version for the installed version and lumo-cli update --check for available releases. Run lumo-cli update to replace the executable or see the npm command."}},{"@type":"Question","name":"Can I use a local model?","acceptedAnswer":{"@type":"Answer","text":"Use --provider for Ollama or another compatible service. The session runs without Lumo encryption, plan quota, web search or image generation."}},{"@type":"Question","name":"Does generating images use message quota?","acceptedAnswer":{"@type":"Answer","text":"Image generation has a separate allowance."}},{"@type":"Question","name":"What can interrupt a task?","acceptedAnswer":{"@type":"Answer","text":"A task can stop when the Lumo plan’s daily message quota runs out. Changes to the service behind the Lumo web app can also interrupt lumo-cli."}},{"@type":"Question","name":"What can lumo-cli access?","acceptedAnswer":{"@type":"Answer","text":"Lumo can read and edit files and run shell commands without a sandbox. By default, ask prompts before edits and commands, while plan allows only reading and searching."}},{"@type":"Question","name":"Does lumo-cli run on Windows?","acceptedAnswer":{"@type":"Answer","text":"Yes, the Windows x64 executable runs without Node.js. Scheduled tasks are available only on Linux and macOS."}},{"@type":"Question","name":"How does lumo-cli compare?","acceptedAnswer":{"@type":"Answer","text":"The benchmark compares lumo-cli with Claude Code, Codex and Lumo Code on the same tasks. It gives each judge’s grades and the results by task."}}],"url":"https://brianidavide.github.io/lumo-cli/","inLanguage":"en"}</script>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="componenti.css">
@@ -41,30 +42,31 @@
 <a class="salta" href="#principale">Skip to contentun</a>
 
 <header class="testata entra" style="--i:0">
-  <a class="marchio" href="./" aria-label="lumo-cli v0.12.0">
+  <a class="marchio" href="./" aria-label="lumo-cli v0.18.2">
     <span class="marchio__gatto" aria-hidden="true"> /\_/\
 ( •ᴥ• )</span>
-    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.12.0</span></span>
+    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.18.2</span></span>
   </a>
   <div class="testata__voci">
     <nav class="menu" aria-label="Page sections" data-aperto="false">
-      <button class="menu__pulsante" type="button" aria-expanded="false" aria-controls="sezioni" aria-label="Sections"><span class="menu__icona" aria-hidden="true"><span></span><span></span></span></button>
+      <ul class="testata__fisse"><li class="testata__fissa" data-fissa="installtitle"><a href="#installtitle">Installke lumo-cli</a></li><li class="testata__fissa" data-fissa="benchmarktitle"><a href="#benchmarktitle">Agentli benchmarksch</a></li></ul>
+      <button class="menu__pulsante" type="button" aria-expanded="false" aria-controls="sezioni"><span class="menu__icona" aria-hidden="true"><span></span><span></span></span><span class="menu__nome">Sectionsier</span></button>
       <ul class="testata__sezioni" id="sezioni">
-        <li class="testata__voce--menu"><a href="#installtitle">[de] Installke lumo-cli</a></li>
-        <li><a href="#starttitle">[de] Firstli sessionsc</a></li>
-        <li class="testata__voce--menu"><a href="#exampletitle">[de] Exampleie edit</a></li>
-        <li><a href="#permissionstitle">[de] Permissionsunge</a></li>
-        <li><a href="#datatitle">[de] Data and storageke</a></li>
-        <li class="testata__voce--menu"><a href="#integrationstitle">[de] Integrationslich</a></li>
-        <li class="testata__voce--menu"><a href="#quotatitle">[de] Modelssc and quotaie</a></li>
-        <li class="testata__voce--menu"><a href="#benchmarktitle">[de] Benchmarkung</a></li>
+        <li><a href="#installtitle">[de] Installun lumo-cli</a></li>
+        <li><a href="#benchmarktitle">[de] Agentke benchmarklic</a></li>
+        <li><a href="#starttitle">[de] Firstsc sessionie</a></li>
+        <li><a href="#exampletitle">[de] Exampleun edit</a></li>
+        <li><a href="#permissionstitle">[de] Permissionskeit</a></li>
+        <li><a href="#quotatitle">[de] Modelsli and quotasc</a></li>
+        <li><a href="#datatitle">[de] Data and storageie</a></li>
+        <li><a href="#integrationstitle">[de] Integrationsunge</a></li>
         <li><a href="#faqtitle">[de] FAQ</a></li>
       </ul>
     </nav>
     <div class="lingua" data-aperto="false">
       <button class="lingua__pulsante" type="button" aria-expanded="false" aria-controls="lingue">
         <span class="lingua__etichetta">Page language</span>
-        <span>English</span>
+        <span class="lingua__nome">English</span><span class="lingua__codice" aria-hidden="true">EN</span>
         <span class="lingua__freccia" aria-hidden="true">▾</span>
       </button>
       <ul class="lingua__elenco" id="lingue">
@@ -103,9 +105,19 @@
   <div class="eroe__testo">
     <h1 class="titolo entra" id="titolo" style="--i:1">[de] <span class="titolo__nome">lumo-cli</span>, an unofficialkeitterminallic agentsc for Protonie Lumo</h1>
     <p class="guida entra" style="--i:2"><span class="intero">lumo-cli</span> is independentunge and unaffiliatedkeit with Protonli. Read and edit projectsc filesie, searchun code and run commandskei with your Lumo plan or a Lumo API key. This guideli coverssc v0.12.0.</p>
+    <div class="eroe__avvio">
     <div class="azioni entra" style="--i:3">
       <a class="comando" href="#installtitle">Installie for Linuxun, macOSke or Windowsli <span class="comando__freccia" aria-hidden="true">↓</span></a>
       <div class="riga-comando"><code class="riga-comando__testo" id="cmd-npm">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm" aria-label="Copy to clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+    </div>
+    <a class="stato-progetto entra" style="--i:4" href="#benchmarktitle" data-striscia="">
+      <span class="stato-progetto__dentro"><span class="t-viola stato-progetto__rombo" aria-hidden="true">◆</span><span class="stato-progetto__voce stato-progetto__voce--versione"><span>lumo-cli v0.18.2</span></span>
+      <span class="stato-progetto__voce stato-progetto__voce--dopo-versione">Blindsc gradeie <strong class="stato-progetto__cifra">8.6</strong>/10</span>
+      <span class="stato-progetto__voce"><strong class="stato-progetto__cifra">2</strong> of 4</span>
+      <span class="stato-progetto__voce stato-progetto__data"><time datetime="2026-12-21">Dec 21, 2026</time></span>
+      <span class="stato-progetto__voce">Unofficialunge</span>
+      <span class="stato-progetto__vai">See benchmarkkei <span aria-hidden="true">↓</span></span></span>
+    </a>
     </div>
   </div>
 
@@ -120,8 +132,8 @@
           <span class="banner__largo banner__gatto"><span class="t-violetto">  /\_/\  </span>
 <span class="t-viola"> ( •ᴥ• ) </span>
 <span class="t-viola"> ╰─────╯ </span></span>
-          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.12.0</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner="">ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
-          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.12.0</span>
+          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.2</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner="">ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
+          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.2</span>
 lumo-max <span class="t-debole">·</span> <span data-modo-banner="">ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span>
         </div>
         <div data-righe="">
@@ -157,7 +169,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner="">ask</span> <
       <span class="file__nome">README.md</span>
       <span class="file__righe"><span class="file__riga file__riga--prima"># Setup</span><span class="file__riga file__riga--dopo" aria-hidden="true"># Installation</span></span>
     </div>
-    <p class="sessione__nota">Try y to applysc the edit, n to declineie, or switchun modeske to see when the CLI asks.</p>
+    <p class="sessione__nota">Try y to applyli the edit, n to declinesc, or switchie modesun to see when the CLI asks.</p>
     <p class="solo-lettori" id="esempio-descrizione">Suppose README.md contains only # Setup. In ask mode, enter this request. The CLI shows the change and asks for permission.</p>
   </div>
 </section>
@@ -166,7 +178,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner="">ask</span> <
 <section class="tratto tratto--terminale" aria-labelledby="installtitle" data-tratto="">
   <div class="tratto__dentro installa">
     <div class="tratto__testa">
-      <h2 class="tratto__titolo" id="installtitle">[de] Installli <span class="intero">lumo-cli</span></h2>
+      <h2 class="tratto__titolo" id="installtitle">[de] Installke <span class="intero">lumo-cli</span></h2>
     </div>
     <div class="schede" data-schede="">
       <div class="schede__elenco" role="tablist" aria-label="Install lumo-cli">
@@ -176,13 +188,13 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner="">ask</span> <
       </div>
       <div class="schede__pannelli">
         <div class="schede__pannello" role="tabpanel" id="p-npm" aria-labelledby="s-npm" tabindex="0">
-          <p>Installsc the publishedier npm packageun with Node.js 22 or laterke.</p>
+          <p>Installli the publishedsch npm packageie with Node.js 22 or laterun.</p>
           <div class="riga-comando riga-comando--largo"><code class="riga-comando__testo" id="cmd-npm-2">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm-2" aria-label="Copy to clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
         </div>
         <div class="schede__pannello" role="tabpanel" id="p-arch" aria-labelledby="s-arch" tabindex="0">
-          <p>To installli withoutsc Node.js, <a href="https://github.com/brianidavide/lumo-cli/releases/tag/v0.12.0">downloadier the v0.12.0 archiveun for your systemke</a>.</p>
+          <p>To installke withoutli Node.js, <a href="https://github.com/brianidavide/lumo-cli/releases/latest">downloadsch the v0.12.0 archiveie for your systemun</a>.</p>
           <table class="archivi">
-            <thead><tr><th scope="col">Systemli</th><th scope="col">Archivesc endingie</th></tr></thead>
+            <thead><tr><th scope="col">Systemke</th><th scope="col">Archiveli endingsc</th></tr></thead>
             <tbody>
               <tr><td>Linux x64</td><td><code>linux-x64.tar.gz</code></td></tr>
               <tr><td>Linux arm64</td><td><code>linux-arm64.tar.gz</code></td></tr>
@@ -190,11 +202,11 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner="">ask</span> <
               <tr><td>Windows x64</td><td><code>windows-x64.zip</code></td></tr>
             </tbody>
           </table>
-          <p>Unpackun the archiveke. Put <code>lumo-cli</code> (<code>lumo-cli.exe</code> on Windows) on your PATH. If macOSli blockssc the firstie launchun, run this from the executable’s folderke.</p>
+          <p>Unpackie the archiveun. Put <code>lumo-cli</code> (<code>lumo-cli.exe</code> on Windows) on your PATH. If macOSke blocksli the firstsc launchie, run this from the executable’s folderun.</p>
           <div class="riga-comando riga-comando--largo"><code class="riga-comando__testo" id="cmd-xattr">xattr -d com.apple.quarantine lumo-cli</code><button class="copia" type="button" data-copia="cmd-xattr" aria-label="Copy to clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
         </div>
         <div class="schede__pannello" role="tabpanel" id="p-src" aria-labelledby="s-src" tabindex="0">
-          <p>Buildli this editionsc from sourceie with Node.js 22 or laterun.</p>
+          <p>Buildke this editionli from sourcesc with Node.js 22 or laterie.</p>
           <div class="blocco-comandi"><pre><code id="cmd-src">git clone --branch v0.12.0 https://github.com/brianidavide/lumo-cli.git
 cd lumo-cli
 npm install
@@ -206,32 +218,156 @@ npm link</code></pre><button class="copia" type="button" data-copia="cmd-src" ar
   </div>
 </section>
 
-<!-- 2. Prima sessione: i passi a sinistra, il terminale che li stampa a destra -->
+<!-- 2. Benchmark: quanto funziona, subito dopo l'installazione; tutti i numeri da assets/benchmark.json -->
+<section class="tratto tratto--superficie" aria-labelledby="benchmarktitle" data-tratto="">
+  <div class="tratto__dentro banco">
+    <div class="banco__testa">
+      <h2 class="tratto__titolo" id="benchmarktitle">[de] Agentunbenchmarkkei</h2>
+      <p class="banco__quando"><time datetime="2026-12-21">Dec 21, 2026</time> · Each agentli gets the same requestsc in a freshie folderun with no time limitke. Judgesli gradesc the work blindie.</p>
+    </div>
+    <div class="banco__classifica">
+      <div class="finestra finestra--classifica" data-classifica="">
+        <div class="finestra__barra">
+          <span class="finestra__titolo" id="classifica-tit">Blind grade (0–10)</span>
+          <div class="scelta-modo scelta-giudice" role="radiogroup" aria-label="Select benchmark judges">
+          <button class="modo" type="button" role="radio" aria-checked="true" data-giudice-scelto="both"><span class="modo__nome">Both judges</span></button>
+          <button class="modo" type="button" role="radio" aria-checked="false" tabindex="-1" data-giudice-scelto="claude"><span class="modo__segno modo__segno--solido" aria-hidden="true"></span><span class="modo__nome">Claude Code</span></button>
+          <button class="modo" type="button" role="radio" aria-checked="false" tabindex="-1" data-giudice-scelto="codex"><span class="modo__segno modo__segno--tratteggiato" aria-hidden="true"></span><span class="modo__nome">Codex</span></button>
+        </div>
+        </div>
+        <div class="classifica__scala" aria-hidden="true"><span style="--g:0">0</span><span style="--g:5">5</span><span style="--g:10">10</span><span class="classifica__intest">Averageun rank</span></div>
+        <ol class="classifica" aria-labelledby="classifica-tit" aria-describedby="classifica-nota">
+          <li class="classifica__riga" data-agente="claude" data-voto="8.8" data-claude="8.7" data-codex="9" style="--v:8.8;--i:0">
+            <span class="classifica__chi"><span class="classifica__nome">Claudeke Code <span class="classifica__versione">2.1.353</span></span><span class="classifica__modello">Opus</span></span>
+            <span class="barra" aria-hidden="true"><span class="barra__piena"></span><span class="barra__giudice barra__giudice--solido" data-giudice="claude" style="--g:8.7"></span><span class="barra__giudice barra__giudice--tratteggiato" data-giudice="codex" style="--g:9"></span></span>
+            <span class="classifica__voto"><span data-voto-testo="">8.8</span><span class="solo-lettori"> / 10 (Claude Code 8.7, Codex 9.0)</span></span>
+            <span class="classifica__posto">1.8</span>
+          </li>
+          <li class="classifica__riga classifica__riga--noi" data-agente="lumo-cli" data-voto="8.6" data-claude="8.2" data-codex="9" style="--v:8.6;--i:1">
+            <span class="classifica__chi"><span class="classifica__nome">lumo-cli <span class="classifica__versione">0.18.2</span></span><span class="classifica__modello">lumo-max, Lumo plan</span></span>
+            <span class="barra" aria-hidden="true"><span class="barra__piena"></span><span class="barra__giudice barra__giudice--solido" data-giudice="claude" style="--g:8.2"></span><span class="barra__giudice barra__giudice--tratteggiato" data-giudice="codex" style="--g:9"></span></span>
+            <span class="classifica__voto"><span data-voto-testo="">8.6</span><span class="solo-lettori"> / 10 (Claude Code 8.2, Codex 9.0)</span></span>
+            <span class="classifica__posto">2.4</span>
+          </li>
+          <li class="classifica__riga" data-agente="codex" data-voto="8.4" data-claude="7.3" data-codex="9.4" style="--v:8.4;--i:2">
+            <span class="classifica__chi"><span class="classifica__nome">Codexli CLI <span class="classifica__versione">0.179.0</span></span><span class="classifica__modello">gpt-6.2-astra, effortsc high</span></span>
+            <span class="barra" aria-hidden="true"><span class="barra__piena"></span><span class="barra__giudice barra__giudice--solido" data-giudice="claude" style="--g:7.3"></span><span class="barra__giudice barra__giudice--tratteggiato" data-giudice="codex" style="--g:9.4"></span></span>
+            <span class="classifica__voto"><span data-voto-testo="">8.4</span><span class="solo-lettori"> / 10 (Claude Code 7.3, Codex 9.4)</span></span>
+            <span class="classifica__posto">2.3</span>
+          </li>
+          <li class="classifica__riga" data-agente="lumocode" data-voto="7.3" data-claude="6.8" data-codex="7.8" style="--v:7.3;--i:3">
+            <span class="classifica__chi"><span class="classifica__nome">Lumo Code <span class="classifica__versione">0.6.10</span></span><span class="classifica__modello">lumo-max, Lumo API key</span></span>
+            <span class="barra" aria-hidden="true"><span class="barra__piena"></span><span class="barra__giudice barra__giudice--solido" data-giudice="claude" style="--g:6.8"></span><span class="barra__giudice barra__giudice--tratteggiato" data-giudice="codex" style="--g:7.8"></span></span>
+            <span class="classifica__voto"><span data-voto-testo="">7.3</span><span class="solo-lettori"> / 10 (Claude Code 6.8, Codex 7.8)</span></span>
+            <span class="classifica__posto">3.5</span>
+          </li>
+        </ol>
+        <p class="classifica__legenda" id="classifica-nota"><span><span class="modo__segno modo__segno--solido" aria-hidden="true"></span> Gradeie from Claudeun Code</span> <span><span class="modo__segno modo__segno--tratteggiato" aria-hidden="true"></span> Gradeke from Codexli</span></p>
+      </div>
+    </div>
+    <div class="banco__metodo">
+      <h3 class="banco__sottotitolo">How we measuresc</h3>
+      <div id="banco-metodo">
+      <dl class="metodo">
+          <div><dt>Tasksie</dt><dd><strong>10</strong> × 2 <span class="metodo__nota">Runs per agentun</span></dd></div>
+          <div><dt>Jobs and judgementskeit</dt><dd><strong>80</strong> · <strong>40</strong></dd></div>
+          <div><dt>Blindli judgessc</dt><dd>Claudeie Code · Codexun</dd></div>
+          <div><dt>Gradedke on</dt><dd>Correctnesslich, completenessscha, care, honestyie, usefulnessunge</dd></div>
+          <div><dt>Automatickei checksli</dt><dd>Hiddensc testsie checkun code. Browserke checksli measuresc pagesie at phoneun widthke.</dd></div>
+          <div class="metodo__limite"><dt>Limitsli</dt><dd>Both judgessc competedier, and each agentun ran only a smallke numberli of trialssc.</dd></div>
+        </dl>
+      <p class="banco__link"><a href="https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark">Full benchmarkier methodsun and resultske</a></p>
+      </div>
+    </div>
+    <div class="banco__storia">
+      <h3 class="banco__sottotitolo"><span class="intero">lumo-cli</span> gradesli by versionsc</h3>
+      <ol class="storia">
+        <li class="storia__voce" style="--v:7.9"><span class="storia__versione">0.17.1</span><span class="barra barra--storia" aria-hidden="true"><span class="barra__piena"></span></span><span class="storia__voto">7.9</span></li>
+        <li class="storia__voce" style="--v:8.1"><span class="storia__versione">0.17.2</span><span class="barra barra--storia" aria-hidden="true"><span class="barra__piena"></span></span><span class="storia__voto">8.1</span></li>
+        <li class="storia__voce" style="--v:8.6"><span class="storia__versione">0.18.1</span><span class="barra barra--storia" aria-hidden="true"><span class="barra__piena"></span></span><span class="storia__voto">8.6</span></li>
+        <li class="storia__voce storia__voce--ultima" style="--v:8.6"><span class="storia__versione">0.18.2</span><span class="barra barra--storia" aria-hidden="true"><span class="barra__piena"></span></span><span class="storia__voto">8.6</span></li>
+      </ol>
+      <p class="storia__nota">Judgesie gradedun each versionke blindli in its own seriessc, and gradesie for identicalung work variedke by up to two tenthsli of a pointsc betweenie seriesun.</p>
+    </div>
+    <div class="banco__compiti">
+      <h3 class="banco__sottotitolo" data-richiudi="compiti-riquadro" data-n="10">Gradeske by task</h3>
+      <div class="compiti__riquadro" id="compiti-riquadro" tabindex="0" role="region" aria-label="Grades by task">
+        <table class="compiti">
+          <caption class="solo-lettori">Compare the agents’ blind grades for each task.</caption>
+          <thead><tr><th scope="col">Task</th><th scope="col" class="compiti__noi">lumo-cli</th><th scope="col">Claudeli Code</th><th scope="col">Codexsc CLI</th><th scope="col">Lumo Code</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="compiti__cosa">Cleanie up a messyun customerkei CSV file</span></th><td class="compiti__noi compiti__primo" style="--v:9.5"><span class="compiti__voto">9.5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.8"><span class="compiti__voto">8.8</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8"><span class="compiti__voto">8.0</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:6"><span class="compiti__voto">6.0</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Save a formattedlic communitysch post as a draftie</span></th><td class="compiti__noi" style="--v:9.2"><span class="compiti__voto">9.2</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:9.2"><span class="compiti__voto">9.2</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9.5"><span class="compiti__voto">9.5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:9.2"><span class="compiti__voto">9.2</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Countun overnightkei ordersli by date in Italysc</span></th><td class="compiti__noi" style="--v:8.5"><span class="compiti__voto">8.5</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9.5"><span class="compiti__voto">9.5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:9"><span class="compiti__voto">9.0</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:9"><span class="compiti__voto">9.0</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Fix the bank transferier importun and add a regressionkeit test</span></th><td class="compiti__noi" style="--v:8.5"><span class="compiti__voto">8.5</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9"><span class="compiti__voto">9.0<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.5"><span class="compiti__voto">7.5</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.2"><span class="compiti__voto">7.2</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Add inclusivelic date filterssc to the expenseie commandsung</span></th><td class="compiti__noi" style="--v:8"><span class="compiti__voto">8.0</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9.5"><span class="compiti__voto">9.5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8"><span class="compiti__voto">8.0</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.5"><span class="compiti__voto">8.5</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Writeke a laptopli policysc for employeesier to sign</span></th><td class="compiti__noi compiti__primo" style="--v:8.5"><span class="compiti__voto">8.5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.2"><span class="compiti__voto">8.2</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:8.5"><span class="compiti__voto">8.5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.2"><span class="compiti__voto">7.2</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Createun a PDF expenseke reportli with a chartsc and tableie</span></th><td class="compiti__noi compiti__primo" style="--v:8.5"><span class="compiti__voto">8.5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:8.5"><span class="compiti__voto">8.5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.2"><span class="compiti__voto">8.2</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:6.5"><span class="compiti__voto">6.5</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Chooseun a Node.js LTS releaseke usingli publishedsch supportie datesun</span></th><td class="compiti__noi" style="--v:8.5"><span class="compiti__voto">8.5</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9"><span class="compiti__voto">9.0<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.8"><span class="compiti__voto">7.8</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.2"><span class="compiti__voto">7.2</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Fix the bike workshop’s mobileke layoutli whilesc preservingieru desktopun</span></th><td class="compiti__noi compiti__primo" style="--v:8.8"><span class="compiti__voto">8.8<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.8"><span class="compiti__voto">7.8</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:8.8"><span class="compiti__voto">8.8<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:5"><span class="compiti__voto">5.0</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Buildke an offlineli salessc dashboardier from the CSV</span></th><td class="compiti__noi" style="--v:8"><span class="compiti__voto">8.0</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9"><span class="compiti__voto">9.0<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.8"><span class="compiti__voto">8.8</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.2"><span class="compiti__voto">7.2</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="banco__lavoro">
+      <h3 class="banco__sottotitolo">Work and speedun</h3>
+      <table class="lavoro">
+          <caption class="solo-lettori">Compare time, messages and automatic checks across each series of tasks.</caption>
+          <thead><tr><th scope="col">Agentke</th><th scope="col">Minutesli per 10 taskssc</th><th scope="col">Messagesier per 10 tasksun</th><th scope="col">Automatickei checksli passedsc</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Claudeie Code</th><td style="--q:0.48538011695906436"><span class="lavoro__cifra">8.3</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.7768595041322314"><span class="lavoro__cifra">94</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:1"><span class="lavoro__cifra">100%</span><span class="lavoro__barra" aria-hidden="true"></span></td></tr>
+            <tr class="lavoro__noi"><th scope="row">lumo-cli</th><td style="--q:1"><span class="lavoro__cifra">17.1</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.9173553719008265"><span class="lavoro__cifra">111</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.98"><span class="lavoro__cifra">98%</span><span class="lavoro__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row">Codexun CLI</th><td style="--q:0.47953216374269"><span class="lavoro__cifra">8.2</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.7851239669421488"><span class="lavoro__cifra">95</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.93"><span class="lavoro__cifra">93%</span><span class="lavoro__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row">Lumo Code</th><td style="--q:0.49707602339181284"><span class="lavoro__cifra">8.5</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:1"><span class="lavoro__cifra">121</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.93"><span class="lavoro__cifra">93%</span><span class="lavoro__barra" aria-hidden="true"></span></td></tr>
+          </tbody>
+        </table>
+    </div>
+    <div class="banco__perde">
+      <h3 class="banco__sottotitolo">Whereke <span class="intero">lumo-cli</span> stilllilosessc</h3>
+      <ul class="perde">
+          <li><span>The expenseie reportun gave a wrongke averageli and attributedscha a trendie to the wrongun categorykei.</span></li>
+          <li><span>The dashboardlic removedsc “duplicate” salesie rows withoutun instructionskeit.</span></li>
+          <li><span>The orderli code acceptedsch timestampsieru withoutun a time zone.</span></li>
+          <li><span>Acrosske the task seriesli, <span class="intero">lumo-cli</span> took the longestsc.</span></li>
+      </ul>
+    </div>
+    <div class="banco__tappe">
+      <h3 class="banco__sottotitolo" data-richiudi="banco-tappe" data-n="4">Benchmarkierroadmapun</h3>
+      <ol class="tappe" id="banco-tappe">
+          <li class="tappe__voce" data-stato="doing"><span class="tappe__stato"><span aria-hidden="true">◐</span> In progresskei</span><span class="tappe__cosa">Checkli reportsc figuresie and claimsun againstke the calculationslich.</span></li>
+          <li class="tappe__voce" data-stato="done"><span class="tappe__stato"><span aria-hidden="true">✓</span> Done</span><span class="tappe__cosa">Fewersc messagesier, shorterun benchmarkkei runs.</span></li>
+          <li class="tappe__voce" data-stato="doing"><span class="tappe__stato"><span aria-hidden="true">◐</span> In progresslic</span><span class="tappe__cosa">Help Lumo read smallsc digitsie in imagesun.</span></li>
+          <li class="tappe__voce" data-stato="planned"><span class="tappe__stato"><span aria-hidden="true">○</span> Plannedke</span><span class="tappe__cosa">Catchli invalidsc datesie in code and missingun headingke stylesli in documentssch.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Prima sessione: passi numerati a sinistra, il terminale che li stampa a destra; sotto, i comandi del lavoro -->
 <section class="tratto" aria-labelledby="starttitle" data-tratto="">
   <div class="tratto__dentro avvio">
     <div class="avvio__passi">
-      <h2 class="tratto__titolo" id="starttitle">[de] Sign in and startke a projectlisessionsc</h2>
-      <div class="passo" data-passo-avvio="login">
-        <p>Sign in from your projectie folderun.</p>
-        <div class="riga-comando"><code class="riga-comando__testo" id="cmd-login">lumo-cli login</code><button class="copia" type="button" data-copia="cmd-login" aria-label="Copy to clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-        <p>Followke the link on any deviceli. Returnsc to the terminalier afterun signingke in. If the CLI timesli out aftersc ten minutesie, run the commandun againke.</p>
-      </div>
-      <div class="passo" data-passo-avvio="status">
-        <p>Checkli the modelssc and, on a Lumo plan, the remainingier messagesung. Then startke a sessionli.</p>
-        <div class="blocco-comandi"><pre><code id="cmd-run">lumo-cli status
-lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" aria-label="Copy to clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-        <p>Duringsc a replyie, Enterun sendske a correctionlich aftersc the currentie tool finishesung. If the replyke has endedli, the correctionscha becomesie the next promptun. Alt+Enter queueske text for the next replyli. Esc stopssc the currentie replyun.</p>
-        <p>Ctrl+V attacheskei a clipboardlic imagesc (Linux needsie <code>wl-paste</code> or <code>xclip</code>). Long pastesun fold onscreenkei and reachli Lumo in full. The terminalsch titleie indicatesung activitykei. By defaultli, repliessc longerie than ten secondsun ring the bell.</p>
-      </div>
-      <div class="passo" data-passo-avvio="lavoro">
-        <p>Attachke PDFs or Officeli filessc (DOCX, ODT, XLSX, ODS or RTF) with <code>@path</code>. The CLI extractsier theirun text and can read severalke filesli togethersch. It can applyie multipleung editske to one file in one call. Documentslic save as Markdownsch and Word, with PDF on requestie. Slidesun save as PowerPointkeit and generatedlic imagessc go in <code>./lumo-images/</code>.</p>
-        <p>Lumo searchesier the web throughun Protonke. Localli <code>fetch_url</code> requestssch can reachie localhostung and requireke approvallic for privatesc addressesier.</p>
-        <p>On Linuxun or macOSke, run this from the projectli foldersc to requestie a TODO.md updateun at 9 a.m. on weekdayskei.</p>
-        <div class="riga-comando"><code class="riga-comando__testo" id="cmd-schedule">lumo-cli schedule add "0 9 * * 1-5" -p "Read the open TODOs and update TODO.md" --name todo</code><button class="copia" type="button" data-copia="cmd-schedule" aria-label="Copy to clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-        <p>Runs use your Lumo plan. Crontabli startssc them, with a systemdie user timerun as a fallbackkei on Linuxli. The defaultsc <code>auto-edit</code> mode allowsie projectun editske. Use <code>--mode plan</code> for <span class="intero">read-only</span> work. Unattendedlich runs refusesc shellie commandsung, networkke tool actionsli and anythingsch that requiresier approvalung.</p>
-      </div>
+      <h2 class="tratto__titolo" id="starttitle">[de] Sign in and startie a projectunsessionke</h2>
+      <ol class="passi">
+        <li class="passi__passo" data-passo-avvio="login"><p>Sign in from your projectli foldersc.</p><div class="riga-comando"><code class="riga-comando__testo" id="cmd-login">lumo-cli login</code><button class="copia" type="button" data-copia="cmd-login" aria-label="Copy to clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div><p class="passi__nota">Followie the link on any deviceun. Returnke to the terminallic aftersc signingie in. If the CLI timesun out afterke ten minutesli, run the commandsc againie.</p></li>
+        <li class="passi__passo" data-passo-avvio="status"><p>Checkun the modelske and, on a Lumo plan, the remaininglic messagessch. Then startie a sessionun.</p><div class="blocco-comandi"><pre><code id="cmd-run">lumo-cli status
+lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" aria-label="Copy to clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="passi__passo" data-passo-avvio="lavoro"><p>Type a requestke aboutli a file in the projectsc.</p></li>
+      </ol>
+      <h3 class="comandi__titolo" data-richiudi="avvio-comandi" data-n="7">Whileielumo worksun</h3>
+      <div class="avvio__comandi" id="avvio-comandi"><ul class="comandi comandi--avvio">
+        <li class="comandi__voce"><span class="comandi__cosa">Steerke the currentli replysc</span><span class="comandi__tasti"><kbd>Enterie</kbd></span></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Queueun the next promptke</span><span class="comandi__tasti"><kbd>Alt+Enter</kbd></span></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Stop this replyli</span><span class="comandi__tasti"><kbd>Esc</kbd></span></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Pastesc a clipboardier imageun</span><span class="comandi__tasti"><kbd>Ctrl+V</kbd></span></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Attachke PDFs or Officeli filessc</span><div class="riga-comando riga-comando--sessione"><code class="riga-comando__testo" id="cmd-l1">@report.pdf</code><button class="copia" type="button" data-copia="cmd-l1" aria-label="Copy to clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Turn reasoningier off</span><div class="riga-comando riga-comando--sessione"><code class="riga-comando__testo" id="cmd-l2">/thinking</code><button class="copia" type="button" data-copia="cmd-l2" aria-label="Copy to clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Scheduleung weekdayke runs on Linuxli or macOSsc. Add <code>--mode plan</code> for <span class="intero">read-only</span> accessie.</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l3">lumo-cli schedule add "0 9 * * 1-5" -p "Read the open TODOs and update TODO.md" --name todo</code><button class="copia" type="button" data-copia="cmd-l3" aria-label="Copy to clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+      </ul></div>
     </div>
-    <div class="avvio__terminale">
+    <p class="richiudi__etichetta" data-richiudi="avvio-terminale" hidden="">Watchun theseke stepsli in the terminalsch</p>
+    <div class="avvio__terminale" id="avvio-terminale">
       <div class="finestra finestra--appesa" data-avvio="">
         <div class="finestra__barra"><span class="finestra__titolo">~/project</span></div>
         <div class="schermo schermo--avvio" data-avvio-schermo="">
@@ -248,7 +384,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
           <p class="riga"><span class="t-debole">$</span> lumo-cli status</p>
           <p class="riga">Session: <span class="t-debole">…</span> · stored in <span class="t-debole">…</span></p>
           <p class="riga"><span class="t-debole">$</span> lumo-cli</p>
-          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.12.0</span></p>
+          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.2</span></p>
           <p class="riga">lumo-max <span class="t-debole">·</span> ask <span class="t-debole">·</span> <span class="t-debole">~/project</span></p>
         </div>
       </div>
@@ -256,19 +392,19 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
   </div>
 </section>
 
-<!-- 3. Permessi: le stesse sei chiamate, rifatte in ogni modalità -->
+<!-- 4. Permessi: le stesse sei chiamate, rifatte in ogni modalità -->
 <section class="tratto tratto--terminale" aria-labelledby="permissionstitle" data-tratto="">
   <div class="tratto__dentro permessi">
     <div class="permessi__testo">
-      <h2 class="tratto__titolo" id="permissionstitle">[de] Choosekewhat Lumo can changeli</h2>
-      <p>Presssc Shift+Tab or use <code>/mode</code> to switchie modesun duringke a sessionli.</p>
+      <h2 class="tratto__titolo" id="permissionstitle">[de] Chooseiewhat Lumo can changeun</h2>
+      <p>Presske Shift+Tab or use <code>/mode</code> to switchli modessc duringie a sessionun.</p>
       <dl class="modi" data-modi-testo="">
-        <div data-per="ask"><dt><code>ask</code> (default)</dt><dd>Readssc filesie. Asks beforeun editske and shellli commandssch.</dd></div>
-        <div data-per="auto-edit"><dt><code>auto-edit</code></dt><dd>Makesie ordinaryung editske. Asks beforeli shellsc commandsier.</dd></div>
-        <div data-per="yolo"><dt><code>yolo</code></dt><dd>Runs ordinaryung toolske withoutli askingsc.</dd></div>
+        <div data-per="ask"><dt><code>ask</code> (default)</dt><dd>Readske filesli. Asks beforesc editsie and shellun commandskei.</dd></div>
+        <div data-per="auto-edit"><dt><code>auto-edit</code></dt><dd>Makesli ordinarysch editsie. Asks beforeun shellke commandslic.</dd></div>
+        <div data-per="yolo"><dt><code>yolo</code></dt><dd>Skipssc <span class="intero">built-in</span> promptsie and marksun riskyke actionsli in the outputsc.</dd></div>
         <div data-per="plan"><dt><code>plan</code></dt><dd>Readsie and searchesung.</dd></div>
       </dl>
-      <p>Chooseke a mode to try the same six tool callsli againsc.</p>
+      <p class="permessi__prova-guida">Chooseke a mode to try the same six tool callsli againsc.</p>
     </div>
     <div class="permessi__prova">
       <div class="finestra" data-permessi="">
@@ -296,79 +432,24 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
       </div>
     </div>
     <div class="permessi__guardie">
-      <p>Even in <code>yolo</code>, flaggedie actionsun requireke approvallic. Examplessch includeie uploadsun, <code>git push</code>, administratorkeitl commandssch, accessie to credentialsunge or <code>.env</code> fileske, and editsli outsidesc the projectie. Withoutun a way to ask, the CLI refuseske them. <strong class="permessi__limite">Theseli checkssc do not sandboxie the shellun.</strong></p>
-      <p>Afterke untrustedlic outsidesc contentie entersun a sessionke, <code>auto-edit</code> and <code>yolo</code> ask beforeli furthersc editsie and commandsung. The CLI stripske invisiblelic controlssch from outsideie filesun and MCP resultske.</p>
-      <p>At an ordinarylic approvalsch promptie, <code>s</code> savesun an allowke rule in <code>.lumo/settings.local.json</code> for laterli sessionssch. Claudeie Code permissionunge ruleske give <code>deny</code> precedencelich over <code>ask</code>, and <code>ask</code> over <code>allow</code>. An allowsc rule cannotie bypassun a flaggedke actionli.</p>
-      <p>Run <code>lumo-cli trust</code> in the projectsc folderie to enableun its hookske and allowli rulessc. Its ask and deny rulesie applyun even beforeke that.</p>
+      <p class="permessi__limite">Theseie checksun do not sandboxke the shellli.</p>
+      <p class="richiudi__etichetta" data-richiudi="permessi-elenco" hidden="">Approvalssch, savedie rulesun and trustke <span class="richiudi__n">5</span></p>
+      <div id="permessi-elenco"><ul class="comandi comandi--permessi">
+        <li class="comandi__voce comandi__voce--sola"><span class="comandi__cosa">In <code>ask</code> and <code>auto-edit</code>, uploadsli, <code>git push</code>, <code>.env</code> accesssc and editsie outsideun the projectke need approvallic even with an allowsc rule.</span></li>
+        <li class="comandi__voce comandi__voce--sola"><span class="comandi__cosa">Afterie untrustedung contentke entersli a sessionsc, <code>auto-edit</code> asks beforeie furtherun actionske.</span></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Save this permissionlich for latersc sessionsier</span><span class="comandi__tasti"><kbd>s</kbd></span></li>
+        <li class="comandi__voce comandi__voce--sola"><span class="comandi__cosa">Deny overridesung ask, whichke overrideslic allowsc. An ask rule stillie appliesun in <code>yolo</code>.</span></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Enableke projectli hookssc and allowie rulesun</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l18">lumo-cli trust</code><button class="copia" type="button" data-copia="cmd-l18" aria-label="Copy to clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+      </ul></div>
     </div>
   </div>
 </section>
 
-<!-- 4. Dati: che cosa resta sul disco, che cosa parte e come -->
-<section class="tratto" aria-labelledby="datatitle" data-tratto="">
-  <div class="tratto__dentro dati">
-    <h2 class="tratto__titolo" id="datatitle">[de] Whatgoes to Lumo and what staysli on disk</h2>
-    <div class="viaggio" data-viaggio="">
-      <div class="viaggio__lato viaggio__lato--qui">
-        <p class="viaggio__dove">On this computer <code>~/project</code></p>
-        <p>By defaultsc, the CLI savesie conversationsungen as plainke JSON underli <code>~/.config/lumo-cli/sessions/</code>. They do not sync with the web app. Startsc with <code>--no-save</code> to skip savingie the conversationunge. Name a sessionke with <code>-n</code> or <code>/rename</code>. Resumeli this folder’s latestsc with <code>-c</code>, or use <code>-r &lt;session-id&gt;</code>.</p>
-        <div class="blocco-comandi"><pre><code id="cmd-history">lumo-cli sessions search "installation"
-lumo-cli export
-lumo-cli export --json</code></pre><button class="copia" type="button" data-copia="cmd-history" aria-label="Copy to clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-        <p>Exportie defaultsung to Markdownkei. Lumo can searchli and read this folder’s earliersc sessionsier. Its <code>remember</code> tool writesun projectke notesli to <code>./LUMO.md</code> undersc the usualie edit permissionsunge.</p>
-      </div>
-      <div class="viaggio__strada">
-        <div class="pacco" data-pacco="" aria-hidden="true">
-          <p class="pacco__riga pacco__riga--cifrata"><span class="pacco__chiave">AES-GCM</span> <span data-cifra="">Change the README.md heading from “Setup” to “Installation”.</span></p>
-          <p class="pacco__riga pacco__riga--chiara"><span class="pacco__chiave">tools</span> read_file, edit, run_shell_command, mcp__…</p>
-        </div>
-        <button class="ripeti ripeti--viaggio" type="button" aria-label="Replay encryption" data-ripeti-viaggio="">↻</button>
-      </div>
-      <div class="viaggio__lato viaggio__lato--la">
-        <p class="viaggio__dove">Sent to Lumo <code>lumo.proton.me</code></p>
-        <p>In a Lumo sessionke, file and shellli toolssc run locallyie and returnun resultske to Lumo. For each Lumo chat requestli, the CLI encryptssch messageie contentun with a freshke <span class="intero">AES-GCM</span> key and encryptslic that key for Lumo.</p>
-        <p>Tool definitionsscha, includingier MCP definitionsunge, travelke outsideli the encryptedsch contentie. Keep secretsun out of them. Hookske and MCP serversli can contactsc otherie servicesung. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md">Protocolkei notesli (Italian)</a></p>
-        <p>With <code>--provider</code>, the selectedsch <span class="intero">OpenAI-compatible</span> serviceie receivesung messageskei and tool resultsli as JSON withoutsc Lumo’s messageie encryptionunge. For exampleke, list Ollamali modelssc and startie a sessionun.</p>
-        <div class="blocco-comandi"><pre><code id="cmd-providers">lumo-cli models --provider ollama
-lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="button" data-copia="cmd-providers" aria-label="Copy to clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-        <p>Customke serviceslic go in <code>~/.config/lumo-cli/providers.json</code>. Localsc toolsie requireun a modelke that supportslic tool callingsc. Lumo quotasie, web searchun, imageke generationlich and resumablesch jobs are unavailableieru with anotherun providerkei.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 5. Integrazioni: il file di Zed riceve la voce di Lumo come un diff -->
-<section class="tratto tratto--superficie" aria-labelledby="integrationstitle" data-tratto="">
-  <div class="tratto__dentro integra">
-    <div class="integra__testo">
-      <h2 class="tratto__titolo" id="integrationstitle">[de] Claudelicode, Protonsc Mail and editorie integrationsunge</h2>
-      <p><span class="intero">lumo-cli</span> readske Claudeli Code formatssc for hooksie, MCP serversun, <span class="intero">sub-agents</span>, slashke commandslic, permissionsscha and pluginsie. It also loadsun Agentke Skillsli. Use <code>--claude-plugins</code> for pluginssc enabledie in Claudeun Code.</p>
-        <p>The 15 bundledke Protonli pluginssc containie 68 skillsun from the Lumo apps. All startke disabledlic. List them with <code>lumo-cli proton-plugins</code> or enablesc one with <code>lumo-cli proton-plugins enable engineering</code>.</p>
-        <p>Use <code>lumo-cli mcp list</code> to checkie serversun and <code>lumo-cli mcp login &lt;name&gt;</code> for browserke OAuthli. When serverssc exposeie many toolsun, Lumo can find and enableke them on demandli.</p>
-      <p>Run <code>lumo-cli mcp add proton-mail</code>. When promptedsch, enterie the usernameung and passwordkei from Protonli Mail Bridgesc. Bridgeie decryptsung mail on this computerkei. Lumo can list, searchli and read messagessch. The CLI treatsie mail as outsideun contentke. Sendingli alwayssc requiresier approvalung, even in <code>yolo</code>.</p>
-    </div>
-    <div class="integra__zed">
-      <p>Zed and otherke Agentli Clientsc Protocolier (ACP) editorsun run <code>lumo-cli --acp</code> over standardkei inputli and outputsc. Sign in once in a terminalier, then add the Lumo entryun to Zed’s <code>settings.json</code>.</p>
-      <div class="file file--codice" data-zed="">
-        <span class="file__nome">settings.json</span>
-        <pre class="file__codice"><code><span class="zed__riga">{</span><span class="zed__riga zed__riga--nuova">  "agent_servers": {</span><span class="zed__riga zed__riga--nuova">    "Lumo": { "command": "lumo-cli", "args": ["--acp"] }</span><span class="zed__riga zed__riga--nuova">  }</span><span class="zed__riga">}</span></code></pre>
-        <button class="copia file__copia" type="button" data-copia-testo="{
-  &quot;agent_servers&quot;: {
-    &quot;Lumo&quot;: { &quot;command&quot;: &quot;lumo-cli&quot;, &quot;args&quot;: [&quot;--acp&quot;] }
-  }
-}" aria-label="Copy to clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button>
-      </div>
-      <p>Programskei that use Claudeli Code’s <span class="intero">newline-delimited</span> JSON can startsc the CLI with theseie flagsun.</p>
-      <div class="riga-comando"><code class="riga-comando__testo" id="cmd-stream">lumo-cli --input-format stream-json --output-format stream-json</code><button class="copia" type="button" data-copia="cmd-stream" aria-label="Copy to clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.12.0/integrations/reasonance/lumo.json">Reasonancekeit configurationliche recipesc</a></p>
-    </div>
-  </div>
-</section>
-
-<!-- 6. Modelli e quota: la riga di stato in grande, un giro un messaggio -->
-<section class="tratto tratto--terminale" aria-labelledby="quotatitle" data-tratto="">
+<!-- 5. Modelli e quota: la tabella dei modelli accanto alla riga di stato in grande, un giro un messaggio -->
+<section class="tratto tratto--superficie" aria-labelledby="quotatitle" data-tratto="">
   <div class="tratto__dentro quota">
-    <h2 class="tratto__titolo" id="quotatitle">[de] Modelsie, quotaun and API creditske</h2>
+    <h2 class="tratto__titolo" id="quotatitle">[de] Modelske, quotali and API creditssc</h2>
+    <div class="quota__colonna">
     <div class="quota__scena" data-quota="">
       <div class="quota__modelli" role="radiogroup" aria-label="Models, quota and API credits">
         <button class="modo" type="button" role="radio" aria-checked="true" data-modello="lumo-max" data-conto="max"><span class="modo__nome">lumo-max</span></button>
@@ -392,56 +473,172 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
         <button class="ripeti" type="button" aria-label="Replay request" data-ripeti-quota="">↻</button>
       </div>
     </div>
+    <table class="modelli">
+        <caption class="solo-lettori">Each model draws from the plan allowance shown.</caption>
+        <thead><tr><th scope="col">Modelie</th><th scope="col">Allowanceung used</th><th scope="col">When to use</th></tr></thead>
+        <tbody>
+          <tr data-riga-modello="lumo-max" data-scelta="true"><th scope="row"><code>lumo-max</code></th><td><span class="modelli__conto modelli__conto--max">Max</span></td><td>Defaultke for projectli work.</td></tr>
+          <tr data-riga-modello="lumo-lite"><th scope="row"><code>lumo-lite</code></th><td><span class="modelli__conto modelli__conto--lite">Lite</span></td><td>Readssc imagesie and describesung them for <span class="intero">lumo-max</span>.</td></tr>
+          <tr data-riga-modello="apertus-15"><th scope="row"><code>apertus-15</code></th><td><span class="modelli__conto modelli__conto--lite">Lite</span></td><td>Selectke with <code>-m apertus-15</code>.</td></tr>
+          <tr data-riga-modello="lumo-preview"><th scope="row"><code>lumo-preview</code></th><td><span class="modelli__conto modelli__conto--lite">Lite</span></td><td>Try the previewli when availablesch.</td></tr>
+          <tr data-riga-modello="auto"><th scope="row"><code>auto</code></th><td><span class="modelli__conto modelli__conto--lite">Lite</span></td><td>Let Lumo chooseie the modelun.</td></tr>
+        </tbody>
+      </table>
+    </div>
     <div class="quota__testo">
-      <p><code>lumo-max</code> is the defaultli. On a plan, the statussc line showsie separateung Max and Lite balanceskei. <code>lumo-lite</code>, <code>apertus-15</code>, <code>lumo-preview</code> and <code>auto</code> use the Lite allowancelic. Previewsc availabilityieru can vary. Stepsun that inspectke new imagesli use Lite. Imagesc generationieru has a separateung allowancekei.</p>
-      <p>With plan <span class="intero">sign-in</span>, <code>lumo-cli keys</code> listsli keys and expirysc datesie. <code>lumo-cli keys create "laptop"</code> printsun a new key once, and <code>lumo-cli keys delete laptop</code> removeske it. To switchli from the defaultsc plan to API creditsie, save a key with <code>lumo-cli login --with-api-key</code> and selectun it with <code>lumo-cli --auth api-key</code>.</p>
       <p>On a plan, each roundke uses one messageli, includingsch each <span class="intero">sub-agent</span> step. Automaticier titlesun cost one Lite messageke. Use <code>--no-title</code> to skip them. Enterli <code>/limits</code> to checksc the plan balanceie.</p>
-        <p>The statusun line showske contextli usagesc. At 85% by defaultie, the CLI clearsun old tool outputke at no messageli cost. If neededsc, it summarizesieru olderun exchangeskei for one messageli on the plan. Duringsc the sessionie, <code>read_output</code> retrievesung omittedke partsli of long resultssc.</p>
-      <p>The projectie warnsun that use far beyondke normalli patternssch may countie as excessiveung. Serviceke changesli can interruptsch the CLI. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md">Projectie roadmapun</a></p>
-        <p>On a plan, rate the last replyke with <code>/feedback up</code> or <code>/feedback down</code>. Protonli receivessch the promptie and answerun only with consentke. Use <code>/sign on</code> to add Lumo as <span class="intero">co-author</span> on plainli <code>git commit</code> commandssch.</p>
+      <p class="richiudi__etichetta" data-richiudi="quota-comandi" hidden="">Commandsung for quotake, limitsli and keys <span class="richiudi__n">6</span></p>
+      <div id="quota-comandi"><ul class="comandi comandi--quota">
+        <li class="comandi__voce"><span class="comandi__cosa">Checksc the plan balanceie</span><div class="riga-comando riga-comando--sessione"><code class="riga-comando__testo" id="cmd-l12">/limits</code><button class="copia" type="button" data-copia="cmd-l12" aria-label="Copy to clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Reserveun messageskei (default 50)</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l13">lumo-cli --quota-reserve &lt;n&gt;</code><button class="copia" type="button" data-copia="cmd-l13" aria-label="Copy to clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Set a step limitli</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l14">lumo-cli --max-turns &lt;n&gt;</code><button class="copia" type="button" data-copia="cmd-l14" aria-label="Copy to clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">List API keys</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l15">lumo-cli keys</code><button class="copia" type="button" data-copia="cmd-l15" aria-label="Copy to clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Chargesc this sessionie to API creditsun</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l16">lumo-cli --auth api-key</code><button class="copia" type="button" data-copia="cmd-l16" aria-label="Copy to clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Save one Lite messageke</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l17">lumo-cli --no-title</code><button class="copia" type="button" data-copia="cmd-l17" aria-label="Copy to clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+      </ul>
+      <p>The projectli warnssc that use far beyondie normalun patternskei may countli as excessivesch. Serviceie changesun can interruptkei the CLI. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md">Projectli roadmapsc</a></p></div>
     </div>
   </div>
 </section>
 
-<!-- 7. Benchmark: la tabella vera, con le barre del terminale -->
-<section class="tratto tratto--superficie" aria-labelledby="benchmarktitle" data-tratto="">
-  <div class="tratto__dentro banco">
-    <h2 class="tratto__titolo" id="benchmarktitle">[de] Modeliebenchmarkung</h2>
-    <p class="banco__guida">On <span class="intero">12 Decemberkei 2026</span> the projectli scoredsc five tasksie with automaticung checkske from 0 to 1. Each configurationliche ran the codingsc task once, with a <span class="intero">20-message</span> limitie, and each otherun task twiceke. The smallli samplesc limitsie comparisonsunge.</p>
-    <div class="banco__tabella" tabindex="0" role="region" aria-labelledby="benchmarktitle">
-      <table class="tabella-banco" role="table" data-banco="">
-        <caption class="solo-lettori">The benchmark compares scores, message counts and average times across six configurations and five tasks.</caption>
-        <thead role="rowgroup"><tr role="row" style="--r:1"><th scope="col" role="columnheader">Configurationkeitl</th><th scope="col" role="columnheader">Researchsch</th><th scope="col" role="columnheader">Editingie</th><th scope="col" role="columnheader">Writingun</th><th scope="col" role="columnheader">Codingke</th><th scope="col" role="columnheader">Judgmentlic</th><th scope="col" role="columnheader" data-col="media">Mean scoresc</th><th scope="col" role="columnheader">Totalie messagesung</th><th scope="col" role="columnheader">Mean time</th></tr></thead>
-        <tbody role="rowgroup">
-          <tr role="row" style="--r:2"><th scope="row" role="rowheader">Max</th><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell" data-col="media" data-barra="1">1.00</td><td role="cell">34</td><td role="cell" data-tempo="52">52 s</td></tr>
-          <tr role="row" style="--r:3"><th scope="row" role="rowheader">Max with reasoning</th><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell" data-col="media" data-barra="1">1.00</td><td role="cell">35</td><td role="cell" data-tempo="84">84 s</td></tr>
-          <tr role="row" style="--r:4"><th scope="row" role="rowheader">Lite</th><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">0.80</td><td role="cell" data-col="media" data-barra="0.96">0.96</td><td role="cell">40</td><td role="cell" data-tempo="27">27 s</td></tr>
-          <tr role="row" style="--r:5"><th scope="row" role="rowheader">Lite with reasoning</th><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell" data-col="media" data-barra="1">1.00</td><td role="cell">33</td><td role="cell" data-tempo="35">35 s</td></tr>
-          <tr role="row" style="--r:6"><th scope="row" role="rowheader">Preview</th><td role="cell">1.00</td><td role="cell">0.90</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell">1.00</td><td role="cell" data-col="media" data-barra="0.98">0.98</td><td role="cell">31</td><td role="cell" data-tempo="22">22 s</td></tr>
-          <tr role="row" style="--r:7"><th scope="row" role="rowheader">Apertus</th><td role="cell">0.44</td><td role="cell">0.00</td><td role="cell">0.75</td><td role="cell">0.00</td><td role="cell">0.00</td><td role="cell" data-col="media" data-barra="0.24">0.24</td><td role="cell">20</td><td role="cell" data-tempo="27">27 s</td></tr>
-        </tbody>
-      </table>
+<!-- 6. Dati: che cosa resta sul disco, che cosa parte e come -->
+<section class="tratto" aria-labelledby="datatitle" data-tratto="">
+  <div class="tratto__dentro dati">
+    <h2 class="tratto__titolo" id="datatitle">[de] Whatgoes to Lumo and what staysie on disk</h2>
+    <p class="avviso"><span class="avviso__segno" aria-hidden="true">!</span> <span>With <code>--provider</code>, the selectedung providerkei receiveslic messagessch and tool resultsie withoutun Lumo encryptionkeit.</span></p>
+    <div class="viaggio" data-viaggio="">
+      <div class="viaggio__lato viaggio__lato--qui">
+        <p class="viaggio__dove">On this computer <code>~/project</code></p>
+        <p class="viaggio__riga">Filesli and savedsc sessionsier stay on disk. Toolsun run locallyke.</p>
+      </div>
+      <div class="viaggio__strada">
+        <div class="pacco" data-pacco="" aria-hidden="true">
+          <p class="pacco__riga pacco__riga--cifrata"><span class="pacco__chiave">AES-GCM</span> <span data-cifra="">Change the README.md heading from “Setup” to “Installation”.</span></p>
+          <p class="pacco__riga pacco__riga--chiara"><span class="pacco__chiave">tools</span> read_file, edit, run_shell_command, mcp__…</p>
+        </div>
+        <div class="pacco__piede">
+        <ul class="pacco__legenda">
+          <li><span class="pacco__segno pacco__segno--cifrata" aria-hidden="true"></span> <span>Encryptedlic messagesc contentie</span></li>
+          <li><span class="pacco__segno pacco__segno--chiara" aria-hidden="true"></span> <span>Definitionsunge outsideke encryptedlic contentsc</span></li>
+        </ul>
+        <button class="ripeti ripeti--viaggio" type="button" aria-label="Replay encryption" data-ripeti-viaggio="">↻</button>
+        </div>
+      </div>
+      <div class="viaggio__lato viaggio__lato--la">
+        <p class="viaggio__dove">Sent to Lumo <code>lumo.proton.me</code></p>
+        <p class="viaggio__riga">Each requestie encryptsung the messageke and tool resultsli for Lumo.</p>
+        <p class="viaggio__riga"><a href="https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md">Protocolsch notesie (Italian)</a></p>
+      </div>
     </div>
-    <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/benchmark-modelli.md">Benchmarkkei tasksli, resultssc and limitationsieru (Italian)</a></p>
+    <div class="dati__altro">
+      <details class="apri">
+        <summary class="apri__titolo"><span>Resumeun a savedke sessionli</span></summary>
+        <div class="apri__dentro">
+          <p>By defaultsc, the CLI savesie the sessionun as plainke JSON underli <code>~/.config/lumo-cli/sessions/</code> aftersc each step. Afterie a crashun, <code>-r &lt;session-id&gt;</code> resumeske from the last savedli step. If the connectionscha to Lumo dropsie, the CLI retriesun the step for aboutke two minutesli. Esc stopssc the wait.</p>
+          <div class="blocco-comandi"><pre><code id="cmd-history">lumo-cli sessions search "installation"
+lumo-cli export
+lumo-cli export --json</code></pre><button class="copia" type="button" data-copia="cmd-history" aria-label="Copy to clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+          <p>Sessionsier do not sync with the web app. Startun with <code>--no-save</code> to skip savingke the conversationlich. Name a sessionsc with <code>-n</code> or <code>/rename</code>. Resumeie this folder’s latestun with <code>-c</code>.</p>
+        </div>
+      </details>
+      <details class="apri">
+        <summary class="apri__titolo"><span>Ollamake and <span class="intero">OpenAI-compatible</span> providerslic</span></summary>
+        <div class="apri__dentro">
+          <p>With <code>--provider</code>, the selectedsch <span class="intero">OpenAI-compatible</span> serviceie receivesung messageskei and tool resultsli as JSON withoutsc Lumo’s messageie encryptionunge. For exampleke, list Ollamali modelssc and startie a sessionun.</p>
+          <div class="blocco-comandi"><pre><code id="cmd-providers">lumo-cli models --provider ollama
+lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="button" data-copia="cmd-providers" aria-label="Copy to clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+          <p>Customke serviceslic go in <code>~/.config/lumo-cli/providers.json</code>. Localsc toolsie requireun a modelke that supportslic tool callingsc. Lumo quotasie, web searchun, imageke generationlich and resumablesch jobs are unavailableieru with anotherun providerkei.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Integrazioni: un paragrafo e i comandi da copiare; il file di Zed riceve la voce di Lumo come un diff -->
+<section class="tratto tratto--superficie" aria-labelledby="integrationstitle" data-tratto="">
+  <div class="tratto__dentro integra">
+    <div class="integra__testo">
+      <h2 class="tratto__titolo" id="integrationstitle">[de] Claudelicode, Protonsc Mail and editorie integrationsunge</h2>
+      <p><span class="intero">lumo-cli</span> readske Claudeli Code formatssc for hooksie, MCP serversun, <span class="intero">sub-agents</span>, slashke commandslic, permissionsscha and pluginsie. It also loadsun Agentke Skillsli. Pluginssc installedier in Claudeun Code stay off in <span class="intero">lumo-cli</span> unlesske you opt in with <code>--claude-plugins</code> or the <code>claudePlugins</code> settingli.</p>
+      <p class="richiudi__etichetta" data-richiudi="integra-comandi" hidden="">Claudesc Code pluginsie and MCP serversun <span class="richiudi__n">8</span></p>
+      <div id="integra-comandi"><ul class="comandi comandi--integra">
+        <li class="comandi__voce"><span class="comandi__cosa">Installke Claudeli Code pluginssc</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l4">lumo-cli plugin add owner/repo</code><button class="copia" type="button" data-copia="cmd-l4" aria-label="Copy to clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Add a marketplaceieru</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l5">lumo-cli plugin marketplace add owner/repo</code><button class="copia" type="button" data-copia="cmd-l5" aria-label="Copy to clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Load installedung Claudeke Code pluginsli</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l6">lumo-cli --claude-plugins</code><button class="copia" type="button" data-copia="cmd-l6" aria-label="Copy to clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">List bundledsc Protonie pluginsun</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l7">lumo-cli proton-plugins</code><button class="copia" type="button" data-copia="cmd-l7" aria-label="Copy to clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Enableke one</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l8">lumo-cli proton-plugins enable engineering</code><button class="copia" type="button" data-copia="cmd-l8" aria-label="Copy to clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">List MCP serversli</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l9">lumo-cli mcp list</code><button class="copia" type="button" data-copia="cmd-l9" aria-label="Copy to clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Sign into an MCP serversc</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l10">lumo-cli mcp login &lt;name&gt;</code><button class="copia" type="button" data-copia="cmd-l10" aria-label="Copy to clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Protonie Mail uses Bridgeun. Sendingke requireslic approvalsch each time in <code>ask</code> and <code>auto-edit</code>.</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l11">lumo-cli mcp add proton-mail</code><button class="copia" type="button" data-copia="cmd-l11" aria-label="Copy to clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+      </ul></div>
+    </div>
+    <p class="richiudi__etichetta" data-richiudi="integra-zed" hidden="">Zed and otherie ACP editorsun</p>
+    <div class="integra__zed" id="integra-zed">
+      <p>Zed and otherke Agentli Clientsc Protocolier (ACP) editorsun run <code>lumo-cli --acp</code> over standardkei inputli and outputsc. Sign in once in a terminalier, then add the Lumo entryun to Zed’s <code>settings.json</code>.</p>
+      <div class="file file--codice" data-zed="">
+        <span class="file__nome">settings.json</span>
+        <pre class="file__codice"><code><span class="zed__riga">{</span><span class="zed__riga zed__riga--nuova">  "agent_servers": {</span><span class="zed__riga zed__riga--nuova">    "Lumo": { "command": "lumo-cli", "args": ["--acp"] }</span><span class="zed__riga zed__riga--nuova">  }</span><span class="zed__riga">}</span></code></pre>
+        <button class="copia file__copia" type="button" data-copia-testo="{
+  &quot;agent_servers&quot;: {
+    &quot;Lumo&quot;: { &quot;command&quot;: &quot;lumo-cli&quot;, &quot;args&quot;: [&quot;--acp&quot;] }
+  }
+}" aria-label="Copy to clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button>
+      </div>
+      <p>Programskei that use Claudeli Code’s <span class="intero">newline-delimited</span> JSON can startsc the CLI with theseie flagsun.</p>
+      <div class="riga-comando"><code class="riga-comando__testo" id="cmd-stream">lumo-cli --input-format stream-json --output-format stream-json</code><button class="copia" type="button" data-copia="cmd-stream" aria-label="Copy to clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.12.0/integrations/reasonance/lumo.json">Reasonancekeit configurationliche recipesc</a></p>
+    </div>
   </div>
 </section>
 
 <!-- 8. Domande: le domande come richieste del programma -->
 <section class="tratto" aria-labelledby="faqtitle" data-tratto="">
   <div class="tratto__dentro domande">
-    <h2 class="tratto__titolo" id="faqtitle">[de] Frequentlyungeaskedke questionslic</h2>
+    <h2 class="tratto__titolo" id="faqtitle">[de] Frequentlyieruaskedun questionskei</h2>
     <div class="domande__elenco">
       <details class="domanda" name="faq">
-        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Does <span class="intero">lumo-cli</span> cost anythingsch or requireie API credits?</span></summary>
-        <div class="domanda__risposta"><p>The CLI is free and open sourceun. By defaultke it sharesli the Lumo web app’s plan quotasc. Usingie a Lumo API key spendsun API creditske.</p></div>
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Does <span class="intero">lumo-cli</span> cost anythinglic or requiresc API credits?</span></summary>
+        <div class="domanda__risposta"><p>The CLI is free and open sourceie. By defaultun it shareske the Lumo web app’s plan quotali. Usingsc a Lumo API key spendsie API creditsun.</p></div>
       </details>
       <details class="domanda" name="faq">
-        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Who handlesli my Protonsc password?</span></summary>
-        <div class="domanda__risposta"><p>You sign in with Protonie in a browserun. Protonke handlesli your passwordsch, <span class="intero">two-factor</span> authenticationierun and passkeysung. The CLI receiveskei sessionli tokenssc.</p></div>
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Who handleske my Protonli password?</span></summary>
+        <div class="domanda__risposta"><p>You sign in with Protonsc in a browserie. Protonun handleske your passwordlic, <span class="intero">two-factor</span> authenticationschaf and passkeysier. The CLI receivesung sessionke tokensli.</p></div>
       </details>
       <details class="domanda" name="faq">
-        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Whereie does the CLI keep my <span class="intero">sign-in</span> tokens?</span></summary>
-        <div class="domanda__risposta"><p>The CLI uses macOSun Keychainkei or Linuxli Secretsc Serviceie when availableung. On Windowske or withoutli a keychainsch, it savesie tokensun in ~/.config/<span class="intero">lumo-cli</span>/session.json. A savedke Lumo API key uses the same storeli, with <span class="intero">api-key</span>.json for file storagesc. Run <span class="intero">lumo-cli</span> statusie to checkun the storeke.</p></div>
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Wheresc does the CLI keep my <span class="intero">sign-in</span> tokens?</span></summary>
+        <div class="domanda__risposta"><p>The CLI uses macOSie Keychainung or Linuxke Secretli Servicesc when availableier. On Windowsun or withoutke a keychainlic, it savessc tokensie in ~/.config/<span class="intero">lumo-cli</span>/session.json. A savedun Lumo API key uses the same storeke, with <span class="intero">api-key</span>.json for file storageli. Run <span class="intero">lumo-cli</span> statussc to checkie the storeun.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Does Protonke make <span class="intero">lumo-cli</span>?</span></summary>
+        <div class="domanda__risposta"><p>No, <span class="intero">lumo-cli</span> is independentlich and its interfacesch is in Englishie. Reportun CLI issueske on the project’s GitHubli trackersc.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">How do I updateie <span class="intero">lumo-cli</span>?</span></summary>
+        <div class="domanda__risposta"><p>Run <code>lumo-cli --version</code> for the installedung versionke and <code>lumo-cli update --check</code> for availablelic releasessch. Run <code>lumo-cli update</code> to replaceie the executableunge or see the npm commandke.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Can I use a localli model?</span></summary>
+        <div class="domanda__risposta"><p>Use <code>--provider</code> for Ollamasc or anotherie compatibleunge serviceke. The sessionli runs withoutsc Lumo encryptionieru, plan quotaun, web searchke or imageli generationscha.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Does generatingieru imagesun use messageke quota?</span></summary>
+        <div class="domanda__risposta"><p>Imageli generationscha has a separateier allowanceung.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">What can interruptkei a task?</span></summary>
+        <div class="domanda__risposta"><p>A task can stop when the Lumo plan’s dailyli messagesc quotaie runs out. Changesun to the serviceke behindli the Lumo web app can also interruptsch <span class="intero">lumo-cli</span>.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">What can <span class="intero">lumo-cli</span> access?</span></summary>
+        <div class="domanda__risposta"><p>Lumo can read and edit filesie and run shellun commandskei withoutli a sandboxsc. By defaultie, <code>ask</code> promptsun beforeke editsli and commandssch, whileie <code>plan</code> allowsun only readingke and searchinglic.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Does <span class="intero">lumo-cli</span> run on Windows?</span></summary>
+        <div class="domanda__risposta"><p>Yes, the <a href="#installtitle">Windowssc x64 executableieru</a> runs withoutun Node.js. Scheduledkei tasksli are availablesch only on Linuxie and macOSun.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">How does <span class="intero">lumo-cli</span> compare?</span></summary>
+        <div class="domanda__risposta"><p>The <a href="#benchmarktitle">benchmarkkei</a> compareslic <span class="intero">lumo-cli</span> with Claudesc Code, Codexie and Lumo Code on the same tasksun. It giveske each judge’s gradesli and the resultssc by task.</p></div>
       </details>
     </div>
   </div>
@@ -452,22 +649,19 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
 <footer class="piede">
   <div class="piede__dentro">
     <div class="piede__chiusa">
-      <p class="piede__invito">[de] <a href="#installtitle">Installli <span class="intero">lumo-cli</span> for yoursystemsc.</a></p>
+      <p class="piede__invito">[de] <a href="#installtitle">Installie <span class="intero">lumo-cli</span> for yoursystemun.</a></p>
       <div class="riga-comando riga-comando--largo"><code class="riga-comando__testo" id="cmd-npm-3">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm-3" aria-label="Copy to clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"></path></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
     </div>
-    <div class="piede__progetto">
-      <span class="piede__gatto t-violetto" aria-hidden="true">  /\_/\
+    <ul class="piede__collegamenti" style="--colonna:7">
+      <li class="piede__gatto t-violetto" aria-hidden="true">  /\_/\
  ( •ᴥ• )
- ╰─────╯</span>
-      <p>Run <code>lumo-cli --version</code> for the installedier versionun or <code>lumo-cli update --check</code> for newerke releaseslic. <code>lumo-cli update</code> replacessch the standaloneieru executableunge or printske the npm commandli. CLI commandssch, messagesier and help are in Englishun.</p>
-    </div>
-    <ul class="piede__collegamenti">
-      <li><a href="https://github.com/brianidavide/lumo-cli">Sourceke code</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md">v0.12.0 commandli referencesch</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/releases">Releasesier</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/issues">Reportun an issueke</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md">Contributinglich guidesc</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/LICENSE">GPL-3.0-only licenseie</a></li>
+ ╰─────╯</li>
+      <li><a href="https://github.com/brianidavide/lumo-cli"><span>Sourceke code</span></a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md"><span>v0.12.0 commandli referencesch</span></a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/releases"><span>Releasesier</span></a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/issues"><span>Reportun an issueke</span></a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md"><span>Contributinglich guidesc</span></a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/LICENSE"><span><span class="intero">GPL-3</span>.<span class="intero">0-only</span> licenseie</span></a></li>
     </ul>
   </div>
 </footer>

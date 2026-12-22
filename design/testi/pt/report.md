@@ -52,3 +52,7 @@ Os quatro valores da coluna «Modelo e acesso» mantêm a redação inglesa exig
 ## Aggiornamento 20/12 (benchmark 0.18)
 
 Revimos os dois blocos de resultados e planos. Conferimos as oito notas e posições médias das quatro linhas do quadro, as quatro notas individuais dos avaliadores, as versões, as datas e a ligação ao README. Mantivemos a vírgula decimal e os nomes dos modelos e das modalidades de acesso tal como aparecem no quadro inglês. «Valores inscritos diretamente no código do painel» descreve a forma como os números foram incluídos. O texto foi relido em português europeu. O `controlli.py` só abrange inglês e italiano. Sem dúvidas em aberto.
+
+## Aggiornamento 21/12 (sito nuovo)
+
+Os 105 blocos seguem a ordem do inglês. As instruções mantêm a segunda pessoa do singular e o vocabulário de português europeu, incluindo «ficheiro», «telemóvel» e «cifragem». A revisão distinguiu a quota do plano dos créditos API e verificou os modos em que o envio de correio exige aprovação. O `controlli.py` não abrange o português.

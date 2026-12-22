@@ -37,3 +37,7 @@ Juhistes säilib ainsuse teine pööre. Pealkiri „Edasine töö“ hõlmab nii
 Kontrollisin kahte uuendatud plokki. Tabeli nelja rea järjekord, kaheksa arvulist tulemust, mudelid ja ligipääsuviisid vastavad ingliskeelsele allikale. Hinnetes ja keskmistes kohtades kasutan kümnendkoma. Kontrollisin ka README lingi sihtkohta.
 
 Hindajate lahkarvamuse näitamiseks on kummagi antud hinded eraldi lauses. Sõna „kavas“ eristab edasist tööd versioonis 0.18 juba tehtud muudatustest. `controlli.py` eesti keelt ei toeta. Lugesin mõlemad plokid üle ja võrdlesin neid lähtetekstiga.
+
+## Aggiornamento 21/12 (sito nuovo)
+
+105 uues plokis on 555 sõna. Juhised kasutavad ainsuse teist pööret. „Pimehindamise hinne“ viitab anonüümse töö hindele. „Paketi kvoot“ ja „API-krediit“ eristavad kaht arvestusviisi. Iga ülesande pealkirjas on kuus kuni kümme sõna. Võrdlesin käske, kohatäitjaid ja kinnitust nõudvate toimingute loetelu ingliskeelse tekstiga. Kontrollisin keelt käsitsi, sest controlli.py eesti keelt ei toeta.

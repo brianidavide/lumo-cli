@@ -87,6 +87,9 @@
 
   /* ---- Pagina intera (incarico 09): valori nuovi, ognuno con il suo ruolo ---- */
   --tasto-dito: 2.75rem;             /* scelta: 44 px, l'area di tocco che il proprietario ha chiesto per y, n, a, f al telefono (decisione 7) */
+  --larghezza-carattere: 1ch;       /* scelta (incarico 22): la larghezza di un carattere del carattere in uso, per il │ fra le voci della striscia di stato (un carattere fra due spazi) */
+  --ritardo-ripiego: 2.5s;          /* scelta (incarico 25, build): dopo quanto il primo schermo si mostra comunque se sessione.js non arriva o va in errore (e la radice non diventa «pronta»); la sessione normalmente parte in meno di mezzo secondo */
+  --larghezza-gatto: calc(var(--testo-minimo) * 5.5); /* scelta (incarico 22): la colonna del gattino del piede al telefono, nove caratteri del terminale (0,6 em l'uno) alla misura del gattino; una misura fissa perché con repeat(auto-fit) le altre colonne non possono avere una misura che dipende dal contenuto */
   --testo-titolo-telefono: 2rem;     /* scelta: 32 px al telefono, perché la domanda di permesso stia nel primo schermo a 390×844 (decisione 7) */
   --testo-tratto: clamp(1.875rem, 1.2rem + 2vw, 3rem); /* scelta: 30-48 px, titoli dei tratti; sotto il titolo del primo schermo; Tailscale e Suno ~48 px nei titoli di sezione al computer */
   --testo-cifra: clamp(1rem, 0.8rem + 0.6vw, 1.25rem); /* scelta: 16-20 px, la riga di stato e la richiesta ingrandite, perché si leggano come scena e non come nota */

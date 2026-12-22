@@ -1,0 +1,76 @@
+{
+ "video": "en-390-compiti-chiudi.mp4",
+ "larghezza": 390,
+ "altezza": 844,
+ "fotogrammi": 15,
+ "durata": 3612,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 605,
+   "fine": 980,
+   "durata": 375,
+   "fotogrammi": 11,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.1729,
+   "quota_finale": 0.1729,
+   "transitorio": 0.1129,
+   "come": {
+    "salta": 0.775,
+    "sfuma": 0.093,
+    "altro": 0.132
+   },
+   "meta": 99,
+   "novanta": 375,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 375
+   },
+   "rettangolo": {
+    "x": 0.06458333333333334,
+    "y": 0.2514450867052023,
+    "l": 0.8458333333333333,
+    "a": 0.7369942196531792
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 605,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 671,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 738,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 804,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 871,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 980,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "design/revisione-2026-12-21/giudizio/misure/mv-en-390-compiti-chiudi/tratto-1.jpg"
+  }
+ ]
+}

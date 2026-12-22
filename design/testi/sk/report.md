@@ -47,3 +47,9 @@ Návod zachováva vykanie. Výraz „blind grade“ prekladám ako „hodnotenie
 ## Aggiornamento 20/12 (benchmark 0.18)
 
 Oba bloky prešli ručnou jazykovou kontrolou, pretože nástroj `controlli.py` nepodporuje slovenčinu. Všetky štyri riadky tabuľky, poradie odsekov aj cieľ odkazu na README zodpovedajú anglickému textu. Hodnotenia a priemerné poradie majú desatinnú čiarku. Výraz „čísla zapísané priamo v kóde“ opisuje, ako sa hodnoty dostali do prehľadu.
+
+## Aggiornamento 21/12 (sito nuovo)
+
+Návod zachováva vykanie a termín „hodnotenie naslepo“. Pri ručnej kontrole sa overili zadania úloh, poradie pravidiel pri schvaľovaní a rozdiel medzi kvótou plánu a kreditmi API.
+
+105/105 · Overené bolo poradie, príkazy, šablóny a dĺžka podľa počtu slov. Jazyková kontrola bola ručná, controlli.py slovenčinu nepodporuje.

@@ -44,3 +44,9 @@ Navodila ohranjajo vikanje. Izraz »blind grade« je v tabeli preveden kot »sle
 ## Aggiornamento 20/12 (benchmark 0.18)
 
 Oba bloka sta bila jezikovno pregledana ročno, ker `controlli.py` ne podpira slovenščine. Vse štiri vrstice tabele, zaporedje odstavkov in cilj povezave do dokumentacije README se ujemajo z angleškim besedilom. Ocene in povprečne uvrstitve so zapisane z decimalno vejico. Izraz »številke, zapisane neposredno v kodi nadzorne plošče« pojasnjuje, kako so bile te vrednosti vnesene.
+
+## Aggiornamento 21/12 (sito nuovo)
+
+Navodila ohranjajo vikanje in izraz »slepa ocena«. Ročno so bili preverjeni opisi nalog, odobritev vsakega pošiljanja pošte ter razlika med kvoto paketa in dobroimetjem API.
+
+105/105 · Preverjeni so bili vrstni red, ukazi, spremenljivke predlog in število besed. Jezikovni pregled je bil ročen, ker controlli.py nima pravil za slovenščino.

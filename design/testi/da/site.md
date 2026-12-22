@@ -475,7 +475,7 @@ Kørsler og bedømmelser
 
 ## benchmark.method.judges
 
-Blinde bedømmere
+Bedømmere (blindtest)
 
 ## benchmark.method.criteria
 
@@ -593,6 +593,10 @@ Ordrekoden accepterede tidsstempler uden tidszone.
 
 På tværs af opgaveserierne tog lumo-cli længst tid.
 
+## benchmark.roadmap.state.done
+
+Udført
+
 ## benchmark.roadmap.state.doing
 
 I gang
@@ -603,7 +607,7 @@ Tjek rapportens tal og påstande mod beregningerne.
 
 ## benchmark.roadmap.steps
 
-Brug færre trin og mindre tid på lange opgaver.
+Færre beskeder og kortere køretid i testen.
 
 ## benchmark.roadmap.images
 
@@ -631,7 +635,7 @@ Styr det aktuelle svar
 
 ## start.keys.queue
 
-Sæt næste anmodning i kø
+Sæt anmodningen i kø
 
 ## start.keys.stop
 
@@ -663,7 +667,7 @@ Godkendelser, gemte regler og projekttillid
 
 ## permissions.list.flagged
 
-I `ask` og `auto-edit` kræver uploads, `git push`, adgang til `.env` og ændringer uden for projektet godkendelse selv med en allow-regel.
+I `ask` og `auto-edit` kræver uploads, `git push`, adgang til `.env` og ændringer uden for projektet godkendelse selv med en tilladelsesregel.
 
 ## permissions.list.untrusted
 
@@ -848,3 +852,43 @@ Billedgenerering har sin egen kvote.
 ## benchmark.judges.label
 
 Vælg benchmarkbedømmere
+
+## benchmark.history.title
+
+Karakterer for hver lumo-cli-version
+
+## benchmark.history.note
+
+Bedømmerne vurderede hver version blindt i en særskilt serie, og karaktererne for det samme arbejde varierede med op til to tiendedele point mellem serierne.
+
+## faq.limits.question
+
+Hvad kan afbryde en opgave?
+
+## faq.limits.answer
+
+En opgave kan stoppe, når Lumo-abonnementets daglige beskedkvote er brugt op. Ændringer i tjenesten bag Lumos webapp kan også afbryde lumo-cli.
+
+## faq.security.question
+
+Hvad har lumo-cli adgang til?
+
+## faq.security.answer
+
+Lumo kan læse og redigere filer og køre shellkommandoer uden en sandbox. Som standard beder `ask` om tilladelse før redigering og kørsel af kommandoer, mens `plan` kun tillader læsning og søgning.
+
+## faq.windows.question
+
+Virker lumo-cli på Windows?
+
+## faq.windows.answer
+
+Ja, [programfilen til Windows x64](#installtitle) kører uden Node.js. Planlagte opgaver er kun tilgængelige på Linux og macOS.
+
+## faq.compare.question
+
+Hvordan klarer lumo-cli sig?
+
+## faq.compare.answer
+
+[Benchmarken](#benchmarktitle) sammenligner lumo-cli med Claude Code, Codex og Lumo Code på de samme opgaver. Den viser hver bedømmers karakterer og resultaterne for hver opgave.

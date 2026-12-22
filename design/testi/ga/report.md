@@ -42,3 +42,9 @@ Seiceáladh na seacht mbloc, na naoi mír chóid iontu agus an nasc nua in `llms
 ## Aggiornamento 20/12 (benchmark 0.18)
 
 Seiceáladh an dá bhloc i gcoinne an Bhéarla, idir ord na míreanna, na ceithre shraith sa tábla, na hocht luach uimhriúla agus an nasc leis an README. Coinníodh an pointe deachúil agus téacs na colúine deireanaí. Léiríonn «scríofa go díreach i gcód na deaise» an chaoi ar cuireadh na figiúirí ar an deais. Ní thacaíonn `controlli.py` leis an nGaeilge. Seiceáladh de láimh na gráid a thug gach moltóir, dátaí na rití a úsáideadh arís agus an méid atá beartaithe. Níl aon cheist oscailte ann.
+
+## Aggiornamento 21/12 (sito nuovo)
+
+Seiceáladh na 105 bloc in ord an Bhéarla. Coinníodh an dara pearsa uatha sna horduithe agus «grád dall» don lipéad gairid. Rinneadh comparáid idir na ceisteanna, na rialacha ceada agus an cur síos ar an gcriptiú agus an bunleagan. Seiceáladh na horduithe agus na hathróga go huathoibríoch. Ní thacaíonn `controlli.py` leis an nGaeilge.
+
+Líon focal sna blocanna nua: 691.

@@ -1,0 +1,283 @@
+{
+ "versione": 1,
+ "lavori": [
+  {
+   "id": "c-controlli",
+   "motore": "chromium",
+   "priorita": 1,
+   "cwd": "/workspace/LUMO CLI/design/percorso",
+   "env": {
+    "PLAYWRIGHT": "/workspace/test-playwright/node_modules/playwright/index.mjs",
+    "METODO_CARTELLA": "/workspace/LUMO CLI/design/revisione-2026-12-21/costruzione/giro-2/qa"
+   },
+   "comando": [
+    "node",
+    "lavoro/controlli-completamento.mjs",
+    ".",
+    "chromium",
+    "--tutti"
+   ]
+  },
+  {
+   "id": "c-esame-normale",
+   "motore": "chromium",
+   "priorita": 1,
+   "cwd": "/workspace/LUMO CLI/design/percorso",
+   "env": {
+    "PLAYWRIGHT": "/workspace/test-playwright/node_modules/playwright/index.mjs",
+    "METODO_CARTELLA": "/workspace/LUMO CLI/design/revisione-2026-12-21/costruzione/giro-2/qa"
+   },
+   "comando": [
+    "node",
+    "lavoro/lancia.mjs",
+    "esame-impaginazione.mjs",
+    "chromium",
+    "normale",
+    "",
+    "320x900,329x900,339x900,340x900,345x900,351x900,352x900,440x900,528x900,529x900,546x900,563x900,564x900,601x900,639x900,640x900,671x900,703x900,704x900,774x900,844x900,845x900,934x900,1023x900,1024x900,1030x900,1036x900,1037x900,1106x900,1175x900,1176x900,1217x900,1259x900,1260x900,1268x900,1276x900,1277x900,1329x900,1382x900,1383x900,1391x900,1399x900,1400x900,1499x900,1599x900,1600x900,1760x900,1920x900,390x844,360x740,844x390,1366x640,1280x480,1280x481,1280x767,1280x768,1440x900"
+   ]
+  },
+  {
+   "id": "c-dispositivi",
+   "motore": "chromium",
+   "priorita": 1,
+   "cwd": "/workspace/LUMO CLI/design/percorso",
+   "env": {
+    "PLAYWRIGHT": "/workspace/test-playwright/node_modules/playwright/index.mjs",
+    "METODO_CARTELLA": "/workspace/LUMO CLI/design/revisione-2026-12-21/costruzione/giro-2/qa"
+   },
+   "comando": [
+    "node",
+    "lavoro/lancia.mjs",
+    "dispositivi-qa.mjs",
+    "chromium"
+   ]
+  },
+  {
+   "id": "c-esame-carattere",
+   "motore": "chromium",
+   "priorita": 2,
+   "cwd": "/workspace/LUMO CLI/design/percorso",
+   "env": {
+    "PLAYWRIGHT": "/workspace/test-playwright/node_modules/playwright/index.mjs",
+    "METODO_CARTELLA": "/workspace/LUMO CLI/design/revisione-2026-12-21/costruzione/giro-2/qa"
+   },
+   "comando": [
+    "node",
+    "lavoro/lancia.mjs",
+    "esame-impaginazione.mjs",
+    "chromium",
+    "carattere",
+    "",
+    "360x760,820x1180,1440x900"
+   ]
+  },
+  {
+   "id": "c-esame-zoom",
+   "motore": "chromium",
+   "priorita": 2,
+   "cwd": "/workspace/LUMO CLI/design/percorso",
+   "env": {
+    "PLAYWRIGHT": "/workspace/test-playwright/node_modules/playwright/index.mjs",
+    "METODO_CARTELLA": "/workspace/LUMO CLI/design/revisione-2026-12-21/costruzione/giro-2/qa"
+   },
+   "comando": [
+    "node",
+    "lavoro/lancia.mjs",
+    "esame-impaginazione.mjs",
+    "chromium",
+    "zoom",
+    "",
+    "360x760,820x1180,1440x900"
+   ]
+  },
+  {
+   "id": "c-esame-sistema",
+   "motore": "chromium",
+   "priorita": 2,
+   "cwd": "/workspace/LUMO CLI/design/percorso",
+   "env": {
+    "PLAYWRIGHT": "/workspace/test-playwright/node_modules/playwright/index.mjs",
+    "METODO_CARTELLA": "/workspace/LUMO CLI/design/revisione-2026-12-21/costruzione/giro-2/qa",
+    "CFT": "/home/dev/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+   },
+   "comando": [
+    "node",
+    "lavoro/lancia.mjs",
+    "esame-impaginazione.mjs",
+    "chromium",
+    "sistema",
+    "",
+    "360x760,820x1180,1440x900"
+   ]
+  },
+  {
+   "id": "c-contrasto",
+   "motore": "chromium",
+   "priorita": 2,
+   "cwd": "/workspace/LUMO CLI/design/percorso",
+   "env": {
+    "PLAYWRIGHT": "/workspace/test-playwright/node_modules/playwright/index.mjs",
+    "METODO_CARTELLA": "/workspace/LUMO CLI/design/revisione-2026-12-21/costruzione/giro-2/qa"
+   },
+   "comando": [
+    "node",
+    "lavoro/lancia.mjs",
+    "contrasto-qa.mjs",
+    "chromium"
+   ]
+  },
+  {
+   "id": "c-sopra",
+   "motore": "chromium",
+   "priorita": 2,
+   "cwd": "/workspace/LUMO CLI/design/percorso",
+   "env": {
+    "PLAYWRIGHT": "/workspace/test-playwright/node_modules/playwright/index.mjs",
+    "METODO_CARTELLA": "/workspace/LUMO CLI/design/revisione-2026-12-21/costruzione/giro-2/qa"
+   },
+   "comando": [
+    "node",
+    "lavoro/lancia.mjs",
+    "sopra-qa.mjs",
+    "chromium"
+   ]
+  },
+  {
+   "id": "c-pulsanti-finti",
+   "motore": "chromium",
+   "priorita": 3,
+   "cwd": "/workspace/LUMO CLI/design/percorso",
+   "env": {
+    "PLAYWRIGHT": "/workspace/test-playwright/node_modules/playwright/index.mjs",
+    "METODO_CARTELLA": "/workspace/LUMO CLI/design/revisione-2026-12-21/costruzione/giro-2/qa"
+   },
+   "comando": [
+    "node",
+    "lavoro/lancia.mjs",
+    "pulsanti-finti-qa.mjs"
+   ]
+  },
+  {
+   "id": "c-transizioni",
+   "motore": "chromium",
+   "priorita": 3,
+   "cwd": "/workspace/LUMO CLI/design/percorso",
+   "env": {
+    "PLAYWRIGHT": "/workspace/test-playwright/node_modules/playwright/index.mjs",
+    "METODO_CARTELLA": "/workspace/LUMO CLI/design/revisione-2026-12-21/costruzione/giro-2/qa"
+   },
+   "comando": [
+    "node",
+    "lavoro/lancia.mjs",
+    "transizioni-qa.mjs",
+    "chromium"
+   ]
+  },
+  {
+   "id": "c-lingue-esame",
+   "motore": "chromium",
+   "priorita": 2,
+   "cwd": "/workspace/LUMO CLI/design/percorso",
+   "env": {
+    "PLAYWRIGHT": "/workspace/test-playwright/node_modules/playwright/index.mjs",
+    "METODO_CARTELLA": "/workspace/LUMO CLI/design/revisione-2026-12-21/costruzione/giro-2/qa",
+    "METODO_CONFIG": "metodo.lingue.config.mjs",
+    "METODO_RADICE": "../../site"
+   },
+   "comando": [
+    "node",
+    "lavoro/lancia.mjs",
+    "esame-impaginazione.mjs",
+    "chromium",
+    "normale",
+    "",
+    "320x900,329x900,339x900,340x900,345x900,351x900,352x900,440x900,528x900,529x900,546x900,563x900,564x900,601x900,639x900,1024x900,1106x900,1440x900"
+   ]
+  },
+  {
+   "id": "c-pages",
+   "motore": "chromium",
+   "priorita": 2,
+   "cwd": "/workspace/LUMO CLI/design/percorso",
+   "env": {
+    "PLAYWRIGHT": "/workspace/test-playwright/node_modules/playwright/index.mjs",
+    "METODO_CARTELLA": "/workspace/LUMO CLI/design/revisione-2026-12-21/costruzione/giro-2/qa"
+   },
+   "comando": [
+    "node",
+    "lavoro/prova-pages.mjs",
+    "chromium",
+    "../../site",
+    "--tutti"
+   ]
+  },
+  {
+   "id": "c-lingue-alfabeti",
+   "motore": "chromium",
+   "priorita": 3,
+   "cwd": "/workspace/LUMO CLI/design/percorso",
+   "env": {
+    "PLAYWRIGHT": "/workspace/test-playwright/node_modules/playwright/index.mjs",
+    "METODO_CARTELLA": "/workspace/LUMO CLI/design/revisione-2026-12-21/costruzione/giro-2/qa",
+    "METODO_CONFIG": "metodo.lingue.config.mjs",
+    "METODO_RADICE": "../../site",
+    "METODO_STATI": "0"
+   },
+   "comando": [
+    "node",
+    "lavoro/lancia.mjs",
+    "alfabeti-qa.mjs"
+   ]
+  },
+  {
+   "id": "c-lingue-sito",
+   "motore": "chromium",
+   "priorita": 1,
+   "cwd": "/workspace/LUMO CLI/design/percorso",
+   "env": {
+    "PLAYWRIGHT": "/workspace/test-playwright/node_modules/playwright/index.mjs",
+    "METODO_CARTELLA": "/workspace/LUMO CLI/design/revisione-2026-12-21/costruzione/giro-2/qa"
+   },
+   "comando": [
+    "node",
+    "lavoro/controlla-sito.mjs"
+   ]
+  },
+  {
+   "id": "c-accessibilita",
+   "motore": "chromium",
+   "priorita": 2,
+   "cwd": "/workspace/LUMO CLI/design/percorso",
+   "env": {
+    "PLAYWRIGHT": "/workspace/test-playwright/node_modules/playwright/index.mjs"
+   },
+   "comando": [
+    "node",
+    "lavoro/controlla-accessibilita.mjs",
+    "../../site"
+   ]
+  },
+  {
+   "id": "c-lingue-carattere",
+   "motore": "chromium",
+   "priorita": 3,
+   "cwd": "/workspace/LUMO CLI/design/percorso",
+   "env": {
+    "PLAYWRIGHT": "/workspace/test-playwright/node_modules/playwright/index.mjs",
+    "METODO_CARTELLA": "/workspace/LUMO CLI/design/revisione-2026-12-21/costruzione/giro-2/qa",
+    "METODO_CONFIG": "metodo.lingue.config.mjs",
+    "METODO_RADICE": "../../site"
+   },
+   "comando": [
+    "node",
+    "lavoro/lancia.mjs",
+    "esame-impaginazione.mjs",
+    "chromium",
+    "carattere",
+    "l-",
+    "360x760"
+   ]
+  }
+ ]
+}

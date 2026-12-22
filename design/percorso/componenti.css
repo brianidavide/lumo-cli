@@ -19,10 +19,8 @@ a { color: inherit; }
 
 /* ---------- testata ---------- */
 .testata {
-  max-width: var(--larghezza-pagina);
-  margin: 0 auto;
   min-height: var(--altezza-testata);
-  padding: 0 var(--margine-pagina);
+  padding: 0 calc(max(0px, (100% - var(--larghezza-pagina)) / 2) + var(--margine-pagina)); /* a tutta larghezza, il contenuto largo quanto la pagina e al centro (prima: max-width e margin auto, con il fondo allargato da un'ombra ritagliata) */
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spazio-2) var(--spazio-4); /* a capo solo se il testo ingrandito non ci sta più (200%: il pulsante della lingua usciva dallo schermo) */
 }
 .marchio { display: inline-flex; align-items: center; gap: var(--spazio-3); text-decoration: none; font-family: var(--font-terminale); font-size: var(--testo-piccolo); }
@@ -78,6 +76,10 @@ a { color: inherit; }
   grid-template-columns: minmax(0, 1fr);
 }
 .eroe__testo { max-width: var(--larghezza-testo); }
+.eroe__avvio { display: grid; width: fit-content; max-width: 100%; margin-top: var(--spazio-6); gap: var(--spazio-5); } /* incarico 25 (build): pulsante, comando e striscia di stato in un riquadro largo come il comando (413 px a 1440, come nella direzione scelta): la striscia non conta nella larghezza (il suo contenitore è in dimensione di riga) e va a capo dentro di sé; prima sporgeva di 50-100 px a destra del comando */
+.eroe__avvio .azioni { margin-top: 0; }
+.azioni .riga-comando { justify-content: space-between; } /* il comando ora è largo quanto la colonna (e fra i 640 e i 1023 px quanto lo schermo): il tasto per copiare resta al bordo destro invece di seguire il testo */
+.eroe__avvio .stato-progetto { margin-top: 0; }
 .titolo {
   margin: 0;
   font-size: var(--testo-titolo); line-height: var(--interlinea-titolo);
@@ -230,6 +232,9 @@ a { color: inherit; }
 
 /* ---------- arrivo: entrano solo se lo script c'è ---------- */
 .js .entra { opacity: 0; transform: translateY(var(--spazio-3)); }
+/* incarico 25 (build): se sessione.js non arriva o va in errore la radice non diventa mai «pronta» e il primo schermo restava nero. Dopo 2,5 s ciò che entra si mostra comunque. */
+@keyframes ripiego-entra { to { opacity: 1; transform: none; } }
+.js:not(.pronta) .entra { animation: ripiego-entra var(--durata-lunga) var(--curva-entrata) var(--ritardo-ripiego) forwards; }
 .js.pronta .entra { opacity: 1; transform: none; transition: opacity var(--durata-lunga) var(--curva-entrata), transform var(--durata-lunga) var(--curva-entrata); transition-delay: calc(var(--i, 0) * var(--pausa-riga)); }
 .js .riga[data-nascosta="true"], .js .stato[data-nascosta="true"] { display: none; }
 
@@ -245,10 +250,7 @@ a { color: inherit; }
   .titolo { font-size: var(--testo-titolo-basso); }
   .eroe { padding-top: var(--spazio-5); }
   .guida { margin-top: var(--spazio-4); }
-  .azioni { margin-top: var(--spazio-5); }
-}
-@media (max-width: 63.99rem) {
-  .testata__sezioni { display: none; }
+  .eroe__avvio { margin-top: var(--spazio-5); }
 }
 @media (max-height: 30rem) and (min-width: 40rem) {
   .lingua__elenco { columns: 4; }
@@ -289,40 +291,64 @@ a { color: inherit; }
    Pagina intera (incarico 09): i pezzi nuovi che tornano. Valori solo dai token.
    ===================================================================== */
 
-/* ---------- menu delle sezioni: al computer quattro voci in riga, sotto i 64rem un pulsante ---------- */
+/* ---------- testata (incarico 25, scelta 2 di chi coordina): un pulsante «Sections» a ogni larghezza con tutte le sezioni, e accanto, fisse,
+   Install e il benchmark finché la testata sta in una riga. pagina.js misura e toglie, in quest'ordine, la scritta «Page language», Install
+   (al telefono è il comando sotto il titolo), il nome della lingua (resta il codice, EN), la versione (resta nella sessione), la parola «Sections»
+   (resta l'icona, con il nome per i lettori) e per ultimo il benchmark: data-senza.
+   Senza script: le sezioni sono un elenco in riga che va a capo (sotto, «le lingue»). ---------- */
+.menu { position: relative; }
 .menu__pulsante { display: none; }
 .menu__icona { display: grid; gap: var(--spazio-1); }
 .menu__icona > span { display: block; width: var(--spazio-4); height: var(--linea-fuoco); background: currentColor; transition: transform var(--durata-media) var(--curva-uscita); }
 .menu[data-aperto="true"] .menu__icona > span:first-child { transform: translateY(calc(var(--spazio-1) / 2 + var(--linea))) rotate(45deg); }
 .menu[data-aperto="true"] .menu__icona > span:last-child { transform: translateY(calc(-1 * (var(--spazio-1) / 2 + var(--linea)))) rotate(-45deg); }
-@media (min-width: 64rem) {
-  .testata__voce--menu { display: none; }
+.testata__sezioni { flex-wrap: wrap; column-gap: var(--spazio-4); }
+.testata__fisse { display: none; list-style: none; margin: 0; padding: 0; gap: var(--spazio-5); font-size: var(--testo-piccolo); }
+.testata__fisse a { color: var(--colore-testo-secondario); text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; min-height: var(--tasto-dito); }
+.testata__fisse a:hover { color: var(--colore-testo); text-decoration: underline; text-underline-offset: var(--spazio-1); }
+.js .testata { flex-wrap: nowrap; }
+.js .marchio, .js .lingua, .js .menu, .js .testata__fisse { flex: none; }
+.js .menu { display: flex; align-items: center; gap: var(--spazio-5); } /* incarico 25 (build): il menu è il landmark «Page sections» e contiene anche i due collegamenti fissi; l'elenco delle sezioni, assoluto, resta appeso alla testata */
+.js .testata__voci { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; justify-content: flex-end; gap: var(--spazio-3) var(--spazio-5); }
+.js .testata__fisse { display: flex; }
+.js .lingua__pulsante, .js .marchio { white-space: nowrap; }
+.js .menu__pulsante {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--spazio-2); min-width: var(--tasto-dito); min-height: var(--tasto-dito); padding: 0 var(--spazio-3);
+  font: inherit; font-size: var(--testo-piccolo); color: var(--colore-testo); background: transparent; cursor: pointer; white-space: nowrap;
+  border: var(--linea) solid var(--colore-bordo); border-radius: var(--raggio-comando);
+  transition: border-color var(--durata-breve) var(--curva-uscita), background-color var(--durata-breve) var(--curva-uscita);
 }
-@media (max-width: 63.99rem) {
-  .testata__voci { gap: var(--spazio-3); }
-  .js .menu__pulsante {
-    display: inline-grid; place-items: center; min-width: var(--tasto-dito); min-height: var(--tasto-dito);
-    color: var(--colore-testo); background: transparent; cursor: pointer;
-    border: var(--linea) solid var(--colore-bordo); border-radius: var(--raggio-comando);
-    transition: border-color var(--durata-breve) var(--curva-uscita), background-color var(--durata-breve) var(--curva-uscita);
-  }
-  .js .menu__pulsante:hover { border-color: var(--colore-testo-debole); background: var(--colore-superficie); }
-  .testata__sezioni { display: flex; flex-wrap: wrap; column-gap: var(--spazio-4); }
-  .js .testata__sezioni {
-    display: block; position: absolute; z-index: 6; left: var(--margine-pagina); right: var(--margine-pagina); top: 100%;
-    padding: var(--spazio-2) var(--spazio-4);
-    background: var(--colore-superficie); border: var(--linea) solid var(--colore-bordo); border-radius: var(--raggio-finestra);
-    box-shadow: var(--ombra-finestra);
-    opacity: 0; transform: translateY(calc(-1 * var(--spazio-2))); visibility: hidden;
-    transition: opacity var(--durata-uscita) var(--curva-uscita), transform var(--durata-uscita) var(--curva-uscita), visibility 0s linear var(--durata-uscita);
-  }
-  .js .menu[data-aperto="true"] .testata__sezioni {
-    opacity: 1; transform: none; visibility: visible;
-    transition: opacity var(--durata-lunga) var(--curva-entrata), transform var(--durata-lunga) var(--curva-entrata), visibility 0s;
-  }
-  .js .testata__sezioni a { display: flex; align-items: center; min-height: var(--altezza-menu-riga); font-size: var(--testo-corpo); color: var(--colore-testo); }
-  .js .testata__sezioni li + li { border-top: var(--linea) solid var(--colore-bordo); }
+.js .menu__pulsante:hover { border-color: var(--colore-testo-debole); background: var(--colore-superficie); }
+.js .testata__sezioni {
+  display: block; position: absolute; z-index: 6; right: 0; top: calc(100% + var(--spazio-2)); width: max-content; max-width: calc(var(--larghezza-vista) - 2 * var(--margine-pagina));
+  padding: var(--spazio-2) var(--spazio-4); font-size: var(--testo-corpo);
+  background: var(--colore-superficie); border: var(--linea) solid var(--colore-bordo); border-radius: var(--raggio-finestra);
+  box-shadow: var(--ombra-finestra);
+  opacity: 0; transform: translateY(calc(-1 * var(--spazio-2))); visibility: hidden;
+  transition: opacity var(--durata-uscita) var(--curva-uscita), transform var(--durata-uscita) var(--curva-uscita), visibility 0s linear var(--durata-uscita);
 }
+.js .menu[data-aperto="true"] .testata__sezioni {
+  opacity: 1; transform: none; visibility: visible;
+  transition: opacity var(--durata-lunga) var(--curva-entrata), transform var(--durata-lunga) var(--curva-entrata), visibility 0s;
+}
+.js .testata__sezioni a { display: flex; align-items: center; min-height: var(--altezza-menu-riga); color: var(--colore-testo); overflow-wrap: anywhere; }
+.js .testata__sezioni a:hover { color: var(--colore-accento-chiaro); }
+.js .testata__sezioni li + li { border-top: var(--linea) solid var(--colore-bordo); }
+/* al telefono l'elenco è largo quanto la pagina, appeso alla testata */
+@media (max-width: 39.99rem) {
+  .js .testata__voci { column-gap: var(--spazio-3); } /* 12 px tra le voci: a 390 il collegamento al benchmark sta accanto al menu e alla lingua */
+  .js .menu { gap: var(--spazio-3); }
+  .js .menu { position: static; }
+  .js .testata__sezioni { left: var(--margine-pagina); right: var(--margine-pagina); top: 100%; width: auto; max-width: none; }
+}
+/* ciò che pagina.js toglie quando la riga non basta */
+.testata[data-senza~="etichetta"] .lingua__etichetta, .testata[data-senza~="nome"] .menu__nome, .testata[data-senza~="codice"] .lingua__nome { position: absolute; width: var(--linea); height: var(--linea); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.lingua__codice { display: none; }
+.testata[data-senza~="codice"] .lingua__codice { display: inline; font-family: var(--font-terminale); }
+.testata[data-senza~="install"] [data-fissa="installtitle"], .testata[data-senza~="benchmark"] [data-fissa="benchmarktitle"], .testata[data-senza~="versione"] .marchio__versione { display: none; }
+.testata[data-senza~="capo"] { flex-wrap: wrap; } /* testo molto ingrandito: se nemmeno così ci sta, va a capo come prima */
+.testata[data-senza~="capo"] .testata__voci { flex-wrap: wrap; }
+.js .testata[data-senza~="capo"] .testata__voci { flex: 1 1 auto; min-width: 0; } /* incarico 25 (build): con la testata a capo le voci prendono la larghezza di ciò che contengono e, se non ci stanno accanto al marchio, scendono sotto di lui; con «flex: 1 1 0» restavano nei 72 px rimasti e il menu usciva a sinistra sopra il marchio (testo al 200 %, 320 px) */
 
 /* ---------- la riga dei tasti al telefono: y, n, a, f, s e ⇧⇥ grandi per il dito ---------- */
 .tasti { display: none; }
@@ -407,7 +433,7 @@ html:not(.js) .schede__pannelli { display: block; }
 /* ---------- primo schermo sotto i 64rem: la sessione sale sopra i comandi, la domanda sta nel primo schermo (decisione 7 di prima, §8.1 di adesso) ---------- */
 @media (max-width: 63.99rem) {
   .eroe { gap: var(--spazio-4); }
-  .eroe__testo { display: contents; }
+  .eroe__testo, .eroe__avvio { display: contents; }
   .titolo { order: 1; }
   .guida { order: 2; margin-top: 0; }
   .stato-progetto { order: 3; margin-top: 0; }
@@ -415,7 +441,7 @@ html:not(.js) .schede__pannelli { display: block; }
   .azioni { order: 4; margin-top: 0; display: flex; } /* incarico 20: il comando d'installazione sopra la sessione, nel primo schermo a 390×844 (revisione, problema 8) */
 }
 @media (max-width: 39.99rem) {
-  .eroe { padding-top: var(--spazio-2); padding-bottom: var(--spazio-7); }
+  .eroe { padding-top: var(--spazio-2); padding-bottom: var(--spazio-7); gap: var(--spazio-3); } /* incarico 25 (build): 12 px fra titolo, comando e sessione invece di 16: con il titolo a tre righe (cs, de, fr, ga, mt) il file README.md restava 3 px sotto il primo schermo a 390×844 (§8.1) */
   .titolo { font-size: var(--testo-titolo-telefono); }
   .guida { font-size: var(--testo-corpo); }
   .sessione .file { margin-top: var(--spazio-3); } /* 4 px in meno: a 390×844 il file sta nel primo schermo (decisione 1 del 13/12/2026, §8) */
@@ -464,15 +490,11 @@ a .intero { display: inline; white-space: nowrap; } /* dentro un collegamento la
    Valori solo dai token.
    ===================================================================== */
 
-/* ---------- testata: al computer anche Install e il benchmark (sei voci a 1440 in una riga); da 100rem anche modelli e integrazioni ---------- */
-@media (min-width: 64rem) and (max-width: 99.99rem) {
-  .testata__voce--largo { display: none; }
-}
 
 /* ---------- la striscia di stato: la riga di stato del terminale, per il progetto. È un collegamento al benchmark ---------- */
 .stato-progetto {
-  display: flex; flex-wrap: wrap; align-items: center; gap: var(--spazio-1) var(--spazio-2);
-  margin-top: var(--spazio-5); padding: var(--spazio-2) var(--spazio-3);
+  display: block;
+  margin-top: var(--spazio-5); padding: var(--spazio-2) var(--sep) var(--spazio-2) var(--spazio-3); /* a destra lo spazio di un │: ci sta dentro la scatola interna (vedi sotto), che prima sporgeva di 8 px dal bordo */
   background: var(--colore-terminale); color: var(--colore-terminale-testo);
   border: var(--linea) solid var(--colore-terminale-riga); border-radius: var(--raggio-comando);
   font-family: var(--font-terminale); font-size: var(--testo-minimo); line-height: var(--interlinea-terminale);
@@ -480,10 +502,24 @@ a .intero { display: inline; white-space: nowrap; } /* dentro un collegamento la
   transition: border-color var(--durata-breve) var(--curva-uscita);
 }
 .stato-progetto:hover { border-color: var(--colore-accento); }
-.stato-progetto__voce { white-space: nowrap; }
-.stato-progetto__sep { color: var(--colore-terminale-debole); }
+/* Le voci vanno a capo; il │ fra due voci è il ::before della seconda, nello spazio che lei si prende a sinistra con un margine negativo (--sep = spazio, │, spazio).
+   Una voce a inizio riga ha il suo │ fuori dal riquadro, che ritaglia: la striscia non comincia né finisce con un │ solo, qualunque sia la lingua e la larghezza. */
+.stato-progetto { --sep: calc(var(--spazio-3) + var(--spazio-1)); } /* lo spazio di un │ fra due voci: 16 px (il │ è largo un carattere: 4 px per lato); incarico 25 (build): erano 24, e in ungherese la striscia a 390 andava su tre righe */
+.stato-progetto__dentro { display: flex; flex-wrap: wrap; align-items: center; row-gap: var(--spazio-1); overflow: clip; margin-right: calc(-1 * var(--sep)); } /* l'ultima voce di ogni riga ha lo spazio del │ che non le segue: la scatola lo prende dal margine destro della striscia (padding-right = --sep) e non esce più dal bordo (l'esame di impaginazione segnava 1300 ESCE) */
+.stato-progetto__rombo { padding-right: var(--spazio-2); }
+.stato-progetto__voce { position: relative; overflow-wrap: anywhere; margin-left: calc(-1 * var(--sep)); padding-inline: var(--sep); }
+.stato-progetto__voce::before { content: "│" / ""; position: absolute; top: 0; left: calc((var(--sep) - var(--larghezza-carattere)) / 2); color: var(--colore-terminale-debole); }
+.stato-progetto__voce--versione { margin-left: 0; padding-left: 0; }
+.stato-progetto__voce--versione::before { content: none; }
 .stato-progetto__cifra { font-weight: 700; color: var(--colore-accento-chiaro); }
-.stato-progetto__vai { margin-left: auto; color: var(--colore-accento-chiaro); white-space: nowrap; }
+.stato-progetto__vai { margin-left: auto; margin-right: var(--spazio-3); color: var(--colore-accento-chiaro); white-space: nowrap; }
+/* nella colonna stretta la striscia perde versione e data come al telefono (la versione è nella testata, nel titolo e nella sessione, la data sta sopra la classifica): sotto le 36 em (468 px) di larghezza utile non ci stanno in due righe */
+.stato-progetto__dentro { container: striscia / inline-size; }
+@container striscia (max-width: 36em) {
+  .stato-progetto__voce--versione, .stato-progetto__data { display: none; }
+  .stato-progetto__voce--dopo-versione { margin-left: 0; padding-left: 0; }
+  .stato-progetto__voce--dopo-versione::before { content: none; }
+}
 .stato-progetto:hover .stato-progetto__vai { text-decoration: underline; text-underline-offset: var(--spazio-1); }
 .stato-progetto .segnaposto { padding: 0 var(--spazio-1); white-space: normal; }
 
@@ -504,9 +540,11 @@ a .intero { display: inline; white-space: nowrap; } /* dentro un collegamento la
 }
 .classifica__riga { padding: var(--spazio-3) var(--spazio-2); border-bottom: var(--linea) dashed var(--colore-terminale-riga); border-radius: var(--raggio-tasto); position: relative; background: var(--colore-terminale); } /* un fondo pieno: quando le righe si scambiano, quella che sale copre quella che scende invece di sovrapporre le lettere */
 .classifica__riga[data-sale="true"] { z-index: 1; }
-[data-classifica][data-giudice="claude"] .classifica__posto, [data-classifica][data-giudice="codex"] .classifica__posto { opacity: 0.4; } /* la posizione media è dei due giudici: con un giudice solo si attenua */
+[data-classifica][data-giudice="claude"] .classifica__posto, [data-classifica][data-giudice="codex"] .classifica__posto,
+[data-classifica][data-giudice="claude"] .classifica__intest, [data-classifica][data-giudice="codex"] .classifica__intest { visibility: hidden; } /* la posizione media è dei due giudici: con un giudice solo non vale, e si nasconde (incarico 25, scelta 5; attenuata era illeggibile, 1,7-2:1) */
 .classifica__riga:last-child { border-bottom: 0; }
 .classifica__riga--noi { background: var(--colore-evidenza); border-bottom-color: transparent; }
+.classifica__riga--noi .classifica__versione, .classifica__riga--noi .classifica__modello, .classifica__riga--noi .classifica__posto { color: var(--colore-testo-secondario); } /* incarico 22: il grigio attenuato del terminale (#7a7a7d) sul fondo viola dell'evidenza era 2,9:1; il grigio secondario è 5:1 */
 .classifica__chi { display: grid; min-width: 0; }
 .classifica__nome { color: var(--colore-terminale-testo); font-weight: 700; overflow-wrap: anywhere; }
 .classifica__versione { color: var(--colore-terminale-debole); font-weight: var(--peso-normale); }
@@ -549,19 +587,21 @@ a .intero { display: inline; white-space: nowrap; } /* dentro un collegamento la
 [data-voto-cambiato="true"] [data-voto-testo] { animation: cambio var(--durata-lunga) var(--curva-entrata); }
 
 /* ---------- come misuriamo: una scheda compatta di fatti ---------- */
-.metodo { margin: 0; display: grid; gap: 0; border-top: var(--linea) solid var(--colore-bordo); }
-.metodo > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--spazio-4); padding: var(--spazio-3) 0; border-bottom: var(--linea) solid var(--colore-bordo); }
+.metodo { margin: 0; display: grid; gap: 0; border-top: var(--linea) solid var(--colore-bordo); container: metodo / inline-size; }
+.metodo > div { display: grid; grid-template-columns: minmax(min-content, 2fr) minmax(0, 3fr); gap: var(--spazio-4); padding: var(--spazio-3) 0; border-bottom: var(--linea) solid var(--colore-bordo); }
 .metodo dt { color: var(--colore-testo-debole); font-size: var(--testo-piccolo); }
 .metodo dd { margin: 0; color: var(--colore-testo); font-size: var(--testo-piccolo); }
 .metodo dd strong { font-family: var(--font-terminale); font-size: var(--testo-corpo); }
 .metodo__nota { color: var(--colore-testo-secondario); }
 .metodo__limite dd { color: var(--colore-testo-secondario); }
+@container metodo (max-width: 17em) { .metodo > div { grid-template-columns: minmax(0, 1fr); gap: var(--spazio-1); } } /* incarico 25 (build): col testo al 125-200 % la riga è larga 240-310 px e le due colonne spezzavano «Correctness» a metà: titolo sopra, valore sotto */
 
 /* ---------- la tabella per compito: un voto per agente, la sua lunghezza sotto e ▲ sul migliore della riga ---------- */
 .compiti { border-collapse: collapse; width: 100%; font-size: var(--testo-piccolo); font-variant-numeric: tabular-nums; }
 .compiti th, .compiti td { padding: var(--spazio-2) var(--spazio-3); border-bottom: var(--linea) solid var(--colore-bordo); text-align: left; vertical-align: middle; }
 .compiti thead th { color: var(--colore-testo-debole); font-weight: var(--peso-normale); vertical-align: bottom; }
 .compiti thead th.compiti__noi { color: var(--colore-accento-chiaro); font-weight: var(--peso-forte); }
+@media (min-width: 40rem) { .compiti thead th.compiti__noi { white-space: nowrap; } } /* incarico 22: «lumo-cli» in testa alla colonna andava a capo al trattino («lumo-» sopra «cli») a 1024-1100 px */
 .compiti tbody th { font-weight: var(--peso-normale); width: var(--colonna-compito); }
 .compiti__chiave { display: block; color: var(--colore-testo-debole); font-size: var(--testo-minimo); }
 .compiti__cosa { display: block; color: var(--colore-testo); }
@@ -576,7 +616,7 @@ a .intero { display: inline; white-space: nowrap; } /* dentro un collegamento la
 /* ---------- il lavoro: minuti, messaggi e controlli per serie di compiti ---------- */
 .lavoro { border-collapse: collapse; width: 100%; font-size: var(--testo-piccolo); font-variant-numeric: tabular-nums; }
 .lavoro th, .lavoro td { padding: var(--spazio-2) var(--spazio-3); border-bottom: var(--linea) solid var(--colore-bordo); text-align: left; vertical-align: bottom; }
-.lavoro thead th { color: var(--colore-testo-debole); font-weight: var(--peso-normale); }
+.lavoro thead th { color: var(--colore-testo-debole); font-weight: var(--peso-normale); hyphens: auto; overflow-wrap: anywhere; } /* incarico 22: a 1024 px la colonna è stretta e «Automatische Prüfungen bestanden» (de, et, ga, lv, sv) la allargava oltre lo schermo; la parola si sillaba, e se non si può si spezza invece di uscire */
 .lavoro tbody th { font-weight: var(--peso-normale); color: var(--colore-testo); white-space: nowrap; }
 .lavoro td { font-family: var(--font-terminale); color: var(--colore-testo-secondario); }
 .lavoro__noi th, .lavoro__noi td { color: var(--colore-testo); }
@@ -593,12 +633,12 @@ a .intero { display: inline; white-space: nowrap; } /* dentro un collegamento la
 .tappe { list-style: none; margin: 0; padding: 0; display: grid; font-size: var(--testo-piccolo); }
 .tappe__voce { display: grid; grid-template-columns: minmax(0, var(--colonna-stato)) minmax(0, 1fr); gap: var(--spazio-3); padding: var(--spazio-2) 0; border-bottom: var(--linea) solid var(--colore-bordo); }
 .tappe__stato { font-family: var(--font-terminale); font-size: var(--testo-minimo); color: var(--colore-testo-debole); }
-.tappe__voce[data-stato="fatto"] .tappe__stato { color: var(--colore-aggiunta); }
-.tappe__voce[data-stato="corso"] .tappe__stato { color: var(--colore-domanda); }
+.tappe__voce[data-stato="done"] .tappe__stato { color: var(--colore-aggiunta); } /* gli stati sono le chiavi di benchmark.json (done, doing, planned): prima il CSS aspettava «fatto» e «corso» e i colori non si applicavano mai */
+.tappe__voce[data-stato="doing"] .tappe__stato { color: var(--colore-domanda); }
 .tappe__cosa { color: var(--colore-testo-secondario); }
 
 /* ---------- passi numerati: il numero in monospazio, il comando di ogni passo sotto la sua frase ---------- */
-.passi { list-style: none; margin: 0; padding: 0; counter-reset: passo; display: grid; }
+.passi { list-style: none; margin: 0; padding: 0; counter-reset: passo; display: grid; grid-template-columns: minmax(0, 1fr); }
 .passi__passo { counter-increment: passo; position: relative; padding: var(--spazio-4) 0 var(--spazio-4) var(--spazio-7); border-top: var(--linea) solid var(--colore-bordo); }
 .passi__passo::before { content: counter(passo); position: absolute; left: 0; top: var(--spazio-4); font-family: var(--font-terminale); font-weight: 700; color: var(--colore-accento-chiaro); }
 .passi__passo > p { margin-bottom: var(--spazio-3); }
@@ -641,11 +681,14 @@ kbd { font-family: var(--font-terminale); font-size: var(--testo-minimo); color:
   /* incarico 20, al telefono: titolo, striscia, comando, sessione, poi l'attacco. Il comando e la domanda con i tasti stanno insieme
      nel primo schermo a 390×844; il pulsante «Install for…» porterebbe solo alla sezione che segue e lascia il posto al comando;
      versione e data escono dalla striscia (la versione è nella testata, «unofficial» nel titolo e nella striscia) */
-  .guida { order: 6; }
+  .guida { order: 7; }
+  .stato-progetto { order: 6; } /* incarico 25, scelta 1: la striscia sotto la sessione, così il file README.md torna nel primo schermo a 390×844 (§8.1) */
   .azioni .comando { display: none; }
   .stato-progetto__voce--versione, .stato-progetto__data { display: none; }
+  .stato-progetto__voce--dopo-versione { margin-left: 0; padding-left: 0; } /* senza la versione davanti, la prima voce segue il rombo e non ha il suo │ */
+  .stato-progetto__voce--dopo-versione::before { content: none; }
   .classifica { padding-inline: var(--spazio-2); }
-  .classifica__riga { grid-template-columns: minmax(0, 1fr) var(--larghezza-cifra) var(--larghezza-cifra); row-gap: var(--spazio-2); }
+  .classifica__riga { grid-template-columns: minmax(0, 1fr) min(var(--larghezza-cifra), 26%) min(var(--larghezza-cifra), 26%); row-gap: var(--spazio-2); } /* incarico 22: con il testo al 150-200 % le due colonne dei numeri (3,5rem l'una) si prendevano tutto e le barre sparivano; ognuna al più un quarto della riga */
   .classifica__chi { grid-column: 1 / -1; display: flex; flex-wrap: wrap; column-gap: var(--spazio-2); align-items: baseline; }
   .classifica__scala { display: none; }
   .barra { grid-column: 1; }
@@ -694,9 +737,11 @@ kbd { font-family: var(--font-terminale); font-size: var(--testo-minimo); color:
 .richiudi__pulsante::before { content: "▸" / ""; color: var(--colore-accento-chiaro); font-family: var(--font-terminale); transition: transform var(--durata-breve) var(--curva-entrata); }
 .richiudi__pulsante[aria-expanded="true"]::before { transform: rotate(90deg); }
 .richiudi__pulsante:hover { color: var(--colore-accento-chiaro); }
-.richiudi__n { margin-left: auto; font-family: var(--font-terminale); font-size: var(--testo-piccolo); color: var(--colore-testo-debole); }
+.richiudi__testo { min-width: 0; overflow-wrap: anywhere; } /* incarico 25 (build): la voce lunga va a capo invece di spingere il numero oltre il bordo con il testo al 200 % */
+.richiudi__n { flex: none; margin-left: auto; font-family: var(--font-terminale); font-size: var(--testo-piccolo); color: var(--colore-testo-debole); }
 .comandi__voce--sola .comandi__cosa { flex-basis: 100%; grid-column: 1 / -1; padding-block: var(--spazio-2); }
-/* la testata resta in alto mentre si scorre: il fondo copre tutta la larghezza anche se la testata è larga quanto la pagina */
-.testata { position: sticky; top: 0; z-index: 5; background: var(--colore-fondo); box-shadow: 0 0 0 100vmax var(--colore-fondo); clip-path: inset(0 -100vmax); }
+/* la testata resta in alto mentre si scorre. È larga quanto la finestra, con il fondo suo: niente ritaglio (incarico 22: un clip-path sulla testata, che teneva dentro
+   l'ombra con cui il fondo si allargava, ritagliava il menu e l'elenco delle lingue, che si aprono sotto di lei, e non si vedevano in nessuna lingua né larghezza). */
+.testata { position: sticky; top: 0; z-index: 5; background: var(--colore-fondo); }
 html { scroll-padding-top: var(--altezza-testata); }
 @media (prefers-reduced-motion: reduce) { .richiudi__pulsante::before { transition-duration: 0s; } }

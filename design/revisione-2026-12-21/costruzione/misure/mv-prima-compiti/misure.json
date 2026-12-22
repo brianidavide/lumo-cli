@@ -1,0 +1,176 @@
+{
+ "video": "prima-390-compiti-apri.mp4",
+ "larghezza": 390,
+ "altezza": 844,
+ "fotogrammi": 31,
+ "durata": 9885,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 2994,
+   "fine": 2994,
+   "durata": 0,
+   "fotogrammi": 1,
+   "intervallo": null,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0029,
+   "quota_finale": 0.0029,
+   "transitorio": 0,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 0,
+   "novanta": 0,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.058333333333333334,
+    "y": 0.03564547206165703,
+    "l": 0.8020833333333334,
+    "a": 0.7321772639691715
+   },
+   "celle": [
+    {
+     "ms": 1993,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 2994,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "misure/mv-prima-compiti/tratto-1.jpg"
+  },
+  {
+   "inizio": 3319,
+   "fine": 3652,
+   "durata": 333,
+   "fotogrammi": 11,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0218,
+   "quota_finale": 0.0218,
+   "transitorio": 0.0042,
+   "come": {
+    "salta": 0.815,
+    "sfuma": 0.127,
+    "altro": 0.058
+   },
+   "meta": 34,
+   "novanta": 267,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 133
+   },
+   "rettangolo": {
+    "x": 0.06041666666666667,
+    "y": 0.8978805394990366,
+    "l": 0.8770833333333333,
+    "a": 0.10211946050096339
+   },
+   "celle": [
+    {
+     "ms": 2994,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 3319,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3386,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3453,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3519,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3586,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3652,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "misure/mv-prima-compiti/tratto-2.jpg"
+  },
+  {
+   "inizio": 7902,
+   "fine": 8202,
+   "durata": 300,
+   "fotogrammi": 10,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0184,
+   "quota_finale": 0.0177,
+   "transitorio": 0.0099,
+   "come": {
+    "salta": 0.964,
+    "sfuma": 0.02,
+    "altro": 0.015
+   },
+   "meta": 67,
+   "novanta": 300,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.06458333333333334,
+    "y": 0.8998073217726397,
+    "l": 0.8708333333333333,
+    "a": 0.1001926782273603
+   },
+   "celle": [
+    {
+     "ms": 6996,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 7902,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 7969,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 8035,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 8069,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 8135,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 8202,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "misure/mv-prima-compiti/tratto-3.jpg"
+  }
+ ]
+}

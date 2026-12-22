@@ -1,0 +1,76 @@
+{
+ "video": "en-1440-giudice-entrambi.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 17,
+ "durata": 3666,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 584,
+   "fine": 984,
+   "durata": 400,
+   "fotogrammi": 13,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0855,
+   "quota_finale": 0.0855,
+   "transitorio": 0.0204,
+   "come": {
+    "salta": 0.501,
+    "sfuma": 0.147,
+    "altro": 0.352
+   },
+   "meta": 133,
+   "novanta": 300,
+   "passaggio": {
+    "mediana": 34,
+    "novanta": 300
+   },
+   "rettangolo": {
+    "x": 0.06041666666666667,
+    "y": 0.30666666666666664,
+    "l": 0.4666666666666667,
+    "a": 0.32
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 584,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 651,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 750,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 817,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 917,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 984,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "design/revisione-2026-12-21/giudizio/misure/mv-en-1440-giudice-entrambi/tratto-1.jpg"
+  }
+ ]
+}
