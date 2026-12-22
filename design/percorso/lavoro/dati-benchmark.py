@@ -30,7 +30,8 @@ HISTORY = [
     {"version": "0.17.1", "date": "2026-12-18", "grade": 7.9},
     {"version": "0.17.2", "date": "2026-12-19", "grade": 8.1},
     {"version": "0.18.1", "date": "2026-12-20", "grade": 8.6},
-    {"version": "0.18.2", "date": "2026-12-21", "grade": None},  # this series: filled below
+    {"version": "0.18.2", "date": "2026-12-21", "grade": 8.6},
+    {"version": "0.19.0", "date": "2026-12-22", "grade": None},  # this series: filled below
 ]
 OTHERS = {
     "claude": {"name": "Claude Code", "version": "2.1.353", "model": "Opus"},

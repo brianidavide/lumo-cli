@@ -6,13 +6,13 @@ CLI'en kører på Linux, macOS og Windows. Den krypterer beskedindholdet i hvert
 
 ## Sammenligning af agenter
 
-21. december 2026. Hver agent får samme opgave i en ny mappe uden tidsgrænse. Bedømmerne giver point uden at kende afsenderen.
+22. december 2026. Hver agent får samme opgave i en ny mappe uden tidsgrænse. Bedømmerne giver point uden at kende afsenderen.
 
-- lumo-cli v0.19.0 · Blindbedømmelse 8,6/10 · 2 af 4 · Uofficiel
-- Claude Code 2.1.353 (Opus): 8,8/10 · Gennemsnitlig placering 1,8 · Claude Code 8,7, Codex 9,0
-- lumo-cli 0.18.2 (lumo-max, Lumo plan): 8,6/10 · Gennemsnitlig placering 2,4 · Claude Code 8,2, Codex 9,0
-- Codex CLI 0.179.0 (gpt-6.2-astra, effort high): 8,4/10 · Gennemsnitlig placering 2,3 · Claude Code 7,3, Codex 9,4
-- Lumo Code 0.6.10 (lumo-max, Lumo API key): 7,3/10 · Gennemsnitlig placering 3,5 · Claude Code 6,8, Codex 7,8
+- lumo-cli v0.19.0 · Blindbedømmelse 8,2/10 · 3 af 4 · Uofficiel
+- Claude Code 2.1.353 (Opus): 8,9/10 · Gennemsnitlig placering 1,6 · Claude Code 8,8, Codex 9,1
+- Codex CLI 0.179.0 (gpt-6.2-astra, effort high): 8,6/10 · Gennemsnitlig placering 2,1 · Claude Code 7,7, Codex 9,4
+- lumo-cli 0.19.0 (lumo-max, Lumo plan): 8,2/10 · Gennemsnitlig placering 2,6 · Claude Code 7,8, Codex 8,6
+- Lumo Code 0.6.10 (lumo-max, Lumo API key): 7,0/10 · Gennemsnitlig placering 3,6 · Claude Code 6,5, Codex 7,5
 
 ### Hvor lumo-cli stadig taber
 

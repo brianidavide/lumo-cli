@@ -6,13 +6,13 @@ A CLI funciona em Linux, macOS e Windows. Cifra o conteúdo das mensagens em cad
 
 ## Comparação de agentes
 
-21 de dezembro de 2026. Cada agente recebe o mesmo pedido numa pasta nova, sem limite de tempo. Os avaliadores dão as notas às cegas.
+22 de dezembro de 2026. Cada agente recebe o mesmo pedido numa pasta nova, sem limite de tempo. Os avaliadores dão as notas às cegas.
 
-- lumo-cli v0.19.0 · Nota cega 8,6/10 · 2 em 4 · Não oficial
-- Claude Code 2.1.353 (Opus): 8,8/10 · Posição média 1,8 · Claude Code 8,7, Codex 9,0
-- lumo-cli 0.18.2 (lumo-max, Lumo plan): 8,6/10 · Posição média 2,4 · Claude Code 8,2, Codex 9,0
-- Codex CLI 0.179.0 (gpt-6.2-astra, effort high): 8,4/10 · Posição média 2,3 · Claude Code 7,3, Codex 9,4
-- Lumo Code 0.6.10 (lumo-max, Lumo API key): 7,3/10 · Posição média 3,5 · Claude Code 6,8, Codex 7,8
+- lumo-cli v0.19.0 · Nota cega 8,2/10 · 3 em 4 · Não oficial
+- Claude Code 2.1.353 (Opus): 8,9/10 · Posição média 1,6 · Claude Code 8,8, Codex 9,1
+- Codex CLI 0.179.0 (gpt-6.2-astra, effort high): 8,6/10 · Posição média 2,1 · Claude Code 7,7, Codex 9,4
+- lumo-cli 0.19.0 (lumo-max, Lumo plan): 8,2/10 · Posição média 2,6 · Claude Code 7,8, Codex 8,6
+- Lumo Code 0.6.10 (lumo-max, Lumo API key): 7,0/10 · Posição média 3,6 · Claude Code 6,5, Codex 7,5
 
 ### Onde o lumo-cli ainda perde
 
