@@ -8,6 +8,7 @@ import { readArgs } from './args.js';
 import { keepOutput } from './tools/output-store.js';
 import { CircleWatch, circleNote } from './circles.js';
 import { createHash, randomUUID } from 'node:crypto';
+import { appendFileSync } from 'node:fs';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { extname, isAbsolute, join, resolve } from 'node:path';
 
@@ -31,6 +32,7 @@ import { systemPrompt } from './prompt.js';
 import { SUMMARY_PREFIX } from './sessions.js';
 import { ALL_TOOLS, toolByName, type LocalTool, type ToolResult } from './tools/index.js';
 import { PREVIEW_TOOL_NAME } from './tools/preview.js';
+import { enlargeForEyes } from './preview/enlarge.js';
 import { describeError, isLostResume, isTransientNetworkError, networkRetryDelay, pause } from '../lumo/network.js';
 import type { FileChange } from './tools/types.js';
 
@@ -483,6 +485,8 @@ export class Agent {
                 for (const t of fresh.reverse()) {
                     const seen = await this.describeImages(t, signal);
                     if (!seen) throw new Error('empty description');
+                    // LUMO_CLI_EYES_LOG: append each description to a file (to study what the eyes get wrong).
+                    if (process.env.LUMO_CLI_EYES_LOG) appendFileSync(process.env.LUMO_CLI_EYES_LOG, `${JSON.stringify({ at: new Date().toISOString(), id: process.env.LUMO_CLI_ID, seen })}\n`);
                     t.content = `${t.content}\n${EYES_MARK}\n${seen}\n[end of ${VISION_MODEL}'s description]`;
                 }
                 return model;
@@ -513,12 +517,15 @@ export class Agent {
             .filter((t) => t.role === 'tool_result' && t.content.trim())
             .map((t) => t.content.slice(0, 6000))
             .slice(-2);
+        const pictures = await enlargeForEyes(turn.images!.map((i) => i.data));
         const brief = [
             `The user's task:\n${task.slice(0, 3000) || '(not given)'}`,
             thought ? `What the agent said before looking:\n${thought.slice(-1500)}` : '',
             calls.length ? `The calls that produced or opened the images:\n${calls.join('\n')}` : '',
             results.length ? `What those tools returned with the images (measured facts and exact text):\n${results.join('\n…\n')}` : '',
-            `${turn.images!.length} image(s) follow, in order.`,
+            pictures.some((p) => p.note)
+                ? `${pictures.length} picture(s) follow, in order, enlarged so that small text and thin lines are easier to see (sizes below are of the original image; a strip is a consecutive part of one image, top to bottom: describe each image as a whole):\n${pictures.map((p, i) => `picture ${i + 1}: ${p.note ?? 'as it is'}`).join('\n')}`
+                : `${turn.images!.length} image(s) follow, in order.`,
         ]
             .filter(Boolean)
             .join('\n\n');
@@ -526,7 +533,7 @@ export class Agent {
             this.opts.api,
             [
                 { role: 'system', content: EYES_PROMPT },
-                { role: 'user', content: brief, images: turn.images! },
+                { role: 'user', content: brief, images: pictures.map((p) => ({ id: randomUUID(), data: p.data })) },
             ],
             { model: VISION_MODEL, reasoning: true, serverTools: [], clientTools: [], clientType: this.clientType },
             () => {},
