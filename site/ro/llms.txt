@@ -6,13 +6,13 @@ CLI-ul rulează pe Linux, macOS și Windows. Criptează conținutul mesajelor di
 
 ## Evaluarea agenților
 
-21 decembrie 2026. Fiecare agent primește aceeași cerere într-un dosar nou, fără limită de timp. Evaluatorii notează în orb.
+22 decembrie 2026. Fiecare agent primește aceeași cerere într-un dosar nou, fără limită de timp. Evaluatorii notează în orb.
 
-- lumo-cli v0.19.0 · Notă în orb 8,6/10 · 2 din 4 · Neoficial
-- Claude Code 2.1.353 (Opus): 8,8/10 · Poziție medie 1,8 · Claude Code 8,7, Codex 9,0
-- lumo-cli 0.18.2 (lumo-max, Lumo plan): 8,6/10 · Poziție medie 2,4 · Claude Code 8,2, Codex 9,0
-- Codex CLI 0.179.0 (gpt-6.2-astra, effort high): 8,4/10 · Poziție medie 2,3 · Claude Code 7,3, Codex 9,4
-- Lumo Code 0.6.10 (lumo-max, Lumo API key): 7,3/10 · Poziție medie 3,5 · Claude Code 6,8, Codex 7,8
+- lumo-cli v0.19.0 · Notă în orb 8,2/10 · 3 din 4 · Neoficial
+- Claude Code 2.1.353 (Opus): 8,9/10 · Poziție medie 1,6 · Claude Code 8,8, Codex 9,1
+- Codex CLI 0.179.0 (gpt-6.2-astra, effort high): 8,6/10 · Poziție medie 2,1 · Claude Code 7,7, Codex 9,4
+- lumo-cli 0.19.0 (lumo-max, Lumo plan): 8,2/10 · Poziție medie 2,6 · Claude Code 7,8, Codex 8,6
+- Lumo Code 0.6.10 (lumo-max, Lumo API key): 7,0/10 · Poziție medie 3,6 · Claude Code 6,5, Codex 7,5
 
 ### Unde pierde încă lumo-cli
 

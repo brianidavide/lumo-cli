@@ -6,13 +6,13 @@ Is-CLI taħdem fuq Linux, macOS u Windows. Tiċċifra l-kontenut tal-messaġġi 
 
 ## Tqabbil tal-aġenti
 
-21 ta’ Diċembru 2026. Kull aġent jirċievi l-istess talba f’folder ġdid bla limitu ta’ ħin. L-evalwaturi jimmarkaw ix-xogħol mingħajr ma jafu ta’ min hu.
+22 ta’ Diċembru 2026. Kull aġent jirċievi l-istess talba f’folder ġdid bla limitu ta’ ħin. L-evalwaturi jimmarkaw ix-xogħol mingħajr ma jafu ta’ min hu.
 
-- lumo-cli v0.19.0 · Marka anonima 8.6/10 · 2 minn 4 · Mhux uffiċjali
-- Claude Code 2.1.353 (Opus): 8.8/10 · Pożizzjoni medja 1.8 · Claude Code 8.7, Codex 9.0
-- lumo-cli 0.18.2 (lumo-max, Lumo plan): 8.6/10 · Pożizzjoni medja 2.4 · Claude Code 8.2, Codex 9.0
-- Codex CLI 0.179.0 (gpt-6.2-astra, effort high): 8.4/10 · Pożizzjoni medja 2.3 · Claude Code 7.3, Codex 9.4
-- Lumo Code 0.6.10 (lumo-max, Lumo API key): 7.3/10 · Pożizzjoni medja 3.5 · Claude Code 6.8, Codex 7.8
+- lumo-cli v0.19.0 · Marka anonima 8.2/10 · 3 minn 4 · Mhux uffiċjali
+- Claude Code 2.1.353 (Opus): 8.9/10 · Pożizzjoni medja 1.6 · Claude Code 8.8, Codex 9.1
+- Codex CLI 0.179.0 (gpt-6.2-astra, effort high): 8.6/10 · Pożizzjoni medja 2.1 · Claude Code 7.7, Codex 9.4
+- lumo-cli 0.19.0 (lumo-max, Lumo plan): 8.2/10 · Pożizzjoni medja 2.6 · Claude Code 7.8, Codex 8.6
+- Lumo Code 0.6.10 (lumo-max, Lumo API key): 7.0/10 · Pożizzjoni medja 3.6 · Claude Code 6.5, Codex 7.5
 
 ### Fejn jitlef lumo-cli
 
