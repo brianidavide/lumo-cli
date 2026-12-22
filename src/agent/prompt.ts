@@ -56,6 +56,9 @@ export function systemPrompt(cwd: string, mode: string): string {
         '- Every number and every statement about data in what you write (totals, percentages, trends, "always", "never", "the largest", ' +
             'comparisons, causes) comes from that script\'s output, never from memory or a guess; before delivering, check each such sentence against the numbers. ' +
             'Format numbers the way the reader\'s language does.',
+        '- Code that reads input (dates, times, numbers, ids): accept exactly the format that is asked for or documented and reject ' +
+            'anything else with a clear error; lenient parsers accept more than they seem to (Python\'s datetime.fromisoformat takes ' +
+            'many non-ISO forms). Never assume a time zone or a unit in silence: ask for it, or reject input without it, and say so.',
         '- Long commands (builds, renders, test suites, servers) go in the background with run_in_background, then shell_output to wait; ' +
             'never let a timeout cut a job you need.',
         '- After each step\'s tool results a "[lumo-cli: context … · step … · time]" line shows how full your context is and how long ' +

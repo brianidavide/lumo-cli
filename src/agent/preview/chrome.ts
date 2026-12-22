@@ -152,8 +152,9 @@ export class Headless {
         });
     }
 
-    async viewport(width: number, height: number, mobile = false): Promise<void> {
-        await this.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
+    /** scale: device pixels per CSS pixel (2 draws small text with enough pixels for the eyes to read it). */
+    async viewport(width: number, height: number, mobile = false, scale = 1): Promise<void> {
+        await this.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: scale, mobile });
         await this.send('Emulation.setTouchEmulationEnabled', { enabled: mobile });
     }
 
