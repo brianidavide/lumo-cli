@@ -8,7 +8,7 @@ CLI radi na Linuxu, macOS-u i Windowsu. Šifrira sadržaj poruke pri svakom zaht
 
 21. prosinca 2026.. Svaki agent dobiva isti zahtjev u novoj mapi, bez vremenskog ograničenja. Ocjenjivači radove ocjenjuju naslijepo.
 
-- lumo-cli v0.18.2 · Ocjena naslijepo 8,6/10 · 2 od 4 · Neslužbeno
+- lumo-cli v0.19.0 · Ocjena naslijepo 8,6/10 · 2 od 4 · Neslužbeno
 - Claude Code 2.1.353 (Opus): 8,8/10 · Prosječno mjesto 1,8 · Claude Code 8,7, Codex 9,0
 - lumo-cli 0.18.2 (lumo-max, Lumo plan): 8,6/10 · Prosječno mjesto 2,4 · Claude Code 8,2, Codex 9,0
 - Codex CLI 0.179.0 (gpt-6.2-astra, effort high): 8,4/10 · Prosječno mjesto 2,3 · Claude Code 7,3, Codex 9,4
@@ -25,22 +25,22 @@ CLI radi na Linuxu, macOS-u i Windowsu. Šifrira sadržaj poruke pri svakom zaht
 
 - ◐ U tijeku: Provjeriti brojke i tvrdnje u izvješćima prema izračunima.
 - ✓ Dovršeno: Manje poruka i kraće vrijeme izvođenja na testu.
-- ◐ U tijeku: Pomoći alatu Lumo čitati sitne znamenke na slikama.
+- ✓ Dovršeno: Pomoći alatu Lumo čitati sitne znamenke na slikama.
 - ○ Planirano: Otkrivati nevaljane datume u kodu i naslove bez stilova u dokumentima.
 
 [Pogledajte rezultate](https://brianidavide.github.io/lumo-cli/hr/#benchmarktitle)
 
 ## Instalacija i uporaba
 
-- [Instalacija i naredbe](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md): Upute za inačicu v0.18.2 obuhvaćaju zakazane zadatke, Proton Mail Bridge, dodatke za Proton, pružatelje usluga i ključeve za Lumo API.
+- [Instalacija i naredbe](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md): Upute za inačicu v0.19.0 obuhvaćaju zakazane zadatke, Proton Mail Bridge, dodatke za Proton, pružatelje usluga i ključeve za Lumo API.
 - [Objavljena izdanja](https://github.com/brianidavide/lumo-cli/releases): Bilješke uz izdanja i samostalne inačice za Linux, macOS i Windows za preuzimanje.
 
 ## Tehnička dokumentacija
 
-- [Bilješke o protokolu](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/docs/protocollo-lumo.md): Prijava, šifriranje razgovora, kvote i obrada slika. Na talijanskom.
-- [Vodič za dodatke](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/docs/plugin.md): Kako instalirati dodatke iz mape, repozitorija Git ili s tržišta dodataka te kako konfigurirati dodatak za lumo-cli.
-- [Usporedba agenata](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#benchmark) donosi ocjene koje su četiri agenta dobila naslijepo na deset zadataka i opisuje planirani rad.
-- [Plan razvoja](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/docs/ROADMAP.md): Datumi razvojnih etapa i poznata ograničenja.
+- [Bilješke o protokolu](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/docs/protocollo-lumo.md): Prijava, šifriranje razgovora, kvote i obrada slika. Na talijanskom.
+- [Vodič za dodatke](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/docs/plugin.md): Kako instalirati dodatke iz mape, repozitorija Git ili s tržišta dodataka te kako konfigurirati dodatak za lumo-cli.
+- [Usporedba agenata](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md#benchmark) donosi ocjene koje su četiri agenta dobila naslijepo na deset zadataka i opisuje planirani rad.
+- [Plan razvoja](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/docs/ROADMAP.md): Datumi razvojnih etapa i poznata ograničenja.
 
 ## Projekt
 
@@ -50,6 +50,6 @@ CLI radi na Linuxu, macOS-u i Windowsu. Šifrira sadržaj poruke pri svakom zaht
 
 ## Česta pitanja
 
-- [Plaća li se lumo-cli i trebaju li mi krediti za API?](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#with-an-api-key): CLI je besplatan i otvorenog koda. Prema zadanim postavkama dijeli kvotu paketa s web-aplikacijom Lumo. Uporabom ključa za Lumo API troše se krediti za API.
-- [Tko obrađuje moju lozinku za Proton?](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#how-it-works): Na Proton se prijavljujete u pregledniku. Proton upravlja vašom lozinkom, dvofaktorskom autentifikacijom i pristupnim ključevima. CLI prima tokene sesije.
-- [Gdje CLI čuva moje tokene za prijavu?](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#where-the-session-is-stored): CLI koristi macOS Keychain ili Linux Secret Service ako je odgovarajuća usluga dostupna. Na sustavu Windows ili bez spremišta ključeva sprema tokene u ~/.config/lumo-cli/session.json. Spremljeni ključ za Lumo API koristi isto spremište, a pri pohrani u datoteku koristi api-key.json. Naredbom lumo-cli status provjerite koje se spremište koristi.
+- [Plaća li se lumo-cli i trebaju li mi krediti za API?](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md#with-an-api-key): CLI je besplatan i otvorenog koda. Prema zadanim postavkama dijeli kvotu paketa s web-aplikacijom Lumo. Uporabom ključa za Lumo API troše se krediti za API.
+- [Tko obrađuje moju lozinku za Proton?](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md#how-it-works): Na Proton se prijavljujete u pregledniku. Proton upravlja vašom lozinkom, dvofaktorskom autentifikacijom i pristupnim ključevima. CLI prima tokene sesije.
+- [Gdje CLI čuva moje tokene za prijavu?](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md#where-the-session-is-stored): CLI koristi macOS Keychain ili Linux Secret Service ako je odgovarajuća usluga dostupna. Na sustavu Windows ili bez spremišta ključeva sprema tokene u ~/.config/lumo-cli/session.json. Spremljeni ključ za Lumo API koristi isto spremište, a pri pohrani u datoteku koristi api-key.json. Naredbom lumo-cli status provjerite koje se spremište koristi.
