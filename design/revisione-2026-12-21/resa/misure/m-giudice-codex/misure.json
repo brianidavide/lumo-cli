@@ -1,0 +1,136 @@
+{
+ "video": "m-giudice-codex.mp4",
+ "larghezza": 390,
+ "altezza": 844,
+ "fotogrammi": 32,
+ "durata": 5180,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 621,
+   "fine": 1094,
+   "durata": 473,
+   "fotogrammi": 14,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.1948,
+   "quota_finale": 0.1948,
+   "transitorio": 0.0404,
+   "come": {
+    "salta": 0.499,
+    "sfuma": 0.152,
+    "altro": 0.349
+   },
+   "meta": 167,
+   "novanta": 333,
+   "passaggio": {
+    "mediana": 34,
+    "novanta": 299
+   },
+   "rettangolo": {
+    "x": 0.08333333333333333,
+    "y": 0.22254335260115607,
+    "l": 0.8333333333333334,
+    "a": 0.37957610789980734
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 621,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 721,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 788,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 888,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 954,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1094,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "misure/m-giudice-codex/tratto-1.jpg"
+  },
+  {
+   "inizio": 3271,
+   "fine": 3755,
+   "durata": 484,
+   "fotogrammi": 14,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.2273,
+   "quota_finale": 0.2222,
+   "transitorio": 0.0421,
+   "come": {
+    "salta": 0.559,
+    "sfuma": 0.12,
+    "altro": 0.321
+   },
+   "meta": 133,
+   "novanta": 333,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 267
+   },
+   "rettangolo": {
+    "x": 0.08541666666666667,
+    "y": 0.1907514450867052,
+    "l": 0.8291666666666667,
+    "a": 0.4123314065510597
+   },
+   "celle": [
+    {
+     "ms": 2996,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 3271,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3371,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3437,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3537,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3604,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3755,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "misure/m-giudice-codex/tratto-2.jpg"
+  }
+ ]
+}

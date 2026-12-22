@@ -515,7 +515,7 @@ Tehtävä
 
 ## benchmark.task.ambigua-clienti
 
-Siisti asiakkaiden tiedot sekavasta CSV-tiedostosta käyttöä varten
+Siisti sekava CSV-tiedosto, johon asiakastiedot on tallennettu
 
 ## benchmark.task.browser-modulo
 
@@ -593,6 +593,10 @@ Tilauskoodi hyväksyi aikaleimat ilman aikavyöhykettä.
 
 Tehtäväsarjoissa lumo-cli käytti eniten aikaa.
 
+## benchmark.roadmap.state.done
+
+Valmis
+
 ## benchmark.roadmap.state.doing
 
 Työn alla
@@ -603,7 +607,7 @@ Vertaa raportin lukuja ja väitteitä laskelmiin.
 
 ## benchmark.roadmap.steps
 
-Vähennä pitkien tehtävien vaiheita ja ajankäyttöä.
+Testissä vähemmän viestejä lyhyemmässä ajassa.
 
 ## benchmark.roadmap.images
 
@@ -679,7 +683,7 @@ Deny ohittaa ask-säännön ja ask ohittaa allow-säännön. Ask pätee myös ti
 
 ## permissions.list.trust
 
-Ota projektin koukut ja sallivat säännöt käyttöön
+Aktivoi projektin koukut ja sallivat säännöt
 
 ## quota.table.caption
 
@@ -723,7 +727,7 @@ Kiintiöiden, rajojen ja avainten komennot
 
 ## quota.cmd.limits
 
-Tarkista tilauksen jäljellä oleva kiintiö
+Tarkista tilauksen viestisaldo
 
 ## quota.cmd.reserve
 
@@ -771,7 +775,7 @@ Jatka tallennettua istuntoa
 
 ## data.providers.title
 
-Ollama ja OpenAI-yhteensopivat palveluntarjoajat
+Ollama ja OpenAI-yhteensopivat palvelut
 
 ## integrations.cmd.title
 
@@ -848,3 +852,43 @@ Kuvien luonnilla on oma kiintiönsä.
 ## benchmark.judges.label
 
 Valitse vertailun arvioijat
+
+## benchmark.history.title
+
+lumo-cli:n arvosanat versioittain
+
+## benchmark.history.note
+
+Arvioijat pisteyttivät kunkin version sokkona omassa testisarjassaan, ja saman työn arvosana vaihteli sarjojen välillä enintään kaksi kymmenesosaa pisteestä.
+
+## faq.limits.question
+
+Mikä voi keskeyttää tehtävän?
+
+## faq.limits.answer
+
+Tehtävä voi pysähtyä, kun Lumo-tilauksen päivittäinen viestikiintiö täyttyy. Myös Lumon verkkosovelluksen käyttämän palvelun muutokset voivat keskeyttää lumo-cli:n toiminnan.
+
+## faq.security.question
+
+Mihin lumo-cli pääsee käsiksi?
+
+## faq.security.answer
+
+Lumo voi lukea ja muokata tiedostoja sekä suorittaa komentotulkin komentoja ilman hiekkalaatikkoa. Oletusarvoisesti `ask` pyytää luvan ennen muokkauksia ja komentojen suorittamista, kun taas `plan` sallii vain lukemisen ja hakemisen.
+
+## faq.windows.question
+
+Toimiiko lumo-cli Windowsissa?
+
+## faq.windows.answer
+
+Kyllä, [Windows x64 -ohjelmatiedosto](#installtitle) toimii ilman Node.js:ää. Ajastetut tehtävät ovat käytettävissä vain Linuxissa ja macOS:ssä.
+
+## faq.compare.question
+
+Miten lumo-cli pärjää vertailussa?
+
+## faq.compare.answer
+
+[Vertailussa](#benchmarktitle) lumo-cli, Claude Code, Codex ja Lumo Code suorittavat samat tehtävät. Vertailu näyttää kunkin arvioijan antamat arvosanat ja tehtäväkohtaiset tulokset.

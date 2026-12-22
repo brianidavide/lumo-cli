@@ -4,17 +4,43 @@
 
 CLI běží v Linuxu, macOS a Windows. V každém požadavku na Lumo šifruje obsah zpráv. Definice nástrojů klienta se přenášejí mimo zašifrované tělo zprávy. Pokud zvolíte jiného poskytovatele, dostane běžný JSON bez šifrování používaného v Lumo. Ve výchozím nastavení ukládá CLI konverzace po každém dokončeném kroku místně jako nešifrovaný JSON.
 
+## Srovnání agentů
+
+21. prosince 2026. Každý agent dostane stejné zadání v nové složce bez časového limitu. Výsledky se hodnotí naslepo.
+
+- lumo-cli v0.18.2 · Známka naslepo 8,6/10 · 2 z 4 · Neoficiální
+- Claude Code 2.1.353 (Opus): 8,8/10 · Průměrné umístění 1,8 · Claude Code 8,7, Codex 9,0
+- lumo-cli 0.18.2 (lumo-max, Lumo plan): 8,6/10 · Průměrné umístění 2,4 · Claude Code 8,2, Codex 9,0
+- Codex CLI 0.179.0 (gpt-6.2-astra, effort high): 8,4/10 · Průměrné umístění 2,3 · Claude Code 7,3, Codex 9,4
+- Lumo Code 0.6.10 (lumo-max, Lumo API key): 7,3/10 · Průměrné umístění 3,5 · Claude Code 6,8, Codex 7,8
+
+### Kde lumo-cli zaostává
+
+- Výkaz výdajů uváděl chybný průměr a přiřadil trend nesprávné kategorii.
+- Přehled bez pokynu odstranil „duplicitní“ řádky prodejů.
+- Kód objednávek přijímal časové údaje bez časového pásma.
+- Celá série úloh zabrala lumo-cli nejvíce času.
+
+### Další vývoj a testování
+
+- ◐ Probíhá: Ověřovat čísla i tvrzení ve výkazech podle výpočtů.
+- ✓ Hotovo: V testu méně zpráv a kratší čas.
+- ◐ Probíhá: Pomoci Lumo číst drobné číslice na obrázcích.
+- ○ Plánováno: Odhalovat neplatná data v kódu a chybějící styly nadpisů v dokumentech.
+
+[Zobrazit výsledky](https://brianidavide.github.io/lumo-cli/cs/#benchmarktitle)
+
 ## Instalace a použití
 
-- [Instalace a příkazy](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md): Návod k verzi v0.18.1 pro plánování úloh, Proton Mail Bridge, pluginy Proton, poskytovatele a klíče k API Lumo.
+- [Instalace a příkazy](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md): Návod k verzi v0.18.2 pro plánování úloh, Proton Mail Bridge, pluginy Proton, poskytovatele a klíče k API Lumo.
 - [Vydané verze](https://github.com/brianidavide/lumo-cli/releases): Poznámky k vydáním a samostatné programy ke stažení pro Linux, macOS a Windows.
 
 ## Technická dokumentace
 
-- [Poznámky k protokolu](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/protocollo-lumo.md): Přihlášení, šifrování chatu, kvóty a práce s obrázky. Italsky.
-- [Příručka k pluginům](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/plugin.md): Instalace pluginů ze složky, repozitáře Git nebo tržiště a nastavení pluginu pro lumo-cli.
-- [Srovnání agentů](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#benchmark) porovnává známky, které čtyři agenti získali v deseti úlohách při hodnocení naslepo, a popisuje plánované změny.
-- [Plán vývoje](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/ROADMAP.md): Milníky s termíny a známá omezení.
+- [Poznámky k protokolu](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/docs/protocollo-lumo.md): Přihlášení, šifrování chatu, kvóty a práce s obrázky. Italsky.
+- [Příručka k pluginům](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/docs/plugin.md): Instalace pluginů ze složky, repozitáře Git nebo tržiště a nastavení pluginu pro lumo-cli.
+- [Srovnání agentů](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#benchmark) porovnává známky, které čtyři agenti získali v deseti úlohách při hodnocení naslepo, a popisuje plánované změny.
+- [Plán vývoje](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/docs/ROADMAP.md): Milníky s termíny a známá omezení.
 
 ## Projekt
 
@@ -24,6 +50,6 @@ CLI běží v Linuxu, macOS a Windows. V každém požadavku na Lumo šifruje ob
 
 ## Časté dotazy
 
-- [Platí se za lumo-cli nebo potřebuji kredity API?](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#with-an-api-key): CLI je zdarma a má otevřený zdrojový kód. Ve výchozím nastavení čerpá ze stejné kvóty jako webová aplikace Lumo v rámci vašeho tarifu. Při použití klíče k API Lumo se odečítají kredity API.
-- [Kdo zpracovává moje heslo k účtu Proton?](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#how-it-works): K účtu Proton se přihlašujete v prohlížeči. Heslo, dvoufaktorové ověření i přístupové klíče zpracovává Proton. CLI obdrží tokeny relace.
-- [Kam CLI ukládá moje přihlašovací tokeny?](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#where-the-session-is-stored): Pokud je k dispozici macOS Keychain nebo Linux Secret Service, CLI použije toto úložiště. Ve Windows nebo bez klíčenky ukládá tokeny do ~/.config/lumo-cli/session.json. Klíč k API Lumo ukládá CLI do stejného úložiště. Pokud používá soubory, klíč zapíše do api-key.json. Použité úložiště zjistíte příkazem lumo-cli status.
+- [Platí se za lumo-cli nebo potřebuji kredity API?](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#with-an-api-key): CLI je zdarma a má otevřený zdrojový kód. Ve výchozím nastavení čerpá ze stejné kvóty jako webová aplikace Lumo v rámci vašeho tarifu. Při použití klíče k API Lumo se odečítají kredity API.
+- [Kdo zpracovává moje heslo k účtu Proton?](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#how-it-works): K účtu Proton se přihlašujete v prohlížeči. Heslo, dvoufaktorové ověření i přístupové klíče zpracovává Proton. CLI obdrží tokeny relace.
+- [Kam CLI ukládá moje přihlašovací tokeny?](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#where-the-session-is-stored): Pokud je k dispozici macOS Keychain nebo Linux Secret Service, CLI použije toto úložiště. Ve Windows nebo bez klíčenky ukládá tokeny do ~/.config/lumo-cli/session.json. Klíč k API Lumo ukládá CLI do stejného úložiště. Pokud používá soubory, klíč zapíše do api-key.json. Použité úložiště zjistíte příkazem lumo-cli status.

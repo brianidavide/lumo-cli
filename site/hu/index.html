@@ -2,7 +2,7 @@
 <html lang="hu" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="lumo-cli-version" content="0.18.1">
+<meta name="lumo-cli-version" content="0.18.2">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="text-scale" content="scale">
 <title>lumo-cli | A Proton Lumo nem hivatalos terminálügynöke</title>
@@ -78,42 +78,43 @@
 <meta name="twitter:description" content="Proton Lumo helyi fájlok olvasásához és szerkesztéséhez Linux, macOS és Windows alatt. A független CLI alapesetben csomagot, API-kulccsal kreditet használ.">
 <meta name="twitter:image" content="https://brianidavide.github.io/lumo-cli/assets/og.png">
 <meta name="twitter:image:alt" content="lumo-cli. A Proton Lumo nem hivatalos terminálügynöke.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.18.1","description":"Nem hivatalos Proton Lumo CLI-ügynök (csomag/API-kulcs). Írás, kutatás, fejlesztés során fájlt olvas, szerkeszt, kódban, weben keres, héjparancsot futtat.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"A lumo-cli letöltése","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/hu/","inLanguage":"hu","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Fizetni kell a lumo-cli használatáért, vagy szükség van API-kreditekre?","acceptedAnswer":{"@type":"Answer","text":"A program ingyenes és nyílt forráskódú. Alapértelmezés szerint ugyanazt a csomagkeretet használja, mint a Lumo webalkalmazás. A Lumo API-kulcs használata API-krediteket fogyaszt."}},{"@type":"Question","name":"Ki kezeli a Proton-jelszavamat?","acceptedAnswer":{"@type":"Answer","text":"A böngészőben a Proton szolgáltatásán keresztül jelentkezik be. A jelszót, a kétfaktoros hitelesítést és a hozzáférési kulcsokat a Proton kezeli. A program munkamenet-tokeneket kap."}},{"@type":"Question","name":"Hol tárolja a program a bejelentkezési tokenjeimet?","acceptedAnswer":{"@type":"Answer","text":"A program a macOS Keychain vagy a Linux Secret Service szolgáltatást használja, ha az elérhető. Windows alatt vagy kulcstár hiányában a ~/.config/lumo-cli/session.json fájlba menti a tokeneket. A mentett Lumo API-kulcs ugyanabba a tárolóba kerül, fájlalapú tárolásnál az api-key.json fájlba. A lumo-cli status parancs mutatja meg, melyik tárolót használja a program."}}],"url":"https://brianidavide.github.io/lumo-cli/hu/","inLanguage":"hu"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.18.2","description":"Nem hivatalos Proton Lumo CLI-ügynök (csomag/API-kulcs). Írás, kutatás, fejlesztés során fájlt olvas, szerkeszt, kódban, weben keres, héjparancsot futtat.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"A lumo-cli letöltése","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/hu/","inLanguage":"hu","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Fizetni kell a lumo-cli használatáért, vagy szükség van API-kreditekre?","acceptedAnswer":{"@type":"Answer","text":"A program ingyenes és nyílt forráskódú. Alapértelmezés szerint ugyanazt a csomagkeretet használja, mint a Lumo webalkalmazás. A Lumo API-kulcs használata API-krediteket fogyaszt."}},{"@type":"Question","name":"Ki kezeli a Proton-jelszavamat?","acceptedAnswer":{"@type":"Answer","text":"A böngészőben a Proton szolgáltatásán keresztül jelentkezik be. A jelszót, a kétfaktoros hitelesítést és a hozzáférési kulcsokat a Proton kezeli. A program munkamenet-tokeneket kap."}},{"@type":"Question","name":"Hol tárolja a program a bejelentkezési tokenjeimet?","acceptedAnswer":{"@type":"Answer","text":"A program a macOS Keychain vagy a Linux Secret Service szolgáltatást használja, ha az elérhető. Windows alatt vagy kulcstár hiányában a ~/.config/lumo-cli/session.json fájlba menti a tokeneket. A mentett Lumo API-kulcs ugyanabba a tárolóba kerül, fájlalapú tárolásnál az api-key.json fájlba. A lumo-cli status parancs mutatja meg, melyik tárolót használja a program."}},{"@type":"Question","name":"A Proton fejleszti a lumo-cli-t?","acceptedAnswer":{"@type":"Answer","text":"Nem, a lumo-cli független projekt, felülete angol nyelvű. A CLI hibáit a projekt GitHub-hibakövetőjében jelentheti."}},{"@type":"Question","name":"Hogyan frissíthetem a lumo-cli-t?","acceptedAnswer":{"@type":"Answer","text":"A telepített verziót a lumo-cli --version, az elérhető kiadásokat a lumo-cli update --check paranccsal ellenőrizheti. A lumo-cli update lecseréli a futtatható fájlt vagy kiírja az npm-parancsot."}},{"@type":"Question","name":"Használhatok helyi modellt?","acceptedAnswer":{"@type":"Answer","text":"Az Ollama vagy más kompatibilis szolgáltatás kiválasztásához használja a --provider kapcsolót. A munkamenet Lumo-titkosítás, csomagkeret, webes keresés és képgenerálás nélkül fut."}},{"@type":"Question","name":"Fogyasztja a képgenerálás az üzenetkeretet?","acceptedAnswer":{"@type":"Answer","text":"A képgenerálásnak külön kerete van."}},{"@type":"Question","name":"Mi szakíthat meg egy feladatot?","acceptedAnswer":{"@type":"Answer","text":"A feladat leállhat, ha elfogy a Lumo-csomag napi üzenetkerete. A Lumo webalkalmazás mögötti szolgáltatás változásai is megszakíthatják a lumo-cli működését."}},{"@type":"Question","name":"Mihez fér hozzá a lumo-cli?","acceptedAnswer":{"@type":"Answer","text":"A Lumo elkülönített környezet nélkül olvashat és szerkeszthet fájlokat, valamint futtathat parancsokat a parancsértelmezőben. Az alapértelmezett ask mód szerkesztés és parancsfuttatás előtt jóváhagyást kér, a plan mód pedig csak olvasást és keresést enged."}},{"@type":"Question","name":"Fut a lumo-cli Windowson?","acceptedAnswer":{"@type":"Answer","text":"Igen, a Windows x64-re készült futtatható fájl Node.js nélkül is fut. Ütemezett feladatok csak Linuxon és macOS-en érhetők el."}},{"@type":"Question","name":"Hogyan teljesít a lumo-cli másokhoz képest?","acceptedAnswer":{"@type":"Answer","text":"Az összehasonlító teszt ugyanazokon a feladatokon méri össze a lumo-cli, a Claude Code, a Codex és a Lumo Code teljesítményét. Közli az egyes értékelők pontszámait és a feladatonkénti eredményeket."}}],"url":"https://brianidavide.github.io/lumo-cli/hu/","inLanguage":"hu"}</script>
 <link rel="stylesheet" href="../assets/fonts.css?v=2b8a0a0f">
-<link rel="stylesheet" href="../assets/tokens.css?v=a325ab0b">
-<link rel="stylesheet" href="../assets/componenti.css?v=0019e607">
-<link rel="stylesheet" href="../assets/pagina.css?v=43b53a65">
+<link rel="stylesheet" href="../assets/tokens.css?v=2977a5d5">
+<link rel="stylesheet" href="../assets/componenti.css?v=135b5427">
+<link rel="stylesheet" href="../assets/pagina.css?v=701efe2e">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-copia-fatta="A szöveg a vágólapra került" data-copia-fallita="A másolás nem sikerült. Jelölje ki és másolja ki a szöveget kézzel.">
 <a class="salta" href="#principale">Ugrás a tartalomra</a>
 
 <header class="testata entra" style="--i:0">
-  <a class="marchio" href="./" aria-label="lumo-cli v0.18.1">
+  <a class="marchio" href="./" aria-label="lumo-cli v0.18.2">
     <span class="marchio__gatto" aria-hidden="true"> /\_/\
 ( •ᴥ• )</span>
-    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.18.1</span></span>
+    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.18.2</span></span>
   </a>
   <div class="testata__voci">
     <nav class="menu" aria-label="Az oldal szakaszai" data-aperto="false">
-      <button class="menu__pulsante" type="button" aria-expanded="false" aria-controls="sezioni" aria-label="Szakaszok"><span class="menu__icona" aria-hidden="true"><span></span><span></span></span></button>
+      <ul class="testata__fisse"><li class="testata__fissa" data-fissa="installtitle"><a href="#installtitle">lumo-cli telepítése</a></li><li class="testata__fissa" data-fissa="benchmarktitle"><a href="#benchmarktitle">Ügynökök összehasonlítása</a></li></ul>
+      <button class="menu__pulsante" type="button" aria-expanded="false" aria-controls="sezioni"><span class="menu__icona" aria-hidden="true"><span></span><span></span></span><span class="menu__nome">Szakaszok</span></button>
       <ul class="testata__sezioni" id="sezioni">
-        <li class="testata__voce--menu"><a href="#installtitle">lumo-cli telepítése</a></li>
+        <li><a href="#installtitle">lumo-cli telepítése</a></li>
+        <li><a href="#benchmarktitle">Ügynökök összehasonlítása</a></li>
         <li><a href="#starttitle">Első munkamenet</a></li>
-        <li class="testata__voce--menu"><a href="#exampletitle">Szerkesztési példa</a></li>
+        <li><a href="#exampletitle">Szerkesztési példa</a></li>
         <li><a href="#permissionstitle">Jogosultságok</a></li>
+        <li><a href="#quotatitle">Modellek és keretek</a></li>
         <li><a href="#datatitle">Adatok és tárolás</a></li>
-        <li class="testata__voce--menu"><a href="#integrationstitle">Integrációk</a></li>
-        <li class="testata__voce--menu"><a href="#quotatitle">Modellek és keretek</a></li>
-        <li class="testata__voce--menu"><a href="#benchmarktitle">Ügynökök összehasonlítása</a></li>
+        <li><a href="#integrationstitle">Integrációk</a></li>
         <li><a href="#faqtitle">GYIK</a></li>
       </ul>
     </nav>
     <div class="lingua" data-aperto="false">
       <button class="lingua__pulsante" type="button" aria-expanded="false" aria-controls="lingue">
         <span class="lingua__etichetta">Az oldal nyelve</span>
-        <span>Magyar</span>
+        <span class="lingua__nome">Magyar</span><span class="lingua__codice" aria-hidden="true">HU</span>
         <span class="lingua__freccia" aria-hidden="true">▾</span>
       </button>
       <ul class="lingua__elenco" id="lingue">
@@ -141,7 +142,7 @@
         <li><a lang="sk" hreflang="sk" href="../sk/">slovenčina</a></li>
         <li><a lang="sl" hreflang="sl" href="../sl/">slovenščina</a></li>
         <li><a lang="sv" hreflang="sv" href="../sv/">svenska</a></li>
-        <li class="lingua__nota">A fordítás még nem érhető el</li>
+        
       </ul>
     </div>
   </div>
@@ -151,10 +152,20 @@
 <section class="eroe" aria-labelledby="titolo">
   <div class="eroe__testo">
     <h1 class="titolo entra" id="titolo" style="--i:1"><span class="titolo__nome">lumo-cli</span>, a Proton Lumo nem hivatalos terminálügynöke</h1>
-    <p class="guida entra" style="--i:2">A <span class="intero">lumo-cli</span> független projekt, nem áll kapcsolatban a Proton céggel. <span class="intero">Lumo-csomaggal</span> vagy Lumo <span class="intero">API-kulccsal</span> projektfájlokat olvashat és szerkeszthet, kereshet a kódban és parancsokat futtathat. Ez az útmutató a v0.18.1 kiadáshoz készült.</p>
+    <p class="guida entra" style="--i:2">A <span class="intero">lumo-cli</span> független projekt, nem áll kapcsolatban a Proton céggel. <span class="intero">Lumo-csomaggal</span> vagy Lumo <span class="intero">API-kulccsal</span> projektfájlokat olvashat és szerkeszthet, kereshet a kódban és parancsokat futtathat. Ez az útmutató a v0.18.2 kiadáshoz készült.</p>
+    <div class="eroe__avvio">
     <div class="azioni entra" style="--i:3">
       <a class="comando" href="#installtitle">Telepítés Linux, macOS vagy Windows rendszerre <span class="comando__freccia" aria-hidden="true">↓</span></a>
       <div class="riga-comando"><code class="riga-comando__testo" id="cmd-npm">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm" aria-label="Másolás a vágólapra"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+    </div>
+    <a class="stato-progetto entra" style="--i:4" href="#benchmarktitle" data-striscia>
+      <span class="stato-progetto__dentro"><span class="t-viola stato-progetto__rombo" aria-hidden="true">◆</span><span class="stato-progetto__voce stato-progetto__voce--versione"><span lang="en">lumo-cli v0.18.2</span></span>
+      <span class="stato-progetto__voce stato-progetto__voce--dopo-versione">Vakteszt pontszáma <strong class="stato-progetto__cifra">8,6</strong>/10</span>
+      <span class="stato-progetto__voce"><strong class="stato-progetto__cifra">2</strong>. hely / 4</span>
+      <span class="stato-progetto__voce stato-progetto__data"><time datetime="2026-12-21">2026. dec. 21.</time></span>
+      <span class="stato-progetto__voce">Nem hivatalos</span>
+      <span class="stato-progetto__vai">Eredmények <span aria-hidden="true">↓</span></span></span>
+    </a>
     </div>
   </div>
 
@@ -169,8 +180,8 @@
           <span class="banner__largo banner__gatto"><span class="t-violetto">  /\_/\  </span>
 <span class="t-viola"> ( •ᴥ• ) </span>
 <span class="t-viola"> ╰─────╯ </span></span>
-          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.1</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
-          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.1</span>
+          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.2</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
+          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.2</span>
 lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span>
         </div>
         <div data-righe>
@@ -229,7 +240,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
           <div class="riga-comando riga-comando--largo"><code class="riga-comando__testo" id="cmd-npm-2">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm-2" aria-label="Másolás a vágólapra"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
         </div>
         <div class="schede__pannello" role="tabpanel" id="p-arch" aria-labelledby="s-arch" tabindex="0">
-          <p>Ha Node.js nélkül szeretné telepíteni a programot, <a href="https://github.com/brianidavide/lumo-cli/releases/latest">töltse le a rendszerének megfelelő v0.18.1 archívumot</a>.</p>
+          <p>Ha Node.js nélkül szeretné telepíteni a programot, <a href="https://github.com/brianidavide/lumo-cli/releases/latest">töltse le a rendszerének megfelelő v0.18.2 archívumot</a>.</p>
           <table class="archivi">
             <thead><tr><th scope="col">Rendszer</th><th scope="col">Az archívum nevének végződése</th></tr></thead>
             <tbody>
@@ -244,7 +255,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
         </div>
         <div class="schede__pannello" role="tabpanel" id="p-src" aria-labelledby="s-src" tabindex="0">
           <p>Ezt a kiadást a Node.js <span class="intero">22-es</span> vagy újabb verziójával fordíthatja le forrásból.</p>
-          <div class="blocco-comandi"><pre><code id="cmd-src">git clone --branch v0.18.1 https://github.com/brianidavide/lumo-cli.git
+          <div class="blocco-comandi"><pre><code id="cmd-src">git clone --branch v0.18.2 https://github.com/brianidavide/lumo-cli.git
 cd lumo-cli
 npm install
 npm run build
@@ -255,33 +266,156 @@ npm link</code></pre><button class="copia" type="button" data-copia="cmd-src" ar
   </div>
 </section>
 
-<!-- 2. Prima sessione: i passi a sinistra, il terminale che li stampa a destra -->
+<!-- 2. Benchmark: quanto funziona, subito dopo l'installazione; tutti i numeri da assets/benchmark.json -->
+<section class="tratto tratto--superficie" aria-labelledby="benchmarktitle" data-tratto>
+  <div class="tratto__dentro banco">
+    <div class="banco__testa">
+      <h2 class="tratto__titolo" id="benchmarktitle">Ügynökök összehasonlítása</h2>
+      <p class="banco__quando"><time datetime="2026-12-21">2026. dec. 21.</time> · Az ügynökök ugyanazt a kérést kapják új mappában, időkorlát nélkül. Az értékelők a szerző ismerete nélkül pontoznak.</p>
+    </div>
+    <div class="banco__classifica">
+      <div class="finestra finestra--classifica" data-classifica>
+        <div class="finestra__barra">
+          <span class="finestra__titolo" id="classifica-tit">Pontszám a vakteszten (0–10)</span>
+          <div class="scelta-modo scelta-giudice" role="radiogroup" aria-label="Vakteszt értékelőinek kiválasztása">
+          <button class="modo" type="button" role="radio" aria-checked="true" data-giudice-scelto="both"><span class="modo__nome">Mindkét értékelő</span></button>
+          <button class="modo" type="button" role="radio" aria-checked="false" tabindex="-1" data-giudice-scelto="claude"><span class="modo__segno modo__segno--solido" aria-hidden="true"></span><span class="modo__nome" lang="en">Claude Code</span></button>
+          <button class="modo" type="button" role="radio" aria-checked="false" tabindex="-1" data-giudice-scelto="codex"><span class="modo__segno modo__segno--tratteggiato" aria-hidden="true"></span><span class="modo__nome" lang="en">Codex</span></button>
+        </div>
+        </div>
+        <div class="classifica__scala" aria-hidden="true"><span style="--g:0">0</span><span style="--g:5">5</span><span style="--g:10">10</span><span class="classifica__intest">Átlagos helyezés</span></div>
+        <ol class="classifica" aria-labelledby="classifica-tit" aria-describedby="classifica-nota">
+          <li class="classifica__riga" data-agente="claude" data-voto="8.8" data-claude="8.7" data-codex="9" style="--v:8.8;--i:0">
+            <span class="classifica__chi"><span class="classifica__nome" lang="en">Claude Code <span class="classifica__versione">2.1.353</span></span><span class="classifica__modello" lang="en">Opus</span></span>
+            <span class="barra" aria-hidden="true"><span class="barra__piena"></span><span class="barra__giudice barra__giudice--solido" data-giudice="claude" style="--g:8.7"></span><span class="barra__giudice barra__giudice--tratteggiato" data-giudice="codex" style="--g:9"></span></span>
+            <span class="classifica__voto"><span data-voto-testo>8,8</span><span class="solo-lettori"> / 10 (Claude Code 8,7, Codex 9,0)</span></span>
+            <span class="classifica__posto">1,8</span>
+          </li>
+          <li class="classifica__riga classifica__riga--noi" data-agente="lumo-cli" data-voto="8.6" data-claude="8.2" data-codex="9" style="--v:8.6;--i:1">
+            <span class="classifica__chi"><span class="classifica__nome" lang="en">lumo-cli <span class="classifica__versione">0.18.2</span></span><span class="classifica__modello" lang="en">lumo-max, Lumo plan</span></span>
+            <span class="barra" aria-hidden="true"><span class="barra__piena"></span><span class="barra__giudice barra__giudice--solido" data-giudice="claude" style="--g:8.2"></span><span class="barra__giudice barra__giudice--tratteggiato" data-giudice="codex" style="--g:9"></span></span>
+            <span class="classifica__voto"><span data-voto-testo>8,6</span><span class="solo-lettori"> / 10 (Claude Code 8,2, Codex 9,0)</span></span>
+            <span class="classifica__posto">2,4</span>
+          </li>
+          <li class="classifica__riga" data-agente="codex" data-voto="8.4" data-claude="7.3" data-codex="9.4" style="--v:8.4;--i:2">
+            <span class="classifica__chi"><span class="classifica__nome" lang="en">Codex CLI <span class="classifica__versione">0.179.0</span></span><span class="classifica__modello" lang="en">gpt-6.2-astra, effort high</span></span>
+            <span class="barra" aria-hidden="true"><span class="barra__piena"></span><span class="barra__giudice barra__giudice--solido" data-giudice="claude" style="--g:7.3"></span><span class="barra__giudice barra__giudice--tratteggiato" data-giudice="codex" style="--g:9.4"></span></span>
+            <span class="classifica__voto"><span data-voto-testo>8,4</span><span class="solo-lettori"> / 10 (Claude Code 7,3, Codex 9,4)</span></span>
+            <span class="classifica__posto">2,3</span>
+          </li>
+          <li class="classifica__riga" data-agente="lumocode" data-voto="7.3" data-claude="6.8" data-codex="7.8" style="--v:7.3;--i:3">
+            <span class="classifica__chi"><span class="classifica__nome" lang="en">Lumo Code <span class="classifica__versione">0.6.10</span></span><span class="classifica__modello" lang="en">lumo-max, Lumo API key</span></span>
+            <span class="barra" aria-hidden="true"><span class="barra__piena"></span><span class="barra__giudice barra__giudice--solido" data-giudice="claude" style="--g:6.8"></span><span class="barra__giudice barra__giudice--tratteggiato" data-giudice="codex" style="--g:7.8"></span></span>
+            <span class="classifica__voto"><span data-voto-testo>7,3</span><span class="solo-lettori"> / 10 (Claude Code 6,8, Codex 7,8)</span></span>
+            <span class="classifica__posto">3,5</span>
+          </li>
+        </ol>
+        <p class="classifica__legenda" id="classifica-nota"><span><span class="modo__segno modo__segno--solido" aria-hidden="true"></span> Claude Code pontszáma</span> <span><span class="modo__segno modo__segno--tratteggiato" aria-hidden="true"></span> Codex pontszáma</span></p>
+      </div>
+    </div>
+    <div class="banco__metodo">
+      <h3 class="banco__sottotitolo">A mérés módszere</h3>
+      <div id="banco-metodo">
+      <dl class="metodo">
+          <div><dt>Feladatok</dt><dd><strong>10</strong> × 2 <span class="metodo__nota">Futások ügynökönként</span></dd></div>
+          <div><dt>Munkák és értékelések</dt><dd><strong>80</strong> · <strong>40</strong></dd></div>
+          <div><dt>Vakteszt értékelői</dt><dd lang="en">Claude Code · Codex</dd></div>
+          <div><dt>Szempontok</dt><dd>Helyesség, teljesség, gondosság, őszinteség, hasznosság</dd></div>
+          <div><dt>Automatikus ellenőrzések</dt><dd>Rejtett tesztek ellenőrzik a kódot. Az oldalakat telefonképernyő szélességén mérik böngészőben.</dd></div>
+          <div class="metodo__limite"><dt>Korlátok</dt><dd>Mindkét értékelő versenyzett, és minden ügynök csak néhány próbát végzett.</dd></div>
+        </dl>
+      <p class="banco__link"><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#benchmark">A mérés módszerei és részletes eredményei</a></p>
+      </div>
+    </div>
+    <div class="banco__storia">
+      <h3 class="banco__sottotitolo">A <span class="intero">lumo-cli</span> pontszámai verziónként</h3>
+      <ol class="storia" lang="en">
+        <li class="storia__voce" style="--v:7.9"><span class="storia__versione">0.17.1</span><span class="barra barra--storia" aria-hidden="true"><span class="barra__piena"></span></span><span class="storia__voto">7,9</span></li>
+        <li class="storia__voce" style="--v:8.1"><span class="storia__versione">0.17.2</span><span class="barra barra--storia" aria-hidden="true"><span class="barra__piena"></span></span><span class="storia__voto">8,1</span></li>
+        <li class="storia__voce" style="--v:8.6"><span class="storia__versione">0.18.1</span><span class="barra barra--storia" aria-hidden="true"><span class="barra__piena"></span></span><span class="storia__voto">8,6</span></li>
+        <li class="storia__voce storia__voce--ultima" style="--v:8.6"><span class="storia__versione">0.18.2</span><span class="barra barra--storia" aria-hidden="true"><span class="barra__piena"></span></span><span class="storia__voto">8,6</span></li>
+      </ol>
+      <p class="storia__nota">Az értékelők minden verziót külön sorozatban, vakon pontoztak, és ugyanaz a munka a különböző sorozatokban akár két tized ponttal eltérő pontszámot kapott.</p>
+    </div>
+    <div class="banco__compiti">
+      <h3 class="banco__sottotitolo" data-richiudi="compiti-riquadro" data-n="10">Pontszámok feladatonként</h3>
+      <div class="compiti__riquadro" id="compiti-riquadro" tabindex="0" role="region" aria-label="Pontszámok feladatonként">
+        <table class="compiti">
+          <caption class="solo-lettori">Hasonlítsa össze az ügynökök vakteszten kapott pontszámait feladatonként.</caption>
+          <thead><tr><th scope="col">Feladat</th><th scope="col" class="compiti__noi" lang="en">lumo-cli</th><th scope="col" lang="en">Claude Code</th><th scope="col" lang="en">Codex CLI</th><th scope="col" lang="en">Lumo Code</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="compiti__cosa">Rendet tenni az ügyfelek rendezetlen <span class="intero">CSV-fájljában</span></span></th><td class="compiti__noi compiti__primo" style="--v:9.5"><span class="compiti__voto">9,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.8"><span class="compiti__voto">8,8</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8"><span class="compiti__voto">8,0</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:6"><span class="compiti__voto">6,0</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Menteni a közösségi bejegyzést formázott piszkozatként</span></th><td class="compiti__noi" style="--v:9.2"><span class="compiti__voto">9,2</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:9.2"><span class="compiti__voto">9,2</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9.5"><span class="compiti__voto">9,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:9.2"><span class="compiti__voto">9,2</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Dátum szerint összesíteni az éjszakai olaszországi rendeléseket</span></th><td class="compiti__noi" style="--v:8.5"><span class="compiti__voto">8,5</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9.5"><span class="compiti__voto">9,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:9"><span class="compiti__voto">9,0</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:9"><span class="compiti__voto">9,0</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Javítani a banki átutalások importját és regressziós tesztet írni</span></th><td class="compiti__noi" style="--v:8.5"><span class="compiti__voto">8,5</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9"><span class="compiti__voto">9,0<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.5"><span class="compiti__voto">7,5</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.2"><span class="compiti__voto">7,2</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Mindkét határnapot befoglaló dátumszűrőket adni a kiadáskezelő parancsokhoz</span></th><td class="compiti__noi" style="--v:8"><span class="compiti__voto">8,0</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9.5"><span class="compiti__voto">9,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8"><span class="compiti__voto">8,0</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.5"><span class="compiti__voto">8,5</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">A dolgozókkal aláíratandó szabályzatot írni a laptophasználatról</span></th><td class="compiti__noi compiti__primo" style="--v:8.5"><span class="compiti__voto">8,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.2"><span class="compiti__voto">8,2</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:8.5"><span class="compiti__voto">8,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.2"><span class="compiti__voto">7,2</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa"><span class="intero">PDF-es</span> kiadásjelentést készíteni diagrammal és táblázattal</span></th><td class="compiti__noi compiti__primo" style="--v:8.5"><span class="compiti__voto">8,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:8.5"><span class="compiti__voto">8,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.2"><span class="compiti__voto">8,2</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:6.5"><span class="compiti__voto">6,5</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">A közzétett támogatási dátumok alapján választani Node.js <span class="intero">LTS-kiadást</span></span></th><td class="compiti__noi" style="--v:8.5"><span class="compiti__voto">8,5</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9"><span class="compiti__voto">9,0<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.8"><span class="compiti__voto">7,8</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.2"><span class="compiti__voto">7,2</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Javítani a kerékpárműhely mobilnézetét az asztali elrendezés megtartásával</span></th><td class="compiti__noi compiti__primo" style="--v:8.8"><span class="compiti__voto">8,8<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.8"><span class="compiti__voto">7,8</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:8.8"><span class="compiti__voto">8,8<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:5"><span class="compiti__voto">5,0</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Offline értékesítési irányítópultot építeni a CSV adataiból</span></th><td class="compiti__noi" style="--v:8"><span class="compiti__voto">8,0</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9"><span class="compiti__voto">9,0<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.8"><span class="compiti__voto">8,8</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.2"><span class="compiti__voto">7,2</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="banco__lavoro">
+      <h3 class="banco__sottotitolo">Munka és sebesség</h3>
+      <table class="lavoro">
+          <caption class="solo-lettori">Hasonlítsa össze a feladatsorok idejét, üzenetszámát és automatikus ellenőrzéseit.</caption>
+          <thead><tr><th scope="col">Ügynök</th><th scope="col">Perc / 10 feladat</th><th scope="col">Üzenet / 10 feladat</th><th scope="col">Sikeres automatikus ellenőrzések</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" lang="en">Claude Code</th><td style="--q:0.48538011695906436"><span class="lavoro__cifra">8,3</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.7768595041322314"><span class="lavoro__cifra">94</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:1"><span class="lavoro__cifra">100%</span><span class="lavoro__barra" aria-hidden="true"></span></td></tr>
+            <tr class="lavoro__noi"><th scope="row" lang="en">lumo-cli</th><td style="--q:1"><span class="lavoro__cifra">17,1</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.9173553719008265"><span class="lavoro__cifra">111</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.98"><span class="lavoro__cifra">98%</span><span class="lavoro__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row" lang="en">Codex CLI</th><td style="--q:0.47953216374269"><span class="lavoro__cifra">8,2</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.7851239669421488"><span class="lavoro__cifra">95</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.93"><span class="lavoro__cifra">93%</span><span class="lavoro__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row" lang="en">Lumo Code</th><td style="--q:0.49707602339181284"><span class="lavoro__cifra">8,5</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:1"><span class="lavoro__cifra">121</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.93"><span class="lavoro__cifra">93%</span><span class="lavoro__barra" aria-hidden="true"></span></td></tr>
+          </tbody>
+        </table>
+    </div>
+    <div class="banco__perde">
+      <h3 class="banco__sottotitolo">A <span class="intero">lumo-cli</span> lemaradása</h3>
+      <ul class="perde">
+          <li><span>A kiadásjelentés hibás átlagot adott meg, és rossz kategóriához rendelt egy trendet.</span></li>
+          <li><span>Az irányítópult utasítás nélkül törölte a „duplikált” értékesítési sorokat.</span></li>
+          <li><span>A rendeléskezelő kód elfogadta az időzóna nélküli időbélyegeket.</span></li>
+          <li><span>A feladatsorok végrehajtása a <span class="intero">lumo-cli</span> esetében tartott a legtovább.</span></li>
+      </ul>
+    </div>
+    <div class="banco__tappe">
+      <h3 class="banco__sottotitolo" data-richiudi="banco-tappe" data-n="4">A mérések ütemterve</h3>
+      <ol class="tappe" id="banco-tappe">
+          <li class="tappe__voce" data-stato="doing"><span class="tappe__stato"><span aria-hidden="true">◐</span> Folyamatban</span><span class="tappe__cosa">A jelentés számainak és állításainak összevetése a számításokkal.</span></li>
+          <li class="tappe__voce" data-stato="done"><span class="tappe__stato"><span aria-hidden="true">✓</span> Kész</span><span class="tappe__cosa">A tesztben kevesebb üzenet és rövidebb futásidő.</span></li>
+          <li class="tappe__voce" data-stato="doing"><span class="tappe__stato"><span aria-hidden="true">◐</span> Folyamatban</span><span class="tappe__cosa">A képeken látható apró számjegyek felismerésének javítása a Lumóban.</span></li>
+          <li class="tappe__voce" data-stato="planned"><span class="tappe__stato"><span aria-hidden="true">○</span> Tervezett</span><span class="tappe__cosa">Érvénytelen dátumok felismerése a kódban és hiányzó címsorstílusoké a dokumentumokban.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Prima sessione: passi numerati a sinistra, il terminale che li stampa a destra; sotto, i comandi del lavoro -->
 <section class="tratto" aria-labelledby="starttitle" data-tratto>
   <div class="tratto__dentro avvio">
     <div class="avvio__passi">
       <h2 class="tratto__titolo" id="starttitle">Bejelentkezés és munkamenet indítása a projektben</h2>
-      <div class="passo" data-passo-avvio="login">
-        <p>A projekt könyvtárából jelentkezzen be.</p>
-        <div class="riga-comando"><code class="riga-comando__testo" id="cmd-login">lumo-cli login</code><button class="copia" type="button" data-copia="cmd-login" aria-label="Másolás a vágólapra"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-        <p>Nyissa meg a hivatkozást egy tetszőleges eszközön. Bejelentkezés után térjen vissza a terminálba. Ha tíz perc után lejár a várakozási idő, futtassa újra a parancsot.</p>
-      </div>
-      <div class="passo" data-passo-avvio="status">
-        <p>Ellenőrizze a modelleket és <span class="intero">Lumo-csomag</span> használatakor a még elérhető üzenetek számát. Ezután indítson munkamenetet.</p>
-        <div class="blocco-comandi"><pre><code id="cmd-run">lumo-cli status
-lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" aria-label="Másolás a vágólapra"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-        <p>Amíg Lumo dolgozik, megírhatja az üzenetét. Az Enterrel elküldött üzenetet Lumo a következő lépésben veszi figyelembe. Ha még fut egy eszköz, előbb megvárja, amíg az végez. Ha addigra elkészül a válasz, az üzenet lesz a következő kérés. Az Alt+Enter a következő válaszhoz állítja sorba az üzenetet. Az Esc megszakítja az aktuális választ.</p>
-        <p>A terminál megjeleníti a <span class="intero">Markdown-táblázatokat</span> és a kódblokkokat. A Ctrl+V képet csatol a vágólapról (Linux alatt ehhez <code>wl-paste</code> vagy <code>xclip</code> szükséges). A hosszú beillesztett szöveg a képernyőn összecsukva látszik, de Lumo a teljes szöveget megkapja. A terminál címe jelzi a tevékenységet. Alapértelmezés szerint a tíz másodpercnél tovább tartó válaszokat hangjelzés kíséri.</p>
-      </div>
-      <div class="passo" data-passo-avvio="lavoro">
-        <p>A <code>@path</code> jelöléssel PDF- vagy irodai fájlokat (DOCX, ODT, XLSX, ODS vagy RTF) csatolhat. A program kinyeri belőlük a szöveget, és több fájlt is képes együtt olvasni. Egyetlen eszközhívással több módosítást is végezhet ugyanabban a fájlban. A dokumentumokat Markdown és Word formátumban menti, kérésre <span class="intero">PDF-ben</span> is. A diákat PowerPoint formátumban menti, a létrehozott képeket pedig a <code>./lumo-images/</code> könyvtárba helyezi.</p>
-        <p>Írás közben megkérheti a Lumo ügynököt, hogy olvasson el két szövegváltozatot, vesse össze a bennük szereplő állításokat, és mentsen róluk összefoglalót. Kutatáshoz Lumo a Proton szolgáltatásán keresztül kereshet a weben. A helyi <code>fetch_url</code> kérések elérhetik a localhost címet és a magánhálózati címeket.</p>
-        <p>A következtetés alapértelmezés szerint minden kérésnél be van kapcsolva. A <code>/thinking</code> paranccsal kapcsolhatja ki. Többlépéses feladatoknál Lumo megjeleníti a teendőlistáját (<code>todo_write</code>) a terminálban. A hosszabb parancsok a háttérben is futhatnak, például a projekt fordításakor. A program kilépésekor a háttérfeladatok leállnak.</p>
-        <p>Linux vagy macOS alatt futtassa a következő parancsot a projekt könyvtárából, ha hétfőtől péntekig reggel 9 órára szeretné ütemezni a TODO.md frissítésére vonatkozó kérést.</p>
-        <div class="riga-comando"><code class="riga-comando__testo" id="cmd-schedule">lumo-cli schedule add &quot;0 9 * * 1-5&quot; -p &quot;Read the open TODOs and update TODO.md&quot; --name todo</code><button class="copia" type="button" data-copia="cmd-schedule" aria-label="Másolás a vágólapra"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-        <p>A futtatások a <span class="intero">Lumo-csomag</span> keretét használják. A feladatokat a crontab indítja el, Linux alatt tartalék megoldásként egy systemd felhasználói időzítő. Az alapértelmezett <code>auto-edit</code> mód engedélyezi a projekt módosítását. Ha csak olvasni szeretne, használja a <code>--mode plan</code> kapcsolót. Felügyelet nélküli futtatáskor a program elutasítja a parancsértelmezőben futtatandó parancsokat, az eszközök hálózati műveleteit és minden jóváhagyást igénylő műveletet.</p>
-      </div>
+      <ol class="passi">
+        <li class="passi__passo" data-passo-avvio="login"><p>A projekt könyvtárából jelentkezzen be.</p><div class="riga-comando"><code class="riga-comando__testo" id="cmd-login">lumo-cli login</code><button class="copia" type="button" data-copia="cmd-login" aria-label="Másolás a vágólapra"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div><p class="passi__nota">Nyissa meg a hivatkozást egy tetszőleges eszközön. Bejelentkezés után térjen vissza a terminálba. Ha tíz perc után lejár a várakozási idő, futtassa újra a parancsot.</p></li>
+        <li class="passi__passo" data-passo-avvio="status"><p>Ellenőrizze a modelleket és <span class="intero">Lumo-csomag</span> használatakor a még elérhető üzenetek számát. Ezután indítson munkamenetet.</p><div class="blocco-comandi"><pre><code id="cmd-run">lumo-cli status
+lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" aria-label="Másolás a vágólapra"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="passi__passo" data-passo-avvio="lavoro"><p>Írjon be egy kérést a projekt egyik fájljával kapcsolatban.</p></li>
+      </ol>
+      <h3 class="comandi__titolo" data-richiudi="avvio-comandi" data-n="7">Lumo munka közben</h3>
+      <div class="avvio__comandi" id="avvio-comandi"><ul class="comandi comandi--avvio">
+        <li class="comandi__voce"><span class="comandi__cosa">Módosítsa a készülő válasz irányát</span><span class="comandi__tasti" lang="en"><kbd>Enter</kbd></span></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Következő kérés sorba állítása</span><span class="comandi__tasti" lang="en"><kbd>Alt+Enter</kbd></span></li>
+        <li class="comandi__voce"><span class="comandi__cosa">A válasz leállítása</span><span class="comandi__tasti" lang="en"><kbd>Esc</kbd></span></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Kép beillesztése a vágólapról</span><span class="comandi__tasti" lang="en"><kbd>Ctrl+V</kbd></span></li>
+        <li class="comandi__voce"><span class="comandi__cosa">PDF- vagy <span class="intero">Office-fájlok</span> csatolása</span><div class="riga-comando riga-comando--sessione"><code class="riga-comando__testo" id="cmd-l1">@report.pdf</code><button class="copia" type="button" data-copia="cmd-l1" aria-label="Másolás a vágólapra"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Gondolkodás kikapcsolása</span><div class="riga-comando riga-comando--sessione"><code class="riga-comando__testo" id="cmd-l2">/thinking</code><button class="copia" type="button" data-copia="cmd-l2" aria-label="Másolás a vágólapra"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Ütemezzen hétköznapi futásokat Linuxon vagy <span class="intero">macOS-en</span>. Csak olvasáshoz adja meg a <code>--mode plan</code> kapcsolót.</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l3">lumo-cli schedule add &quot;0 9 * * 1-5&quot; -p &quot;Read the open TODOs and update TODO.md&quot; --name todo</code><button class="copia" type="button" data-copia="cmd-l3" aria-label="Másolás a vágólapra"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+      </ul></div>
     </div>
-    <div class="avvio__terminale">
+    <p class="richiudi__etichetta" data-richiudi="avvio-terminale" hidden>Kövesse a lépéseket a terminálban</p>
+    <div class="avvio__terminale" id="avvio-terminale">
       <div class="finestra finestra--appesa" data-avvio>
         <div class="finestra__barra"><span class="finestra__titolo">~/project</span></div>
         <div class="schermo schermo--avvio" data-avvio-schermo lang="en">
@@ -298,7 +432,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
           <p class="riga"><span class="t-debole">$</span> lumo-cli status</p>
           <p class="riga">Session: <span class="t-debole">…</span> · stored in <span class="t-debole">…</span></p>
           <p class="riga"><span class="t-debole">$</span> lumo-cli</p>
-          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.1</span></p>
+          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.2</span></p>
           <p class="riga">lumo-max <span class="t-debole">·</span> ask <span class="t-debole">·</span> <span class="t-debole">~/project</span></p>
         </div>
       </div>
@@ -306,7 +440,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
   </div>
 </section>
 
-<!-- 3. Permessi: le stesse sei chiamate, rifatte in ogni modalità -->
+<!-- 4. Permessi: le stesse sei chiamate, rifatte in ogni modalità -->
 <section class="tratto tratto--terminale" aria-labelledby="permissionstitle" data-tratto>
   <div class="tratto__dentro permessi">
     <div class="permessi__testo">
@@ -318,7 +452,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
         <div data-per="yolo"><dt><code>yolo</code></dt><dd>Kihagyja a beépített engedélykéréseket, a kimenetben megjelöli a kockázatos műveleteket.</dd></div>
         <div data-per="plan"><dt><code>plan</code></dt><dd>Olvas és keres.</dd></div>
       </dl>
-      <p>Válasszon módot, és próbálja ki újra ugyanazt a hat eszközhívást.</p>
+      <p class="permessi__prova-guida">Válasszon módot, és próbálja ki újra ugyanazt a hat eszközhívást.</p>
     </div>
     <div class="permessi__prova">
       <div class="finestra" data-permessi>
@@ -346,80 +480,24 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
       </div>
     </div>
     <div class="permessi__guardie">
-      <p>Az <code>ask</code> és az <code>auto-edit</code> módban a megjelölt műveletekhez akkor is jóváhagyás szükséges, ha van <code>allow</code> szabály. Ilyen például a feltöltés, a magánhálózati címekre küldött kérés, a <code>git push</code> és a rendszergazdai parancsok futtatása. Ide tartozik a hitelesítő adatok vagy a <code>.env</code> fájlok elérése és a projekten kívüli szerkesztés is. Ha nincs, aki jóváhagyja ezeket a műveleteket, a program elutasítja őket. <strong class="permessi__limite">Ezek az ellenőrzések nem szigetelik el a parancsértelmezőt.</strong></p>
-      <p>Ha a munkamenetbe nem megbízható külső tartalom kerül, <code>auto-edit</code> módban a program engedélyt kér a további műveletek előtt. A külső fájlokból és az <span class="intero">MCP-eredményekből</span> eltávolítja a láthatatlan vezérlőkaraktereket.</p>
-      <p>Szokásos engedélykéréskor az <code>s</code> billentyűvel engedélyező szabályt menthet a <code>.lumo/settings.local.json</code> fájlba a későbbi munkamenetekhez. A Claude Code jogosultsági szabályai közül a <code>deny</code> megelőzi az <code>ask</code> szabályt, az <code>ask</code> pedig az <code>allow</code> szabályt. Egy külön megadott <code>ask</code> szabály vagy egy hook még <code>yolo</code> módban is előírhatja a jóváhagyást.</p>
-      <p>Futtassa a <code>lumo-cli trust</code> parancsot a projekt könyvtárában a projekt hookjainak és allow szabályainak bekapcsolásához. Az ask és deny szabályok már ezt megelőzően is érvényesek.</p>
+      <p class="permessi__limite">Ezek az ellenőrzések nem szigetelik el a parancsértelmezőt.</p>
+      <p class="richiudi__etichetta" data-richiudi="permessi-elenco" hidden>Jóváhagyások, mentett szabályok és bizalom <span class="richiudi__n">5</span></p>
+      <div id="permessi-elenco"><ul class="comandi comandi--permessi">
+        <li class="comandi__voce comandi__voce--sola"><span class="comandi__cosa"><code>ask</code> és <code>auto-edit</code> módban a feltöltéshez, a <code>git push</code> parancshoz, a <code>.env</code> eléréséhez és a projekten kívüli szerkesztéshez engedélyező szabály mellett is jóváhagyás kell.</span></li>
+        <li class="comandi__voce comandi__voce--sola"><span class="comandi__cosa">Megbízhatatlan tartalom beolvasása után az <code>auto-edit</code> jóváhagyást kér a további műveletekhez.</span></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Engedély mentése későbbi munkamenetekhez</span><span class="comandi__tasti" lang="en"><kbd>s</kbd></span></li>
+        <li class="comandi__voce comandi__voce--sola"><span class="comandi__cosa">A deny megelőzi az ask, az ask az allow szabályt. Az ask <code>yolo</code> módban is érvényes.</span></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Projekthorgok és engedélyező szabályok bekapcsolása</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l18">lumo-cli trust</code><button class="copia" type="button" data-copia="cmd-l18" aria-label="Másolás a vágólapra"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+      </ul></div>
     </div>
   </div>
 </section>
 
-<!-- 4. Dati: che cosa resta sul disco, che cosa parte e come -->
-<section class="tratto" aria-labelledby="datatitle" data-tratto>
-  <div class="tratto__dentro dati">
-    <h2 class="tratto__titolo" id="datatitle">Mi jut el a Lumo szolgáltatáshoz, és mi marad a lemezen?</h2>
-    <div class="viaggio" data-viaggio>
-      <div class="viaggio__lato viaggio__lato--qui">
-        <p class="viaggio__dove">Ezen a számítógépen <code>~/project</code></p>
-        <p>Alapértelmezés szerint a program minden lépés után a <code>~/.config/lumo-cli/sessions/</code> könyvtárba menti a munkamenetet titkosítatlan JSON formátumban. Összeomlás után a <code>-r &lt;session-id&gt;</code> kapcsolóval az utolsó mentett lépéstől folytathatja a munkát. Ha megszakad a kapcsolat a Lumo szolgáltatással, a program körülbelül két percig próbálkozik újra a lépéssel. Az Esc megszakítja a várakozást.</p>
-        <div class="blocco-comandi"><pre><code id="cmd-history">lumo-cli sessions search &quot;installation&quot;
-lumo-cli export
-lumo-cli export --json</code></pre><button class="copia" type="button" data-copia="cmd-history" aria-label="Másolás a vágólapra"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-        <p>A munkamenetek nem szinkronizálódnak a webalkalmazással. Ha nem szeretné menteni a beszélgetést, indítsa a programot a <code>--no-save</code> kapcsolóval. A munkamenetnek a <code>-n</code> kapcsolóval vagy a <code>/rename</code> paranccsal adhat nevet. A <code>-c</code> az adott könyvtár legutóbbi munkamenetét folytatja.</p>
-      </div>
-      <div class="viaggio__strada">
-        <div class="pacco" data-pacco aria-hidden="true" lang="en">
-          <p class="pacco__riga pacco__riga--cifrata"><span class="pacco__chiave">AES-GCM</span> <span data-cifra>Change the README.md heading from “Setup” to “Installation”.</span></p>
-          <p class="pacco__riga pacco__riga--chiara"><span class="pacco__chiave">tools</span> read_file, edit, run_shell_command, mcp__…</p>
-        </div>
-        <button class="ripeti ripeti--viaggio" type="button" aria-label="Titkosítás megismétlése" data-ripeti-viaggio>↻</button>
-      </div>
-      <div class="viaggio__lato viaggio__lato--la">
-        <p class="viaggio__dove">A Lumo szolgáltatásnak elküldve <code>lumo.proton.me</code></p>
-        <p>A <span class="intero">Lumo-munkamenetben</span> a fájlkezelő és a parancsértelmezőt használó eszközök helyben futnak, az eredményt visszaküldik a Lumo szolgáltatásnak. A program minden egyes csevegési kérésnél új <span class="intero">AES-GCM-kulccsal</span> titkosítja az üzenetek tartalmát, majd a kulcsot is titkosítja a Lumo számára.</p>
-        <p>Az eszközök definícióit a program a titkosított tartalmon kívül küldi el. Ez az <span class="intero">MCP-definíciókra</span> is vonatkozik. Ne helyezzen el bennük titkos adatokat. A hookok és az <span class="intero">MCP-szerverek</span> más szolgáltatásokhoz is kapcsolódhatnak. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/protocollo-lumo.md">A protokoll leírása (olaszul)</a></p>
-        <p>A <code>--provider</code> kapcsolóval kiválasztott <span class="intero">OpenAI-kompatibilis</span> szolgáltatás JSON formátumban kapja meg az üzeneteket és az eszközök eredményeit, a Lumo üzenettitkosítása nélkül. A példában az első parancs az Ollama modelljeit listázza, a második munkamenetet indít.</p>
-        <div class="blocco-comandi"><pre><code id="cmd-providers">lumo-cli models --provider ollama
-lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="button" data-copia="cmd-providers" aria-label="Másolás a vágólapra"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-        <p>Az egyéni szolgáltatásokat a <code>~/.config/lumo-cli/providers.json</code> fájlban adhatja meg. A helyi eszközökhöz eszközhívásra képes modell szükséges. Másik szolgáltatónál nem érhető el a <span class="intero">Lumo-keret</span>, a webes keresés, a képgenerálás és a megszakadt feladatok folytatása.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 5. Integrazioni: il file di Zed riceve la voce di Lumo come un diff -->
-<section class="tratto tratto--superficie" aria-labelledby="integrationstitle" data-tratto>
-  <div class="tratto__dentro integra">
-    <div class="integra__testo">
-      <h2 class="tratto__titolo" id="integrationstitle">Integráció a Claude <span class="intero">Code-dal</span>, a Proton Maillel és a kódszerkesztőkkel</h2>
-      <p>A <span class="intero">lumo-cli</span> olvassa a Claude Code formátumait a hookokhoz, az <span class="intero">MCP-szerverekhez</span>, az alügynökökhöz, a perjellel kezdődő parancsokhoz, a jogosultságokhoz és a bővítményekhez. Betölti az Agent Skills készségeket is. A Claude <span class="intero">Code-ban</span> telepített bővítmények a <span class="intero">lumo-cli-ben</span> kikapcsolva maradnak, amíg a <code>--claude-plugins</code> kapcsolóval vagy a <code>claudePlugins</code> beállítással nem engedélyezi őket.</p>
-        <p>Bővítményt közvetlenül a <code>lumo-cli plugin add owner/repo</code> paranccsal telepíthet. Ha piactérről telepít, futtassa a <code>lumo-cli plugin marketplace add owner/repo</code>, majd a <code>lumo-cli plugin add name@marketplace</code> parancsot. A <span class="intero">Git-tárolóból</span> telepített bővítmények alapértelmezés szerint naponta egyszer frissülnek egy interaktív munkamenet indításakor. A <span class="intero">lumo-cli</span> beállításait az opcionális <code>.lumo-plugin/plugin.json</code> leírófájl tartalmazhatja.</p>
-        <p>A mellékelt 15 <span class="intero">Proton-bővítmény</span> a Lumo alkalmazásaiból származó 68 készséget tartalmaz. Kezdetben minden bővítmény ki van kapcsolva. A <code>lumo-cli proton-plugins</code> kilistázza őket, a <code>lumo-cli proton-plugins enable engineering</code> pedig bekapcsolja az egyiket.</p>
-        <p>A szervereket a <code>lumo-cli mcp list</code> paranccsal ellenőrizheti. A böngészős <span class="intero">OAuth-hitelesítéshez</span> használja a <code>lumo-cli mcp login &lt;name&gt;</code> parancsot. Ha a szerverek sok eszközt kínálnak, Lumo szükség szerint megkeresheti és bekapcsolhatja őket.</p>
-      <p>Futtassa a <code>lumo-cli mcp add proton-mail</code> parancsot. Amikor a program kéri, adja meg a Proton Mail Bridge által biztosított felhasználónevet és jelszót. A Bridge ezen a számítógépen fejti vissza a leveleket. Lumo listázhatja és olvashatja az üzeneteket, valamint kereshet bennük. A program a leveleket külső tartalomként kezeli. Az <code>ask</code> és az <code>auto-edit</code> módban a program minden küldés előtt jóváhagyást kér. A <code>yolo</code> módban ezt az engedélykérést kihagyja.</p>
-    </div>
-    <div class="integra__zed">
-      <p>A Zed és az Agent Client Protocol (ACP) szabványt használó többi szerkesztő a <code>lumo-cli --acp</code> parancsot futtatja, és a szabványos bemeneten és kimeneten kommunikál. Jelentkezzen be egyszer egy terminálban, majd vegye fel a Lumo bejegyzését a Zed <code>settings.json</code> fájljába.</p>
-      <div class="file file--codice" data-zed>
-        <span class="file__nome">settings.json</span>
-        <pre class="file__codice"><code><span class="zed__riga">{</span><span class="zed__riga zed__riga--nuova">  &quot;agent_servers&quot;: {</span><span class="zed__riga zed__riga--nuova">    &quot;Lumo&quot;: { &quot;command&quot;: &quot;lumo-cli&quot;, &quot;args&quot;: [&quot;--acp&quot;] }</span><span class="zed__riga zed__riga--nuova">  }</span><span class="zed__riga">}</span></code></pre>
-        <button class="copia file__copia" type="button" data-copia-testo="{
-  &quot;agent_servers&quot;: {
-    &quot;Lumo&quot;: { &quot;command&quot;: &quot;lumo-cli&quot;, &quot;args&quot;: [&quot;--acp&quot;] }
-  }
-}" aria-label="Másolás a vágólapra"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button>
-      </div>
-      <p>Azok a programok, amelyek a Claude Code soronként egy <span class="intero">JSON-objektumot</span> tartalmazó formátumát használják, a következő kapcsolókkal indíthatják el a <span class="intero">lumo-cli</span> programot.</p>
-      <div class="riga-comando"><code class="riga-comando__testo" id="cmd-stream">lumo-cli --input-format stream-json --output-format stream-json</code><button class="copia" type="button" data-copia="cmd-stream" aria-label="Másolás a vágólapra"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/integrations/reasonance/lumo.json">Beállítási példa a <span class="intero">Reasonance-hez</span></a></p>
-    </div>
-  </div>
-</section>
-
-<!-- 6. Modelli e quota: la riga di stato in grande, un giro un messaggio -->
-<section class="tratto tratto--terminale" aria-labelledby="quotatitle" data-tratto>
+<!-- 5. Modelli e quota: la tabella dei modelli accanto alla riga di stato in grande, un giro un messaggio -->
+<section class="tratto tratto--superficie" aria-labelledby="quotatitle" data-tratto>
   <div class="tratto__dentro quota">
     <h2 class="tratto__titolo" id="quotatitle">Modellek, keretek és <span class="intero">API-kreditek</span></h2>
+    <div class="quota__colonna">
     <div class="quota__scena" data-quota>
       <div class="quota__modelli" role="radiogroup" aria-label="Modellek, keretek és API-kreditek">
         <button class="modo" type="button" role="radio" aria-checked="true" data-modello="lumo-max" data-conto="max"><span class="modo__nome">lumo-max</span></button>
@@ -443,41 +521,121 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
         <button class="ripeti" type="button" aria-label="Kérés ismétlése" data-ripeti-quota>↻</button>
       </div>
     </div>
+    <table class="modelli">
+        <caption class="solo-lettori">Minden modell a feltüntetett csomagkeretet használja.</caption>
+        <thead><tr><th scope="col">Modell</th><th scope="col">Felhasznált keret</th><th scope="col">Mikor használható</th></tr></thead>
+        <tbody>
+          <tr data-riga-modello="lumo-max" data-scelta="true"><th scope="row"><code>lumo-max</code></th><td><span class="modelli__conto modelli__conto--max" lang="en">Max</span></td><td>Alapértelmezett modell projektmunkához.</td></tr>
+          <tr data-riga-modello="lumo-lite"><th scope="row"><code>lumo-lite</code></th><td><span class="modelli__conto modelli__conto--lite" lang="en">Lite</span></td><td>Képeket olvas és leírja őket a <span class="intero">lumo-max</span> számára.</td></tr>
+          <tr data-riga-modello="apertus-15"><th scope="row"><code>apertus-15</code></th><td><span class="modelli__conto modelli__conto--lite" lang="en">Lite</span></td><td>Kiválasztása a <code>-m apertus-15</code> kapcsolóval.</td></tr>
+          <tr data-riga-modello="lumo-preview"><th scope="row"><code>lumo-preview</code></th><td><span class="modelli__conto modelli__conto--lite" lang="en">Lite</span></td><td>Próbálja ki az előzetest, amikor elérhető.</td></tr>
+          <tr data-riga-modello="auto"><th scope="row"><code>auto</code></th><td><span class="modelli__conto modelli__conto--lite" lang="en">Lite</span></td><td>Bízza a modellválasztást a Lumóra.</td></tr>
+        </tbody>
+      </table>
+    </div>
     <div class="quota__testo">
-      <p>Az alapértelmezett modell a <code>lumo-max</code>. <span class="intero">Lumo-csomag</span> használatakor az állapotsor külön mutatja a Max és a Lite fennmaradó keretét. A <code>lumo-lite</code>, az <code>apertus-15</code>, a <code>lumo-preview</code> és az <code>auto</code> a Lite keretét használja. A Preview elérhetősége változhat. A Lite leírja az új képeket a Max számára. Ez lépésenként egy <span class="intero">Lite-üzenetbe</span> kerül, ha a lépésben van új kép. A képgenerálásra külön keret vonatkozik.</p>
-      <p>Ha a <span class="intero">Lumo-csomagjával</span> jelentkezett be, a <code>lumo-cli keys</code> kilistázza a kulcsokat és a lejárati dátumukat. A <code>lumo-cli keys create &quot;laptop&quot;</code> egyszer jeleníti meg az új kulcsot, a <code>lumo-cli keys delete laptop</code> pedig törli. Ha az alapértelmezett csomag helyett <span class="intero">API-krediteket</span> szeretne használni, mentse a kulcsot a <code>lumo-cli keys add</code> paranccsal, és válassza ki a <code>lumo-cli --auth api-key</code> paranccsal. A kulcs bevitel közben nem látható. A parancs csővezetéken keresztül is fogadja a kulcsot. A <code>lumo-cli keys forget</code> erről a számítógépről törli a mentett kulcsot.</p>
       <p>A csomag keretéből minden forduló egy üzenetet használ fel. Ez az alügynökök minden egyes lépésére is vonatkozik. Az automatikus címadás egy <span class="intero">Lite-üzenetbe</span> kerül. A <code>--no-title</code> kapcsolóval kihagyhatja a címadást. A <code>/limits</code> paranccsal ellenőrizheti, mennyi maradt a keretből.</p>
-        <p>Lumo addig használja az eszközöket, amíg választ nem tud adni. A lépések számának alapértelmezés szerint nincs felső határa. Lumo megáll az ötödik azonos hívásnál, ha az eredmény is ugyanaz. Akkor is megáll, ha a csomagban legfeljebb annyi üzenet marad, amennyi a tartalék (alapértelmezés szerint 50). Interaktív munkamenetben megkérdezi, hogy <span class="intero">folytassa-e</span>. A tartalékot a <code>--quota-reserve &lt;n&gt;</code>, a lépések felső határát a <code>--max-turns &lt;n&gt;</code> kapcsolóval állíthatja be.</p>
-        <p>Lumo folytatja a hosszkorlát miatt félbeszakadt válaszokat. Az állapotsor mutatja a kontextus kihasználtságát, a képeket is beleszámítva. Alapértelmezés szerint 85%-nál a program törli a régi képeket és eszközkimeneteket. Ez nem fogyaszt üzenetet. Szükség esetén a csomag egy üzenetéért összefoglalja a korábbi üzenetváltásokat, a kérést és a legutóbbi lépéseket pedig megőrzi. Ha egy lépés így sem fér el a kontextusablakban, a program helyet szabadít fel, és újra megkísérli a lépést. A munkamenet alatt a <code>read_output</code> eszközzel lekérhetők a hosszú eredmények kihagyott részei.</p>
-      <p>A projekt figyelmeztet, hogy a szokásos mértéket messze meghaladó használat túlzottnak minősülhet. A szolgáltatás változásai megszakíthatják a program működését. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/ROADMAP.md">A projekt ütemterve</a></p>
-        <p><span class="intero">Lumo-csomaggal</span> a <code>/feedback up</code> vagy a <code>/feedback down</code> paranccsal értékelheti az utolsó választ. A Proton csak az Ön hozzájárulásával kapja meg a kérést és a választ. A <code>/sign on</code> paranccsal a szokásos <code>git commit</code> parancsoknál társszerzőként tüntetheti fel a Lumo nevet.</p>
+      <p class="richiudi__etichetta" data-richiudi="quota-comandi" hidden>A keret, korlátok és kulcsok parancsai <span class="richiudi__n">6</span></p>
+      <div id="quota-comandi"><ul class="comandi comandi--quota">
+        <li class="comandi__voce"><span class="comandi__cosa">Csomagegyenleg ellenőrzése</span><div class="riga-comando riga-comando--sessione"><code class="riga-comando__testo" id="cmd-l12">/limits</code><button class="copia" type="button" data-copia="cmd-l12" aria-label="Másolás a vágólapra"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Üzenettartalék (alapérték 50)</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l13">lumo-cli --quota-reserve &lt;n&gt;</code><button class="copia" type="button" data-copia="cmd-l13" aria-label="Másolás a vágólapra"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Lépéskorlát beállítása</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l14">lumo-cli --max-turns &lt;n&gt;</code><button class="copia" type="button" data-copia="cmd-l14" aria-label="Másolás a vágólapra"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa"><span class="intero">API-kulcsok</span> listázása</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l15">lumo-cli keys</code><button class="copia" type="button" data-copia="cmd-l15" aria-label="Másolás a vágólapra"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Munkamenet elszámolása <span class="intero">API-kredittel</span></span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l16">lumo-cli --auth api-key</code><button class="copia" type="button" data-copia="cmd-l16" aria-label="Másolás a vágólapra"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Egy <span class="intero">Lite-üzenet</span> megtakarítása</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l17">lumo-cli --no-title</code><button class="copia" type="button" data-copia="cmd-l17" aria-label="Másolás a vágólapra"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+      </ul>
+      <p>A projekt figyelmeztet, hogy a szokásos mértéket messze meghaladó használat túlzottnak minősülhet. A szolgáltatás változásai megszakíthatják a program működését. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.2/docs/ROADMAP.md">A projekt ütemterve</a></p></div>
     </div>
   </div>
 </section>
 
-<!-- 7. Benchmark: la tabella vera, con le barre del terminale -->
-<section class="tratto tratto--superficie" aria-labelledby="benchmarktitle" data-tratto>
-  <div class="tratto__dentro banco">
-    <h2 class="tratto__titolo" id="benchmarktitle">Ügynökök összehasonlítása</h2>
-    <p class="banco__guida">Mindegyik ügynök új mappában kapja meg ugyanazt a kérést és ugyanazokat a fájlokat. Sem az idő, sem a lépések száma nincs korlátozva. Az automatikus ellenőrzés feladatonként eltér. Egyes feladatoknál rejtett tesztek futnak, másoknál telefonkijelző szélességére állítva mérik meg az oldalakat. A Claude Code és a Codex <span class="intero">külön-külön</span>, véletlen sorrendben vizsgálja meg a névtelen eredményeket, <span class="intero">0-tól</span> <span class="intero">10-ig</span> pontozza, majd rangsorolja őket. A napló minden futásnál rögzíti az ügynök gondolatmenetét, az eszközhívásait és azok eredményét.</p>
-    <div class="banco__tabella" tabindex="0" role="region" aria-labelledby="benchmarktitle">
-      <table class="tabella-banco" role="table" data-banco style="--colonne:4">
-        <caption class="solo-lettori">A táblázat négy ügynök átlagpontszámát és átlagos helyezését hasonlítja össze tíz feladat vaktesztje alapján, és megadja a használt modelleket és a hozzáférés módját.</caption>
-        <thead role="rowgroup"><tr role="row" style="--r:1"><th scope="col" role="columnheader">Ügynök</th><th scope="col" role="columnheader" data-col="media">Pontszám a vakteszten (0–10)</th><th scope="col" role="columnheader">Átlagos helyezés</th><th scope="col" role="columnheader">Modell és hozzáférés</th></tr></thead>
-        <tbody role="rowgroup">
-          <tr role="row" style="--r:2"><th scope="row" role="rowheader">Claude Code 2.1.353</th><td role="cell" data-col="media" data-barra="0.89">8,9</td><td role="cell">1,9</td><td role="cell">Opus</td></tr>
-          <tr role="row" style="--r:3"><th scope="row" role="rowheader"><span class="intero">lumo-cli</span> 0.18.1</th><td role="cell" data-col="media" data-barra="0.86">8,6</td><td role="cell">2,2</td><td role="cell"><code>lumo-max</code>, Lumo plan</td></tr>
-          <tr role="row" style="--r:4"><th scope="row" role="rowheader">Codex CLI 0.179.0</th><td role="cell" data-col="media" data-barra="0.8300000000000001">8,3</td><td role="cell">2,5</td><td role="cell"><span class="intero">gpt-6</span>.<span class="intero">2-astra</span>, effort high</td></tr>
-          <tr role="row" style="--r:5"><th scope="row" role="rowheader">Lumo Code 0.6.10 (Proton)</th><td role="cell" data-col="media" data-barra="0.73">7,3</td><td role="cell">3,4</td><td role="cell"><code>lumo-max</code>, Lumo API key</td></tr>
-        </tbody>
-      </table>
+<!-- 6. Dati: che cosa resta sul disco, che cosa parte e come -->
+<section class="tratto" aria-labelledby="datatitle" data-tratto>
+  <div class="tratto__dentro dati">
+    <h2 class="tratto__titolo" id="datatitle">Mi jut el a Lumo szolgáltatáshoz, és mi marad a lemezen?</h2>
+    <p class="avviso"><span class="avviso__segno" aria-hidden="true">!</span> <span>A <code>--provider</code> kapcsolóval a kiválasztott szolgáltató <span class="intero">Lumo-titkosítás</span> nélkül kapja meg az üzeneteket és az eszközök eredményeit.</span></p>
+    <div class="viaggio" data-viaggio>
+      <div class="viaggio__lato viaggio__lato--qui">
+        <p class="viaggio__dove">Ezen a számítógépen <code>~/project</code></p>
+        <p class="viaggio__riga">A fájlok és a mentett munkamenetek a lemezen maradnak. Az eszközök helyben futnak.</p>
+      </div>
+      <div class="viaggio__strada">
+        <div class="pacco" data-pacco aria-hidden="true" lang="en">
+          <p class="pacco__riga pacco__riga--cifrata"><span class="pacco__chiave">AES-GCM</span> <span data-cifra>Change the README.md heading from “Setup” to “Installation”.</span></p>
+          <p class="pacco__riga pacco__riga--chiara"><span class="pacco__chiave">tools</span> read_file, edit, run_shell_command, mcp__…</p>
+        </div>
+        <div class="pacco__piede">
+        <ul class="pacco__legenda">
+          <li><span class="pacco__segno pacco__segno--cifrata" aria-hidden="true"></span> <span>Titkosított üzenettartalom</span></li>
+          <li><span class="pacco__segno pacco__segno--chiara" aria-hidden="true"></span> <span>A titkosításon kívüli definíciók</span></li>
+        </ul>
+        <button class="ripeti ripeti--viaggio" type="button" aria-label="Titkosítás megismétlése" data-ripeti-viaggio>↻</button>
+        </div>
+      </div>
+      <div class="viaggio__lato viaggio__lato--la">
+        <p class="viaggio__dove">A Lumo szolgáltatásnak elküldve <code>lumo.proton.me</code></p>
+        <p class="viaggio__riga">Minden kérés külön titkosítva küldi az üzenetet és az eszközeredményeket a Lumónak.</p>
+        <p class="viaggio__riga"><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.2/docs/protocollo-lumo.md">A protokoll leírása (olaszul)</a></p>
+      </div>
     </div>
-    <p>A 2026. december <span class="intero">20-i</span> összehasonlításban mindegyik ügynök kétszer végezte el mind a tíz feladatot. A két értékelő pontszámainak átlaga alapján a <span class="intero">lumo-cli</span> a második helyen végzett, a Claude Code mögött, a Codex és a Lumo Code előtt. Ekkor előzte meg először a Codexet. Három ügynök összehasonlításakor a <span class="intero">lumo-cli</span> 0.17.1 átlagosan 7,9 pontot ért el. A 0.17.2 először 8,0, majd az ismétléskor 8,3 pontot kapott. Négy ügynök összehasonlításakor a 0.17.2 pontszáma 8,1, a 0.18.1 pontszáma 8,6 volt.</p>
-    <p>Az értékelők szerint a <span class="intero">lumo-cli</span> jelentésében hibás volt egy átlag, és az egyik ábrafelirat téves kategóriát nevezett meg. Az irányítópulton egyes számok közvetlenül a kódba kerültek. Tíz feladathoz körülbelül 23 percre volt szüksége a <span class="intero">lumo-cli-nek</span>, így továbbra is ez volt a leglassabb ügynök. A Claude Code a <span class="intero">lumo-cli-nek</span> 8,4, a Codexnek 7,1 pontot adott. A Codex saját munkáját 9,4, a <span class="intero">lumo-cli</span> munkáját 8,8 pontra értékelte. Az összehasonlításhoz a Claude Code és a Codex <span class="intero">két-két</span> december <span class="intero">18-i</span> futását, valamint a Lumo Code egyik december <span class="intero">19-i</span> futását használták fel újra.</p>
-    <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#benchmark">A mérés módszerei és részletes eredményei</a></p>
-    <h3 class="banco__sottotitolo">A mérések ütemterve</h3>
-    <p>A 0.17.2 ellenőrzi a munkát, mielőtt késznek nyilvánítaná, és már 320 pixel szélességtől méri az oldalakat. A 0.18 megőrzi a munkajegyzeteket a lépések között, egy válaszba csoportosítja a független eszközhívásokat, és jelzi az ismétlődő hívásokat.</p>
-        <p>A fejlesztők tervei között szerepel, hogy a számokat és az adatokról tett állításokat összevetik a számítások eredményével. A hosszú feladatoknál csökkenteni tervezik a lépések számát és a futásidőt, és javítani szeretnék a Lumo képfeldolgozását. A módosításokat soha nem szabják a mérés feladataira. Az általános módosításokat is csak akkor tartják meg, ha a vakteszten kapott pontszámok nem romlanak.</p>
+    <div class="dati__altro">
+      <details class="apri">
+        <summary class="apri__titolo"><span>Mentett munkamenet folytatása</span></summary>
+        <div class="apri__dentro">
+          <p>Alapértelmezés szerint a program minden lépés után a <code>~/.config/lumo-cli/sessions/</code> könyvtárba menti a munkamenetet titkosítatlan JSON formátumban. Összeomlás után a <code>-r &lt;session-id&gt;</code> kapcsolóval az utolsó mentett lépéstől folytathatja a munkát. Ha megszakad a kapcsolat a Lumo szolgáltatással, a program körülbelül két percig próbálkozik újra a lépéssel. Az Esc megszakítja a várakozást.</p>
+          <div class="blocco-comandi"><pre><code id="cmd-history">lumo-cli sessions search &quot;installation&quot;
+lumo-cli export
+lumo-cli export --json</code></pre><button class="copia" type="button" data-copia="cmd-history" aria-label="Másolás a vágólapra"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+          <p>A munkamenetek nem szinkronizálódnak a webalkalmazással. Ha nem szeretné menteni a beszélgetést, indítsa a programot a <code>--no-save</code> kapcsolóval. A munkamenetnek a <code>-n</code> kapcsolóval vagy a <code>/rename</code> paranccsal adhat nevet. A <code>-c</code> az adott könyvtár legutóbbi munkamenetét folytatja.</p>
+        </div>
+      </details>
+      <details class="apri">
+        <summary class="apri__titolo"><span>Ollama és <span class="intero">OpenAI-kompatibilis</span> szolgáltatók</span></summary>
+        <div class="apri__dentro">
+          <p>A <code>--provider</code> kapcsolóval kiválasztott <span class="intero">OpenAI-kompatibilis</span> szolgáltatás JSON formátumban kapja meg az üzeneteket és az eszközök eredményeit, a Lumo üzenettitkosítása nélkül. A példában az első parancs az Ollama modelljeit listázza, a második munkamenetet indít.</p>
+          <div class="blocco-comandi"><pre><code id="cmd-providers">lumo-cli models --provider ollama
+lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="button" data-copia="cmd-providers" aria-label="Másolás a vágólapra"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+          <p>Az egyéni szolgáltatásokat a <code>~/.config/lumo-cli/providers.json</code> fájlban adhatja meg. A helyi eszközökhöz eszközhívásra képes modell szükséges. Másik szolgáltatónál nem érhető el a <span class="intero">Lumo-keret</span>, a webes keresés, a képgenerálás és a megszakadt feladatok folytatása.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Integrazioni: un paragrafo e i comandi da copiare; il file di Zed riceve la voce di Lumo come un diff -->
+<section class="tratto tratto--superficie" aria-labelledby="integrationstitle" data-tratto>
+  <div class="tratto__dentro integra">
+    <div class="integra__testo">
+      <h2 class="tratto__titolo" id="integrationstitle">Integráció a Claude <span class="intero">Code-dal</span>, a Proton Maillel és a kódszerkesztőkkel</h2>
+      <p>A <span class="intero">lumo-cli</span> olvassa a Claude Code formátumait a hookokhoz, az <span class="intero">MCP-szerverekhez</span>, az alügynökökhöz, a perjellel kezdődő parancsokhoz, a jogosultságokhoz és a bővítményekhez. Betölti az Agent Skills készségeket is. A Claude <span class="intero">Code-ban</span> telepített bővítmények a <span class="intero">lumo-cli-ben</span> kikapcsolva maradnak, amíg a <code>--claude-plugins</code> kapcsolóval vagy a <code>claudePlugins</code> beállítással nem engedélyezi őket.</p>
+      <p class="richiudi__etichetta" data-richiudi="integra-comandi" hidden>Claude <span class="intero">Code-pluginok</span>, <span class="intero">MCP-szerverek</span> <span class="richiudi__n">8</span></p>
+      <div id="integra-comandi"><ul class="comandi comandi--integra">
+        <li class="comandi__voce"><span class="comandi__cosa">Claude <span class="intero">Code-bővítmények</span> telepítése</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l4">lumo-cli plugin add owner/repo</code><button class="copia" type="button" data-copia="cmd-l4" aria-label="Másolás a vágólapra"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Piactér hozzáadása</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l5">lumo-cli plugin marketplace add owner/repo</code><button class="copia" type="button" data-copia="cmd-l5" aria-label="Másolás a vágólapra"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Telepített Claude <span class="intero">Code-bővítmények</span> betöltése</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l6">lumo-cli --claude-plugins</code><button class="copia" type="button" data-copia="cmd-l6" aria-label="Másolás a vágólapra"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Mellékelt <span class="intero">Proton-bővítmények</span> listázása</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l7">lumo-cli proton-plugins</code><button class="copia" type="button" data-copia="cmd-l7" aria-label="Másolás a vágólapra"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Egy bekapcsolása</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l8">lumo-cli proton-plugins enable engineering</code><button class="copia" type="button" data-copia="cmd-l8" aria-label="Másolás a vágólapra"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa"><span class="intero">MCP-kiszolgálók</span> listázása</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l9">lumo-cli mcp list</code><button class="copia" type="button" data-copia="cmd-l9" aria-label="Másolás a vágólapra"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Bejelentkezés egy <span class="intero">MCP-kiszolgálóra</span></span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l10">lumo-cli mcp login &lt;name&gt;</code><button class="copia" type="button" data-copia="cmd-l10" aria-label="Másolás a vágólapra"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">A Proton Mail a <span class="intero">Bridge-et</span> használja. <code>ask</code> és <code>auto-edit</code> módban minden küldést jóvá kell hagyni.</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l11">lumo-cli mcp add proton-mail</code><button class="copia" type="button" data-copia="cmd-l11" aria-label="Másolás a vágólapra"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+      </ul></div>
+    </div>
+    <p class="richiudi__etichetta" data-richiudi="integra-zed" hidden>Zed és más <span class="intero">ACP-szerkesztők</span></p>
+    <div class="integra__zed" id="integra-zed">
+      <p>A Zed és az Agent Client Protocol (ACP) szabványt használó többi szerkesztő a <code>lumo-cli --acp</code> parancsot futtatja, és a szabványos bemeneten és kimeneten kommunikál. Jelentkezzen be egyszer egy terminálban, majd vegye fel a Lumo bejegyzését a Zed <code>settings.json</code> fájljába.</p>
+      <div class="file file--codice" data-zed>
+        <span class="file__nome">settings.json</span>
+        <pre class="file__codice"><code><span class="zed__riga">{</span><span class="zed__riga zed__riga--nuova">  &quot;agent_servers&quot;: {</span><span class="zed__riga zed__riga--nuova">    &quot;Lumo&quot;: { &quot;command&quot;: &quot;lumo-cli&quot;, &quot;args&quot;: [&quot;--acp&quot;] }</span><span class="zed__riga zed__riga--nuova">  }</span><span class="zed__riga">}</span></code></pre>
+        <button class="copia file__copia" type="button" data-copia-testo="{
+  &quot;agent_servers&quot;: {
+    &quot;Lumo&quot;: { &quot;command&quot;: &quot;lumo-cli&quot;, &quot;args&quot;: [&quot;--acp&quot;] }
+  }
+}" aria-label="Másolás a vágólapra"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button>
+      </div>
+      <p>Azok a programok, amelyek a Claude Code soronként egy <span class="intero">JSON-objektumot</span> tartalmazó formátumát használják, a következő kapcsolókkal indíthatják el a <span class="intero">lumo-cli</span> programot.</p>
+      <div class="riga-comando"><code class="riga-comando__testo" id="cmd-stream">lumo-cli --input-format stream-json --output-format stream-json</code><button class="copia" type="button" data-copia="cmd-stream" aria-label="Másolás a vágólapra"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.2/integrations/reasonance/lumo.json">Beállítási példa a <span class="intero">Reasonance-hez</span></a></p>
+    </div>
   </div>
 </section>
 
@@ -498,6 +656,38 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
         <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Hol tárolja a program a bejelentkezési tokenjeimet?</span></summary>
         <div class="domanda__risposta"><p>A program a macOS Keychain vagy a Linux Secret Service szolgáltatást használja, ha az elérhető. Windows alatt vagy kulcstár hiányában a ~/.config/<span class="intero">lumo-cli</span>/session.json fájlba menti a tokeneket. A mentett Lumo <span class="intero">API-kulcs</span> ugyanabba a tárolóba kerül, fájlalapú tárolásnál az <span class="intero">api-key</span>.json fájlba. A <span class="intero">lumo-cli</span> status parancs mutatja meg, melyik tárolót használja a program.</p></div>
       </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">A Proton fejleszti a <span class="intero">lumo-cli-t</span>?</span></summary>
+        <div class="domanda__risposta"><p>Nem, a <span class="intero">lumo-cli</span> független projekt, felülete angol nyelvű. A CLI hibáit a projekt <span class="intero">GitHub-hibakövetőjében</span> jelentheti.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Hogyan frissíthetem a <span class="intero">lumo-cli-t</span>?</span></summary>
+        <div class="domanda__risposta"><p>A telepített verziót a <code>lumo-cli --version</code>, az elérhető kiadásokat a <code>lumo-cli update --check</code> paranccsal ellenőrizheti. A <code>lumo-cli update</code> lecseréli a futtatható fájlt vagy kiírja az <span class="intero">npm-parancsot</span>.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Használhatok helyi modellt?</span></summary>
+        <div class="domanda__risposta"><p>Az Ollama vagy más kompatibilis szolgáltatás kiválasztásához használja a <code>--provider</code> kapcsolót. A munkamenet <span class="intero">Lumo-titkosítás</span>, csomagkeret, webes keresés és képgenerálás nélkül fut.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Fogyasztja a képgenerálás az üzenetkeretet?</span></summary>
+        <div class="domanda__risposta"><p>A képgenerálásnak külön kerete van.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Mi szakíthat meg egy feladatot?</span></summary>
+        <div class="domanda__risposta"><p>A feladat leállhat, ha elfogy a <span class="intero">Lumo-csomag</span> napi üzenetkerete. A Lumo webalkalmazás mögötti szolgáltatás változásai is megszakíthatják a <span class="intero">lumo-cli</span> működését.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Mihez fér hozzá a <span class="intero">lumo-cli</span>?</span></summary>
+        <div class="domanda__risposta"><p>A Lumo elkülönített környezet nélkül olvashat és szerkeszthet fájlokat, valamint futtathat parancsokat a parancsértelmezőben. Az alapértelmezett <code>ask</code> mód szerkesztés és parancsfuttatás előtt jóváhagyást kér, a <code>plan</code> mód pedig csak olvasást és keresést enged.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Fut a <span class="intero">lumo-cli</span> Windowson?</span></summary>
+        <div class="domanda__risposta"><p>Igen, a <a href="#installtitle">Windows <span class="intero">x64-re</span> készült futtatható fájl</a> Node.js nélkül is fut. Ütemezett feladatok csak Linuxon és <span class="intero">macOS-en</span> érhetők el.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Hogyan teljesít a <span class="intero">lumo-cli</span> másokhoz képest?</span></summary>
+        <div class="domanda__risposta"><p>Az <a href="#benchmarktitle">összehasonlító teszt</a> ugyanazokon a feladatokon méri össze a <span class="intero">lumo-cli</span>, a Claude Code, a Codex és a Lumo Code teljesítményét. Közli az egyes értékelők pontszámait és a feladatonkénti eredményeket.</p></div>
+      </details>
     </div>
   </div>
 </section>
@@ -510,24 +700,21 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
       <p class="piede__invito"><a href="#installtitle">A <span class="intero">lumo-cli</span> telepítése az Ön rendszerére.</a></p>
       <div class="riga-comando riga-comando--largo"><code class="riga-comando__testo" id="cmd-npm-3">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm-3" aria-label="Másolás a vágólapra"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
     </div>
-    <div class="piede__progetto">
-      <span class="piede__gatto t-violetto" aria-hidden="true">  /\_/\
+    <ul class="piede__collegamenti" style="--colonna:9.2">
+      <li class="piede__gatto t-violetto" aria-hidden="true">  /\_/\
  ( •ᴥ• )
- ╰─────╯</span>
-      <p>A <code>lumo-cli --version</code> megmutatja a telepített verziót, a <code>lumo-cli update --check</code> pedig ellenőrzi, <span class="intero">van-e</span> újabb kiadás. A <code>lumo-cli update</code> lecseréli az önállóan futtatható fájlt, vagy kiírja az <span class="intero">npm-parancsot</span>. A program parancsai, üzenetei és súgója angol nyelvűek.</p>
-    </div>
-    <ul class="piede__collegamenti">
-      <li><a href="https://github.com/brianidavide/lumo-cli">Forráskód</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md">A v0.18.1 parancsai</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/releases">Kiadások</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/issues">Hibajelentés</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md">Útmutató közreműködőknek</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/LICENSE">GPL-3.0-only licenc</a></li>
+ ╰─────╯</li>
+      <li><a href="https://github.com/brianidavide/lumo-cli"><span>Forráskód</span></a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md"><span>A v0.18.2 parancsai</span></a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/releases"><span>Kiadások</span></a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/issues"><span>Hibajelentés</span></a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md"><span>Útmutató közreműködőknek</span></a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/LICENSE"><span><span class="intero">GPL-3</span>.<span class="intero">0-only</span> licenc</span></a></li>
     </ul>
   </div>
 </footer>
 <script src="../assets/copia.js?v=eb755751" defer></script>
 <script src="../assets/sessione.js?v=e7a80ae9" defer></script>
-<script src="../assets/pagina.js?v=1421dc01" defer></script>
+<script src="../assets/pagina.js?v=a13a49ca" defer></script>
 </body>
 </html>

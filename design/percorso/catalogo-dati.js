@@ -1,4 +1,4 @@
-// Generato da lavoro/genera-dati-catalogo.mjs il 2026-12-13T12:08:59.318Z: non modificare a mano.
+// Generato da lavoro/genera-dati-catalogo.mjs il 2026-12-22T05:29:41.772Z: non modificare a mano.
 window.TOKEN = [
  {
   "gruppo": "Colori: la pagina",
@@ -48,8 +48,8 @@ window.TOKEN = [
  {
   "gruppo": "Colori: la pagina",
   "nome": "--colore-testo-debole",
-  "valore": "#8a8785",
-  "nota": "scelta: variante più chiara di #706e6d (base: tailscale, pentagram) per stare sopra 4.5:1 sul fondo; per chi legge le note piccole",
+  "valore": "#8d8a88",
+  "nota": "scelta: variante più chiara di #706e6d (base: tailscale, pentagram) per stare sopra 4.5:1 anche sulla superficie (4,63:1; 5,2:1 sul fondo); decisione del 13/12/2026, §8.5: l'accessibilità prima della fedeltà di un gradino",
   "controllo": "dichiarato",
   "fonteControllo": "base: #909090 (aws-builder)",
   "stile": ""
@@ -102,8 +102,8 @@ window.TOKEN = [
  {
   "gruppo": "Colori: il terminale com'è (schermata reale di una sessione, campionata)",
   "nome": "--colore-terminale-debole",
-  "valore": "#79797c",
-  "nota": "scelta: il testo attenuato (dim) della schermata reale",
+  "valore": "#7a7a7d",
+  "nota": "scelta: il testo attenuato (dim) della schermata reale, un gradino più chiaro per stare a 4,5:1 sul fondo del terminale; decisione del 13/12/2026, §8.5",
   "controllo": "dichiarato",
   "fonteControllo": "grigio puro, senza tinta",
   "stile": ""
@@ -605,6 +605,33 @@ window.TOKEN = [
  },
  {
   "gruppo": "Pagina intera (incarico 09): valori nuovi, ognuno con il suo ruolo",
+  "nome": "--larghezza-carattere",
+  "valore": "1ch",
+  "nota": "scelta (incarico 22): la larghezza di un carattere del carattere in uso, per il │ fra le voci della striscia di stato (un carattere fra due spazi)",
+  "controllo": "",
+  "fonteControllo": "",
+  "stile": ""
+ },
+ {
+  "gruppo": "Pagina intera (incarico 09): valori nuovi, ognuno con il suo ruolo",
+  "nome": "--ritardo-ripiego",
+  "valore": "2.5s",
+  "nota": "scelta (incarico 25, build): dopo quanto il primo schermo si mostra comunque se sessione.js non arriva o va in errore (e la radice non diventa «pronta»); la sessione normalmente parte in meno di mezzo secondo",
+  "controllo": "",
+  "fonteControllo": "",
+  "stile": ""
+ },
+ {
+  "gruppo": "Pagina intera (incarico 09): valori nuovi, ognuno con il suo ruolo",
+  "nome": "--larghezza-gatto",
+  "valore": "calc(var(--testo-minimo) * 5.5)",
+  "nota": "scelta (incarico 22): la colonna del gattino del piede al telefono, nove caratteri del terminale (0,6 em l'uno) alla misura del gattino; una misura fissa perché con repeat(auto-fit) le altre colonne non possono avere una misura che dipende dal contenuto",
+  "controllo": "",
+  "fonteControllo": "",
+  "stile": ""
+ },
+ {
+  "gruppo": "Pagina intera (incarico 09): valori nuovi, ognuno con il suo ruolo",
   "nome": "--testo-titolo-telefono",
   "valore": "2rem",
   "nota": "scelta: 32 px al telefono, perché la domanda di permesso stia nel primo schermo a 390×844 (decisione 7)",
@@ -727,6 +754,96 @@ window.TOKEN = [
   "nota": "scelta: l'errore di copia resta più della conferma, perché chi lo legge faccia in tempo a copiare a mano il testo che la pagina gli ha selezionato",
   "controllo": "dichiarato",
   "fonteControllo": "nel campo misurato (75-6000 ms)",
+  "stile": ""
+ },
+ {
+  "gruppo": "Stato del progetto e benchmark (incarico 20, 21/12/2026)",
+  "nome": "--colore-evidenza",
+  "valore": "#392c5c",
+  "nota": "scelta: il violetto del terminale (visione, #8b5cf6) al 10% sulla superficie (provato al 16%: la riga pesava più della barra), mescolato in luce lineare; il fondo della riga di lumo-cli nella classifica e nella tabella per compito, perché chi cerca «noi» la trovi senza leggere i nomi",
+  "controllo": "dichiarato",
+  "fonteControllo": "variante della tinta di #cfb8ff (dich-fashion)",
+  "stile": ""
+ },
+ {
+  "gruppo": "Stato del progetto e benchmark (incarico 20, 21/12/2026)",
+  "nome": "--barra-celle",
+  "valore": "40",
+  "nota": "scelta: la barra del voto in 40 celle da un quarto di punto, come le celle ▰▱ della barra del contesto di screen.ts; con 10 celle 8,9, 8,6 e 8,3 erano tutte «8» (revisione, problema 6)",
+  "controllo": "",
+  "fonteControllo": "",
+  "stile": ""
+ },
+ {
+  "gruppo": "Stato del progetto e benchmark (incarico 20, 21/12/2026)",
+  "nome": "--barra-fessura",
+  "valore": "2px",
+  "nota": "scelta: lo spazio fra una cella e l'altra, quanto basta perché si contino a 1440 e restino una barra a 320",
+  "controllo": "",
+  "fonteControllo": "",
+  "stile": ""
+ },
+ {
+  "gruppo": "Stato del progetto e benchmark (incarico 20, 21/12/2026)",
+  "nome": "--barra-alta",
+  "valore": "0.875rem",
+  "nota": "scelta: 14 px, l'altezza di una riga di testo piccolo del terminale",
+  "controllo": "",
+  "fonteControllo": "",
+  "stile": ""
+ },
+ {
+  "gruppo": "Stato del progetto e benchmark (incarico 20, 21/12/2026)",
+  "nome": "--durata-barra",
+  "valore": "1040ms",
+  "nota": "scelta: 40 celle × --battuta (26 ms), la barra si riempie al ritmo con cui il prompt si scrive nel primo schermo",
+  "controllo": "dichiarato",
+  "fonteControllo": "nel campo misurato (75-6000 ms)",
+  "stile": ""
+ },
+ {
+  "gruppo": "Stato del progetto e benchmark (incarico 20, 21/12/2026)",
+  "nome": "--colonna-agente",
+  "valore": "12rem",
+  "nota": "scelta: la colonna dei nomi nella classifica al computer, larga quanto «Claude Code 2.1.353» con il modello sotto",
+  "controllo": "",
+  "fonteControllo": "",
+  "stile": ""
+ },
+ {
+  "gruppo": "Stato del progetto e benchmark (incarico 20, 21/12/2026)",
+  "nome": "--colonna-compito",
+  "valore": "15rem",
+  "nota": "scelta: la colonna dei compiti nella tabella per compito al computer: nome e una riga di che cosa chiede",
+  "controllo": "",
+  "fonteControllo": "",
+  "stile": ""
+ },
+ {
+  "gruppo": "Stato del progetto e benchmark (incarico 20, 21/12/2026)",
+  "nome": "--larghezza-cifra",
+  "valore": "3.5rem",
+  "nota": "scelta: la colonna di un voto (8,9) o di una posizione (2,2) in monospazio, con il segno ▲",
+  "controllo": "",
+  "fonteControllo": "",
+  "stile": ""
+ },
+ {
+  "gruppo": "Stato del progetto e benchmark (incarico 20, 21/12/2026)",
+  "nome": "--colonna-stato",
+  "valore": "8rem",
+  "nota": "scelta: la colonna dello stato nella roadmap (✓ done, ◐ in progress, ○ planned), larga quanto la parola più lunga in inglese",
+  "controllo": "",
+  "fonteControllo": "",
+  "stile": ""
+ },
+ {
+  "gruppo": "Stato del progetto e benchmark (incarico 20, 21/12/2026)",
+  "nome": "--larghezza-frase",
+  "valore": "10rem",
+  "nota": "scelta: in un elenco di comandi la frase sta sulla riga del comando finché le restano 160 px, poi il comando va sotto",
+  "controllo": "",
+  "fonteControllo": "",
   "stile": ""
  },
  {

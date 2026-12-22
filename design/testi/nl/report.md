@@ -54,3 +54,7 @@ De zeven gewijzigde of nieuwe blokken en de benchmarkregel in `llms.txt` zijn ha
 ## Aggiornamento 20/12 (benchmark 0.18)
 
 De twee bijgewerkte blokken zijn handmatig vergeleken met het Engels. De vier tabelrijen, de acht cijfers en plaatsen en de afzonderlijke cijfers van de twee beoordelaars zijn gecontroleerd. De decimale komma en de modelnamen volgen de eerdere tabel. ‘Rechtstreeks in de code van het dashboard’ geeft aan waar de cijfers vastlagen. De stijlcontrole `controlli.py` ondersteunt geen Nederlands. Geen open vragen.
+
+## Aggiornamento 21/12 (sito nuovo)
+
+De 105 nieuwe blokken tellen 613 woorden. De instructies gebruiken de je-vorm. „Abonnementstegoed” verwijst naar de berichten op het abonnement. „API-tegoed” staat bij de opdracht die de sessie met credits afrekent. De tien taaktitels tellen elk zes tot tien woorden. De opdrachten, invulvelden, FAQ-vragen en volgorde van de toestemmingsregels zijn naast het Engels gelegd. De taalcontrole is handmatig uitgevoerd omdat controlli.py geen Nederlands ondersteunt.

@@ -547,7 +547,7 @@ Choisir Node.js LTS selon les dates de maintenance publiées
 
 ## benchmark.task.web-css-fix
 
-Corriger l’affichage mobile de l’atelier vélo en préservant la version ordinateur
+Corriger l’affichage mobile de l’atelier vélo sans modifier l’affichage ordinateur
 
 ## benchmark.task.web-dashboard
 
@@ -593,6 +593,10 @@ Le code des commandes acceptait des horodatages sans fuseau horaire.
 
 Sur la série, lumo-cli a pris le plus de temps.
 
+## benchmark.roadmap.state.done
+
+Terminé
+
 ## benchmark.roadmap.state.doing
 
 En cours
@@ -603,7 +607,7 @@ Vérifier chiffres et conclusions des rapports à partir des calculs.
 
 ## benchmark.roadmap.steps
 
-Réduire le nombre d’étapes et la durée des tâches longues.
+Moins de messages et moins de temps au banc d’essai.
 
 ## benchmark.roadmap.images
 
@@ -848,3 +852,43 @@ La génération d’images a son propre quota.
 ## benchmark.judges.label
 
 Sélectionner les juges
+
+## benchmark.history.title
+
+Notes lumo-cli par version
+
+## benchmark.history.note
+
+Les juges ont noté chaque version à l’aveugle dans une série distincte, et les notes attribuées à un travail identique ont varié de deux dixièmes de point au plus d’une série à l’autre.
+
+## faq.limits.question
+
+Qu’est-ce qui peut interrompre une tâche ?
+
+## faq.limits.answer
+
+Une tâche peut s’arrêter lorsque le quota quotidien de messages du forfait Lumo est épuisé. Des changements dans le service utilisé par l’application web Lumo peuvent aussi interrompre lumo-cli.
+
+## faq.security.question
+
+À quoi lumo-cli peut-il accéder ?
+
+## faq.security.answer
+
+Lumo peut lire et modifier des fichiers et exécuter des commandes shell sans bac à sable. Le mode par défaut `ask` demande une confirmation avant toute modification ou commande, tandis que `plan` autorise uniquement la lecture et la recherche.
+
+## faq.windows.question
+
+lumo-cli fonctionne-t-il sous Windows ?
+
+## faq.windows.answer
+
+Oui, [l’exécutable pour Windows x64](#installtitle) fonctionne sans Node.js. Les tâches planifiées sont disponibles uniquement sous Linux et macOS.
+
+## faq.compare.question
+
+Comment se classe lumo-cli ?
+
+## faq.compare.answer
+
+L’[évaluation comparative](#benchmarktitle) soumet lumo-cli, Claude Code, Codex et Lumo Code aux mêmes tâches. Elle présente les notes de chaque juge et les résultats par tâche.

@@ -467,7 +467,7 @@ Kompiti
 
 ## benchmark.method.runs
 
-Provi għal kull aġent
+Provi għall-aġent
 
 ## benchmark.method.jobs
 
@@ -475,7 +475,7 @@ Xogħlijiet u evalwazzjonijiet
 
 ## benchmark.method.judges
 
-Evalwaturi tal-anonimi
+Evalwaturi blind
 
 ## benchmark.method.criteria
 
@@ -593,6 +593,10 @@ Il-kodiċi tal-ordnijiet aċċetta marki tal-ħin mingħajr żona tal-ħin.
 
 Fis-sensiliet ta’ kompiti, lumo-cli ħa l-iktar ħin.
 
+## benchmark.roadmap.state.done
+
+Lest
+
 ## benchmark.roadmap.state.doing
 
 Għaddej
@@ -603,7 +607,7 @@ Ivverifika ċ-ċifri u l-istqarrijiet tar-rapport mal-kalkoli.
 
 ## benchmark.roadmap.steps
 
-Naqqas il-passi u l-ħin għall-kompiti twal.
+Inqas messaġġi f’inqas ħin fit-test.
 
 ## benchmark.roadmap.images
 
@@ -631,7 +635,7 @@ Idderieġi t-tweġiba li qed tinkiteb
 
 ## start.keys.queue
 
-Qiegħed it-talba li jmiss fil-kju
+It-talba li jmiss fil-kju
 
 ## start.keys.stop
 
@@ -719,7 +723,7 @@ Ipprova l-verżjoni preliminari meta tkun disponibbli.
 
 ## quota.cmd.title
 
-Kmandi għall-kwota, il-limiti u ċ-ċwievet
+Kmandi tal-kwota, limiti u ċwievet
 
 ## quota.cmd.limits
 
@@ -727,7 +731,7 @@ Iċċekkja l-bilanċ tal-pjan
 
 ## quota.cmd.reserve
 
-Riżerva ta’ messaġġi (normalment 50)
+Messaġġi riżervati (normalment 50)
 
 ## quota.cmd.turns
 
@@ -771,15 +775,15 @@ Kompli sessjoni ssejvjata
 
 ## data.providers.title
 
-Ollama u fornituri kompatibbli ma’ OpenAI
+Ollama, servizzi kompatibbli m’OpenAI
 
 ## integrations.cmd.title
 
-Plugins ta’ Claude Code u servers MCP
+Plugins Claude Code u servers MCP
 
 ## integrations.cmd.plugin
 
-Installa plugins ta’ Claude Code
+Installa plugins Claude Code
 
 ## integrations.cmd.market
 
@@ -787,11 +791,11 @@ Installa plugins ta’ Claude Code
 
 ## integrations.cmd.claude
 
-Tagħbija tal-plugins installati ta’ Claude Code
+Tella’ l-plugins installati f’Claude Code
 
 ## integrations.cmd.proton
 
-Elenka l-plugins inklużi ta’ Proton
+Elenka l-plugins Proton inklużi
 
 ## integrations.cmd.enable
 
@@ -848,3 +852,43 @@ Il-ġenerazzjoni tal-immaġnijiet għandha kwota separata.
 ## benchmark.judges.label
 
 Agħżel l-evalwaturi tal-paragun
+
+## benchmark.history.title
+
+Marki tal-verżjonijiet ta’ lumo-cli
+
+## benchmark.history.note
+
+L-evalwaturi taw marka lil kull verżjoni f’serje għaliha mingħajr ma kienu jafu min għamel ix-xogħol, u l-marki għall-istess xogħol varjaw sa żewġ deċimi ta’ punt bejn serje u oħra.
+
+## faq.limits.question
+
+X’jista’ jwaqqaf kompitu?
+
+## faq.limits.answer
+
+Kompitu jista’ jieqaf meta tispiċċa l-kwota ta’ kuljum tal-messaġġi tal-pjan Lumo. Bidliet fis-servizz li tuża l-app tal-web ta’ Lumo jistgħu wkoll iwaqqfu lil lumo-cli.
+
+## faq.security.question
+
+Għal xiex għandu aċċess lumo-cli?
+
+## faq.security.answer
+
+Lumo jista’ jaqra u jeditja fajls u jħaddem kmandi tax-shell mingħajr sandbox. Il-modalità prestabbilita `ask` titlob approvazzjoni qabel ma jsiru bidliet jew jitħaddmu kmandi, filwaqt li `plan` tippermetti biss il-qari u t-tfittxija.
+
+## faq.windows.question
+
+lumo-cli jaħdem fuq Windows?
+
+## faq.windows.answer
+
+Iva, [l-eżekutibbli għal Windows x64](#installtitle) jaħdem mingħajr Node.js. Il-kompiti skedati huma disponibbli biss fuq Linux u macOS.
+
+## faq.compare.question
+
+Kif jitqabbel lumo-cli mal-aġenti l-oħra?
+
+## faq.compare.answer
+
+It-[test komparattiv](#benchmarktitle) iqabbel lil lumo-cli ma’ Claude Code, Codex u Lumo Code fuq l-istess kompiti. Juri l-marki ta’ kull evalwatur u r-riżultati għal kull kompitu.

@@ -1,0 +1,194 @@
+CONFRONTO 1440×900: 2 differenze su 60 cose nello schermo · pixel diversi 4,86%
+  COLORE span «thinking · 0s · Ctrl+C to stop»: rgb(121, 121, 124) → rgb(122, 122, 125)
+  IN PIÙ time «Dec 21, 2026»: a 76.5,742.5, 96×17
+  ammessa MANCA span «v0.4.0»: era a 203.5,26.5, 48×18 · perché: il sito racconta la release v0.12.0: la versione nel marchio e nel banner è v0.12.0 (incarico 13)
+  ammessa COLORE span «Page language»: rgb(138, 135, 133) → rgb(141, 138, 136) · perché: decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-testo-debole #8a8785 → #8d8a88 (4,5:1 sulla superficie)
+  ammessa MANCA h1 «Unofficial terminal agent for Proton Lumo»: era a 63.5,136, 527×249.5 · perché: titolo nuovo, testi di Codex per v0.12.0 (incarico 12): «lumo-cli, an unofficial terminal agent for Proton Lumo» (hero.title, senza «|»: richieste-testi.md)
+  ammessa MANCA span «|»: era a 301,131, 18×72 · perché: il titolo nuovo non ha la barra «|»: era la forma del <title>, Codex ha dato una forma per l'h1 (richieste-testi.md, hero.title)
+  ammessa MANCA p «lumo-cli is an independent project with no affil»: era a 63.5,409.5, 527×85.5 · perché: attacco nuovo, testi di Codex per v0.12.0 (incarico 12) (hero.lead)
+  ammessa SPOSTATO a «Install for Linux, macOS or Windows»: y 527→555.5 (+28,5) · perché: l'attacco nuovo è di una riga più lungo: il pulsante scende di 28,5 px (hero.lead)
+  ammessa SPOSTATO span «↓»: y 540→568.5 (+28,5) · perché: segue il pulsante di installazione (+28,5 px, hero.lead)
+  ammessa SPOSTATO div.riga-comando: y 589→617.5 (+28,5) · perché: segue l'attacco più lungo di una riga (+28,5 px, hero.lead)
+  ammessa SPOSTATO code «npm install -g @brianidavide/lumo-cli»: y 611.5→640 (+28,5) · perché: il comando va a capo fra le parole invece di tagliarsi a 1024 (giudizio, problema 2)
+  ammessa SPOSTATO button.copia: y 598→626.5 (+28,5) · perché: segue il comando (+28,5 px, hero.lead)
+  ammessa SPOSTATO svg.copia__icona: y 614→642.5 (+28,5) · perché: segue il tasto di copia (+28,5 px, hero.lead)
+  ammessa COLORE h2 «An example of approving a file edit»: rgb(121, 121, 124) → rgb(122, 122, 125) · perché: decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)
+  ammessa SPOSTATO span «lumo-max»: y 175→199 (+24) · perché: il banner ha ora una riga per elemento (banner__linea) per finire con «…» come fit() di screen.ts: stesso testo, stesso posto a vista (giudizio, problema 3)
+  ammessa MISURA span «lumo-max»: 607×72 → 607×24 · perché: il banner ha ora una riga per elemento (banner__linea) per finire con «…» come fit() di screen.ts: stesso testo, stesso posto a vista (giudizio, problema 3)
+  ammessa SPOSTATO span «lumo-cli» #3: x 752.5→63.5 (-689), y 177→409.5 (+232,5) · perché: è la parola «lumo-cli» dell'attacco nuovo (hero.lead), tenuta unita da .intero (incarico 11); il conteggio per nome le dà il posto del «lumo-cli» del banner, che non cambia
+  ammessa MISURA span «lumo-cli» #3: 72×20 → 74×28.5 · perché: è la parola «lumo-cli» dell'attacco nuovo (hero.lead), tenuta unita da .intero (incarico 11); il conteggio per nome le dà il posto del «lumo-cli» del banner, che non cambia
+  ammessa CARATTERE span «lumo-cli» #3: JetBrains Mono 700 15px → Inter 400 19px · perché: al telefono il titolo a 32 px (decisione 7)
+  ammessa COLORE span «lumo-cli» #3: rgb(228, 228, 231) → rgb(163, 163, 163) · perché: è la parola «lumo-cli» dell'attacco nuovo (hero.lead), tenuta unita da .intero (incarico 11); il conteggio per nome le dà il posto del «lumo-cli» del banner, che non cambia
+  ammessa MANCA span «v0.4.0» #2: era a 833.5,177, 54×20 · perché: il sito racconta la release v0.12.0: la versione nel marchio e nel banner è v0.12.0 (incarico 13)
+  ammessa COLORE span «·»: rgb(121, 121, 124) → rgb(122, 122, 125) · perché: decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)
+  ammessa COLORE span «·» #2: rgb(121, 121, 124) → rgb(122, 122, 125) · perché: decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)
+  ammessa COLORE span «~/project»: rgb(121, 121, 124) → rgb(122, 122, 125) · perché: decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)
+  ammessa SPOSTATO span «/help commands · @file attach · ! shell · ⇧⇥ mod»: y 225→223 (-2) · perché: stessa ragione: la riga dei comandi finisce con «…» invece di tagliarsi (giudizio, problema 3)
+  ammessa MISURA span «/help commands · @file attach · ! shell · ⇧⇥ mod»: 567×20 → 607×24 · perché: stessa ragione: la riga dei comandi finisce con «…» invece di tagliarsi (giudizio, problema 3)
+  ammessa COLORE span «/help commands · @file attach · ! shell · ⇧⇥ mod»: rgb(121, 121, 124) → rgb(122, 122, 125) · perché: decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)
+  ammessa SPOSTATO span «◆»: x 655.5→76.5 (-579), y 553→716.5 (+163,5) · perché: incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione
+  ammessa MISURA span «◆»: 9×24 → 16×21 · perché: incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione
+  ammessa CARATTERE span «◆»: JetBrains Mono 400 15px → JetBrains Mono 400 13px · perché: incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione
+  ammessa COLORE span «│»: rgb(121, 121, 124) → rgb(122, 122, 125) · perché: decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)
+  ammessa COLORE span «mode»: rgb(121, 121, 124) → rgb(122, 122, 125) · perché: decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)
+  ammessa COLORE span «(⇧⇥)»: rgb(121, 121, 124) → rgb(122, 122, 125) · perché: decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)
+  ammessa COLORE span «│» #2: rgb(121, 121, 124) → rgb(122, 122, 125) · perché: decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)
+  ammessa COLORE span «▱▱▱▱»: rgb(121, 121, 124) → rgb(122, 122, 125) · perché: decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)
+  ammessa COLORE span «▱▱▱▱▱»: rgb(121, 121, 124) → rgb(122, 122, 125) · perché: decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)
+  ammessa COLORE span «README.md»: rgb(138, 135, 133) → rgb(141, 138, 136) · perché: decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-testo-debole #8a8785 → #8d8a88 (4,5:1 sulla superficie)
+  ammessa MANCA p «Enter to apply the edit or to keep the original »: era a 638.5,666, 738×39 · perché: la nota sotto la sessione è quella nuova di Codex (demo.hint), testi di Codex per v0.12.0 (incarico 12)
+  ammessa MANCA code «y»: era a 675.5,666, 8×18 · perché: il comando npm scende sotto la sessione al telefono (decisione 7)
+  ammessa MANCA code «n»: era a 808.5,666, 8×18 · perché: il comando npm scende sotto la sessione al telefono (decisione 7)
+  ammessa MANCA code «/mode»: era a 1147,666, 39×18 · perché: il comando npm scende sotto la sessione al telefono (decisione 7)
+  ammessa MANCA div#seguito: era a 0,769, 1440×956.5 · perché: il segnaposto sotto il primo schermo è sostituito dalla pagina intera (incarico 09)
+  ammessa MANCA p «[direzione: sotto il primo schermo la pagina non»: era a 63.5,847, 1313.5×19.5 · perché: la nota di lavoro nel primo schermo è tolta (giudizio, minore 11)
+  ammessa IN PIÙ header.testata.entra: a 0,0, 1440×72 · perché: secondo giro, decisione 5 del coordinatore: la testata resta in alto (sticky) e ha un fondo, dello stesso colore della pagina, per coprire ciò che le scorre sotto; nel primo schermo i pixel non cambiano
+  ammessa IN PIÙ span «v0.18.2»: a 203.5,26.5, 56×18 · perché: parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ a «Install lumo-cli»: a 528.5,27.5, 93×17 · perché: incarico 20: Install e il benchmark fra le voci visibili al computer (revisione, problema 9)
+  ammessa IN PIÙ a «Agent benchmark»: a 645.5,27.5, 118×17 · perché: incarico 20: Install e il benchmark fra le voci visibili al computer (revisione, problema 9)
+  ammessa IN PIÙ h1 «, an unofficial terminal agent for Proton Lumo»: a 63.5,136, 527×249.5 · perché: titolo nuovo, testi di Codex per v0.12.0 (incarico 12) (hero.title); «lumo-cli» resta in violetto nel suo span
+  ammessa IN PIÙ p «is independent and unaffiliated with Proton. Rea»: a 63.5,409.5, 527×114 · perché: attacco nuovo, testi di Codex per v0.12.0 (incarico 12) (hero.lead): una riga in più (28,5 px) a 1440 e 1024
+  ammessa IN PIÙ a.stato-progetto.entra: a 63.5,707.5, 527×63.5 · perché: la riga di stato entra nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ span «lumo-cli v0.18.2»: a 92.5,717.5, 128×17 · perché: parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ span «Blind grade /10»: a 220.5,716.5, 192×21 · perché: parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ strong «8.6»: a 340.5,717.5, 24×17 · perché: incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione: il voto, da benchmark.json
+  ammessa IN PIÙ span «of 4»: a 388.5,716.5, 96×21 · perché: parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ strong «2»: a 412.5,717.5, 8×17 · perché: incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione: il posto, da benchmark.json
+  ammessa IN PIÙ span «Unofficial»: a 172.5,741.5, 128×21 · perché: parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ span «See benchmark»: a 457.5,741.5, 120×21 · perché: parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ span «↓» #2: a 569.5,742.5, 8×17 · perché: parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ span «lumo-cli» #4: a 752.5,177, 72×20 · perché: parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ span «v0.18.2» #2: a 833.5,177, 63×20 · perché: parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ span «◆» #2: a 655.5,553, 9×24 · perché: parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ p «Try y to apply the edit, n to decline, or switch»: a 638.5,666, 738×19.5 · perché: nota sotto la sessione nuova, testi di Codex per v0.12.0 (incarico 12) (demo.hint)
+  ammessa IN PIÙ section.tratto.tratto--terminale: a 0,835, 1440×464 · perché: il primo tratto della pagina intera, l'installazione
+  si muove, non confrontato: span «⠋»
+CONFRONTO 1366×640: 2 differenze su 54 cose nello schermo · pixel diversi 2,47%
+  COLORE span «thinking · 0s · Ctrl+C to stop»: rgb(121, 121, 124) → rgb(122, 122, 125)
+  IN PIÙ time «Dec 21, 2026»: a 73,590, 96×17
+  ammessa MANCA span «v0.4.0»: era a 200,26.5, 48×18 · perché: il sito racconta la release v0.12.0: la versione nel marchio e nel banner è v0.12.0 (incarico 13)
+  ammessa COLORE span «Page language»: rgb(138, 135, 133) → rgb(141, 138, 136) · perché: decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-testo-debole #8a8785 → #8d8a88 (4,5:1 sulla superficie)
+  ammessa MANCA h1 «Unofficial terminal agent for Proton Lumo»: era a 60,112, 499×137.5 · perché: titolo nuovo, testi di Codex per v0.12.0 (incarico 12): «lumo-cli, an unofficial terminal agent for Proton Lumo» (hero.title, senza «|»: richieste-testi.md)
+  ammessa MANCA span «|»: era a 236,107, 13.5×54 · perché: il titolo nuovo non ha la barra «|»: era la forma del <title>, Codex ha dato una forma per l'h1 (richieste-testi.md, hero.title)
+  ammessa MANCA p «lumo-cli is an independent project with no affil»: era a 60,265.5, 499×114 · perché: attacco nuovo, testi di Codex per v0.12.0 (incarico 12) (hero.lead)
+  ammessa COLORE h2 «An example of approving a file edit»: rgb(121, 121, 124) → rgb(122, 122, 125) · perché: decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)
+  ammessa SPOSTATO span «lumo-max»: y 151→175 (+24) · perché: il banner ha ora una riga per elemento (banner__linea) per finire con «…» come fit() di screen.ts: stesso testo, stesso posto a vista (giudizio, problema 3)
+  ammessa MISURA span «lumo-max»: 567.5×72 → 567.5×24 · perché: il banner ha ora una riga per elemento (banner__linea) per finire con «…» come fit() di screen.ts: stesso testo, stesso posto a vista (giudizio, problema 3)
+  ammessa SPOSTATO span «lumo-cli» #3: x 721→60 (-661), y 153→265.5 (+112,5) · perché: è la parola «lumo-cli» dell'attacco nuovo (hero.lead), tenuta unita da .intero (incarico 11); il conteggio per nome le dà il posto del «lumo-cli» del banner, che non cambia
+  ammessa MISURA span «lumo-cli» #3: 72×20 → 74×28.5 · perché: è la parola «lumo-cli» dell'attacco nuovo (hero.lead), tenuta unita da .intero (incarico 11); il conteggio per nome le dà il posto del «lumo-cli» del banner, che non cambia
+  ammessa CARATTERE span «lumo-cli» #3: JetBrains Mono 700 15px → Inter 400 19px · perché: al telefono il titolo a 32 px (decisione 7)
+  ammessa COLORE span «lumo-cli» #3: rgb(228, 228, 231) → rgb(163, 163, 163) · perché: è la parola «lumo-cli» dell'attacco nuovo (hero.lead), tenuta unita da .intero (incarico 11); il conteggio per nome le dà il posto del «lumo-cli» del banner, che non cambia
+  ammessa MANCA span «v0.4.0» #2: era a 802,153, 54×20 · perché: il sito racconta la release v0.12.0: la versione nel marchio e nel banner è v0.12.0 (incarico 13)
+  ammessa COLORE span «·»: rgb(121, 121, 124) → rgb(122, 122, 125) · perché: decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)
+  ammessa COLORE span «·» #2: rgb(121, 121, 124) → rgb(122, 122, 125) · perché: decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)
+  ammessa COLORE span «~/project»: rgb(121, 121, 124) → rgb(122, 122, 125) · perché: decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)
+  ammessa SPOSTATO span «/help commands · @file attach · ! shell · ⇧⇥ mod»: y 201→199 (-2) · perché: stessa ragione: la riga dei comandi finisce con «…» invece di tagliarsi (giudizio, problema 3)
+  ammessa MISURA span «/help commands · @file attach · ! shell · ⇧⇥ mod»: 567×20 → 567.5×24 · perché: stessa ragione: la riga dei comandi finisce con «…» invece di tagliarsi (giudizio, problema 3)
+  ammessa COLORE span «/help commands · @file attach · ! shell · ⇧⇥ mod»: rgb(121, 121, 124) → rgb(122, 122, 125) · perché: decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)
+  ammessa SPOSTATO span «◆»: x 624→73 (-551), y 529→564.5 (+35,5) · perché: incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione
+  ammessa MISURA span «◆»: 9×24 → 16×21 · perché: incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione
+  ammessa CARATTERE span «◆»: JetBrains Mono 400 15px → JetBrains Mono 400 13px · perché: incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione
+  ammessa COLORE span «│»: rgb(121, 121, 124) → rgb(122, 122, 125) · perché: decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)
+  ammessa COLORE span «mode»: rgb(121, 121, 124) → rgb(122, 122, 125) · perché: decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)
+  ammessa COLORE span «(⇧⇥)»: rgb(121, 121, 124) → rgb(122, 122, 125) · perché: decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)
+  ammessa COLORE span «│» #2: rgb(121, 121, 124) → rgb(122, 122, 125) · perché: decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)
+  ammessa COLORE span «▱▱▱▱»: rgb(121, 121, 124) → rgb(122, 122, 125) · perché: decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)
+  ammessa COLORE span «▱▱▱▱▱»: rgb(121, 121, 124) → rgb(122, 122, 125) · perché: decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)
+  ammessa COLORE span «README.md»: rgb(138, 135, 133) → rgb(141, 138, 136) · perché: decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-testo-debole #8a8785 → #8d8a88 (4,5:1 sulla superficie)
+  ammessa IN PIÙ header.testata.entra: a 0,0, 1366×72 · perché: secondo giro, decisione 5 del coordinatore: la testata resta in alto (sticky) e ha un fondo, dello stesso colore della pagina, per coprire ciò che le scorre sotto; nel primo schermo i pixel non cambiano
+  ammessa IN PIÙ span «v0.18.2»: a 200,26.5, 56×18 · perché: parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ a «Install lumo-cli»: a 458,27.5, 93×17 · perché: incarico 20: Install e il benchmark fra le voci visibili al computer (revisione, problema 9)
+  ammessa IN PIÙ a «Agent benchmark»: a 575,27.5, 118×17 · perché: incarico 20: Install e il benchmark fra le voci visibili al computer (revisione, problema 9)
+  ammessa IN PIÙ h1 «, an unofficial terminal agent for Proton Lumo»: a 60,112, 499×137.5 · perché: titolo nuovo, testi di Codex per v0.12.0 (incarico 12) (hero.title); «lumo-cli» resta in violetto nel suo span
+  ammessa IN PIÙ p «is independent and unaffiliated with Proton. Rea»: a 60,265.5, 499×114 · perché: attacco nuovo, testi di Codex per v0.12.0 (incarico 12) (hero.lead): una riga in più (28,5 px) a 1440 e 1024
+  ammessa IN PIÙ a.stato-progetto.entra: a 60,555.5, 499×63.5 · perché: la riga di stato entra nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ span «lumo-cli v0.18.2»: a 89,565.5, 128×17 · perché: parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ span «Blind grade /10»: a 217,564.5, 192×21 · perché: parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ strong «8.6»: a 337,565.5, 24×17 · perché: incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione: il voto, da benchmark.json
+  ammessa IN PIÙ span «of 4»: a 385,564.5, 96×21 · perché: parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ strong «2»: a 409,565.5, 8×17 · perché: incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione: il posto, da benchmark.json
+  ammessa IN PIÙ span «Unofficial»: a 169,589, 128×21 · perché: parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ span «See benchmark»: a 426,589, 120×21 · perché: parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ span «↓» #2: a 538,590, 8×17 · perché: parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ span «lumo-cli» #4: a 721,153, 72×20 · perché: parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ span «v0.18.2» #2: a 802,153, 63×20 · perché: parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ span «◆» #2: a 624,529, 9×24 · perché: parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)
+  si muove, non confrontato: span «⠋»
+CONFRONTO 390×844: 1 differenze su 29 cose nello schermo · pixel diversi 23,94%
+  COLORE span «thinking · 0s · Ctrl+C to stop»: rgb(121, 121, 124) → rgb(122, 122, 125)
+  ammessa MANCA span «v0.4.0»: era a 92,26.5, 48×18 · perché: il sito racconta la release v0.12.0: la versione nel marchio e nel banner è v0.12.0 (incarico 13)
+  ammessa MANCA h1 «Unofficial terminal agent for Proton Lumo»: era a 20,104, 350×112.5 · perché: titolo nuovo, testi di Codex per v0.12.0 (incarico 12): «lumo-cli, an unofficial terminal agent for Proton Lumo» (hero.title, senza «|»: richieste-testi.md)
+  ammessa SPOSTATO span «lumo-cli» #2: y 100→77 (-23) · perché: è il nome «lumo-cli» nel titolo: il titolo nuovo va a capo in un altro punto (hero.title, testi di Codex per v0.12.0 (incarico 12))
+  ammessa MISURA span «lumo-cli» #2: 136.5×44 → 122.5×39 · perché: è il nome «lumo-cli» nel titolo: il titolo nuovo va a capo in un altro punto (hero.title, testi di Codex per v0.12.0 (incarico 12))
+  ammessa CARATTERE span «lumo-cli» #2: Inter 650 36px → Inter 650 32px · perché: al telefono il titolo a 32 px (decisione 7)
+  ammessa MANCA span «|»: era a 164.5,100, 11×44 · perché: il titolo nuovo non ha la barra «|»: era la forma del <title>, Codex ha dato una forma per l'h1 (richieste-testi.md, hero.title)
+  ammessa MANCA p «lumo-cli is an independent project with no affil»: era a 20,240.5, 350×142.5 · perché: attacco nuovo, testi di Codex per v0.12.0 (incarico 12) (hero.lead)
+  ammessa MANCA a «Install for Linux, macOS or Windows»: era a 20,415, 350×50 · perché: al telefono il comando principale scende sotto la sessione, appena sotto il primo schermo (decisione 7: prima la domanda)
+  ammessa SPOSTATO span «↓»: x 331→349 (+18), y 428→254.5 (-173,5) · perché: segue il pulsante di installazione (+28,5 px, hero.lead)
+  ammessa MISURA span «↓»: 14×24 → 8×17 · perché: incarico 20, al telefono: il pulsante «Install for…» lascia il posto al comando npm sopra la sessione (revisione, problema 8); la ↓ che resta è quella della striscia
+  ammessa CARATTERE span «↓»: Inter 600 16px → JetBrains Mono 400 13px · perché: incarico 20, al telefono: il pulsante «Install for…» lascia il posto al comando npm sopra la sessione (revisione, problema 8); la ↓ che resta è quella della striscia
+  ammessa COLORE span «↓»: rgb(24, 23, 22) → rgb(192, 132, 252) · perché: incarico 20, al telefono: il pulsante «Install for…» lascia il posto al comando npm sopra la sessione (revisione, problema 8); la ↓ che resta è quella della striscia
+  ammessa SPOSTATO div.riga-comando: y 477→299.5 (-177,5) · perché: segue l'attacco più lungo di una riga (+28,5 px, hero.lead)
+  ammessa SPOSTATO code «npm install -g @brianidavide/lumo-cli»: y 489→311.5 (-177,5) · perché: il comando va a capo fra le parole invece di tagliarsi a 1024 (giudizio, problema 2)
+  ammessa SPOSTATO button.copia: y 486→308.5 (-177,5) · perché: segue il comando (+28,5 px, hero.lead)
+  ammessa SPOSTATO svg.copia__icona: y 502→324.5 (-177,5) · perché: segue il tasto di copia (+28,5 px, hero.lead)
+  ammessa SPOSTATO div.finestra: y 591→381.5 (-209,5), con 7 differenze di ciò che ha dentro · perché: a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)
+  ammessa MISURA div.finestra: 350×416.5 → 350×477.5 · perché: a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)
+  ammessa SPOSTATO h2 «An example of approving a file edit»: y 600→390.5 (-209,5) · perché: al telefono la sessione sale sopra i comandi (decisione 7)
+  ammessa COLORE h2 «An example of approving a file edit»: rgb(121, 121, 124) → rgb(122, 122, 125) · perché: decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)
+  ammessa SPOSTATO span «lumo-max»: y 645.5→436 (-209,5) · perché: il banner ha ora una riga per elemento (banner__linea) per finire con «…» come fit() di screen.ts: stesso testo, stesso posto a vista (giudizio, problema 3)
+  ammessa SPOSTATO span «◆»: x 37→33 (-4), y 646.5→229 (-417,5) · perché: incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione
+  ammessa MISURA span «◆»: 8×17 → 16×21 · perché: incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione
+  ammessa COLORE span «◆»: rgb(192, 132, 252) → rgb(139, 92, 246) · perché: incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione
+  ammessa SPOSTATO span «lumo-cli» #3: y 646.5→437 (-209,5) · perché: è la parola «lumo-cli» dell'attacco nuovo (hero.lead), tenuta unita da .intero (incarico 11); il conteggio per nome le dà il posto del «lumo-cli» del banner, che non cambia
+  ammessa MANCA span «v0.4.0» #2: era a 125,646.5, 48×17 · perché: il sito racconta la release v0.12.0: la versione nel marchio e nel banner è v0.12.0 (incarico 13)
+  ammessa COLORE span «·»: rgb(121, 121, 124) → rgb(122, 122, 125) · perché: decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)
+  ammessa COLORE span «·» #2: rgb(121, 121, 124) → rgb(122, 122, 125) · perché: decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)
+  ammessa COLORE span «~/project»: rgb(121, 121, 124) → rgb(122, 122, 125) · perché: decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)
+  ammessa SPOSTATO span «Change the README.md heading from “Setup” to “In»: y 704→495 (-209) · perché: il nome del file, segue il file
+  ammessa IN PIÙ header.testata.entra: a 0,0, 390×72 · perché: secondo giro, decisione 5 del coordinatore: la testata resta in alto (sticky) e ha un fondo, dello stesso colore della pagina, per coprire ciò che le scorre sotto; nel primo schermo i pixel non cambiano
+  ammessa IN PIÙ span «v0.18.2»: a 92,26.5, 56×18 · perché: parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ button.menu__pulsante: a 227,14, 44×44 · perché: il menu al telefono chiesto dal proprietario (decisione 7)
+  ammessa IN PIÙ h1 «, an unofficial terminal agent for Proton Lumo»: a 20,80, 350×100 · perché: titolo nuovo, testi di Codex per v0.12.0 (incarico 12) (hero.title); «lumo-cli» resta in violetto nel suo span
+  ammessa IN PIÙ a.stato-progetto.entra: a 20,220, 350×63.5 · perché: la riga di stato entra nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ span «Blind grade /10»: a 49,229, 168×21 · perché: parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ strong «8.6»: a 145,230, 24×17 · perché: incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione: il voto, da benchmark.json
+  ammessa IN PIÙ span «of 4»: a 193,229, 96×21 · perché: parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ strong «2»: a 217,230, 8×17 · perché: incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione: il posto, da benchmark.json
+  ammessa IN PIÙ span «Unofficial»: a 9,253.5, 128×21 · perché: parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ span «See benchmark»: a 237,253.5, 120×21 · perché: parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ span «◆» #2: a 37,437, 8×17 · perché: parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ span «v0.18.2» #2: a 125,437, 56×17 · perché: parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ div.tasti: a 21,753, 348×61 · perché: la riga dei tasti y, n, a, f, ⇧⇥ di 44 px al telefono (decisione 7)
+  ammessa IN PIÙ button «y»: a 33,762, 50.5×44 · perché: i tasti della domanda e la riga dei tasti al telefono (decisione 7)
+  ammessa IN PIÙ button «n»: a 87.5,762, 50.5×44 · perché: i tasti della domanda e la riga dei tasti al telefono (decisione 7)
+  ammessa IN PIÙ button «a»: a 142.5,762, 50.5×44 · perché: i tasti della domanda e la riga dei tasti al telefono (decisione 7)
+  ammessa IN PIÙ button «f»: a 197,762, 50.5×44 · perché: i tasti della domanda e la riga dei tasti al telefono (decisione 7)
+  ammessa IN PIÙ button «s»: a 251.5,762, 50.5×44 · perché: i tasti della domanda e la riga dei tasti al telefono (decisione 7)
+  ammessa IN PIÙ button «⇧⇥»: a 306.5,762, 50.5×44 · perché: i tasti della domanda e la riga dei tasti al telefono (decisione 7)
+  ammessa IN PIÙ div.stato: a 21,814, 348×44 · perché: la riga di stato entra nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ span «◆» #3: a 37,824, 8×21 · perché: parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ span «lumo-max» #2: a 53,824, 64×21 · perché: parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ span «│»: a 125,824, 8×21 · perché: parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ span «ask» #2: a 146,824, 24×21 · perché: parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ span «│» #2: a 183,824, 8×21 · perché: parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ span «3%»: a 199,824, 74×21 · perché: parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ span «▰»: a 199,825, 10×17 · perché: parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)
+  ammessa IN PIÙ span «▱▱▱▱»: a 209,825, 40×17 · perché: parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)
+  si muove, non confrontato: span «⠋»
+DICHIARAZIONE NON USATA «div.stato» (SPOSTATO): qui quella differenza non c'è; se non serve più toglila
+DICHIARAZIONE NON USATA «npm install» (MISURA): qui quella differenza non c'è; se non serve più toglila
+DICHIARAZIONE NON USATA «riga-comando» (MANCA): qui quella differenza non c'è; se non serve più toglila
+DICHIARAZIONE NON USATA «copia» (MANCA): qui quella differenza non c'è; se non serve più toglila
+DICHIARAZIONE NON USATA «div.file» (SPOSTATO, IN PIÙ): qui quella differenza non c'è; se non serve più toglila
+DICHIARAZIONE NON USATA «README.md» (IN PIÙ): qui quella differenza non c'è; se non serve più toglila
+DICHIARAZIONE NON USATA «# Setup» (SPOSTATO, IN PIÙ): qui quella differenza non c'è; se non serve più toglila
+DICHIARAZIONE NON USATA «↓» (MANCA): qui quella differenza non c'è; se non serve più toglila
+DICHIARAZIONE NON USATA «h2 «Install»» (IN PIÙ): qui quella differenza non c'è; se non serve più toglila
+DICHIARAZIONE NON USATA «p «1 # Setup»» (COLORE): qui quella differenza non c'è; se non serve più toglila
+DICHIARAZIONE NON USATA «p «Allow» (MISURA, IN PIÙ): qui quella differenza non c'è; se non serve più toglila
+DICHIARAZIONE NON USATA «p «+# Installation»» (IN PIÙ): qui quella differenza non c'è; se non serve più toglila
+DICHIARAZIONE NON USATA «span «_»» (SPOSTATO): qui quella differenza non c'è; se non serve più toglila
+DICHIARAZIONE NON USATA «│» (SPOSTATO, MISURA, CARATTERE): qui quella differenza non c'è; se non serve più toglila
+DICHIARAZIONE NON USATA «Dec 20, 2026» (IN PIÙ): qui quella differenza non c'è; se non serve più toglila
+Il confronto con la scelta non regge a 3 misure (foto e differenze in /workspace/LUMO CLI/design/revisione-2026-12-21/costruzione/confronta-scelta/giro-1)

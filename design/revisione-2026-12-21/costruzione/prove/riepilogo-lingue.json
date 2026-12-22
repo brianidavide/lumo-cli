@@ -1,0 +1,44 @@
+[
+ {
+  "prova": "Accessibilità (nomi, aria-hidden) in 24 lingue × 3 larghezze",
+  "motore": "chromium",
+  "esito": "72 su 72 pagine a posto (24 lingue × 3 larghezze)",
+  "dove": "design/revisione-2026-12-21/costruzione/esiti/coda/finale-7/c-accessibilita.log"
+ },
+ {
+  "prova": "Alfabeti: greco, cirillico e segni diacritici",
+  "motore": "chromium",
+  "esito": "Ogni lettera delle 24 lingue la disegna un carattere del sistema",
+  "dove": "design/revisione-2026-12-21/costruzione/esiti/coda/finale-7/c-lingue-alfabeti.log"
+ },
+ {
+  "prova": "Impaginazione delle 24 lingue, testo del browser al 125, 150, 200% (360 px)",
+  "motore": "chromium",
+  "esito": "2931 cose da guardare; 2094 limiti dichiarati, elencati a parte e non contati · codice 1",
+  "dove": "design/revisione-2026-12-21/costruzione/esiti/coda/finale-7/c-lingue-carattere.log"
+ },
+ {
+  "prova": "Impaginazione delle 24 lingue (18 larghezze, a riposo, menu e lingue aperti)",
+  "motore": "chromium",
+  "esito": "3608 cose da guardare; 7656 limiti dichiarati, elencati a parte e non contati · codice 1",
+  "dove": "design/revisione-2026-12-21/costruzione/esiti/coda/finale-7/c-lingue-esame.log"
+ },
+ {
+  "prova": "Controlli statici del sito (collegamenti, hreflang, JSON-LD con le 7 domande, llms.txt con lo stato, immagine OG)",
+  "motore": "chromium",
+  "esito": "Sito /workspace/LUMO CLI/site: 1595 controlli passano, 0 no · 24 lingue",
+  "dove": "design/revisione-2026-12-21/costruzione/esiti/coda/finale-7/c-lingue-sito.log"
+ },
+ {
+  "prova": "Il sito sotto /lumo-cli/ (GitHub Pages)",
+  "motore": "chromium",
+  "esito": "chromium: 251 controlli passano, 0 no · 24 lingue sotto /lumo-cli/",
+  "dove": "design/revisione-2026-12-21/costruzione/esiti/coda/finale-7/c-pages.log"
+ },
+ {
+  "prova": "Integrità delle traduzioni (controlla-lingue, base inglese)",
+  "motore": "—",
+  "esito": "23 lingue a 0 errori, 0 avvisi",
+  "dove": "design/revisione-2026-12-21/costruzione/esiti/controlla-lingue-finale.txt"
+ }
+]

@@ -42,3 +42,7 @@ De syv berørte blokke og benchmarklinjen i `llms.txt` er gennemlæst manuelt i 
 ## Aggiornamento 20/12 (benchmark 0.18)
 
 Begge blokke er sammenholdt med den engelske tekst. Resultaterne har fire afsnit og en tabel med fire datarækker. Planen har to afsnit. Alle otte tal i tabellen og linket til README er kontrolleret. Teksten bevarer den nøgterne tone og betegnelserne »point ved blindbedømmelse« og »gennemsnitlig placering«. Den sproglige gennemgang er foretaget manuelt, da `controlli.py` ikke understøtter dansk.
+
+## Aggiornamento 21/12 (sito nuovo)
+
+De 105 nye blokke indeholder 600 ord. Vejledningen bruger du-form og korte bydeformer. »Abonnementskvote« er adskilt fra »API-kreditter«, og »tilladelsesregel« følger det eksisterende afsnit om godkendelser. Hver af de ti opgavetitler har seks til ti ord. Kommandoer, skabelonfelter og betingelserne for godkendelse er sammenholdt med den engelske tekst. Sproget er gennemgået manuelt, da controlli.py ikke understøtter dansk.

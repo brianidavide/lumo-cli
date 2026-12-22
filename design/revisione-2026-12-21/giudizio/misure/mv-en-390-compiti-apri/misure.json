@@ -1,0 +1,116 @@
+{
+ "video": "en-390-compiti-apri.mp4",
+ "larghezza": 390,
+ "altezza": 844,
+ "fotogrammi": 16,
+ "durata": 3455,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 646,
+   "fine": 1045,
+   "durata": 399,
+   "fotogrammi": 13,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.1771,
+   "quota_finale": 0.1748,
+   "transitorio": 0.0619,
+   "come": {
+    "salta": 0.612,
+    "sfuma": 0.241,
+    "altro": 0.146
+   },
+   "meta": 99,
+   "novanta": 299,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 266
+   },
+   "rettangolo": {
+    "x": 0.06458333333333334,
+    "y": 0.2504816955684008,
+    "l": 0.8520833333333333,
+    "a": 0.7408477842003853
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 646,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 712,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 812,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 879,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 979,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1045,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "design/revisione-2026-12-21/giudizio/misure/mv-en-390-compiti-apri/tratto-1.jpg"
+  },
+  {
+   "inizio": 3455,
+   "fine": 3455,
+   "durata": 0,
+   "fotogrammi": 1,
+   "intervallo": null,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0013,
+   "quota_finale": 0.0013,
+   "transitorio": 0,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 0,
+   "novanta": 0,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.27708333333333335,
+    "y": 0.3304431599229287,
+    "l": 0.54375,
+    "a": 0.05973025048169557
+   },
+   "celle": [
+    {
+     "ms": 2996,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 3455,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "design/revisione-2026-12-21/giudizio/misure/mv-en-390-compiti-apri/tratto-2.jpg"
+  }
+ ]
+}

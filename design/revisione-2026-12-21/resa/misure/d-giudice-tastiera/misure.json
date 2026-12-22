@@ -1,0 +1,72 @@
+{
+ "video": "d-giudice-tastiera.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 23,
+ "durata": 2158,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 0,
+   "fine": 655,
+   "durata": 655,
+   "fotogrammi": 21,
+   "intervallo": 33,
+   "iniziato_prima": true,
+   "non_finito": false,
+   "quota_massima": 0.0836,
+   "quota_finale": 0.0836,
+   "transitorio": 0.0228,
+   "come": {
+    "salta": 0.472,
+    "sfuma": 0.185,
+    "altro": 0.343
+   },
+   "meta": 355,
+   "novanta": 522,
+   "passaggio": {
+    "mediana": 67,
+    "novanta": 299
+   },
+   "rettangolo": {
+    "x": 0.06041666666666667,
+    "y": 0.38,
+    "l": 0.4666666666666667,
+    "a": 0.35
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 122,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 256,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 389,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 522,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 655,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "misure/d-giudice-tastiera/tratto-1.jpg"
+  }
+ ]
+}

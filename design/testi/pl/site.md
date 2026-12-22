@@ -439,7 +439,7 @@ Ocena anonimowa
 
 ## status.unofficial
 
-Projekt nieoficjalny
+Nieoficjalny
 
 ## status.link
 
@@ -475,7 +475,7 @@ Prace i oceny
 
 ## benchmark.method.judges
 
-Sędziowie anonimowych prac
+Sędziowie
 
 ## benchmark.method.criteria
 
@@ -593,6 +593,10 @@ Kod obsługi zamówień przyjmował znaczniki czasu bez strefy czasowej.
 
 W całej serii lumo-cli potrzebował najwięcej czasu.
 
+## benchmark.roadmap.state.done
+
+Ukończone
+
 ## benchmark.roadmap.state.doing
 
 W toku
@@ -603,7 +607,7 @@ Sprawdzać liczby i twierdzenia w raportach na podstawie obliczeń.
 
 ## benchmark.roadmap.steps
 
-Skrócić czas i zmniejszyć liczbę kroków przy długich zadaniach.
+Mniej wiadomości i krótszy czas wykonania w teście.
 
 ## benchmark.roadmap.images
 
@@ -771,7 +775,7 @@ Wznowienie zapisanej sesji
 
 ## data.providers.title
 
-Ollama i dostawcy zgodni z OpenAI
+Ollama, dostawcy zgodni z OpenAI
 
 ## integrations.cmd.title
 
@@ -848,3 +852,43 @@ Generowanie obrazów ma osobny limit.
 ## benchmark.judges.label
 
 Wybór sędziów testu
+
+## benchmark.history.title
+
+Oceny lumo-cli według wersji
+
+## benchmark.history.note
+
+Sędziowie oceniali każdą wersję w ciemno w osobnej serii, a oceny tej samej pracy różniły się między seriami nawet o dwie dziesiąte punktu.
+
+## faq.limits.question
+
+Co może przerwać zadanie?
+
+## faq.limits.answer
+
+Zadanie może się zatrzymać po wyczerpaniu dziennego limitu wiadomości w planie Lumo. Zmiany w usłudze, z której korzysta aplikacja internetowa Lumo, również mogą przerwać działanie lumo-cli.
+
+## faq.security.question
+
+Do czego lumo-cli ma dostęp?
+
+## faq.security.answer
+
+Lumo może czytać i edytować pliki oraz wykonywać polecenia powłoki bez izolacji w piaskownicy. Domyślny tryb `ask` pyta o zgodę przed edycją plików i wykonaniem poleceń, a tryb `plan` pozwala tylko na odczyt i wyszukiwanie.
+
+## faq.windows.question
+
+Czy lumo-cli działa w systemie Windows?
+
+## faq.windows.answer
+
+Tak, [plik wykonywalny dla Windows x64](#installtitle) działa bez Node.js. Zadania zaplanowane są dostępne tylko w systemach Linux i macOS.
+
+## faq.compare.question
+
+Jak wypada lumo-cli na tle konkurencji?
+
+## faq.compare.answer
+
+[Test porównawczy](#benchmarktitle) zestawia lumo-cli z Claude Code, Codex i Lumo Code na tych samych zadaniach. Podaje oceny każdego sędziego i wyniki poszczególnych zadań.

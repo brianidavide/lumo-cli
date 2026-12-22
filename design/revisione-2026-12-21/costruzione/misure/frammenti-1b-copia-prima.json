@@ -1,0 +1,455 @@
+[
+ {
+  "lingua": "bg",
+  "larghezza": 390,
+  "frammenti": [
+   "li. (en perde) «Цялата серия отне най-много време на lumo-cli.»",
+   "button.richiudi__pulsante «Одобрения, запазени правила и доверие 5»",
+   "button.richiudi__pulsante «Команди за квота, ограничения и ключове 6»",
+   "summary.apri__titolo «Ollama и OpenAI-съвместими доставчици»",
+   "button.richiudi__pulsante «Приставки за Claude Code и MCP сървъри 8»"
+  ]
+ },
+ {
+  "lingua": "cs",
+  "larghezza": 390,
+  "frammenti": [
+   "li. (en perde) «Celá série úloh zabrala lumo-cli nejvíce času.»",
+   "button.richiudi__pulsante «Schvalování, uložená pravidla a důvěra 5»",
+   "button.richiudi__pulsante «Příkazy pro kvóty, limity a klíče 6»",
+   "button.richiudi__pulsante «Pluginy Claude Code a servery MCP 8»"
+  ]
+ },
+ {
+  "lingua": "da",
+  "larghezza": 390,
+  "frammenti": [
+   "li. (en perde) «På tværs af opgaveserierne tog lumo-cli længst tid»",
+   "button.richiudi__pulsante «Godkendelser, gemte regler og projekttillid 5»",
+   "button.richiudi__pulsante «Kommandoer til kvoter, grænser og nøgler 6»",
+   "summary.apri__titolo «Ollama og OpenAI-kompatible udbydere»",
+   "button.richiudi__pulsante «Claude Code-plugins og MCP-servere 8»",
+   "button.richiudi__pulsante «Zed og andre ACP-editorer»"
+  ]
+ },
+ {
+  "lingua": "de",
+  "larghezza": 390,
+  "frammenti": [
+   "li. (en perde) «Über die Aufgabenreihen hinweg brauchte lumo-cli a»",
+   "button.richiudi__pulsante «Freigaben, gespeicherte Regeln und Projektvertraue»",
+   "button.richiudi__pulsante «Befehle für Kontingente, Grenzen und Schlüssel 6»",
+   "summary.apri__titolo «Ollama und OpenAI-kompatible Anbieter»",
+   "button.richiudi__pulsante «Claude Code-Plugins und MCP-Server 8»",
+   "button.richiudi__pulsante «Zed und andere ACP-Editoren»"
+  ]
+ },
+ {
+  "lingua": "el",
+  "larghezza": 390,
+  "frammenti": [
+   "li. (en perde) «Στις σειρές εργασιών το lumo-cli χρειάστηκε τον πε»",
+   "button.richiudi__pulsante «Εγκρίσεις, αποθηκευμένοι κανόνες και εμπιστοσύνη 5»",
+   "button.richiudi__pulsante «Εντολές για όρια χρήσης και κλειδιά 6»",
+   "button.richiudi__pulsante «Πρόσθετα Claude Code και διακομιστές MCP 8»"
+  ]
+ },
+ {
+  "lingua": "en",
+  "larghezza": 390,
+  "frammenti": [
+   "li. (en perde) «Across the task series, lumo-cli took the longest.»",
+   "button.richiudi__pulsante «Approvals, saved rules and trust 5»",
+   "button.richiudi__pulsante «Commands for quota, limits and keys 6»",
+   "summary.apri__titolo «Ollama and OpenAI-compatible providers»",
+   "button.richiudi__pulsante «Claude Code plugins and MCP servers 8»"
+  ]
+ },
+ {
+  "lingua": "es",
+  "larghezza": 390,
+  "frammenti": [
+   "li. (en perde) «En la serie completa, lumo-cli fue el más lento.»",
+   "button.richiudi__pulsante «Aprobaciones, reglas guardadas y confianza 5»",
+   "button.richiudi__pulsante «Comandos de cuota, límites y claves 6»",
+   "button.richiudi__pulsante «Plugins de Claude Code y servidores MCP 8»"
+  ]
+ },
+ {
+  "lingua": "et",
+  "larghezza": 390,
+  "frammenti": [
+   "li. (en perde) «Ülesandesarjade peale kulus lumo-cli-l kõige rohke»",
+   "button.richiudi__pulsante «Kinnitused, salvestatud reeglid ja usaldus 5»",
+   "button.richiudi__pulsante «Kvootide, piirangute ja võtmete käsud 6»",
+   "summary.apri__titolo «Ollama, OpenAI-ga ühilduvad teenusepakkujad»",
+   "button.richiudi__pulsante «Claude Code’i pistikprogrammid ja MCP-serverid 8»",
+   "button.richiudi__pulsante «Zed ja muud ACP-redaktorid»"
+  ]
+ },
+ {
+  "lingua": "fi",
+  "larghezza": 390,
+  "frammenti": [
+   "li. (en perde) «Tehtäväsarjoissa lumo-cli käytti eniten aikaa.»",
+   "button.richiudi__pulsante «Hyväksynnät, tallennetut säännöt ja luottamus 5»",
+   "button.richiudi__pulsante «Kiintiöiden, rajojen ja avainten komennot 6»",
+   "summary.apri__titolo «Ollama ja OpenAI-yhteensopivat palvelut»",
+   "button.richiudi__pulsante «Claude Code -lisäosat ja MCP-palvelimet 8»",
+   "button.richiudi__pulsante «Zed ja muut ACP-editorit»"
+  ]
+ },
+ {
+  "lingua": "fr",
+  "larghezza": 390,
+  "frammenti": [
+   "li. (en perde) «Sur la série, lumo-cli a pris le plus de temps.»",
+   "button.richiudi__pulsante «Autorisations, règles enregistrées et confiance 5»",
+   "button.richiudi__pulsante «Commandes de quota, limites et clés 6»",
+   "button.richiudi__pulsante «Plugins Claude Code et serveurs MCP 8»"
+  ]
+ },
+ {
+  "lingua": "ga",
+  "larghezza": 390,
+  "frammenti": [
+   "li. (en perde) «Ghlac cód na n-orduithe le stampaí ama gan chrios »",
+   "li. (en perde) «Thóg lumo-cli an t-am is faide thar na sraitheanna»",
+   "button.richiudi__pulsante «Ceaduithe, rialacha sábháilte agus iontaoibh 5»",
+   "button.richiudi__pulsante «Orduithe do chuótaí, teorainneacha agus eochracha »",
+   "summary.apri__titolo «Ollama, soláthraithe OpenAI-chomhoiriúnacha»",
+   "button.richiudi__pulsante «Breiseáin Claude Code agus freastalaithe MCP 8»"
+  ]
+ },
+ {
+  "lingua": "hr",
+  "larghezza": 390,
+  "frammenti": [
+   "li. (en perde) «Za cijelu je seriju lumo-cli trebao najviše vremen»",
+   "button.richiudi__pulsante «Odobrenja, spremljena pravila i povjerenje 5»",
+   "button.richiudi__pulsante «Naredbe za kvote, ograničenja i ključeve 6»",
+   "summary.apri__titolo «Ollama, pružatelji kompatibilni s OpenAI-jem»",
+   "button.richiudi__pulsante «Dodaci za Claude Code i poslužitelji MCP-a 8»",
+   "button.richiudi__pulsante «Zed i drugi uređivači s ACP-om»"
+  ]
+ },
+ {
+  "lingua": "hu",
+  "larghezza": 390,
+  "frammenti": [
+   "li. (en perde) «A feladatsorok végrehajtása a lumo-cli esetében ta»",
+   "button.richiudi__pulsante «Jóváhagyások, mentett szabályok és bizalom 5»",
+   "button.richiudi__pulsante «A keret, korlátok és kulcsok parancsai 6»",
+   "summary.apri__titolo «Ollama és OpenAI-kompatibilis szolgáltatók»",
+   "button.richiudi__pulsante «Claude Code-pluginok, MCP-szerverek 8»",
+   "button.richiudi__pulsante «Zed és más ACP-szerkesztők»"
+  ]
+ },
+ {
+  "lingua": "it",
+  "larghezza": 390,
+  "frammenti": [
+   "li. (en perde) «Sull’intera serie lumo-cli ha impiegato più tempo »",
+   "button.richiudi__pulsante «Approvazioni, regole salvate e fiducia 5»",
+   "button.richiudi__pulsante «Comandi per quota, limiti e chiavi 6»",
+   "button.richiudi__pulsante «Plugin di Claude Code e server MCP 8»"
+  ]
+ },
+ {
+  "lingua": "lt",
+  "larghezza": 390,
+  "frammenti": [
+   "li. (en perde) «Užduočių serijas lumo-cli atliko lėčiausiai.»",
+   "button.richiudi__pulsante «Patvirtinimai, išsaugotos taisyklės ir pasitikėjim»",
+   "button.richiudi__pulsante «Kvotų, ribų ir raktų komandos 6»",
+   "button.richiudi__pulsante «Claude Code papildiniai ir MCP serveriai 8»"
+  ]
+ },
+ {
+  "lingua": "lv",
+  "larghezza": 390,
+  "frammenti": [
+   "li. (en perde) «Uzdevumu sērijās lumo-cli patērēja visvairāk laika»",
+   "button.richiudi__pulsante «Apstiprinājumi, saglabātie noteikumi un uzticēšanā»",
+   "button.richiudi__pulsante «Kvotu, ierobežojumu un atslēgu komandas 6»",
+   "button.richiudi__pulsante «Claude Code spraudņi un MCP serveri 8»"
+  ]
+ },
+ {
+  "lingua": "mt",
+  "larghezza": 390,
+  "frammenti": [
+   "button.richiudi__pulsante «Marki skont il-kompitu 10»",
+   "li. (en perde) «Ir-rapport tal-ispejjeż ta medja żbaljata u attrib»",
+   "li. (en perde) «Il-pannell neħħa ringieli tal-bejgħ “duplikati” mi»",
+   "li. (en perde) «Il-kodiċi tal-ordnijiet aċċetta marki tal-ħin ming»",
+   "li. (en perde) «Fis-sensiliet ta’ kompiti, lumo-cli ħa l-iktar ħin»",
+   "button.richiudi__pulsante «Waqt il-ħidma 7»",
+   "button.richiudi__pulsante «Ara dawn il-passi fit-terminal»",
+   "button.richiudi__pulsante «Approvazzjonijiet, regoli ssejvjati u fiduċja 5»",
+   "button.richiudi__pulsante «Kmandi tal-kwota, limiti u ċwievet 6»",
+   "li. (en pacco__legenda) «Kontenut kriptat tal-messaġġi»",
+   "li. (en pacco__legenda) «Definizzjonijiet barra l-kontenut kriptat»",
+   "button.richiudi__pulsante «Plugins Claude Code u servers MCP 8»"
+  ]
+ },
+ {
+  "lingua": "nl",
+  "larghezza": 390,
+  "frammenti": [
+   "li. (en perde) «Over de takenreeksen heen had lumo-cli de meeste t»",
+   "button.richiudi__pulsante «Goedkeuring, opgeslagen regels en projectvertrouwe»",
+   "button.richiudi__pulsante «Opdrachten voor quota, limieten en sleutels 6»",
+   "summary.apri__titolo «Ollama en OpenAI-compatibele aanbieders»",
+   "button.richiudi__pulsante «Claude Code-plugins en MCP-servers 8»",
+   "button.richiudi__pulsante «Zed en andere ACP-editors»"
+  ]
+ },
+ {
+  "lingua": "pl",
+  "larghezza": 390,
+  "frammenti": [
+   "li. (en perde) «W całej serii lumo-cli potrzebował najwięcej czasu»",
+   "button.richiudi__pulsante «Zgody, zapisane reguły i zaufanie 5»",
+   "button.richiudi__pulsante «Polecenia dotyczące limitów, kwot i kluczy 6»",
+   "button.richiudi__pulsante «Wtyczki Claude Code i serwery MCP 8»"
+  ]
+ },
+ {
+  "lingua": "pt",
+  "larghezza": 390,
+  "frammenti": [
+   "li. (en perde) «Na série completa, o lumo-cli foi o mais lento.»",
+   "button.richiudi__pulsante «Aprovações, regras guardadas e confiança 5»",
+   "button.richiudi__pulsante «Comandos para quota, limites e chaves 6»",
+   "button.richiudi__pulsante «Plugins do Claude Code e servidores MCP 8»"
+  ]
+ },
+ {
+  "lingua": "ro",
+  "larghezza": 390,
+  "frammenti": [
+   "li. (en perde) «Dintre agenți, lumo-cli a terminat seria cel mai t»",
+   "button.richiudi__pulsante «Aprobări, reguli salvate și încredere 5»",
+   "button.richiudi__pulsante «Comenzi pentru cotă, limite și chei 6»",
+   "button.richiudi__pulsante «Pluginuri Claude Code și servere MCP 8»"
+  ]
+ },
+ {
+  "lingua": "sk",
+  "larghezza": 390,
+  "frammenti": [
+   "li. (en perde) «Séria úloh trvala lumo-cli najdlhšie.»",
+   "button.richiudi__pulsante «Schvaľovanie, uložené pravidlá a dôvera 5»",
+   "button.richiudi__pulsante «Príkazy pre kvóty, limity a kľúče 6»",
+   "button.richiudi__pulsante «Doplnky Claude Code a servery MCP 8»"
+  ]
+ },
+ {
+  "lingua": "sl",
+  "larghezza": 390,
+  "frammenti": [
+   "li. (en perde) «Za serijo nalog je lumo-cli porabil največ časa.»",
+   "button.richiudi__pulsante «Odobritve, shranjena pravila in zaupanje 5»",
+   "button.richiudi__pulsante «Ukazi za kvote, omejitve in ključe 6»",
+   "button.richiudi__pulsante «Vtičniki Claude Code in strežniki MCP 8»"
+  ]
+ },
+ {
+  "lingua": "sv",
+  "larghezza": 390,
+  "frammenti": [
+   "li. (en perde) «Sett över uppgiftsserierna tog lumo-cli längst tid»",
+   "button.richiudi__pulsante «Godkännanden, sparade regler och projekttillit 5»",
+   "button.richiudi__pulsante «Kommandon för kvoter, gränser och nycklar 6»",
+   "summary.apri__titolo «Ollama och OpenAI-kompatibla leverantörer»",
+   "button.richiudi__pulsante «Tillägg för Claude Code och MCP-servrar 8»",
+   "button.richiudi__pulsante «Zed och andra ACP-redigerare»"
+  ]
+ },
+ {
+  "lingua": "bg",
+  "larghezza": 1440,
+  "frammenti": [
+   "li. (en perde) «Цялата серия отне най-много време на lumo-cli.»",
+   "summary.apri__titolo «Ollama и OpenAI-съвместими доставчици»"
+  ]
+ },
+ {
+  "lingua": "cs",
+  "larghezza": 1440,
+  "frammenti": [
+   "li. (en perde) «Celá série úloh zabrala lumo-cli nejvíce času.»"
+  ]
+ },
+ {
+  "lingua": "da",
+  "larghezza": 1440,
+  "frammenti": [
+   "li. (en perde) «På tværs af opgaveserierne tog lumo-cli længst tid»",
+   "summary.apri__titolo «Ollama og OpenAI-kompatible udbydere»"
+  ]
+ },
+ {
+  "lingua": "de",
+  "larghezza": 1440,
+  "frammenti": [
+   "li. (en perde) «Über die Aufgabenreihen hinweg brauchte lumo-cli a»",
+   "summary.apri__titolo «Ollama und OpenAI-kompatible Anbieter»"
+  ]
+ },
+ {
+  "lingua": "el",
+  "larghezza": 1440,
+  "frammenti": [
+   "li. (en perde) «Στις σειρές εργασιών το lumo-cli χρειάστηκε τον πε»"
+  ]
+ },
+ {
+  "lingua": "en",
+  "larghezza": 1440,
+  "frammenti": [
+   "li. (en perde) «Across the task series, lumo-cli took the longest.»",
+   "summary.apri__titolo «Ollama and OpenAI-compatible providers»"
+  ]
+ },
+ {
+  "lingua": "es",
+  "larghezza": 1440,
+  "frammenti": [
+   "li. (en perde) «En la serie completa, lumo-cli fue el más lento.»"
+  ]
+ },
+ {
+  "lingua": "et",
+  "larghezza": 1440,
+  "frammenti": [
+   "li. (en perde) «Ülesandesarjade peale kulus lumo-cli-l kõige rohke»",
+   "summary.apri__titolo «Ollama, OpenAI-ga ühilduvad teenusepakkujad»"
+  ]
+ },
+ {
+  "lingua": "fi",
+  "larghezza": 1440,
+  "frammenti": [
+   "li. (en perde) «Tehtäväsarjoissa lumo-cli käytti eniten aikaa.»",
+   "summary.apri__titolo «Ollama ja OpenAI-yhteensopivat palvelut»"
+  ]
+ },
+ {
+  "lingua": "fr",
+  "larghezza": 1440,
+  "frammenti": [
+   "li. (en perde) «Sur la série, lumo-cli a pris le plus de temps.»"
+  ]
+ },
+ {
+  "lingua": "ga",
+  "larghezza": 1440,
+  "frammenti": [
+   "li. (en perde) «Ghlac cód na n-orduithe le stampaí ama gan chrios »",
+   "li. (en perde) «Thóg lumo-cli an t-am is faide thar na sraitheanna»",
+   "summary.apri__titolo «Ollama, soláthraithe OpenAI-chomhoiriúnacha»"
+  ]
+ },
+ {
+  "lingua": "hr",
+  "larghezza": 1440,
+  "frammenti": [
+   "li. (en perde) «Za cijelu je seriju lumo-cli trebao najviše vremen»",
+   "summary.apri__titolo «Ollama, pružatelji kompatibilni s OpenAI-jem»"
+  ]
+ },
+ {
+  "lingua": "hu",
+  "larghezza": 1440,
+  "frammenti": [
+   "li. (en perde) «A feladatsorok végrehajtása a lumo-cli esetében ta»",
+   "summary.apri__titolo «Ollama és OpenAI-kompatibilis szolgáltatók»"
+  ]
+ },
+ {
+  "lingua": "it",
+  "larghezza": 1440,
+  "frammenti": [
+   "li. (en perde) «Sull’intera serie lumo-cli ha impiegato più tempo »"
+  ]
+ },
+ {
+  "lingua": "lt",
+  "larghezza": 1440,
+  "frammenti": [
+   "li. (en perde) «Užduočių serijas lumo-cli atliko lėčiausiai.»"
+  ]
+ },
+ {
+  "lingua": "lv",
+  "larghezza": 1440,
+  "frammenti": [
+   "li. (en perde) «Uzdevumu sērijās lumo-cli patērēja visvairāk laika»"
+  ]
+ },
+ {
+  "lingua": "mt",
+  "larghezza": 1440,
+  "frammenti": [
+   "li. (en perde) «Ir-rapport tal-ispejjeż ta medja żbaljata u attrib»",
+   "li. (en perde) «Il-pannell neħħa ringieli tal-bejgħ “duplikati” mi»",
+   "li. (en perde) «Il-kodiċi tal-ordnijiet aċċetta marki tal-ħin ming»",
+   "li. (en perde) «Fis-sensiliet ta’ kompiti, lumo-cli ħa l-iktar ħin»",
+   "li. (en pacco__legenda) «Kontenut kriptat tal-messaġġi»",
+   "li. (en pacco__legenda) «Definizzjonijiet barra l-kontenut kriptat»"
+  ]
+ },
+ {
+  "lingua": "nl",
+  "larghezza": 1440,
+  "frammenti": [
+   "li. (en perde) «Over de takenreeksen heen had lumo-cli de meeste t»",
+   "summary.apri__titolo «Ollama en OpenAI-compatibele aanbieders»"
+  ]
+ },
+ {
+  "lingua": "pl",
+  "larghezza": 1440,
+  "frammenti": [
+   "li. (en perde) «W całej serii lumo-cli potrzebował najwięcej czasu»"
+  ]
+ },
+ {
+  "lingua": "pt",
+  "larghezza": 1440,
+  "frammenti": [
+   "li. (en perde) «Na série completa, o lumo-cli foi o mais lento.»"
+  ]
+ },
+ {
+  "lingua": "ro",
+  "larghezza": 1440,
+  "frammenti": [
+   "li. (en perde) «Dintre agenți, lumo-cli a terminat seria cel mai t»"
+  ]
+ },
+ {
+  "lingua": "sk",
+  "larghezza": 1440,
+  "frammenti": [
+   "li. (en perde) «Séria úloh trvala lumo-cli najdlhšie.»"
+  ]
+ },
+ {
+  "lingua": "sl",
+  "larghezza": 1440,
+  "frammenti": [
+   "li. (en perde) «Za serijo nalog je lumo-cli porabil največ časa.»"
+  ]
+ },
+ {
+  "lingua": "sv",
+  "larghezza": 1440,
+  "frammenti": [
+   "li. (en perde) «Sett över uppgiftsserierna tog lumo-cli längst tid»",
+   "summary.apri__titolo «Ollama och OpenAI-kompatibla leverantörer»"
+  ]
+ }
+]

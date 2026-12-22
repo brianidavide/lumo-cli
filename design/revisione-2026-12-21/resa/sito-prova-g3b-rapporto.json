@@ -1,0 +1,199 @@
+{
+ "creato": "2026-12-22T01:15:07.001Z",
+ "testi": "/workspace/LUMO CLI/design/testi",
+ "uscita": "/workspace/LUMO CLI/design/revisione-2026-12-21/resa/sito-prova-g3b",
+ "base": "https://brianidavide.github.io/lumo-cli/",
+ "versione": "0.18.2",
+ "lingue": {
+  "bg": {
+   "stato": "pubblicata",
+   "avvisi": []
+  },
+  "cs": {
+   "stato": "pubblicata",
+   "avvisi": []
+  },
+  "da": {
+   "stato": "pubblicata",
+   "avvisi": []
+  },
+  "de": {
+   "stato": "pubblicata",
+   "avvisi": []
+  },
+  "el": {
+   "stato": "pubblicata",
+   "avvisi": []
+  },
+  "es": {
+   "stato": "pubblicata",
+   "avvisi": []
+  },
+  "et": {
+   "stato": "pubblicata",
+   "avvisi": []
+  },
+  "fi": {
+   "stato": "pubblicata",
+   "avvisi": []
+  },
+  "fr": {
+   "stato": "pubblicata",
+   "avvisi": []
+  },
+  "ga": {
+   "stato": "pubblicata",
+   "avvisi": []
+  },
+  "hr": {
+   "stato": "pubblicata",
+   "avvisi": []
+  },
+  "hu": {
+   "stato": "pubblicata",
+   "avvisi": []
+  },
+  "it": {
+   "stato": "pubblicata",
+   "avvisi": []
+  },
+  "lt": {
+   "stato": "pubblicata",
+   "avvisi": []
+  },
+  "lv": {
+   "stato": "pubblicata",
+   "avvisi": []
+  },
+  "mt": {
+   "stato": "pubblicata",
+   "avvisi": []
+  },
+  "nl": {
+   "stato": "pubblicata",
+   "avvisi": []
+  },
+  "pl": {
+   "stato": "pubblicata",
+   "avvisi": []
+  },
+  "pt": {
+   "stato": "pubblicata",
+   "avvisi": []
+  },
+  "ro": {
+   "stato": "pubblicata",
+   "avvisi": []
+  },
+  "sk": {
+   "stato": "pubblicata",
+   "avvisi": []
+  },
+  "sl": {
+   "stato": "pubblicata",
+   "avvisi": []
+  },
+  "sv": {
+   "stato": "pubblicata",
+   "avvisi": []
+  },
+  "en": {
+   "stato": "pubblicata"
+  }
+ },
+ "avvisi": [
+  "benchmark.results (testi/en/site.md) ha voti e posti 8.9|1.9 8.6|2.2 8.3|2.5 7.3|3.4, benchmark.json 8.8|1.8 8.6|2.4 8.4|2.3 7.3|3.5: il testo è di un'altra serie"
+ ],
+ "errori": [],
+ "file": [
+  "assets/fonts.css",
+  "assets/tokens.css",
+  "assets/componenti.css",
+  "assets/pagina.css",
+  "assets/copia.js",
+  "assets/sessione.js",
+  "assets/pagina.js",
+  "assets/font/JetBrainsMono-Bold.woff2",
+  "assets/font/JetBrainsMono-Regular.woff2",
+  "assets/font/LICENSE-DejaVu.txt",
+  "assets/font/LICENSE-Inter-OFL.txt",
+  "assets/font/LICENSE-JetBrainsMono-OFL.txt",
+  "assets/font/LICENSE-Noto-OFL.txt",
+  "assets/font/dejavu-sans-simboli.woff2",
+  "assets/font/inter-cyrillic-ext-wght-normal.woff2",
+  "assets/font/inter-cyrillic-wght-normal.woff2",
+  "assets/font/inter-greek-wght-normal.woff2",
+  "assets/font/inter-latin-ext-wght-normal.woff2",
+  "assets/font/inter-latin-wght-normal.woff2",
+  "assets/font/noto-sans-mono-simboli.woff2",
+  "assets/favicon.svg",
+  ".nojekyll",
+  "assets/benchmark.json",
+  "assets/og.png",
+  "assets/apple-touch-icon.png",
+  "index.html",
+  "llms.txt",
+  "bg/index.html",
+  "bg/llms.txt",
+  "cs/index.html",
+  "cs/llms.txt",
+  "da/index.html",
+  "da/llms.txt",
+  "de/index.html",
+  "de/llms.txt",
+  "el/index.html",
+  "el/llms.txt",
+  "es/index.html",
+  "es/llms.txt",
+  "et/index.html",
+  "et/llms.txt",
+  "fi/index.html",
+  "fi/llms.txt",
+  "fr/index.html",
+  "fr/llms.txt",
+  "ga/index.html",
+  "ga/llms.txt",
+  "hr/index.html",
+  "hr/llms.txt",
+  "hu/index.html",
+  "hu/llms.txt",
+  "it/index.html",
+  "it/llms.txt",
+  "lt/index.html",
+  "lt/llms.txt",
+  "lv/index.html",
+  "lv/llms.txt",
+  "mt/index.html",
+  "mt/llms.txt",
+  "nl/index.html",
+  "nl/llms.txt",
+  "pl/index.html",
+  "pl/llms.txt",
+  "pt/index.html",
+  "pt/llms.txt",
+  "ro/index.html",
+  "ro/llms.txt",
+  "sk/index.html",
+  "sk/llms.txt",
+  "sl/index.html",
+  "sl/llms.txt",
+  "sv/index.html",
+  "sv/llms.txt",
+  "404.html",
+  "sitemap.xml",
+  "robots.txt"
+ ],
+ "blocchiNonLetti": [
+  "nav.sections",
+  "lang.unavailable",
+  "work.files",
+  "permissions.rules",
+  "permissions.trust",
+  "integrations.mail",
+  "quota.models",
+  "quota.apikey",
+  "benchmark.caption",
+  "benchmark.roadmap"
+ ],
+ "diTroppo": []
+}

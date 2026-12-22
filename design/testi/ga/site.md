@@ -467,7 +467,7 @@ Tascanna
 
 ## benchmark.method.runs
 
-Rití in aghaidh gníomhaire
+Rití / gníomhaire
 
 ## benchmark.method.jobs
 
@@ -475,7 +475,7 @@ Saothair agus breithiúnais
 
 ## benchmark.method.judges
 
-Moltóirí dalla
+Measúnú dall
 
 ## benchmark.method.criteria
 
@@ -503,7 +503,7 @@ Bhí an bheirt mholtóirí san iomaíocht agus ní raibh ach beagán rití ag ga
 
 ## benchmark.tasks.title
 
-Gráid de réir taisc
+Gráid na dtascanna
 
 ## benchmark.tasks.caption
 
@@ -531,7 +531,7 @@ Ceartaigh iompórtáil aistrithe bainc agus cuir tástáil chúlchéimnithe leis
 
 ## benchmark.task.codice-feature
 
-Cuir scagairí dáta a áiríonn na críochdhátaí leis na horduithe caiteachais
+Cuir scagairí dáta, críochdhátaí san áireamh, leis na horduithe caiteachais
 
 ## benchmark.task.documento
 
@@ -547,7 +547,7 @@ Roghnaigh leagan Node.js LTS de réir dátaí tacaíochta foilsithe
 
 ## benchmark.task.web-css-fix
 
-Ceartaigh leagan amach móibíleach cheardlann rothar gan an deasc a athrú
+Deisigh suíomh móibíleach ceardlainne rothar, coinnigh leagan na deisce
 
 ## benchmark.task.web-dashboard
 
@@ -593,6 +593,10 @@ Ghlac cód na n-orduithe le stampaí ama gan chrios ama.
 
 Thóg lumo-cli an t-am is faide thar na sraitheanna tascanna.
 
+## benchmark.roadmap.state.done
+
+Críochnaithe
+
 ## benchmark.roadmap.state.doing
 
 Ar siúl
@@ -603,7 +607,7 @@ Seiceáil figiúirí agus maímh na tuarascála de réir na ríomhanna.
 
 ## benchmark.roadmap.steps
 
-Laghdaigh líon na gcéimeanna agus an t-am ar thascanna fada.
+Níos lú teachtaireachtaí agus níos lú ama sa tástáil.
 
 ## benchmark.roadmap.images
 
@@ -631,7 +635,7 @@ Treoraigh an freagra reatha
 
 ## start.keys.queue
 
-Ciúáil an chéad leid eile
+Ciúáil an chéad iarratas
 
 ## start.keys.stop
 
@@ -739,7 +743,7 @@ Liostaigh eochracha API
 
 ## quota.cmd.apikey
 
-Íoc as an seisiún le creidmheasanna API
+Úsáid creidmheasanna API don seisiún
 
 ## quota.cmd.notitle
 
@@ -771,7 +775,7 @@ Atosaigh seisiún sábháilte
 
 ## data.providers.title
 
-Ollama agus soláthraithe comhoiriúnacha le OpenAI
+Ollama, soláthraithe OpenAI-chomhoiriúnacha
 
 ## integrations.cmd.title
 
@@ -831,7 +835,7 @@ Rith `lumo-cli --version` don leagan suiteáilte agus `lumo-cli update --check` 
 
 ## faq.providers.question
 
-An féidir liom samhail áitiúil a úsáid?
+An nglactar le samhail áitiúil?
 
 ## faq.providers.answer
 
@@ -848,3 +852,43 @@ Tá cuóta ar leith ag giniúint íomhánna.
 ## benchmark.judges.label
 
 Roghnaigh moltóirí tagarmhairc
+
+## benchmark.history.title
+
+Grád gach leagain lumo-cli
+
+## benchmark.history.note
+
+Thug na moltóirí grád dall do gach leagan ina shraith féin, agus bhí suas le dhá dheichiú de phointe idir na gráid a fuair an obair chéanna i sraitheanna éagsúla.
+
+## faq.limits.question
+
+Cad a chuireann isteach ar thasc?
+
+## faq.limits.answer
+
+Féadfaidh tasc stopadh má ídítear cuóta laethúil teachtaireachtaí an phlean Lumo. Féadfaidh athruithe ar an tseirbhís a úsáideann aip ghréasáin Lumo cur isteach ar lumo-cli freisin.
+
+## faq.security.question
+
+Cén rochtain atá ag lumo-cli?
+
+## faq.security.answer
+
+Is féidir le Lumo comhaid a léamh agus a chur in eagar agus orduithe blaosce a rith gan timpeallacht aonraithe. Iarrann an mód réamhshocraithe `ask` cead roimh eagarthóireacht agus roimh orduithe a rith, agus ní cheadaíonn `plan` ach léamh agus cuardach.
+
+## faq.windows.question
+
+An ritheann lumo-cli ar Windows?
+
+## faq.windows.answer
+
+Ritheann [an t-inriteán do Windows x64](#installtitle) gan Node.js. Ar Linux agus macOS amháin atá tascanna sceidealaithe ar fáil.
+
+## faq.compare.question
+
+Conas a éiríonn le lumo-cli?
+
+## faq.compare.answer
+
+Sa [tástáil chomparáideach](#benchmarktitle), déanann lumo-cli, Claude Code, Codex agus Lumo Code na tascanna céanna. Léirítear na gráid a thug gach moltóir agus na torthaí do gach tasc.

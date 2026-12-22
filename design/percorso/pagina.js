@@ -18,7 +18,30 @@
   };
   for (const t of document.querySelectorAll('[data-tratto]')) { t.dataset.visto = 'false'; inVista(t, () => { t.dataset.visto = 'true'; }, 0.15); }
 
-  // ---- menu delle sezioni (sotto i 64rem) ----
+  // ---- la testata in una riga (incarico 25): se non ci sta, toglie una cosa alla volta, sempre nello stesso ordine; si rimisura quando cambia la larghezza
+  //      o arrivano i caratteri. «capo» è l'ultima risorsa (testo ingrandito al 200 %): la testata va a capo come prima. ----
+  const testata = document.querySelector('header.testata'); // solo quella della pagina: nel catalogo le testate di prova tengono il loro data-senza
+  const vociTestata = testata && testata.querySelector('.testata__voci');
+  if (testata && vociTestata) {
+    const PASSI = ['etichetta', 'install', 'codice', 'versione', 'nome', 'benchmark', 'capo']; // il benchmark resta più a lungo: al telefono Install è già il comando sotto il titolo
+    // le voci sono allineate a destra: ciò che non ci sta esce a sinistra, sopra il marchio, e scrollWidth non lo vede. Si somma la larghezza di ciò che si vede.
+    const sta = () => {
+      const kids = [...vociTestata.children].filter((k) => k.offsetWidth > 0);
+      const gap = parseFloat(getComputedStyle(vociTestata).columnGap) || 0;
+      const serve = kids.reduce((n, k) => n + k.getBoundingClientRect().width, 0) + gap * Math.max(0, kids.length - 1);
+      return serve <= vociTestata.clientWidth + 0.5 && testata.scrollWidth <= testata.clientWidth + 1;
+    };
+    let larga = -1;
+    const adatta = () => {
+      const tolti = [];
+      testata.dataset.senza = '';
+      for (const p of PASSI) { if (sta()) break; tolti.push(p); testata.dataset.senza = tolti.join(' '); }
+    };
+    new ResizeObserver(() => { const w = testata.clientWidth; if (w !== larga) { larga = w; adatta(); } }).observe(testata);
+    if (document.fonts) document.fonts.ready.then(adatta);
+  }
+
+  // ---- menu delle sezioni (a ogni larghezza) ----
   for (const menu of document.querySelectorAll('.menu')) {
     const b = menu.querySelector('.menu__pulsante');
     const apri = (si) => { menu.dataset.aperto = String(si); b.setAttribute('aria-expanded', String(si)); };
@@ -291,8 +314,13 @@
       if (telefono.matches) {
         if (!b) {
           b = document.createElement('button'); b.type = 'button'; b.className = 'richiudi__pulsante'; b.setAttribute('aria-controls', r.corpo.id);
-          b.append(...r.el.childNodes);
-          if (r.el.dataset.n && !b.querySelector('.richiudi__n')) { const n = document.createElement('span'); n.className = 'richiudi__n'; n.textContent = r.el.dataset.n; b.append(' ', n); }
+          // il testo del titolo (con le sue parole in linea: codice, parole intere) sta in un elemento solo: il pulsante è flessibile e senza questo ogni pezzo
+          // sarebbe un elemento a sé, con gli spazi persi e le parole una sopra l'altra (incarico 22)
+          const fisso = r.el.querySelector(':scope > .richiudi__n'); // il numero che le etichette hanno già scritto nell'HTML sta accanto al testo, non dentro
+          fisso?.remove();
+          const t = document.createElement('span'); t.className = 'richiudi__testo'; t.append(...r.el.childNodes); b.append(t);
+          if (fisso) b.append(fisso);
+          else if (r.el.dataset.n) { const n = document.createElement('span'); n.className = 'richiudi__n'; n.textContent = r.el.dataset.n; b.append(n); }
           r.el.append(b);
           b.addEventListener('click', () => {
             r.aperto = !r.aperto;
@@ -310,7 +338,7 @@
         b.setAttribute('aria-expanded', String(r.aperto));
         r.corpo.hidden = !r.aperto;
       } else {
-        if (b) { b.querySelector(':scope > .richiudi__n')?.previousSibling?.remove(); if (r.el.dataset.n) b.querySelector(':scope > .richiudi__n')?.remove(); r.el.append(...b.childNodes); b.remove(); }
+        if (b) { r.el.append(...b.querySelector(':scope > .richiudi__testo').childNodes); if (!r.el.dataset.n) { const n = b.querySelector(':scope > .richiudi__n'); if (n) r.el.append(' ', n); } b.remove(); }
         r.el.hidden = r.etichetta;
         r.corpo.hidden = false;
       }
@@ -318,4 +346,20 @@
   };
   telefono.addEventListener('change', metti);
   metti();
+
+  // ---- il riquadro della tabella per compito: con Tab ci si arriva solo se scorre di lato (a 1440 e a 390 la tabella ci sta intera e il riquadro,
+  //      più alto dello schermo, era una tappa che portava il fuoco sotto la testata fissa: incarico 22). Dove scorre, il fuoco lo mette sotto la testata. ----
+  const riquadro = document.querySelector('.compiti__riquadro');
+  if (riquadro) {
+    const aggiorna = () => {
+      const scorre = riquadro.clientWidth > 0 && getComputedStyle(riquadro).overflowX !== 'visible' && riquadro.scrollWidth > riquadro.clientWidth + 1;
+      if (scorre) riquadro.setAttribute('tabindex', '0'); else riquadro.removeAttribute('tabindex');
+    };
+    new ResizeObserver(aggiorna).observe(riquadro);
+    aggiorna();
+    riquadro.addEventListener('focus', () => {
+      const testata = document.querySelector('.testata');
+      if (testata && riquadro.getBoundingClientRect().top < testata.getBoundingClientRect().bottom) riquadro.scrollIntoView({ block: 'start' }); // rispetta scroll-padding-top
+    });
+  }
 })();

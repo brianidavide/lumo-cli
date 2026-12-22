@@ -435,7 +435,7 @@ Vakteszt pontszáma
 
 ## status.rank
 
-{posto}. hely ({totale} induló)
+{posto}. hely / {totale}
 
 ## status.unofficial
 
@@ -443,7 +443,7 @@ Nem hivatalos
 
 ## status.link
 
-Teszt megtekintése
+Eredmények
 
 ## benchmark.lead
 
@@ -593,6 +593,10 @@ A rendeléskezelő kód elfogadta az időzóna nélküli időbélyegeket.
 
 A feladatsorok végrehajtása a lumo-cli esetében tartott a legtovább.
 
+## benchmark.roadmap.state.done
+
+Kész
+
 ## benchmark.roadmap.state.doing
 
 Folyamatban
@@ -603,7 +607,7 @@ A jelentés számainak és állításainak összevetése a számításokkal.
 
 ## benchmark.roadmap.steps
 
-Hosszú feladatoknál a lépésszám és az idő csökkentése.
+A tesztben kevesebb üzenet és rövidebb futásidő.
 
 ## benchmark.roadmap.images
 
@@ -623,7 +627,7 @@ Tervezett
 
 ## start.more.title
 
-Amíg a Lumo dolgozik
+Lumo munka közben
 
 ## start.keys.steer
 
@@ -775,7 +779,7 @@ Ollama és OpenAI-kompatibilis szolgáltatók
 
 ## integrations.cmd.title
 
-Claude Code-bővítmények és MCP-kiszolgálók
+Claude Code-pluginok, MCP-szerverek
 
 ## integrations.cmd.plugin
 
@@ -847,4 +851,44 @@ A képgenerálásnak külön kerete van.
 
 ## benchmark.judges.label
 
-A vakteszt értékelőinek kiválasztása
+Vakteszt értékelőinek kiválasztása
+
+## benchmark.history.title
+
+A lumo-cli pontszámai verziónként
+
+## benchmark.history.note
+
+Az értékelők minden verziót külön sorozatban, vakon pontoztak, és ugyanaz a munka a különböző sorozatokban akár két tized ponttal eltérő pontszámot kapott.
+
+## faq.limits.question
+
+Mi szakíthat meg egy feladatot?
+
+## faq.limits.answer
+
+A feladat leállhat, ha elfogy a Lumo-csomag napi üzenetkerete. A Lumo webalkalmazás mögötti szolgáltatás változásai is megszakíthatják a lumo-cli működését.
+
+## faq.security.question
+
+Mihez fér hozzá a lumo-cli?
+
+## faq.security.answer
+
+A Lumo elkülönített környezet nélkül olvashat és szerkeszthet fájlokat, valamint futtathat parancsokat a parancsértelmezőben. Az alapértelmezett `ask` mód szerkesztés és parancsfuttatás előtt jóváhagyást kér, a `plan` mód pedig csak olvasást és keresést enged.
+
+## faq.windows.question
+
+Fut a lumo-cli Windowson?
+
+## faq.windows.answer
+
+Igen, a [Windows x64-re készült futtatható fájl](#installtitle) Node.js nélkül is fut. Ütemezett feladatok csak Linuxon és macOS-en érhetők el.
+
+## faq.compare.question
+
+Hogyan teljesít a lumo-cli másokhoz képest?
+
+## faq.compare.answer
+
+Az [összehasonlító teszt](#benchmarktitle) ugyanazokon a feladatokon méri össze a lumo-cli, a Claude Code, a Codex és a Lumo Code teljesítményét. Közli az egyes értékelők pontszámait és a feladatonkénti eredményeket.

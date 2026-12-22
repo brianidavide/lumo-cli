@@ -515,7 +515,7 @@ Võrdle agentide pimehindamise hindeid iga ülesande puhul.
 
 ## benchmark.task.ambigua-clienti
 
-Korrasta segamini andmed klientide andmeid sisaldavas CSV-failis
+Korrasta CSV-fail, kuhu kliendiandmed on salvestatud läbisegi
 
 ## benchmark.task.browser-modulo
 
@@ -593,6 +593,10 @@ Tellimuste kood lubas ajavööndita ajatempleid.
 
 Ülesandesarjade peale kulus lumo-cli-l kõige rohkem aega.
 
+## benchmark.roadmap.state.done
+
+Tehtud
+
 ## benchmark.roadmap.state.doing
 
 Töös
@@ -603,7 +607,7 @@ Võrdle aruande arve ja väiteid arvutuste tulemustega.
 
 ## benchmark.roadmap.steps
 
-Vähenda pikkade ülesannete sammude arvu ja ajakulu.
+Testis kulus vähem sõnumeid ja aega.
 
 ## benchmark.roadmap.images
 
@@ -679,7 +683,7 @@ Deny on ülimuslik reegli ask ja ask reegli allow suhtes. Ask kehtib ka režiimi
 
 ## permissions.list.trust
 
-Lülita sisse projekti haagid ja lubavad reeglid
+Aktiveeri projekti haagid ja lubavad reeglid
 
 ## quota.table.caption
 
@@ -771,31 +775,31 @@ Jätka salvestatud seanssi
 
 ## data.providers.title
 
-Ollama ja OpenAI-ga ühilduvad teenusepakkujad
+Ollama, OpenAI-ga ühilduvad teenusepakkujad
 
 ## integrations.cmd.title
 
-Claude Code’i pluginad ja MCP-serverid
+Claude Code’i pistikprogrammid ja MCP-serverid
 
 ## integrations.cmd.plugin
 
-Paigalda Claude Code’i pluginaid
+Paigalda Claude Code’i pistikprogramme
 
 ## integrations.cmd.market
 
-Lisa pluginaturg
+Lisa pistikprogrammiturg
 
 ## integrations.cmd.claude
 
-Laadi paigaldatud Claude Code’i pluginad
+Laadi paigaldatud Claude Code’i pistikprogrammid
 
 ## integrations.cmd.proton
 
-Kuva kaasasolevad Protoni pluginad
+Kuva kaasasolevad Protoni pistikprogrammid
 
 ## integrations.cmd.enable
 
-Luba plugin
+Luba pistikprogramm
 
 ## integrations.cmd.mcp
 
@@ -848,3 +852,43 @@ Piltide genereerimisel on eraldi kvoot.
 ## benchmark.judges.label
 
 Vali võrdluse hindajad
+
+## benchmark.history.title
+
+lumo-cli hinded versioonide kaupa
+
+## benchmark.history.note
+
+Iga versioon sai oma hinde eraldi katseseeria pimehindamisel ning sama töö hinded erinesid seeriate vahel kuni kahe kümnendiku punkti võrra.
+
+## faq.limits.question
+
+Mis võib ülesande katkestada?
+
+## faq.limits.answer
+
+Ülesanne võib peatuda, kui Lumo paketi päevane sõnumikvoot saab täis. Ka Lumo veebirakenduse kasutatava teenuse muudatused võivad lumo-cli töö katkestada.
+
+## faq.security.question
+
+Millele lumo-cli ligi pääseb?
+
+## faq.security.answer
+
+Lumo saab ilma isoleeritud keskkonnata faile lugeda ja muuta ning käsureakäske käivitada. Vaikimisi küsib `ask` enne muudatusi ja käskude käivitamist luba, `plan` lubab ainult lugeda ja otsida.
+
+## faq.windows.question
+
+Kas lumo-cli töötab Windowsis?
+
+## faq.windows.answer
+
+Jah, [Windows x64 käivitatav fail](#installtitle) töötab ilma Node.js-ita. Ülesandeid saab ajastada ainult Linuxis ja macOS-is.
+
+## faq.compare.question
+
+Kuidas lumo-cli teistega võrreldes toimib?
+
+## faq.compare.answer
+
+[Võrdlustestis](#benchmarktitle) lahendavad lumo-cli, Claude Code, Codex ja Lumo Code samu ülesandeid. Testis on kirjas iga hindaja hinded ja iga ülesande tulemused.

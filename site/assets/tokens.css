@@ -87,6 +87,9 @@
 
   /* ---- Pagina intera (incarico 09): valori nuovi, ognuno con il suo ruolo ---- */
   --tasto-dito: 2.75rem;             /* scelta: 44 px, l'area di tocco che il proprietario ha chiesto per y, n, a, f al telefono (decisione 7) */
+  --larghezza-carattere: 1ch;       /* scelta (incarico 22): la larghezza di un carattere del carattere in uso, per il │ fra le voci della striscia di stato (un carattere fra due spazi) */
+  --ritardo-ripiego: 2.5s;          /* scelta (incarico 25, build): dopo quanto il primo schermo si mostra comunque se sessione.js non arriva o va in errore (e la radice non diventa «pronta»); la sessione normalmente parte in meno di mezzo secondo */
+  --larghezza-gatto: calc(var(--testo-minimo) * 5.5); /* scelta (incarico 22): la colonna del gattino del piede al telefono, nove caratteri del terminale (0,6 em l'uno) alla misura del gattino; una misura fissa perché con repeat(auto-fit) le altre colonne non possono avere una misura che dipende dal contenuto */
   --testo-titolo-telefono: 2rem;     /* scelta: 32 px al telefono, perché la domanda di permesso stia nel primo schermo a 390×844 (decisione 7) */
   --testo-tratto: clamp(1.875rem, 1.2rem + 2vw, 3rem); /* scelta: 30-48 px, titoli dei tratti; sotto il titolo del primo schermo; Tailscale e Suno ~48 px nei titoli di sezione al computer */
   --testo-cifra: clamp(1rem, 0.8rem + 0.6vw, 1.25rem); /* scelta: 16-20 px, la riga di stato e la richiesta ingrandite, perché si leggano come scena e non come nota */
@@ -103,6 +106,18 @@
   --durata-copia: 2500ms;            /* base: tailscale, il tasto di copia torna com'era entro 2,5 s (era scritto nello script) */
   --larghezza-vista: 100vw;          /* scelta: la larghezza dello schermo, per un elenco che si apre fuori dal suo contenitore e non deve uscire dai margini della pagina (le lingue a 320 px) */
   --durata-errore: 6000ms;           /* scelta: l'errore di copia resta più della conferma, perché chi lo legge faccia in tempo a copiare a mano il testo che la pagina gli ha selezionato */
+
+  /* ---- Stato del progetto e benchmark (incarico 20, 21/12/2026) ---- */
+  --colore-evidenza: #392c5c;        /* scelta: il violetto del terminale (visione, #8b5cf6) al 10% sulla superficie (provato al 16%: la riga pesava più della barra), mescolato in luce lineare; il fondo della riga di lumo-cli nella classifica e nella tabella per compito, perché chi cerca «noi» la trovi senza leggere i nomi */
+  --barra-celle: 40;                 /* scelta: la barra del voto in 40 celle da un quarto di punto, come le celle ▰▱ della barra del contesto di screen.ts; con 10 celle 8,9, 8,6 e 8,3 erano tutte «8» (revisione, problema 6) */
+  --barra-fessura: 2px;              /* scelta: lo spazio fra una cella e l'altra, quanto basta perché si contino a 1440 e restino una barra a 320 */
+  --barra-alta: 0.875rem;            /* scelta: 14 px, l'altezza di una riga di testo piccolo del terminale */
+  --durata-barra: 1040ms;            /* scelta: 40 celle × --battuta (26 ms), la barra si riempie al ritmo con cui il prompt si scrive nel primo schermo */
+  --colonna-agente: 12rem;           /* scelta: la colonna dei nomi nella classifica al computer, larga quanto «Claude Code 2.1.353» con il modello sotto */
+  --colonna-compito: 15rem;          /* scelta: la colonna dei compiti nella tabella per compito al computer: nome e una riga di che cosa chiede */
+  --larghezza-cifra: 3.5rem;         /* scelta: la colonna di un voto (8,9) o di una posizione (2,2) in monospazio, con il segno ▲ */
+  --colonna-stato: 8rem;             /* scelta: la colonna dello stato nella roadmap (✓ done, ◐ in progress, ○ planned), larga quanto la parola più lunga in inglese */
+  --larghezza-frase: 10rem;          /* scelta: in un elenco di comandi la frase sta sulla riga del comando finché le restano 160 px, poi il comando va sotto */
 
   /* ---- Catalogo (solo impaginazione del catalogo) ---- */
   --catalogo-campione: 16rem;        /* scelta: larghezza minima di un campione di colore */

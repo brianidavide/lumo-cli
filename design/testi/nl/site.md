@@ -547,7 +547,7 @@ Een Node.js-LTS-versie kiezen op basis van gepubliceerde ondersteuningsdata
 
 ## benchmark.task.web-css-fix
 
-De mobiele indeling van de fietsenwerkplaats herstellen met behoud van desktopweergave
+De mobiele indeling van de fietsenwerkplaats herstellen, de desktopindeling behouden
 
 ## benchmark.task.web-dashboard
 
@@ -593,6 +593,10 @@ De bestelcode accepteerde tijdstempels zonder tijdzone.
 
 Over de takenreeksen heen had lumo-cli de meeste tijd nodig.
 
+## benchmark.roadmap.state.done
+
+Afgerond
+
 ## benchmark.roadmap.state.doing
 
 In uitvoering
@@ -603,7 +607,7 @@ Cijfers en beweringen in het rapport toetsen aan de berekeningen.
 
 ## benchmark.roadmap.steps
 
-Het aantal stappen en de duur van lange taken beperken.
+Minder berichten en een kortere looptijd in de test.
 
 ## benchmark.roadmap.images
 
@@ -775,27 +779,27 @@ Ollama en OpenAI-compatibele aanbieders
 
 ## integrations.cmd.title
 
-Claude Code-plug-ins en MCP-servers
+Claude Code-plugins en MCP-servers
 
 ## integrations.cmd.plugin
 
-Installeer Claude Code-plug-ins
+Installeer Claude Code-plugins
 
 ## integrations.cmd.market
 
-Voeg een marktplaats toe
+Marktplaats toevoegen
 
 ## integrations.cmd.claude
 
-Laad geïnstalleerde Claude Code-plug-ins
+Laad geïnstalleerde Claude Code-plugins
 
 ## integrations.cmd.proton
 
-Toon meegeleverde Proton-plug-ins
+Toon meegeleverde Proton-plugins
 
 ## integrations.cmd.enable
 
-Activeer er een
+Plugin activeren
 
 ## integrations.cmd.mcp
 
@@ -803,7 +807,7 @@ Toon MCP-servers
 
 ## integrations.cmd.oauth
 
-Meld je bij een MCP-server aan
+Aanmelden bij een MCP-server
 
 ## integrations.cmd.mail
 
@@ -848,3 +852,43 @@ Beeldgeneratie heeft een eigen quotum.
 ## benchmark.judges.label
 
 Kies benchmarkbeoordelaars
+
+## benchmark.history.title
+
+lumo-cli per versie beoordeeld
+
+## benchmark.history.note
+
+De beoordelaars gaven elke versie blind een cijfer in een eigen testreeks, en het verschil tussen reeksen liep voor hetzelfde werk op tot twee tienden van een punt.
+
+## faq.limits.question
+
+Waardoor kan een taak stoppen?
+
+## faq.limits.answer
+
+Een taak kan stoppen als het dagelijkse berichtenquotum van je Lumo-abonnement op is. Ook wijzigingen in de dienst achter de Lumo-webapp kunnen lumo-cli onderbreken.
+
+## faq.security.question
+
+Waar heeft lumo-cli toegang toe?
+
+## faq.security.answer
+
+Lumo kan zonder sandbox bestanden lezen en bewerken en shellopdrachten uitvoeren. De standaardmodus `ask` vraagt toestemming voor bewerkingen en opdrachten, terwijl `plan` alleen lezen en zoeken toestaat.
+
+## faq.windows.question
+
+Werkt lumo-cli op Windows?
+
+## faq.windows.answer
+
+Ja, het [uitvoerbare bestand voor Windows x64](#installtitle) werkt zonder Node.js. Geplande taken zijn alleen beschikbaar op Linux en macOS.
+
+## faq.compare.question
+
+Hoe scoort lumo-cli tegenover andere agenten?
+
+## faq.compare.answer
+
+De [benchmark](#benchmarktitle) vergelijkt lumo-cli met Claude Code, Codex en Lumo Code op dezelfde taken. Je ziet de cijfers van elke beoordelaar en de resultaten per taak.

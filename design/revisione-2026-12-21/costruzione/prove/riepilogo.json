@@ -1,0 +1,114 @@
+[
+ {
+  "prova": "accessibilita",
+  "motore": "chromium",
+  "esito": "72 su 72 pagine a posto (24 lingue × 3 larghezze)",
+  "ok": true,
+  "dove": "../revisione-2026-12-21/costruzione/esiti/coda/finale-7/c-accessibilita.log"
+ },
+ {
+  "prova": "Contrasto del testo reso (minimi 4,5 e 3)",
+  "motore": "chromium",
+  "esito": "53 testi sotto il minimo o errori su 20239 testi misurati (minimi del progetto 4.5:1 e 3:1) · codice 1",
+  "ok": null,
+  "dove": "../revisione-2026-12-21/costruzione/esiti/coda/finale-7/c-contrasto.log"
+ },
+ {
+  "prova": "Controlli del completamento (tastiera, senza script, ridotto, copia, scheda in secondo piano…)",
+  "motore": "chromium",
+  "esito": "chromium · .: 67 controlli passati, 6 non passati · codice 1",
+  "ok": null,
+  "dove": "../revisione-2026-12-21/costruzione/esiti/coda/finale-7/c-controlli.log"
+ },
+ {
+  "prova": "Quindici dispositivi × pagina e quattordici stati",
+  "motore": "chromium",
+  "esito": "879 cose da guardare su 390 casi (390 in questo giro; foto in /workspace/LUMO CLI/design/revisione-2026-12-21/costruzione/qa/dispositivi/chromium). Sono simulazioni, non telefoni veri. · codice 1",
+  "ok": false,
+  "dove": "../revisione-2026-12-21/costruzione/esiti/coda/finale-7/c-dispositivi.log"
+ },
+ {
+  "prova": "Esame dell'impaginazione, testo del browser al 125, 150, 200%",
+  "motore": "chromium",
+  "esito": "1463 cose da guardare; 1412 limiti dichiarati, elencati a parte e non contati · codice 1",
+  "ok": false,
+  "dove": "../revisione-2026-12-21/costruzione/esiti/coda/finale-7/c-esame-carattere.log"
+ },
+ {
+  "prova": "Esame dell'impaginazione, testo 100%, larghezze delle soglie e dei dispositivi",
+  "motore": "chromium",
+  "esito": "3937 cose da guardare; 4018 limiti dichiarati, elencati a parte e non contati · codice 1",
+  "ok": false,
+  "dove": "../revisione-2026-12-21/costruzione/esiti/coda/finale-7/c-esame-normale.log"
+ },
+ {
+  "prova": "Esame dell'impaginazione, testo del sistema (Chrome 146+)",
+  "motore": "chromium",
+  "esito": "1265 cose da guardare; 1390 limiti dichiarati, elencati a parte e non contati · codice 1",
+  "ok": false,
+  "dove": "../revisione-2026-12-21/costruzione/esiti/coda/finale-7/c-esame-sistema.log"
+ },
+ {
+  "prova": "Esame dell'impaginazione, zoom al 125, 150, 200%",
+  "motore": "chromium",
+  "esito": "1264 cose da guardare; 1202 limiti dichiarati, elencati a parte e non contati · codice 1",
+  "ok": false,
+  "dove": "../revisione-2026-12-21/costruzione/esiti/coda/finale-7/c-esame-zoom.log"
+ },
+ {
+  "prova": "lingue-alfabeti",
+  "motore": "chromium",
+  "esito": "Ogni lettera delle 24 lingue la disegna un carattere del sistema",
+  "ok": true,
+  "dove": "../revisione-2026-12-21/costruzione/esiti/coda/finale-7/c-lingue-alfabeti.log"
+ },
+ {
+  "prova": "lingue-carattere",
+  "motore": "chromium",
+  "esito": "2931 cose da guardare; 2094 limiti dichiarati, elencati a parte e non contati · codice 1",
+  "ok": false,
+  "dove": "../revisione-2026-12-21/costruzione/esiti/coda/finale-7/c-lingue-carattere.log"
+ },
+ {
+  "prova": "lingue-esame",
+  "motore": "chromium",
+  "esito": "3608 cose da guardare; 7656 limiti dichiarati, elencati a parte e non contati · codice 1",
+  "ok": false,
+  "dove": "../revisione-2026-12-21/costruzione/esiti/coda/finale-7/c-lingue-esame.log"
+ },
+ {
+  "prova": "lingue-sito",
+  "motore": "chromium",
+  "esito": "Sito /workspace/LUMO CLI/site: 1595 controlli passano, 0 no · 24 lingue",
+  "ok": true,
+  "dove": "../revisione-2026-12-21/costruzione/esiti/coda/finale-7/c-lingue-sito.log"
+ },
+ {
+  "prova": "pages",
+  "motore": "chromium",
+  "esito": "chromium: 251 controlli passano, 0 no · 24 lingue sotto /lumo-cli/",
+  "ok": true,
+  "dove": "../revisione-2026-12-21/costruzione/esiti/coda/finale-7/c-pages.log"
+ },
+ {
+  "prova": "Pulsanti finti",
+  "motore": "chromium",
+  "esito": "124 scritte sembrano pulsanti e non lo sono · codice 1",
+  "ok": null,
+  "dove": "../revisione-2026-12-21/costruzione/esiti/coda/finale-7/c-pulsanti-finti.log"
+ },
+ {
+  "prova": "Menu e lingue sopra la pagina, la pagina torna com'era",
+  "motore": "chromium",
+  "esito": "186 ok, 0 NO",
+  "ok": true,
+  "dove": "../revisione-2026-12-21/costruzione/esiti/coda/finale-7/c-sopra.log"
+ },
+ {
+  "prova": "Transizioni cancellate",
+  "motore": "chromium",
+  "esito": "1 casi su 60 con transizioni cancellate · codice 1",
+  "ok": null,
+  "dove": "../revisione-2026-12-21/costruzione/esiti/coda/finale-7/c-transizioni.log"
+ }
+]

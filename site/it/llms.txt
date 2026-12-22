@@ -4,17 +4,43 @@
 
 La CLI funziona su Linux, macOS e Windows. Cifra il contenuto dei messaggi in ogni richiesta a Lumo. Le definizioni degli strumenti del client viaggiano fuori dal corpo cifrato del messaggio. Se scegli un altro fornitore, riceve dati JSON in chiaro, senza la cifratura di Lumo. Per impostazione predefinita, dopo ogni passaggio completato la CLI salva la conversazione in locale in formato JSON in chiaro.
 
+## Benchmark degli agenti
+
+21 dicembre 2026. Stessa richiesta per ogni agente, cartella nuova e tempo illimitato. I giudici valutano alla cieca.
+
+- lumo-cli v0.18.2 · Voto alla cieca 8,6/10 · 2 su 4 · Non ufficiale
+- Claude Code 2.1.353 (Opus): 8,8/10 · Posizione media 1,8 · Claude Code 8,7, Codex 9,0
+- lumo-cli 0.18.2 (lumo-max, Lumo plan): 8,6/10 · Posizione media 2,4 · Claude Code 8,2, Codex 9,0
+- Codex CLI 0.179.0 (gpt-6.2-astra, effort high): 8,4/10 · Posizione media 2,3 · Claude Code 7,3, Codex 9,4
+- Lumo Code 0.6.10 (lumo-max, Lumo API key): 7,3/10 · Posizione media 3,5 · Claude Code 6,8, Codex 7,8
+
+### Dove perde ancora lumo-cli
+
+- Nel report spese la media era sbagliata e una tendenza era attribuita alla categoria errata.
+- Il cruscotto ha eliminato vendite «duplicate» di propria iniziativa.
+- Il codice degli ordini accettava orari senza fuso.
+- Sull’intera serie lumo-cli ha impiegato più tempo di tutti.
+
+### Roadmap del benchmark
+
+- ◐ In corso: Verificare cifre e affermazioni dei report rifacendo i calcoli.
+- ✓ Fatto: Meno messaggi e meno tempo nella prova.
+- ◐ In corso: Aiutare Lumo a leggere le cifre piccole nelle immagini.
+- ○ Previsto: Rilevare date non valide nel codice e titoli senza stile nei documenti.
+
+[Vedi benchmark](https://brianidavide.github.io/lumo-cli/it/#benchmarktitle)
+
 ## Installazione e uso
 
-- [Installazione e comandi](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md): istruzioni per la versione v0.18.1 su attività pianificate, Proton Mail Bridge, plugin Proton, fornitori e chiavi API Lumo.
+- [Installazione e comandi](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md): istruzioni per la versione v0.18.2 su attività pianificate, Proton Mail Bridge, plugin Proton, fornitori e chiavi API Lumo.
 - [Versioni pubblicate](https://github.com/brianidavide/lumo-cli/releases): note di rilascio ed eseguibili autonomi per Linux, macOS e Windows.
 
 ## Documentazione tecnica
 
-- [Note sul protocollo](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/protocollo-lumo.md): accesso, cifratura della chat, quote e gestione delle immagini. In italiano.
-- [Guida ai plugin](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/plugin.md): come installare un plugin da una cartella, da un repository Git o da un marketplace e configurarlo per lumo-cli.
-- Il [benchmark degli agenti](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#benchmark) confronta i voti assegnati alla cieca a quattro agenti su dieci compiti e descrive il lavoro previsto.
-- [Roadmap](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/ROADMAP.md): tappe con relative date e limiti noti.
+- [Note sul protocollo](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/docs/protocollo-lumo.md): accesso, cifratura della chat, quote e gestione delle immagini. In italiano.
+- [Guida ai plugin](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/docs/plugin.md): come installare un plugin da una cartella, da un repository Git o da un marketplace e configurarlo per lumo-cli.
+- Il [benchmark degli agenti](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#benchmark) confronta i voti assegnati alla cieca a quattro agenti su dieci compiti e descrive il lavoro previsto.
+- [Roadmap](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/docs/ROADMAP.md): tappe con relative date e limiti noti.
 
 ## Progetto
 
@@ -24,6 +50,6 @@ La CLI funziona su Linux, macOS e Windows. Cifra il contenuto dei messaggi in og
 
 ## Domande frequenti
 
-- [lumo-cli è a pagamento o richiede crediti API?](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#with-an-api-key): La CLI è gratuita e open source. Per impostazione predefinita condivide la quota del piano con l’app web di Lumo. Se usi una chiave API Lumo, consumi crediti API.
-- [Chi gestisce la mia password Proton?](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#how-it-works): Accedi a Proton dal browser. Proton gestisce la password, l’autenticazione a due fattori e le passkey. La CLI riceve i token di sessione.
-- [Dove salva la CLI i miei token di accesso?](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#where-the-session-is-stored): La CLI usa macOS Keychain o Linux Secret Service quando disponibili. Su Windows o in assenza di un portachiavi, salva i token in ~/.config/lumo-cli/session.json. Per le chiavi API Lumo usa lo stesso archivio e, se salva su file, usa api-key.json. Esegui lumo-cli status per verificare quale archivio è in uso.
+- [lumo-cli è a pagamento o richiede crediti API?](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#with-an-api-key): La CLI è gratuita e open source. Per impostazione predefinita condivide la quota del piano con l’app web di Lumo. Se usi una chiave API Lumo, consumi crediti API.
+- [Chi gestisce la mia password Proton?](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#how-it-works): Accedi a Proton dal browser. Proton gestisce la password, l’autenticazione a due fattori e le passkey. La CLI riceve i token di sessione.
+- [Dove salva la CLI i miei token di accesso?](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#where-the-session-is-stored): La CLI usa macOS Keychain o Linux Secret Service quando disponibili. Su Windows o in assenza di un portachiavi, salva i token in ~/.config/lumo-cli/session.json. Per le chiavi API Lumo usa lo stesso archivio e, se salva su file, usa api-key.json. Esegui lumo-cli status per verificare quale archivio è in uso.

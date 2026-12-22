@@ -73,17 +73,17 @@
   {
    "tipo": "colore",
    "nome": "--colore-testo-debole",
-   "valore": "#8a8785",
-   "oklch": "oklch(0.625 0.005 56)",
+   "valore": "#8d8a88",
+   "oklch": "oklch(0.635 0.005 56)",
    "riga": 11,
    "fonte": "base: #909090 (aws-builder)",
    "nota": {
     "tipo": "scelta",
-    "testo": "variante più chiara di #706e6d (base: tailscale, pentagram) per stare sopra 4.5:1 sul fondo; per chi legge le note piccole"
+    "testo": "variante più chiara di #706e6d (base: tailscale, pentagram) per stare sopra 4.5:1 anche sulla superficie (4,63:1; 5,2:1 sul fondo); decisione del 13/12/2026, §8.5: l'accessibilità prima della fedeltà di un gradino"
    },
    "vicino": {
     "valore": "#909090",
-    "distanza": 0.028
+    "distanza": 0.019
    },
    "stile": null
   },
@@ -166,17 +166,17 @@
   {
    "tipo": "colore",
    "nome": "--colore-terminale-debole",
-   "valore": "#79797c",
-   "oklch": "oklch(0.577 0.005 286)",
+   "valore": "#7a7a7d",
+   "oklch": "oklch(0.580 0.005 286)",
    "riga": 21,
    "fonte": "grigio puro, senza tinta",
    "nota": {
     "tipo": "scelta",
-    "testo": "il testo attenuato (dim) della schermata reale"
+    "testo": "il testo attenuato (dim) della schermata reale, un gradino più chiaro per stare a 4,5:1 sul fondo del terminale; decisione del 13/12/2026, §8.5"
    },
    "vicino": {
     "valore": "#7a716e",
-    "distanza": 0.026
+    "distanza": 0.029
    },
    "stile": null
   },
@@ -403,7 +403,7 @@
    "tipo": "durata",
    "nome": "--durata-viaggio",
    "valore": "1600ms",
-   "riga": 99,
+   "riga": 101,
    "fonte": "nel campo misurato (75-6000 ms)",
    "nota": {
     "tipo": "scelta",
@@ -415,7 +415,7 @@
    "tipo": "durata",
    "nome": "--ritardo-vista",
    "valore": "200ms",
-   "riga": 100,
+   "riga": 102,
    "fonte": "nel campo misurato (75-6000 ms)",
    "nota": {
     "tipo": "scelta",
@@ -427,7 +427,7 @@
    "tipo": "durata",
    "nome": "--durata-copia",
    "valore": "2500ms",
-   "riga": 103,
+   "riga": 105,
    "fonte": "nel campo misurato (75-6000 ms)",
    "nota": null,
    "informativo": true
@@ -436,11 +436,40 @@
    "tipo": "durata",
    "nome": "--durata-errore",
    "valore": "6000ms",
-   "riga": 105,
+   "riga": 107,
    "fonte": "nel campo misurato (75-6000 ms)",
    "nota": {
     "tipo": "scelta",
     "testo": "l'errore di copia resta più della conferma, perché chi lo legge faccia in tempo a copiare a mano il testo che la pagina gli ha selezionato"
+   },
+   "informativo": true
+  },
+  {
+   "tipo": "colore",
+   "nome": "--colore-evidenza",
+   "valore": "#392c5c",
+   "oklch": "oklch(0.333 0.083 294)",
+   "riga": 110,
+   "fonte": "variante della tinta di #cfb8ff (dich-fashion)",
+   "nota": {
+    "tipo": "scelta",
+    "testo": "il violetto del terminale (visione, #8b5cf6) al 10% sulla superficie (provato al 16%: la riga pesava più della barra), mescolato in luce lineare; il fondo della riga di lumo-cli nella classifica e nella tabella per compito, perché chi cerca «noi» la trovi senza leggere i nomi"
+   },
+   "vicino": {
+    "valore": "#01255c",
+    "distanza": 0.081
+   },
+   "stile": null
+  },
+  {
+   "tipo": "durata",
+   "nome": "--durata-barra",
+   "valore": "1040ms",
+   "riga": 114,
+   "fonte": "nel campo misurato (75-6000 ms)",
+   "nota": {
+    "tipo": "scelta",
+    "testo": "40 celle × --battuta (26 ms), la barra si riempie al ritmo con cui il prompt si scrive nel primo schermo"
    },
    "informativo": true
   }

@@ -1,0 +1,1381 @@
+{
+ "scelta": "http://127.0.0.1:40671/index.html",
+ "adesso": "http://127.0.0.1:42607/index.html",
+ "attesa": 7000,
+ "ridotto": false,
+ "tolleranza": 1,
+ "esiti": [
+  {
+   "misura": "1440x900",
+   "y": 0,
+   "cose": 71,
+   "differenze": [],
+   "ammesse": [
+    {
+     "chi": "span «v0.4.0»",
+     "che": "MANCA",
+     "dettaglio": "era a 203.5,26.5, 48×18",
+     "ammessa": "il sito racconta la release v0.12.0: la versione nel marchio e nel banner è v0.12.0 (incarico 13)"
+    },
+    {
+     "chi": "span «Page language»",
+     "che": "COLORE",
+     "dettaglio": "rgb(138, 135, 133) → rgb(141, 138, 136)",
+     "ammessa": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-testo-debole #8a8785 → #8d8a88 (4,5:1 sulla superficie)"
+    },
+    {
+     "chi": "h1 «Unofficial terminal agent for Proton Lumo»",
+     "che": "MANCA",
+     "dettaglio": "era a 63.5,136, 527×249.5",
+     "ammessa": "titolo nuovo, testi di Codex per v0.12.0 (incarico 12): «lumo-cli, an unofficial terminal agent for Proton Lumo» (hero.title, senza «|»: richieste-testi.md)"
+    },
+    {
+     "chi": "span «|»",
+     "che": "MANCA",
+     "dettaglio": "era a 301,131, 18×72",
+     "ammessa": "il titolo nuovo non ha la barra «|»: era la forma del <title>, Codex ha dato una forma per l'h1 (richieste-testi.md, hero.title)"
+    },
+    {
+     "chi": "p «lumo-cli is an independent project with no affil»",
+     "che": "MANCA",
+     "dettaglio": "era a 63.5,409.5, 527×85.5",
+     "ammessa": "attacco nuovo, testi di Codex per v0.12.0 (incarico 12) (hero.lead)"
+    },
+    {
+     "chi": "a «Install for Linux, macOS or Windows»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 527→555.5 (+28,5)",
+     "ammessa": "l'attacco nuovo è di una riga più lungo: il pulsante scende di 28,5 px (hero.lead)"
+    },
+    {
+     "chi": "span «↓»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 540→568.5 (+28,5)",
+     "ammessa": "segue il pulsante di installazione (+28,5 px, hero.lead)"
+    },
+    {
+     "chi": "div.riga-comando",
+     "che": "SPOSTATO",
+     "dettaglio": "y 589→617.5 (+28,5)",
+     "ammessa": "segue l'attacco più lungo di una riga (+28,5 px, hero.lead)"
+    },
+    {
+     "chi": "code «npm install -g @brianidavide/lumo-cli»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 611.5→640 (+28,5)",
+     "ammessa": "il comando va a capo fra le parole invece di tagliarsi a 1024 (giudizio, problema 2)"
+    },
+    {
+     "chi": "button.copia",
+     "che": "SPOSTATO",
+     "dettaglio": "y 598→626.5 (+28,5)",
+     "ammessa": "segue il comando (+28,5 px, hero.lead)"
+    },
+    {
+     "chi": "svg.copia__icona",
+     "che": "SPOSTATO",
+     "dettaglio": "y 614→642.5 (+28,5)",
+     "ammessa": "segue il tasto di copia (+28,5 px, hero.lead)"
+    },
+    {
+     "chi": "h2 «An example of approving a file edit»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)",
+     "ammessa": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+    },
+    {
+     "chi": "span «lumo-max»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 175→199 (+24)",
+     "ammessa": "il banner ha ora una riga per elemento (banner__linea) per finire con «…» come fit() di screen.ts: stesso testo, stesso posto a vista (giudizio, problema 3)"
+    },
+    {
+     "chi": "span «lumo-max»",
+     "che": "MISURA",
+     "dettaglio": "607×72 → 607×24",
+     "ammessa": "il banner ha ora una riga per elemento (banner__linea) per finire con «…» come fit() di screen.ts: stesso testo, stesso posto a vista (giudizio, problema 3)"
+    },
+    {
+     "chi": "span «lumo-cli» #3",
+     "che": "SPOSTATO",
+     "dettaglio": "x 752.5→63.5 (-689), y 177→409.5 (+232,5)",
+     "ammessa": "è la parola «lumo-cli» dell'attacco nuovo (hero.lead), tenuta unita da .intero (incarico 11); il conteggio per nome le dà il posto del «lumo-cli» del banner, che non cambia"
+    },
+    {
+     "chi": "span «lumo-cli» #3",
+     "che": "MISURA",
+     "dettaglio": "72×20 → 74×28.5",
+     "ammessa": "è la parola «lumo-cli» dell'attacco nuovo (hero.lead), tenuta unita da .intero (incarico 11); il conteggio per nome le dà il posto del «lumo-cli» del banner, che non cambia"
+    },
+    {
+     "chi": "span «lumo-cli» #3",
+     "che": "CARATTERE",
+     "dettaglio": "JetBrains Mono 700 15px → Inter 400 19px",
+     "ammessa": "al telefono il titolo a 32 px (decisione 7)"
+    },
+    {
+     "chi": "span «lumo-cli» #3",
+     "che": "COLORE",
+     "dettaglio": "rgb(228, 228, 231) → rgb(163, 163, 163)",
+     "ammessa": "è la parola «lumo-cli» dell'attacco nuovo (hero.lead), tenuta unita da .intero (incarico 11); il conteggio per nome le dà il posto del «lumo-cli» del banner, che non cambia"
+    },
+    {
+     "chi": "span «v0.4.0» #2",
+     "che": "MANCA",
+     "dettaglio": "era a 833.5,177, 54×20",
+     "ammessa": "il sito racconta la release v0.12.0: la versione nel marchio e nel banner è v0.12.0 (incarico 13)"
+    },
+    {
+     "chi": "span «·»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)",
+     "ammessa": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+    },
+    {
+     "chi": "span «·» #2",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)",
+     "ammessa": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+    },
+    {
+     "chi": "span «~/project»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)",
+     "ammessa": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+    },
+    {
+     "chi": "span «/help commands · @file attach · ! shell · ⇧⇥ mod»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 225→223 (-2)",
+     "ammessa": "stessa ragione: la riga dei comandi finisce con «…» invece di tagliarsi (giudizio, problema 3)"
+    },
+    {
+     "chi": "span «/help commands · @file attach · ! shell · ⇧⇥ mod»",
+     "che": "MISURA",
+     "dettaglio": "567×20 → 607×24",
+     "ammessa": "stessa ragione: la riga dei comandi finisce con «…» invece di tagliarsi (giudizio, problema 3)"
+    },
+    {
+     "chi": "span «/help commands · @file attach · ! shell · ⇧⇥ mod»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)",
+     "ammessa": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+    },
+    {
+     "chi": "p «1 # Setup»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)",
+     "ammessa": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+    },
+    {
+     "chi": "p «Allow ? [ ]es / [ ]o / [ ]lways for edit / [ ] a»",
+     "che": "MISURA",
+     "dettaglio": "704×50 → 704×52",
+     "ammessa": "la domanda di permesso è quella del programma 0.12.0, con «[s]ave as a rule» (example.edit, testi di Codex per v0.12.0 (incarico 12)): è più lunga e va a capo in un altro punto; al telefono, con il titolo nuovo di tre righe (hero.title), la sessione sta più in alto e la domanda e il diff entrano nel primo schermo"
+    },
+    {
+     "chi": "span «◆»",
+     "che": "SPOSTATO",
+     "dettaglio": "x 655.5→76.5 (-579), y 553→716.5 (+163,5)",
+     "ammessa": "incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione"
+    },
+    {
+     "chi": "span «◆»",
+     "che": "MISURA",
+     "dettaglio": "9×24 → 8×21",
+     "ammessa": "incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione"
+    },
+    {
+     "chi": "span «◆»",
+     "che": "CARATTERE",
+     "dettaglio": "JetBrains Mono 400 15px → JetBrains Mono 400 13px",
+     "ammessa": "incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione"
+    },
+    {
+     "chi": "span «│»",
+     "che": "SPOSTATO",
+     "dettaglio": "x 752.5→228.5 (-524), y 553→716.5 (+163,5)",
+     "ammessa": "incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione"
+    },
+    {
+     "chi": "span «│»",
+     "che": "MISURA",
+     "dettaglio": "9×24 → 8×21",
+     "ammessa": "incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione"
+    },
+    {
+     "chi": "span «│»",
+     "che": "CARATTERE",
+     "dettaglio": "JetBrains Mono 400 15px → JetBrains Mono 400 13px",
+     "ammessa": "incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione"
+    },
+    {
+     "chi": "span «│»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)",
+     "ammessa": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+    },
+    {
+     "chi": "span «mode»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)",
+     "ammessa": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+    },
+    {
+     "chi": "span «(⇧⇥)»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)",
+     "ammessa": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+    },
+    {
+     "chi": "span «│» #2",
+     "che": "SPOSTATO",
+     "dettaglio": "x 904.5→494.5 (-410), y 553→716.5 (+163,5)",
+     "ammessa": "incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione"
+    },
+    {
+     "chi": "span «│» #2",
+     "che": "MISURA",
+     "dettaglio": "9×24 → 8×21",
+     "ammessa": "incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione"
+    },
+    {
+     "chi": "span «│» #2",
+     "che": "CARATTERE",
+     "dettaglio": "JetBrains Mono 400 15px → JetBrains Mono 400 13px",
+     "ammessa": "incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione"
+    },
+    {
+     "chi": "span «│» #2",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)",
+     "ammessa": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+    },
+    {
+     "chi": "span «▱▱▱▱»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)",
+     "ammessa": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+    },
+    {
+     "chi": "span «▱▱▱▱▱»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)",
+     "ammessa": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+    },
+    {
+     "chi": "span «README.md»",
+     "che": "COLORE",
+     "dettaglio": "rgb(138, 135, 133) → rgb(141, 138, 136)",
+     "ammessa": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-testo-debole #8a8785 → #8d8a88 (4,5:1 sulla superficie)"
+    },
+    {
+     "chi": "p «Enter to apply the edit or to keep the original »",
+     "che": "MANCA",
+     "dettaglio": "era a 638.5,666, 738×39",
+     "ammessa": "la nota sotto la sessione è quella nuova di Codex (demo.hint), testi di Codex per v0.12.0 (incarico 12)"
+    },
+    {
+     "chi": "code «y»",
+     "che": "MANCA",
+     "dettaglio": "era a 675.5,666, 8×18",
+     "ammessa": "il comando npm scende sotto la sessione al telefono (decisione 7)"
+    },
+    {
+     "chi": "code «n»",
+     "che": "MANCA",
+     "dettaglio": "era a 808.5,666, 8×18",
+     "ammessa": "il comando npm scende sotto la sessione al telefono (decisione 7)"
+    },
+    {
+     "chi": "code «/mode»",
+     "che": "MANCA",
+     "dettaglio": "era a 1147,666, 39×18",
+     "ammessa": "il comando npm scende sotto la sessione al telefono (decisione 7)"
+    },
+    {
+     "chi": "div#seguito",
+     "che": "MANCA",
+     "dettaglio": "era a 0,769, 1440×956.5",
+     "ammessa": "il segnaposto sotto il primo schermo è sostituito dalla pagina intera (incarico 09)"
+    },
+    {
+     "chi": "p «[direzione: sotto il primo schermo la pagina non»",
+     "che": "MANCA",
+     "dettaglio": "era a 63.5,847, 1313.5×19.5",
+     "ammessa": "la nota di lavoro nel primo schermo è tolta (giudizio, minore 11)"
+    },
+    {
+     "chi": "span «v0.18.1»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 203.5,26.5, 56×18",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "a «Install lumo-cli»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 528.5,27.5, 93×17",
+     "ammessa": "incarico 20: Install e il benchmark fra le voci visibili al computer (revisione, problema 9)"
+    },
+    {
+     "chi": "a «Agent benchmark»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 645.5,27.5, 118×17",
+     "ammessa": "incarico 20: Install e il benchmark fra le voci visibili al computer (revisione, problema 9)"
+    },
+    {
+     "chi": "h1 «, an unofficial terminal agent for Proton Lumo»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 63.5,136, 527×249.5",
+     "ammessa": "titolo nuovo, testi di Codex per v0.12.0 (incarico 12) (hero.title); «lumo-cli» resta in violetto nel suo span"
+    },
+    {
+     "chi": "p «is independent and unaffiliated with Proton. Rea»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 63.5,409.5, 527×114",
+     "ammessa": "attacco nuovo, testi di Codex per v0.12.0 (incarico 12) (hero.lead): una riga in più (28,5 px) a 1440 e 1024"
+    },
+    {
+     "chi": "a.stato-progetto.entra",
+     "che": "IN PIÙ",
+     "dettaglio": "a 63.5,707.5, 527×88.5",
+     "ammessa": "la riga di stato entra nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "span «lumo-cli v0.18.1»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 92.5,717.5, 128×17",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "span «/10»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 244.5,716.5, 242×21",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "span «[[TESTO: grade, 2 w.]]»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 244.5,716.5, 186×19",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "strong «8.6»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 438.5,717.5, 24×17",
+     "ammessa": "incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione: il voto, da benchmark.json"
+    },
+    {
+     "chi": "span «/4»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 76.5,741.5, 282×21",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "span «[[TESTO: {posto} of {totale}]]»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 76.5,741.5, 250×19",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "strong «2»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 334.5,742.5, 8×17",
+     "ammessa": "incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione: il posto, da benchmark.json"
+    },
+    {
+     "chi": "span «│» #3",
+     "che": "IN PIÙ",
+     "dettaglio": "a 366.5,741.5, 8×21",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "time «Dec 20, 2026»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 382.5,742.5, 96×17",
+     "ammessa": "incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione: la data della serie, da benchmark.json"
+    },
+    {
+     "chi": "span «│» #4",
+     "che": "IN PIÙ",
+     "dettaglio": "a 486.5,741.5, 8×21",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "span «[[TESTO: unofficial]]»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 76.5,766, 178×19",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "span «[[TESTO: see bench, 2 w.]]»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 343.5,766, 218×19",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "span «↓» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 569.5,767, 8×17",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "span «lumo-cli» #4",
+     "che": "IN PIÙ",
+     "dettaglio": "a 752.5,177, 72×20",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "span «v0.18.1» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 833.5,177, 63×20",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "button «s»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 808.5,457, 19×26",
+     "ammessa": "i tasti della domanda e la riga dei tasti al telefono (decisione 7)"
+    },
+    {
+     "chi": "span «◆» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 655.5,553, 9×24",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "span «│» #5",
+     "che": "IN PIÙ",
+     "dettaglio": "a 752.5,553, 9×24",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "span «│» #6",
+     "che": "IN PIÙ",
+     "dettaglio": "a 904.5,553, 9×24",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "p «Try y to apply the edit, n to decline, or switch»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 638.5,666, 738×19.5",
+     "ammessa": "nota sotto la sessione nuova, testi di Codex per v0.12.0 (incarico 12) (demo.hint)"
+    },
+    {
+     "chi": "section.tratto.tratto--terminale",
+     "che": "IN PIÙ",
+     "dettaglio": "a 0,860, 1440×464",
+     "ammessa": "il primo tratto della pagina intera, l'installazione"
+    }
+   ],
+   "stessa_cosa": [],
+   "in_movimento": [
+    "span «_»"
+   ],
+   "pixel_diversi_percento": 5.15,
+   "errori": []
+  },
+  {
+   "misura": "1366x640",
+   "y": 0,
+   "cose": 65,
+   "differenze": [],
+   "ammesse": [
+    {
+     "chi": "span «v0.4.0»",
+     "che": "MANCA",
+     "dettaglio": "era a 200,26.5, 48×18",
+     "ammessa": "il sito racconta la release v0.12.0: la versione nel marchio e nel banner è v0.12.0 (incarico 13)"
+    },
+    {
+     "chi": "span «Page language»",
+     "che": "COLORE",
+     "dettaglio": "rgb(138, 135, 133) → rgb(141, 138, 136)",
+     "ammessa": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-testo-debole #8a8785 → #8d8a88 (4,5:1 sulla superficie)"
+    },
+    {
+     "chi": "h1 «Unofficial terminal agent for Proton Lumo»",
+     "che": "MANCA",
+     "dettaglio": "era a 60,112, 499×137.5",
+     "ammessa": "titolo nuovo, testi di Codex per v0.12.0 (incarico 12): «lumo-cli, an unofficial terminal agent for Proton Lumo» (hero.title, senza «|»: richieste-testi.md)"
+    },
+    {
+     "chi": "span «|»",
+     "che": "MANCA",
+     "dettaglio": "era a 236,107, 13.5×54",
+     "ammessa": "il titolo nuovo non ha la barra «|»: era la forma del <title>, Codex ha dato una forma per l'h1 (richieste-testi.md, hero.title)"
+    },
+    {
+     "chi": "p «lumo-cli is an independent project with no affil»",
+     "che": "MANCA",
+     "dettaglio": "era a 60,265.5, 499×114",
+     "ammessa": "attacco nuovo, testi di Codex per v0.12.0 (incarico 12) (hero.lead)"
+    },
+    {
+     "chi": "h2 «An example of approving a file edit»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)",
+     "ammessa": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+    },
+    {
+     "chi": "span «lumo-max»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 151→175 (+24)",
+     "ammessa": "il banner ha ora una riga per elemento (banner__linea) per finire con «…» come fit() di screen.ts: stesso testo, stesso posto a vista (giudizio, problema 3)"
+    },
+    {
+     "chi": "span «lumo-max»",
+     "che": "MISURA",
+     "dettaglio": "567.5×72 → 567.5×24",
+     "ammessa": "il banner ha ora una riga per elemento (banner__linea) per finire con «…» come fit() di screen.ts: stesso testo, stesso posto a vista (giudizio, problema 3)"
+    },
+    {
+     "chi": "span «lumo-cli» #3",
+     "che": "SPOSTATO",
+     "dettaglio": "x 721→60 (-661), y 153→265.5 (+112,5)",
+     "ammessa": "è la parola «lumo-cli» dell'attacco nuovo (hero.lead), tenuta unita da .intero (incarico 11); il conteggio per nome le dà il posto del «lumo-cli» del banner, che non cambia"
+    },
+    {
+     "chi": "span «lumo-cli» #3",
+     "che": "MISURA",
+     "dettaglio": "72×20 → 74×28.5",
+     "ammessa": "è la parola «lumo-cli» dell'attacco nuovo (hero.lead), tenuta unita da .intero (incarico 11); il conteggio per nome le dà il posto del «lumo-cli» del banner, che non cambia"
+    },
+    {
+     "chi": "span «lumo-cli» #3",
+     "che": "CARATTERE",
+     "dettaglio": "JetBrains Mono 700 15px → Inter 400 19px",
+     "ammessa": "al telefono il titolo a 32 px (decisione 7)"
+    },
+    {
+     "chi": "span «lumo-cli» #3",
+     "che": "COLORE",
+     "dettaglio": "rgb(228, 228, 231) → rgb(163, 163, 163)",
+     "ammessa": "è la parola «lumo-cli» dell'attacco nuovo (hero.lead), tenuta unita da .intero (incarico 11); il conteggio per nome le dà il posto del «lumo-cli» del banner, che non cambia"
+    },
+    {
+     "chi": "span «v0.4.0» #2",
+     "che": "MANCA",
+     "dettaglio": "era a 802,153, 54×20",
+     "ammessa": "il sito racconta la release v0.12.0: la versione nel marchio e nel banner è v0.12.0 (incarico 13)"
+    },
+    {
+     "chi": "span «·»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)",
+     "ammessa": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+    },
+    {
+     "chi": "span «·» #2",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)",
+     "ammessa": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+    },
+    {
+     "chi": "span «~/project»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)",
+     "ammessa": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+    },
+    {
+     "chi": "span «/help commands · @file attach · ! shell · ⇧⇥ mod»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 201→199 (-2)",
+     "ammessa": "stessa ragione: la riga dei comandi finisce con «…» invece di tagliarsi (giudizio, problema 3)"
+    },
+    {
+     "chi": "span «/help commands · @file attach · ! shell · ⇧⇥ mod»",
+     "che": "MISURA",
+     "dettaglio": "567×20 → 567.5×24",
+     "ammessa": "stessa ragione: la riga dei comandi finisce con «…» invece di tagliarsi (giudizio, problema 3)"
+    },
+    {
+     "chi": "span «/help commands · @file attach · ! shell · ⇧⇥ mod»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)",
+     "ammessa": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+    },
+    {
+     "chi": "p «1 # Setup»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)",
+     "ammessa": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+    },
+    {
+     "chi": "p «Allow ? [ ]es / [ ]o / [ ]lways for edit / [ ] a»",
+     "che": "MISURA",
+     "dettaglio": "664.5×50 → 664.5×52",
+     "ammessa": "la domanda di permesso è quella del programma 0.12.0, con «[s]ave as a rule» (example.edit, testi di Codex per v0.12.0 (incarico 12)): è più lunga e va a capo in un altro punto; al telefono, con il titolo nuovo di tre righe (hero.title), la sessione sta più in alto e la domanda e il diff entrano nel primo schermo"
+    },
+    {
+     "chi": "span «◆»",
+     "che": "SPOSTATO",
+     "dettaglio": "x 624→73 (-551), y 529→564.5 (+35,5)",
+     "ammessa": "incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione"
+    },
+    {
+     "chi": "span «◆»",
+     "che": "MISURA",
+     "dettaglio": "9×24 → 8×21",
+     "ammessa": "incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione"
+    },
+    {
+     "chi": "span «◆»",
+     "che": "CARATTERE",
+     "dettaglio": "JetBrains Mono 400 15px → JetBrains Mono 400 13px",
+     "ammessa": "incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione"
+    },
+    {
+     "chi": "span «│»",
+     "che": "SPOSTATO",
+     "dettaglio": "x 721→225 (-496), y 529→564.5 (+35,5)",
+     "ammessa": "incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione"
+    },
+    {
+     "chi": "span «│»",
+     "che": "MISURA",
+     "dettaglio": "9×24 → 8×21",
+     "ammessa": "incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione"
+    },
+    {
+     "chi": "span «│»",
+     "che": "CARATTERE",
+     "dettaglio": "JetBrains Mono 400 15px → JetBrains Mono 400 13px",
+     "ammessa": "incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione"
+    },
+    {
+     "chi": "span «│»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)",
+     "ammessa": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+    },
+    {
+     "chi": "span «mode»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)",
+     "ammessa": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+    },
+    {
+     "chi": "span «(⇧⇥)»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)",
+     "ammessa": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+    },
+    {
+     "chi": "span «│» #2",
+     "che": "SPOSTATO",
+     "dettaglio": "x 873→491 (-382), y 529→564.5 (+35,5)",
+     "ammessa": "incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione"
+    },
+    {
+     "chi": "span «│» #2",
+     "che": "MISURA",
+     "dettaglio": "9×24 → 8×21",
+     "ammessa": "incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione"
+    },
+    {
+     "chi": "span «│» #2",
+     "che": "CARATTERE",
+     "dettaglio": "JetBrains Mono 400 15px → JetBrains Mono 400 13px",
+     "ammessa": "incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione"
+    },
+    {
+     "chi": "span «│» #2",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)",
+     "ammessa": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+    },
+    {
+     "chi": "span «▱▱▱▱»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)",
+     "ammessa": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+    },
+    {
+     "chi": "span «▱▱▱▱▱»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)",
+     "ammessa": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+    },
+    {
+     "chi": "span «README.md»",
+     "che": "COLORE",
+     "dettaglio": "rgb(138, 135, 133) → rgb(141, 138, 136)",
+     "ammessa": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-testo-debole #8a8785 → #8d8a88 (4,5:1 sulla superficie)"
+    },
+    {
+     "chi": "span «v0.18.1»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 200,26.5, 56×18",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "a «Install lumo-cli»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 458,27.5, 93×17",
+     "ammessa": "incarico 20: Install e il benchmark fra le voci visibili al computer (revisione, problema 9)"
+    },
+    {
+     "chi": "a «Agent benchmark»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 575,27.5, 118×17",
+     "ammessa": "incarico 20: Install e il benchmark fra le voci visibili al computer (revisione, problema 9)"
+    },
+    {
+     "chi": "h1 «, an unofficial terminal agent for Proton Lumo»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 60,112, 499×137.5",
+     "ammessa": "titolo nuovo, testi di Codex per v0.12.0 (incarico 12) (hero.title); «lumo-cli» resta in violetto nel suo span"
+    },
+    {
+     "chi": "p «is independent and unaffiliated with Proton. Rea»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 60,265.5, 499×114",
+     "ammessa": "attacco nuovo, testi di Codex per v0.12.0 (incarico 12) (hero.lead): una riga in più (28,5 px) a 1440 e 1024"
+    },
+    {
+     "chi": "a.stato-progetto.entra",
+     "che": "IN PIÙ",
+     "dettaglio": "a 60,555.5, 499×88.5",
+     "ammessa": "la riga di stato entra nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "span «lumo-cli v0.18.1»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 89,565.5, 128×17",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "span «/10»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 241,564.5, 242×21",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "span «[[TESTO: grade, 2 w.]]»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 241,564.5, 186×19",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "strong «8.6»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 435,565.5, 24×17",
+     "ammessa": "incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione: il voto, da benchmark.json"
+    },
+    {
+     "chi": "span «/4»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 73,589, 282×21",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "span «[[TESTO: {posto} of {totale}]]»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 73,589, 250×19",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "strong «2»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 331,590, 8×17",
+     "ammessa": "incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione: il posto, da benchmark.json"
+    },
+    {
+     "chi": "span «│» #3",
+     "che": "IN PIÙ",
+     "dettaglio": "a 363,589, 8×21",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "time «Dec 20, 2026»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 379,590, 96×17",
+     "ammessa": "incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione: la data della serie, da benchmark.json"
+    },
+    {
+     "chi": "span «│» #4",
+     "che": "IN PIÙ",
+     "dettaglio": "a 483,589, 8×21",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "span «[[TESTO: unofficial]]»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 73,614, 178×19",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "span «[[TESTO: see bench, 2 w.]]»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 312,614, 218×19",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "span «↓» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 538,615, 8×17",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "span «lumo-cli» #4",
+     "che": "IN PIÙ",
+     "dettaglio": "a 721,153, 72×20",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "span «v0.18.1» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 802,153, 63×20",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "button «s»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 840,433, 19×26",
+     "ammessa": "i tasti della domanda e la riga dei tasti al telefono (decisione 7)"
+    },
+    {
+     "chi": "span «◆» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 624,529, 9×24",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "span «│» #5",
+     "che": "IN PIÙ",
+     "dettaglio": "a 721,529, 9×24",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "span «│» #6",
+     "che": "IN PIÙ",
+     "dettaglio": "a 873,529, 9×24",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    }
+   ],
+   "stessa_cosa": [],
+   "in_movimento": [
+    "span «_»"
+   ],
+   "pixel_diversi_percento": 2.94,
+   "errori": []
+  },
+  {
+   "misura": "390x844",
+   "y": 0,
+   "cose": 32,
+   "differenze": [],
+   "ammesse": [
+    {
+     "chi": "span «v0.4.0»",
+     "che": "MANCA",
+     "dettaglio": "era a 92,26.5, 48×18",
+     "ammessa": "il sito racconta la release v0.12.0: la versione nel marchio e nel banner è v0.12.0 (incarico 13)"
+    },
+    {
+     "chi": "h1 «Unofficial terminal agent for Proton Lumo»",
+     "che": "MANCA",
+     "dettaglio": "era a 20,104, 350×112.5",
+     "ammessa": "titolo nuovo, testi di Codex per v0.12.0 (incarico 12): «lumo-cli, an unofficial terminal agent for Proton Lumo» (hero.title, senza «|»: richieste-testi.md)"
+    },
+    {
+     "chi": "span «lumo-cli» #2",
+     "che": "SPOSTATO",
+     "dettaglio": "y 100→77 (-23)",
+     "ammessa": "è il nome «lumo-cli» nel titolo: il titolo nuovo va a capo in un altro punto (hero.title, testi di Codex per v0.12.0 (incarico 12))"
+    },
+    {
+     "chi": "span «lumo-cli» #2",
+     "che": "MISURA",
+     "dettaglio": "136.5×44 → 122.5×39",
+     "ammessa": "è il nome «lumo-cli» nel titolo: il titolo nuovo va a capo in un altro punto (hero.title, testi di Codex per v0.12.0 (incarico 12))"
+    },
+    {
+     "chi": "span «lumo-cli» #2",
+     "che": "CARATTERE",
+     "dettaglio": "Inter 650 36px → Inter 650 32px",
+     "ammessa": "al telefono il titolo a 32 px (decisione 7)"
+    },
+    {
+     "chi": "span «|»",
+     "che": "MANCA",
+     "dettaglio": "era a 164.5,100, 11×44",
+     "ammessa": "il titolo nuovo non ha la barra «|»: era la forma del <title>, Codex ha dato una forma per l'h1 (richieste-testi.md, hero.title)"
+    },
+    {
+     "chi": "p «lumo-cli is an independent project with no affil»",
+     "che": "MANCA",
+     "dettaglio": "era a 20,240.5, 350×142.5",
+     "ammessa": "attacco nuovo, testi di Codex per v0.12.0 (incarico 12) (hero.lead)"
+    },
+    {
+     "chi": "a «Install for Linux, macOS or Windows»",
+     "che": "MANCA",
+     "dettaglio": "era a 20,415, 350×50",
+     "ammessa": "al telefono il comando principale scende sotto la sessione, appena sotto il primo schermo (decisione 7: prima la domanda)"
+    },
+    {
+     "chi": "span «↓»",
+     "che": "SPOSTATO",
+     "dettaglio": "x 331→349 (+18), y 428→304 (-124)",
+     "ammessa": "segue il pulsante di installazione (+28,5 px, hero.lead)"
+    },
+    {
+     "chi": "span «↓»",
+     "che": "MISURA",
+     "dettaglio": "14×24 → 8×17",
+     "ammessa": "incarico 20, al telefono: il pulsante «Install for…» lascia il posto al comando npm sopra la sessione (revisione, problema 8); la ↓ che resta è quella della striscia"
+    },
+    {
+     "chi": "span «↓»",
+     "che": "CARATTERE",
+     "dettaglio": "Inter 600 16px → JetBrains Mono 400 13px",
+     "ammessa": "incarico 20, al telefono: il pulsante «Install for…» lascia il posto al comando npm sopra la sessione (revisione, problema 8); la ↓ che resta è quella della striscia"
+    },
+    {
+     "chi": "span «↓»",
+     "che": "COLORE",
+     "dettaglio": "rgb(24, 23, 22) → rgb(192, 132, 252)",
+     "ammessa": "incarico 20, al telefono: il pulsante «Install for…» lascia il posto al comando npm sopra la sessione (revisione, problema 8); la ↓ che resta è quella della striscia"
+    },
+    {
+     "chi": "div.riga-comando",
+     "che": "SPOSTATO",
+     "dettaglio": "y 477→349 (-128)",
+     "ammessa": "segue l'attacco più lungo di una riga (+28,5 px, hero.lead)"
+    },
+    {
+     "chi": "code «npm install -g @brianidavide/lumo-cli»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 489→361 (-128)",
+     "ammessa": "il comando va a capo fra le parole invece di tagliarsi a 1024 (giudizio, problema 2)"
+    },
+    {
+     "chi": "button.copia",
+     "che": "SPOSTATO",
+     "dettaglio": "y 486→358 (-128)",
+     "ammessa": "segue il comando (+28,5 px, hero.lead)"
+    },
+    {
+     "chi": "svg.copia__icona",
+     "che": "SPOSTATO",
+     "dettaglio": "y 502→374 (-128)",
+     "ammessa": "segue il tasto di copia (+28,5 px, hero.lead)"
+    },
+    {
+     "chi": "div.finestra",
+     "che": "SPOSTATO",
+     "dettaglio": "y 591→431 (-160)",
+     "ammessa": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)"
+    },
+    {
+     "chi": "div.finestra",
+     "che": "MISURA",
+     "dettaglio": "350×416.5 → 350×477.5",
+     "ammessa": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)"
+    },
+    {
+     "chi": "h2 «An example of approving a file edit»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 600→440 (-160)",
+     "ammessa": "al telefono la sessione sale sopra i comandi (decisione 7)"
+    },
+    {
+     "chi": "h2 «An example of approving a file edit»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)",
+     "ammessa": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+    },
+    {
+     "chi": "span «lumo-max»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 645.5→486 (-159,5)",
+     "ammessa": "il banner ha ora una riga per elemento (banner__linea) per finire con «…» come fit() di screen.ts: stesso testo, stesso posto a vista (giudizio, problema 3)"
+    },
+    {
+     "chi": "span «◆»",
+     "che": "SPOSTATO",
+     "dettaglio": "x 37→33 (-4), y 646.5→229 (-417,5)",
+     "ammessa": "incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione"
+    },
+    {
+     "chi": "span «◆»",
+     "che": "MISURA",
+     "dettaglio": "8×17 → 8×21",
+     "ammessa": "incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione"
+    },
+    {
+     "chi": "span «◆»",
+     "che": "COLORE",
+     "dettaglio": "rgb(192, 132, 252) → rgb(139, 92, 246)",
+     "ammessa": "incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione"
+    },
+    {
+     "chi": "span «lumo-cli» #3",
+     "che": "SPOSTATO",
+     "dettaglio": "y 646.5→487 (-159,5)",
+     "ammessa": "è la parola «lumo-cli» dell'attacco nuovo (hero.lead), tenuta unita da .intero (incarico 11); il conteggio per nome le dà il posto del «lumo-cli» del banner, che non cambia"
+    },
+    {
+     "chi": "span «v0.4.0» #2",
+     "che": "MANCA",
+     "dettaglio": "era a 125,646.5, 48×17",
+     "ammessa": "il sito racconta la release v0.12.0: la versione nel marchio e nel banner è v0.12.0 (incarico 13)"
+    },
+    {
+     "chi": "span «·»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 667.5→507.5 (-160)",
+     "ammessa": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)",
+     "dentro": "div.finestra"
+    },
+    {
+     "chi": "span «·»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)",
+     "ammessa": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+    },
+    {
+     "chi": "span «ask»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 667.5→507.5 (-160)",
+     "ammessa": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)",
+     "dentro": "div.finestra"
+    },
+    {
+     "chi": "span «·» #2",
+     "che": "SPOSTATO",
+     "dettaglio": "y 667.5→507.5 (-160)",
+     "ammessa": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)",
+     "dentro": "div.finestra"
+    },
+    {
+     "chi": "span «·» #2",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)",
+     "ammessa": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+    },
+    {
+     "chi": "span «~/project»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 667.5→507.5 (-160)",
+     "ammessa": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)",
+     "dentro": "div.finestra"
+    },
+    {
+     "chi": "span «~/project»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)",
+     "ammessa": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+    },
+    {
+     "chi": "span «›»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 704→544.5 (-159,5)",
+     "ammessa": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)",
+     "dentro": "div.finestra"
+    },
+    {
+     "chi": "span «Change the README.md heading from “Setup” to “In»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 704→544.5 (-159,5)",
+     "ammessa": "il nome del file, segue il file"
+    },
+    {
+     "chi": "p «● read README.md»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 745→585 (-160)",
+     "ammessa": "il nome del file, segue il file"
+    },
+    {
+     "chi": "p «1 # Setup»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 765.5→606 (-159,5)",
+     "ammessa": "la riga del file, segue il file"
+    },
+    {
+     "chi": "p «1 # Setup»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)",
+     "ammessa": "decisione 5 del 13/12/2026 (decisioni-proprietario.md §8): --colore-terminale-debole #79797c → #7a7a7d (4,5:1 sul fondo del terminale)"
+    },
+    {
+     "chi": "p «● edit README.md»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 786.5→626.5 (-160)",
+     "ammessa": "il nome del file, segue il file"
+    },
+    {
+     "chi": "p «@@ -1,1 +1,1 @@»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 807→647.5 (-159,5)",
+     "ammessa": "a 1024 due righe in più (problema 1); al telefono la sessione sale sopra i comandi e ha la riga dei tasti (decisione 7)",
+     "dentro": "div.finestra"
+    },
+    {
+     "chi": "p «-# Setup»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 828→668 (-160)",
+     "ammessa": "la riga del file, segue il file"
+    },
+    {
+     "chi": "span «v0.18.1»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 92,26.5, 56×18",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "button.menu__pulsante",
+     "che": "IN PIÙ",
+     "dettaglio": "a 227,14, 44×44",
+     "ammessa": "il menu al telefono chiesto dal proprietario (decisione 7)"
+    },
+    {
+     "chi": "h1 «, an unofficial terminal agent for Proton Lumo»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 20,80, 350×100",
+     "ammessa": "titolo nuovo, testi di Codex per v0.12.0 (incarico 12) (hero.title); «lumo-cli» resta in violetto nel suo span"
+    },
+    {
+     "chi": "a.stato-progetto.entra",
+     "che": "IN PIÙ",
+     "dettaglio": "a 20,220, 350×113",
+     "ammessa": "la riga di stato entra nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "span «/10»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 49,229, 242×21",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "span «[[TESTO: grade, 2 w.]]»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 49,229, 186×19",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "strong «8.6»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 243,230, 24×17",
+     "ammessa": "incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione: il voto, da benchmark.json"
+    },
+    {
+     "chi": "span «│»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 299,229, 8×21",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "span «/4»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 33,253.5, 282×21",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "span «[[TESTO: {posto} of {totale}]]»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 33,253.5, 250×19",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "strong «2»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 291,254.5, 8×17",
+     "ammessa": "incarico 20 (21/12/2026): la striscia di stato nuova del primo schermo (coordinatore, struttura 1); lo strumento la accoppia ai segni uguali della riga di stato della sessione: il posto, da benchmark.json"
+    },
+    {
+     "chi": "span «│» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 323,253.5, 8×21",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "span «[[TESTO: unofficial]]»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 33,278.5, 178×19",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "span «[[TESTO: see bench, 2 w.]]»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 123,303, 218×19",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "span «◆» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 37,487, 8×17",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "span «v0.18.1» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 125,487, 56×17",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "p «+# Installation»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 37,689, 316×21",
+     "ammessa": "al telefono la sessione sta più in alto (titolo nuovo di tre righe, hero.title): una riga del diff in più dentro il primo schermo a scena finita"
+    },
+    {
+     "chi": "p «Allow ? [ ]es / [ ]o / [ ]lways for edit / [ ] a»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 37,710, 316×68.5",
+     "ammessa": "la domanda di permesso è quella del programma 0.12.0, con «[s]ave as a rule» (example.edit, testi di Codex per v0.12.0 (incarico 12)): è più lunga e va a capo in un altro punto; al telefono, con il titolo nuovo di tre righe (hero.title), la sessione sta più in alto e la domanda e il diff entrano nel primo schermo"
+    },
+    {
+     "chi": "span «?»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 37,712, 8×17",
+     "ammessa": "parti della domanda e della riga di stato che entrano nel primo schermo al telefono (decisione 7)"
+    },
+    {
+     "chi": "span «edit README.md»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 101,712, 112×17",
+     "ammessa": "il nome del file, segue il file"
+    },
+    {
+     "chi": "button «y»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 245,710, 18×23",
+     "ammessa": "i tasti della domanda e la riga dei tasti al telefono (decisione 7)"
+    },
+    {
+     "chi": "button «n»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 319,710, 18×23",
+     "ammessa": "i tasti della domanda e la riga dei tasti al telefono (decisione 7)"
+    },
+    {
+     "chi": "button «a»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 61,732.5, 18×23",
+     "ammessa": "i tasti della domanda e la riga dei tasti al telefono (decisione 7)"
+    },
+    {
+     "chi": "button «f»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 231,732.5, 18×23",
+     "ammessa": "i tasti della domanda e la riga dei tasti al telefono (decisione 7)"
+    },
+    {
+     "chi": "button «s»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 141,755.5, 18×23",
+     "ammessa": "i tasti della domanda e la riga dei tasti al telefono (decisione 7)"
+    },
+    {
+     "chi": "div.tasti",
+     "che": "IN PIÙ",
+     "dettaglio": "a 21,802.5, 348×61",
+     "ammessa": "la riga dei tasti y, n, a, f, ⇧⇥ di 44 px al telefono (decisione 7)"
+    },
+    {
+     "chi": "button «y» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 33,811.5, 50.5×44",
+     "ammessa": "i tasti della domanda e la riga dei tasti al telefono (decisione 7)"
+    },
+    {
+     "chi": "button «n» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 87.5,811.5, 50.5×44",
+     "ammessa": "i tasti della domanda e la riga dei tasti al telefono (decisione 7)"
+    },
+    {
+     "chi": "button «a» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 142.5,811.5, 50.5×44",
+     "ammessa": "i tasti della domanda e la riga dei tasti al telefono (decisione 7)"
+    },
+    {
+     "chi": "button «f» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 197,811.5, 50.5×44",
+     "ammessa": "i tasti della domanda e la riga dei tasti al telefono (decisione 7)"
+    },
+    {
+     "chi": "button «s» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 251.5,811.5, 50.5×44",
+     "ammessa": "i tasti della domanda e la riga dei tasti al telefono (decisione 7)"
+    },
+    {
+     "chi": "button «⇧⇥»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 306.5,811.5, 50.5×44",
+     "ammessa": "i tasti della domanda e la riga dei tasti al telefono (decisione 7)"
+    }
+   ],
+   "stessa_cosa": [],
+   "in_movimento": [
+    "span «_»"
+   ],
+   "pixel_diversi_percento": 26.54,
+   "errori": []
+  }
+ ],
+ "dichiarazioni_non_usate": [
+  {
+   "chi": "div.stato",
+   "che": [
+    "SPOSTATO"
+   ]
+  },
+  {
+   "chi": "npm install",
+   "che": [
+    "MISURA"
+   ]
+  },
+  {
+   "chi": "riga-comando",
+   "che": [
+    "MANCA"
+   ]
+  },
+  {
+   "chi": "copia",
+   "che": [
+    "MANCA"
+   ]
+  },
+  {
+   "chi": "div.file",
+   "che": [
+    "SPOSTATO",
+    "IN PIÙ"
+   ]
+  },
+  {
+   "chi": "# Setup",
+   "che": [
+    "IN PIÙ"
+   ]
+  },
+  {
+   "chi": "↓",
+   "che": [
+    "MANCA"
+   ]
+  },
+  {
+   "chi": "h2 «Install»",
+   "che": [
+    "IN PIÙ"
+   ]
+  },
+  {
+   "chi": "span «_»",
+   "che": [
+    "SPOSTATO"
+   ]
+  }
+ ],
+ "misurato": "2026-12-21T16:14:50.353Z"
+}

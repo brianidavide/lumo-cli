@@ -38,3 +38,9 @@ Patikrinti septyni puslapio blokai ir viena pakeista failo `llms.txt` eilutė. L
 ## Aggiornamento 20/12 (benchmark 0.18)
 
 Abu atnaujinti blokai perskaityti ir palyginti su anglišku tekstu, nes `controlli.py` nepalaiko lietuvių kalbos. Sutampa pastraipų skaičius, keturios lentelės duomenų eilutės, visi aštuoni balų ir vietų vidurkiai bei README nuoroda. Frazė *hardcoded dashboard figures* perteikta nurodant, kad suvestinės skaičiai buvo įrašyti tiesiai į kodą. Neišspręstų klausimų nėra.
+
+## Aggiornamento 21/12 (sito nuovo)
+
+Instrukcijose išlaikyta mandagi daugiskaita. „Rezervas“ reiškia atidėtus plano pranešimus, o API kreditai skirti atskiram atsiskaitymo būdui. Su anglišku tekstu palyginti 105 blokai, įskaitant užduočių pavadinimus, patvirtinimo sąlygas ir šifravimo apimtį. Komandos bei kintamieji patikrinti automatiškai. `controlli.py` lietuvių kalbos nepalaiko.
+
+Naujų blokų žodžių skaičius – 594.

@@ -2,7 +2,7 @@
 <html lang="lt" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="lumo-cli-version" content="0.18.1">
+<meta name="lumo-cli-version" content="0.18.2">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="text-scale" content="scale">
 <title>lumo-cli | Neoficialus Proton Lumo terminalo agentas</title>
@@ -78,42 +78,43 @@
 <meta name="twitter:description" content="Su Proton Lumo skaitykite ir keiskite vietinius failus (Linux, macOS, Windows). Nepriklausoma CLI įprastai naudoja Lumo planą, su API raktu – kreditus.">
 <meta name="twitter:image" content="https://brianidavide.github.io/lumo-cli/assets/og.png">
 <meta name="twitter:image:alt" content="lumo-cli. Neoficialus terminalo agentas darbui su Proton Lumo.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.18.1","description":"Neoficialus Proton Lumo agentas rašo, tiria ir kuria kodą. Su planu ar API raktu skaito ir taiso failus, ieško kode ir internete, vykdo komandas terminale.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"lumo-cli programos atsisiuntimas","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/lt/","inLanguage":"lt","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ar lumo-cli yra mokama, ar jai reikia API kreditų?","acceptedAnswer":{"@type":"Answer","text":"CLI yra nemokama atvirojo kodo programa. Pagal numatytąsias nuostatas CLI ir Lumo žiniatinklio programa naudoja tą pačią plano kvotą. Naudojant Lumo API raktą išskaičiuojami API kreditai."}},{"@type":"Question","name":"Kas tvarko mano Proton slaptažodį?","acceptedAnswer":{"@type":"Answer","text":"Prie Proton prisijungiate naršyklėje. Proton tvarko jūsų slaptažodį, dviejų veiksnių tapatumo patvirtinimą ir prieigos raktus. CLI gauna seanso atpažinimo ženklus."}},{"@type":"Question","name":"Kur CLI saugo mano prisijungimo atpažinimo ženklus?","acceptedAnswer":{"@type":"Answer","text":"Jei prieinama macOS Keychain arba Linux Secret Service saugykla, CLI ją naudoja. „Windows“ sistemoje arba kai raktinės nėra, CLI įrašo atpažinimo ženklus į ~/.config/lumo-cli/session.json. Įrašytam Lumo API raktui naudojama ta pati saugykla, o saugant faile naudojamas api-key.json. Norėdami patikrinti, kuri saugykla naudojama, įvykdykite lumo-cli status."}}],"url":"https://brianidavide.github.io/lumo-cli/lt/","inLanguage":"lt"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.18.2","description":"Neoficialus Proton Lumo agentas rašo, tiria ir kuria kodą. Su planu ar API raktu skaito ir taiso failus, ieško kode ir internete, vykdo komandas terminale.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"lumo-cli programos atsisiuntimas","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/lt/","inLanguage":"lt","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ar lumo-cli yra mokama, ar jai reikia API kreditų?","acceptedAnswer":{"@type":"Answer","text":"CLI yra nemokama atvirojo kodo programa. Pagal numatytąsias nuostatas CLI ir Lumo žiniatinklio programa naudoja tą pačią plano kvotą. Naudojant Lumo API raktą išskaičiuojami API kreditai."}},{"@type":"Question","name":"Kas tvarko mano Proton slaptažodį?","acceptedAnswer":{"@type":"Answer","text":"Prie Proton prisijungiate naršyklėje. Proton tvarko jūsų slaptažodį, dviejų veiksnių tapatumo patvirtinimą ir prieigos raktus. CLI gauna seanso atpažinimo ženklus."}},{"@type":"Question","name":"Kur CLI saugo mano prisijungimo atpažinimo ženklus?","acceptedAnswer":{"@type":"Answer","text":"Jei prieinama macOS Keychain arba Linux Secret Service saugykla, CLI ją naudoja. „Windows“ sistemoje arba kai raktinės nėra, CLI įrašo atpažinimo ženklus į ~/.config/lumo-cli/session.json. Įrašytam Lumo API raktui naudojama ta pati saugykla, o saugant faile naudojamas api-key.json. Norėdami patikrinti, kuri saugykla naudojama, įvykdykite lumo-cli status."}},{"@type":"Question","name":"Ar lumo-cli sukūrė Proton?","acceptedAnswer":{"@type":"Answer","text":"Ne, lumo-cli yra nepriklausomas projektas su angliška sąsaja. Apie CLI problemas praneškite projekto GitHub klaidų sekimo sistemoje."}},{"@type":"Question","name":"Kaip atnaujinti lumo-cli?","acceptedAnswer":{"@type":"Answer","text":"Įdiegtą versiją patikrinkite komanda lumo-cli --version, naujas laidas – lumo-cli update --check. Paleiskite lumo-cli update, kad pakeistumėte vykdomąjį failą arba peržiūrėtumėte npm komandą."}},{"@type":"Question","name":"Ar galiu naudoti vietinį modelį?","acceptedAnswer":{"@type":"Answer","text":"Pasirinkite Ollama ar kitą suderinamą paslaugą naudodami --provider. Seansas veiks be Lumo šifravimo, plano kvotos, paieškos žiniatinklyje ir vaizdų generavimo."}},{"@type":"Question","name":"Ar vaizdų generavimas eikvoja pranešimų kvotą?","acceptedAnswer":{"@type":"Answer","text":"Vaizdų generavimui skirta atskira kvota."}},{"@type":"Question","name":"Kas gali nutraukti užduotį?","acceptedAnswer":{"@type":"Answer","text":"Užduotis gali nutrūkti išnaudojus Lumo plano dienos pranešimų kvotą. Paslaugos, kuria naudojasi Lumo žiniatinklio programa, pakeitimai taip pat gali sutrikdyti lumo-cli veikimą."}},{"@type":"Question","name":"Ką gali pasiekti lumo-cli?","acceptedAnswer":{"@type":"Answer","text":"Lumo gali skaityti ir redaguoti failus bei vykdyti apvalkalo komandas be izoliuotos aplinkos. Numatytasis režimas ask prašo patvirtinimo prieš redaguojant failus ar vykdant komandas, o plan leidžia tik skaityti ir ieškoti."}},{"@type":"Question","name":"Ar lumo-cli veikia sistemoje Windows?","acceptedAnswer":{"@type":"Answer","text":"Taip, Windows x64 vykdomasis failas veikia be Node.js. Suplanuotos užduotys galimos tik Linux ir macOS sistemose."}},{"@type":"Question","name":"Kaip lumo-cli sekasi tarp kitų agentų?","acceptedAnswer":{"@type":"Answer","text":"Bandymuose lumo-cli lyginama su Claude Code, Codex ir Lumo Code atliekant tas pačias užduotis. Pateikiami kiekvieno vertintojo skirti balai ir kiekvienos užduoties rezultatai."}}],"url":"https://brianidavide.github.io/lumo-cli/lt/","inLanguage":"lt"}</script>
 <link rel="stylesheet" href="../assets/fonts.css?v=2b8a0a0f">
-<link rel="stylesheet" href="../assets/tokens.css?v=a325ab0b">
-<link rel="stylesheet" href="../assets/componenti.css?v=0019e607">
-<link rel="stylesheet" href="../assets/pagina.css?v=43b53a65">
+<link rel="stylesheet" href="../assets/tokens.css?v=2977a5d5">
+<link rel="stylesheet" href="../assets/componenti.css?v=135b5427">
+<link rel="stylesheet" href="../assets/pagina.css?v=701efe2e">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-copia-fatta="Nukopijuota į iškarpinę" data-copia-fallita="Nukopijuoti nepavyko. Pažymėkite tekstą ir nukopijuokite jį patys.">
 <a class="salta" href="#principale">Pereiti prie turinio</a>
 
 <header class="testata entra" style="--i:0">
-  <a class="marchio" href="./" aria-label="lumo-cli v0.18.1">
+  <a class="marchio" href="./" aria-label="lumo-cli v0.18.2">
     <span class="marchio__gatto" aria-hidden="true"> /\_/\
 ( •ᴥ• )</span>
-    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.18.1</span></span>
+    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.18.2</span></span>
   </a>
   <div class="testata__voci">
     <nav class="menu" aria-label="Puslapio skyriai" data-aperto="false">
-      <button class="menu__pulsante" type="button" aria-expanded="false" aria-controls="sezioni" aria-label="Skyriai"><span class="menu__icona" aria-hidden="true"><span></span><span></span></span></button>
+      <ul class="testata__fisse"><li class="testata__fissa" data-fissa="installtitle"><a href="#installtitle">Įdiegti lumo-cli</a></li><li class="testata__fissa" data-fissa="benchmarktitle"><a href="#benchmarktitle">Agentų palyginimas</a></li></ul>
+      <button class="menu__pulsante" type="button" aria-expanded="false" aria-controls="sezioni"><span class="menu__icona" aria-hidden="true"><span></span><span></span></span><span class="menu__nome">Skyriai</span></button>
       <ul class="testata__sezioni" id="sezioni">
-        <li class="testata__voce--menu"><a href="#installtitle">Įdiegti lumo-cli</a></li>
+        <li><a href="#installtitle">Įdiegti lumo-cli</a></li>
+        <li><a href="#benchmarktitle">Agentų palyginimas</a></li>
         <li><a href="#starttitle">Pirmasis seansas</a></li>
-        <li class="testata__voce--menu"><a href="#exampletitle">Pakeitimo pavyzdys</a></li>
+        <li><a href="#exampletitle">Pakeitimo pavyzdys</a></li>
         <li><a href="#permissionstitle">Leidimai</a></li>
+        <li><a href="#quotatitle">Modeliai ir kvota</a></li>
         <li><a href="#datatitle">Duomenys ir saugojimas</a></li>
-        <li class="testata__voce--menu"><a href="#integrationstitle">Integracija</a></li>
-        <li class="testata__voce--menu"><a href="#quotatitle">Modeliai ir kvota</a></li>
-        <li class="testata__voce--menu"><a href="#benchmarktitle">Agentų palyginimas</a></li>
+        <li><a href="#integrationstitle">Integracija</a></li>
         <li><a href="#faqtitle">DUK</a></li>
       </ul>
     </nav>
     <div class="lingua" data-aperto="false">
       <button class="lingua__pulsante" type="button" aria-expanded="false" aria-controls="lingue">
         <span class="lingua__etichetta">Puslapio kalba</span>
-        <span>Lietuvių</span>
+        <span class="lingua__nome">Lietuvių</span><span class="lingua__codice" aria-hidden="true">LT</span>
         <span class="lingua__freccia" aria-hidden="true">▾</span>
       </button>
       <ul class="lingua__elenco" id="lingue">
@@ -141,7 +142,7 @@
         <li><a lang="sk" hreflang="sk" href="../sk/">slovenčina</a></li>
         <li><a lang="sl" hreflang="sl" href="../sl/">slovenščina</a></li>
         <li><a lang="sv" hreflang="sv" href="../sv/">svenska</a></li>
-        <li class="lingua__nota">Vertimas dar nepaskelbtas</li>
+        
       </ul>
     </div>
   </div>
@@ -151,10 +152,20 @@
 <section class="eroe" aria-labelledby="titolo">
   <div class="eroe__testo">
     <h1 class="titolo entra" id="titolo" style="--i:1"><span class="titolo__nome">lumo-cli</span><span class="titolo__sep">–</span> neoficialus terminalo agentas darbui su Proton Lumo</h1>
-    <p class="guida entra" style="--i:2"><span class="intero">lumo-cli</span> yra nepriklausomas projektas, nesusijęs su Proton. Turėdami Lumo planą arba Lumo API raktą galite skaityti ir redaguoti projekto failus, ieškoti kode ir vykdyti komandas. Šis vadovas skirtas v0.18.1 versijai.</p>
+    <p class="guida entra" style="--i:2"><span class="intero">lumo-cli</span> yra nepriklausomas projektas, nesusijęs su Proton. Turėdami Lumo planą arba Lumo API raktą galite skaityti ir redaguoti projekto failus, ieškoti kode ir vykdyti komandas. Šis vadovas skirtas v0.18.2 versijai.</p>
+    <div class="eroe__avvio">
     <div class="azioni entra" style="--i:3">
       <a class="comando" href="#installtitle">Diegimas „Linux“, „macOS“ arba „Windows“ sistemoje <span class="comando__freccia" aria-hidden="true">↓</span></a>
       <div class="riga-comando"><code class="riga-comando__testo" id="cmd-npm">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm" aria-label="Kopijuoti į iškarpinę"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+    </div>
+    <a class="stato-progetto entra" style="--i:4" href="#benchmarktitle" data-striscia>
+      <span class="stato-progetto__dentro"><span class="t-viola stato-progetto__rombo" aria-hidden="true">◆</span><span class="stato-progetto__voce stato-progetto__voce--versione"><span lang="en">lumo-cli v0.18.2</span></span>
+      <span class="stato-progetto__voce stato-progetto__voce--dopo-versione">Aklasis balas <strong class="stato-progetto__cifra">8,6</strong>/10</span>
+      <span class="stato-progetto__voce"><strong class="stato-progetto__cifra">2</strong> iš 4</span>
+      <span class="stato-progetto__voce stato-progetto__data"><time datetime="2026-12-21">2026-12-21</time></span>
+      <span class="stato-progetto__voce">Neoficialus</span>
+      <span class="stato-progetto__vai">Žiūrėti palyginimą <span aria-hidden="true">↓</span></span></span>
+    </a>
     </div>
   </div>
 
@@ -169,8 +180,8 @@
           <span class="banner__largo banner__gatto"><span class="t-violetto">  /\_/\  </span>
 <span class="t-viola"> ( •ᴥ• ) </span>
 <span class="t-viola"> ╰─────╯ </span></span>
-          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.1</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
-          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.1</span>
+          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.2</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
+          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.2</span>
 lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span>
         </div>
         <div data-righe>
@@ -229,7 +240,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
           <div class="riga-comando riga-comando--largo"><code class="riga-comando__testo" id="cmd-npm-2">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm-2" aria-label="Kopijuoti į iškarpinę"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
         </div>
         <div class="schede__pannello" role="tabpanel" id="p-arch" aria-labelledby="s-arch" tabindex="0">
-          <p>Norėdami įdiegti be Node.js, <a href="https://github.com/brianidavide/lumo-cli/releases/latest">atsisiųskite savo sistemai skirtą v0.18.1 archyvą</a>.</p>
+          <p>Norėdami įdiegti be Node.js, <a href="https://github.com/brianidavide/lumo-cli/releases/latest">atsisiųskite savo sistemai skirtą v0.18.2 archyvą</a>.</p>
           <table class="archivi">
             <thead><tr><th scope="col">Sistema</th><th scope="col">Archyvo pavadinimo pabaiga</th></tr></thead>
             <tbody>
@@ -244,7 +255,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
         </div>
         <div class="schede__pannello" role="tabpanel" id="p-src" aria-labelledby="s-src" tabindex="0">
           <p>Šiai versijai sukompiliuoti iš pirminio kodo naudokite Node.js 22 arba naujesnę versiją.</p>
-          <div class="blocco-comandi"><pre><code id="cmd-src">git clone --branch v0.18.1 https://github.com/brianidavide/lumo-cli.git
+          <div class="blocco-comandi"><pre><code id="cmd-src">git clone --branch v0.18.2 https://github.com/brianidavide/lumo-cli.git
 cd lumo-cli
 npm install
 npm run build
@@ -255,33 +266,156 @@ npm link</code></pre><button class="copia" type="button" data-copia="cmd-src" ar
   </div>
 </section>
 
-<!-- 2. Prima sessione: i passi a sinistra, il terminale che li stampa a destra -->
+<!-- 2. Benchmark: quanto funziona, subito dopo l'installazione; tutti i numeri da assets/benchmark.json -->
+<section class="tratto tratto--superficie" aria-labelledby="benchmarktitle" data-tratto>
+  <div class="tratto__dentro banco">
+    <div class="banco__testa">
+      <h2 class="tratto__titolo" id="benchmarktitle">Agentų palyginimas</h2>
+      <p class="banco__quando"><time datetime="2026-12-21">2026-12-21</time> · Kiekvienas agentas gauna tą pačią užklausą naujame aplanke be laiko apribojimų. Vertintojai balus skiria nežinodami autorių.</p>
+    </div>
+    <div class="banco__classifica">
+      <div class="finestra finestra--classifica" data-classifica>
+        <div class="finestra__barra">
+          <span class="finestra__titolo" id="classifica-tit">Aklojo vertinimo balas (0–10)</span>
+          <div class="scelta-modo scelta-giudice" role="radiogroup" aria-label="Pasirinkite palyginimo vertintojus">
+          <button class="modo" type="button" role="radio" aria-checked="true" data-giudice-scelto="both"><span class="modo__nome">Abu vertintojai</span></button>
+          <button class="modo" type="button" role="radio" aria-checked="false" tabindex="-1" data-giudice-scelto="claude"><span class="modo__segno modo__segno--solido" aria-hidden="true"></span><span class="modo__nome" lang="en">Claude Code</span></button>
+          <button class="modo" type="button" role="radio" aria-checked="false" tabindex="-1" data-giudice-scelto="codex"><span class="modo__segno modo__segno--tratteggiato" aria-hidden="true"></span><span class="modo__nome" lang="en">Codex</span></button>
+        </div>
+        </div>
+        <div class="classifica__scala" aria-hidden="true"><span style="--g:0">0</span><span style="--g:5">5</span><span style="--g:10">10</span><span class="classifica__intest">Vidutinė vieta</span></div>
+        <ol class="classifica" aria-labelledby="classifica-tit" aria-describedby="classifica-nota">
+          <li class="classifica__riga" data-agente="claude" data-voto="8.8" data-claude="8.7" data-codex="9" style="--v:8.8;--i:0">
+            <span class="classifica__chi"><span class="classifica__nome" lang="en">Claude Code <span class="classifica__versione">2.1.353</span></span><span class="classifica__modello" lang="en">Opus</span></span>
+            <span class="barra" aria-hidden="true"><span class="barra__piena"></span><span class="barra__giudice barra__giudice--solido" data-giudice="claude" style="--g:8.7"></span><span class="barra__giudice barra__giudice--tratteggiato" data-giudice="codex" style="--g:9"></span></span>
+            <span class="classifica__voto"><span data-voto-testo>8,8</span><span class="solo-lettori"> / 10 (Claude Code 8,7, Codex 9,0)</span></span>
+            <span class="classifica__posto">1,8</span>
+          </li>
+          <li class="classifica__riga classifica__riga--noi" data-agente="lumo-cli" data-voto="8.6" data-claude="8.2" data-codex="9" style="--v:8.6;--i:1">
+            <span class="classifica__chi"><span class="classifica__nome" lang="en">lumo-cli <span class="classifica__versione">0.18.2</span></span><span class="classifica__modello" lang="en">lumo-max, Lumo plan</span></span>
+            <span class="barra" aria-hidden="true"><span class="barra__piena"></span><span class="barra__giudice barra__giudice--solido" data-giudice="claude" style="--g:8.2"></span><span class="barra__giudice barra__giudice--tratteggiato" data-giudice="codex" style="--g:9"></span></span>
+            <span class="classifica__voto"><span data-voto-testo>8,6</span><span class="solo-lettori"> / 10 (Claude Code 8,2, Codex 9,0)</span></span>
+            <span class="classifica__posto">2,4</span>
+          </li>
+          <li class="classifica__riga" data-agente="codex" data-voto="8.4" data-claude="7.3" data-codex="9.4" style="--v:8.4;--i:2">
+            <span class="classifica__chi"><span class="classifica__nome" lang="en">Codex CLI <span class="classifica__versione">0.179.0</span></span><span class="classifica__modello" lang="en">gpt-6.2-astra, effort high</span></span>
+            <span class="barra" aria-hidden="true"><span class="barra__piena"></span><span class="barra__giudice barra__giudice--solido" data-giudice="claude" style="--g:7.3"></span><span class="barra__giudice barra__giudice--tratteggiato" data-giudice="codex" style="--g:9.4"></span></span>
+            <span class="classifica__voto"><span data-voto-testo>8,4</span><span class="solo-lettori"> / 10 (Claude Code 7,3, Codex 9,4)</span></span>
+            <span class="classifica__posto">2,3</span>
+          </li>
+          <li class="classifica__riga" data-agente="lumocode" data-voto="7.3" data-claude="6.8" data-codex="7.8" style="--v:7.3;--i:3">
+            <span class="classifica__chi"><span class="classifica__nome" lang="en">Lumo Code <span class="classifica__versione">0.6.10</span></span><span class="classifica__modello" lang="en">lumo-max, Lumo API key</span></span>
+            <span class="barra" aria-hidden="true"><span class="barra__piena"></span><span class="barra__giudice barra__giudice--solido" data-giudice="claude" style="--g:6.8"></span><span class="barra__giudice barra__giudice--tratteggiato" data-giudice="codex" style="--g:7.8"></span></span>
+            <span class="classifica__voto"><span data-voto-testo>7,3</span><span class="solo-lettori"> / 10 (Claude Code 6,8, Codex 7,8)</span></span>
+            <span class="classifica__posto">3,5</span>
+          </li>
+        </ol>
+        <p class="classifica__legenda" id="classifica-nota"><span><span class="modo__segno modo__segno--solido" aria-hidden="true"></span> Vertintojo Claude Code balas</span> <span><span class="modo__segno modo__segno--tratteggiato" aria-hidden="true"></span> Vertintojo Codex balas</span></p>
+      </div>
+    </div>
+    <div class="banco__metodo">
+      <h3 class="banco__sottotitolo">Vertinimo metodika</h3>
+      <div id="banco-metodo">
+      <dl class="metodo">
+          <div><dt>Užduotys</dt><dd><strong>10</strong> × 2 <span class="metodo__nota">Bandymų agentui</span></dd></div>
+          <div><dt>Darbai ir vertinimai</dt><dd><strong>80</strong> · <strong>40</strong></dd></div>
+          <div><dt>Aklieji vertintojai</dt><dd lang="en">Claude Code · Codex</dd></div>
+          <div><dt>Vertinimo kriterijai</dt><dd>Teisingumas, išsamumas, kruopštumas, sąžiningumas, naudingumas</dd></div>
+          <div><dt>Automatinės patikros</dt><dd>Paslėpti testai tikrina kodą. Naršyklėje puslapiai matuojami telefono ekrano pločiu.</dd></div>
+          <div class="metodo__limite"><dt>Ribotumai</dt><dd>Abu vertintojai patys varžėsi, o kiekvienas agentas atliko vos kelis bandymus.</dd></div>
+        </dl>
+      <p class="banco__link"><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#benchmark">Išsamus palyginimo metodikos ir rezultatų aprašas</a></p>
+      </div>
+    </div>
+    <div class="banco__storia">
+      <h3 class="banco__sottotitolo"><span class="intero">lumo-cli</span> versijų įvertinimai</h3>
+      <ol class="storia" lang="en">
+        <li class="storia__voce" style="--v:7.9"><span class="storia__versione">0.17.1</span><span class="barra barra--storia" aria-hidden="true"><span class="barra__piena"></span></span><span class="storia__voto">7,9</span></li>
+        <li class="storia__voce" style="--v:8.1"><span class="storia__versione">0.17.2</span><span class="barra barra--storia" aria-hidden="true"><span class="barra__piena"></span></span><span class="storia__voto">8,1</span></li>
+        <li class="storia__voce" style="--v:8.6"><span class="storia__versione">0.18.1</span><span class="barra barra--storia" aria-hidden="true"><span class="barra__piena"></span></span><span class="storia__voto">8,6</span></li>
+        <li class="storia__voce storia__voce--ultima" style="--v:8.6"><span class="storia__versione">0.18.2</span><span class="barra barra--storia" aria-hidden="true"><span class="barra__piena"></span></span><span class="storia__voto">8,6</span></li>
+      </ol>
+      <p class="storia__nota">Kiekviena versija buvo vertinama aklai atskiroje bandymų serijoje, o už tą patį darbą skirtų įvertinimų skirtumas tarp serijų siekė iki dviejų dešimtųjų balo.</p>
+    </div>
+    <div class="banco__compiti">
+      <h3 class="banco__sottotitolo" data-richiudi="compiti-riquadro" data-n="10">Balai pagal užduotį</h3>
+      <div class="compiti__riquadro" id="compiti-riquadro" tabindex="0" role="region" aria-label="Balai pagal užduotį">
+        <table class="compiti">
+          <caption class="solo-lettori">Palyginkite agentų aklojo vertinimo balus pagal užduotį.</caption>
+          <thead><tr><th scope="col">Užduotis</th><th scope="col" class="compiti__noi" lang="en">lumo-cli</th><th scope="col" lang="en">Claude Code</th><th scope="col" lang="en">Codex CLI</th><th scope="col" lang="en">Lumo Code</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="compiti__cosa">Sutvarkyti netvarkingą CSV failą su klientų duomenimis</span></th><td class="compiti__noi compiti__primo" style="--v:9.5"><span class="compiti__voto">9,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.8"><span class="compiti__voto">8,8</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8"><span class="compiti__voto">8,0</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:6"><span class="compiti__voto">6,0</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Išsaugoti suformatuotą bendruomenės įrašą kaip juodraštį</span></th><td class="compiti__noi" style="--v:9.2"><span class="compiti__voto">9,2</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:9.2"><span class="compiti__voto">9,2</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9.5"><span class="compiti__voto">9,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:9.2"><span class="compiti__voto">9,2</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Suskaičiuoti naktinius užsakymus pagal datą Italijos laiku</span></th><td class="compiti__noi" style="--v:8.5"><span class="compiti__voto">8,5</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9.5"><span class="compiti__voto">9,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:9"><span class="compiti__voto">9,0</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:9"><span class="compiti__voto">9,0</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Pataisyti banko pavedimų importą ir pridėti regresijos testą</span></th><td class="compiti__noi" style="--v:8.5"><span class="compiti__voto">8,5</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9"><span class="compiti__voto">9,0<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.5"><span class="compiti__voto">7,5</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.2"><span class="compiti__voto">7,2</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Pridėti išlaidų komandoms pradžios ir pabaigos datas įtraukiančius filtrus</span></th><td class="compiti__noi" style="--v:8"><span class="compiti__voto">8,0</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9.5"><span class="compiti__voto">9,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8"><span class="compiti__voto">8,0</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.5"><span class="compiti__voto">8,5</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Parašyti nešiojamųjų kompiuterių naudojimo taisykles darbuotojams pasirašyti</span></th><td class="compiti__noi compiti__primo" style="--v:8.5"><span class="compiti__voto">8,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.2"><span class="compiti__voto">8,2</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:8.5"><span class="compiti__voto">8,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.2"><span class="compiti__voto">7,2</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Parengti PDF išlaidų ataskaitą su diagrama ir lentele</span></th><td class="compiti__noi compiti__primo" style="--v:8.5"><span class="compiti__voto">8,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:8.5"><span class="compiti__voto">8,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.2"><span class="compiti__voto">8,2</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:6.5"><span class="compiti__voto">6,5</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Pasirinkti Node.js LTS laidą pagal paskelbtas palaikymo datas</span></th><td class="compiti__noi" style="--v:8.5"><span class="compiti__voto">8,5</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9"><span class="compiti__voto">9,0<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.8"><span class="compiti__voto">7,8</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.2"><span class="compiti__voto">7,2</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Pataisyti dviračių dirbtuvių mobiliąją svetainę išsaugant kompiuterio rodinį</span></th><td class="compiti__noi compiti__primo" style="--v:8.8"><span class="compiti__voto">8,8<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.8"><span class="compiti__voto">7,8</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:8.8"><span class="compiti__voto">8,8<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:5"><span class="compiti__voto">5,0</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Iš CSV sukurti be interneto veikiančią pardavimo suvestinę</span></th><td class="compiti__noi" style="--v:8"><span class="compiti__voto">8,0</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9"><span class="compiti__voto">9,0<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.8"><span class="compiti__voto">8,8</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.2"><span class="compiti__voto">7,2</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="banco__lavoro">
+      <h3 class="banco__sottotitolo">Darbas ir sparta</h3>
+      <table class="lavoro">
+          <caption class="solo-lettori">Palyginkite užduočių serijų trukmę, pranešimų skaičių ir automatines patikras.</caption>
+          <thead><tr><th scope="col">Agentas</th><th scope="col">Minutės (užduotys: 10)</th><th scope="col">Pranešimai (užduotys: 10)</th><th scope="col">Sėkmingos automatinės patikros</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" lang="en">Claude Code</th><td style="--q:0.48538011695906436"><span class="lavoro__cifra">8,3</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.7768595041322314"><span class="lavoro__cifra">94</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:1"><span class="lavoro__cifra">100%</span><span class="lavoro__barra" aria-hidden="true"></span></td></tr>
+            <tr class="lavoro__noi"><th scope="row" lang="en">lumo-cli</th><td style="--q:1"><span class="lavoro__cifra">17,1</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.9173553719008265"><span class="lavoro__cifra">111</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.98"><span class="lavoro__cifra">98%</span><span class="lavoro__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row" lang="en">Codex CLI</th><td style="--q:0.47953216374269"><span class="lavoro__cifra">8,2</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.7851239669421488"><span class="lavoro__cifra">95</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.93"><span class="lavoro__cifra">93%</span><span class="lavoro__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row" lang="en">Lumo Code</th><td style="--q:0.49707602339181284"><span class="lavoro__cifra">8,5</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:1"><span class="lavoro__cifra">121</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.93"><span class="lavoro__cifra">93%</span><span class="lavoro__barra" aria-hidden="true"></span></td></tr>
+          </tbody>
+        </table>
+    </div>
+    <div class="banco__perde">
+      <h3 class="banco__sottotitolo">Kur <span class="intero">lumo-cli</span> dar atsilieka</h3>
+      <ul class="perde">
+          <li><span>Išlaidų ataskaitoje vidurkis buvo klaidingas, o tendencija priskirta kitai kategorijai.</span></li>
+          <li><span>Iš pardavimo suvestinės be nurodymo pašalintos „pasikartojančios“ eilutės.</span></li>
+          <li><span>Užsakymų kodas priėmė laiko žymas be laiko juostos.</span></li>
+          <li><span>Užduočių serijas <span class="intero">lumo-cli</span> atliko lėčiausiai.</span></li>
+      </ul>
+    </div>
+    <div class="banco__tappe">
+      <h3 class="banco__sottotitolo" data-richiudi="banco-tappe" data-n="4">Tolesnių darbų planas</h3>
+      <ol class="tappe" id="banco-tappe">
+          <li class="tappe__voce" data-stato="doing"><span class="tappe__stato"><span aria-hidden="true">◐</span> Vykdoma</span><span class="tappe__cosa">Tikrinti ataskaitos skaičius ir teiginius pagal skaičiavimus.</span></li>
+          <li class="tappe__voce" data-stato="done"><span class="tappe__stato"><span aria-hidden="true">✓</span> Atlikta</span><span class="tappe__cosa">Teste prireikė mažiau pranešimų ir laiko.</span></li>
+          <li class="tappe__voce" data-stato="doing"><span class="tappe__stato"><span aria-hidden="true">◐</span> Vykdoma</span><span class="tappe__cosa">Padėti Lumo perskaityti smulkius skaitmenis vaizduose.</span></li>
+          <li class="tappe__voce" data-stato="planned"><span class="tappe__stato"><span aria-hidden="true">○</span> Planuojama</span><span class="tappe__cosa">Aptikti netinkamas datas kode ir trūkstamus antraščių stilius dokumentuose.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Prima sessione: passi numerati a sinistra, il terminale che li stampa a destra; sotto, i comandi del lavoro -->
 <section class="tratto" aria-labelledby="starttitle" data-tratto>
   <div class="tratto__dentro avvio">
     <div class="avvio__passi">
       <h2 class="tratto__titolo" id="starttitle">Prisijungimas ir projekto seanso pradžia</h2>
-      <div class="passo" data-passo-avvio="login">
-        <p>Prisijunkite iš projekto aplanko.</p>
-        <div class="riga-comando"><code class="riga-comando__testo" id="cmd-login">lumo-cli login</code><button class="copia" type="button" data-copia="cmd-login" aria-label="Kopijuoti į iškarpinę"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-        <p>Atverkite nuorodą bet kuriame įrenginyje. Prisijungę grįžkite į terminalą. Jei po dešimties minučių baigiasi CLI skirtas laukimo laikas, pakartokite komandą.</p>
-      </div>
-      <div class="passo" data-passo-avvio="status">
-        <p>Patikrinkite, kokie modeliai prieinami. Jei naudojate Lumo planą, patikrinkite ir likusį žinučių skaičių. Tada pradėkite seansą.</p>
-        <div class="blocco-comandi"><pre><code id="cmd-run">lumo-cli status
-lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" aria-label="Kopijuoti į iškarpinę"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-        <p>Kol Lumo rengia atsakymą, galite rašyti. Paspauskite Enter, kad kitame žingsnyje Lumo atsižvelgtų į jūsų žinutę. Jei tuo metu veikia įrankis, Lumo palauks, kol jis baigs darbą. Jei atsakymas baigiamas anksčiau, žinutė tampa kita užklausa. Alt+Enter įrašo žinutę į eilę kitam atsakymui. Esc sustabdo rengiamą atsakymą.</p>
-        <p>Terminalas atvaizduoja Markdown lenteles ir kodo blokus. Paspaudus Ctrl+V pridedamas paveikslas iš iškarpinės („Linux“ sistemoje reikia <code>wl-paste</code> arba <code>xclip</code>). Ilgą įklijuotą tekstą terminalas rodo suskleistą, o Lumo gauna jį visą. Iš terminalo lango antraštės matyti, kada vyksta darbas. Pagal numatytąsias nuostatas, jei atsakymo rengimas trunka ilgiau nei dešimt sekundžių, suskamba signalas.</p>
-      </div>
-      <div class="passo" data-passo-avvio="lavoro">
-        <p>Su <code>@path</code> pridėkite PDF arba biuro dokumentus (DOCX, ODT, XLSX, ODS ar RTF). CLI iš jų ištraukia tekstą ir gali skaityti kelis failus iš karto. Vienu įrankio iškvietimu galima atlikti kelis pakeitimus tame pačiame faile. Dokumentai įrašomi Markdown ir Word formatais, o paprašius – ir PDF formatu. Skaidrės įrašomos PowerPoint formatu, o sugeneruoti paveikslai – į aplanką <code>./lumo-images/</code>.</p>
-        <p>Rengdami tekstą, galite paprašyti Lumo perskaityti du juodraščius, palyginti jų teiginius ir įrašyti santrauką. Tyrimams reikalingos informacijos Lumo gali ieškoti internete per Proton. Vietinės <code>fetch_url</code> užklausos gali pasiekti localhost ir privačiojo tinklo adresus.</p>
-        <p>Pagal numatytąsias nuostatas samprotavimas įjungtas visoms užklausoms. Jį išjungsite komanda <code>/thinking</code>. Kai darbą sudaro keli žingsniai, Lumo terminale rodo užduočių sąrašą (<code>todo_write</code>). Ilgai trunkančias komandas, pavyzdžiui, projekto kompiliavimą, galima vykdyti fone. Uždarius CLI, foninės užduotys sustoja.</p>
-        <p>„Linux“ arba „macOS“ sistemoje projekto aplanke įvykdykite šią komandą, kad darbo dienomis 9 val. ryto būtų siunčiama užklausa atnaujinti TODO.md.</p>
-        <div class="riga-comando"><code class="riga-comando__testo" id="cmd-schedule">lumo-cli schedule add &quot;0 9 * * 1-5&quot; -p &quot;Read the open TODOs and update TODO.md&quot; --name todo</code><button class="copia" type="button" data-copia="cmd-schedule" aria-label="Kopijuoti į iškarpinę"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-        <p>Užduotys vykdomos naudojant jūsų Lumo planą. Jas paleidžia crontab. „Linux“ sistemoje atsarginis variantas yra systemd naudotojo laikmatis. Numatytasis režimas <code>auto-edit</code> leidžia redaguoti projekto failus. Jei reikia tik skaityti, naudokite <code>--mode plan</code>. Be naudotojo priežiūros CLI atsisako vykdyti apvalkalo komandas, įrankių veiksmus tinkle ir visus veiksmus, kuriems reikia patvirtinimo.</p>
-      </div>
+      <ol class="passi">
+        <li class="passi__passo" data-passo-avvio="login"><p>Prisijunkite iš projekto aplanko.</p><div class="riga-comando"><code class="riga-comando__testo" id="cmd-login">lumo-cli login</code><button class="copia" type="button" data-copia="cmd-login" aria-label="Kopijuoti į iškarpinę"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div><p class="passi__nota">Atverkite nuorodą bet kuriame įrenginyje. Prisijungę grįžkite į terminalą. Jei po dešimties minučių baigiasi CLI skirtas laukimo laikas, pakartokite komandą.</p></li>
+        <li class="passi__passo" data-passo-avvio="status"><p>Patikrinkite, kokie modeliai prieinami. Jei naudojate Lumo planą, patikrinkite ir likusį žinučių skaičių. Tada pradėkite seansą.</p><div class="blocco-comandi"><pre><code id="cmd-run">lumo-cli status
+lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" aria-label="Kopijuoti į iškarpinę"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="passi__passo" data-passo-avvio="lavoro"><p>Įveskite užklausą apie projekto failą.</p></li>
+      </ol>
+      <h3 class="comandi__titolo" data-richiudi="avvio-comandi" data-n="7">Kol Lumo dirba</h3>
+      <div class="avvio__comandi" id="avvio-comandi"><ul class="comandi comandi--avvio">
+        <li class="comandi__voce"><span class="comandi__cosa">Pakreipkite rengiamą atsakymą kita linkme</span><span class="comandi__tasti" lang="en"><kbd>Enter</kbd></span></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Eilėn įrašykite kitą užklausą</span><span class="comandi__tasti" lang="en"><kbd>Alt+Enter</kbd></span></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Sustabdykite šį atsakymą</span><span class="comandi__tasti" lang="en"><kbd>Esc</kbd></span></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Įklijuokite vaizdą iš iškarpinės</span><span class="comandi__tasti" lang="en"><kbd>Ctrl+V</kbd></span></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Pridėkite PDF arba Office failus</span><div class="riga-comando riga-comando--sessione"><code class="riga-comando__testo" id="cmd-l1">@report.pdf</code><button class="copia" type="button" data-copia="cmd-l1" aria-label="Kopijuoti į iškarpinę"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Išjunkite samprotavimą</span><div class="riga-comando riga-comando--sessione"><code class="riga-comando__testo" id="cmd-l2">/thinking</code><button class="copia" type="button" data-copia="cmd-l2" aria-label="Kopijuoti į iškarpinę"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Suplanuokite vykdymą darbo dienomis Linux arba macOS sistemoje. Tik skaitymui pridėkite <code>--mode plan</code>.</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l3">lumo-cli schedule add &quot;0 9 * * 1-5&quot; -p &quot;Read the open TODOs and update TODO.md&quot; --name todo</code><button class="copia" type="button" data-copia="cmd-l3" aria-label="Kopijuoti į iškarpinę"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+      </ul></div>
     </div>
-    <div class="avvio__terminale">
+    <p class="richiudi__etichetta" data-richiudi="avvio-terminale" hidden>Stebėkite šiuos žingsnius terminale</p>
+    <div class="avvio__terminale" id="avvio-terminale">
       <div class="finestra finestra--appesa" data-avvio>
         <div class="finestra__barra"><span class="finestra__titolo">~/project</span></div>
         <div class="schermo schermo--avvio" data-avvio-schermo lang="en">
@@ -298,7 +432,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
           <p class="riga"><span class="t-debole">$</span> lumo-cli status</p>
           <p class="riga">Session: <span class="t-debole">…</span> · stored in <span class="t-debole">…</span></p>
           <p class="riga"><span class="t-debole">$</span> lumo-cli</p>
-          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.1</span></p>
+          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.2</span></p>
           <p class="riga">lumo-max <span class="t-debole">·</span> ask <span class="t-debole">·</span> <span class="t-debole">~/project</span></p>
         </div>
       </div>
@@ -306,7 +440,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
   </div>
 </section>
 
-<!-- 3. Permessi: le stesse sei chiamate, rifatte in ogni modalità -->
+<!-- 4. Permessi: le stesse sei chiamate, rifatte in ogni modalità -->
 <section class="tratto tratto--terminale" aria-labelledby="permissionstitle" data-tratto>
   <div class="tratto__dentro permessi">
     <div class="permessi__testo">
@@ -318,7 +452,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
         <div data-per="yolo"><dt><code>yolo</code></dt><dd>Praleidžia įtaisytąsias patvirtinimo užklausas ir išvestyje pažymi rizikingus veiksmus.</dd></div>
         <div data-per="plan"><dt><code>plan</code></dt><dd>Skaito ir ieško.</dd></div>
       </dl>
-      <p>Pasirinkite režimą ir dar kartą išbandykite tuos pačius šešis įrankių iškvietimus.</p>
+      <p class="permessi__prova-guida">Pasirinkite režimą ir dar kartą išbandykite tuos pačius šešis įrankių iškvietimus.</p>
     </div>
     <div class="permessi__prova">
       <div class="finestra" data-permessi>
@@ -346,80 +480,24 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
       </div>
     </div>
     <div class="permessi__guardie">
-      <p>Režimais <code>ask</code> ir <code>auto-edit</code> pažymėtus veiksmus reikia patvirtinti, net jei galioja <code>allow</code> taisyklė. Tarp jų – duomenų įkėlimas, užklausos privačiais adresais, <code>git push</code>, administratoriaus komandos, prieiga prie prisijungimo duomenų ar <code>.env</code> failų ir failų keitimas už projekto ribų. Jei nėra kam jų patvirtinti, CLI atsisako juos vykdyti. <strong class="permessi__limite">Šios patikros neizoliuoja apvalkalo.</strong></p>
-      <p>Kai į seansą patenka nepatikimo išorinio turinio, režimu <code>auto-edit</code> CLI prašo leidimo prieš tolesnius veiksmus. Iš išorinių failų ir MCP rezultatų CLI pašalina nematomus valdymo ženklus.</p>
-      <p>Gavę įprastą patvirtinimo užklausą, paspauskite <code>s</code>, kad faile <code>.lumo/settings.local.json</code> išsaugotumėte leidžiančią taisyklę vėlesniems seansams. Claude Code leidimų taisyklėse <code>deny</code> turi pirmenybę prieš <code>ask</code>, o <code>ask</code> – prieš <code>allow</code>. Aiškiai nurodyta <code>ask</code> taisyklė arba įvykių apdorojimo procedūra gali reikalauti patvirtinimo net ir režimu <code>yolo</code>.</p>
-      <p>Projekto aplanke įvykdykite <code>lumo-cli trust</code>, kad įjungtumėte jo įvykių apdorojimo procedūras ir leidžiančias taisykles. Projekto ask ir deny taisyklės galioja ir iki tol.</p>
+      <p class="permessi__limite">Šios patikros neizoliuoja apvalkalo.</p>
+      <p class="richiudi__etichetta" data-richiudi="permessi-elenco" hidden>Patvirtinimai, išsaugotos taisyklės ir pasitikėjimas <span class="richiudi__n">5</span></p>
+      <div id="permessi-elenco"><ul class="comandi comandi--permessi">
+        <li class="comandi__voce comandi__voce--sola"><span class="comandi__cosa">Režimais <code>ask</code> ir <code>auto-edit</code> failams įkelti, vykdyti <code>git push</code>, pasiekti <code>.env</code> ar redaguoti už projekto ribų reikia patvirtinimo net turint leidimo taisyklę.</span></li>
+        <li class="comandi__voce comandi__voce--sola"><span class="comandi__cosa">Į seansą patekus nepatikimam turiniui, <code>auto-edit</code> prieš tolesnius veiksmus prašo patvirtinimo.</span></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Išsaugokite leidimą būsimiems seansams</span><span class="comandi__tasti" lang="en"><kbd>s</kbd></span></li>
+        <li class="comandi__voce comandi__voce--sola"><span class="comandi__cosa">Deny svarbiau už ask, o ask – už allow. Taisyklė ask galioja ir režimu <code>yolo</code>.</span></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Įjunkite projekto kablius ir leidimo taisykles</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l18">lumo-cli trust</code><button class="copia" type="button" data-copia="cmd-l18" aria-label="Kopijuoti į iškarpinę"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+      </ul></div>
     </div>
   </div>
 </section>
 
-<!-- 4. Dati: che cosa resta sul disco, che cosa parte e come -->
-<section class="tratto" aria-labelledby="datatitle" data-tratto>
-  <div class="tratto__dentro dati">
-    <h2 class="tratto__titolo" id="datatitle">Ką gauna Lumo ir kas lieka diske</h2>
-    <div class="viaggio" data-viaggio>
-      <div class="viaggio__lato viaggio__lato--qui">
-        <p class="viaggio__dove">Šiame kompiuteryje <code>~/project</code></p>
-        <p>Pagal numatytąsias nuostatas po kiekvieno žingsnio CLI įrašo seansą nešifruotu JSON formatu aplanke <code>~/.config/lumo-cli/sessions/</code>. Jei programa netikėtai nutraukė darbą, su <code>-r &lt;session-id&gt;</code> galite tęsti seansą nuo paskutinio įrašyto žingsnio. Nutrūkus ryšiui su Lumo, CLI maždaug dvi minutes bando pakartoti žingsnį. Paspaudę Esc nutrauksite laukimą.</p>
-        <div class="blocco-comandi"><pre><code id="cmd-history">lumo-cli sessions search &quot;installation&quot;
-lumo-cli export
-lumo-cli export --json</code></pre><button class="copia" type="button" data-copia="cmd-history" aria-label="Kopijuoti į iškarpinę"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-        <p>Seansai nesinchronizuojami su žiniatinklio programa. Jei nenorite įrašyti pokalbio, pradėkite seansą su <code>--no-save</code>. Seansą pavadinkite naudodami <code>-n</code> arba <code>/rename</code>. Su <code>-c</code> tęskite paskutinį šio aplanko seansą.</p>
-      </div>
-      <div class="viaggio__strada">
-        <div class="pacco" data-pacco aria-hidden="true" lang="en">
-          <p class="pacco__riga pacco__riga--cifrata"><span class="pacco__chiave">AES-GCM</span> <span data-cifra>Change the README.md heading from “Setup” to “Installation”.</span></p>
-          <p class="pacco__riga pacco__riga--chiara"><span class="pacco__chiave">tools</span> read_file, edit, run_shell_command, mcp__…</p>
-        </div>
-        <button class="ripeti ripeti--viaggio" type="button" aria-label="Pakartoti šifravimą" data-ripeti-viaggio>↻</button>
-      </div>
-      <div class="viaggio__lato viaggio__lato--la">
-        <p class="viaggio__dove">Siunčiama į Lumo <code>lumo.proton.me</code></p>
-        <p>Per Lumo seansą failų ir apvalkalo įrankiai veikia vietoje ir siunčia rezultatus į Lumo. Kiekvienai Lumo pokalbio užklausai CLI užšifruoja žinučių turinį nauju <span class="intero">AES-GCM</span> raktu ir užšifruoja patį raktą Lumo paslaugai.</p>
-        <p>Įrankių aprašai, įskaitant MCP aprašus, nepatenka į šifruojamą užklausos turinį. Nerašykite į juos slaptų duomenų. Įvykių apdorojimo procedūros ir MCP serveriai gali susisiekti su kitomis paslaugomis. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/protocollo-lumo.md">Protokolo aprašas (italų kalba)</a></p>
-        <p>Pasirinkus <code>--provider</code>, nurodyta su OpenAI suderinama paslauga gauna žinutes ir įrankių rezultatus JSON formatu be Lumo žinučių šifravimo. Pavyzdžiui, peržiūrėkite Ollama modelių sąrašą ir pradėkite seansą.</p>
-        <div class="blocco-comandi"><pre><code id="cmd-providers">lumo-cli models --provider ollama
-lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="button" data-copia="cmd-providers" aria-label="Kopijuoti į iškarpinę"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-        <p>Savo paslaugas nurodykite faile <code>~/.config/lumo-cli/providers.json</code>. Vietiniams įrankiams reikia modelio, palaikančio įrankių iškvietimą. Pasirinkus kitą teikėją, neveikia Lumo kvotos, paieška internete, paveikslų generavimas ir galimybė tęsti nutrūkusias užduotis.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 5. Integrazioni: il file di Zed riceve la voce di Lumo come un diff -->
-<section class="tratto tratto--superficie" aria-labelledby="integrationstitle" data-tratto>
-  <div class="tratto__dentro integra">
-    <div class="integra__testo">
-      <h2 class="tratto__titolo" id="integrationstitle">Integracija su Claude Code, Proton Mail ir redaktoriais</h2>
-      <p><span class="intero">lumo-cli</span> skaito Claude Code formatų įvykių apdorojimo procedūras, MCP serverių aprašus, pagalbinių agentų, pasvirojo brūkšnio komandų, leidimų ir papildinių nustatymus. Ji taip pat įkelia Agent Skills. Claude Code įdiegti papildiniai programoje <span class="intero">lumo-cli</span> lieka išjungti. Juos galite įjungti parinktimi <code>--claude-plugins</code> arba nuostata <code>claudePlugins</code>.</p>
-        <p>Norėdami įdiegti papildinį tiesiogiai, įvykdykite <code>lumo-cli plugin add owner/repo</code>. Jei diegiate iš papildinių katalogo, pirmiausia įvykdykite <code>lumo-cli plugin marketplace add owner/repo</code>, tada <code>lumo-cli plugin add name@marketplace</code>. Pagal numatytąsias nuostatas iš Git įdiegti papildiniai atnaujinami kartą per dieną, kai pradedamas interaktyvus seansas. Papildinio nuostatas, skirtas <span class="intero">lumo-cli</span>, galima įrašyti į neprivalomą manifesto failą <code>.lumo-plugin/plugin.json</code>.</p>
-        <p>Kartu pateikiamuose 15 Proton papildinių yra 68 gebėjimai iš Lumo programų. Iš pradžių visi papildiniai išjungti. Jų sąrašą parodys <code>lumo-cli proton-plugins</code>. Papildinį galima įjungti komanda <code>lumo-cli proton-plugins enable engineering</code>.</p>
-        <p>Serveriams patikrinti naudokite <code>lumo-cli mcp list</code>, o norėdami prisijungti naršyklėje per OAuth – <code>lumo-cli mcp login &lt;name&gt;</code>. Jei serveriai siūlo daug įrankių, Lumo gali prireikus juos rasti ir įjungti.</p>
-      <p>Įvykdykite <code>lumo-cli mcp add proton-mail</code>. Kai bus paprašyta, įveskite Proton Mail Bridge pateiktą naudotojo vardą ir slaptažodį. Bridge iššifruoja paštą šiame kompiuteryje. Lumo gali pateikti laiškų sąrašą, juose ieškoti ir juos skaityti. CLI laiškus laiko išoriniu turiniu. Režimais <code>ask</code> ir <code>auto-edit</code> prieš siųsdama laišką CLI kaskart prašo patvirtinimo. Režimu <code>yolo</code> šią užklausą ji praleidžia.</p>
-    </div>
-    <div class="integra__zed">
-      <p>Zed ir kiti Agent Client Protocol (ACP) palaikantys redaktoriai paleidžia <code>lumo-cli --acp</code> ir bendrauja per standartinę įvestį ir išvestį. Vieną kartą prisijunkite terminale, tada pridėkite Lumo įrašą į Zed failą <code>settings.json</code>.</p>
-      <div class="file file--codice" data-zed>
-        <span class="file__nome">settings.json</span>
-        <pre class="file__codice"><code><span class="zed__riga">{</span><span class="zed__riga zed__riga--nuova">  &quot;agent_servers&quot;: {</span><span class="zed__riga zed__riga--nuova">    &quot;Lumo&quot;: { &quot;command&quot;: &quot;lumo-cli&quot;, &quot;args&quot;: [&quot;--acp&quot;] }</span><span class="zed__riga zed__riga--nuova">  }</span><span class="zed__riga">}</span></code></pre>
-        <button class="copia file__copia" type="button" data-copia-testo="{
-  &quot;agent_servers&quot;: {
-    &quot;Lumo&quot;: { &quot;command&quot;: &quot;lumo-cli&quot;, &quot;args&quot;: [&quot;--acp&quot;] }
-  }
-}" aria-label="Kopijuoti į iškarpinę"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button>
-      </div>
-      <p>Programos, naudojančios Claude Code JSON formatą, kuriame įrašai atskiriami naujomis eilutėmis, gali paleisti CLI su šiomis parinktimis.</p>
-      <div class="riga-comando"><code class="riga-comando__testo" id="cmd-stream">lumo-cli --input-format stream-json --output-format stream-json</code><button class="copia" type="button" data-copia="cmd-stream" aria-label="Kopijuoti į iškarpinę"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/integrations/reasonance/lumo.json">Reasonance konfigūracijos pavyzdys</a></p>
-    </div>
-  </div>
-</section>
-
-<!-- 6. Modelli e quota: la riga di stato in grande, un giro un messaggio -->
-<section class="tratto tratto--terminale" aria-labelledby="quotatitle" data-tratto>
+<!-- 5. Modelli e quota: la tabella dei modelli accanto alla riga di stato in grande, un giro un messaggio -->
+<section class="tratto tratto--superficie" aria-labelledby="quotatitle" data-tratto>
   <div class="tratto__dentro quota">
     <h2 class="tratto__titolo" id="quotatitle">Modeliai, kvota ir API kreditai</h2>
+    <div class="quota__colonna">
     <div class="quota__scena" data-quota>
       <div class="quota__modelli" role="radiogroup" aria-label="Modeliai, kvota ir API kreditai">
         <button class="modo" type="button" role="radio" aria-checked="true" data-modello="lumo-max" data-conto="max"><span class="modo__nome">lumo-max</span></button>
@@ -443,41 +521,121 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
         <button class="ripeti" type="button" aria-label="Pakartoti užklausą" data-ripeti-quota>↻</button>
       </div>
     </div>
+    <table class="modelli">
+        <caption class="solo-lettori">Kiekvienas modelis naudoja nurodytą plano kvotą.</caption>
+        <thead><tr><th scope="col">Modelis</th><th scope="col">Naudojama kvota</th><th scope="col">Kada naudoti</th></tr></thead>
+        <tbody>
+          <tr data-riga-modello="lumo-max" data-scelta="true"><th scope="row"><code>lumo-max</code></th><td><span class="modelli__conto modelli__conto--max" lang="en">Max</span></td><td>Numatytasis darbui su projektais.</td></tr>
+          <tr data-riga-modello="lumo-lite"><th scope="row"><code>lumo-lite</code></th><td><span class="modelli__conto modelli__conto--lite" lang="en">Lite</span></td><td>Skaito vaizdus ir aprašo juos modeliui <span class="intero">lumo-max</span>.</td></tr>
+          <tr data-riga-modello="apertus-15"><th scope="row"><code>apertus-15</code></th><td><span class="modelli__conto modelli__conto--lite" lang="en">Lite</span></td><td>Pasirinkite naudodami <code>-m apertus-15</code>.</td></tr>
+          <tr data-riga-modello="lumo-preview"><th scope="row"><code>lumo-preview</code></th><td><span class="modelli__conto modelli__conto--lite" lang="en">Lite</span></td><td>Išbandykite peržiūros versiją, kai ji prieinama.</td></tr>
+          <tr data-riga-modello="auto"><th scope="row"><code>auto</code></th><td><span class="modelli__conto modelli__conto--lite" lang="en">Lite</span></td><td>Leiskite Lumo pasirinkti modelį.</td></tr>
+        </tbody>
+      </table>
+    </div>
     <div class="quota__testo">
-      <p>Numatytasis modelis yra <code>lumo-max</code>. Naudojant planą, būsenos eilutėje atskirai rodomi Max ir Lite žinučių likučiai. Modeliai <code>lumo-lite</code>, <code>apertus-15</code>, <code>lumo-preview</code> ir <code>auto</code> naudoja Lite kvotą. Preview prieinamumas gali keistis. Lite aprašo naujus paveikslus modeliui Max. Kiekvienam žingsniui su naujais paveikslais sunaudojama viena Lite žinutė. Paveikslams generuoti skirta atskira kvota.</p>
-      <p>Prisijungus su planu, <code>lumo-cli keys</code> parodo raktus ir jų galiojimo pabaigos datas. Komanda <code>lumo-cli keys create &quot;laptop&quot;</code> vieną kartą parodo naują raktą, o <code>lumo-cli keys delete laptop</code> jį pašalina. Norėdami vietoj numatytojo plano naudoti API kreditus, įrašykite raktą su <code>lumo-cli keys add</code> ir pasirinkite jį naudodami <code>lumo-cli --auth api-key</code>. Įvedamas raktas nerodomas. Komandai raktą taip pat galima perduoti konvejeriu. Komanda <code>lumo-cli keys forget</code> pašalina įrašytą raktą iš šio kompiuterio.</p>
       <p>Kiekvienas vykdymo ciklas sunaudoja vieną plano žinutę. Tai galioja ir kiekvienam pagalbinio agento žingsniui. Automatinei antraštei sukurti reikia vienos Lite žinutės. Naudokite <code>--no-title</code>, jei antraštės nereikia. Įvedę <code>/limits</code> patikrinsite, kiek plane liko žinučių.</p>
-        <p>Lumo naudoja įrankius tol, kol galės atsakyti. Pagal numatytąsias nuostatas žingsnių skaičius neribojamas. Lumo sustoja, kai penktas toks pat įrankio iškvietimas duoda tą patį rezultatą. Darbas taip pat sustoja, kai likusių plano žinučių skaičius pasiekia nustatytą atsargą (pagal numatytąsias nuostatas – 50) arba nukrinta žemiau jos. Interaktyviame seanse Lumo klausia, ar tęsti. Žinučių atsargą nustatykite su <code>--quota-reserve &lt;n&gt;</code>, o žingsnių ribą – su <code>--max-turns &lt;n&gt;</code>.</p>
-        <p>Lumo pratęsia atsakymus, nutrūkusius dėl ilgio ribos. Būsenos eilutė rodo, kokia konteksto dalis užimta, įskaitant paveikslus. Pasiekusi numatytąją 85 % ribą, CLI pašalina senus paveikslus ir įrankių rezultatus nenaudodama žinučių. Prireikus ji apibendrina ankstesnį pokalbį už vieną plano žinutę ir išsaugo užklausą bei paskutinius žingsnius. Jei žingsnis vis tiek netelpa į konteksto langą, CLI atlaisvina vietos ir jį pakartoja. Seanso metu su <code>read_output</code> galima gauti praleistas ilgų rezultatų dalis.</p>
-      <p>Projekto autoriai įspėja, kad įprastą mastą gerokai viršijantis naudojimas gali būti laikomas pertekliniu. Paslaugos pakeitimai gali sutrikdyti CLI darbą. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/ROADMAP.md">Projekto planas</a></p>
-        <p>Jei naudojate planą, paskutinį atsakymą įvertinkite su <code>/feedback up</code> arba <code>/feedback down</code>. Proton gauna užklausą ir atsakymą tik jums sutikus. Naudokite <code>/sign on</code>, kad paprastose <code>git commit</code> komandose Lumo būtų nurodytas kaip bendraautoris.</p>
+      <p class="richiudi__etichetta" data-richiudi="quota-comandi" hidden>Kvotų, ribų ir raktų komandos <span class="richiudi__n">6</span></p>
+      <div id="quota-comandi"><ul class="comandi comandi--quota">
+        <li class="comandi__voce"><span class="comandi__cosa">Patikrinkite plano likutį</span><div class="riga-comando riga-comando--sessione"><code class="riga-comando__testo" id="cmd-l12">/limits</code><button class="copia" type="button" data-copia="cmd-l12" aria-label="Kopijuoti į iškarpinę"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Pranešimų rezervas (numatyta 50)</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l13">lumo-cli --quota-reserve &lt;n&gt;</code><button class="copia" type="button" data-copia="cmd-l13" aria-label="Kopijuoti į iškarpinę"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Nustatykite žingsnių ribą</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l14">lumo-cli --max-turns &lt;n&gt;</code><button class="copia" type="button" data-copia="cmd-l14" aria-label="Kopijuoti į iškarpinę"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Išvardykite API raktus</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l15">lumo-cli keys</code><button class="copia" type="button" data-copia="cmd-l15" aria-label="Kopijuoti į iškarpinę"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Už seansą mokėkite API kreditais</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l16">lumo-cli --auth api-key</code><button class="copia" type="button" data-copia="cmd-l16" aria-label="Kopijuoti į iškarpinę"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Sutaupykite vieną Lite pranešimą</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l17">lumo-cli --no-title</code><button class="copia" type="button" data-copia="cmd-l17" aria-label="Kopijuoti į iškarpinę"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+      </ul>
+      <p>Projekto autoriai įspėja, kad įprastą mastą gerokai viršijantis naudojimas gali būti laikomas pertekliniu. Paslaugos pakeitimai gali sutrikdyti CLI darbą. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.2/docs/ROADMAP.md">Projekto planas</a></p></div>
     </div>
   </div>
 </section>
 
-<!-- 7. Benchmark: la tabella vera, con le barre del terminale -->
-<section class="tratto tratto--superficie" aria-labelledby="benchmarktitle" data-tratto>
-  <div class="tratto__dentro banco">
-    <h2 class="tratto__titolo" id="benchmarktitle">Agentų palyginimas</h2>
-    <p class="banco__guida">Kiekvienas agentas gauna tą pačią užklausą ir tuos pačius failus naujame aplanke. Laikas ir žingsnių skaičius neribojami. Automatinės patikros priklauso nuo užduoties. Pavyzdžiui, vykdomi paslėpti testai arba matuojami puslapiai telefono pločio ekrane. Claude Code ir Codex atskirai atsitiktine tvarka peržiūri darbus nežinodami jų autorių, skiria nuo 0 iki 10 balų ir paskirsto vietas. Kaskart taip pat įrašomi agento samprotavimai, įrankių iškvietimai ir rezultatai.</p>
-    <div class="banco__tabella" tabindex="0" role="region" aria-labelledby="benchmarktitle">
-      <table class="tabella-banco" role="table" data-banco style="--colonne:4">
-        <caption class="solo-lettori">Lentelėje pateikti keturių agentų dešimties užduočių aklojo vertinimo balų ir užimtų vietų vidurkiai, naudoti modeliai ir prieigos būdai.</caption>
-        <thead role="rowgroup"><tr role="row" style="--r:1"><th scope="col" role="columnheader">Agentas</th><th scope="col" role="columnheader" data-col="media">Aklojo vertinimo balas (0–10)</th><th scope="col" role="columnheader">Vidutinė vieta</th><th scope="col" role="columnheader">Modelis ir prieiga</th></tr></thead>
-        <tbody role="rowgroup">
-          <tr role="row" style="--r:2"><th scope="row" role="rowheader">Claude Code 2.1.353</th><td role="cell" data-col="media" data-barra="0.89">8,9</td><td role="cell">1,9</td><td role="cell">Opus</td></tr>
-          <tr role="row" style="--r:3"><th scope="row" role="rowheader"><span class="intero">lumo-cli</span> 0.18.1</th><td role="cell" data-col="media" data-barra="0.86">8,6</td><td role="cell">2,2</td><td role="cell"><code>lumo-max</code>, Lumo plan</td></tr>
-          <tr role="row" style="--r:4"><th scope="row" role="rowheader">Codex CLI 0.179.0</th><td role="cell" data-col="media" data-barra="0.8300000000000001">8,3</td><td role="cell">2,5</td><td role="cell"><span class="intero">gpt-6</span>.<span class="intero">2-astra</span>, effort high</td></tr>
-          <tr role="row" style="--r:5"><th scope="row" role="rowheader">Lumo Code 0.6.10 (Proton)</th><td role="cell" data-col="media" data-barra="0.73">7,3</td><td role="cell">3,4</td><td role="cell"><code>lumo-max</code>, Lumo API key</td></tr>
-        </tbody>
-      </table>
+<!-- 6. Dati: che cosa resta sul disco, che cosa parte e come -->
+<section class="tratto" aria-labelledby="datatitle" data-tratto>
+  <div class="tratto__dentro dati">
+    <h2 class="tratto__titolo" id="datatitle">Ką gauna Lumo ir kas lieka diske</h2>
+    <p class="avviso"><span class="avviso__segno" aria-hidden="true">!</span> <span>Naudojant <code>--provider</code>, pasirinktas teikėjas gauna pranešimus ir įrankių rezultatus be Lumo šifravimo.</span></p>
+    <div class="viaggio" data-viaggio>
+      <div class="viaggio__lato viaggio__lato--qui">
+        <p class="viaggio__dove">Šiame kompiuteryje <code>~/project</code></p>
+        <p class="viaggio__riga">Failai ir išsaugoti seansai lieka diske. Įrankiai veikia vietoje.</p>
+      </div>
+      <div class="viaggio__strada">
+        <div class="pacco" data-pacco aria-hidden="true" lang="en">
+          <p class="pacco__riga pacco__riga--cifrata"><span class="pacco__chiave">AES-GCM</span> <span data-cifra>Change the README.md heading from “Setup” to “Installation”.</span></p>
+          <p class="pacco__riga pacco__riga--chiara"><span class="pacco__chiave">tools</span> read_file, edit, run_shell_command, mcp__…</p>
+        </div>
+        <div class="pacco__piede">
+        <ul class="pacco__legenda">
+          <li><span class="pacco__segno pacco__segno--cifrata" aria-hidden="true"></span> <span>Šifruotas pranešimų turinys</span></li>
+          <li><span class="pacco__segno pacco__segno--chiara" aria-hidden="true"></span> <span>Aprašai už šifruoto turinio ribų</span></li>
+        </ul>
+        <button class="ripeti ripeti--viaggio" type="button" aria-label="Pakartoti šifravimą" data-ripeti-viaggio>↻</button>
+        </div>
+      </div>
+      <div class="viaggio__lato viaggio__lato--la">
+        <p class="viaggio__dove">Siunčiama į Lumo <code>lumo.proton.me</code></p>
+        <p class="viaggio__riga">Kiekvienoje užklausoje pranešimas ir įrankių rezultatai užšifruojami Lumo.</p>
+        <p class="viaggio__riga"><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.2/docs/protocollo-lumo.md">Protokolo aprašas (italų kalba)</a></p>
+      </div>
     </div>
-    <p>2026 m. gruodžio 20 d. palyginimas apėmė dešimt užduočių. Kiekvienas agentas kiekvieną užduotį atliko po du kartus. Pagal abiejų vertintojų balų vidurkį <span class="intero">lumo-cli</span> užėmė antrą vietą po Claude Code, aplenkusi Codex ir Lumo Code. Tai pirmas kartas, kai <span class="intero">lumo-cli</span> aplenkė Codex. Lyginant tris agentus, <span class="intero">lumo-cli</span> 0.17.1 vidutiniškai gavo 7,9 balo, o 0.17.2 – 8,0 balo ir 8,3 balo pakartojus bandymą. Lyginant keturis agentus, 0.17.2 gavo 8,1 balo, o 0.18.1 – 8,6 balo.</p>
-    <p>Vertintojai <span class="intero">lumo-cli</span> ataskaitoje rado klaidingą vidurkį, o iliustracijos apraše buvo nurodyta ne ta kategorija. Suvestinės skaičiai buvo įrašyti tiesiai į kodą. Dešimčiai užduočių <span class="intero">lumo-cli</span> ir toliau sugaišo daugiausia laiko – apie 23 minutes. Claude Code skyrė <span class="intero">lumo-cli</span> 8,4 balo, o Codex – 7,1. Codex sau skyrė 9,4 balo, o <span class="intero">lumo-cli</span> – 8,8. Palyginimui pakartotinai panaudoti abiejų gruodžio 18 d. Claude Code bandymų, abiejų tos pačios dienos Codex bandymų ir vieno gruodžio 19 d. Lumo Code bandymo rezultatai.</p>
-    <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#benchmark">Išsamus palyginimo metodikos ir rezultatų aprašas</a></p>
-    <h3 class="banco__sottotitolo">Tolesnių darbų planas</h3>
-    <p>Nuo 0.17.2 versijos <span class="intero">lumo-cli</span> patikrina darbą prieš pranešdama, kad jį baigė, ir matuoja puslapius nuo 320 pikselių pločio. 0.18 versija išsaugo darbo užrašus tarp žingsnių, nepriklausomus įrankių iškvietimus sugrupuoja viename atsakyme ir įspėja apie pasikartojančius iškvietimus.</p>
-        <p>Projekto autoriai planuoja pagal skaičiavimus tikrinti skaičius ir teiginius, mažinti ilgų užduočių žingsnių skaičių bei trukmę ir tobulinti Lumo gebėjimą skaityti vaizdus. Pakeitimų autoriai niekada nederina prie palyginimo užduočių. Bendro pobūdžio pakeitimus jie palieka tik tada, kai aklojo vertinimo balai išlieka tokie patys arba pagerėja.</p>
+    <div class="dati__altro">
+      <details class="apri">
+        <summary class="apri__titolo"><span>Tęskite išsaugotą seansą</span></summary>
+        <div class="apri__dentro">
+          <p>Pagal numatytąsias nuostatas po kiekvieno žingsnio CLI įrašo seansą nešifruotu JSON formatu aplanke <code>~/.config/lumo-cli/sessions/</code>. Jei programa netikėtai nutraukė darbą, su <code>-r &lt;session-id&gt;</code> galite tęsti seansą nuo paskutinio įrašyto žingsnio. Nutrūkus ryšiui su Lumo, CLI maždaug dvi minutes bando pakartoti žingsnį. Paspaudę Esc nutrauksite laukimą.</p>
+          <div class="blocco-comandi"><pre><code id="cmd-history">lumo-cli sessions search &quot;installation&quot;
+lumo-cli export
+lumo-cli export --json</code></pre><button class="copia" type="button" data-copia="cmd-history" aria-label="Kopijuoti į iškarpinę"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+          <p>Seansai nesinchronizuojami su žiniatinklio programa. Jei nenorite įrašyti pokalbio, pradėkite seansą su <code>--no-save</code>. Seansą pavadinkite naudodami <code>-n</code> arba <code>/rename</code>. Su <code>-c</code> tęskite paskutinį šio aplanko seansą.</p>
+        </div>
+      </details>
+      <details class="apri">
+        <summary class="apri__titolo"><span>Ollama, OpenAI palaikantys teikėjai</span></summary>
+        <div class="apri__dentro">
+          <p>Pasirinkus <code>--provider</code>, nurodyta su OpenAI suderinama paslauga gauna žinutes ir įrankių rezultatus JSON formatu be Lumo žinučių šifravimo. Pavyzdžiui, peržiūrėkite Ollama modelių sąrašą ir pradėkite seansą.</p>
+          <div class="blocco-comandi"><pre><code id="cmd-providers">lumo-cli models --provider ollama
+lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="button" data-copia="cmd-providers" aria-label="Kopijuoti į iškarpinę"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+          <p>Savo paslaugas nurodykite faile <code>~/.config/lumo-cli/providers.json</code>. Vietiniams įrankiams reikia modelio, palaikančio įrankių iškvietimą. Pasirinkus kitą teikėją, neveikia Lumo kvotos, paieška internete, paveikslų generavimas ir galimybė tęsti nutrūkusias užduotis.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Integrazioni: un paragrafo e i comandi da copiare; il file di Zed riceve la voce di Lumo come un diff -->
+<section class="tratto tratto--superficie" aria-labelledby="integrationstitle" data-tratto>
+  <div class="tratto__dentro integra">
+    <div class="integra__testo">
+      <h2 class="tratto__titolo" id="integrationstitle">Integracija su Claude Code, Proton Mail ir redaktoriais</h2>
+      <p><span class="intero">lumo-cli</span> skaito Claude Code formatų įvykių apdorojimo procedūras, MCP serverių aprašus, pagalbinių agentų, pasvirojo brūkšnio komandų, leidimų ir papildinių nustatymus. Ji taip pat įkelia Agent Skills. Claude Code įdiegti papildiniai programoje <span class="intero">lumo-cli</span> lieka išjungti. Juos galite įjungti parinktimi <code>--claude-plugins</code> arba nuostata <code>claudePlugins</code>.</p>
+      <p class="richiudi__etichetta" data-richiudi="integra-comandi" hidden>Claude Code papildiniai ir MCP serveriai <span class="richiudi__n">8</span></p>
+      <div id="integra-comandi"><ul class="comandi comandi--integra">
+        <li class="comandi__voce"><span class="comandi__cosa">Įdiekite Claude Code papildinius</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l4">lumo-cli plugin add owner/repo</code><button class="copia" type="button" data-copia="cmd-l4" aria-label="Kopijuoti į iškarpinę"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Pridėkite papildinių prekyvietę</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l5">lumo-cli plugin marketplace add owner/repo</code><button class="copia" type="button" data-copia="cmd-l5" aria-label="Kopijuoti į iškarpinę"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Įkelkite įdiegtus Claude Code papildinius</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l6">lumo-cli --claude-plugins</code><button class="copia" type="button" data-copia="cmd-l6" aria-label="Kopijuoti į iškarpinę"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Išvardykite pridėtus Proton papildinius</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l7">lumo-cli proton-plugins</code><button class="copia" type="button" data-copia="cmd-l7" aria-label="Kopijuoti į iškarpinę"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Įjunkite vieną</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l8">lumo-cli proton-plugins enable engineering</code><button class="copia" type="button" data-copia="cmd-l8" aria-label="Kopijuoti į iškarpinę"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Išvardykite MCP serverius</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l9">lumo-cli mcp list</code><button class="copia" type="button" data-copia="cmd-l9" aria-label="Kopijuoti į iškarpinę"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Prisijunkite prie MCP serverio</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l10">lumo-cli mcp login &lt;name&gt;</code><button class="copia" type="button" data-copia="cmd-l10" aria-label="Kopijuoti į iškarpinę"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Proton Mail naudoja Bridge. Režimais <code>ask</code> ir <code>auto-edit</code> kiekvieną siuntimą reikia patvirtinti.</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l11">lumo-cli mcp add proton-mail</code><button class="copia" type="button" data-copia="cmd-l11" aria-label="Kopijuoti į iškarpinę"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+      </ul></div>
+    </div>
+    <p class="richiudi__etichetta" data-richiudi="integra-zed" hidden>Zed ir kiti ACP redaktoriai</p>
+    <div class="integra__zed" id="integra-zed">
+      <p>Zed ir kiti Agent Client Protocol (ACP) palaikantys redaktoriai paleidžia <code>lumo-cli --acp</code> ir bendrauja per standartinę įvestį ir išvestį. Vieną kartą prisijunkite terminale, tada pridėkite Lumo įrašą į Zed failą <code>settings.json</code>.</p>
+      <div class="file file--codice" data-zed>
+        <span class="file__nome">settings.json</span>
+        <pre class="file__codice"><code><span class="zed__riga">{</span><span class="zed__riga zed__riga--nuova">  &quot;agent_servers&quot;: {</span><span class="zed__riga zed__riga--nuova">    &quot;Lumo&quot;: { &quot;command&quot;: &quot;lumo-cli&quot;, &quot;args&quot;: [&quot;--acp&quot;] }</span><span class="zed__riga zed__riga--nuova">  }</span><span class="zed__riga">}</span></code></pre>
+        <button class="copia file__copia" type="button" data-copia-testo="{
+  &quot;agent_servers&quot;: {
+    &quot;Lumo&quot;: { &quot;command&quot;: &quot;lumo-cli&quot;, &quot;args&quot;: [&quot;--acp&quot;] }
+  }
+}" aria-label="Kopijuoti į iškarpinę"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button>
+      </div>
+      <p>Programos, naudojančios Claude Code JSON formatą, kuriame įrašai atskiriami naujomis eilutėmis, gali paleisti CLI su šiomis parinktimis.</p>
+      <div class="riga-comando"><code class="riga-comando__testo" id="cmd-stream">lumo-cli --input-format stream-json --output-format stream-json</code><button class="copia" type="button" data-copia="cmd-stream" aria-label="Kopijuoti į iškarpinę"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.2/integrations/reasonance/lumo.json">Reasonance konfigūracijos pavyzdys</a></p>
+    </div>
   </div>
 </section>
 
@@ -498,6 +656,38 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
         <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Kur CLI saugo mano prisijungimo atpažinimo ženklus?</span></summary>
         <div class="domanda__risposta"><p>Jei prieinama macOS Keychain arba Linux Secret Service saugykla, CLI ją naudoja. „Windows“ sistemoje arba kai raktinės nėra, CLI įrašo atpažinimo ženklus į ~/.config/<span class="intero">lumo-cli</span>/session.json. Įrašytam Lumo API raktui naudojama ta pati saugykla, o saugant faile naudojamas <span class="intero">api-key</span>.json. Norėdami patikrinti, kuri saugykla naudojama, įvykdykite <span class="intero">lumo-cli</span> status.</p></div>
       </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Ar <span class="intero">lumo-cli</span> sukūrė Proton?</span></summary>
+        <div class="domanda__risposta"><p>Ne, <span class="intero">lumo-cli</span> yra nepriklausomas projektas su angliška sąsaja. Apie CLI problemas praneškite projekto GitHub klaidų sekimo sistemoje.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Kaip atnaujinti <span class="intero">lumo-cli</span>?</span></summary>
+        <div class="domanda__risposta"><p>Įdiegtą versiją patikrinkite komanda <code>lumo-cli --version</code>, naujas laidas – <code>lumo-cli update --check</code>. Paleiskite <code>lumo-cli update</code>, kad pakeistumėte vykdomąjį failą arba peržiūrėtumėte npm komandą.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Ar galiu naudoti vietinį modelį?</span></summary>
+        <div class="domanda__risposta"><p>Pasirinkite Ollama ar kitą suderinamą paslaugą naudodami <code>--provider</code>. Seansas veiks be Lumo šifravimo, plano kvotos, paieškos žiniatinklyje ir vaizdų generavimo.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Ar vaizdų generavimas eikvoja pranešimų kvotą?</span></summary>
+        <div class="domanda__risposta"><p>Vaizdų generavimui skirta atskira kvota.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Kas gali nutraukti užduotį?</span></summary>
+        <div class="domanda__risposta"><p>Užduotis gali nutrūkti išnaudojus Lumo plano dienos pranešimų kvotą. Paslaugos, kuria naudojasi Lumo žiniatinklio programa, pakeitimai taip pat gali sutrikdyti <span class="intero">lumo-cli</span> veikimą.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Ką gali pasiekti <span class="intero">lumo-cli</span>?</span></summary>
+        <div class="domanda__risposta"><p>Lumo gali skaityti ir redaguoti failus bei vykdyti apvalkalo komandas be izoliuotos aplinkos. Numatytasis režimas <code>ask</code> prašo patvirtinimo prieš redaguojant failus ar vykdant komandas, o <code>plan</code> leidžia tik skaityti ir ieškoti.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Ar <span class="intero">lumo-cli</span> veikia sistemoje Windows?</span></summary>
+        <div class="domanda__risposta"><p>Taip, <a href="#installtitle">Windows x64 vykdomasis failas</a> veikia be Node.js. Suplanuotos užduotys galimos tik Linux ir macOS sistemose.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Kaip <span class="intero">lumo-cli</span> sekasi tarp kitų agentų?</span></summary>
+        <div class="domanda__risposta"><p><a href="#benchmarktitle">Bandymuose</a> <span class="intero">lumo-cli</span> lyginama su Claude Code, Codex ir Lumo Code atliekant tas pačias užduotis. Pateikiami kiekvieno vertintojo skirti balai ir kiekvienos užduoties rezultatai.</p></div>
+      </details>
     </div>
   </div>
 </section>
@@ -510,24 +700,21 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
       <p class="piede__invito"><a href="#installtitle">Įdiekite <span class="intero">lumo-cli</span> savo sistemoje.</a></p>
       <div class="riga-comando riga-comando--largo"><code class="riga-comando__testo" id="cmd-npm-3">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm-3" aria-label="Kopijuoti į iškarpinę"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
     </div>
-    <div class="piede__progetto">
-      <span class="piede__gatto t-violetto" aria-hidden="true">  /\_/\
+    <ul class="piede__collegamenti" style="--colonna:7">
+      <li class="piede__gatto t-violetto" aria-hidden="true">  /\_/\
  ( •ᴥ• )
- ╰─────╯</span>
-      <p>Įvykdykite <code>lumo-cli --version</code>, kad sužinotumėte įdiegtą versiją, arba <code>lumo-cli update --check</code>, kad patikrintumėte, ar yra naujesnė. Komanda <code>lumo-cli update</code> pakeičia atskirai įdiegtą vykdomąjį failą arba parodo npm komandą. CLI komandos, pranešimai ir žinynas pateikiami anglų kalba.</p>
-    </div>
-    <ul class="piede__collegamenti">
-      <li><a href="https://github.com/brianidavide/lumo-cli">Pirminis kodas</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md">v0.18.1 komandų žinynas</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/releases">Laidos</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/issues">Pranešti apie problemą</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md">Kaip prisidėti</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/LICENSE">GPL-3.0-only licencija</a></li>
+ ╰─────╯</li>
+      <li><a href="https://github.com/brianidavide/lumo-cli"><span>Pirminis kodas</span></a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md"><span>v0.18.2 komandų žinynas</span></a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/releases"><span>Laidos</span></a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/issues"><span>Pranešti apie problemą</span></a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md"><span>Kaip prisidėti</span></a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/LICENSE"><span><span class="intero">GPL-3</span>.<span class="intero">0-only</span> licencija</span></a></li>
     </ul>
   </div>
 </footer>
 <script src="../assets/copia.js?v=eb755751" defer></script>
 <script src="../assets/sessione.js?v=e7a80ae9" defer></script>
-<script src="../assets/pagina.js?v=1421dc01" defer></script>
+<script src="../assets/pagina.js?v=a13a49ca" defer></script>
 </body>
 </html>

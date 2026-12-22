@@ -577,6 +577,10 @@ The order code accepted timestamps without a time zone.
 
 Across the task series, lumo-cli took the longest.
 
+## benchmark.roadmap.state.done
+
+Done
+
 ## benchmark.roadmap.state.doing
 
 In progress
@@ -587,7 +591,7 @@ Check report figures and claims against the calculations.
 
 ## benchmark.roadmap.steps
 
-Reduce steps and time spent on long tasks.
+Fewer messages, shorter benchmark runs.
 
 ## benchmark.roadmap.images
 
@@ -832,3 +836,43 @@ Image generation has a separate allowance.
 ## benchmark.judges.label
 
 Select benchmark judges
+
+## benchmark.history.title
+
+lumo-cli grades by version
+
+## benchmark.history.note
+
+Judges graded each version blind in its own series, and grades for identical work varied by up to two tenths of a point between series.
+
+## faq.limits.question
+
+What can interrupt a task?
+
+## faq.limits.answer
+
+A task can stop when the Lumo plan’s daily message quota runs out. Changes to the service behind the Lumo web app can also interrupt lumo-cli.
+
+## faq.security.question
+
+What can lumo-cli access?
+
+## faq.security.answer
+
+Lumo can read and edit files and run shell commands without a sandbox. By default, `ask` prompts before edits and commands, while `plan` allows only reading and searching.
+
+## faq.windows.question
+
+Does lumo-cli run on Windows?
+
+## faq.windows.answer
+
+Yes, the [Windows x64 executable](#installtitle) runs without Node.js. Scheduled tasks are available only on Linux and macOS.
+
+## faq.compare.question
+
+How does lumo-cli compare?
+
+## faq.compare.answer
+
+The [benchmark](#benchmarktitle) compares lumo-cli with Claude Code, Codex and Lumo Code on the same tasks. It gives each judge’s grades and the results by task.

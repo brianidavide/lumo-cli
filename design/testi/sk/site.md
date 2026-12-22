@@ -593,6 +593,10 @@ Kód objednávok prijímal časové údaje bez časového pásma.
 
 Séria úloh trvala lumo-cli najdlhšie.
 
+## benchmark.roadmap.state.done
+
+Hotovo
+
 ## benchmark.roadmap.state.doing
 
 Prebieha
@@ -603,7 +607,7 @@ Overovať čísla a tvrdenia vo výkazoch podľa výpočtov.
 
 ## benchmark.roadmap.steps
 
-Skrátiť čas a počet krokov pri dlhých úlohách.
+V teste menej správ a kratší čas.
 
 ## benchmark.roadmap.images
 
@@ -611,7 +615,7 @@ Pomôcť Lumo čítať drobné číslice na obrázkoch.
 
 ## benchmark.roadmap.state.planned
 
-V pláne
+Plánované
 
 ## benchmark.roadmap.details
 
@@ -683,7 +687,7 @@ Povoliť hooky projektu a povoľujúce pravidlá
 
 ## quota.table.caption
 
-Každý model čerpá z uvedeného limitu programu.
+Každý model čerpá z uvedenej kvóty plánu.
 
 ## quota.table.model
 
@@ -699,7 +703,7 @@ Kedy použiť
 
 ## quota.model.lumo-max
 
-Predvolený model na prácu v projekte.
+Predvolený na prácu v projekte.
 
 ## quota.model.lumo-lite
 
@@ -723,7 +727,7 @@ Príkazy pre kvóty, limity a kľúče
 
 ## quota.cmd.limits
 
-Skontrolovať zostatok programu
+Skontrolovať zostatok plánu
 
 ## quota.cmd.reserve
 
@@ -771,7 +775,7 @@ Pokračovať v uloženej relácii
 
 ## data.providers.title
 
-Ollama a poskytovatelia kompatibilní s OpenAI
+Ollama, poskytovatelia kompatibilní s OpenAI
 
 ## integrations.cmd.title
 
@@ -835,7 +839,7 @@ Dá sa použiť lokálny model?
 
 ## faq.providers.answer
 
-Pre Ollama alebo inú kompatibilnú službu použite `--provider`. Relácia pobeží bez šifrovania Lumo, kvóty programu, vyhľadávania na webe a generovania obrázkov.
+Pre Ollama alebo inú kompatibilnú službu použite `--provider`. Relácia pobeží bez šifrovania Lumo, kvóty plánu, vyhľadávania na webe a generovania obrázkov.
 
 ## faq.images.question
 
@@ -848,3 +852,43 @@ Generovanie obrázkov má vlastnú kvótu.
 ## benchmark.judges.label
 
 Vybrať hodnotiteľov benchmarku
+
+## benchmark.history.title
+
+Hodnotenie verzií lumo-cli
+
+## benchmark.history.note
+
+Hodnotitelia posudzovali každú verziu naslepo v samostatnej sérii a hodnotenia rovnakej práce sa medzi sériami líšili až o dve desatiny bodu.
+
+## faq.limits.question
+
+Čo môže prerušiť úlohu?
+
+## faq.limits.answer
+
+Úloha sa môže zastaviť po vyčerpaní dennej kvóty správ v pláne Lumo. Chod lumo-cli môžu prerušiť aj zmeny v službe, ktorú používa webová aplikácia Lumo.
+
+## faq.security.question
+
+K čomu má lumo-cli prístup?
+
+## faq.security.answer
+
+Lumo môže čítať a upravovať súbory a spúšťať príkazy shellu bez izolovaného prostredia. Predvolený režim `ask` žiada potvrdenie pred úpravou súborov a spustením príkazov, kým režim `plan` umožňuje iba čítanie a vyhľadávanie.
+
+## faq.windows.question
+
+Funguje lumo-cli v systéme Windows?
+
+## faq.windows.answer
+
+Áno, [spustiteľný súbor pre Windows x64](#installtitle) funguje bez Node.js. Plánované úlohy sú dostupné iba v systémoch Linux a macOS.
+
+## faq.compare.question
+
+Ako obstojí lumo-cli medzi ostatnými agentmi?
+
+## faq.compare.answer
+
+[Benchmark](#benchmarktitle) porovnáva lumo-cli s nástrojmi Claude Code, Codex a Lumo Code pri rovnakých úlohách. Uvádza známky jednotlivých hodnotiteľov a výsledky podľa úloh.

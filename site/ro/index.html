@@ -2,7 +2,7 @@
 <html lang="ro" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="lumo-cli-version" content="0.18.1">
+<meta name="lumo-cli-version" content="0.18.2">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="text-scale" content="scale">
 <title>lumo-cli | Agent neoficial pentru Proton Lumo în terminal</title>
@@ -78,42 +78,43 @@
 <meta name="twitter:description" content="Citește și editează fișiere locale cu Lumo pe Linux, macOS sau Windows. CLI independent, cu planul Lumo implicit sau o cheie API care consumă credite.">
 <meta name="twitter:image" content="https://brianidavide.github.io/lumo-cli/assets/og.png">
 <meta name="twitter:image:alt" content="lumo-cli. Agent neoficial pentru Proton Lumo în terminal.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.18.1","description":"Agent CLI neoficial pentru Proton Lumo (plan/cheie API). Scrii, cercetezi și codezi. Citești și editezi fișiere, cauți în cod și pe web, dai comenzi shell.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"Descărcare lumo-cli","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/ro/","inLanguage":"ro","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"lumo-cli costă bani sau necesită credite API?","acceptedAnswer":{"@type":"Answer","text":"CLI-ul este gratuit și are codul sursă deschis. Implicit, folosește aceeași cotă din plan ca aplicația web Lumo. Dacă folosești o cheie API Lumo, consumi credite API."}},{"@type":"Question","name":"Cine gestionează parola mea Proton?","acceptedAnswer":{"@type":"Answer","text":"Te autentifici la Proton în browser. Proton gestionează parola, autentificarea cu doi factori și cheile de acces. CLI-ul primește tokenurile de sesiune."}},{"@type":"Question","name":"Unde păstrează CLI-ul tokenurile mele de autentificare?","acceptedAnswer":{"@type":"Answer","text":"CLI-ul folosește macOS Keychain sau Linux Secret Service când sunt disponibile. Pe Windows sau în lipsa unui manager de chei, salvează tokenurile în ~/.config/lumo-cli/session.json. Cheile API Lumo salvate folosesc același sistem de stocare, iar pentru stocarea în fișier se folosește api-key.json. Rulează lumo-cli status pentru a verifica unde sunt păstrate."}}],"url":"https://brianidavide.github.io/lumo-cli/ro/","inLanguage":"ro"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.18.2","description":"Agent CLI neoficial pentru Proton Lumo (plan/cheie API). Scrii, cercetezi și codezi. Citești și editezi fișiere, cauți în cod și pe web, dai comenzi shell.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"Descărcare lumo-cli","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/ro/","inLanguage":"ro","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"lumo-cli costă bani sau necesită credite API?","acceptedAnswer":{"@type":"Answer","text":"CLI-ul este gratuit și are codul sursă deschis. Implicit, folosește aceeași cotă din plan ca aplicația web Lumo. Dacă folosești o cheie API Lumo, consumi credite API."}},{"@type":"Question","name":"Cine gestionează parola mea Proton?","acceptedAnswer":{"@type":"Answer","text":"Te autentifici la Proton în browser. Proton gestionează parola, autentificarea cu doi factori și cheile de acces. CLI-ul primește tokenurile de sesiune."}},{"@type":"Question","name":"Unde păstrează CLI-ul tokenurile mele de autentificare?","acceptedAnswer":{"@type":"Answer","text":"CLI-ul folosește macOS Keychain sau Linux Secret Service când sunt disponibile. Pe Windows sau în lipsa unui manager de chei, salvează tokenurile în ~/.config/lumo-cli/session.json. Cheile API Lumo salvate folosesc același sistem de stocare, iar pentru stocarea în fișier se folosește api-key.json. Rulează lumo-cli status pentru a verifica unde sunt păstrate."}},{"@type":"Question","name":"Proton dezvoltă lumo-cli?","acceptedAnswer":{"@type":"Answer","text":"Nu, lumo-cli este independent și are interfața în engleză. Raportează problemele CLI în secțiunea Issues a proiectului pe GitHub."}},{"@type":"Question","name":"Cum actualizez lumo-cli?","acceptedAnswer":{"@type":"Answer","text":"Află versiunea instalată cu lumo-cli --version și verifică actualizările cu lumo-cli update --check. Rulează lumo-cli update pentru a înlocui executabilul sau a vedea comanda npm."}},{"@type":"Question","name":"Pot folosi un model local?","acceptedAnswer":{"@type":"Answer","text":"Folosește --provider cu Ollama sau alt serviciu compatibil. Sesiunea pierde criptarea Lumo, cota planului, căutarea web și generarea de imagini."}},{"@type":"Question","name":"Generarea imaginilor consumă mesaje?","acceptedAnswer":{"@type":"Answer","text":"Generarea imaginilor are o cotă separată."}},{"@type":"Question","name":"Ce poate întrerupe o sarcină?","acceptedAnswer":{"@type":"Answer","text":"O sarcină se poate opri când se epuizează cota zilnică de mesaje a planului Lumo. Schimbările aduse serviciului pe care îl folosește aplicația web Lumo pot, de asemenea, întrerupe funcționarea lumo-cli."}},{"@type":"Question","name":"Ce poate accesa lumo-cli?","acceptedAnswer":{"@type":"Answer","text":"Lumo poate citi și edita fișiere și poate executa comenzi shell fără un mediu izolat. Modul implicit ask cere confirmare înainte de a edita fișiere sau a executa comenzi, iar plan permite doar citirea și căutarea."}},{"@type":"Question","name":"Funcționează lumo-cli pe Windows?","acceptedAnswer":{"@type":"Answer","text":"Da, executabilul pentru Windows x64 rulează fără Node.js. Sarcinile programate sunt disponibile doar pe Linux și macOS."}},{"@type":"Question","name":"Cum se compară cu alți agenți?","acceptedAnswer":{"@type":"Answer","text":"Testul comparativ evaluează lumo-cli, Claude Code, Codex și Lumo Code pe aceleași sarcini. Prezintă notele fiecărui evaluator și rezultatele pe sarcini."}}],"url":"https://brianidavide.github.io/lumo-cli/ro/","inLanguage":"ro"}</script>
 <link rel="stylesheet" href="../assets/fonts.css?v=2b8a0a0f">
-<link rel="stylesheet" href="../assets/tokens.css?v=a325ab0b">
-<link rel="stylesheet" href="../assets/componenti.css?v=0019e607">
-<link rel="stylesheet" href="../assets/pagina.css?v=43b53a65">
+<link rel="stylesheet" href="../assets/tokens.css?v=2977a5d5">
+<link rel="stylesheet" href="../assets/componenti.css?v=135b5427">
+<link rel="stylesheet" href="../assets/pagina.css?v=701efe2e">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-copia-fatta="Text copiat în clipboard" data-copia-fallita="Copierea a eșuat. Selectează și copiază textul manual.">
 <a class="salta" href="#principale">Sari la conținut</a>
 
 <header class="testata entra" style="--i:0">
-  <a class="marchio" href="./" aria-label="lumo-cli v0.18.1">
+  <a class="marchio" href="./" aria-label="lumo-cli v0.18.2">
     <span class="marchio__gatto" aria-hidden="true"> /\_/\
 ( •ᴥ• )</span>
-    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.18.1</span></span>
+    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.18.2</span></span>
   </a>
   <div class="testata__voci">
     <nav class="menu" aria-label="Secțiunile paginii" data-aperto="false">
-      <button class="menu__pulsante" type="button" aria-expanded="false" aria-controls="sezioni" aria-label="Secțiuni"><span class="menu__icona" aria-hidden="true"><span></span><span></span></span></button>
+      <ul class="testata__fisse"><li class="testata__fissa" data-fissa="installtitle"><a href="#installtitle">Instalează lumo-cli</a></li><li class="testata__fissa" data-fissa="benchmarktitle"><a href="#benchmarktitle">Evaluarea agenților</a></li></ul>
+      <button class="menu__pulsante" type="button" aria-expanded="false" aria-controls="sezioni"><span class="menu__icona" aria-hidden="true"><span></span><span></span></span><span class="menu__nome">Secțiuni</span></button>
       <ul class="testata__sezioni" id="sezioni">
-        <li class="testata__voce--menu"><a href="#installtitle">Instalează lumo-cli</a></li>
+        <li><a href="#installtitle">Instalează lumo-cli</a></li>
+        <li><a href="#benchmarktitle">Evaluarea agenților</a></li>
         <li><a href="#starttitle">Prima sesiune</a></li>
-        <li class="testata__voce--menu"><a href="#exampletitle">Exemplu de modificare</a></li>
+        <li><a href="#exampletitle">Exemplu de modificare</a></li>
         <li><a href="#permissionstitle">Permisiuni</a></li>
+        <li><a href="#quotatitle">Modele și cote</a></li>
         <li><a href="#datatitle">Date și stocare</a></li>
-        <li class="testata__voce--menu"><a href="#integrationstitle">Integrări</a></li>
-        <li class="testata__voce--menu"><a href="#quotatitle">Modele și cote</a></li>
-        <li class="testata__voce--menu"><a href="#benchmarktitle">Evaluarea agenților</a></li>
+        <li><a href="#integrationstitle">Integrări</a></li>
         <li><a href="#faqtitle">Întrebări frecvente</a></li>
       </ul>
     </nav>
     <div class="lingua" data-aperto="false">
       <button class="lingua__pulsante" type="button" aria-expanded="false" aria-controls="lingue">
         <span class="lingua__etichetta">Limba paginii</span>
-        <span>Română</span>
+        <span class="lingua__nome">Română</span><span class="lingua__codice" aria-hidden="true">RO</span>
         <span class="lingua__freccia" aria-hidden="true">▾</span>
       </button>
       <ul class="lingua__elenco" id="lingue">
@@ -141,7 +142,7 @@
         <li><a lang="sk" hreflang="sk" href="../sk/">slovenčina</a></li>
         <li><a lang="sl" hreflang="sl" href="../sl/">slovenščina</a></li>
         <li><a lang="sv" hreflang="sv" href="../sv/">svenska</a></li>
-        <li class="lingua__nota">Traducere în așteptare</li>
+        
       </ul>
     </div>
   </div>
@@ -151,10 +152,20 @@
 <section class="eroe" aria-labelledby="titolo">
   <div class="eroe__testo">
     <h1 class="titolo entra" id="titolo" style="--i:1"><span class="titolo__nome">lumo-cli</span>, un agent neoficial pentru Proton Lumo în terminal</h1>
-    <p class="guida entra" style="--i:2"><span class="intero">lumo-cli</span> este un proiect independent, fără afiliere la Proton. Cu planul tău Lumo sau cu o cheie API Lumo poți citi și edita fișierele proiectului, căuta în cod și rula comenzi. Ghidul descrie versiunea v0.18.1.</p>
+    <p class="guida entra" style="--i:2"><span class="intero">lumo-cli</span> este un proiect independent, fără afiliere la Proton. Cu planul tău Lumo sau cu o cheie API Lumo poți citi și edita fișierele proiectului, căuta în cod și rula comenzi. Ghidul descrie versiunea v0.18.2.</p>
+    <div class="eroe__avvio">
     <div class="azioni entra" style="--i:3">
       <a class="comando" href="#installtitle">Instalează pe Linux, macOS sau Windows <span class="comando__freccia" aria-hidden="true">↓</span></a>
       <div class="riga-comando"><code class="riga-comando__testo" id="cmd-npm">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+    </div>
+    <a class="stato-progetto entra" style="--i:4" href="#benchmarktitle" data-striscia>
+      <span class="stato-progetto__dentro"><span class="t-viola stato-progetto__rombo" aria-hidden="true">◆</span><span class="stato-progetto__voce stato-progetto__voce--versione"><span lang="en">lumo-cli v0.18.2</span></span>
+      <span class="stato-progetto__voce stato-progetto__voce--dopo-versione">Notă în orb <strong class="stato-progetto__cifra">8,6</strong>/10</span>
+      <span class="stato-progetto__voce"><strong class="stato-progetto__cifra">2</strong> din 4</span>
+      <span class="stato-progetto__voce stato-progetto__data"><time datetime="2026-12-21">21 dec. 2026</time></span>
+      <span class="stato-progetto__voce">Neoficial</span>
+      <span class="stato-progetto__vai">Vezi rezultatele <span aria-hidden="true">↓</span></span></span>
+    </a>
     </div>
   </div>
 
@@ -169,8 +180,8 @@
           <span class="banner__largo banner__gatto"><span class="t-violetto">  /\_/\  </span>
 <span class="t-viola"> ( •ᴥ• ) </span>
 <span class="t-viola"> ╰─────╯ </span></span>
-          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.1</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
-          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.1</span>
+          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.2</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
+          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.2</span>
 lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span>
         </div>
         <div data-righe>
@@ -229,7 +240,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
           <div class="riga-comando riga-comando--largo"><code class="riga-comando__testo" id="cmd-npm-2">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm-2" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
         </div>
         <div class="schede__pannello" role="tabpanel" id="p-arch" aria-labelledby="s-arch" tabindex="0">
-          <p>Pentru instalare fără Node.js, <a href="https://github.com/brianidavide/lumo-cli/releases/latest">descarcă arhiva v0.18.1 pentru sistemul tău</a>.</p>
+          <p>Pentru instalare fără Node.js, <a href="https://github.com/brianidavide/lumo-cli/releases/latest">descarcă arhiva v0.18.2 pentru sistemul tău</a>.</p>
           <table class="archivi">
             <thead><tr><th scope="col">Sistem</th><th scope="col">Sufixul numelui arhivei</th></tr></thead>
             <tbody>
@@ -244,7 +255,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
         </div>
         <div class="schede__pannello" role="tabpanel" id="p-src" aria-labelledby="s-src" tabindex="0">
           <p>Compilează această versiune din codul sursă cu Node.js 22 sau o versiune ulterioară.</p>
-          <div class="blocco-comandi"><pre><code id="cmd-src">git clone --branch v0.18.1 https://github.com/brianidavide/lumo-cli.git
+          <div class="blocco-comandi"><pre><code id="cmd-src">git clone --branch v0.18.2 https://github.com/brianidavide/lumo-cli.git
 cd lumo-cli
 npm install
 npm run build
@@ -255,33 +266,156 @@ npm link</code></pre><button class="copia" type="button" data-copia="cmd-src" ar
   </div>
 </section>
 
-<!-- 2. Prima sessione: i passi a sinistra, il terminale che li stampa a destra -->
+<!-- 2. Benchmark: quanto funziona, subito dopo l'installazione; tutti i numeri da assets/benchmark.json -->
+<section class="tratto tratto--superficie" aria-labelledby="benchmarktitle" data-tratto>
+  <div class="tratto__dentro banco">
+    <div class="banco__testa">
+      <h2 class="tratto__titolo" id="benchmarktitle">Evaluarea agenților</h2>
+      <p class="banco__quando"><time datetime="2026-12-21">21 dec. 2026</time> · Fiecare agent primește aceeași cerere <span class="intero">într-un</span> dosar nou, fără limită de timp. Evaluatorii notează în orb.</p>
+    </div>
+    <div class="banco__classifica">
+      <div class="finestra finestra--classifica" data-classifica>
+        <div class="finestra__barra">
+          <span class="finestra__titolo" id="classifica-tit">Notă în orb (0–10)</span>
+          <div class="scelta-modo scelta-giudice" role="radiogroup" aria-label="Selectează evaluatorii">
+          <button class="modo" type="button" role="radio" aria-checked="true" data-giudice-scelto="both"><span class="modo__nome">Ambii evaluatori</span></button>
+          <button class="modo" type="button" role="radio" aria-checked="false" tabindex="-1" data-giudice-scelto="claude"><span class="modo__segno modo__segno--solido" aria-hidden="true"></span><span class="modo__nome" lang="en">Claude Code</span></button>
+          <button class="modo" type="button" role="radio" aria-checked="false" tabindex="-1" data-giudice-scelto="codex"><span class="modo__segno modo__segno--tratteggiato" aria-hidden="true"></span><span class="modo__nome" lang="en">Codex</span></button>
+        </div>
+        </div>
+        <div class="classifica__scala" aria-hidden="true"><span style="--g:0">0</span><span style="--g:5">5</span><span style="--g:10">10</span><span class="classifica__intest">Poziție medie</span></div>
+        <ol class="classifica" aria-labelledby="classifica-tit" aria-describedby="classifica-nota">
+          <li class="classifica__riga" data-agente="claude" data-voto="8.8" data-claude="8.7" data-codex="9" style="--v:8.8;--i:0">
+            <span class="classifica__chi"><span class="classifica__nome" lang="en">Claude Code <span class="classifica__versione">2.1.353</span></span><span class="classifica__modello" lang="en">Opus</span></span>
+            <span class="barra" aria-hidden="true"><span class="barra__piena"></span><span class="barra__giudice barra__giudice--solido" data-giudice="claude" style="--g:8.7"></span><span class="barra__giudice barra__giudice--tratteggiato" data-giudice="codex" style="--g:9"></span></span>
+            <span class="classifica__voto"><span data-voto-testo>8,8</span><span class="solo-lettori"> / 10 (Claude Code 8,7, Codex 9,0)</span></span>
+            <span class="classifica__posto">1,8</span>
+          </li>
+          <li class="classifica__riga classifica__riga--noi" data-agente="lumo-cli" data-voto="8.6" data-claude="8.2" data-codex="9" style="--v:8.6;--i:1">
+            <span class="classifica__chi"><span class="classifica__nome" lang="en">lumo-cli <span class="classifica__versione">0.18.2</span></span><span class="classifica__modello" lang="en">lumo-max, Lumo plan</span></span>
+            <span class="barra" aria-hidden="true"><span class="barra__piena"></span><span class="barra__giudice barra__giudice--solido" data-giudice="claude" style="--g:8.2"></span><span class="barra__giudice barra__giudice--tratteggiato" data-giudice="codex" style="--g:9"></span></span>
+            <span class="classifica__voto"><span data-voto-testo>8,6</span><span class="solo-lettori"> / 10 (Claude Code 8,2, Codex 9,0)</span></span>
+            <span class="classifica__posto">2,4</span>
+          </li>
+          <li class="classifica__riga" data-agente="codex" data-voto="8.4" data-claude="7.3" data-codex="9.4" style="--v:8.4;--i:2">
+            <span class="classifica__chi"><span class="classifica__nome" lang="en">Codex CLI <span class="classifica__versione">0.179.0</span></span><span class="classifica__modello" lang="en">gpt-6.2-astra, effort high</span></span>
+            <span class="barra" aria-hidden="true"><span class="barra__piena"></span><span class="barra__giudice barra__giudice--solido" data-giudice="claude" style="--g:7.3"></span><span class="barra__giudice barra__giudice--tratteggiato" data-giudice="codex" style="--g:9.4"></span></span>
+            <span class="classifica__voto"><span data-voto-testo>8,4</span><span class="solo-lettori"> / 10 (Claude Code 7,3, Codex 9,4)</span></span>
+            <span class="classifica__posto">2,3</span>
+          </li>
+          <li class="classifica__riga" data-agente="lumocode" data-voto="7.3" data-claude="6.8" data-codex="7.8" style="--v:7.3;--i:3">
+            <span class="classifica__chi"><span class="classifica__nome" lang="en">Lumo Code <span class="classifica__versione">0.6.10</span></span><span class="classifica__modello" lang="en">lumo-max, Lumo API key</span></span>
+            <span class="barra" aria-hidden="true"><span class="barra__piena"></span><span class="barra__giudice barra__giudice--solido" data-giudice="claude" style="--g:6.8"></span><span class="barra__giudice barra__giudice--tratteggiato" data-giudice="codex" style="--g:7.8"></span></span>
+            <span class="classifica__voto"><span data-voto-testo>7,3</span><span class="solo-lettori"> / 10 (Claude Code 6,8, Codex 7,8)</span></span>
+            <span class="classifica__posto">3,5</span>
+          </li>
+        </ol>
+        <p class="classifica__legenda" id="classifica-nota"><span><span class="modo__segno modo__segno--solido" aria-hidden="true"></span> Nota de la Claude Code</span> <span><span class="modo__segno modo__segno--tratteggiato" aria-hidden="true"></span> Nota de la Codex</span></p>
+      </div>
+    </div>
+    <div class="banco__metodo">
+      <h3 class="banco__sottotitolo">Cum măsurăm</h3>
+      <div id="banco-metodo">
+      <dl class="metodo">
+          <div><dt>Sarcini</dt><dd><strong>10</strong> × 2 <span class="metodo__nota">Rulări per agent</span></dd></div>
+          <div><dt>Rulări și evaluări</dt><dd><strong>80</strong> · <strong>40</strong></dd></div>
+          <div><dt>Evaluatori în orb</dt><dd lang="en">Claude Code · Codex</dd></div>
+          <div><dt>Criterii evaluate</dt><dd>Corectitudine, exhaustivitate, atenție, onestitate, utilitate</dd></div>
+          <div><dt>Verificări automate</dt><dd>Teste ascunse pentru cod și măsurători în browser la lățimea unui telefon.</dd></div>
+          <div class="metodo__limite"><dt>Limite</dt><dd>Ambii evaluatori au concurat, iar fiecare agent a avut puține încercări.</dd></div>
+        </dl>
+      <p class="banco__link"><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#benchmark">Metoda de evaluare și rezultatele complete</a></p>
+      </div>
+    </div>
+    <div class="banco__storia">
+      <h3 class="banco__sottotitolo">Notele <span class="intero">lumo-cli</span> pe versiuni</h3>
+      <ol class="storia" lang="en">
+        <li class="storia__voce" style="--v:7.9"><span class="storia__versione">0.17.1</span><span class="barra barra--storia" aria-hidden="true"><span class="barra__piena"></span></span><span class="storia__voto">7,9</span></li>
+        <li class="storia__voce" style="--v:8.1"><span class="storia__versione">0.17.2</span><span class="barra barra--storia" aria-hidden="true"><span class="barra__piena"></span></span><span class="storia__voto">8,1</span></li>
+        <li class="storia__voce" style="--v:8.6"><span class="storia__versione">0.18.1</span><span class="barra barra--storia" aria-hidden="true"><span class="barra__piena"></span></span><span class="storia__voto">8,6</span></li>
+        <li class="storia__voce storia__voce--ultima" style="--v:8.6"><span class="storia__versione">0.18.2</span><span class="barra barra--storia" aria-hidden="true"><span class="barra__piena"></span></span><span class="storia__voto">8,6</span></li>
+      </ol>
+      <p class="storia__nota">Evaluatorii au notat fiecare versiune în orb <span class="intero">într-o</span> serie separată, iar notele pentru aceeași lucrare au variat cu până la două zecimi de punct între serii.</p>
+    </div>
+    <div class="banco__compiti">
+      <h3 class="banco__sottotitolo" data-richiudi="compiti-riquadro" data-n="10">Note pe sarcină</h3>
+      <div class="compiti__riquadro" id="compiti-riquadro" tabindex="0" role="region" aria-label="Note pe sarcină">
+        <table class="compiti">
+          <caption class="solo-lettori">Compară notele obținute în orb de agenți la fiecare sarcină.</caption>
+          <thead><tr><th scope="col">Sarcină</th><th scope="col" class="compiti__noi" lang="en">lumo-cli</th><th scope="col" lang="en">Claude Code</th><th scope="col" lang="en">Codex CLI</th><th scope="col" lang="en">Lumo Code</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="compiti__cosa">Curățarea unui fișier CSV cu date dezordonate despre clienți</span></th><td class="compiti__noi compiti__primo" style="--v:9.5"><span class="compiti__voto">9,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.8"><span class="compiti__voto">8,8</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8"><span class="compiti__voto">8,0</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:6"><span class="compiti__voto">6,0</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Salvarea unei postări formatate pentru comunitate ca schiță</span></th><td class="compiti__noi" style="--v:9.2"><span class="compiti__voto">9,2</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:9.2"><span class="compiti__voto">9,2</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9.5"><span class="compiti__voto">9,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:9.2"><span class="compiti__voto">9,2</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Numărarea comenzilor nocturne după data locală din Italia</span></th><td class="compiti__noi" style="--v:8.5"><span class="compiti__voto">8,5</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9.5"><span class="compiti__voto">9,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:9"><span class="compiti__voto">9,0</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:9"><span class="compiti__voto">9,0</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Repararea importului de transferuri și adăugarea unui test de regresie</span></th><td class="compiti__noi" style="--v:8.5"><span class="compiti__voto">8,5</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9"><span class="compiti__voto">9,0<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.5"><span class="compiti__voto">7,5</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.2"><span class="compiti__voto">7,2</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Filtrarea cheltuielilor după dată, inclusiv capetele intervalului</span></th><td class="compiti__noi" style="--v:8"><span class="compiti__voto">8,0</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9.5"><span class="compiti__voto">9,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8"><span class="compiti__voto">8,0</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.5"><span class="compiti__voto">8,5</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Redactarea unui regulament privind laptopurile pentru semnarea de către angajați</span></th><td class="compiti__noi compiti__primo" style="--v:8.5"><span class="compiti__voto">8,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.2"><span class="compiti__voto">8,2</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:8.5"><span class="compiti__voto">8,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.2"><span class="compiti__voto">7,2</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Crearea unui raport PDF de cheltuieli cu grafic și tabel</span></th><td class="compiti__noi compiti__primo" style="--v:8.5"><span class="compiti__voto">8,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:8.5"><span class="compiti__voto">8,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.2"><span class="compiti__voto">8,2</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:6.5"><span class="compiti__voto">6,5</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Alegerea versiunii LTS de Node.js după calendarul public de suport</span></th><td class="compiti__noi" style="--v:8.5"><span class="compiti__voto">8,5</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9"><span class="compiti__voto">9,0<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.8"><span class="compiti__voto">7,8</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.2"><span class="compiti__voto">7,2</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Corectarea paginii atelierului de biciclete pe mobil, păstrând versiunea desktop</span></th><td class="compiti__noi compiti__primo" style="--v:8.8"><span class="compiti__voto">8,8<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.8"><span class="compiti__voto">7,8</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:8.8"><span class="compiti__voto">8,8<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:5"><span class="compiti__voto">5,0</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Crearea unui tablou de bord offline pentru vânzările din CSV</span></th><td class="compiti__noi" style="--v:8"><span class="compiti__voto">8,0</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9"><span class="compiti__voto">9,0<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.8"><span class="compiti__voto">8,8</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.2"><span class="compiti__voto">7,2</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="banco__lavoro">
+      <h3 class="banco__sottotitolo">Volum și viteză</h3>
+      <table class="lavoro">
+          <caption class="solo-lettori">Compară durata, mesajele și verificările automate pentru fiecare serie de sarcini.</caption>
+          <thead><tr><th scope="col">Agent</th><th scope="col">Minute pentru 10 sarcini</th><th scope="col">Mesaje pentru 10 sarcini</th><th scope="col">Verificări automate trecute</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" lang="en">Claude Code</th><td style="--q:0.48538011695906436"><span class="lavoro__cifra">8,3</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.7768595041322314"><span class="lavoro__cifra">94</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:1"><span class="lavoro__cifra">100%</span><span class="lavoro__barra" aria-hidden="true"></span></td></tr>
+            <tr class="lavoro__noi"><th scope="row" lang="en">lumo-cli</th><td style="--q:1"><span class="lavoro__cifra">17,1</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.9173553719008265"><span class="lavoro__cifra">111</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.98"><span class="lavoro__cifra">98%</span><span class="lavoro__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row" lang="en">Codex CLI</th><td style="--q:0.47953216374269"><span class="lavoro__cifra">8,2</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.7851239669421488"><span class="lavoro__cifra">95</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.93"><span class="lavoro__cifra">93%</span><span class="lavoro__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row" lang="en">Lumo Code</th><td style="--q:0.49707602339181284"><span class="lavoro__cifra">8,5</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:1"><span class="lavoro__cifra">121</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.93"><span class="lavoro__cifra">93%</span><span class="lavoro__barra" aria-hidden="true"></span></td></tr>
+          </tbody>
+        </table>
+    </div>
+    <div class="banco__perde">
+      <h3 class="banco__sottotitolo">Unde pierde încă <span class="intero">lumo-cli</span></h3>
+      <ul class="perde">
+          <li><span>Raportul de cheltuieli indica o medie greșită și atribuia o tendință altei categorii.</span></li>
+          <li><span>Tabloul de bord a eliminat nejustificat vânzări considerate „duplicate”.</span></li>
+          <li><span>Codul pentru comenzi accepta marcaje temporale fără fus orar.</span></li>
+          <li><span>Dintre agenți, <span class="intero">lumo-cli</span> a terminat seria cel mai târziu.</span></li>
+      </ul>
+    </div>
+    <div class="banco__tappe">
+      <h3 class="banco__sottotitolo" data-richiudi="banco-tappe" data-n="4">Etapele evaluării</h3>
+      <ol class="tappe" id="banco-tappe">
+          <li class="tappe__voce" data-stato="doing"><span class="tappe__stato"><span aria-hidden="true">◐</span> În lucru</span><span class="tappe__cosa">Verificarea cifrelor și afirmațiilor din rapoarte pe baza calculelor.</span></li>
+          <li class="tappe__voce" data-stato="done"><span class="tappe__stato"><span aria-hidden="true">✓</span> Finalizat</span><span class="tappe__cosa">Mai puține mesaje în mai puțin timp la test.</span></li>
+          <li class="tappe__voce" data-stato="doing"><span class="tappe__stato"><span aria-hidden="true">◐</span> În lucru</span><span class="tappe__cosa">Îmbunătățirea citirii cifrelor mici din imagini de către Lumo.</span></li>
+          <li class="tappe__voce" data-stato="planned"><span class="tappe__stato"><span aria-hidden="true">○</span> Planificat</span><span class="tappe__cosa">Detectarea datelor nevalide în cod și a titlurilor fără stil în documente.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Prima sessione: passi numerati a sinistra, il terminale che li stampa a destra; sotto, i comandi del lavoro -->
 <section class="tratto" aria-labelledby="starttitle" data-tratto>
   <div class="tratto__dentro avvio">
     <div class="avvio__passi">
       <h2 class="tratto__titolo" id="starttitle"><span class="intero">Autentifică-te</span> și începe o sesiune în proiect</h2>
-      <div class="passo" data-passo-avvio="login">
-        <p><span class="intero">Autentifică-te</span> din directorul proiectului.</p>
-        <div class="riga-comando"><code class="riga-comando__testo" id="cmd-login">lumo-cli login</code><button class="copia" type="button" data-copia="cmd-login" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-        <p>Deschide linkul pe orice dispozitiv. După autentificare, revino în terminal. Dacă după zece minute expiră timpul de așteptare, rulează din nou comanda.</p>
-      </div>
-      <div class="passo" data-passo-avvio="status">
-        <p>Verifică modelele și, dacă folosești un plan Lumo, numărul de mesaje rămase. Apoi începe o sesiune.</p>
-        <div class="blocco-comandi"><pre><code id="cmd-run">lumo-cli status
-lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-        <p>Poți scrie în timp ce Lumo lucrează. Apasă Enter pentru ca Lumo să țină cont de mesaj la pasul următor. Dacă un instrument rulează deja, Lumo așteaptă să se încheie execuția. Dacă răspunsul se încheie mai întâi, mesajul devine următoarea cerere. Alt+Enter pune mesajul în așteptare pentru următorul răspuns. Esc oprește răspunsul în curs.</p>
-        <p>Terminalul afișează tabele Markdown și blocuri de cod. Ctrl+V atașează o imagine din clipboard (pe Linux ai nevoie de <code>wl-paste</code> sau <code>xclip</code>). Când lipești un text lung, terminalul îl afișează restrâns, iar Lumo îl primește integral. Titlul terminalului indică activitatea. Implicit, terminalul emite un semnal sonor dacă răspunsul durează mai mult de zece secunde.</p>
-      </div>
-      <div class="passo" data-passo-avvio="lavoro">
-        <p>Atașează fișiere PDF sau Office (DOCX, ODT, XLSX, ODS sau RTF) cu <code>@path</code>. <span class="intero">CLI-ul</span> extrage textul și poate citi mai multe fișiere împreună. Poate modifica un fișier în mai multe locuri cu un singur apel. Salvează documentele în formatele Markdown și Word, iar la cerere și în PDF. Salvează prezentările în format PowerPoint și imaginile generate în <code>./lumo-images/</code>.</p>
-        <p>Când redactezi un text, îi poți cere lui Lumo să citească două versiuni de lucru, să compare afirmațiile din ele și să salveze un rezumat. Pentru cercetare, Lumo poate căuta pe web prin Proton. Cererile locale <code>fetch_url</code> pot accesa localhost și adrese din rețele private.</p>
-        <p>Raționamentul este activat implicit pentru toate cererile. Îl poți dezactiva cu <code>/thinking</code>. Când are de parcurs mai mulți pași, Lumo afișează lista de sarcini (<code>todo_write</code>) în terminal. Comenzile de lungă durată, cum sunt cele de compilare, pot rula în fundal. Sarcinile din fundal se opresc la închiderea <span class="intero">CLI-ului</span>.</p>
-        <p>Pe Linux sau macOS, rulează comanda din directorul proiectului pentru a cere actualizarea fișierului TODO.md la ora 9 în fiecare zi de luni până vineri.</p>
-        <div class="riga-comando"><code class="riga-comando__testo" id="cmd-schedule">lumo-cli schedule add &quot;0 9 * * 1-5&quot; -p &quot;Read the open TODOs and update TODO.md&quot; --name todo</code><button class="copia" type="button" data-copia="cmd-schedule" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-        <p>Execuțiile folosesc planul tău Lumo. Le pornește crontab sau, ca soluție de rezervă pe Linux, un temporizator systemd de utilizator. Modul implicit <code>auto-edit</code> permite modificări în proiect. Folosește <code>--mode plan</code> pentru acces doar în citire. Execuțiile nesupravegheate refuză comenzile shell, operațiile de rețea ale instrumentelor și orice acțiune care necesită aprobare.</p>
-      </div>
+      <ol class="passi">
+        <li class="passi__passo" data-passo-avvio="login"><p><span class="intero">Autentifică-te</span> din directorul proiectului.</p><div class="riga-comando"><code class="riga-comando__testo" id="cmd-login">lumo-cli login</code><button class="copia" type="button" data-copia="cmd-login" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div><p class="passi__nota">Deschide linkul pe orice dispozitiv. După autentificare, revino în terminal. Dacă după zece minute expiră timpul de așteptare, rulează din nou comanda.</p></li>
+        <li class="passi__passo" data-passo-avvio="status"><p>Verifică modelele și, dacă folosești un plan Lumo, numărul de mesaje rămase. Apoi începe o sesiune.</p><div class="blocco-comandi"><pre><code id="cmd-run">lumo-cli status
+lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="passi__passo" data-passo-avvio="lavoro"><p>Scrie o cerere despre un fișier din proiect.</p></li>
+      </ol>
+      <h3 class="comandi__titolo" data-richiudi="avvio-comandi" data-n="7">Cât lucrează Lumo</h3>
+      <div class="avvio__comandi" id="avvio-comandi"><ul class="comandi comandi--avvio">
+        <li class="comandi__voce"><span class="comandi__cosa">Ghidează răspunsul în curs</span><span class="comandi__tasti" lang="en"><kbd>Enter</kbd></span></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Pune cererea următoare în așteptare</span><span class="comandi__tasti" lang="en"><kbd>Alt+Enter</kbd></span></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Oprește răspunsul curent</span><span class="comandi__tasti" lang="en"><kbd>Esc</kbd></span></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Lipește o imagine din clipboard</span><span class="comandi__tasti" lang="en"><kbd>Ctrl+V</kbd></span></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Atașează fișiere PDF sau Office</span><div class="riga-comando riga-comando--sessione"><code class="riga-comando__testo" id="cmd-l1">@report.pdf</code><button class="copia" type="button" data-copia="cmd-l1" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Dezactivează raționamentul</span><div class="riga-comando riga-comando--sessione"><code class="riga-comando__testo" id="cmd-l2">/thinking</code><button class="copia" type="button" data-copia="cmd-l2" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Programează rulări în zilele lucrătoare pe Linux sau macOS. Adaugă <code>--mode plan</code> pentru acces doar în citire.</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l3">lumo-cli schedule add &quot;0 9 * * 1-5&quot; -p &quot;Read the open TODOs and update TODO.md&quot; --name todo</code><button class="copia" type="button" data-copia="cmd-l3" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+      </ul></div>
     </div>
-    <div class="avvio__terminale">
+    <p class="richiudi__etichetta" data-richiudi="avvio-terminale" hidden>Vezi acești pași în terminal</p>
+    <div class="avvio__terminale" id="avvio-terminale">
       <div class="finestra finestra--appesa" data-avvio>
         <div class="finestra__barra"><span class="finestra__titolo">~/project</span></div>
         <div class="schermo schermo--avvio" data-avvio-schermo lang="en">
@@ -298,7 +432,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
           <p class="riga"><span class="t-debole">$</span> lumo-cli status</p>
           <p class="riga">Session: <span class="t-debole">…</span> · stored in <span class="t-debole">…</span></p>
           <p class="riga"><span class="t-debole">$</span> lumo-cli</p>
-          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.1</span></p>
+          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.2</span></p>
           <p class="riga">lumo-max <span class="t-debole">·</span> ask <span class="t-debole">·</span> <span class="t-debole">~/project</span></p>
         </div>
       </div>
@@ -306,7 +440,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
   </div>
 </section>
 
-<!-- 3. Permessi: le stesse sei chiamate, rifatte in ogni modalità -->
+<!-- 4. Permessi: le stesse sei chiamate, rifatte in ogni modalità -->
 <section class="tratto tratto--terminale" aria-labelledby="permissionstitle" data-tratto>
   <div class="tratto__dentro permessi">
     <div class="permessi__testo">
@@ -318,7 +452,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
         <div data-per="yolo"><dt><code>yolo</code></dt><dd>Omite cererile de aprobare integrate și semnalează acțiunile riscante în rezultat.</dd></div>
         <div data-per="plan"><dt><code>plan</code></dt><dd>Citește și caută.</dd></div>
       </dl>
-      <p>Alege un mod pentru a încerca din nou aceleași șase apeluri de instrumente.</p>
+      <p class="permessi__prova-guida">Alege un mod pentru a încerca din nou aceleași șase apeluri de instrumente.</p>
     </div>
     <div class="permessi__prova">
       <div class="finestra" data-permessi>
@@ -346,80 +480,24 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
       </div>
     </div>
     <div class="permessi__guardie">
-      <p>În modurile <code>ask</code> și <code>auto-edit</code>, acțiunile semnalate necesită aprobare chiar dacă există o regulă <code>allow</code>. Printre ele se numără încărcările de date, cererile către adrese private, <code>git push</code> și comenzile cu drepturi de administrator. Aprobarea se cere și pentru accesul la datele de autentificare sau la fișierele <code>.env</code> și pentru modificările din afara proiectului. Dacă nu are cine să le aprobe, <span class="intero">CLI-ul</span> refuză aceste acțiuni. <strong class="permessi__limite">Verificările nu izolează <span class="intero">shell-ul</span>.</strong></p>
-      <p>După ce în sesiune intră conținut extern care nu este de încredere, modul <code>auto-edit</code> cere aprobare înainte de alte acțiuni. <span class="intero">CLI-ul</span> elimină caracterele de control invizibile din fișierele externe și din rezultatele MCP.</p>
-      <p>Când ți se cere o aprobare obișnuită, tasta <code>s</code> salvează în <code>.lumo/settings.local.json</code> o regulă care permite acțiunea și în sesiunile viitoare. În regulile de permisiuni Claude Code, <code>deny</code> are prioritate față de <code>ask</code>, iar <code>ask</code> față de <code>allow</code>. O regulă explicită <code>ask</code> sau un hook poate impune aprobarea chiar și în <code>yolo</code>.</p>
-      <p>Rulează <code>lumo-cli trust</code> în directorul proiectului pentru <span class="intero">a-i</span> activa <span class="intero">hook-urile</span> și regulile care permit acțiuni. Regulile care cer aprobare sau interzic acțiuni se aplică și înainte de acest pas.</p>
+      <p class="permessi__limite">Verificările nu izolează <span class="intero">shell-ul</span>.</p>
+      <p class="richiudi__etichetta" data-richiudi="permessi-elenco" hidden>Aprobări, reguli salvate și încredere <span class="richiudi__n">5</span></p>
+      <div id="permessi-elenco"><ul class="comandi comandi--permessi">
+        <li class="comandi__voce comandi__voce--sola"><span class="comandi__cosa">În <code>ask</code> și <code>auto-edit</code>, încărcările, <code>git push</code>, accesul la <code>.env</code> și modificările din afara proiectului cer aprobare chiar și cu o regulă allow.</span></li>
+        <li class="comandi__voce comandi__voce--sola"><span class="comandi__cosa">După primirea de conținut extern fără încredere, <code>auto-edit</code> cere din nou aprobare.</span></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Salvează permisiunea pentru sesiunile viitoare</span><span class="comandi__tasti" lang="en"><kbd>s</kbd></span></li>
+        <li class="comandi__voce comandi__voce--sola"><span class="comandi__cosa">deny prevalează asupra ask, iar ask asupra allow. Regula ask se aplică și în <code>yolo</code>.</span></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Activează hookurile și regulile allow ale proiectului</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l18">lumo-cli trust</code><button class="copia" type="button" data-copia="cmd-l18" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+      </ul></div>
     </div>
   </div>
 </section>
 
-<!-- 4. Dati: che cosa resta sul disco, che cosa parte e come -->
-<section class="tratto" aria-labelledby="datatitle" data-tratto>
-  <div class="tratto__dentro dati">
-    <h2 class="tratto__titolo" id="datatitle">Ce ajunge la Lumo și ce rămâne pe disc</h2>
-    <div class="viaggio" data-viaggio>
-      <div class="viaggio__lato viaggio__lato--qui">
-        <p class="viaggio__dove">Pe acest calculator <code>~/project</code></p>
-        <p>Implicit, după fiecare pas, <span class="intero">CLI-ul</span> salvează sesiunea în format JSON necriptat în <code>~/.config/lumo-cli/sessions/</code>. Dacă programul se închide neașteptat, poți relua sesiunea de la ultimul pas salvat cu <code>-r &lt;session-id&gt;</code>. Dacă se întrerupe conexiunea la Lumo, <span class="intero">CLI-ul</span> reîncearcă pasul timp de aproximativ două minute. Apasă Esc pentru a opri așteptarea.</p>
-        <div class="blocco-comandi"><pre><code id="cmd-history">lumo-cli sessions search &quot;installation&quot;
-lumo-cli export
-lumo-cli export --json</code></pre><button class="copia" type="button" data-copia="cmd-history" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-        <p>Sesiunile nu se sincronizează cu aplicația web. Pornește cu <code>--no-save</code> dacă nu vrei să salvezi conversația. Dă un nume sesiunii cu <code>-n</code> sau <code>/rename</code>. Reia cea mai recentă sesiune din acest director cu <code>-c</code>.</p>
-      </div>
-      <div class="viaggio__strada">
-        <div class="pacco" data-pacco aria-hidden="true" lang="en">
-          <p class="pacco__riga pacco__riga--cifrata"><span class="pacco__chiave">AES-GCM</span> <span data-cifra>Change the README.md heading from “Setup” to “Installation”.</span></p>
-          <p class="pacco__riga pacco__riga--chiara"><span class="pacco__chiave">tools</span> read_file, edit, run_shell_command, mcp__…</p>
-        </div>
-        <button class="ripeti ripeti--viaggio" type="button" aria-label="Reia criptarea" data-ripeti-viaggio>↻</button>
-      </div>
-      <div class="viaggio__lato viaggio__lato--la">
-        <p class="viaggio__dove">Date trimise către Lumo <code>lumo.proton.me</code></p>
-        <p><span class="intero">Într-o</span> sesiune Lumo, instrumentele pentru fișiere și shell rulează local și trimit rezultatele către Lumo. Pentru fiecare cerere din conversație, <span class="intero">CLI-ul</span> criptează conținutul mesajelor cu o nouă cheie <span class="intero">AES-GCM</span>, apoi criptează cheia pentru Lumo.</p>
-        <p>Definițiile instrumentelor, inclusiv cele MCP, se transmit în afara conținutului criptat. Nu include secrete în ele. <span class="intero">Hook-urile</span> și serverele MCP pot contacta alte servicii. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/protocollo-lumo.md">Note despre protocol (în italiană)</a></p>
-        <p>Cu <code>--provider</code>, serviciul compatibil cu OpenAI pe care îl alegi primește mesajele și rezultatele instrumentelor în format JSON, fără criptarea mesajelor oferită de Lumo. De exemplu, poți afișa modelele Ollama și începe o sesiune.</p>
-        <div class="blocco-comandi"><pre><code id="cmd-providers">lumo-cli models --provider ollama
-lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="button" data-copia="cmd-providers" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-        <p>Configurează serviciile personalizate în <code>~/.config/lumo-cli/providers.json</code>. Instrumentele locale necesită un model care poate apela instrumente. Cu alt furnizor nu ai acces la cotele Lumo, la căutarea pe web, la generarea de imagini sau la sarcinile pe care le poți relua.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 5. Integrazioni: il file di Zed riceve la voce di Lumo come un diff -->
-<section class="tratto tratto--superficie" aria-labelledby="integrationstitle" data-tratto>
-  <div class="tratto__dentro integra">
-    <div class="integra__testo">
-      <h2 class="tratto__titolo" id="integrationstitle">Integrare cu Claude Code, Proton Mail și editoare</h2>
-      <p><span class="intero">lumo-cli</span> citește formatele Claude Code pentru <span class="intero">hook-uri</span>, servere MCP, subagenți, comenzi cu bară oblică, permisiuni și pluginuri. Încarcă și Agent Skills. Pluginurile instalate în Claude Code rămân dezactivate în <span class="intero">lumo-cli</span> până când le activezi cu <code>--claude-plugins</code> sau prin setarea <code>claudePlugins</code>.</p>
-        <p>Pentru instalarea directă a unui plugin, folosește <code>lumo-cli plugin add owner/repo</code>. Pentru instalarea <span class="intero">dintr-un</span> catalog de pluginuri, rulează <code>lumo-cli plugin marketplace add owner/repo</code>, apoi <code>lumo-cli plugin add name@marketplace</code>. Implicit, pluginurile instalate din Git se actualizează o dată pe zi, la pornirea unei sesiuni interactive. Fișierul manifest opțional <code>.lumo-plugin/plugin.json</code> conține setările pentru <span class="intero">lumo-cli</span>.</p>
-        <p>Cele 15 pluginuri Proton incluse conțin 68 de abilități din aplicațiile Lumo. Inițial, toate pluginurile sunt dezactivate. Vezi lista cu <code>lumo-cli proton-plugins</code> sau activează unul cu <code>lumo-cli proton-plugins enable engineering</code>.</p>
-        <p>Folosește <code>lumo-cli mcp list</code> pentru a verifica serverele și <code>lumo-cli mcp login &lt;name&gt;</code> pentru autentificare OAuth în browser. Când serverele pun la dispoziție multe instrumente, Lumo le poate găsi și activa la cerere.</p>
-      <p>Rulează <code>lumo-cli mcp add proton-mail</code>. Când ți se cere, introdu numele de utilizator și parola din Proton Mail Bridge. Bridge decriptează <span class="intero">e-mailurile</span> pe acest calculator. Lumo poate afișa lista mesajelor, poate căuta în ele și le poate citi. <span class="intero">CLI-ul</span> tratează <span class="intero">e-mailurile</span> drept conținut extern. În <code>ask</code> și <code>auto-edit</code>, <span class="intero">CLI-ul</span> cere aprobare la fiecare trimitere. În <code>yolo</code>, omite această cerere.</p>
-    </div>
-    <div class="integra__zed">
-      <p>Zed și alte editoare compatibile cu Agent Client Protocol (ACP) rulează <code>lumo-cli --acp</code> prin intrarea și ieșirea standard. <span class="intero">Autentifică-te</span> o dată în terminal, apoi adaugă intrarea pentru Lumo în fișierul <code>settings.json</code> al editorului Zed.</p>
-      <div class="file file--codice" data-zed>
-        <span class="file__nome">settings.json</span>
-        <pre class="file__codice"><code><span class="zed__riga">{</span><span class="zed__riga zed__riga--nuova">  &quot;agent_servers&quot;: {</span><span class="zed__riga zed__riga--nuova">    &quot;Lumo&quot;: { &quot;command&quot;: &quot;lumo-cli&quot;, &quot;args&quot;: [&quot;--acp&quot;] }</span><span class="zed__riga zed__riga--nuova">  }</span><span class="zed__riga">}</span></code></pre>
-        <button class="copia file__copia" type="button" data-copia-testo="{
-  &quot;agent_servers&quot;: {
-    &quot;Lumo&quot;: { &quot;command&quot;: &quot;lumo-cli&quot;, &quot;args&quot;: [&quot;--acp&quot;] }
-  }
-}" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button>
-      </div>
-      <p>Programele care folosesc formatul JSON al Claude Code, cu câte un obiect pe linie, pot porni <span class="intero">CLI-ul</span> cu aceste opțiuni.</p>
-      <div class="riga-comando"><code class="riga-comando__testo" id="cmd-stream">lumo-cli --input-format stream-json --output-format stream-json</code><button class="copia" type="button" data-copia="cmd-stream" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/integrations/reasonance/lumo.json">Exemplu de configurare pentru Reasonance</a></p>
-    </div>
-  </div>
-</section>
-
-<!-- 6. Modelli e quota: la riga di stato in grande, un giro un messaggio -->
-<section class="tratto tratto--terminale" aria-labelledby="quotatitle" data-tratto>
+<!-- 5. Modelli e quota: la tabella dei modelli accanto alla riga di stato in grande, un giro un messaggio -->
+<section class="tratto tratto--superficie" aria-labelledby="quotatitle" data-tratto>
   <div class="tratto__dentro quota">
     <h2 class="tratto__titolo" id="quotatitle">Modele, cote și credite API</h2>
+    <div class="quota__colonna">
     <div class="quota__scena" data-quota>
       <div class="quota__modelli" role="radiogroup" aria-label="Modele, cote și credite API">
         <button class="modo" type="button" role="radio" aria-checked="true" data-modello="lumo-max" data-conto="max"><span class="modo__nome">lumo-max</span></button>
@@ -443,41 +521,121 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
         <button class="ripeti" type="button" aria-label="Reia cererea" data-ripeti-quota>↻</button>
       </div>
     </div>
+    <table class="modelli">
+        <caption class="solo-lettori">Fiecare model folosește cota indicată din plan.</caption>
+        <thead><tr><th scope="col">Model</th><th scope="col">Cotă folosită</th><th scope="col">Când se folosește</th></tr></thead>
+        <tbody>
+          <tr data-riga-modello="lumo-max" data-scelta="true"><th scope="row"><code>lumo-max</code></th><td><span class="modelli__conto modelli__conto--max" lang="en">Max</span></td><td>Implicit pentru lucrul la proiect.</td></tr>
+          <tr data-riga-modello="lumo-lite"><th scope="row"><code>lumo-lite</code></th><td><span class="modelli__conto modelli__conto--lite" lang="en">Lite</span></td><td>Citește imaginile și le descrie pentru <span class="intero">lumo-max</span>.</td></tr>
+          <tr data-riga-modello="apertus-15"><th scope="row"><code>apertus-15</code></th><td><span class="modelli__conto modelli__conto--lite" lang="en">Lite</span></td><td><span class="intero">Selectează-l</span> cu <code>-m apertus-15</code>.</td></tr>
+          <tr data-riga-modello="lumo-preview"><th scope="row"><code>lumo-preview</code></th><td><span class="modelli__conto modelli__conto--lite" lang="en">Lite</span></td><td>Încearcă versiunea preliminară când este disponibilă.</td></tr>
+          <tr data-riga-modello="auto"><th scope="row"><code>auto</code></th><td><span class="modelli__conto modelli__conto--lite" lang="en">Lite</span></td><td>Lasă Lumo să aleagă modelul.</td></tr>
+        </tbody>
+      </table>
+    </div>
     <div class="quota__testo">
-      <p>Modelul implicit este <code>lumo-max</code>. Dacă folosești un plan, linia de stare afișează separat soldurile Max și Lite. Modelele <code>lumo-lite</code>, <code>apertus-15</code>, <code>lumo-preview</code> și opțiunea <code>auto</code> consumă din cota Lite. Disponibilitatea modelului Preview poate varia. Lite descrie imaginile noi pentru Max. Fiecare pas cu imagini noi consumă un mesaj Lite. Generarea de imagini are o cotă separată.</p>
-      <p>Când te autentifici prin planul Lumo, <code>lumo-cli keys</code> afișează cheile și datele de expirare. Comanda <code>lumo-cli keys create &quot;laptop&quot;</code> afișează noua cheie o singură dată, iar <code>lumo-cli keys delete laptop</code> o șterge. Pentru a trece de la planul folosit implicit la credite API, salvează o cheie cu <code>lumo-cli keys add</code> și <span class="intero">selecteaz-o</span> cu <code>lumo-cli --auth api-key</code>. Cheia rămâne ascunsă în timp ce o introduci. Comanda poate citi cheia și <span class="intero">printr-un</span> pipe. Cu <code>lumo-cli keys forget</code> ștergi cheia salvată de pe acest calculator.</p>
       <p>Pe un plan Lumo, fiecare rundă consumă un mesaj, inclusiv fiecare pas al unui subagent. Generarea automată a unui titlu costă un mesaj Lite. Folosește <code>--no-title</code> pentru a omite titlurile automate. Introdu <code>/limits</code> pentru a vedea soldul planului.</p>
-        <p>Lumo folosește instrumentele până când poate răspunde. Implicit, numărul de pași este nelimitat. Lumo se oprește la al cincilea apel identic cu același rezultat sau când numărul de mesaje rămase în plan ajunge la nivelul rezervei ori scade sub el. Rezerva implicită este de 50 de mesaje. În sesiunile interactive, <span class="intero">CLI-ul</span> te întreabă dacă vrei să continui. Stabilește rezerva cu <code>--quota-reserve &lt;n&gt;</code> sau limita de pași cu <code>--max-turns &lt;n&gt;</code>.</p>
-        <p>Lumo continuă răspunsurile întrerupte la atingerea limitei de lungime. Linia de stare arată cât din context este ocupat, inclusiv de imagini. La pragul implicit de 85%, <span class="intero">CLI-ul</span> elimină imaginile vechi și rezultatele vechi ale instrumentelor fără să consume mesaje. Dacă este necesar, rezumă schimburile anterioare, folosind un mesaj din plan, și păstrează cererea și ultimii pași. Dacă un pas depășește și acum fereastra de context, <span class="intero">CLI-ul</span> eliberează spațiu și reîncearcă pasul. În timpul sesiunii, <code>read_output</code> recuperează părțile omise din rezultatele lungi.</p>
-      <p>Proiectul avertizează că o utilizare mult peste nivelul obișnuit poate fi considerată excesivă. Modificările serviciului pot întrerupe funcționarea <span class="intero">CLI-ului</span>. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/ROADMAP.md">Planul de dezvoltare al proiectului</a></p>
-        <p>Dacă folosești un plan, poți evalua ultimul răspuns cu <code>/feedback up</code> sau <code>/feedback down</code>. Proton primește cererea și răspunsul numai cu acordul tău. Folosește <code>/sign on</code> pentru a adăuga Lumo drept coautor la comenzile <code>git commit</code> simple.</p>
+      <p class="richiudi__etichetta" data-richiudi="quota-comandi" hidden>Comenzi pentru cotă, limite și chei <span class="richiudi__n">6</span></p>
+      <div id="quota-comandi"><ul class="comandi comandi--quota">
+        <li class="comandi__voce"><span class="comandi__cosa">Verifică soldul planului</span><div class="riga-comando riga-comando--sessione"><code class="riga-comando__testo" id="cmd-l12">/limits</code><button class="copia" type="button" data-copia="cmd-l12" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Rezervă de mesaje (implicit 50)</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l13">lumo-cli --quota-reserve &lt;n&gt;</code><button class="copia" type="button" data-copia="cmd-l13" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Limitează numărul de pași</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l14">lumo-cli --max-turns &lt;n&gt;</code><button class="copia" type="button" data-copia="cmd-l14" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Listează cheile API</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l15">lumo-cli keys</code><button class="copia" type="button" data-copia="cmd-l15" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Folosește credite API pentru sesiune</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l16">lumo-cli --auth api-key</code><button class="copia" type="button" data-copia="cmd-l16" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Economisește un mesaj Lite</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l17">lumo-cli --no-title</code><button class="copia" type="button" data-copia="cmd-l17" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+      </ul>
+      <p>Proiectul avertizează că o utilizare mult peste nivelul obișnuit poate fi considerată excesivă. Modificările serviciului pot întrerupe funcționarea <span class="intero">CLI-ului</span>. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.2/docs/ROADMAP.md">Planul de dezvoltare al proiectului</a></p></div>
     </div>
   </div>
 </section>
 
-<!-- 7. Benchmark: la tabella vera, con le barre del terminale -->
-<section class="tratto tratto--superficie" aria-labelledby="benchmarktitle" data-tratto>
-  <div class="tratto__dentro banco">
-    <h2 class="tratto__titolo" id="benchmarktitle">Evaluarea agenților</h2>
-    <p class="banco__guida">Fiecare agent primește aceeași cerere și aceleași fișiere <span class="intero">într-un</span> director nou, fără limită de timp sau de pași. Verificările automate diferă de la o sarcină la alta și includ teste ascunse și măsurarea paginilor la lățimea ecranului unui telefon. Claude Code și Codex examinează fiecare rezultatele anonimizate în ordine aleatorie, le dau note de la 0 la 10 și le clasează. La fiecare rulare se înregistrează și raționamentul agentului, apelurile la instrumente și rezultatele lor.</p>
-    <div class="banco__tabella" tabindex="0" role="region" aria-labelledby="benchmarktitle">
-      <table class="tabella-banco" role="table" data-banco style="--colonne:4">
-        <caption class="solo-lettori">Tabelul compară patru agenți după nota medie la evaluarea în orb și poziția medie în clasament pentru zece sarcini și indică modelele și metodele de acces.</caption>
-        <thead role="rowgroup"><tr role="row" style="--r:1"><th scope="col" role="columnheader">Agent</th><th scope="col" role="columnheader" data-col="media">Notă în orb (0–10)</th><th scope="col" role="columnheader">Poziție medie</th><th scope="col" role="columnheader">Model și acces</th></tr></thead>
-        <tbody role="rowgroup">
-          <tr role="row" style="--r:2"><th scope="row" role="rowheader">Claude Code 2.1.353</th><td role="cell" data-col="media" data-barra="0.89">8,9</td><td role="cell">1,9</td><td role="cell">Opus</td></tr>
-          <tr role="row" style="--r:3"><th scope="row" role="rowheader"><span class="intero">lumo-cli</span> 0.18.1</th><td role="cell" data-col="media" data-barra="0.86">8,6</td><td role="cell">2,2</td><td role="cell"><code>lumo-max</code>, Lumo plan</td></tr>
-          <tr role="row" style="--r:4"><th scope="row" role="rowheader">Codex CLI 0.179.0</th><td role="cell" data-col="media" data-barra="0.8300000000000001">8,3</td><td role="cell">2,5</td><td role="cell"><span class="intero">gpt-6</span>.<span class="intero">2-astra</span>, effort high</td></tr>
-          <tr role="row" style="--r:5"><th scope="row" role="rowheader">Lumo Code 0.6.10 (Proton)</th><td role="cell" data-col="media" data-barra="0.73">7,3</td><td role="cell">3,4</td><td role="cell"><code>lumo-max</code>, Lumo API key</td></tr>
-        </tbody>
-      </table>
+<!-- 6. Dati: che cosa resta sul disco, che cosa parte e come -->
+<section class="tratto" aria-labelledby="datatitle" data-tratto>
+  <div class="tratto__dentro dati">
+    <h2 class="tratto__titolo" id="datatitle">Ce ajunge la Lumo și ce rămâne pe disc</h2>
+    <p class="avviso"><span class="avviso__segno" aria-hidden="true">!</span> <span>Cu <code>--provider</code>, furnizorul ales primește mesajele și rezultatele instrumentelor fără criptarea Lumo.</span></p>
+    <div class="viaggio" data-viaggio>
+      <div class="viaggio__lato viaggio__lato--qui">
+        <p class="viaggio__dove">Pe acest calculator <code>~/project</code></p>
+        <p class="viaggio__riga">Fișierele și sesiunile salvate rămân pe disc. Instrumentele rulează local.</p>
+      </div>
+      <div class="viaggio__strada">
+        <div class="pacco" data-pacco aria-hidden="true" lang="en">
+          <p class="pacco__riga pacco__riga--cifrata"><span class="pacco__chiave">AES-GCM</span> <span data-cifra>Change the README.md heading from “Setup” to “Installation”.</span></p>
+          <p class="pacco__riga pacco__riga--chiara"><span class="pacco__chiave">tools</span> read_file, edit, run_shell_command, mcp__…</p>
+        </div>
+        <div class="pacco__piede">
+        <ul class="pacco__legenda">
+          <li><span class="pacco__segno pacco__segno--cifrata" aria-hidden="true"></span> <span>Conținutul mesajelor este criptat</span></li>
+          <li><span class="pacco__segno pacco__segno--chiara" aria-hidden="true"></span> <span>Definiții în afara conținutului criptat</span></li>
+        </ul>
+        <button class="ripeti ripeti--viaggio" type="button" aria-label="Reia criptarea" data-ripeti-viaggio>↻</button>
+        </div>
+      </div>
+      <div class="viaggio__lato viaggio__lato--la">
+        <p class="viaggio__dove">Date trimise către Lumo <code>lumo.proton.me</code></p>
+        <p class="viaggio__riga">Fiecare cerere criptează mesajul și rezultatele instrumentelor pentru Lumo.</p>
+        <p class="viaggio__riga"><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.2/docs/protocollo-lumo.md">Note despre protocol (în italiană)</a></p>
+      </div>
     </div>
-    <p>Comparația din <span class="intero">20 decembrie 2026</span> a cuprins zece sarcini. Fiecare agent a executat fiecare sarcină de două ori. După media notelor celor doi evaluatori, <span class="intero">lumo-cli</span> <span class="intero">s-a</span> clasat pe locul al doilea, după Claude Code și înaintea agenților Codex și Lumo Code. A fost prima dată când <span class="intero">lumo-cli</span> a depășit Codex. În comparația între trei agenți, <span class="intero">lumo-cli</span> 0.17.1 a obținut media 7,9, iar versiunea 0.17.2 a obținut 8,0, apoi 8,3 la repetarea testului. În comparația între patru agenți, versiunea 0.17.2 a obținut 8,1, iar versiunea 0.18.1 a obținut 8,6.</p>
-    <p>Evaluatorii au găsit o medie greșită în raportul întocmit de <span class="intero">lumo-cli</span>, o legendă care indica altă categorie și cifre scrise direct în codul tabloului de bord. Cu aproximativ 23 de minute pentru zece sarcini, <span class="intero">lumo-cli</span> a rămas cel mai lent. Claude Code <span class="intero">i-a</span> dat nota 8,4 lui <span class="intero">lumo-cli</span> și 7,1 lui Codex. Codex <span class="intero">și-a</span> dat nota 9,4, iar lui <span class="intero">lumo-cli</span> <span class="intero">i-a</span> dat 8,8. Comparația a refolosit rezultatele din 18 decembrie pentru ambele rulări ale fiecăruia dintre agenții Claude Code și Codex, precum și rezultatele unei rulări Lumo Code din 19 decembrie.</p>
-    <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#benchmark">Metoda de evaluare și rezultatele complete</a></p>
-    <h3 class="banco__sottotitolo">Etapele evaluării</h3>
-    <p>Versiunea 0.17.2 a introdus verificări înainte ca agentul să declare lucrul încheiat și măsurători ale paginilor începând de la o lățime de 320 de pixeli. Versiunea 0.18 păstrează notițele de lucru între pași, grupează apelurile independente la instrumente în același răspuns și semnalează apelurile repetate.</p>
-        <p>Proiectul urmărește să verifice cifrele și afirmațiile pe baza calculelor, să reducă numărul de pași și timpul necesar pentru sarcinile lungi și să îmbunătățească modul în care Lumo citește imaginile. Proiectul nu adaptează niciodată modificările la sarcinile din evaluare și păstrează modificările cu aplicare generală doar dacă notele în orb se mențin sau cresc.</p>
+    <div class="dati__altro">
+      <details class="apri">
+        <summary class="apri__titolo"><span>Reia o sesiune salvată</span></summary>
+        <div class="apri__dentro">
+          <p>Implicit, după fiecare pas, <span class="intero">CLI-ul</span> salvează sesiunea în format JSON necriptat în <code>~/.config/lumo-cli/sessions/</code>. Dacă programul se închide neașteptat, poți relua sesiunea de la ultimul pas salvat cu <code>-r &lt;session-id&gt;</code>. Dacă se întrerupe conexiunea la Lumo, <span class="intero">CLI-ul</span> reîncearcă pasul timp de aproximativ două minute. Apasă Esc pentru a opri așteptarea.</p>
+          <div class="blocco-comandi"><pre><code id="cmd-history">lumo-cli sessions search &quot;installation&quot;
+lumo-cli export
+lumo-cli export --json</code></pre><button class="copia" type="button" data-copia="cmd-history" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+          <p>Sesiunile nu se sincronizează cu aplicația web. Pornește cu <code>--no-save</code> dacă nu vrei să salvezi conversația. Dă un nume sesiunii cu <code>-n</code> sau <code>/rename</code>. Reia cea mai recentă sesiune din acest director cu <code>-c</code>.</p>
+        </div>
+      </details>
+      <details class="apri">
+        <summary class="apri__titolo"><span>Ollama și furnizori compatibili cu OpenAI</span></summary>
+        <div class="apri__dentro">
+          <p>Cu <code>--provider</code>, serviciul compatibil cu OpenAI pe care îl alegi primește mesajele și rezultatele instrumentelor în format JSON, fără criptarea mesajelor oferită de Lumo. De exemplu, poți afișa modelele Ollama și începe o sesiune.</p>
+          <div class="blocco-comandi"><pre><code id="cmd-providers">lumo-cli models --provider ollama
+lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="button" data-copia="cmd-providers" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+          <p>Configurează serviciile personalizate în <code>~/.config/lumo-cli/providers.json</code>. Instrumentele locale necesită un model care poate apela instrumente. Cu alt furnizor nu ai acces la cotele Lumo, la căutarea pe web, la generarea de imagini sau la sarcinile pe care le poți relua.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Integrazioni: un paragrafo e i comandi da copiare; il file di Zed riceve la voce di Lumo come un diff -->
+<section class="tratto tratto--superficie" aria-labelledby="integrationstitle" data-tratto>
+  <div class="tratto__dentro integra">
+    <div class="integra__testo">
+      <h2 class="tratto__titolo" id="integrationstitle">Integrare cu Claude Code, Proton Mail și editoare</h2>
+      <p><span class="intero">lumo-cli</span> citește formatele Claude Code pentru <span class="intero">hook-uri</span>, servere MCP, subagenți, comenzi cu bară oblică, permisiuni și pluginuri. Încarcă și Agent Skills. Pluginurile instalate în Claude Code rămân dezactivate în <span class="intero">lumo-cli</span> până când le activezi cu <code>--claude-plugins</code> sau prin setarea <code>claudePlugins</code>.</p>
+      <p class="richiudi__etichetta" data-richiudi="integra-comandi" hidden>Pluginuri Claude Code și servere MCP <span class="richiudi__n">8</span></p>
+      <div id="integra-comandi"><ul class="comandi comandi--integra">
+        <li class="comandi__voce"><span class="comandi__cosa">Instalează pluginuri Claude Code</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l4">lumo-cli plugin add owner/repo</code><button class="copia" type="button" data-copia="cmd-l4" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Adaugă un catalog</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l5">lumo-cli plugin marketplace add owner/repo</code><button class="copia" type="button" data-copia="cmd-l5" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Încarcă pluginurile Claude Code deja instalate</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l6">lumo-cli --claude-plugins</code><button class="copia" type="button" data-copia="cmd-l6" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Listează pluginurile Proton incluse</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l7">lumo-cli proton-plugins</code><button class="copia" type="button" data-copia="cmd-l7" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Activează unul</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l8">lumo-cli proton-plugins enable engineering</code><button class="copia" type="button" data-copia="cmd-l8" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Listează serverele MCP</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l9">lumo-cli mcp list</code><button class="copia" type="button" data-copia="cmd-l9" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa"><span class="intero">Autentifică-te</span> pe un server MCP</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l10">lumo-cli mcp login &lt;name&gt;</code><button class="copia" type="button" data-copia="cmd-l10" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Proton Mail folosește Bridge. Fiecare trimitere cere aprobare în <code>ask</code> și <code>auto-edit</code>.</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l11">lumo-cli mcp add proton-mail</code><button class="copia" type="button" data-copia="cmd-l11" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+      </ul></div>
+    </div>
+    <p class="richiudi__etichetta" data-richiudi="integra-zed" hidden>Zed și alte editoare ACP</p>
+    <div class="integra__zed" id="integra-zed">
+      <p>Zed și alte editoare compatibile cu Agent Client Protocol (ACP) rulează <code>lumo-cli --acp</code> prin intrarea și ieșirea standard. <span class="intero">Autentifică-te</span> o dată în terminal, apoi adaugă intrarea pentru Lumo în fișierul <code>settings.json</code> al editorului Zed.</p>
+      <div class="file file--codice" data-zed>
+        <span class="file__nome">settings.json</span>
+        <pre class="file__codice"><code><span class="zed__riga">{</span><span class="zed__riga zed__riga--nuova">  &quot;agent_servers&quot;: {</span><span class="zed__riga zed__riga--nuova">    &quot;Lumo&quot;: { &quot;command&quot;: &quot;lumo-cli&quot;, &quot;args&quot;: [&quot;--acp&quot;] }</span><span class="zed__riga zed__riga--nuova">  }</span><span class="zed__riga">}</span></code></pre>
+        <button class="copia file__copia" type="button" data-copia-testo="{
+  &quot;agent_servers&quot;: {
+    &quot;Lumo&quot;: { &quot;command&quot;: &quot;lumo-cli&quot;, &quot;args&quot;: [&quot;--acp&quot;] }
+  }
+}" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button>
+      </div>
+      <p>Programele care folosesc formatul JSON al Claude Code, cu câte un obiect pe linie, pot porni <span class="intero">CLI-ul</span> cu aceste opțiuni.</p>
+      <div class="riga-comando"><code class="riga-comando__testo" id="cmd-stream">lumo-cli --input-format stream-json --output-format stream-json</code><button class="copia" type="button" data-copia="cmd-stream" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.2/integrations/reasonance/lumo.json">Exemplu de configurare pentru Reasonance</a></p>
+    </div>
   </div>
 </section>
 
@@ -498,6 +656,38 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
         <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Unde păstrează <span class="intero">CLI-ul</span> tokenurile mele de autentificare?</span></summary>
         <div class="domanda__risposta"><p><span class="intero">CLI-ul</span> folosește macOS Keychain sau Linux Secret Service când sunt disponibile. Pe Windows sau în lipsa unui manager de chei, salvează tokenurile în ~/.config/<span class="intero">lumo-cli</span>/session.json. Cheile API Lumo salvate folosesc același sistem de stocare, iar pentru stocarea în fișier se folosește <span class="intero">api-key</span>.json. Rulează <span class="intero">lumo-cli</span> status pentru a verifica unde sunt păstrate.</p></div>
       </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Proton dezvoltă <span class="intero">lumo-cli</span>?</span></summary>
+        <div class="domanda__risposta"><p>Nu, <span class="intero">lumo-cli</span> este independent și are interfața în engleză. Raportează problemele CLI în secțiunea Issues a proiectului pe GitHub.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Cum actualizez <span class="intero">lumo-cli</span>?</span></summary>
+        <div class="domanda__risposta"><p>Află versiunea instalată cu <code>lumo-cli --version</code> și verifică actualizările cu <code>lumo-cli update --check</code>. Rulează <code>lumo-cli update</code> pentru a înlocui executabilul sau a vedea comanda npm.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Pot folosi un model local?</span></summary>
+        <div class="domanda__risposta"><p>Folosește <code>--provider</code> cu Ollama sau alt serviciu compatibil. Sesiunea pierde criptarea Lumo, cota planului, căutarea web și generarea de imagini.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Generarea imaginilor consumă mesaje?</span></summary>
+        <div class="domanda__risposta"><p>Generarea imaginilor are o cotă separată.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Ce poate întrerupe o sarcină?</span></summary>
+        <div class="domanda__risposta"><p>O sarcină se poate opri când se epuizează cota zilnică de mesaje a planului Lumo. Schimbările aduse serviciului pe care îl folosește aplicația web Lumo pot, de asemenea, întrerupe funcționarea <span class="intero">lumo-cli</span>.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Ce poate accesa <span class="intero">lumo-cli</span>?</span></summary>
+        <div class="domanda__risposta"><p>Lumo poate citi și edita fișiere și poate executa comenzi shell fără un mediu izolat. Modul implicit <code>ask</code> cere confirmare înainte de a edita fișiere sau a executa comenzi, iar <code>plan</code> permite doar citirea și căutarea.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Funcționează <span class="intero">lumo-cli</span> pe Windows?</span></summary>
+        <div class="domanda__risposta"><p>Da, <a href="#installtitle">executabilul pentru Windows x64</a> rulează fără Node.js. Sarcinile programate sunt disponibile doar pe Linux și macOS.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Cum se compară cu alți agenți?</span></summary>
+        <div class="domanda__risposta"><p><a href="#benchmarktitle">Testul comparativ</a> evaluează <span class="intero">lumo-cli</span>, Claude Code, Codex și Lumo Code pe aceleași sarcini. Prezintă notele fiecărui evaluator și rezultatele pe sarcini.</p></div>
+      </details>
     </div>
   </div>
 </section>
@@ -510,24 +700,21 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
       <p class="piede__invito"><a href="#installtitle">Instalează <span class="intero">lumo-cli</span> pentru sistemul tău.</a></p>
       <div class="riga-comando riga-comando--largo"><code class="riga-comando__testo" id="cmd-npm-3">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm-3" aria-label="Copiază în clipboard"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
     </div>
-    <div class="piede__progetto">
-      <span class="piede__gatto t-violetto" aria-hidden="true">  /\_/\
+    <ul class="piede__collegamenti" style="--colonna:7">
+      <li class="piede__gatto t-violetto" aria-hidden="true">  /\_/\
  ( •ᴥ• )
- ╰─────╯</span>
-      <p>Rulează <code>lumo-cli --version</code> pentru a vedea versiunea instalată sau <code>lumo-cli update --check</code> pentru a căuta versiuni mai noi. Comanda <code>lumo-cli update</code> înlocuiește executabilul independent sau afișează comanda npm. Comenzile, mesajele și ajutorul din CLI sunt în limba engleză.</p>
-    </div>
-    <ul class="piede__collegamenti">
-      <li><a href="https://github.com/brianidavide/lumo-cli">Cod sursă</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md">Ghidul comenzilor pentru v0.18.1</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/releases">Versiuni publicate</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/issues">Raportează o problemă</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md">Ghid pentru contribuții</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/LICENSE">Licența GPL-3.0-only</a></li>
+ ╰─────╯</li>
+      <li><a href="https://github.com/brianidavide/lumo-cli"><span>Cod sursă</span></a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md"><span>Ghidul comenzilor pentru v0.18.2</span></a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/releases"><span>Versiuni publicate</span></a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/issues"><span>Raportează o problemă</span></a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md"><span>Ghid pentru contribuții</span></a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/LICENSE"><span>Licența <span class="intero">GPL-3</span>.<span class="intero">0-only</span></span></a></li>
     </ul>
   </div>
 </footer>
 <script src="../assets/copia.js?v=eb755751" defer></script>
 <script src="../assets/sessione.js?v=e7a80ae9" defer></script>
-<script src="../assets/pagina.js?v=1421dc01" defer></script>
+<script src="../assets/pagina.js?v=a13a49ca" defer></script>
 </body>
 </html>

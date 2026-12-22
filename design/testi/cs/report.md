@@ -41,3 +41,9 @@ Nástroj `controlli.py` nemá pravidla pro češtinu. Text prošel ruční jazyk
 ## Aggiornamento 20/12 (benchmark 0.18)
 
 Oba bloky byly porovnány s anglickou předlohou. Výsledky mají čtyři odstavce a tabulku se čtyřmi řádky pro agenty, plán dalšího vývoje má dva odstavce. Kontrola zahrnovala všech osm číselných hodnot v tabulce i cíl odkazu na README. Text zachovává dosavadní věcný tón a výrazy „známka naslepo“ a „průměrné umístění“. Jazyková kontrola proběhla ručně, protože `controlli.py` nemá pravidla pro češtinu.
+
+## Aggiornamento 21/12 (sito nuovo)
+
+Návod zachovává vykání a používá termín „známka naslepo“. Ruční kontrola zahrnovala zadání úloh, potvrzování v jednotlivých režimech a rozdíl mezi limitem tarifu a kredity API.
+
+105/105 · Ověřeno pořadí, příkazy, šablony a délka podle počtu slov. Jazyková kontrola byla ruční, controlli.py češtinu nepodporuje.

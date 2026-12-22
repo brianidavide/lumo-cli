@@ -28,6 +28,11 @@ const pubblicate = CODICI.filter((k) => existsSync(file(k)));
 prova('l\'inglese c\'è', pubblicate.includes('en'));
 prova('ogni cartella di lingua del sito ha una pagina e una sola lingua in più non prevista', readdirSync(SITO).filter((d) => statSync(join(SITO, d)).isDirectory() && d !== 'assets').every((d) => CODICI.includes(d)), 'cartelle: ' + readdirSync(SITO).join(' '));
 
+// i numeri del benchmark: un file solo (assets/benchmark.json, generato da dati-benchmark.py); la pagina e llms.txt li disegnano da lì
+const fileBanco = join(SITO, 'assets/benchmark.json');
+prova('assets/benchmark.json c\'è e si legge', existsSync(fileBanco));
+const BANCO = existsSync(fileBanco) ? JSON.parse(leggi(fileBanco)) : null;
+const nDomande = (k) => (leggi(join(TESTI, k, 'site.md')).match(/^## faq\..+\.question\s*$/gm) || []).length;
 let strutturaEn = null;
 for (const k of ['en', ...pubblicate.filter((x) => x !== 'en')]) { // l'inglese per primo: è il termine di confronto della struttura
   const f = file(k); const h = leggi(f); const q = (n, v, d) => prova(`${k}: ${n}`, v, d);
@@ -62,6 +67,7 @@ for (const k of ['en', ...pubblicate.filter((x) => x !== 'en')]) { // l'inglese 
   const versione = /<meta name="lumo-cli-version" content="([^"]+)">/.exec(h)?.[1];
   q('SoftwareApplication con softwareVersion uguale a quella della pagina, url e lingua', !!versione && app?.softwareVersion === versione && app.url === url(k) && app.inLanguage === k && !!app.offers && !!app.operatingSystem);
   const dom = [...h.matchAll(/<summary>[^]*?<span class="domanda__testo">([^]*?)<\/span><\/summary>\s*<div class="domanda__risposta"><p>([^]*?)<\/p><\/div>/g)].map((m) => [testo(m[1]), testo(m[2])]);
+  q('FAQPage: tante domande quante ne ha il testo della lingua (undici dall\'incarico 26: costo, password, token, Proton, aggiornamento, modello locale, immagini, limiti, sicurezza, Windows, confronto)', existsSync(join(TESTI, k, 'site.md')) ? faq?.mainEntity.length === nDomande(k) && nDomande(k) === 11 : true, `nei dati ${faq?.mainEntity.length}, nel testo ${existsSync(join(TESTI, k, 'site.md')) ? nDomande(k) : '?'}`);
   q('FAQPage: le domande e le risposte sono quelle visibili nella pagina', faq && dom.length === faq.mainEntity.length && dom.every(([d, r], i) => norm(faq.mainEntity[i].name) === d && norm(faq.mainEntity[i].acceptedAnswer.text) === r), `visibili ${dom.length}, nei dati ${faq?.mainEntity.length}`);
   // i file a cui la pagina rimanda
   const rimandi = [...h.matchAll(/(?:href|src)="((?!https?:|#|mailto:|data:)[^"]+)"/g)].map((m) => m[1].split(/[?#]/)[0]).filter(Boolean);
@@ -73,6 +79,25 @@ for (const k of ['en', ...pubblicate.filter((x) => x !== 'en')]) { // l'inglese 
   q('ogni collegamento dell\'elenco porta alla pagina giusta', lingue.filter((l) => l[0] === 'a').every(([, c, hr]) => (c === k ? hr === './' : hr === `${rel}${c === 'en' ? '' : c + '/'}`)), '');
   q('la lingua della pagina è segnata come corrente', new RegExp(`<a lang="${k}" href="\\./" aria-current="true">`).test(h));
   q('nessun segnaposto, nessun valore vuoto', !/\[testo da Codex|undefined|NaN|\[object|\{\{|<p>\s*<\/p>/.test(h));
+  q('nessun segnaposto di testo ([[TESTO …]], .segnaposto) rimasto', !/\[\[TESTO|class="segnaposto"|data-testo="/.test(h), (h.match(/\[\[TESTO[^\]]*\]\]/g) || []).slice(0, 3).join(' '));
+  const visibile = h.replace(/<script[^]*?<\/script>/g, '');
+  q('nessun modello {n}, {posto}, {totale}, {name} mostrato com\'è', !/\{(n|posto|totale|name)\}/.test(visibile), (visibile.match(/.{20}\{(n|posto|totale|name)\}.{10}/g) || []).slice(0, 2).join(' | '));
+  q('il piede dice la parola più lunga dei suoi collegamenti (--colonna)', /<ul class="piede__collegamenti" style="--colonna:\d+(\.\d+)?">/.test(h));
+  if (BANCO) {
+    const righe = [...h.matchAll(/<li class="classifica__riga[^"]*" data-agente="([^"]+)" data-voto="([^"]+)"/g)].map((m) => [m[1], +m[2]]);
+    q('il benchmark mostra gli agenti e i voti di benchmark.json, nell\'ordine', JSON.stringify(righe) === JSON.stringify(BANCO.agents.map((a) => [a.key, a.grade])), JSON.stringify(righe));
+    const tabCompiti = (/<table class="compiti">([^]*?)<\/table>/.exec(h) || [])[1] || '';
+    q('la tabella per compito ha una riga per compito di benchmark.json, con il nome scritto da Codex', (tabCompiti.match(/<tbody>[^]*<\/tbody>/) || [''])[0].split('<tr>').length - 1 === BANCO.perTask.length && BANCO.perTask.every((t) => tabCompiti.includes(`<th scope="row"><span class="compiti__cosa">`)), `righe ${(tabCompiti.match(/<tbody>[^]*<\/tbody>/) || [''])[0].split('<tr>').length - 1}, compiti ${BANCO.perTask.length}`);
+    q('i nomi tecnici dei compiti (ambigua-clienti…) non stanno nel testo della pagina (scelta 6 dell\'incarico 25)', !h.includes('compiti__chiave') && !BANCO.perTask.some((t) => t.task.includes('-') && testo(visibile).includes(t.task)), BANCO.perTask.filter((t) => t.task.includes('-') && testo(visibile).includes(t.task)).map((t) => t.task).join(' ')); // «documento» e «report» sono anche parole di più lingue: si guardano i nomi con il trattino e la classe del nome tecnico
+    const storia = [...h.matchAll(/<li class="storia__voce[^"]*" style="--v:([\d.]+)"><span class="storia__versione">([^<]+)<\/span>/g)].map((m) => [m[2], +m[1]]);
+    q('la storia del benchmark mostra le versioni e i voti di benchmark.history, nell\'ordine', JSON.stringify(storia) === JSON.stringify((BANCO.history || []).map((x) => [x.version, x.grade])), JSON.stringify(storia));
+    const nav = (/<nav class="menu"[^>]*>([^]*?)<\/nav>/.exec(h) || [])[1] || '';
+    q('i due collegamenti fissi (Install, benchmark) stanno dentro il landmark «Page sections», prima del pulsante delle sezioni', /<ul class="testata__fisse">[^]*data-fissa="installtitle"[^]*data-fissa="benchmarktitle"[^]*<\/ul>\s*<button class="menu__pulsante"/.test(nav));
+    const intLavoro = ((/<table class="lavoro">[^]*?<thead>([^]*?)<\/thead>/.exec(h) || [])[1] || '').match(/<th[^>]*>([^]*?)<\/th>/g) || [];
+    q('le intestazioni del lavoro (minuti e messaggi) dicono per quanti compiti', intLavoro.length === 4 && [1, 2].every((i) => testo(intLavoro[i]).includes(String(BANCO.tasks))), intLavoro.map(testo).join(' | '));
+    const lumoB = BANCO.agents.find((a) => a.key === 'lumo-cli');
+    q('la versione di lumo-cli nel benchmark è quella che i dati hanno provato (non per forza quella del sito)', righe.length > 0 && h.includes(`<span class="classifica__versione">${lumoB?.version ?? versione}</span>`), `dati ${lumoB?.version}`);
+  }
   q('le recinzioni dei comandi sono quelle dell\'inglese', true);
   q('il testo del sito è nella lingua: i blocchi non sono quelli inglesi', k === 'en' || testo((/<h1[^>]*>([^]*?)<\/h1>/.exec(h) || [])[1] || '') !== testo((/<h1[^>]*>([^]*?)<\/h1>/.exec(leggi(file('en'))) || [])[1] || ''));
   // la forma: stesso numero di sezioni, comandi, domande, righe di tabella, pulsanti
@@ -83,7 +108,23 @@ for (const k of ['en', ...pubblicate.filter((x) => x !== 'en')]) { // l'inglese 
   if (existsSync(srcTesto)) {
     // A parte il numero di versione, che il sito aggiorna da sé (versione-sito.mjs).
     const senzaVersione = (t) => t.trim().replace(/(?<![\d.])\d+\.\d+\.\d+(?!\d|\.\d)/g, 'X.Y.Z');
-    q('llms.txt è quello dei testi (versione a parte)', senzaVersione(leggi(join(SITO, k === 'en' ? 'llms.txt' : `${k}/llms.txt`))) === senzaVersione(leggi(srcTesto)));
+    // il sito aggiunge la sezione dello stato (benchmark.json): tolta quella, il resto è il testo di Codex
+    const sito = senzaVersione(leggi(join(SITO, k === 'en' ? 'llms.txt' : `${k}/llms.txt`)));
+    const orig = senzaVersione(leggi(srcTesto));
+    const da = sito.search(/\n## [^\n]+\n\n[^\n]*\n\n- lumo-cli vX\.Y\.Z · /);
+    const fine = da < 0 ? -1 : sito.indexOf('\n## ', da + 4);
+    q('llms.txt: il testo di Codex (versione a parte) più la sezione dello stato', da > 0 && fine > da && (sito.slice(0, da) + sito.slice(fine)).trim() === orig.trim(), da < 0 ? 'la sezione dello stato non c\'è' : 'il resto non è il testo dei testi');
+    if (BANCO && da > 0) {
+      const sez = leggi(join(SITO, k === 'en' ? 'llms.txt' : `${k}/llms.txt`)).split(/\n## /).find((x) => /\n- lumo-cli v\d/.test(`\n${x}`)) || '';
+      const num = (v) => new Intl.NumberFormat(k, {minimumFractionDigits: 1, maximumFractionDigits: 1}).format(v);
+      const lumo = BANCO.agents.find((a) => a.key === 'lumo-cli');
+      q('llms.txt: lo stato dice versione, voto e posto di oggi', sez.includes(`lumo-cli v${versione} · `) && sez.includes(`${num(lumo.grade)}/10`) && BANCO.agents.every((a) => sez.includes(`${num(a.grade)}/10`) && sez.includes(num(a.place))), sez.split('\n').slice(0, 6).join(' / '));
+      const ammessi = new Set(BANCO.agents.flatMap((a) => [a.grade, a.place, a.byJudge.claude, a.byJudge.codex].map(num)));
+      // un decimale isolato: non «0.18.1», non «gpt-6.2-astra» (il nome di un modello)
+      const estranei = [...sez.matchAll(/(?<![\d.,\-])\d[.,]\d(?![\d.,]|-)/g)].map((m) => m[0]).filter((n) => !ammessi.has(n));
+      q('llms.txt: nessun numero decimale che non venga da benchmark.json (niente numeri di serie vecchie)', estranei.length === 0, [...new Set(estranei)].join(' '));
+    }
+    q('llms.txt: nessuna versione vecchia (0.12.0)', !/0\.12\.0/.test(leggi(join(SITO, k === 'en' ? 'llms.txt' : `${k}/llms.txt`))));
   }
 }
 

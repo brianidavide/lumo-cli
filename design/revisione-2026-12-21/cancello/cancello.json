@@ -1,0 +1,80 @@
+{
+ "titolo": "lumo-cli · il sito nuovo (22/12/2026)",
+ "premessa": "Il sito rifatto perché racconti lo stato del progetto e il benchmark senza muro di testo. Si apre la pagina viva (prova al computer e col telefono), si guardano i video dei movimenti nuovi e il catalogo del sistema. Si decide: pubblicare, chiedere correzioni o cambiare le scelte elencate in fondo.",
+ "uscita": "design/revisione-2026-12-21/cancello/index.html",
+ "base": "design/direzione/lavoro/base.json",
+ "voci": [
+  {
+   "nome": "Il sito nuovo, nella direzione «La pagina ti chiede il permesso»",
+   "idea": "Il primo schermo resta la sessione che chiede il permesso; sotto, a colpo d'occhio, a che punto è il progetto e quanto funziona, con il benchmark disegnato dai dati.",
+   "viva": "site/index.html",
+   "video": [
+    {
+     "file": "design/revisione-2026-12-21/giudizio/video/en-arrivo-1440.mp4",
+     "didascalia": "Arrivo al computer (1440×900)",
+     "fermo": "design/revisione-2026-12-21/giudizio/video/en-arrivo-1440-fermo.jpg"
+    },
+    {
+     "file": "design/revisione-2026-12-21/giudizio/video/en-arrivo-390.mp4",
+     "didascalia": "Arrivo al telefono (390×844)",
+     "fermo": "design/revisione-2026-12-21/giudizio/video/en-arrivo-390-fermo.jpg"
+    },
+    {
+     "file": "design/revisione-2026-12-21/resa/video/d-classifica-arrivo.mp4",
+     "didascalia": "Il benchmark: arrivo delle barre",
+     "fermo": "design/revisione-2026-12-21/resa/video/d-classifica-arrivo-fermo.jpg"
+    },
+    {
+     "file": "design/revisione-2026-12-21/giudizio/video/en-1440-giudice-codex.mp4",
+     "didascalia": "Cambio di giudice (mouse)",
+     "fermo": "design/revisione-2026-12-21/giudizio/video/en-1440-giudice-codex-fermo.jpg"
+    },
+    {
+     "file": "design/revisione-2026-12-21/resa/video/d-giudice-tastiera.mp4",
+     "didascalia": "Cambio di giudice (tastiera)",
+     "fermo": "design/revisione-2026-12-21/resa/video/d-giudice-tastiera-fermo.jpg"
+    },
+    {
+     "file": "design/revisione-2026-12-21/giudizio/video/en-390-compiti-apri.mp4",
+     "didascalia": "Telefono: si apre il voto per compito",
+     "fermo": "design/revisione-2026-12-21/giudizio/video/en-390-compiti-apri-fermo.jpg"
+    },
+    {
+     "file": "design/revisione-2026-12-21/giudizio/video/en-390-compiti-chiudi.mp4",
+     "didascalia": "Telefono: si richiude",
+     "fermo": "design/revisione-2026-12-21/giudizio/video/en-390-compiti-chiudi-fermo.jpg"
+    },
+    {
+     "file": "design/revisione-2026-12-21/resa/video/m-menu-1440-g3.mp4",
+     "didascalia": "Menu «Sections» al computer",
+     "fermo": "design/revisione-2026-12-21/resa/video/m-menu-1440-g3-fermo.jpg"
+    },
+    {
+     "file": "design/revisione-2026-12-21/giudizio/video/en-390-menu-apri.mp4",
+     "didascalia": "Menu al telefono",
+     "fermo": "design/revisione-2026-12-21/giudizio/video/en-390-menu-apri-fermo.jpg"
+    },
+    {
+     "file": "design/revisione-2026-12-21/costruzione/giro-2/video/ripiego-dopo-1440.mp4",
+     "didascalia": "Se lo script della sessione non parte, la pagina si mostra comunque",
+     "fermo": "design/revisione-2026-12-21/costruzione/giro-2/video/ripiego-dopo-1440-fermo.jpg"
+    }
+   ],
+   "sistema": {
+    "catalogo": "design/percorso/catalogo.html",
+    "token": "design/percorso/tokens.css"
+   }
+  }
+ ],
+ "giudizio": "design/revisione-2026-12-21/cancello/per-il-proprietario.md",
+ "altre": [
+  {
+   "nome": "Il giudizio completo (prima delle correzioni)",
+   "pagina": "design/revisione-2026-12-21/giudizio/giudizio.md"
+  },
+  {
+   "nome": "Il sito com'era: la revisione",
+   "pagina": "design/revisione-2026-12-21/revisione.md"
+  }
+ ]
+}
