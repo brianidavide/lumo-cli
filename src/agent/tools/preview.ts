@@ -47,6 +47,11 @@ const PAGE_FACTS = (W: number) => `(() => {
   const tinyText = texts.filter((e, i) => sizes[i] < 12).slice(0, 4).map((e, i) => e.tagName.toLowerCase() + ' "' + e.textContent.trim().slice(0, 20) + '"');
   const wide = all.filter((e) => visible(e) && e.getBoundingClientRect().right > ${W} + 2).slice(0, 5).map((e) => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.className && typeof e.className === 'string' ? '.' + e.className.split(' ')[0] : '') + ' (' + Math.round(e.getBoundingClientRect().width) + 'px)');
   const cut = texts.filter((e) => { const s = getComputedStyle(e); return (s.overflow === 'hidden' || s.textOverflow === 'ellipsis') && (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1); }).length;
+  // Contrast of text on the background behind it (WCAG 2): measured, because the eyes misjudge greys.
+  const rgb = (c) => { const m = c.match(/[\\d.]+/g); return m ? m.map(Number) : [0, 0, 0, 1]; };
+  const lum = ([r, g, b]) => [r, g, b].map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const behind = (e) => { for (let n = e; n; n = n.parentElement) { const s = getComputedStyle(n); if (s.backgroundImage !== 'none') return null; const c = rgb(s.backgroundColor); if ((c[3] ?? 1) > 0.9) return c; } return [255, 255, 255, 1]; };
+  const low = texts.map((e, i) => { const bg = behind(e); if (!bg) return null; const fg = rgb(getComputedStyle(e).color); if ((fg[3] ?? 1) < 1) fg.splice(0, 3, ...fg.slice(0, 3).map((v, k) => v * fg[3] + bg[k] * (1 - fg[3]))); const [a, b] = [lum(fg), lum(bg)]; const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); const large = sizes[i] >= 24 || (sizes[i] >= 18.66 && Number(getComputedStyle(e).fontWeight) >= 700); return ratio < (large ? 3 : 4.5) ? e.tagName.toLowerCase() + ' "' + e.textContent.trim().slice(0, 24) + '" ' + ratio.toFixed(1) + ':1' : null; }).filter(Boolean);
   return {
     width: Math.max(doc.scrollWidth, innerWidth),
     height: doc.scrollHeight,
@@ -56,6 +61,8 @@ const PAGE_FACTS = (W: number) => `(() => {
     tinyText,
     broken: [...document.images].filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.getAttribute('src')).slice(0, 5),
     cut,
+    low: low.slice(0, 5),
+    lowCount: low.length,
     title: document.title,
   };
 })()`;
@@ -86,12 +93,13 @@ async function previewPage(h: Headless, file: string, widths: number[] = []): Pr
     for (const [name, w, hgt, mobile] of shots) {
         await h.viewport(w, hgt, mobile);
         await h.open(pathToFileURL(file).href);
-        const f = await h.eval<{ width: number; height: number; wide: string[]; smallest: number | null; tiny: number; tinyText: string[]; broken: string[]; cut: number }>(PAGE_FACTS(w));
+        const f = await h.eval<{ width: number; height: number; wide: string[]; smallest: number | null; tiny: number; tinyText: string[]; broken: string[]; cut: number; low: string[]; lowCount: number }>(PAGE_FACTS(w));
         const problems: string[] = [];
         if (f.width > w + 1) problems.push(`the page is ${f.width}px wide on a ${w}px screen (sideways scrolling); widest: ${f.wide.join(', ')}`);
         if (mobile && f.smallest !== null && f.smallest < 12) problems.push(`${f.tiny} text element(s) shown under 12px, too small to read on a phone (smallest ${f.smallest}px; for example ${f.tinyText.join(', ')})`);
         if (f.broken.length) problems.push(`broken image(s): ${f.broken.join(', ')}`);
         if (f.cut) problems.push(`${f.cut} text box(es) cut off by overflow`);
+        if (f.lowCount && !mobile) problems.push(`${f.lowCount} text element(s) with too little contrast for WCAG AA (measured; for example ${f.low.join(', ')})`);
         lines.push(`${name} (${w}px): page height ${f.height}px; ${problems.length ? `PROBLEMS TO FIX: ${problems.join('; ')}` : 'no width, text-size or image problem measured'}`);
         if (mobile) await h.viewport(w, hgt, true);
         images.push({ data: await h.screenshot(true, mobile ? 3000 : 2400), mimeType: 'image/png' });
