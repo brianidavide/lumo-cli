@@ -2,7 +2,7 @@
 <html lang="it" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="lumo-cli-version" content="0.18.2">
+<meta name="lumo-cli-version" content="0.19.0">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="text-scale" content="scale">
 <title>lumo-cli | Agente da terminale non ufficiale per Proton Lumo</title>
@@ -78,7 +78,7 @@
 <meta name="twitter:description" content="Leggi e modifica file locali con Proton Lumo su Linux, macOS o Windows. La CLI indipendente usa di norma il tuo piano o, con una chiave API, i crediti API.">
 <meta name="twitter:image" content="https://brianidavide.github.io/lumo-cli/assets/og.png">
 <meta name="twitter:image:alt" content="lumo-cli. Agente da terminale non ufficiale per Proton Lumo.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.18.2","description":"CLI non ufficiale per Proton Lumo con piano o chiave API. Legge e modifica file, cerca nel codice e online, usa la shell per scrittura, ricerca e sviluppo.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"Download del software lumo-cli","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/it/","inLanguage":"it","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.19.0","description":"CLI non ufficiale per Proton Lumo con piano o chiave API. Legge e modifica file, cerca nel codice e online, usa la shell per scrittura, ricerca e sviluppo.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"Download del software lumo-cli","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/it/","inLanguage":"it","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"lumo-cli è a pagamento o richiede crediti API?","acceptedAnswer":{"@type":"Answer","text":"La CLI è gratuita e open source. Per impostazione predefinita condivide la quota del piano con l’app web di Lumo. Se usi una chiave API Lumo, consumi crediti API."}},{"@type":"Question","name":"Chi gestisce la mia password Proton?","acceptedAnswer":{"@type":"Answer","text":"Accedi a Proton dal browser. Proton gestisce la password, l’autenticazione a due fattori e le passkey. La CLI riceve i token di sessione."}},{"@type":"Question","name":"Dove salva la CLI i miei token di accesso?","acceptedAnswer":{"@type":"Answer","text":"La CLI usa macOS Keychain o Linux Secret Service quando disponibili. Su Windows o in assenza di un portachiavi, salva i token in ~/.config/lumo-cli/session.json. Per le chiavi API Lumo usa lo stesso archivio e, se salva su file, usa api-key.json. Esegui lumo-cli status per verificare quale archivio è in uso."}},{"@type":"Question","name":"Proton sviluppa lumo-cli?","acceptedAnswer":{"@type":"Answer","text":"No, lumo-cli è indipendente e l’interfaccia è in inglese. Segnala i problemi della CLI su GitHub nel progetto lumo-cli."}},{"@type":"Question","name":"Come aggiorno lumo-cli?","acceptedAnswer":{"@type":"Answer","text":"Usa lumo-cli --version per la versione installata e lumo-cli update --check per verificare gli aggiornamenti. Esegui lumo-cli update per sostituire l’eseguibile o visualizzare il comando npm."}},{"@type":"Question","name":"Posso usare un modello locale?","acceptedAnswer":{"@type":"Answer","text":"Usa --provider per Ollama o un altro servizio compatibile. La sessione rinuncia a cifratura Lumo, quota del piano, ricerca web e generazione di immagini."}},{"@type":"Question","name":"Generare immagini consuma messaggi?","acceptedAnswer":{"@type":"Answer","text":"Per generare immagini si usa una quota separata."}},{"@type":"Question","name":"Cosa può interrompere un compito?","acceptedAnswer":{"@type":"Answer","text":"Un compito può fermarsi quando si esaurisce la quota giornaliera di messaggi del piano Lumo. Anche i cambiamenti al servizio usato dall’app web di Lumo possono interrompere lumo-cli."}},{"@type":"Question","name":"A cosa può accedere lumo-cli?","acceptedAnswer":{"@type":"Answer","text":"Lumo può leggere e modificare file ed eseguire comandi di shell senza una sandbox. La modalità predefinita ask chiede conferma prima di modificare file o eseguire comandi, mentre plan consente solo la lettura e la ricerca."}},{"@type":"Question","name":"lumo-cli funziona su Windows?","acceptedAnswer":{"@type":"Answer","text":"Sì, l’eseguibile per Windows x64 funziona senza Node.js. Le attività pianificate sono disponibili solo su Linux e macOS."}},{"@type":"Question","name":"Come va rispetto agli altri agenti?","acceptedAnswer":{"@type":"Answer","text":"Il benchmark confronta lumo-cli con Claude Code, Codex e Lumo Code sugli stessi compiti. Riporta i voti di ciascun giudice e i risultati per compito."}}],"url":"https://brianidavide.github.io/lumo-cli/it/","inLanguage":"it"}</script>
 <link rel="stylesheet" href="../assets/fonts.css?v=2b8a0a0f">
 <link rel="stylesheet" href="../assets/tokens.css?v=2977a5d5">
@@ -90,10 +90,10 @@
 <a class="salta" href="#principale">Vai al contenuto</a>
 
 <header class="testata entra" style="--i:0">
-  <a class="marchio" href="./" aria-label="lumo-cli v0.18.2">
+  <a class="marchio" href="./" aria-label="lumo-cli v0.19.0">
     <span class="marchio__gatto" aria-hidden="true"> /\_/\
 ( •ᴥ• )</span>
-    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.18.2</span></span>
+    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.19.0</span></span>
   </a>
   <div class="testata__voci">
     <nav class="menu" aria-label="Sezioni della pagina" data-aperto="false">
@@ -152,14 +152,14 @@
 <section class="eroe" aria-labelledby="titolo">
   <div class="eroe__testo">
     <h1 class="titolo entra" id="titolo" style="--i:1"><span class="titolo__nome">lumo-cli</span>, un agente da terminale non ufficiale per Proton Lumo</h1>
-    <p class="guida entra" style="--i:2"><span class="intero">lumo-cli</span> è un progetto indipendente, senza affiliazione con Proton. Con il tuo piano Lumo o una chiave API Lumo puoi leggere e modificare i file del progetto, cercare nel codice ed eseguire comandi. Questa guida riguarda la versione v0.18.2.</p>
+    <p class="guida entra" style="--i:2"><span class="intero">lumo-cli</span> è un progetto indipendente, senza affiliazione con Proton. Con il tuo piano Lumo o una chiave API Lumo puoi leggere e modificare i file del progetto, cercare nel codice ed eseguire comandi. Questa guida riguarda la versione v0.19.0.</p>
     <div class="eroe__avvio">
     <div class="azioni entra" style="--i:3">
       <a class="comando" href="#installtitle">Installa per Linux, macOS o Windows <span class="comando__freccia" aria-hidden="true">↓</span></a>
       <div class="riga-comando"><code class="riga-comando__testo" id="cmd-npm">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm" aria-label="Copia negli appunti"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
     </div>
     <a class="stato-progetto entra" style="--i:4" href="#benchmarktitle" data-striscia>
-      <span class="stato-progetto__dentro"><span class="t-viola stato-progetto__rombo" aria-hidden="true">◆</span><span class="stato-progetto__voce stato-progetto__voce--versione"><span lang="en">lumo-cli v0.18.2</span></span>
+      <span class="stato-progetto__dentro"><span class="t-viola stato-progetto__rombo" aria-hidden="true">◆</span><span class="stato-progetto__voce stato-progetto__voce--versione"><span lang="en">lumo-cli v0.19.0</span></span>
       <span class="stato-progetto__voce stato-progetto__voce--dopo-versione">Voto alla cieca <strong class="stato-progetto__cifra">8,6</strong>/10</span>
       <span class="stato-progetto__voce"><strong class="stato-progetto__cifra">2</strong> su 4</span>
       <span class="stato-progetto__voce stato-progetto__data"><time datetime="2026-12-21">21 dic 2026</time></span>
@@ -180,8 +180,8 @@
           <span class="banner__largo banner__gatto"><span class="t-violetto">  /\_/\  </span>
 <span class="t-viola"> ( •ᴥ• ) </span>
 <span class="t-viola"> ╰─────╯ </span></span>
-          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.2</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
-          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.2</span>
+          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.19.0</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
+          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.19.0</span>
 lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span>
         </div>
         <div data-righe>
@@ -240,7 +240,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
           <div class="riga-comando riga-comando--largo"><code class="riga-comando__testo" id="cmd-npm-2">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm-2" aria-label="Copia negli appunti"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
         </div>
         <div class="schede__pannello" role="tabpanel" id="p-arch" aria-labelledby="s-arch" tabindex="0">
-          <p>Per installare <span class="intero">lumo-cli</span> senza Node.js, <a href="https://github.com/brianidavide/lumo-cli/releases/latest">scarica l’archivio della versione v0.18.2 per il tuo sistema</a>.</p>
+          <p>Per installare <span class="intero">lumo-cli</span> senza Node.js, <a href="https://github.com/brianidavide/lumo-cli/releases/latest">scarica l’archivio della versione v0.19.0 per il tuo sistema</a>.</p>
           <table class="archivi">
             <thead><tr><th scope="col">Sistema</th><th scope="col">Suffisso dell’archivio</th></tr></thead>
             <tbody>
@@ -255,7 +255,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
         </div>
         <div class="schede__pannello" role="tabpanel" id="p-src" aria-labelledby="s-src" tabindex="0">
           <p>Compila questa versione dai sorgenti con Node.js 22 o successivo.</p>
-          <div class="blocco-comandi"><pre><code id="cmd-src">git clone --branch v0.18.2 https://github.com/brianidavide/lumo-cli.git
+          <div class="blocco-comandi"><pre><code id="cmd-src">git clone --branch v0.19.0 https://github.com/brianidavide/lumo-cli.git
 cd lumo-cli
 npm install
 npm run build
@@ -324,7 +324,7 @@ npm link</code></pre><button class="copia" type="button" data-copia="cmd-src" ar
           <div><dt>Controlli automatici</dt><dd>Test nascosti sul codice e misure nel browser alla larghezza di un telefono.</dd></div>
           <div class="metodo__limite"><dt>Limiti</dt><dd>Entrambi i giudici erano in gara e ogni agente ha svolto poche prove.</dd></div>
         </dl>
-      <p class="banco__link"><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#benchmark">Metodo e risultati completi del benchmark</a></p>
+      <p class="banco__link"><a href="https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md#benchmark">Metodo e risultati completi del benchmark</a></p>
       </div>
     </div>
     <div class="banco__storia">
@@ -385,7 +385,7 @@ npm link</code></pre><button class="copia" type="button" data-copia="cmd-src" ar
       <ol class="tappe" id="banco-tappe">
           <li class="tappe__voce" data-stato="doing"><span class="tappe__stato"><span aria-hidden="true">◐</span> In corso</span><span class="tappe__cosa">Verificare cifre e affermazioni dei report rifacendo i calcoli.</span></li>
           <li class="tappe__voce" data-stato="done"><span class="tappe__stato"><span aria-hidden="true">✓</span> Fatto</span><span class="tappe__cosa">Meno messaggi e meno tempo nella prova.</span></li>
-          <li class="tappe__voce" data-stato="doing"><span class="tappe__stato"><span aria-hidden="true">◐</span> In corso</span><span class="tappe__cosa">Aiutare Lumo a leggere le cifre piccole nelle immagini.</span></li>
+          <li class="tappe__voce" data-stato="done"><span class="tappe__stato"><span aria-hidden="true">✓</span> Fatto</span><span class="tappe__cosa">Aiutare Lumo a leggere le cifre piccole nelle immagini.</span></li>
           <li class="tappe__voce" data-stato="planned"><span class="tappe__stato"><span aria-hidden="true">○</span> Previsto</span><span class="tappe__cosa">Rilevare date non valide nel codice e titoli senza stile nei documenti.</span></li>
       </ol>
     </div>
@@ -432,7 +432,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
           <p class="riga"><span class="t-debole">$</span> lumo-cli status</p>
           <p class="riga">Session: <span class="t-debole">…</span> · stored in <span class="t-debole">…</span></p>
           <p class="riga"><span class="t-debole">$</span> lumo-cli</p>
-          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.2</span></p>
+          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.19.0</span></p>
           <p class="riga">lumo-max <span class="t-debole">·</span> ask <span class="t-debole">·</span> <span class="t-debole">~/project</span></p>
         </div>
       </div>
@@ -544,7 +544,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
         <li class="comandi__voce"><span class="comandi__cosa">Usa i crediti API per la sessione</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l16">lumo-cli --auth api-key</code><button class="copia" type="button" data-copia="cmd-l16" aria-label="Copia negli appunti"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
         <li class="comandi__voce"><span class="comandi__cosa">Risparmia un messaggio Lite</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l17">lumo-cli --no-title</code><button class="copia" type="button" data-copia="cmd-l17" aria-label="Copia negli appunti"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
       </ul>
-      <p>Il progetto avverte che un uso molto al di sopra delle abitudini normali può essere considerato eccessivo. Eventuali modifiche al servizio possono interrompere il funzionamento della CLI. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.2/docs/ROADMAP.md">Roadmap del progetto</a></p></div>
+      <p>Il progetto avverte che un uso molto al di sopra delle abitudini normali può essere considerato eccessivo. Eventuali modifiche al servizio possono interrompere il funzionamento della CLI. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.19.0/docs/ROADMAP.md">Roadmap del progetto</a></p></div>
     </div>
   </div>
 </section>
@@ -575,7 +575,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
       <div class="viaggio__lato viaggio__lato--la">
         <p class="viaggio__dove">Dati inviati a Lumo <code>lumo.proton.me</code></p>
         <p class="viaggio__riga">Ogni richiesta cifra per Lumo il messaggio e i risultati degli strumenti.</p>
-        <p class="viaggio__riga"><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.2/docs/protocollo-lumo.md">Note sul protocollo (in italiano)</a></p>
+        <p class="viaggio__riga"><a href="https://github.com/brianidavide/lumo-cli/blob/v0.19.0/docs/protocollo-lumo.md">Note sul protocollo (in italiano)</a></p>
       </div>
     </div>
     <div class="dati__altro">
@@ -634,7 +634,7 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
       </div>
       <p>I programmi che usano il formato JSON di Claude Code, con un oggetto per riga, possono avviare la CLI con queste opzioni.</p>
       <div class="riga-comando"><code class="riga-comando__testo" id="cmd-stream">lumo-cli --input-format stream-json --output-format stream-json</code><button class="copia" type="button" data-copia="cmd-stream" aria-label="Copia negli appunti"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.2/integrations/reasonance/lumo.json">Esempio di configurazione di Reasonance</a></p>
+      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.19.0/integrations/reasonance/lumo.json">Esempio di configurazione di Reasonance</a></p>
     </div>
   </div>
 </section>
@@ -705,7 +705,7 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
  ( •ᴥ• )
  ╰─────╯</li>
       <li><a href="https://github.com/brianidavide/lumo-cli"><span>Codice sorgente</span></a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md"><span>Guida ai comandi v0.18.2</span></a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md"><span>Guida ai comandi v0.19.0</span></a></li>
       <li><a href="https://github.com/brianidavide/lumo-cli/releases"><span>Versioni pubblicate</span></a></li>
       <li><a href="https://github.com/brianidavide/lumo-cli/issues"><span>Segnala un problema</span></a></li>
       <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md"><span>Guida per contribuire</span></a></li>

@@ -8,7 +8,7 @@ The CLI runs on Linux, macOS and Windows. It encrypts message content in each Lu
 
 December 21, 2026. Each agent gets the same request in a fresh folder with no time limit. Judges grade the work blind.
 
-- lumo-cli v0.18.2 · Blind grade 8.6/10 · 2 of 4 · Unofficial
+- lumo-cli v0.19.0 · Blind grade 8.6/10 · 2 of 4 · Unofficial
 - Claude Code 2.1.353 (Opus): 8.8/10 · Average rank 1.8 · Claude Code 8.7, Codex 9.0
 - lumo-cli 0.18.2 (lumo-max, Lumo plan): 8.6/10 · Average rank 2.4 · Claude Code 8.2, Codex 9.0
 - Codex CLI 0.179.0 (gpt-6.2-astra, effort high): 8.4/10 · Average rank 2.3 · Claude Code 7.3, Codex 9.4
@@ -25,22 +25,22 @@ December 21, 2026. Each agent gets the same request in a fresh folder with no ti
 
 - ◐ In progress: Check report figures and claims against the calculations.
 - ✓ Done: Fewer messages, shorter benchmark runs.
-- ◐ In progress: Help Lumo read small digits in images.
+- ✓ Done: Help Lumo read small digits in images.
 - ○ Planned: Catch invalid dates in code and missing heading styles in documents.
 
 [See benchmark](https://brianidavide.github.io/lumo-cli/#benchmarktitle)
 
 ## Installation and use
 
-- [Installation and commands](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md): v0.18.2 instructions for schedules, Proton Mail Bridge, Proton plugins, providers and Lumo API keys.
+- [Installation and commands](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md): v0.19.0 instructions for schedules, Proton Mail Bridge, Proton plugins, providers and Lumo API keys.
 - [Published releases](https://github.com/brianidavide/lumo-cli/releases): Release notes and standalone downloads for Linux, macOS and Windows.
 
 ## Technical documentation
 
-- [Protocol notes](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/docs/protocollo-lumo.md): Sign-in, chat encryption, quota and image handling. In Italian.
-- [Plugin guide](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/docs/plugin.md): Install plugins from a folder, a Git repository or a marketplace. Configure a plugin for lumo-cli.
-- [Agent benchmark](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#benchmark) compares blind grades for four agents on ten tasks and describes the planned work.
-- [Roadmap](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/docs/ROADMAP.md): Dated milestones and known limits.
+- [Protocol notes](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/docs/protocollo-lumo.md): Sign-in, chat encryption, quota and image handling. In Italian.
+- [Plugin guide](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/docs/plugin.md): Install plugins from a folder, a Git repository or a marketplace. Configure a plugin for lumo-cli.
+- [Agent benchmark](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md#benchmark) compares blind grades for four agents on ten tasks and describes the planned work.
+- [Roadmap](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/docs/ROADMAP.md): Dated milestones and known limits.
 
 ## Project
 
@@ -50,6 +50,6 @@ December 21, 2026. Each agent gets the same request in a fresh folder with no ti
 
 ## Frequently asked questions
 
-- [Does lumo-cli cost anything or require API credits?](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#with-an-api-key): The CLI is free and open source. By default it shares the Lumo web app’s plan quota. Using a Lumo API key spends API credits.
-- [Who handles my Proton password?](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#how-it-works): You sign in with Proton in a browser. Proton handles your password, two-factor authentication and passkeys. The CLI receives session tokens.
-- [Where does the CLI keep my sign-in tokens?](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#where-the-session-is-stored): The CLI uses macOS Keychain or Linux Secret Service when available. On Windows or without a keychain, it saves tokens in ~/.config/lumo-cli/session.json. A saved Lumo API key uses the same store, with api-key.json for file storage. Run lumo-cli status to check the store.
+- [Does lumo-cli cost anything or require API credits?](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md#with-an-api-key): The CLI is free and open source. By default it shares the Lumo web app’s plan quota. Using a Lumo API key spends API credits.
+- [Who handles my Proton password?](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md#how-it-works): You sign in with Proton in a browser. Proton handles your password, two-factor authentication and passkeys. The CLI receives session tokens.
+- [Where does the CLI keep my sign-in tokens?](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md#where-the-session-is-stored): The CLI uses macOS Keychain or Linux Secret Service when available. On Windows or without a keychain, it saves tokens in ~/.config/lumo-cli/session.json. A saved Lumo API key uses the same store, with api-key.json for file storage. Run lumo-cli status to check the store.

@@ -8,7 +8,7 @@ A program Linux, macOS és Windows alatt fut. Minden Lumo-kérésben titkosítja
 
 2026. december 21.. Az ügynökök ugyanazt a kérést kapják új mappában, időkorlát nélkül. Az értékelők a szerző ismerete nélkül pontoznak.
 
-- lumo-cli v0.18.2 · Vakteszt pontszáma 8,6/10 · 2. hely / 4 · Nem hivatalos
+- lumo-cli v0.19.0 · Vakteszt pontszáma 8,6/10 · 2. hely / 4 · Nem hivatalos
 - Claude Code 2.1.353 (Opus): 8,8/10 · Átlagos helyezés 1,8 · Claude Code 8,7, Codex 9,0
 - lumo-cli 0.18.2 (lumo-max, Lumo plan): 8,6/10 · Átlagos helyezés 2,4 · Claude Code 8,2, Codex 9,0
 - Codex CLI 0.179.0 (gpt-6.2-astra, effort high): 8,4/10 · Átlagos helyezés 2,3 · Claude Code 7,3, Codex 9,4
@@ -25,22 +25,22 @@ A program Linux, macOS és Windows alatt fut. Minden Lumo-kérésben titkosítja
 
 - ◐ Folyamatban: A jelentés számainak és állításainak összevetése a számításokkal.
 - ✓ Kész: A tesztben kevesebb üzenet és rövidebb futásidő.
-- ◐ Folyamatban: A képeken látható apró számjegyek felismerésének javítása a Lumóban.
+- ✓ Kész: A képeken látható apró számjegyek felismerésének javítása a Lumóban.
 - ○ Tervezett: Érvénytelen dátumok felismerése a kódban és hiányzó címsorstílusoké a dokumentumokban.
 
 [Eredmények](https://brianidavide.github.io/lumo-cli/hu/#benchmarktitle)
 
 ## Telepítés és használat
 
-- [Telepítés és parancsok](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md): a v0.18.2 útmutatója az ütemezéshez, a Proton Mail Bridge, a Proton-bővítmények, a szolgáltatók és a Lumo API-kulcsok használatához.
+- [Telepítés és parancsok](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md): a v0.19.0 útmutatója az ütemezéshez, a Proton Mail Bridge, a Proton-bővítmények, a szolgáltatók és a Lumo API-kulcsok használatához.
 - [Kiadások](https://github.com/brianidavide/lumo-cli/releases): kiadási megjegyzések és letölthető, önállóan futtatható programok Linux, macOS és Windows rendszerre.
 
 ## Műszaki dokumentáció
 
-- [A protokoll leírása](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/docs/protocollo-lumo.md): bejelentkezés, a csevegés titkosítása, keretek és képkezelés. Olasz nyelven.
-- [Útmutató a bővítményekhez](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/docs/plugin.md): bővítmények telepítése mappából, Git-tárolóból vagy piactérről. Bővítmény beállítása a lumo-cli-hez.
-- Az [ügynökök összehasonlítása](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#benchmark) közli a négy ügynök pontszámait a tíz feladatból álló vakteszten, és ismerteti a további terveket.
-- [Ütemterv](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/docs/ROADMAP.md): a projekt mérföldkövei dátummal és az ismert korlátok.
+- [A protokoll leírása](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/docs/protocollo-lumo.md): bejelentkezés, a csevegés titkosítása, keretek és képkezelés. Olasz nyelven.
+- [Útmutató a bővítményekhez](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/docs/plugin.md): bővítmények telepítése mappából, Git-tárolóból vagy piactérről. Bővítmény beállítása a lumo-cli-hez.
+- Az [ügynökök összehasonlítása](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md#benchmark) közli a négy ügynök pontszámait a tíz feladatból álló vakteszten, és ismerteti a további terveket.
+- [Ütemterv](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/docs/ROADMAP.md): a projekt mérföldkövei dátummal és az ismert korlátok.
 
 ## Projekt
 
@@ -50,6 +50,6 @@ A program Linux, macOS és Windows alatt fut. Minden Lumo-kérésben titkosítja
 
 ## Gyakori kérdések
 
-- [Fizetni kell a lumo-cli használatáért, vagy szükség van API-kreditekre?](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#with-an-api-key): A program ingyenes és nyílt forráskódú. Alapértelmezés szerint ugyanazt a csomagkeretet használja, mint a Lumo webalkalmazás. A Lumo API-kulcs használata API-krediteket fogyaszt.
-- [Ki kezeli a Proton-jelszavamat?](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#how-it-works): A böngészőben a Proton szolgáltatásán keresztül jelentkezik be. A jelszót, a kétfaktoros hitelesítést és a hozzáférési kulcsokat a Proton kezeli. A program munkamenet-tokeneket kap.
-- [Hol tárolja a program a bejelentkezési tokenjeimet?](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#where-the-session-is-stored): A program a macOS Keychain vagy a Linux Secret Service szolgáltatást használja, ha az elérhető. Windows alatt vagy kulcstár hiányában a ~/.config/lumo-cli/session.json fájlba menti a tokeneket. A mentett Lumo API-kulcs ugyanabba a tárolóba kerül, fájlalapú tárolásnál az api-key.json fájlba. A lumo-cli status parancs mutatja meg, melyik tárolót használja a program.
+- [Fizetni kell a lumo-cli használatáért, vagy szükség van API-kreditekre?](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md#with-an-api-key): A program ingyenes és nyílt forráskódú. Alapértelmezés szerint ugyanazt a csomagkeretet használja, mint a Lumo webalkalmazás. A Lumo API-kulcs használata API-krediteket fogyaszt.
+- [Ki kezeli a Proton-jelszavamat?](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md#how-it-works): A böngészőben a Proton szolgáltatásán keresztül jelentkezik be. A jelszót, a kétfaktoros hitelesítést és a hozzáférési kulcsokat a Proton kezeli. A program munkamenet-tokeneket kap.
+- [Hol tárolja a program a bejelentkezési tokenjeimet?](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md#where-the-session-is-stored): A program a macOS Keychain vagy a Linux Secret Service szolgáltatást használja, ha az elérhető. Windows alatt vagy kulcstár hiányában a ~/.config/lumo-cli/session.json fájlba menti a tokeneket. A mentett Lumo API-kulcs ugyanabba a tárolóba kerül, fájlalapú tárolásnál az api-key.json fájlba. A lumo-cli status parancs mutatja meg, melyik tárolót használja a program.
