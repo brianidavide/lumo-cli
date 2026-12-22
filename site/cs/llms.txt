@@ -6,13 +6,13 @@ CLI běží v Linuxu, macOS a Windows. V každém požadavku na Lumo šifruje ob
 
 ## Srovnání agentů
 
-21. prosince 2026. Každý agent dostane stejné zadání v nové složce bez časového limitu. Výsledky se hodnotí naslepo.
+22. prosince 2026. Každý agent dostane stejné zadání v nové složce bez časového limitu. Výsledky se hodnotí naslepo.
 
-- lumo-cli v0.19.0 · Známka naslepo 8,6/10 · 2 z 4 · Neoficiální
-- Claude Code 2.1.353 (Opus): 8,8/10 · Průměrné umístění 1,8 · Claude Code 8,7, Codex 9,0
-- lumo-cli 0.18.2 (lumo-max, Lumo plan): 8,6/10 · Průměrné umístění 2,4 · Claude Code 8,2, Codex 9,0
-- Codex CLI 0.179.0 (gpt-6.2-astra, effort high): 8,4/10 · Průměrné umístění 2,3 · Claude Code 7,3, Codex 9,4
-- Lumo Code 0.6.10 (lumo-max, Lumo API key): 7,3/10 · Průměrné umístění 3,5 · Claude Code 6,8, Codex 7,8
+- lumo-cli v0.19.0 · Známka naslepo 8,2/10 · 3 z 4 · Neoficiální
+- Claude Code 2.1.353 (Opus): 8,9/10 · Průměrné umístění 1,6 · Claude Code 8,8, Codex 9,1
+- Codex CLI 0.179.0 (gpt-6.2-astra, effort high): 8,6/10 · Průměrné umístění 2,1 · Claude Code 7,7, Codex 9,4
+- lumo-cli 0.19.0 (lumo-max, Lumo plan): 8,2/10 · Průměrné umístění 2,6 · Claude Code 7,8, Codex 8,6
+- Lumo Code 0.6.10 (lumo-max, Lumo API key): 7,0/10 · Průměrné umístění 3,6 · Claude Code 6,5, Codex 7,5
 
 ### Kde lumo-cli zaostává
 

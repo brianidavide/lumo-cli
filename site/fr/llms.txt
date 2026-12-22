@@ -6,13 +6,13 @@ La CLI fonctionne sous Linux, macOS et Windows. Elle chiffre le contenu des mess
 
 ## Comparaison des agents
 
-21 décembre 2026. Chaque agent reçoit la même demande dans un dossier neuf, sans limite de temps. Les juges notent à l’aveugle.
+22 décembre 2026. Chaque agent reçoit la même demande dans un dossier neuf, sans limite de temps. Les juges notent à l’aveugle.
 
-- lumo-cli v0.19.0 · Note à l’aveugle 8,6/10 · 2 sur 4 · Non officiel
-- Claude Code 2.1.353 (Opus): 8,8/10 · Rang moyen 1,8 · Claude Code 8,7, Codex 9,0
-- lumo-cli 0.18.2 (lumo-max, Lumo plan): 8,6/10 · Rang moyen 2,4 · Claude Code 8,2, Codex 9,0
-- Codex CLI 0.179.0 (gpt-6.2-astra, effort high): 8,4/10 · Rang moyen 2,3 · Claude Code 7,3, Codex 9,4
-- Lumo Code 0.6.10 (lumo-max, Lumo API key): 7,3/10 · Rang moyen 3,5 · Claude Code 6,8, Codex 7,8
+- lumo-cli v0.19.0 · Note à l’aveugle 8,2/10 · 3 sur 4 · Non officiel
+- Claude Code 2.1.353 (Opus): 8,9/10 · Rang moyen 1,6 · Claude Code 8,8, Codex 9,1
+- Codex CLI 0.179.0 (gpt-6.2-astra, effort high): 8,6/10 · Rang moyen 2,1 · Claude Code 7,7, Codex 9,4
+- lumo-cli 0.19.0 (lumo-max, Lumo plan): 8,2/10 · Rang moyen 2,6 · Claude Code 7,8, Codex 8,6
+- Lumo Code 0.6.10 (lumo-max, Lumo API key): 7,0/10 · Rang moyen 3,6 · Claude Code 6,5, Codex 7,5
 
 ### Où lumo-cli reste en retrait
 
