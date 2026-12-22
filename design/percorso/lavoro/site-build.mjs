@@ -91,8 +91,11 @@ function esaminaLingua(codice, en) {
   if (!Array.isArray(fx) || fx.length !== fe.length) r.motivi.push(`seo.json: le domande sono ${fx?.length ?? 0}, in inglese ${fe.length}`);
   else {
     const dom = [...en.blocchi.keys()].filter((id) => /^faq\..+\.question$/.test(id));
+    if (dom.length < fx.length) r.motivi.push(`la pagina ha ${dom.length} domande, seo.json ${fx.length}`);
     dom.forEach((id, i) => {
       const q = semplice(r.blocchi.get(id)?.[0]?.md ?? ''), a = semplice(r.blocchi.get(id.replace('question', 'answer'))?.[0]?.md ?? '');
+      // il JSON-LD FAQPage si scrive dalle domande visibili (incarico 22: sono sette, seo.json ne ha tre): seo.json si confronta solo sulle sue
+      if (i >= fx.length) return;
       if (fx[i]?.name?.trim() !== q.trim()) r.avvisi.push(`seo.json: la domanda ${i + 1} non è identica a quella visibile nella pagina`);
       if (fx[i]?.acceptedAnswer?.text?.trim() !== a.trim()) r.avvisi.push(`seo.json: la risposta ${i + 1} non è identica a quella visibile nella pagina`);
     });
@@ -105,9 +108,10 @@ function esaminaLingua(codice, en) {
 
 // ------------------------------------------------------------ gli accessi ai blocchi di una lingua
 function costruisciT(x, en, lang) {
-  const mancanti = new Set(); const daNuovi = new Set();
+  const mancanti = new Set(); const daNuovi = new Set(); const letti = new Set();
   const sintetici = new Map();
   const parti = (id) => {
+    letti.add(id);
     if (x.blocchi.has(id)) return x.blocchi.get(id);
     if (lang !== 'en' && id === 'nav.all') {
       // senza «nav.all» tradotto il menu prende le voci brevi di nav.sections e per le altre il titolo della sezione, tradotto
@@ -124,7 +128,7 @@ function costruisciT(x, en, lang) {
     throw new Error(`il blocco ${id} non esiste`);
   };
   const T = {
-    mancanti, daNuovi,
+    mancanti, daNuovi, letti,
     ids: () => en.blocchi.keys(),
     parti,
     ps: (id) => parti(id).filter((p) => p.k === 'p').map((p) => p.md),
@@ -145,6 +149,11 @@ const FILE_PAGINA = ['fonts.css', 'tokens.css', 'componenti.css', 'pagina.css', 
 const colore = (nome) => (/--colore-fondo:\s*(#[0-9a-f]{6})/i.exec(leggi(join(PERCORSO, 'tokens.css'))) || [])[1];
 
 // ------------------------------------------------------------ il capo della pagina: SEO, GEO, Open Graph
+// Le domande della pagina (blocchi faq.*.question e .answer, nell'ordine in cui la pagina le scrive) come Question del JSON-LD FAQPage:
+// le stesse parole che si vedono, senza i segni del Markdown.
+const domandeVisibili = (T) => [...T.ids()].filter((id) => /^faq\..+\.question$/.test(id)).map((id) => ({
+  '@type': 'Question', name: semplice(T.p(id)), acceptedAnswer: { '@type': 'Answer', text: semplice(T.p(id.replace(/\.question$/, '.answer'))) },
+}));
 function capo({ lang, seo, pubbl, T, aiuto, mtime }) {
   const url = `${BASE}${lang === 'en' ? '' : lang + '/'}`;
   const img = `${BASE}assets/og.png`;
@@ -154,7 +163,7 @@ function capo({ lang, seo, pubbl, T, aiuto, mtime }) {
     ...seo.SoftwareApplication, softwareVersion: VERSIONE, url, inLanguage: lang, image: img,
     downloadUrl: seo.SoftwareApplication.offers?.url ?? 'https://github.com/brianidavide/lumo-cli/releases',
   };
-  const faq = { ...seo.faq, url, inLanguage: lang };
+  const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: domandeVisibili(T), url, inLanguage: lang };
   const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
   const righe = [
     '<meta charset="utf-8">',
@@ -287,6 +296,38 @@ function pagina404(T, pubbl) {
 `;
 }
 
+// ------------------------------------------------------------ llms.txt: lo stato e il benchmark, dai dati e dai blocchi della pagina
+// Il llms.txt di Codex (design/testi/<lingua>/llms.txt) descrive il progetto; lo stato di oggi (versione, voto e posto nell'ultimo benchmark, voto dei
+// due giudici, dove perde ancora, roadmap) lo scrive la build, perché i numeri cambiano a ogni serie e nessun numero va scritto a mano:
+// le cifre vengono da benchmark.json, le parole dagli stessi blocchi che la pagina mostra (benchmark.*, status.*), nella lingua della pagina.
+// La sezione sta dopo l'introduzione e prima della prima sezione di Codex; un file di Codex senza sezioni la riceve in fondo.
+function sezioneLlms({ T, lang, banco: B, versione, url }) {
+  const cifra = (v, d = 1) => (v == null ? '–' : new Intl.NumberFormat(lang, { minimumFractionDigits: d, maximumFractionDigits: d }).format(v));
+  const data = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${B.date}T00:00:00Z`));
+  const modello = (id, valori) => semplice(T.p(id)).replace(/\{(\w+)\}/g, (m, k) => (k in valori ? valori[k] : m));
+  const intest = T.tab('benchmark.results')[0].map(semplice); // agente · voto · posto medio · modello
+  const lumo = B.agents.find((a) => a.key === 'lumo-cli');
+  const posto = B.agents.indexOf(lumo) + 1;
+  const righe = [
+    `## ${semplice(T.p('benchmark.title'))}`, '',
+    `${data}. ${semplice(T.p('benchmark.lead'))}`, '',
+    `- lumo-cli v${versione} · ${semplice(T.p('status.grade'))} ${cifra(lumo.grade)}/10 · ${modello('status.rank', { posto, totale: B.agents.length })} · ${semplice(T.p('status.unofficial'))}`,
+    ...B.agents.map((a) => `- ${a.name}${a.version ? ` ${a.version}` : a.key === 'lumo-cli' ? ` ${versione}` : ''} (${a.model}): ${cifra(a.grade)}/10 · ${intest[2]} ${cifra(a.place)} · ${B.judges.map((g, i) => `${g} ${cifra(a.byJudge[i === 0 ? 'claude' : 'codex'])}`).join(', ')}`),
+    '', `### ${semplice(T.p('benchmark.loses.title'))}`, '',
+    ...[1, 2, 3, 4].filter((n) => T.ha(`benchmark.loses.${n}`)).map((n) => `- ${semplice(T.p(`benchmark.loses.${n}`))}`),
+    '', `### ${semplice(T.p('benchmark.roadmap.title'))}`, '',
+    // il segno dello stato (come nella pagina) e, se c'è, la sua parola; se il testo dello stato non c'è, solo il segno
+    ...(B.roadmap || []).map((t) => `- ${{ done: '✓', doing: '◐', planned: '○' }[t.status] ?? '·'} ${T.ha(`benchmark.roadmap.state.${t.status}`) ? `${semplice(T.p(`benchmark.roadmap.state.${t.status}`))}: ` : ''}${semplice(T.p(`benchmark.roadmap.${t.key}`))}`),
+    '', `[${semplice(T.p('status.link'))}](${url}#benchmarktitle)`, '',
+  ];
+  return righe.join('\n');
+}
+const conStato = (llms, sezione) => {
+  const t = llms.endsWith('\n') ? llms : `${llms}\n`;
+  const i = t.search(/\n## /);
+  return i < 0 ? `${t}\n${sezione}` : `${t.slice(0, i + 1)}${sezione}\n${t.slice(i + 1)}`;
+};
+
 // ------------------------------------------------------------ il lavoro
 const t0 = Date.now();
 const lettura = (f) => { if (!existsSync(f)) { errore(`manca ${f}`); process.exit(1); } return leggi(f); };
@@ -340,6 +381,17 @@ const T_en = costruisciT({ ...x_en }, en, 'en');
 const FILE_BANCO = resolve(arg('banco', join(REPO, 'site/assets/benchmark.json')));
 const BANCO = existsSync(FILE_BANCO) ? JSON.parse(leggi(FILE_BANCO)) : null;
 if (!BANCO) errore(`manca ${FILE_BANCO}: la sezione del benchmark resta vuota`);
+if (BANCO) {
+  // La tabella di benchmark.results (Codex) non si mostra: la pagina disegna i numeri da benchmark.json. Se i due non dicono la stessa cosa il testo
+  // che resta nella fonte (e nei lettori che la leggono) è di un'altra serie: lo dice la build.
+  const tab = en.blocchi.get('benchmark.results')?.find((p) => p.k === 'tab')?.righe.slice(1) ?? [];
+  const attesi = BANCO.agents.map((a) => `${a.grade.toFixed(1)}|${a.place.toFixed(1)}`);
+  const visti = tab.map((r) => `${r[1].replace(',', '.')}|${r[2].replace(',', '.')}`);
+  if (JSON.stringify(attesi) !== JSON.stringify(visti)) avviso(`benchmark.results (testi/en/site.md) ha voti e posti ${visti.join(' ')}, benchmark.json ${attesi.join(' ')}: il testo è di un'altra serie`);
+  const dest = join(USCITA, 'assets/benchmark.json');
+  if (!MODO_PERCORSO && resolve(dest) !== resolve(FILE_BANCO)) copia(FILE_BANCO, dest);
+  else if (!MODO_PERCORSO) rapporto.file.push('assets/benchmark.json');
+}
 const mancaImmagine = !existsSync(join(USCITA, 'assets/og.png')) || !existsSync(join(USCITA, 'assets/apple-touch-icon.png'));
 if (!MODO_PERCORSO && (flag('og') || mancaImmagine)) {
   try { await rifaiImmagini(T_en); console.log('immagine OG e icona: rifatte'); } catch (e) { errore(`immagine OG: ${e.message} (serve PLAYWRIGHT=/…/playwright/index.mjs)`); }
@@ -356,7 +408,11 @@ for (const k of pubblicate) {
     asset: (nome) => assetUrl(k, nome),
   });
   scrivi(join(USCITA, k === 'en' ? 'index.html' : `${k}/index.html`), html);
-  if (!MODO_PERCORSO) scrivi(join(USCITA, k === 'en' ? 'llms.txt' : `${k}/llms.txt`), x.llms.endsWith('\n') ? x.llms : x.llms + '\n');
+  if (!MODO_PERCORSO) scrivi(join(USCITA, k === 'en' ? 'llms.txt' : `${k}/llms.txt`), BANCO ? conStato(x.llms, sezioneLlms({ T, lang: k, banco: BANCO, versione: VERSIONE, url: `${BASE}${k === 'en' ? '' : k + '/'}` })) : (x.llms.endsWith('\n') ? x.llms : x.llms + '\n'));
+  // gli stati della roadmap che i dati usano e i testi non dicono: la riga resta con il solo segno (pagina.mjs) e la build lo scrive
+  if (k === 'en' && BANCO) for (const st of new Set((BANCO.roadmap || []).map((t) => t.status))) if (!T.ha(`benchmark.roadmap.state.${st}`)) avviso(`manca il testo benchmark.roadmap.state.${st} (1-2 parole, in 24 lingue): benchmark.json ha almeno una tappa «${st}» e la riga ha solo il segno`);
+  // i blocchi di site.md che la pagina non legge (non è un errore: restano nella fonte)
+  if (k === 'en') rapporto.blocchiNonLetti = [...en.blocchi.keys()].filter((id) => !T.letti.has(id));
   if (T.mancanti.size && k !== 'en') rapporto.lingue[k].blocchiMancanti = [...T.mancanti];
   n++;
 }
@@ -366,7 +422,7 @@ if (!MODO_PERCORSO) {
   const giorno = (ms) => new Date(ms).toISOString().slice(0, 10);
   const voce = (k) => {
     const x = k === 'en' ? x_en : esami.get(k);
-    return `  <url>\n    <loc>${BASE}${k === 'en' ? '' : k + '/'}</loc>\n    <lastmod>${giorno(x.mtime)}</lastmod>\n${pubblicate.map((a) => `    <xhtml:link rel="alternate" hreflang="${a}" href="${BASE}${a === 'en' ? '' : a + '/'}"/>`).join('\n')}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${BASE}"/>\n  </url>`;
+    return `  <url>\n    <loc>${BASE}${k === 'en' ? '' : k + '/'}</loc>\n    <lastmod>${giorno(Math.max(x.mtime, BANCO ? statSync(FILE_BANCO).mtimeMs : 0))}</lastmod>\n${pubblicate.map((a) => `    <xhtml:link rel="alternate" hreflang="${a}" href="${BASE}${a === 'en' ? '' : a + '/'}"/>`).join('\n')}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${BASE}"/>\n  </url>`;
   };
   scrivi(join(USCITA, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${pubblicate.map(voce).join('\n')}\n</urlset>\n`);
   scrivi(join(USCITA, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${BASE}sitemap.xml\n`);

@@ -36,3 +36,9 @@ Qrajt is-seba’ blokok maġenb is-sors Ingliż. Żewġ blokok ġodda jkopru l-p
 Qrajt iż-żewġ blokok maġenb is-sors Ingliż. Iċċekkjajt l-erba’ ringieli tat-tabella, it-tmien valuri numeriċi, il-marki taż-żewġ evalwaturi u d-dati tal-provi li reġgħu ntużaw. Il-link iwassal għall-istess taqsima tar-README.
 
 “Hardcoded dashboard figures” saret “ċifri miktuba direttament fil-kodiċi tal-pannell”. Il-pjan ta’ ħidma juża “beħsiebu” għall-bidliet ippjanati. `controlli.py` ma jappoġġjax il-Malti. Ma fadalx mistoqsijiet miftuħa.
+
+## Aggiornamento 21/12 (sito nuovo)
+
+Żammejt it-tieni persuna fl-istruzzjonijiet. Il-marka tirreferi għax-xogħol ippreżentat mingħajr l-isem tal-aġent. Qabbilt il-105 blokok mal-Ingliż u ċċekkjajt il-kompiti, l-approvazzjonijiet u d-distinzjoni bejn il-kwota tal-pjan u l-krediti API. Il-kmandi u l-varjabbli ġew ivverifikati awtomatikament. `controlli.py` ma jappoġġjax il-Malti.
+
+Għadd ta’ kliem fil-blokok il-ġodda: 602.

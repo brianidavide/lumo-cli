@@ -593,6 +593,10 @@ Codul pentru comenzi accepta marcaje temporale fără fus orar.
 
 Dintre agenți, lumo-cli a terminat seria cel mai târziu.
 
+## benchmark.roadmap.state.done
+
+Finalizat
+
 ## benchmark.roadmap.state.doing
 
 În lucru
@@ -603,7 +607,7 @@ Verificarea cifrelor și afirmațiilor din rapoarte pe baza calculelor.
 
 ## benchmark.roadmap.steps
 
-Reducerea numărului de pași și a duratei sarcinilor lungi.
+Mai puține mesaje în mai puțin timp la test.
 
 ## benchmark.roadmap.images
 
@@ -848,3 +852,43 @@ Generarea imaginilor are o cotă separată.
 ## benchmark.judges.label
 
 Selectează evaluatorii
+
+## benchmark.history.title
+
+Notele lumo-cli pe versiuni
+
+## benchmark.history.note
+
+Evaluatorii au notat fiecare versiune în orb într-o serie separată, iar notele pentru aceeași lucrare au variat cu până la două zecimi de punct între serii.
+
+## faq.limits.question
+
+Ce poate întrerupe o sarcină?
+
+## faq.limits.answer
+
+O sarcină se poate opri când se epuizează cota zilnică de mesaje a planului Lumo. Schimbările aduse serviciului pe care îl folosește aplicația web Lumo pot, de asemenea, întrerupe funcționarea lumo-cli.
+
+## faq.security.question
+
+Ce poate accesa lumo-cli?
+
+## faq.security.answer
+
+Lumo poate citi și edita fișiere și poate executa comenzi shell fără un mediu izolat. Modul implicit `ask` cere confirmare înainte de a edita fișiere sau a executa comenzi, iar `plan` permite doar citirea și căutarea.
+
+## faq.windows.question
+
+Funcționează lumo-cli pe Windows?
+
+## faq.windows.answer
+
+Da, [executabilul pentru Windows x64](#installtitle) rulează fără Node.js. Sarcinile programate sunt disponibile doar pe Linux și macOS.
+
+## faq.compare.question
+
+Cum se compară cu alți agenți?
+
+## faq.compare.answer
+
+[Testul comparativ](#benchmarktitle) evaluează lumo-cli, Claude Code, Codex și Lumo Code pe aceleași sarcini. Prezintă notele fiecărui evaluator și rezultatele pe sarcini.

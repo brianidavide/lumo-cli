@@ -52,3 +52,7 @@ Die sieben betroffenen Blöcke und der Benchmarkeintrag in `llms.txt` wurden in 
 ## Aggiornamento 20/12 (benchmark 0.18)
 
 Beide Blöcke wurden mit der englischen Fassung abgeglichen. Der Ergebnisblock enthält vier Absätze und eine Tabelle mit vier Datenzeilen, der Entwicklungsplan zwei Absätze. Alle acht Zahlenwerte der Tabelle und das Linkziel im README wurden geprüft. Der sachliche Ton und die Begriffe „Blindbewertung“ und „mittlerer Rang“ wurden beibehalten. Die sprachliche Prüfung erfolgte von Hand, da `controlli.py` Deutsch nicht unterstützt.
+
+## Aggiornamento 21/12 (sito nuovo)
+
+Die 105 neuen Blöcke umfassen 582 Wörter. Die Anleitungen bleiben beim Du. „Blindbewertung“ steht für die Note des anonymisierten Ergebnisses, „Freigaberegel“ folgt dem bestehenden Abschnitt über Berechtigungen. Die zehn Aufgabentitel haben jeweils sechs bis zehn Wörter. Platzhalter, Befehle und die Unterscheidung zwischen Tarifkontingent und API-Guthaben wurden mit der englischen Vorlage abgeglichen. Die sprachliche Prüfung erfolgte von Hand, da controlli.py Deutsch nicht unterstützt.

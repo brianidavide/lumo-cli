@@ -593,6 +593,10 @@ Kód objednávek přijímal časové údaje bez časového pásma.
 
 Celá série úloh zabrala lumo-cli nejvíce času.
 
+## benchmark.roadmap.state.done
+
+Hotovo
+
 ## benchmark.roadmap.state.doing
 
 Probíhá
@@ -603,7 +607,7 @@ Ověřovat čísla i tvrzení ve výkazech podle výpočtů.
 
 ## benchmark.roadmap.steps
 
-Zkrátit dlouhé úlohy a snížit počet kroků.
+V testu méně zpráv a kratší čas.
 
 ## benchmark.roadmap.images
 
@@ -611,7 +615,7 @@ Pomoci Lumo číst drobné číslice na obrázcích.
 
 ## benchmark.roadmap.state.planned
 
-V plánu
+Plánováno
 
 ## benchmark.roadmap.details
 
@@ -699,7 +703,7 @@ Kdy použít
 
 ## quota.model.lumo-max
 
-Výchozí model pro práci na projektu.
+Výchozí pro práci v projektu.
 
 ## quota.model.lumo-lite
 
@@ -771,7 +775,7 @@ Pokračovat v uložené relaci
 
 ## data.providers.title
 
-Ollama a poskytovatelé kompatibilní s OpenAI
+Ollama, poskytovatelé kompatibilní s OpenAI
 
 ## integrations.cmd.title
 
@@ -848,3 +852,43 @@ Generování obrázků má vlastní kvótu.
 ## benchmark.judges.label
 
 Vybrat hodnotitele benchmarku
+
+## benchmark.history.title
+
+Hodnocení lumo-cli podle verzí
+
+## benchmark.history.note
+
+Hodnotitelé posuzovali každou verzi naslepo v samostatné sérii a hodnocení téže práce se mezi sériemi lišilo až o dvě desetiny bodu.
+
+## faq.limits.question
+
+Co může přerušit úlohu?
+
+## faq.limits.answer
+
+Úloha se může zastavit po vyčerpání denní kvóty zpráv v tarifu Lumo. Chod lumo-cli mohou přerušit také změny služby, kterou využívá webová aplikace Lumo.
+
+## faq.security.question
+
+K čemu má lumo-cli přístup?
+
+## faq.security.answer
+
+Lumo může číst a upravovat soubory a spouštět příkazy shellu bez izolace v sandboxu. Ve výchozím nastavení si režim `ask` před úpravami a spouštěním příkazů vyžádá souhlas, zatímco `plan` povoluje pouze čtení a vyhledávání.
+
+## faq.windows.question
+
+Funguje lumo-cli ve Windows?
+
+## faq.windows.answer
+
+Ano, [spustitelný soubor pro Windows x64](#installtitle) funguje bez Node.js. Plánované úlohy jsou dostupné pouze v Linuxu a macOS.
+
+## faq.compare.question
+
+Jak obstojí lumo-cli ve srovnání?
+
+## faq.compare.answer
+
+[Srovnávací test](#benchmarktitle) porovnává lumo-cli, Claude Code, Codex a Lumo Code na stejných úlohách. Uvádí známky jednotlivých hodnotitelů i výsledky podle úloh.

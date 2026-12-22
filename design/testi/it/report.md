@@ -47,3 +47,7 @@ Sui sette blocchi aggiornati o nuovi e sulla riga del benchmark in `llms.txt`, `
 Sui due blocchi aggiornati, `controlli.py --lang it --tone sobrio` conta 407 parole e 24 frasi. Le due segnalazioni di sintesi riguardano i nomi ripetuti nel confronto fra i giudici e nella frase sulle prove riutilizzate. I nomi servono a distinguere chi ha assegnato ciascun voto e quali prove provengono dalle serie precedenti. Sintassi, prosa e vocabolario hanno zero segnalazioni.
 
 «Nel cruscotto alcune cifre erano inserite direttamente nel codice» rende *hardcoded dashboard figures*. I voti e le posizioni usano la virgola decimale. La roadmap distingue le funzioni già presenti dagli interventi previsti. Nessun dubbio aperto.
+
+## Aggiornamento 21/12 (sito nuovo)
+
+I 105 blocchi seguono l’ordine inglese. Le istruzioni mantengono il tu, mentre i titoli dei compiti usano l’infinito. «Voto alla cieca» riprende la terminologia del confronto esistente. Nei testi sui permessi restano distinti i casi in cui serve conferma e la precedenza delle regole. Sui soli blocchi nuovi, `controlli.py --lang it --tone sobrio` conta 692 parole e 113 frasi dopo la revisione, con zero segnalazioni di sintassi, sintesi, prosa o vocabolario.

@@ -2,7 +2,7 @@
 <html lang="pt" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="lumo-cli-version" content="0.18.1">
+<meta name="lumo-cli-version" content="0.18.2">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="text-scale" content="scale">
 <title>lumo-cli | Agente de terminal não oficial para o Proton Lumo</title>
@@ -78,42 +78,43 @@
 <meta name="twitter:description" content="Com o Proton Lumo, lê e edita ficheiros locais em Linux, macOS ou Windows. A CLI independente usa o plano por defeito ou uma chave API que gasta créditos.">
 <meta name="twitter:image" content="https://brianidavide.github.io/lumo-cli/assets/og.png">
 <meta name="twitter:image:alt" content="lumo-cli. Agente de terminal não oficial para o Proton Lumo.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.18.1","description":"Agente CLI não oficial para Proton Lumo (plano/chave API). Escreve, investiga e programa. Lê e edita ficheiros, pesquisa no código e na Web e usa a shell.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"Transferência do software lumo-cli","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/pt/","inLanguage":"pt","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"O lumo-cli é pago ou exige créditos de API?","acceptedAnswer":{"@type":"Answer","text":"A CLI é gratuita e de código aberto. Por predefinição, partilha a quota do plano com a aplicação Web do Lumo. Usar uma chave da API do Lumo consome créditos de API."}},{"@type":"Question","name":"Quem gere a minha palavra-passe da Proton?","acceptedAnswer":{"@type":"Answer","text":"Inicias sessão na Proton através de um navegador. A Proton gere a tua palavra-passe, a autenticação de dois fatores e as chaves de acesso. A CLI recebe tokens de sessão."}},{"@type":"Question","name":"Onde guarda a CLI os meus tokens de autenticação?","acceptedAnswer":{"@type":"Answer","text":"A CLI usa o macOS Keychain ou o Linux Secret Service quando disponíveis. Em Windows ou na ausência de um porta-chaves, guarda os tokens em ~/.config/lumo-cli/session.json. Uma chave da API do Lumo fica guardada da mesma forma. Se for guardada em ficheiro, fica em api-key.json. Executa lumo-cli status para verificar o armazenamento utilizado."}}],"url":"https://brianidavide.github.io/lumo-cli/pt/","inLanguage":"pt"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.18.2","description":"Agente CLI não oficial para Proton Lumo (plano/chave API). Escreve, investiga e programa. Lê e edita ficheiros, pesquisa no código e na Web e usa a shell.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"Transferência do software lumo-cli","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/pt/","inLanguage":"pt","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"O lumo-cli é pago ou exige créditos de API?","acceptedAnswer":{"@type":"Answer","text":"A CLI é gratuita e de código aberto. Por predefinição, partilha a quota do plano com a aplicação Web do Lumo. Usar uma chave da API do Lumo consome créditos de API."}},{"@type":"Question","name":"Quem gere a minha palavra-passe da Proton?","acceptedAnswer":{"@type":"Answer","text":"Inicias sessão na Proton através de um navegador. A Proton gere a tua palavra-passe, a autenticação de dois fatores e as chaves de acesso. A CLI recebe tokens de sessão."}},{"@type":"Question","name":"Onde guarda a CLI os meus tokens de autenticação?","acceptedAnswer":{"@type":"Answer","text":"A CLI usa o macOS Keychain ou o Linux Secret Service quando disponíveis. Em Windows ou na ausência de um porta-chaves, guarda os tokens em ~/.config/lumo-cli/session.json. Uma chave da API do Lumo fica guardada da mesma forma. Se for guardada em ficheiro, fica em api-key.json. Executa lumo-cli status para verificar o armazenamento utilizado."}},{"@type":"Question","name":"A Proton desenvolve o lumo-cli?","acceptedAnswer":{"@type":"Answer","text":"Não, o lumo-cli é independente e a interface está em inglês. Comunica problemas da CLI no repositório do projeto no GitHub."}},{"@type":"Question","name":"Como atualizo o lumo-cli?","acceptedAnswer":{"@type":"Answer","text":"Usa lumo-cli --version para ver a versão instalada e lumo-cli update --check para procurar atualizações. Executa lumo-cli update para substituir o executável ou ver o comando npm."}},{"@type":"Question","name":"Posso usar um modelo local?","acceptedAnswer":{"@type":"Answer","text":"Usa --provider com o Ollama ou outro serviço compatível. A sessão perde a cifragem do Lumo, a quota do plano, a pesquisa na Web e a geração de imagens."}},{"@type":"Question","name":"Gerar imagens consome mensagens?","acceptedAnswer":{"@type":"Answer","text":"A geração de imagens tem uma quota própria."}},{"@type":"Question","name":"O que pode interromper uma tarefa?","acceptedAnswer":{"@type":"Answer","text":"Uma tarefa pode parar quando se esgota a quota diária de mensagens do plano Lumo. Alterações no serviço usado pela aplicação Web do Lumo também podem interromper o funcionamento do lumo-cli."}},{"@type":"Question","name":"A que pode aceder o lumo-cli?","acceptedAnswer":{"@type":"Answer","text":"O Lumo pode ler e editar ficheiros e executar comandos da shell sem uma sandbox. O modo predefinido ask pede confirmação antes de editar ficheiros ou executar comandos, enquanto o modo plan permite apenas ler e pesquisar."}},{"@type":"Question","name":"O lumo-cli funciona no Windows?","acceptedAnswer":{"@type":"Answer","text":"Sim, o executável para Windows x64 funciona sem Node.js. As tarefas agendadas só estão disponíveis no Linux e no macOS."}},{"@type":"Question","name":"Como se compara o lumo-cli?","acceptedAnswer":{"@type":"Answer","text":"O teste comparativo compara o lumo-cli com o Claude Code, o Codex e o Lumo Code nas mesmas tarefas. Apresenta as notas de cada avaliador e os resultados por tarefa."}}],"url":"https://brianidavide.github.io/lumo-cli/pt/","inLanguage":"pt"}</script>
 <link rel="stylesheet" href="../assets/fonts.css?v=2b8a0a0f">
-<link rel="stylesheet" href="../assets/tokens.css?v=a325ab0b">
-<link rel="stylesheet" href="../assets/componenti.css?v=0019e607">
-<link rel="stylesheet" href="../assets/pagina.css?v=43b53a65">
+<link rel="stylesheet" href="../assets/tokens.css?v=2977a5d5">
+<link rel="stylesheet" href="../assets/componenti.css?v=135b5427">
+<link rel="stylesheet" href="../assets/pagina.css?v=701efe2e">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-copia-fatta="Copiado para a área de transferência" data-copia-fallita="Não foi possível copiar. Seleciona o texto e copia-o manualmente.">
 <a class="salta" href="#principale">Saltar para o conteúdo</a>
 
 <header class="testata entra" style="--i:0">
-  <a class="marchio" href="./" aria-label="lumo-cli v0.18.1">
+  <a class="marchio" href="./" aria-label="lumo-cli v0.18.2">
     <span class="marchio__gatto" aria-hidden="true"> /\_/\
 ( •ᴥ• )</span>
-    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.18.1</span></span>
+    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.18.2</span></span>
   </a>
   <div class="testata__voci">
     <nav class="menu" aria-label="Secções da página" data-aperto="false">
-      <button class="menu__pulsante" type="button" aria-expanded="false" aria-controls="sezioni" aria-label="Secções"><span class="menu__icona" aria-hidden="true"><span></span><span></span></span></button>
+      <ul class="testata__fisse"><li class="testata__fissa" data-fissa="installtitle"><a href="#installtitle">Instalar lumo-cli</a></li><li class="testata__fissa" data-fissa="benchmarktitle"><a href="#benchmarktitle">Comparação de agentes</a></li></ul>
+      <button class="menu__pulsante" type="button" aria-expanded="false" aria-controls="sezioni"><span class="menu__icona" aria-hidden="true"><span></span><span></span></span><span class="menu__nome">Secções</span></button>
       <ul class="testata__sezioni" id="sezioni">
-        <li class="testata__voce--menu"><a href="#installtitle">Instalar lumo-cli</a></li>
+        <li><a href="#installtitle">Instalar lumo-cli</a></li>
+        <li><a href="#benchmarktitle">Comparação de agentes</a></li>
         <li><a href="#starttitle">Primeira sessão</a></li>
-        <li class="testata__voce--menu"><a href="#exampletitle">Exemplo de edição</a></li>
+        <li><a href="#exampletitle">Exemplo de edição</a></li>
         <li><a href="#permissionstitle">Permissões</a></li>
+        <li><a href="#quotatitle">Modelos e quota</a></li>
         <li><a href="#datatitle">Dados e armazenamento</a></li>
-        <li class="testata__voce--menu"><a href="#integrationstitle">Integrações</a></li>
-        <li class="testata__voce--menu"><a href="#quotatitle">Modelos e quota</a></li>
-        <li class="testata__voce--menu"><a href="#benchmarktitle">Comparação de agentes</a></li>
+        <li><a href="#integrationstitle">Integrações</a></li>
         <li><a href="#faqtitle">FAQ</a></li>
       </ul>
     </nav>
     <div class="lingua" data-aperto="false">
       <button class="lingua__pulsante" type="button" aria-expanded="false" aria-controls="lingue">
         <span class="lingua__etichetta">Idioma da página</span>
-        <span>Português</span>
+        <span class="lingua__nome">Português</span><span class="lingua__codice" aria-hidden="true">PT</span>
         <span class="lingua__freccia" aria-hidden="true">▾</span>
       </button>
       <ul class="lingua__elenco" id="lingue">
@@ -141,7 +142,7 @@
         <li><a lang="sk" hreflang="sk" href="../sk/">slovenčina</a></li>
         <li><a lang="sl" hreflang="sl" href="../sl/">slovenščina</a></li>
         <li><a lang="sv" hreflang="sv" href="../sv/">svenska</a></li>
-        <li class="lingua__nota">Tradução pendente</li>
+        
       </ul>
     </div>
   </div>
@@ -151,10 +152,20 @@
 <section class="eroe" aria-labelledby="titolo">
   <div class="eroe__testo">
     <h1 class="titolo entra" id="titolo" style="--i:1"><span class="titolo__nome">lumo-cli</span>, um agente de terminal não oficial para o Proton Lumo</h1>
-    <p class="guida entra" style="--i:2">O <span class="intero">lumo-cli</span> é independente e não tem qualquer vínculo com a Proton. Lê e edita ficheiros do projeto, pesquisa código e executa comandos com o teu plano Lumo ou uma chave da API do Lumo. Este guia abrange a versão v0.18.1.</p>
+    <p class="guida entra" style="--i:2">O <span class="intero">lumo-cli</span> é independente e não tem qualquer vínculo com a Proton. Lê e edita ficheiros do projeto, pesquisa código e executa comandos com o teu plano Lumo ou uma chave da API do Lumo. Este guia abrange a versão v0.18.2.</p>
+    <div class="eroe__avvio">
     <div class="azioni entra" style="--i:3">
       <a class="comando" href="#installtitle">Instalar em Linux, macOS ou Windows <span class="comando__freccia" aria-hidden="true">↓</span></a>
       <div class="riga-comando"><code class="riga-comando__testo" id="cmd-npm">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm" aria-label="Copiar para a área de transferência"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+    </div>
+    <a class="stato-progetto entra" style="--i:4" href="#benchmarktitle" data-striscia>
+      <span class="stato-progetto__dentro"><span class="t-viola stato-progetto__rombo" aria-hidden="true">◆</span><span class="stato-progetto__voce stato-progetto__voce--versione"><span lang="en">lumo-cli v0.18.2</span></span>
+      <span class="stato-progetto__voce stato-progetto__voce--dopo-versione">Nota cega <strong class="stato-progetto__cifra">8,6</strong>/10</span>
+      <span class="stato-progetto__voce"><strong class="stato-progetto__cifra">2</strong> em 4</span>
+      <span class="stato-progetto__voce stato-progetto__data"><time datetime="2026-12-21">21 de dez. de 2026</time></span>
+      <span class="stato-progetto__voce">Não oficial</span>
+      <span class="stato-progetto__vai">Ver comparação <span aria-hidden="true">↓</span></span></span>
+    </a>
     </div>
   </div>
 
@@ -169,8 +180,8 @@
           <span class="banner__largo banner__gatto"><span class="t-violetto">  /\_/\  </span>
 <span class="t-viola"> ( •ᴥ• ) </span>
 <span class="t-viola"> ╰─────╯ </span></span>
-          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.1</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
-          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.1</span>
+          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.2</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
+          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.2</span>
 lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span>
         </div>
         <div data-righe>
@@ -229,7 +240,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
           <div class="riga-comando riga-comando--largo"><code class="riga-comando__testo" id="cmd-npm-2">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm-2" aria-label="Copiar para a área de transferência"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
         </div>
         <div class="schede__pannello" role="tabpanel" id="p-arch" aria-labelledby="s-arch" tabindex="0">
-          <p>Para instalar sem Node.js, <a href="https://github.com/brianidavide/lumo-cli/releases/latest">descarrega o arquivo da versão v0.18.1 para o teu sistema</a>.</p>
+          <p>Para instalar sem Node.js, <a href="https://github.com/brianidavide/lumo-cli/releases/latest">descarrega o arquivo da versão v0.18.2 para o teu sistema</a>.</p>
           <table class="archivi">
             <thead><tr><th scope="col">Sistema</th><th scope="col">Terminação do nome do arquivo</th></tr></thead>
             <tbody>
@@ -244,7 +255,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
         </div>
         <div class="schede__pannello" role="tabpanel" id="p-src" aria-labelledby="s-src" tabindex="0">
           <p>Compila esta versão a partir do <span class="intero">código-fonte</span> com Node.js 22 ou posterior.</p>
-          <div class="blocco-comandi"><pre><code id="cmd-src">git clone --branch v0.18.1 https://github.com/brianidavide/lumo-cli.git
+          <div class="blocco-comandi"><pre><code id="cmd-src">git clone --branch v0.18.2 https://github.com/brianidavide/lumo-cli.git
 cd lumo-cli
 npm install
 npm run build
@@ -255,33 +266,156 @@ npm link</code></pre><button class="copia" type="button" data-copia="cmd-src" ar
   </div>
 </section>
 
-<!-- 2. Prima sessione: i passi a sinistra, il terminale che li stampa a destra -->
+<!-- 2. Benchmark: quanto funziona, subito dopo l'installazione; tutti i numeri da assets/benchmark.json -->
+<section class="tratto tratto--superficie" aria-labelledby="benchmarktitle" data-tratto>
+  <div class="tratto__dentro banco">
+    <div class="banco__testa">
+      <h2 class="tratto__titolo" id="benchmarktitle">Comparação de agentes</h2>
+      <p class="banco__quando"><time datetime="2026-12-21">21 de dez. de 2026</time> · Cada agente recebe o mesmo pedido numa pasta nova, sem limite de tempo. Os avaliadores dão as notas às cegas.</p>
+    </div>
+    <div class="banco__classifica">
+      <div class="finestra finestra--classifica" data-classifica>
+        <div class="finestra__barra">
+          <span class="finestra__titolo" id="classifica-tit">Nota na avaliação cega (0–10)</span>
+          <div class="scelta-modo scelta-giudice" role="radiogroup" aria-label="Seleciona os avaliadores">
+          <button class="modo" type="button" role="radio" aria-checked="true" data-giudice-scelto="both"><span class="modo__nome">Ambos os avaliadores</span></button>
+          <button class="modo" type="button" role="radio" aria-checked="false" tabindex="-1" data-giudice-scelto="claude"><span class="modo__segno modo__segno--solido" aria-hidden="true"></span><span class="modo__nome" lang="en">Claude Code</span></button>
+          <button class="modo" type="button" role="radio" aria-checked="false" tabindex="-1" data-giudice-scelto="codex"><span class="modo__segno modo__segno--tratteggiato" aria-hidden="true"></span><span class="modo__nome" lang="en">Codex</span></button>
+        </div>
+        </div>
+        <div class="classifica__scala" aria-hidden="true"><span style="--g:0">0</span><span style="--g:5">5</span><span style="--g:10">10</span><span class="classifica__intest">Posição média</span></div>
+        <ol class="classifica" aria-labelledby="classifica-tit" aria-describedby="classifica-nota">
+          <li class="classifica__riga" data-agente="claude" data-voto="8.8" data-claude="8.7" data-codex="9" style="--v:8.8;--i:0">
+            <span class="classifica__chi"><span class="classifica__nome" lang="en">Claude Code <span class="classifica__versione">2.1.353</span></span><span class="classifica__modello" lang="en">Opus</span></span>
+            <span class="barra" aria-hidden="true"><span class="barra__piena"></span><span class="barra__giudice barra__giudice--solido" data-giudice="claude" style="--g:8.7"></span><span class="barra__giudice barra__giudice--tratteggiato" data-giudice="codex" style="--g:9"></span></span>
+            <span class="classifica__voto"><span data-voto-testo>8,8</span><span class="solo-lettori"> / 10 (Claude Code 8,7, Codex 9,0)</span></span>
+            <span class="classifica__posto">1,8</span>
+          </li>
+          <li class="classifica__riga classifica__riga--noi" data-agente="lumo-cli" data-voto="8.6" data-claude="8.2" data-codex="9" style="--v:8.6;--i:1">
+            <span class="classifica__chi"><span class="classifica__nome" lang="en">lumo-cli <span class="classifica__versione">0.18.2</span></span><span class="classifica__modello" lang="en">lumo-max, Lumo plan</span></span>
+            <span class="barra" aria-hidden="true"><span class="barra__piena"></span><span class="barra__giudice barra__giudice--solido" data-giudice="claude" style="--g:8.2"></span><span class="barra__giudice barra__giudice--tratteggiato" data-giudice="codex" style="--g:9"></span></span>
+            <span class="classifica__voto"><span data-voto-testo>8,6</span><span class="solo-lettori"> / 10 (Claude Code 8,2, Codex 9,0)</span></span>
+            <span class="classifica__posto">2,4</span>
+          </li>
+          <li class="classifica__riga" data-agente="codex" data-voto="8.4" data-claude="7.3" data-codex="9.4" style="--v:8.4;--i:2">
+            <span class="classifica__chi"><span class="classifica__nome" lang="en">Codex CLI <span class="classifica__versione">0.179.0</span></span><span class="classifica__modello" lang="en">gpt-6.2-astra, effort high</span></span>
+            <span class="barra" aria-hidden="true"><span class="barra__piena"></span><span class="barra__giudice barra__giudice--solido" data-giudice="claude" style="--g:7.3"></span><span class="barra__giudice barra__giudice--tratteggiato" data-giudice="codex" style="--g:9.4"></span></span>
+            <span class="classifica__voto"><span data-voto-testo>8,4</span><span class="solo-lettori"> / 10 (Claude Code 7,3, Codex 9,4)</span></span>
+            <span class="classifica__posto">2,3</span>
+          </li>
+          <li class="classifica__riga" data-agente="lumocode" data-voto="7.3" data-claude="6.8" data-codex="7.8" style="--v:7.3;--i:3">
+            <span class="classifica__chi"><span class="classifica__nome" lang="en">Lumo Code <span class="classifica__versione">0.6.10</span></span><span class="classifica__modello" lang="en">lumo-max, Lumo API key</span></span>
+            <span class="barra" aria-hidden="true"><span class="barra__piena"></span><span class="barra__giudice barra__giudice--solido" data-giudice="claude" style="--g:6.8"></span><span class="barra__giudice barra__giudice--tratteggiato" data-giudice="codex" style="--g:7.8"></span></span>
+            <span class="classifica__voto"><span data-voto-testo>7,3</span><span class="solo-lettori"> / 10 (Claude Code 6,8, Codex 7,8)</span></span>
+            <span class="classifica__posto">3,5</span>
+          </li>
+        </ol>
+        <p class="classifica__legenda" id="classifica-nota"><span><span class="modo__segno modo__segno--solido" aria-hidden="true"></span> Nota de Claude Code</span> <span><span class="modo__segno modo__segno--tratteggiato" aria-hidden="true"></span> Nota de Codex</span></p>
+      </div>
+    </div>
+    <div class="banco__metodo">
+      <h3 class="banco__sottotitolo">Como medimos</h3>
+      <div id="banco-metodo">
+      <dl class="metodo">
+          <div><dt>Tarefas</dt><dd><strong>10</strong> × 2 <span class="metodo__nota">Ensaios por agente</span></dd></div>
+          <div><dt>Execuções e avaliações</dt><dd><strong>80</strong> · <strong>40</strong></dd></div>
+          <div><dt>Avaliadores às cegas</dt><dd lang="en">Claude Code · Codex</dd></div>
+          <div><dt>Critérios de avaliação</dt><dd>Correção, completude, cuidado, honestidade, utilidade</dd></div>
+          <div><dt>Verificações automáticas</dt><dd>Testes ocultos ao código e medições no navegador à largura de um telemóvel.</dd></div>
+          <div class="metodo__limite"><dt>Limites</dt><dd>Ambos os avaliadores participaram na comparação, com poucos ensaios por agente.</dd></div>
+        </dl>
+      <p class="banco__link"><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#benchmark">Método e resultados completos da comparação</a></p>
+      </div>
+    </div>
+    <div class="banco__storia">
+      <h3 class="banco__sottotitolo">Notas por versão (<span class="intero">lumo-cli</span>)</h3>
+      <ol class="storia" lang="en">
+        <li class="storia__voce" style="--v:7.9"><span class="storia__versione">0.17.1</span><span class="barra barra--storia" aria-hidden="true"><span class="barra__piena"></span></span><span class="storia__voto">7,9</span></li>
+        <li class="storia__voce" style="--v:8.1"><span class="storia__versione">0.17.2</span><span class="barra barra--storia" aria-hidden="true"><span class="barra__piena"></span></span><span class="storia__voto">8,1</span></li>
+        <li class="storia__voce" style="--v:8.6"><span class="storia__versione">0.18.1</span><span class="barra barra--storia" aria-hidden="true"><span class="barra__piena"></span></span><span class="storia__voto">8,6</span></li>
+        <li class="storia__voce storia__voce--ultima" style="--v:8.6"><span class="storia__versione">0.18.2</span><span class="barra barra--storia" aria-hidden="true"><span class="barra__piena"></span></span><span class="storia__voto">8,6</span></li>
+      </ol>
+      <p class="storia__nota">Os avaliadores classificaram cada versão às cegas numa série própria e as notas atribuídas ao mesmo trabalho variaram até duas décimas de ponto entre séries.</p>
+    </div>
+    <div class="banco__compiti">
+      <h3 class="banco__sottotitolo" data-richiudi="compiti-riquadro" data-n="10">Notas por tarefa</h3>
+      <div class="compiti__riquadro" id="compiti-riquadro" tabindex="0" role="region" aria-label="Notas por tarefa">
+        <table class="compiti">
+          <caption class="solo-lettori">Compara as notas da avaliação cega por agente e tarefa.</caption>
+          <thead><tr><th scope="col">Tarefa</th><th scope="col" class="compiti__noi" lang="en">lumo-cli</th><th scope="col" lang="en">Claude Code</th><th scope="col" lang="en">Codex CLI</th><th scope="col" lang="en">Lumo Code</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="compiti__cosa">Limpar um ficheiro CSV com dados de clientes desorganizados</span></th><td class="compiti__noi compiti__primo" style="--v:9.5"><span class="compiti__voto">9,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.8"><span class="compiti__voto">8,8</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8"><span class="compiti__voto">8,0</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:6"><span class="compiti__voto">6,0</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Guardar como rascunho uma publicação formatada para a comunidade</span></th><td class="compiti__noi" style="--v:9.2"><span class="compiti__voto">9,2</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:9.2"><span class="compiti__voto">9,2</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9.5"><span class="compiti__voto">9,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:9.2"><span class="compiti__voto">9,2</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Contar encomendas noturnas segundo a data em Itália</span></th><td class="compiti__noi" style="--v:8.5"><span class="compiti__voto">8,5</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9.5"><span class="compiti__voto">9,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:9"><span class="compiti__voto">9,0</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:9"><span class="compiti__voto">9,0</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Corrigir a importação de transferências e adicionar teste de regressão</span></th><td class="compiti__noi" style="--v:8.5"><span class="compiti__voto">8,5</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9"><span class="compiti__voto">9,0<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.5"><span class="compiti__voto">7,5</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.2"><span class="compiti__voto">7,2</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Filtrar despesas por data, incluindo as datas limite</span></th><td class="compiti__noi" style="--v:8"><span class="compiti__voto">8,0</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9.5"><span class="compiti__voto">9,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8"><span class="compiti__voto">8,0</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.5"><span class="compiti__voto">8,5</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Redigir regras de utilização de portáteis para os trabalhadores assinarem</span></th><td class="compiti__noi compiti__primo" style="--v:8.5"><span class="compiti__voto">8,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.2"><span class="compiti__voto">8,2</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:8.5"><span class="compiti__voto">8,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.2"><span class="compiti__voto">7,2</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Criar relatório PDF de despesas com gráfico e tabela</span></th><td class="compiti__noi compiti__primo" style="--v:8.5"><span class="compiti__voto">8,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:8.5"><span class="compiti__voto">8,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.2"><span class="compiti__voto">8,2</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:6.5"><span class="compiti__voto">6,5</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Escolher uma versão LTS de Node.js pelas datas de suporte</span></th><td class="compiti__noi" style="--v:8.5"><span class="compiti__voto">8,5</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9"><span class="compiti__voto">9,0<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.8"><span class="compiti__voto">7,8</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.2"><span class="compiti__voto">7,2</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Corrigir o site móvel da cicloficina preservando a versão desktop</span></th><td class="compiti__noi compiti__primo" style="--v:8.8"><span class="compiti__voto">8,8<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.8"><span class="compiti__voto">7,8</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:8.8"><span class="compiti__voto">8,8<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:5"><span class="compiti__voto">5,0</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Criar um painel de vendas offline a partir do CSV</span></th><td class="compiti__noi" style="--v:8"><span class="compiti__voto">8,0</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9"><span class="compiti__voto">9,0<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.8"><span class="compiti__voto">8,8</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.2"><span class="compiti__voto">7,2</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="banco__lavoro">
+      <h3 class="banco__sottotitolo">Trabalho e velocidade</h3>
+      <table class="lavoro">
+          <caption class="solo-lettori">Compara tempos, mensagens e verificações automáticas por série de tarefas.</caption>
+          <thead><tr><th scope="col">Agente</th><th scope="col">Minutos por 10 tarefas</th><th scope="col">Mensagens por 10 tarefas</th><th scope="col">Verificações automáticas superadas</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" lang="en">Claude Code</th><td style="--q:0.48538011695906436"><span class="lavoro__cifra">8,3</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.7768595041322314"><span class="lavoro__cifra">94</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:1"><span class="lavoro__cifra">100%</span><span class="lavoro__barra" aria-hidden="true"></span></td></tr>
+            <tr class="lavoro__noi"><th scope="row" lang="en">lumo-cli</th><td style="--q:1"><span class="lavoro__cifra">17,1</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.9173553719008265"><span class="lavoro__cifra">111</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.98"><span class="lavoro__cifra">98%</span><span class="lavoro__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row" lang="en">Codex CLI</th><td style="--q:0.47953216374269"><span class="lavoro__cifra">8,2</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.7851239669421488"><span class="lavoro__cifra">95</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.93"><span class="lavoro__cifra">93%</span><span class="lavoro__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row" lang="en">Lumo Code</th><td style="--q:0.49707602339181284"><span class="lavoro__cifra">8,5</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:1"><span class="lavoro__cifra">121</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.93"><span class="lavoro__cifra">93%</span><span class="lavoro__barra" aria-hidden="true"></span></td></tr>
+          </tbody>
+        </table>
+    </div>
+    <div class="banco__perde">
+      <h3 class="banco__sottotitolo">Onde o <span class="intero">lumo-cli</span> ainda perde</h3>
+      <ul class="perde">
+          <li><span>O relatório de despesas dava uma média errada e atribuía uma tendência à categoria errada.</span></li>
+          <li><span>O painel eliminou linhas de vendas «duplicadas» por iniciativa própria.</span></li>
+          <li><span>O código das encomendas aceitava datas e horas sem fuso horário.</span></li>
+          <li><span>Na série completa, o <span class="intero">lumo-cli</span> foi o mais lento.</span></li>
+      </ul>
+    </div>
+    <div class="banco__tappe">
+      <h3 class="banco__sottotitolo" data-richiudi="banco-tappe" data-n="4">Roteiro da comparação</h3>
+      <ol class="tappe" id="banco-tappe">
+          <li class="tappe__voce" data-stato="doing"><span class="tappe__stato"><span aria-hidden="true">◐</span> Em curso</span><span class="tappe__cosa">Conferir números e afirmações dos relatórios com os cálculos.</span></li>
+          <li class="tappe__voce" data-stato="done"><span class="tappe__stato"><span aria-hidden="true">✓</span> Concluído</span><span class="tappe__cosa">Menos mensagens e menos tempo no teste.</span></li>
+          <li class="tappe__voce" data-stato="doing"><span class="tappe__stato"><span aria-hidden="true">◐</span> Em curso</span><span class="tappe__cosa">Ajudar o Lumo a ler algarismos pequenos nas imagens.</span></li>
+          <li class="tappe__voce" data-stato="planned"><span class="tappe__stato"><span aria-hidden="true">○</span> Previsto</span><span class="tappe__cosa">Detetar datas inválidas no código e títulos sem estilo nos documentos.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Prima sessione: passi numerati a sinistra, il terminale che li stampa a destra; sotto, i comandi del lavoro -->
 <section class="tratto" aria-labelledby="starttitle" data-tratto>
   <div class="tratto__dentro avvio">
     <div class="avvio__passi">
       <h2 class="tratto__titolo" id="starttitle">Iniciar sessão e começar a trabalhar num projeto</h2>
-      <div class="passo" data-passo-avvio="login">
-        <p>Inicia sessão a partir da pasta do projeto.</p>
-        <div class="riga-comando"><code class="riga-comando__testo" id="cmd-login">lumo-cli login</code><button class="copia" type="button" data-copia="cmd-login" aria-label="Copiar para a área de transferência"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-        <p>Abre a ligação em qualquer dispositivo. Depois de iniciares sessão, volta ao terminal. Se o tempo de espera da CLI expirar ao fim de dez minutos, volta a executar o comando.</p>
-      </div>
-      <div class="passo" data-passo-avvio="status">
-        <p>Consulta os modelos e, se usares um plano Lumo, o número de mensagens que te restam. Depois, inicia uma sessão.</p>
-        <div class="blocco-comandi"><pre><code id="cmd-run">lumo-cli status
-lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" aria-label="Copiar para a área de transferência"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-        <p>Podes escrever enquanto o Lumo trabalha. Prime Enter para orientar a resposta em curso no passo seguinte. Se estiver uma ferramenta em execução, o Lumo espera que termine. Se a resposta terminar primeiro, a tua mensagem passa a ser o pedido seguinte. Alt+Enter põe a mensagem em espera para a resposta seguinte. Esc interrompe a resposta em curso.</p>
-        <p>O terminal apresenta tabelas Markdown e blocos de código. Ctrl+V anexa uma imagem da área de transferência (em Linux, requer <code>wl-paste</code> ou <code>xclip</code>). O texto longo que colas aparece recolhido no ecrã, mas chega ao Lumo na íntegra. O título do terminal indica se há atividade. Por predefinição, o terminal emite um sinal sonoro quando uma resposta demora mais de dez segundos.</p>
-      </div>
-      <div class="passo" data-passo-avvio="lavoro">
-        <p>Anexa ficheiros PDF ou do Office (DOCX, ODT, XLSX, ODS ou RTF) com <code>@path</code>. A CLI extrai o texto e pode ler vários ficheiros em conjunto. Pode aplicar várias alterações a um ficheiro numa só chamada. Guarda documentos em Markdown e Word, ou em PDF a pedido. Guarda diapositivos em PowerPoint e imagens geradas em <code>./lumo-images/</code>.</p>
-        <p>Se estiveres a escrever, pede ao Lumo que leia dois rascunhos, compare o que afirmam e guarde um resumo. Para investigação, o Lumo pode pesquisar na Web através da Proton. Os pedidos locais de <code>fetch_url</code> podem aceder a localhost e a endereços de redes privadas.</p>
-        <p>Por predefinição, o raciocínio está ativo em todos os pedidos. Usa <code>/thinking</code> para o desativar. Quando o trabalho tem vários passos, o Lumo mostra a lista de tarefas (<code>todo_write</code>) no terminal. Os comandos demorados, como os de compilação, podem correr em segundo plano. As tarefas em segundo plano param quando sais da CLI.</p>
-        <p>Em Linux ou macOS, executa este comando na pasta do projeto para pedir a atualização de TODO.md às 9 da manhã, de segunda a <span class="intero">sexta-feira</span>.</p>
-        <div class="riga-comando"><code class="riga-comando__testo" id="cmd-schedule">lumo-cli schedule add &quot;0 9 * * 1-5&quot; -p &quot;Read the open TODOs and update TODO.md&quot; --name todo</code><button class="copia" type="button" data-copia="cmd-schedule" aria-label="Copiar para a área de transferência"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-        <p>As execuções usam o teu plano Lumo. O crontab <span class="intero">inicia-as</span>. Em Linux, um temporizador de utilizador do systemd serve de alternativa. O modo predefinido, <code>auto-edit</code>, permite alterações no projeto. Usa <code>--mode plan</code> para trabalhar só em modo de leitura. As execuções sem supervisão recusam comandos da shell, ações de ferramentas que usam a rede e tudo o que exija autorização.</p>
-      </div>
+      <ol class="passi">
+        <li class="passi__passo" data-passo-avvio="login"><p>Inicia sessão a partir da pasta do projeto.</p><div class="riga-comando"><code class="riga-comando__testo" id="cmd-login">lumo-cli login</code><button class="copia" type="button" data-copia="cmd-login" aria-label="Copiar para a área de transferência"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div><p class="passi__nota">Abre a ligação em qualquer dispositivo. Depois de iniciares sessão, volta ao terminal. Se o tempo de espera da CLI expirar ao fim de dez minutos, volta a executar o comando.</p></li>
+        <li class="passi__passo" data-passo-avvio="status"><p>Consulta os modelos e, se usares um plano Lumo, o número de mensagens que te restam. Depois, inicia uma sessão.</p><div class="blocco-comandi"><pre><code id="cmd-run">lumo-cli status
+lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" aria-label="Copiar para a área de transferência"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="passi__passo" data-passo-avvio="lavoro"><p>Escreve um pedido sobre um ficheiro do projeto.</p></li>
+      </ol>
+      <h3 class="comandi__titolo" data-richiudi="avvio-comandi" data-n="7">Enquanto o Lumo trabalha</h3>
+      <div class="avvio__comandi" id="avvio-comandi"><ul class="comandi comandi--avvio">
+        <li class="comandi__voce"><span class="comandi__cosa">Orienta a resposta em curso</span><span class="comandi__tasti" lang="en"><kbd>Enter</kbd></span></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Enfileira o próximo pedido</span><span class="comandi__tasti" lang="en"><kbd>Alt+Enter</kbd></span></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Para esta resposta</span><span class="comandi__tasti" lang="en"><kbd>Esc</kbd></span></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Cola uma imagem da área de transferência</span><span class="comandi__tasti" lang="en"><kbd>Ctrl+V</kbd></span></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Anexa ficheiros PDF ou Office</span><div class="riga-comando riga-comando--sessione"><code class="riga-comando__testo" id="cmd-l1">@report.pdf</code><button class="copia" type="button" data-copia="cmd-l1" aria-label="Copiar para a área de transferência"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Desativa o raciocínio</span><div class="riga-comando riga-comando--sessione"><code class="riga-comando__testo" id="cmd-l2">/thinking</code><button class="copia" type="button" data-copia="cmd-l2" aria-label="Copiar para a área de transferência"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Agenda execuções nos dias úteis em Linux ou macOS. Acrescenta <code>--mode plan</code> para só permitir leitura.</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l3">lumo-cli schedule add &quot;0 9 * * 1-5&quot; -p &quot;Read the open TODOs and update TODO.md&quot; --name todo</code><button class="copia" type="button" data-copia="cmd-l3" aria-label="Copiar para a área de transferência"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+      </ul></div>
     </div>
-    <div class="avvio__terminale">
+    <p class="richiudi__etichetta" data-richiudi="avvio-terminale" hidden>Vê estes passos no terminal</p>
+    <div class="avvio__terminale" id="avvio-terminale">
       <div class="finestra finestra--appesa" data-avvio>
         <div class="finestra__barra"><span class="finestra__titolo">~/project</span></div>
         <div class="schermo schermo--avvio" data-avvio-schermo lang="en">
@@ -298,7 +432,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
           <p class="riga"><span class="t-debole">$</span> lumo-cli status</p>
           <p class="riga">Session: <span class="t-debole">…</span> · stored in <span class="t-debole">…</span></p>
           <p class="riga"><span class="t-debole">$</span> lumo-cli</p>
-          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.1</span></p>
+          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.18.2</span></p>
           <p class="riga">lumo-max <span class="t-debole">·</span> ask <span class="t-debole">·</span> <span class="t-debole">~/project</span></p>
         </div>
       </div>
@@ -306,7 +440,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
   </div>
 </section>
 
-<!-- 3. Permessi: le stesse sei chiamate, rifatte in ogni modalità -->
+<!-- 4. Permessi: le stesse sei chiamate, rifatte in ogni modalità -->
 <section class="tratto tratto--terminale" aria-labelledby="permissionstitle" data-tratto>
   <div class="tratto__dentro permessi">
     <div class="permessi__testo">
@@ -318,7 +452,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
         <div data-per="yolo"><dt><code>yolo</code></dt><dd>Dispensa os pedidos de autorização integrados e assinala as ações de risco na saída.</dd></div>
         <div data-per="plan"><dt><code>plan</code></dt><dd>Lê e pesquisa.</dd></div>
       </dl>
-      <p>Escolhe um modo para voltar a experimentar as mesmas seis chamadas a ferramentas.</p>
+      <p class="permessi__prova-guida">Escolhe um modo para voltar a experimentar as mesmas seis chamadas a ferramentas.</p>
     </div>
     <div class="permessi__prova">
       <div class="finestra" data-permessi>
@@ -346,80 +480,24 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
       </div>
     </div>
     <div class="permessi__guardie">
-      <p>Em <code>ask</code> e <code>auto-edit</code>, as ações sinalizadas exigem autorização mesmo com uma regra <code>allow</code>. Entre elas estão o envio de ficheiros, os pedidos a endereços privados, <code>git push</code> e os comandos de administrador. Também exigem autorização o acesso a credenciais ou a ficheiros <code>.env</code> e as alterações fora do projeto. Se não houver quem as autorize, a CLI recusa essas ações. <strong class="permessi__limite">Estas verificações não isolam a shell.</strong></p>
-      <p>Se entrar na sessão conteúdo externo não fidedigno, o modo <code>auto-edit</code> pede autorização antes de realizar outras ações. A CLI remove caracteres de controlo invisíveis de ficheiros externos e de resultados MCP.</p>
-      <p>Num pedido de autorização normal, a tecla <code>s</code> guarda uma regra allow em <code>.lumo/settings.local.json</code> para sessões futuras. Nas regras de permissões do Claude Code, <code>deny</code> tem prioridade sobre <code>ask</code>, e <code>ask</code> sobre <code>allow</code>. Uma regra <code>ask</code> explícita ou um hook pode exigir autorização mesmo em <code>yolo</code>.</p>
-      <p>Executa <code>lumo-cli trust</code> na pasta do projeto para ativar os respetivos hooks e regras allow. As regras ask e deny do projeto <span class="intero">aplicam-se</span> mesmo antes disso.</p>
+      <p class="permessi__limite">Estas verificações não isolam a shell.</p>
+      <p class="richiudi__etichetta" data-richiudi="permessi-elenco" hidden>Aprovações, regras guardadas e confiança <span class="richiudi__n">5</span></p>
+      <div id="permessi-elenco"><ul class="comandi comandi--permessi">
+        <li class="comandi__voce comandi__voce--sola"><span class="comandi__cosa">Em <code>ask</code> e <code>auto-edit</code>, envios, <code>git push</code>, acessos a <code>.env</code> e alterações fora do projeto exigem aprovação mesmo com uma regra allow.</span></li>
+        <li class="comandi__voce comandi__voce--sola"><span class="comandi__cosa">Após receber conteúdo externo não fiável, <code>auto-edit</code> volta a pedir aprovação.</span></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Guarda esta permissão para sessões futuras</span><span class="comandi__tasti" lang="en"><kbd>s</kbd></span></li>
+        <li class="comandi__voce comandi__voce--sola"><span class="comandi__cosa">deny prevalece sobre ask e ask sobre allow. Uma regra ask <span class="intero">aplica-se</span> mesmo em <code>yolo</code>.</span></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Ativa hooks e regras allow do projeto</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l18">lumo-cli trust</code><button class="copia" type="button" data-copia="cmd-l18" aria-label="Copiar para a área de transferência"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+      </ul></div>
     </div>
   </div>
 </section>
 
-<!-- 4. Dati: che cosa resta sul disco, che cosa parte e come -->
-<section class="tratto" aria-labelledby="datatitle" data-tratto>
-  <div class="tratto__dentro dati">
-    <h2 class="tratto__titolo" id="datatitle">Que dados seguem para o Lumo e quais ficam no disco</h2>
-    <div class="viaggio" data-viaggio>
-      <div class="viaggio__lato viaggio__lato--qui">
-        <p class="viaggio__dove">Neste computador <code>~/project</code></p>
-        <p>Depois de cada passo, a CLI guarda a sessão em JSON sem cifragem em <code>~/.config/lumo-cli/sessions/</code> por predefinição. Se a CLI terminar inesperadamente, usa <code>-r &lt;session-id&gt;</code> para retomar a sessão a partir do último passo guardado. Se a ligação ao Lumo cair, a CLI volta a tentar executar o passo durante cerca de dois minutos. Prime Esc para interromper a espera.</p>
-        <div class="blocco-comandi"><pre><code id="cmd-history">lumo-cli sessions search &quot;installation&quot;
-lumo-cli export
-lumo-cli export --json</code></pre><button class="copia" type="button" data-copia="cmd-history" aria-label="Copiar para a área de transferência"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-        <p>As sessões não são sincronizadas com a aplicação Web. Inicia a CLI com <code>--no-save</code> para não guardar a conversa. Dá um nome à sessão com <code>-n</code> ou <code>/rename</code>. Retoma a sessão mais recente desta pasta com <code>-c</code>.</p>
-      </div>
-      <div class="viaggio__strada">
-        <div class="pacco" data-pacco aria-hidden="true" lang="en">
-          <p class="pacco__riga pacco__riga--cifrata"><span class="pacco__chiave">AES-GCM</span> <span data-cifra>Change the README.md heading from “Setup” to “Installation”.</span></p>
-          <p class="pacco__riga pacco__riga--chiara"><span class="pacco__chiave">tools</span> read_file, edit, run_shell_command, mcp__…</p>
-        </div>
-        <button class="ripeti ripeti--viaggio" type="button" aria-label="Repetir a cifragem" data-ripeti-viaggio>↻</button>
-      </div>
-      <div class="viaggio__lato viaggio__lato--la">
-        <p class="viaggio__dove">Enviados ao Lumo <code>lumo.proton.me</code></p>
-        <p>Numa sessão do Lumo, as ferramentas de ficheiros e da shell são executadas localmente e devolvem os resultados ao Lumo. Em cada pedido de conversa, a CLI cifra o conteúdo das mensagens com uma nova chave <span class="intero">AES-GCM</span> e cifra essa chave para o Lumo.</p>
-        <p>As definições das ferramentas, incluindo as do MCP, são enviadas fora do conteúdo cifrado. Não incluas nelas dados secretos. Os hooks e os servidores MCP podem contactar outros serviços. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/protocollo-lumo.md">Notas sobre o protocolo (em italiano)</a></p>
-        <p>Com <code>--provider</code>, o serviço compatível com OpenAI que escolheres recebe as mensagens e os resultados das ferramentas em JSON, sem a cifragem de mensagens do Lumo. Por exemplo, lista os modelos do Ollama e inicia uma sessão.</p>
-        <div class="blocco-comandi"><pre><code id="cmd-providers">lumo-cli models --provider ollama
-lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="button" data-copia="cmd-providers" aria-label="Copiar para a área de transferência"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-        <p>Define os serviços personalizados em <code>~/.config/lumo-cli/providers.json</code>. As ferramentas locais exigem um modelo que consiga chamar ferramentas. Com outro fornecedor, não estão disponíveis as quotas do Lumo, a pesquisa na Web, a geração de imagens nem as tarefas que se podem retomar.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 5. Integrazioni: il file di Zed riceve la voce di Lumo come un diff -->
-<section class="tratto tratto--superficie" aria-labelledby="integrationstitle" data-tratto>
-  <div class="tratto__dentro integra">
-    <div class="integra__testo">
-      <h2 class="tratto__titolo" id="integrationstitle">Integração com o Claude Code, o Proton Mail e editores</h2>
-      <p>O <span class="intero">lumo-cli</span> lê os formatos do Claude Code para hooks, servidores MCP, subagentes, comandos iniciados por uma barra, permissões e plugins. Também carrega Agent Skills. Os plugins instalados no Claude Code ficam desativados no <span class="intero">lumo-cli</span>, a menos que os atives com <code>--claude-plugins</code> ou com a opção <code>claudePlugins</code>.</p>
-        <p>Para instalar um plugin diretamente, usa <code>lumo-cli plugin add owner/repo</code>. Para o instalar a partir de um catálogo, executa <code>lumo-cli plugin marketplace add owner/repo</code> e depois <code>lumo-cli plugin add name@marketplace</code>. Por predefinição, os plugins instalados a partir de Git são atualizados uma vez por dia ao iniciar uma sessão interativa. O manifesto opcional <code>.lumo-plugin/plugin.json</code> contém as definições do <span class="intero">lumo-cli</span>.</p>
-        <p>Os 15 plugins da Proton incluídos contêm 68 skills das aplicações Lumo. Todos os plugins estão inicialmente desativados. <span class="intero">Lista-os</span> com <code>lumo-cli proton-plugins</code> ou ativa um deles com <code>lumo-cli proton-plugins enable engineering</code>.</p>
-        <p>Usa <code>lumo-cli mcp list</code> para consultar os servidores e <code>lumo-cli mcp login &lt;name&gt;</code> para te autenticares com OAuth no navegador. Quando os servidores disponibilizam muitas ferramentas, o Lumo pode <span class="intero">procurá-las</span> e <span class="intero">ativá-las</span> conforme necessário.</p>
-      <p>Executa <code>lumo-cli mcp add proton-mail</code>. Quando a CLI pedir, introduz o nome de utilizador e a <span class="intero">palavra-passe</span> fornecidos pelo Proton Mail Bridge. O Bridge decifra o correio neste computador. O Lumo pode listar, pesquisar e ler mensagens. A CLI trata o correio como conteúdo externo. Em <code>ask</code> e <code>auto-edit</code>, a CLI pede autorização para cada envio. Em <code>yolo</code>, dispensa esse pedido.</p>
-    </div>
-    <div class="integra__zed">
-      <p>O Zed e outros editores que usam o Agent Client Protocol (ACP) executam <code>lumo-cli --acp</code> através da entrada e da saída padrão. Inicia sessão uma vez num terminal e adiciona a entrada do Lumo ao ficheiro <code>settings.json</code> do Zed.</p>
-      <div class="file file--codice" data-zed>
-        <span class="file__nome">settings.json</span>
-        <pre class="file__codice"><code><span class="zed__riga">{</span><span class="zed__riga zed__riga--nuova">  &quot;agent_servers&quot;: {</span><span class="zed__riga zed__riga--nuova">    &quot;Lumo&quot;: { &quot;command&quot;: &quot;lumo-cli&quot;, &quot;args&quot;: [&quot;--acp&quot;] }</span><span class="zed__riga zed__riga--nuova">  }</span><span class="zed__riga">}</span></code></pre>
-        <button class="copia file__copia" type="button" data-copia-testo="{
-  &quot;agent_servers&quot;: {
-    &quot;Lumo&quot;: { &quot;command&quot;: &quot;lumo-cli&quot;, &quot;args&quot;: [&quot;--acp&quot;] }
-  }
-}" aria-label="Copiar para a área de transferência"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button>
-      </div>
-      <p>Os programas que usam o formato JSON do Claude Code, com um registo por linha, podem iniciar a CLI com estas opções.</p>
-      <div class="riga-comando"><code class="riga-comando__testo" id="cmd-stream">lumo-cli --input-format stream-json --output-format stream-json</code><button class="copia" type="button" data-copia="cmd-stream" aria-label="Copiar para a área de transferência"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/integrations/reasonance/lumo.json">Exemplo de configuração do Reasonance</a></p>
-    </div>
-  </div>
-</section>
-
-<!-- 6. Modelli e quota: la riga di stato in grande, un giro un messaggio -->
-<section class="tratto tratto--terminale" aria-labelledby="quotatitle" data-tratto>
+<!-- 5. Modelli e quota: la tabella dei modelli accanto alla riga di stato in grande, un giro un messaggio -->
+<section class="tratto tratto--superficie" aria-labelledby="quotatitle" data-tratto>
   <div class="tratto__dentro quota">
     <h2 class="tratto__titolo" id="quotatitle">Modelos, quota e créditos de API</h2>
+    <div class="quota__colonna">
     <div class="quota__scena" data-quota>
       <div class="quota__modelli" role="radiogroup" aria-label="Modelos, quota e créditos de API">
         <button class="modo" type="button" role="radio" aria-checked="true" data-modello="lumo-max" data-conto="max"><span class="modo__nome">lumo-max</span></button>
@@ -443,41 +521,121 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
         <button class="ripeti" type="button" aria-label="Repetir pedido" data-ripeti-quota>↻</button>
       </div>
     </div>
+    <table class="modelli">
+        <caption class="solo-lettori">Cada modelo usa a quota do plano indicada.</caption>
+        <thead><tr><th scope="col">Modelo</th><th scope="col">Quota utilizada</th><th scope="col">Quando usar</th></tr></thead>
+        <tbody>
+          <tr data-riga-modello="lumo-max" data-scelta="true"><th scope="row"><code>lumo-max</code></th><td><span class="modelli__conto modelli__conto--max" lang="en">Max</span></td><td>Predefinido para o projeto.</td></tr>
+          <tr data-riga-modello="lumo-lite"><th scope="row"><code>lumo-lite</code></th><td><span class="modelli__conto modelli__conto--lite" lang="en">Lite</span></td><td>Lê as imagens e <span class="intero">descreve-as</span> ao <span class="intero">lumo-max</span>.</td></tr>
+          <tr data-riga-modello="apertus-15"><th scope="row"><code>apertus-15</code></th><td><span class="modelli__conto modelli__conto--lite" lang="en">Lite</span></td><td>Seleciona com <code>-m apertus-15</code>.</td></tr>
+          <tr data-riga-modello="lumo-preview"><th scope="row"><code>lumo-preview</code></th><td><span class="modelli__conto modelli__conto--lite" lang="en">Lite</span></td><td>Experimenta a versão preliminar quando disponível.</td></tr>
+          <tr data-riga-modello="auto"><th scope="row"><code>auto</code></th><td><span class="modelli__conto modelli__conto--lite" lang="en">Lite</span></td><td>Deixa o Lumo escolher o modelo.</td></tr>
+        </tbody>
+      </table>
+    </div>
     <div class="quota__testo">
-      <p><code>lumo-max</code> é o modelo predefinido. Com um plano, a linha de estado mostra saldos separados para Max e Lite. Os modelos <code>lumo-lite</code>, <code>apertus-15</code>, <code>lumo-preview</code> e <code>auto</code> consomem a quota Lite. A disponibilidade do Preview pode variar. O Lite descreve as imagens novas para o Max. Cada passo com imagens novas custa uma mensagem Lite. A geração de imagens tem uma quota própria.</p>
-      <p>Se iniciares sessão com o plano, <code>lumo-cli keys</code> lista as chaves e as datas de validade. O comando <code>lumo-cli keys create &quot;laptop&quot;</code> mostra a nova chave uma única vez e <code>lumo-cli keys delete laptop</code> <span class="intero">elimina-a</span>. Para passar do plano predefinido para créditos de API, guarda uma chave com <code>lumo-cli keys add</code> e <span class="intero">seleciona-a</span> com <code>lumo-cli --auth api-key</code>. A chave fica oculta enquanto a introduzes. O comando também aceita a chave através de um pipe. Para remover deste computador a chave guardada, usa <code>lumo-cli keys forget</code>.</p>
       <p>Num plano, cada ronda consome uma mensagem. Cada passo de um subagente também conta como uma ronda. Gerar um título automático custa uma mensagem Lite. Usa <code>--no-title</code> para dispensar os títulos automáticos. Introduz <code>/limits</code> para consultar o saldo do plano.</p>
-        <p>O Lumo usa ferramentas até conseguir responder. Por predefinição, não há limite de passos. O Lumo para à quinta chamada idêntica com o mesmo resultado ou quando o saldo de mensagens do plano atinge a reserva ou fica abaixo dela. A reserva predefinida é de 50 mensagens. Nas sessões interativas, a CLI pergunta se queres continuar. Define a reserva com <code>--quota-reserve &lt;n&gt;</code> ou um limite de passos com <code>--max-turns &lt;n&gt;</code>.</p>
-        <p>O Lumo retoma as respostas interrompidas pelo limite de comprimento. A linha de estado mostra a utilização do contexto, incluindo as imagens. Por predefinição, quando esta atinge 85%, a CLI remove as imagens antigas e os resultados antigos das ferramentas sem gastar mensagens. Se necessário, resume as trocas anteriores pelo custo de uma mensagem do plano e conserva o pedido e os passos mais recentes. Se um passo ainda exceder a janela de contexto, a CLI liberta espaço e volta a <span class="intero">executá-lo</span>. Durante a sessão, <code>read_output</code> recupera partes omitidas de resultados longos.</p>
-      <p>O projeto avisa que uma utilização muito acima dos padrões normais pode ser considerada excessiva. Alterações no serviço podem interromper o funcionamento da CLI. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/ROADMAP.md">Roteiro do projeto</a></p>
-        <p>Com um plano, avalia a última resposta com <code>/feedback up</code> ou <code>/feedback down</code>. A Proton só recebe o pedido e a resposta mediante consentimento. Usa <code>/sign on</code> para adicionar o Lumo como coautor nos comandos <code>git commit</code> simples.</p>
+      <p class="richiudi__etichetta" data-richiudi="quota-comandi" hidden>Comandos para quota, limites e chaves <span class="richiudi__n">6</span></p>
+      <div id="quota-comandi"><ul class="comandi comandi--quota">
+        <li class="comandi__voce"><span class="comandi__cosa">Consulta o saldo do plano</span><div class="riga-comando riga-comando--sessione"><code class="riga-comando__testo" id="cmd-l12">/limits</code><button class="copia" type="button" data-copia="cmd-l12" aria-label="Copiar para a área de transferência"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Reserva de mensagens (predefinição 50)</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l13">lumo-cli --quota-reserve &lt;n&gt;</code><button class="copia" type="button" data-copia="cmd-l13" aria-label="Copiar para a área de transferência"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Limita o número de passos</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l14">lumo-cli --max-turns &lt;n&gt;</code><button class="copia" type="button" data-copia="cmd-l14" aria-label="Copiar para a área de transferência"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Lista as chaves API</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l15">lumo-cli keys</code><button class="copia" type="button" data-copia="cmd-l15" aria-label="Copiar para a área de transferência"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Usa créditos API nesta sessão</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l16">lumo-cli --auth api-key</code><button class="copia" type="button" data-copia="cmd-l16" aria-label="Copiar para a área de transferência"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Poupa uma mensagem Lite</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l17">lumo-cli --no-title</code><button class="copia" type="button" data-copia="cmd-l17" aria-label="Copiar para a área de transferência"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+      </ul>
+      <p>O projeto avisa que uma utilização muito acima dos padrões normais pode ser considerada excessiva. Alterações no serviço podem interromper o funcionamento da CLI. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.2/docs/ROADMAP.md">Roteiro do projeto</a></p></div>
     </div>
   </div>
 </section>
 
-<!-- 7. Benchmark: la tabella vera, con le barre del terminale -->
-<section class="tratto tratto--superficie" aria-labelledby="benchmarktitle" data-tratto>
-  <div class="tratto__dentro banco">
-    <h2 class="tratto__titolo" id="benchmarktitle">Comparação de agentes</h2>
-    <p class="banco__guida">Cada agente recebe o mesmo pedido e os mesmos ficheiros numa pasta nova, sem limite de tempo ou de passos. As verificações automáticas variam consoante a tarefa e incluem testes ocultos e medições de páginas à largura de um telemóvel. Claude Code e Codex examinam, cada um por si, os resultados anónimos por ordem aleatória, <span class="intero">atribuem-lhes</span> notas de 0 a 10 e <span class="intero">ordenam-nos</span>. Cada execução regista também o raciocínio do agente, as chamadas a ferramentas e os resultados.</p>
-    <div class="banco__tabella" tabindex="0" role="region" aria-labelledby="benchmarktitle">
-      <table class="tabella-banco" role="table" data-banco style="--colonne:4">
-        <caption class="solo-lettori">A tabela compara quatro agentes pela nota média na avaliação cega e pela posição média em dez tarefas e indica os modelos e as formas de acesso.</caption>
-        <thead role="rowgroup"><tr role="row" style="--r:1"><th scope="col" role="columnheader">Agente</th><th scope="col" role="columnheader" data-col="media">Nota na avaliação cega (0–10)</th><th scope="col" role="columnheader">Posição média</th><th scope="col" role="columnheader">Modelo e acesso</th></tr></thead>
-        <tbody role="rowgroup">
-          <tr role="row" style="--r:2"><th scope="row" role="rowheader">Claude Code 2.1.353</th><td role="cell" data-col="media" data-barra="0.89">8,9</td><td role="cell">1,9</td><td role="cell">Opus</td></tr>
-          <tr role="row" style="--r:3"><th scope="row" role="rowheader"><span class="intero">lumo-cli</span> 0.18.1</th><td role="cell" data-col="media" data-barra="0.86">8,6</td><td role="cell">2,2</td><td role="cell"><code>lumo-max</code>, Lumo plan</td></tr>
-          <tr role="row" style="--r:4"><th scope="row" role="rowheader">Codex CLI 0.179.0</th><td role="cell" data-col="media" data-barra="0.8300000000000001">8,3</td><td role="cell">2,5</td><td role="cell"><span class="intero">gpt-6</span>.<span class="intero">2-astra</span>, effort high</td></tr>
-          <tr role="row" style="--r:5"><th scope="row" role="rowheader">Lumo Code 0.6.10 (Proton)</th><td role="cell" data-col="media" data-barra="0.73">7,3</td><td role="cell">3,4</td><td role="cell"><code>lumo-max</code>, Lumo API key</td></tr>
-        </tbody>
-      </table>
+<!-- 6. Dati: che cosa resta sul disco, che cosa parte e come -->
+<section class="tratto" aria-labelledby="datatitle" data-tratto>
+  <div class="tratto__dentro dati">
+    <h2 class="tratto__titolo" id="datatitle">Que dados seguem para o Lumo e quais ficam no disco</h2>
+    <p class="avviso"><span class="avviso__segno" aria-hidden="true">!</span> <span>Com <code>--provider</code>, o serviço escolhido recebe mensagens e resultados das ferramentas sem a cifragem do Lumo.</span></p>
+    <div class="viaggio" data-viaggio>
+      <div class="viaggio__lato viaggio__lato--qui">
+        <p class="viaggio__dove">Neste computador <code>~/project</code></p>
+        <p class="viaggio__riga">Os ficheiros e as sessões guardadas ficam no disco. As ferramentas correm localmente.</p>
+      </div>
+      <div class="viaggio__strada">
+        <div class="pacco" data-pacco aria-hidden="true" lang="en">
+          <p class="pacco__riga pacco__riga--cifrata"><span class="pacco__chiave">AES-GCM</span> <span data-cifra>Change the README.md heading from “Setup” to “Installation”.</span></p>
+          <p class="pacco__riga pacco__riga--chiara"><span class="pacco__chiave">tools</span> read_file, edit, run_shell_command, mcp__…</p>
+        </div>
+        <div class="pacco__piede">
+        <ul class="pacco__legenda">
+          <li><span class="pacco__segno pacco__segno--cifrata" aria-hidden="true"></span> <span>Conteúdo das mensagens cifrado</span></li>
+          <li><span class="pacco__segno pacco__segno--chiara" aria-hidden="true"></span> <span>Definições fora do conteúdo cifrado</span></li>
+        </ul>
+        <button class="ripeti ripeti--viaggio" type="button" aria-label="Repetir a cifragem" data-ripeti-viaggio>↻</button>
+        </div>
+      </div>
+      <div class="viaggio__lato viaggio__lato--la">
+        <p class="viaggio__dove">Enviados ao Lumo <code>lumo.proton.me</code></p>
+        <p class="viaggio__riga">Cada pedido cifra a mensagem e os resultados das ferramentas para o Lumo.</p>
+        <p class="viaggio__riga"><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.2/docs/protocollo-lumo.md">Notas sobre o protocolo (em italiano)</a></p>
+      </div>
     </div>
-    <p>Na comparação de 20 de dezembro de 2026, cada agente executou duas vezes cada uma das dez tarefas. Pela média das notas dos dois avaliadores, o <span class="intero">lumo-cli</span> ficou em segundo lugar, atrás do Claude Code e à frente do Codex e do Lumo Code. Foi a primeira vez que ficou à frente do Codex. Na comparação entre três agentes, o <span class="intero">lumo-cli</span> 0.17.1 obteve uma média de 7,9 e a versão 0.17.2 obteve 8,0 e, na repetição, 8,3. Na comparação entre quatro agentes, a versão 0.17.2 obteve 8,1 e a 0.18.1 obteve 8,6.</p>
-    <p>Os avaliadores encontraram uma média errada no relatório do <span class="intero">lumo-cli</span>, uma legenda que indicava a categoria errada e valores inscritos diretamente no código do painel. Com cerca de 23 minutos por conjunto de dez tarefas, o <span class="intero">lumo-cli</span> continuou a ser o mais lento. O Claude Code deu 8,4 ao <span class="intero">lumo-cli</span> e 7,1 ao Codex. O Codex atribuiu a si próprio 9,4 e ao <span class="intero">lumo-cli</span> 8,8. A comparação reutilizou as duas execuções de 18 de dezembro de cada um dos agentes Claude Code e Codex e uma execução do Lumo Code de 19 de dezembro.</p>
-    <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#benchmark">Método e resultados completos da comparação</a></p>
-    <h3 class="banco__sottotitolo">Roteiro da comparação</h3>
-    <p>A versão 0.17.2 passou a verificar o trabalho antes de o dar por concluído e a medir as páginas a partir de 320 píxeis de largura. A versão 0.18 conserva notas de trabalho entre passos, agrupa chamadas independentes a ferramentas na mesma resposta e avisa quando há chamadas repetidas.</p>
-        <p>O projeto prevê verificar os valores e as afirmações com base nos cálculos, reduzir o número de passos e o tempo nas tarefas longas e melhorar a leitura de imagens pelo Lumo. O projeto nunca adapta as alterações às tarefas do teste e só mantém alterações de aplicação geral se as notas da avaliação cega se mantiverem ou melhorarem.</p>
+    <div class="dati__altro">
+      <details class="apri">
+        <summary class="apri__titolo"><span>Retoma uma sessão guardada</span></summary>
+        <div class="apri__dentro">
+          <p>Depois de cada passo, a CLI guarda a sessão em JSON sem cifragem em <code>~/.config/lumo-cli/sessions/</code> por predefinição. Se a CLI terminar inesperadamente, usa <code>-r &lt;session-id&gt;</code> para retomar a sessão a partir do último passo guardado. Se a ligação ao Lumo cair, a CLI volta a tentar executar o passo durante cerca de dois minutos. Prime Esc para interromper a espera.</p>
+          <div class="blocco-comandi"><pre><code id="cmd-history">lumo-cli sessions search &quot;installation&quot;
+lumo-cli export
+lumo-cli export --json</code></pre><button class="copia" type="button" data-copia="cmd-history" aria-label="Copiar para a área de transferência"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+          <p>As sessões não são sincronizadas com a aplicação Web. Inicia a CLI com <code>--no-save</code> para não guardar a conversa. Dá um nome à sessão com <code>-n</code> ou <code>/rename</code>. Retoma a sessão mais recente desta pasta com <code>-c</code>.</p>
+        </div>
+      </details>
+      <details class="apri">
+        <summary class="apri__titolo"><span>Ollama e serviços compatíveis com OpenAI</span></summary>
+        <div class="apri__dentro">
+          <p>Com <code>--provider</code>, o serviço compatível com OpenAI que escolheres recebe as mensagens e os resultados das ferramentas em JSON, sem a cifragem de mensagens do Lumo. Por exemplo, lista os modelos do Ollama e inicia uma sessão.</p>
+          <div class="blocco-comandi"><pre><code id="cmd-providers">lumo-cli models --provider ollama
+lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="button" data-copia="cmd-providers" aria-label="Copiar para a área de transferência"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+          <p>Define os serviços personalizados em <code>~/.config/lumo-cli/providers.json</code>. As ferramentas locais exigem um modelo que consiga chamar ferramentas. Com outro fornecedor, não estão disponíveis as quotas do Lumo, a pesquisa na Web, a geração de imagens nem as tarefas que se podem retomar.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Integrazioni: un paragrafo e i comandi da copiare; il file di Zed riceve la voce di Lumo come un diff -->
+<section class="tratto tratto--superficie" aria-labelledby="integrationstitle" data-tratto>
+  <div class="tratto__dentro integra">
+    <div class="integra__testo">
+      <h2 class="tratto__titolo" id="integrationstitle">Integração com o Claude Code, o Proton Mail e editores</h2>
+      <p>O <span class="intero">lumo-cli</span> lê os formatos do Claude Code para hooks, servidores MCP, subagentes, comandos iniciados por uma barra, permissões e plugins. Também carrega Agent Skills. Os plugins instalados no Claude Code ficam desativados no <span class="intero">lumo-cli</span>, a menos que os atives com <code>--claude-plugins</code> ou com a opção <code>claudePlugins</code>.</p>
+      <p class="richiudi__etichetta" data-richiudi="integra-comandi" hidden>Plugins do Claude Code e servidores MCP <span class="richiudi__n">8</span></p>
+      <div id="integra-comandi"><ul class="comandi comandi--integra">
+        <li class="comandi__voce"><span class="comandi__cosa">Instala plugins do Claude Code</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l4">lumo-cli plugin add owner/repo</code><button class="copia" type="button" data-copia="cmd-l4" aria-label="Copiar para a área de transferência"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Adiciona um catálogo</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l5">lumo-cli plugin marketplace add owner/repo</code><button class="copia" type="button" data-copia="cmd-l5" aria-label="Copiar para a área de transferência"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Carrega plugins do Claude Code instalados</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l6">lumo-cli --claude-plugins</code><button class="copia" type="button" data-copia="cmd-l6" aria-label="Copiar para a área de transferência"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Lista os plugins Proton incluídos</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l7">lumo-cli proton-plugins</code><button class="copia" type="button" data-copia="cmd-l7" aria-label="Copiar para a área de transferência"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Ativa um</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l8">lumo-cli proton-plugins enable engineering</code><button class="copia" type="button" data-copia="cmd-l8" aria-label="Copiar para a área de transferência"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Lista os servidores MCP</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l9">lumo-cli mcp list</code><button class="copia" type="button" data-copia="cmd-l9" aria-label="Copiar para a área de transferência"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">Inicia sessão num servidor MCP</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l10">lumo-cli mcp login &lt;name&gt;</code><button class="copia" type="button" data-copia="cmd-l10" aria-label="Copiar para a área de transferência"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+        <li class="comandi__voce"><span class="comandi__cosa">O Proton Mail usa o Bridge. Em <code>ask</code> e <code>auto-edit</code>, cada envio exige aprovação.</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l11">lumo-cli mcp add proton-mail</code><button class="copia" type="button" data-copia="cmd-l11" aria-label="Copiar para a área de transferência"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
+      </ul></div>
+    </div>
+    <p class="richiudi__etichetta" data-richiudi="integra-zed" hidden>Zed e outros editores ACP</p>
+    <div class="integra__zed" id="integra-zed">
+      <p>O Zed e outros editores que usam o Agent Client Protocol (ACP) executam <code>lumo-cli --acp</code> através da entrada e da saída padrão. Inicia sessão uma vez num terminal e adiciona a entrada do Lumo ao ficheiro <code>settings.json</code> do Zed.</p>
+      <div class="file file--codice" data-zed>
+        <span class="file__nome">settings.json</span>
+        <pre class="file__codice"><code><span class="zed__riga">{</span><span class="zed__riga zed__riga--nuova">  &quot;agent_servers&quot;: {</span><span class="zed__riga zed__riga--nuova">    &quot;Lumo&quot;: { &quot;command&quot;: &quot;lumo-cli&quot;, &quot;args&quot;: [&quot;--acp&quot;] }</span><span class="zed__riga zed__riga--nuova">  }</span><span class="zed__riga">}</span></code></pre>
+        <button class="copia file__copia" type="button" data-copia-testo="{
+  &quot;agent_servers&quot;: {
+    &quot;Lumo&quot;: { &quot;command&quot;: &quot;lumo-cli&quot;, &quot;args&quot;: [&quot;--acp&quot;] }
+  }
+}" aria-label="Copiar para a área de transferência"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button>
+      </div>
+      <p>Os programas que usam o formato JSON do Claude Code, com um registo por linha, podem iniciar a CLI com estas opções.</p>
+      <div class="riga-comando"><code class="riga-comando__testo" id="cmd-stream">lumo-cli --input-format stream-json --output-format stream-json</code><button class="copia" type="button" data-copia="cmd-stream" aria-label="Copiar para a área de transferência"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
+      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.2/integrations/reasonance/lumo.json">Exemplo de configuração do Reasonance</a></p>
+    </div>
   </div>
 </section>
 
@@ -498,6 +656,38 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
         <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Onde guarda a CLI os meus tokens de autenticação?</span></summary>
         <div class="domanda__risposta"><p>A CLI usa o macOS Keychain ou o Linux Secret Service quando disponíveis. Em Windows ou na ausência de um <span class="intero">porta-chaves</span>, guarda os tokens em ~/.config/<span class="intero">lumo-cli</span>/session.json. Uma chave da API do Lumo fica guardada da mesma forma. Se for guardada em ficheiro, fica em <span class="intero">api-key</span>.json. Executa <span class="intero">lumo-cli</span> status para verificar o armazenamento utilizado.</p></div>
       </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">A Proton desenvolve o <span class="intero">lumo-cli</span>?</span></summary>
+        <div class="domanda__risposta"><p>Não, o <span class="intero">lumo-cli</span> é independente e a interface está em inglês. Comunica problemas da CLI no repositório do projeto no GitHub.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Como atualizo o <span class="intero">lumo-cli</span>?</span></summary>
+        <div class="domanda__risposta"><p>Usa <code>lumo-cli --version</code> para ver a versão instalada e <code>lumo-cli update --check</code> para procurar atualizações. Executa <code>lumo-cli update</code> para substituir o executável ou ver o comando npm.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Posso usar um modelo local?</span></summary>
+        <div class="domanda__risposta"><p>Usa <code>--provider</code> com o Ollama ou outro serviço compatível. A sessão perde a cifragem do Lumo, a quota do plano, a pesquisa na Web e a geração de imagens.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Gerar imagens consome mensagens?</span></summary>
+        <div class="domanda__risposta"><p>A geração de imagens tem uma quota própria.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">O que pode interromper uma tarefa?</span></summary>
+        <div class="domanda__risposta"><p>Uma tarefa pode parar quando se esgota a quota diária de mensagens do plano Lumo. Alterações no serviço usado pela aplicação Web do Lumo também podem interromper o funcionamento do <span class="intero">lumo-cli</span>.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">A que pode aceder o <span class="intero">lumo-cli</span>?</span></summary>
+        <div class="domanda__risposta"><p>O Lumo pode ler e editar ficheiros e executar comandos da shell sem uma sandbox. O modo predefinido <code>ask</code> pede confirmação antes de editar ficheiros ou executar comandos, enquanto o modo <code>plan</code> permite apenas ler e pesquisar.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">O <span class="intero">lumo-cli</span> funciona no Windows?</span></summary>
+        <div class="domanda__risposta"><p>Sim, o <a href="#installtitle">executável para Windows x64</a> funciona sem Node.js. As tarefas agendadas só estão disponíveis no Linux e no macOS.</p></div>
+      </details>
+      <details class="domanda" name="faq">
+        <summary><span class="t-domanda" aria-hidden="true">?</span> <span class="domanda__testo">Como se compara o <span class="intero">lumo-cli</span>?</span></summary>
+        <div class="domanda__risposta"><p>O <a href="#benchmarktitle">teste comparativo</a> compara o <span class="intero">lumo-cli</span> com o Claude Code, o Codex e o Lumo Code nas mesmas tarefas. Apresenta as notas de cada avaliador e os resultados por tarefa.</p></div>
+      </details>
     </div>
   </div>
 </section>
@@ -510,24 +700,21 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
       <p class="piede__invito"><a href="#installtitle">Instala o <span class="intero">lumo-cli</span> para o teu sistema.</a></p>
       <div class="riga-comando riga-comando--largo"><code class="riga-comando__testo" id="cmd-npm-3">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm-3" aria-label="Copiar para a área de transferência"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
     </div>
-    <div class="piede__progetto">
-      <span class="piede__gatto t-violetto" aria-hidden="true">  /\_/\
+    <ul class="piede__collegamenti" style="--colonna:7">
+      <li class="piede__gatto t-violetto" aria-hidden="true">  /\_/\
  ( •ᴥ• )
- ╰─────╯</span>
-      <p>Executa <code>lumo-cli --version</code> para ver a versão instalada ou <code>lumo-cli update --check</code> para procurar versões mais recentes. O comando <code>lumo-cli update</code> substitui o executável autónomo ou mostra o comando do npm. Os comandos, as mensagens e a ajuda da CLI estão em inglês.</p>
-    </div>
-    <ul class="piede__collegamenti">
-      <li><a href="https://github.com/brianidavide/lumo-cli">Código-fonte</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md">Referência de comandos da versão v0.18.1</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/releases">Versões publicadas</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/issues">Comunicar um problema</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md">Guia de contribuição</a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/LICENSE">Licença GPL-3.0-only</a></li>
+ ╰─────╯</li>
+      <li><a href="https://github.com/brianidavide/lumo-cli"><span><span class="intero">Código-fonte</span></span></a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md"><span>Referência de comandos da versão v0.18.2</span></a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/releases"><span>Versões publicadas</span></a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/issues"><span>Comunicar um problema</span></a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md"><span>Guia de contribuição</span></a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/LICENSE"><span>Licença <span class="intero">GPL-3</span>.<span class="intero">0-only</span></span></a></li>
     </ul>
   </div>
 </footer>
 <script src="../assets/copia.js?v=eb755751" defer></script>
 <script src="../assets/sessione.js?v=e7a80ae9" defer></script>
-<script src="../assets/pagina.js?v=1421dc01" defer></script>
+<script src="../assets/pagina.js?v=a13a49ca" defer></script>
 </body>
 </html>

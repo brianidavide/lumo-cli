@@ -593,6 +593,10 @@ Il codice degli ordini accettava orari senza fuso.
 
 Sull’intera serie lumo-cli ha impiegato più tempo di tutti.
 
+## benchmark.roadmap.state.done
+
+Fatto
+
 ## benchmark.roadmap.state.doing
 
 In corso
@@ -603,7 +607,7 @@ Verificare cifre e affermazioni dei report rifacendo i calcoli.
 
 ## benchmark.roadmap.steps
 
-Ridurre i passi e i tempi dei compiti lunghi.
+Meno messaggi e meno tempo nella prova.
 
 ## benchmark.roadmap.images
 
@@ -751,7 +755,7 @@ Con `--provider`, il servizio scelto riceve messaggi e risultati degli strumenti
 
 ## data.stays
 
-File e sessioni salvate restano su disco. Gli strumenti vengono eseguiti localmente.
+File e sessioni salvate restano su disco. La CLI esegue gli strumenti in locale.
 
 ## data.encrypted
 
@@ -843,8 +847,48 @@ Generare immagini consuma messaggi?
 
 ## faq.images.answer
 
-La generazione di immagini ha una quota separata.
+Per generare immagini si usa una quota separata.
 
 ## benchmark.judges.label
 
 Seleziona i giudici
+
+## benchmark.history.title
+
+Voti lumo-cli per versione
+
+## benchmark.history.note
+
+I giudici hanno valutato ogni versione alla cieca in una serie distinta, con scarti fino a due decimi di punto tra serie per lo stesso lavoro.
+
+## faq.limits.question
+
+Cosa può interrompere un compito?
+
+## faq.limits.answer
+
+Un compito può fermarsi quando si esaurisce la quota giornaliera di messaggi del piano Lumo. Anche i cambiamenti al servizio usato dall’app web di Lumo possono interrompere lumo-cli.
+
+## faq.security.question
+
+A cosa può accedere lumo-cli?
+
+## faq.security.answer
+
+Lumo può leggere e modificare file ed eseguire comandi di shell senza una sandbox. La modalità predefinita `ask` chiede conferma prima di modificare file o eseguire comandi, mentre `plan` consente solo la lettura e la ricerca.
+
+## faq.windows.question
+
+lumo-cli funziona su Windows?
+
+## faq.windows.answer
+
+Sì, l’[eseguibile per Windows x64](#installtitle) funziona senza Node.js. Le attività pianificate sono disponibili solo su Linux e macOS.
+
+## faq.compare.question
+
+Come va rispetto agli altri agenti?
+
+## faq.compare.answer
+
+Il [benchmark](#benchmarktitle) confronta lumo-cli con Claude Code, Codex e Lumo Code sugli stessi compiti. Riporta i voti di ciascun giudice e i risultati per compito.

@@ -475,7 +475,7 @@ Izdelki in ocene
 
 ## benchmark.method.judges
 
-Ocenjevalca slepega preizkusa
+Ocenjevalca
 
 ## benchmark.method.criteria
 
@@ -593,6 +593,10 @@ Koda za naročila je sprejela časovne žige brez časovnega pasu.
 
 Za serijo nalog je lumo-cli porabil največ časa.
 
+## benchmark.roadmap.state.done
+
+Končano
+
 ## benchmark.roadmap.state.doing
 
 V teku
@@ -603,7 +607,7 @@ Preveriti številke in trditve v poročilih z izračuni.
 
 ## benchmark.roadmap.steps
 
-Skrajšati dolge naloge in zmanjšati število korakov.
+V preizkusu manj sporočil v krajšem času.
 
 ## benchmark.roadmap.images
 
@@ -623,7 +627,7 @@ Vnesite zahtevo glede datoteke v projektu.
 
 ## start.more.title
 
-Med delom Luma
+Med delom orodja Lumo
 
 ## start.keys.steer
 
@@ -711,7 +715,7 @@ Izberite z `-m apertus-15`.
 
 ## quota.model.lumo-preview
 
-Preizkusite predogledno različico, ko je na voljo.
+Preizkusite predogledno različico, kadar je dostopna.
 
 ## quota.model.auto
 
@@ -771,7 +775,7 @@ Nadaljujte shranjeno sejo
 
 ## data.providers.title
 
-Ollama in ponudniki, združljivi z OpenAI
+Ollama, ponudniki, združljivi z OpenAI
 
 ## integrations.cmd.title
 
@@ -848,3 +852,43 @@ Za ustvarjanje slik velja ločena kvota.
 ## benchmark.judges.label
 
 Izberite ocenjevalca preizkusa
+
+## benchmark.history.title
+
+Ocene različic lumo-cli
+
+## benchmark.history.note
+
+Ocenjevalca sta vsako različico ocenila na slepo v ločeni seriji, ocene za isto delo pa so se med serijami razlikovale za največ dve desetinki točke.
+
+## faq.limits.question
+
+Kaj lahko prekine nalogo?
+
+## faq.limits.answer
+
+Naloga se lahko ustavi, ko zmanjka dnevne kvote sporočil v paketu Lumo. Delovanje lumo-cli lahko prekinejo tudi spremembe storitve, ki jo uporablja spletna aplikacija Lumo.
+
+## faq.security.question
+
+Do česa lahko dostopa lumo-cli?
+
+## faq.security.answer
+
+Lumo lahko bere in ureja datoteke ter izvaja ukaze lupine brez peskovnika. Privzeti način `ask` pred urejanjem datotek in izvajanjem ukazov zahteva potrditev, način `plan` pa dovoljuje le branje in iskanje.
+
+## faq.windows.question
+
+Ali lumo-cli deluje v sistemu Windows?
+
+## faq.windows.answer
+
+Da, [izvedljiva datoteka za Windows x64](#installtitle) deluje brez Node.js. Načrtovana opravila so na voljo le v sistemih Linux in macOS.
+
+## faq.compare.question
+
+Kako se odreže med drugimi agenti?
+
+## faq.compare.answer
+
+[Preizkus](#benchmarktitle) primerja lumo-cli z agenti Claude Code, Codex in Lumo Code pri istih nalogah. Prikazuje ocene vsakega ocenjevalca in rezultate po nalogah.

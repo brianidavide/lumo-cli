@@ -1,0 +1,759 @@
+{
+ "scelta": "http://127.0.0.1:41897/index.html",
+ "adesso": "http://127.0.0.1:8794/",
+ "attesa": 6000,
+ "ridotto": false,
+ "tolleranza": 1,
+ "esiti": [
+  {
+   "misura": "1440x900",
+   "y": 0,
+   "cose": 71,
+   "differenze": [
+    {
+     "chi": "span «v0.4.0»",
+     "che": "MANCA",
+     "dettaglio": "era a 203.5,26.5, 48×18"
+    },
+    {
+     "chi": "span «Page language»",
+     "che": "COLORE",
+     "dettaglio": "rgb(138, 135, 133) → rgb(141, 138, 136)"
+    },
+    {
+     "chi": "h1 «Unofficial terminal agent for Proton Lumo»",
+     "che": "MANCA",
+     "dettaglio": "era a 63.5,136, 527×249.5"
+    },
+    {
+     "chi": "span «|»",
+     "che": "MANCA",
+     "dettaglio": "era a 301,131, 18×72"
+    },
+    {
+     "chi": "p «lumo-cli is an independent project with no affil»",
+     "che": "MANCA",
+     "dettaglio": "era a 63.5,409.5, 527×85.5"
+    },
+    {
+     "chi": "a «Install for Linux, macOS or Windows»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 527→555.5 (+28,5)"
+    },
+    {
+     "chi": "span «↓»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 540→568.5 (+28,5)"
+    },
+    {
+     "chi": "div.riga-comando",
+     "che": "SPOSTATO",
+     "dettaglio": "y 589→617.5 (+28,5)"
+    },
+    {
+     "chi": "code «npm install -g @brianidavide/lumo-cli»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 611.5→640 (+28,5)"
+    },
+    {
+     "chi": "button.copia",
+     "che": "SPOSTATO",
+     "dettaglio": "y 598→626.5 (+28,5)"
+    },
+    {
+     "chi": "svg.copia__icona",
+     "che": "SPOSTATO",
+     "dettaglio": "y 614→642.5 (+28,5)"
+    },
+    {
+     "chi": "h2 «An example of approving a file edit»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)"
+    },
+    {
+     "chi": "span «lumo-max»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 175→199 (+24)"
+    },
+    {
+     "chi": "span «lumo-max»",
+     "che": "MISURA",
+     "dettaglio": "607×72 → 607×24"
+    },
+    {
+     "chi": "span «lumo-cli» #3",
+     "che": "SPOSTATO",
+     "dettaglio": "x 752.5→63.5 (-689), y 177→409.5 (+232,5)"
+    },
+    {
+     "chi": "span «lumo-cli» #3",
+     "che": "MISURA",
+     "dettaglio": "72×20 → 74×28.5"
+    },
+    {
+     "chi": "span «lumo-cli» #3",
+     "che": "CARATTERE",
+     "dettaglio": "JetBrains Mono 700 15px → Inter 400 19px"
+    },
+    {
+     "chi": "span «lumo-cli» #3",
+     "che": "COLORE",
+     "dettaglio": "rgb(228, 228, 231) → rgb(163, 163, 163)"
+    },
+    {
+     "chi": "span «v0.4.0» #2",
+     "che": "MANCA",
+     "dettaglio": "era a 833.5,177, 54×20"
+    },
+    {
+     "chi": "span «·»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)"
+    },
+    {
+     "chi": "span «·» #2",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)"
+    },
+    {
+     "chi": "span «~/project»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)"
+    },
+    {
+     "chi": "span «/help commands · @file attach · ! shell · ⇧⇥ mod»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 225→223 (-2)"
+    },
+    {
+     "chi": "span «/help commands · @file attach · ! shell · ⇧⇥ mod»",
+     "che": "MISURA",
+     "dettaglio": "567×20 → 607×24"
+    },
+    {
+     "chi": "span «/help commands · @file attach · ! shell · ⇧⇥ mod»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)"
+    },
+    {
+     "chi": "p «1 # Setup»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)"
+    },
+    {
+     "chi": "p «Allow ? [ ]es / [ ]o / [ ]lways for edit / [ ] a»",
+     "che": "MISURA",
+     "dettaglio": "704×50 → 704×52"
+    },
+    {
+     "chi": "span «◆»",
+     "che": "SPOSTATO",
+     "dettaglio": "x 655.5→76.5 (-579), y 553→716.5 (+163,5)"
+    },
+    {
+     "chi": "span «◆»",
+     "che": "MISURA",
+     "dettaglio": "9×24 → 16×21"
+    },
+    {
+     "chi": "span «◆»",
+     "che": "CARATTERE",
+     "dettaglio": "JetBrains Mono 400 15px → JetBrains Mono 400 13px"
+    },
+    {
+     "chi": "span «│»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)"
+    },
+    {
+     "chi": "span «mode»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)"
+    },
+    {
+     "chi": "span «(⇧⇥)»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)"
+    },
+    {
+     "chi": "span «│» #2",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)"
+    },
+    {
+     "chi": "span «▱▱▱▱»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)"
+    },
+    {
+     "chi": "span «▱▱▱▱▱»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)"
+    },
+    {
+     "chi": "span «README.md»",
+     "che": "COLORE",
+     "dettaglio": "rgb(138, 135, 133) → rgb(141, 138, 136)"
+    },
+    {
+     "chi": "p «Enter to apply the edit or to keep the original »",
+     "che": "MANCA",
+     "dettaglio": "era a 638.5,666, 738×39"
+    },
+    {
+     "chi": "code «y»",
+     "che": "MANCA",
+     "dettaglio": "era a 675.5,666, 8×18"
+    },
+    {
+     "chi": "code «n»",
+     "che": "MANCA",
+     "dettaglio": "era a 808.5,666, 8×18"
+    },
+    {
+     "chi": "code «/mode»",
+     "che": "MANCA",
+     "dettaglio": "era a 1147,666, 39×18"
+    },
+    {
+     "chi": "div#seguito",
+     "che": "MANCA",
+     "dettaglio": "era a 0,769, 1440×956.5"
+    },
+    {
+     "chi": "p «[direzione: sotto il primo schermo la pagina non»",
+     "che": "MANCA",
+     "dettaglio": "era a 63.5,847, 1313.5×19.5"
+    },
+    {
+     "chi": "header.testata.entra",
+     "che": "IN PIÙ",
+     "dettaglio": "a 0,0, 1440×72"
+    },
+    {
+     "chi": "span «v0.18.2»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 203.5,26.5, 56×18"
+    },
+    {
+     "chi": "a «Install lumo-cli»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 528.5,27.5, 93×17"
+    },
+    {
+     "chi": "a «Agent benchmark»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 645.5,27.5, 118×17"
+    },
+    {
+     "chi": "h1 «, an unofficial terminal agent for Proton Lumo»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 63.5,136, 527×249.5"
+    },
+    {
+     "chi": "p «is independent and unaffiliated with Proton. Rea»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 63.5,409.5, 527×114"
+    },
+    {
+     "chi": "a.stato-progetto.entra",
+     "che": "IN PIÙ",
+     "dettaglio": "a 63.5,707.5, 527×63.5"
+    },
+    {
+     "chi": "span «lumo-cli v0.18.2»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 92.5,717.5, 128×17"
+    },
+    {
+     "chi": "span «Blind grade /10»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 220.5,716.5, 192×21"
+    },
+    {
+     "chi": "strong «8.6»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 340.5,717.5, 24×17"
+    },
+    {
+     "chi": "span «of 4»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 388.5,716.5, 96×21"
+    },
+    {
+     "chi": "strong «2»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 412.5,717.5, 8×17"
+    },
+    {
+     "chi": "time «Dec 21, 2026»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 76.5,742.5, 96×17"
+    },
+    {
+     "chi": "span «Unofficial»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 172.5,741.5, 128×21"
+    },
+    {
+     "chi": "span «See benchmark»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 457.5,741.5, 120×21"
+    },
+    {
+     "chi": "span «↓» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 569.5,742.5, 8×17"
+    },
+    {
+     "chi": "span «lumo-cli» #4",
+     "che": "IN PIÙ",
+     "dettaglio": "a 752.5,177, 72×20"
+    },
+    {
+     "chi": "span «v0.18.2» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 833.5,177, 63×20"
+    },
+    {
+     "chi": "button «s»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 808.5,457, 19×26"
+    },
+    {
+     "chi": "span «◆» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 655.5,553, 9×24"
+    },
+    {
+     "chi": "p «Try y to apply the edit, n to decline, or switch»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 638.5,666, 738×19.5"
+    },
+    {
+     "chi": "section.tratto.tratto--terminale",
+     "che": "IN PIÙ",
+     "dettaglio": "a 0,835, 1440×464"
+    }
+   ],
+   "ammesse": [],
+   "stessa_cosa": [],
+   "in_movimento": [
+    "span «_»"
+   ],
+   "pixel_diversi_percento": 4.96,
+   "errori": []
+  },
+  {
+   "misura": "390x844",
+   "y": 0,
+   "cose": 32,
+   "differenze": [
+    {
+     "chi": "span «v0.4.0»",
+     "che": "MANCA",
+     "dettaglio": "era a 92,26.5, 48×18"
+    },
+    {
+     "chi": "h1 «Unofficial terminal agent for Proton Lumo»",
+     "che": "MANCA",
+     "dettaglio": "era a 20,104, 350×112.5"
+    },
+    {
+     "chi": "span «lumo-cli» #2",
+     "che": "SPOSTATO",
+     "dettaglio": "y 100→77 (-23)"
+    },
+    {
+     "chi": "span «lumo-cli» #2",
+     "che": "MISURA",
+     "dettaglio": "136.5×44 → 122.5×39"
+    },
+    {
+     "chi": "span «lumo-cli» #2",
+     "che": "CARATTERE",
+     "dettaglio": "Inter 650 36px → Inter 650 32px"
+    },
+    {
+     "chi": "span «|»",
+     "che": "MANCA",
+     "dettaglio": "era a 164.5,100, 11×44"
+    },
+    {
+     "chi": "p «lumo-cli is an independent project with no affil»",
+     "che": "MANCA",
+     "dettaglio": "era a 20,240.5, 350×142.5"
+    },
+    {
+     "chi": "a «Install for Linux, macOS or Windows»",
+     "che": "MANCA",
+     "dettaglio": "era a 20,415, 350×50"
+    },
+    {
+     "chi": "span «↓»",
+     "che": "SPOSTATO",
+     "dettaglio": "x 331→349 (+18), y 428→254.5 (-173,5)"
+    },
+    {
+     "chi": "span «↓»",
+     "che": "MISURA",
+     "dettaglio": "14×24 → 8×17"
+    },
+    {
+     "chi": "span «↓»",
+     "che": "CARATTERE",
+     "dettaglio": "Inter 600 16px → JetBrains Mono 400 13px"
+    },
+    {
+     "chi": "span «↓»",
+     "che": "COLORE",
+     "dettaglio": "rgb(24, 23, 22) → rgb(192, 132, 252)"
+    },
+    {
+     "chi": "div.riga-comando",
+     "che": "SPOSTATO",
+     "dettaglio": "y 477→299.5 (-177,5)"
+    },
+    {
+     "chi": "code «npm install -g @brianidavide/lumo-cli»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 489→311.5 (-177,5)"
+    },
+    {
+     "chi": "button.copia",
+     "che": "SPOSTATO",
+     "dettaglio": "y 486→308.5 (-177,5)"
+    },
+    {
+     "chi": "svg.copia__icona",
+     "che": "SPOSTATO",
+     "dettaglio": "y 502→324.5 (-177,5)"
+    },
+    {
+     "chi": "div.finestra",
+     "che": "SPOSTATO",
+     "dettaglio": "y 591→381.5 (-209,5)"
+    },
+    {
+     "chi": "div.finestra",
+     "che": "MISURA",
+     "dettaglio": "350×416.5 → 350×477.5"
+    },
+    {
+     "chi": "h2 «An example of approving a file edit»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 600→390.5 (-209,5)"
+    },
+    {
+     "chi": "h2 «An example of approving a file edit»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)"
+    },
+    {
+     "chi": "span «lumo-max»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 645.5→436 (-209,5)"
+    },
+    {
+     "chi": "span «◆»",
+     "che": "SPOSTATO",
+     "dettaglio": "x 37→33 (-4), y 646.5→229 (-417,5)"
+    },
+    {
+     "chi": "span «◆»",
+     "che": "MISURA",
+     "dettaglio": "8×17 → 16×21"
+    },
+    {
+     "chi": "span «◆»",
+     "che": "COLORE",
+     "dettaglio": "rgb(192, 132, 252) → rgb(139, 92, 246)"
+    },
+    {
+     "chi": "span «lumo-cli» #3",
+     "che": "SPOSTATO",
+     "dettaglio": "y 646.5→437 (-209,5)"
+    },
+    {
+     "chi": "span «v0.4.0» #2",
+     "che": "MANCA",
+     "dettaglio": "era a 125,646.5, 48×17"
+    },
+    {
+     "chi": "span «·»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 667.5→458 (-209,5)"
+    },
+    {
+     "chi": "span «·»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)"
+    },
+    {
+     "chi": "span «ask»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 667.5→458 (-209,5)"
+    },
+    {
+     "chi": "span «·» #2",
+     "che": "SPOSTATO",
+     "dettaglio": "y 667.5→458 (-209,5)"
+    },
+    {
+     "chi": "span «·» #2",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)"
+    },
+    {
+     "chi": "span «~/project»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 667.5→458 (-209,5)"
+    },
+    {
+     "chi": "span «~/project»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)"
+    },
+    {
+     "chi": "span «›»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 704→495 (-209)"
+    },
+    {
+     "chi": "span «Change the README.md heading from “Setup” to “In»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 704→495 (-209)"
+    },
+    {
+     "chi": "p «● read README.md»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 745→535.5 (-209,5)"
+    },
+    {
+     "chi": "p «1 # Setup»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 765.5→556 (-209,5)"
+    },
+    {
+     "chi": "p «1 # Setup»",
+     "che": "COLORE",
+     "dettaglio": "rgb(121, 121, 124) → rgb(122, 122, 125)"
+    },
+    {
+     "chi": "p «● edit README.md»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 786.5→577 (-209,5)"
+    },
+    {
+     "chi": "p «@@ -1,1 +1,1 @@»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 807→598 (-209)"
+    },
+    {
+     "chi": "p «-# Setup»",
+     "che": "SPOSTATO",
+     "dettaglio": "y 828→618.5 (-209,5)"
+    },
+    {
+     "chi": "header.testata.entra",
+     "che": "IN PIÙ",
+     "dettaglio": "a 0,0, 390×72"
+    },
+    {
+     "chi": "span «v0.18.2»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 92,26.5, 56×18"
+    },
+    {
+     "chi": "button.menu__pulsante",
+     "che": "IN PIÙ",
+     "dettaglio": "a 227,14, 44×44"
+    },
+    {
+     "chi": "h1 «, an unofficial terminal agent for Proton Lumo»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 20,80, 350×100"
+    },
+    {
+     "chi": "a.stato-progetto.entra",
+     "che": "IN PIÙ",
+     "dettaglio": "a 20,220, 350×63.5"
+    },
+    {
+     "chi": "span «Blind grade /10»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 49,229, 168×21"
+    },
+    {
+     "chi": "strong «8.6»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 145,230, 24×17"
+    },
+    {
+     "chi": "span «of 4»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 193,229, 96×21"
+    },
+    {
+     "chi": "strong «2»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 217,230, 8×17"
+    },
+    {
+     "chi": "span «Unofficial»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 9,253.5, 128×21"
+    },
+    {
+     "chi": "span «See benchmark»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 237,253.5, 120×21"
+    },
+    {
+     "chi": "span «◆» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 37,437, 8×17"
+    },
+    {
+     "chi": "span «v0.18.2» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 125,437, 56×17"
+    },
+    {
+     "chi": "p «+# Installation»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 37,639.5, 316×21"
+    },
+    {
+     "chi": "p «Allow ? [ ]es / [ ]o / [ ]lways for edit / [ ] a»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 37,660, 316×68.5"
+    },
+    {
+     "chi": "span «?»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 37,662, 8×17"
+    },
+    {
+     "chi": "span «edit README.md»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 101,662, 112×17"
+    },
+    {
+     "chi": "button «y»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 245,660, 18×23"
+    },
+    {
+     "chi": "button «n»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 319,660, 18×23"
+    },
+    {
+     "chi": "button «a»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 61,683, 18×23"
+    },
+    {
+     "chi": "button «f»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 231,683, 18×23"
+    },
+    {
+     "chi": "button «s»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 141,706, 18×23"
+    },
+    {
+     "chi": "div.tasti",
+     "che": "IN PIÙ",
+     "dettaglio": "a 21,753, 348×61"
+    },
+    {
+     "chi": "button «y» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 33,762, 50.5×44"
+    },
+    {
+     "chi": "button «n» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 87.5,762, 50.5×44"
+    },
+    {
+     "chi": "button «a» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 142.5,762, 50.5×44"
+    },
+    {
+     "chi": "button «f» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 197,762, 50.5×44"
+    },
+    {
+     "chi": "button «s» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 251.5,762, 50.5×44"
+    },
+    {
+     "chi": "button «⇧⇥»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 306.5,762, 50.5×44"
+    },
+    {
+     "chi": "div.stato",
+     "che": "IN PIÙ",
+     "dettaglio": "a 21,814, 348×44"
+    },
+    {
+     "chi": "span «◆» #3",
+     "che": "IN PIÙ",
+     "dettaglio": "a 37,824, 8×21"
+    },
+    {
+     "chi": "span «lumo-max» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 53,824, 64×21"
+    },
+    {
+     "chi": "span «│»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 125,824, 8×21"
+    },
+    {
+     "chi": "span «ask» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 146,824, 24×21"
+    },
+    {
+     "chi": "span «│» #2",
+     "che": "IN PIÙ",
+     "dettaglio": "a 183,824, 8×21"
+    },
+    {
+     "chi": "span «3%»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 199,824, 74×21"
+    },
+    {
+     "chi": "span «▰»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 199,825, 10×17"
+    },
+    {
+     "chi": "span «▱▱▱▱»",
+     "che": "IN PIÙ",
+     "dettaglio": "a 209,825, 40×17"
+    }
+   ],
+   "ammesse": [],
+   "stessa_cosa": [],
+   "in_movimento": [
+    "span «_»"
+   ],
+   "pixel_diversi_percento": 25.75,
+   "errori": []
+  }
+ ],
+ "dichiarazioni_non_usate": [],
+ "misurato": "2026-12-22T00:55:47.308Z"
+}

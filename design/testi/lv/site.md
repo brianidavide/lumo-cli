@@ -515,7 +515,7 @@ Uzdevums
 
 ## benchmark.task.ambigua-clienti
 
-Sakārtot CSV failu ar nesakārtotiem klientu datiem
+Sakārtot nekonsekventus klientu datus CSV failā
 
 ## benchmark.task.browser-modulo
 
@@ -593,6 +593,10 @@ Pasūtījumu kods pieņēma laika zīmogus bez laika joslas.
 
 Uzdevumu sērijās lumo-cli patērēja visvairāk laika.
 
+## benchmark.roadmap.state.done
+
+Pabeigts
+
 ## benchmark.roadmap.state.doing
 
 Procesā
@@ -603,7 +607,7 @@ Pārbaudīt pārskata skaitļus un apgalvojumus pēc aprēķiniem.
 
 ## benchmark.roadmap.steps
 
-Samazināt soļu skaitu un ilgumu garos uzdevumos.
+Testā mazāk ziņojumu un īsāks izpildes laiks.
 
 ## benchmark.roadmap.images
 
@@ -771,7 +775,7 @@ Turpiniet saglabātu sesiju
 
 ## data.providers.title
 
-Ollama un ar OpenAI saderīgi pakalpojumi
+Ollama, OpenAI saderīgie pakalpojumi
 
 ## integrations.cmd.title
 
@@ -848,3 +852,43 @@ Attēlu ģenerēšanai ir atsevišķa kvota.
 ## benchmark.judges.label
 
 Atlasiet salīdzinājuma vērtētājus
+
+## benchmark.history.title
+
+lumo-cli vērtējumi pa versijām
+
+## benchmark.history.note
+
+Katru versiju vērtēja akli atsevišķā testu sērijā, un par vienu un to pašu darbu vērtējumi dažādās sērijās atšķīrās līdz divām punkta desmitdaļām.
+
+## faq.limits.question
+
+Kas var pārtraukt uzdevumu?
+
+## faq.limits.answer
+
+Uzdevums var apstāties, ja ir izsmelta Lumo plāna dienas ziņojumu kvota. Arī izmaiņas pakalpojumā, ko izmanto Lumo tīmekļa lietotne, var pārtraukt lumo-cli darbību.
+
+## faq.security.question
+
+Kam lumo-cli var piekļūt?
+
+## faq.security.answer
+
+Lumo var lasīt un rediģēt failus un izpildīt čaulas komandas bez izolētas vides. Noklusējuma režīms `ask` prasa apstiprinājumu pirms failu rediģēšanas un komandu izpildes, bet `plan` atļauj tikai lasīšanu un meklēšanu.
+
+## faq.windows.question
+
+Vai lumo-cli darbojas sistēmā Windows?
+
+## faq.windows.answer
+
+Jā, [Windows x64 izpildfails](#installtitle) darbojas bez Node.js. Plānotie uzdevumi ir pieejami tikai Linux un macOS sistēmās.
+
+## faq.compare.question
+
+Kā lumo-cli veicas salīdzinājumā ar citiem?
+
+## faq.compare.answer
+
+[Salīdzinošajā testā](#benchmarktitle) lumo-cli salīdzina ar Claude Code, Codex un Lumo Code, visiem dodot vienādus uzdevumus. Tajā norādīti katra vērtētāja piešķirtie punkti un katra uzdevuma rezultāti.

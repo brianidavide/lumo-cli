@@ -1,0 +1,136 @@
+{
+ "video": "m-menu-1440-g3.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 38,
+ "durata": 4950,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 319,
+   "fine": 969,
+   "durata": 650,
+   "fotogrammi": 15,
+   "intervallo": 34,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0601,
+   "quota_finale": 0.06,
+   "transitorio": 0.001,
+   "come": {
+    "salta": 0.834,
+    "sfuma": 0.109,
+    "altro": 0.057
+   },
+   "meta": 416,
+   "novanta": 550,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 166
+   },
+   "rettangolo": {
+    "x": 0.46041666666666664,
+    "y": 0.043333333333333335,
+    "l": 0.4395833333333333,
+    "a": 0.4866666666666667
+   },
+   "celle": [
+    {
+     "ms": 286,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 319,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 602,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 702,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 769,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 869,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 969,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "misure/m-menu-1440-g3/tratto-1.jpg"
+  },
+  {
+   "inizio": 3035,
+   "fine": 3451,
+   "durata": 416,
+   "fotogrammi": 11,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0533,
+   "quota_finale": 0.0504,
+   "transitorio": 0.0034,
+   "come": {
+    "salta": 0.825,
+    "sfuma": 0.112,
+    "altro": 0.063
+   },
+   "meta": 133,
+   "novanta": 233,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 100
+   },
+   "rettangolo": {
+    "x": 0.6708333333333333,
+    "y": 0.02666666666666667,
+    "l": 0.12083333333333333,
+    "a": 0.49666666666666665
+   },
+   "celle": [
+    {
+     "ms": 2918,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 3035,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3102,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3168,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3235,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3301,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3451,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "misure/m-menu-1440-g3/tratto-2.jpg"
+  }
+ ]
+}

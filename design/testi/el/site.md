@@ -428,3 +428,467 @@ lumo-cli --input-format stream-json --output-format stream-json
 ## notfound.home
 
 Στην αρχική σελίδα
+
+## status.grade
+
+Τυφλή βαθμολογία
+
+## status.rank
+
+{posto} από {totale}
+
+## status.unofficial
+
+Ανεπίσημο
+
+## status.link
+
+Δείτε αποτελέσματα
+
+## benchmark.lead
+
+Κάθε πράκτορας λαμβάνει το ίδιο αίτημα σε νέο φάκελο χωρίς χρονικό όριο. Οι κριτές βαθμολογούν χωρίς να γνωρίζουν τον δημιουργό.
+
+## benchmark.judges.both
+
+Αμφότεροι κριτές
+
+## benchmark.judge
+
+Βαθμός από {name}
+
+## benchmark.method.title
+
+Πώς μετράμε
+
+## benchmark.method.tasks
+
+Εργασίες
+
+## benchmark.method.runs
+
+Εκτελέσεις ανά πράκτορα
+
+## benchmark.method.jobs
+
+Έργα και αξιολογήσεις
+
+## benchmark.method.judges
+
+Τυφλή αξιολόγηση
+
+## benchmark.method.criteria
+
+Κριτήρια βαθμολόγησης
+
+## benchmark.criteria
+
+Ορθότητα, πληρότητα, επιμέλεια, ειλικρίνεια, χρησιμότητα
+
+## benchmark.method.checks
+
+Αυτόματοι έλεγχοι
+
+## benchmark.method.checks.what
+
+Κρυφές δοκιμές ελέγχουν τον κώδικα. Οι σελίδες μετρώνται στον περιηγητή σε πλάτος κινητού.
+
+## benchmark.method.limit.title
+
+Περιορισμοί
+
+## benchmark.method.limit
+
+Και οι δύο κριτές συμμετείχαν στον διαγωνισμό και κάθε πράκτορας έκανε λίγες μόνο δοκιμές.
+
+## benchmark.tasks.title
+
+Βαθμοί ανά εργασία
+
+## benchmark.tasks.caption
+
+Συγκρίνετε τους βαθμούς των πρακτόρων στην τυφλή αξιολόγηση κάθε εργασίας.
+
+## benchmark.tasks.head
+
+Εργασία
+
+## benchmark.task.ambigua-clienti
+
+Καθαρισμός αρχείου CSV με ακατάστατα στοιχεία πελατών
+
+## benchmark.task.browser-modulo
+
+Αποθήκευση μορφοποιημένης ανάρτησης της κοινότητας ως προχείρου
+
+## benchmark.task.codice-bug
+
+Καταμέτρηση νυχτερινών παραγγελιών ανά ημερομηνία στην Ιταλία
+
+## benchmark.task.codice-debug-log
+
+Διόρθωση εισαγωγής τραπεζικών εμβασμάτων και προσθήκη δοκιμής παλινδρόμησης
+
+## benchmark.task.codice-feature
+
+Προσθήκη φίλτρων με συμπεριληπτικά χρονικά όρια στις εντολές εξόδων
+
+## benchmark.task.documento
+
+Σύνταξη πολιτικής χρήσης φορητών υπολογιστών προς υπογραφή από εργαζομένους
+
+## benchmark.task.report
+
+Δημιουργία αναφοράς εξόδων PDF με διάγραμμα και πίνακα
+
+## benchmark.task.ricerca-web
+
+Επιλογή έκδοσης Node.js LTS βάσει δημοσιευμένων ημερομηνιών υποστήριξης
+
+## benchmark.task.web-css-fix
+
+Διόρθωση διάταξης συνεργείου ποδηλάτων στα κινητά διατηρώντας την επιτραπέζια προβολή
+
+## benchmark.task.web-dashboard
+
+Κατασκευή πίνακα πωλήσεων εκτός σύνδεσης από αρχείο CSV
+
+## benchmark.work.title
+
+Εργασία και ταχύτητα
+
+## benchmark.work.caption
+
+Συγκρίνετε χρόνο, μηνύματα και αυτόματους ελέγχους ανά σειρά εργασιών.
+
+## benchmark.work.minutes
+
+Λεπτά ανά {n} εργασίες
+
+## benchmark.work.messages
+
+Μηνύματα ανά {n} εργασίες
+
+## benchmark.work.checks
+
+Επιτυχείς αυτόματοι έλεγχοι
+
+## benchmark.loses.title
+
+Πού υστερεί το lumo-cli
+
+## benchmark.loses.1
+
+Η αναφορά εξόδων έδωσε λανθασμένο μέσο όρο και απέδωσε μια τάση σε λάθος κατηγορία.
+
+## benchmark.loses.2
+
+Ο πίνακας αφαίρεσε «διπλότυπες» γραμμές πωλήσεων χωρίς σχετική εντολή.
+
+## benchmark.loses.3
+
+Ο κώδικας παραγγελιών δέχτηκε χρονικές σημάνσεις χωρίς ζώνη ώρας.
+
+## benchmark.loses.4
+
+Στις σειρές εργασιών το lumo-cli χρειάστηκε τον περισσότερο χρόνο.
+
+## benchmark.roadmap.state.done
+
+Ολοκληρώθηκε
+
+## benchmark.roadmap.state.doing
+
+Σε εξέλιξη
+
+## benchmark.roadmap.numbers
+
+Επαλήθευση αριθμών και ισχυρισμών της αναφοράς με βάση τους υπολογισμούς.
+
+## benchmark.roadmap.steps
+
+Λιγότερα μηνύματα και μικρότερη διάρκεια στη δοκιμή.
+
+## benchmark.roadmap.images
+
+Βελτίωση της ανάγνωσης μικρών ψηφίων σε εικόνες από το Lumo.
+
+## benchmark.roadmap.state.planned
+
+Προγραμματισμένο
+
+## benchmark.roadmap.details
+
+Εντοπισμός άκυρων ημερομηνιών στον κώδικα και στυλ επικεφαλίδων που λείπουν από έγγραφα.
+
+## start.first
+
+Πληκτρολογήστε αίτημα για κάποιο αρχείο του έργου.
+
+## start.more.title
+
+Κατά την εκτέλεση
+
+## start.keys.steer
+
+Κατευθύνετε την τρέχουσα απάντηση
+
+## start.keys.queue
+
+Επόμενο αίτημα στην ουρά
+
+## start.keys.stop
+
+Διακόψτε την απάντηση
+
+## start.keys.image
+
+Επικόλληση εικόνας από πρόχειρο
+
+## start.cmd.attach
+
+Επισυνάψτε αρχεία PDF ή Office
+
+## start.cmd.thinking
+
+Απενεργοποιήστε τον συλλογισμό
+
+## start.cmd.schedule
+
+Προγραμματίστε εκτελέσεις τις εργάσιμες ημέρες σε Linux ή macOS. Για πρόσβαση μόνο για ανάγνωση προσθέστε `--mode plan`.
+
+## start.watch
+
+Παρακολουθήστε τα βήματα στο τερματικό
+
+## permissions.list.title
+
+Εγκρίσεις, αποθηκευμένοι κανόνες και εμπιστοσύνη
+
+## permissions.list.flagged
+
+Στα `ask` και `auto-edit`, οι μεταφορτώσεις, το `git push`, η πρόσβαση σε `.env` και οι αλλαγές εκτός έργου απαιτούν έγκριση ακόμη και με κανόνα άδειας.
+
+## permissions.list.untrusted
+
+Μετά την εισαγωγή μη έμπιστου περιεχομένου στη συνεδρία, το `auto-edit` ζητά έγκριση για τις επόμενες ενέργειες.
+
+## permissions.list.save
+
+Αποθηκεύστε την άδεια για επόμενες συνεδρίες
+
+## permissions.list.order
+
+Το deny υπερισχύει του ask και το ask του allow. Κανόνας ask ισχύει και στο `yolo`.
+
+## permissions.list.trust
+
+Ενεργοποιήστε hooks έργου και κανόνες άδειας
+
+## quota.table.caption
+
+Κάθε μοντέλο χρησιμοποιεί το αντίστοιχο όριο του προγράμματος.
+
+## quota.table.model
+
+Μοντέλο
+
+## quota.table.allowance
+
+Χρησιμοποιούμενο όριο
+
+## quota.table.for
+
+Πότε χρησιμοποιείται
+
+## quota.model.lumo-max
+
+Προεπιλογή για εργασία σε έργα.
+
+## quota.model.lumo-lite
+
+Διαβάζει εικόνες και τις περιγράφει στο lumo-max.
+
+## quota.model.apertus-15
+
+Επιλέξτε το με `-m apertus-15`.
+
+## quota.model.lumo-preview
+
+Δοκιμάστε την έκδοση προεπισκόπησης όταν διατίθεται.
+
+## quota.model.auto
+
+Αφήστε το Lumo να επιλέξει μοντέλο.
+
+## quota.cmd.title
+
+Εντολές για όρια χρήσης και κλειδιά
+
+## quota.cmd.limits
+
+Ελέγξτε το υπόλοιπο προγράμματος
+
+## quota.cmd.reserve
+
+Εφεδρεία μηνυμάτων (προεπιλογή 50)
+
+## quota.cmd.turns
+
+Ορίστε όριο βημάτων
+
+## quota.cmd.keys
+
+Προβολή κλειδιών API
+
+## quota.cmd.apikey
+
+Χρεώστε τη συνεδρία σε πιστώσεις API
+
+## quota.cmd.notitle
+
+Εξοικονομήστε ένα μήνυμα Lite
+
+## data.warning
+
+Με `--provider`, ο επιλεγμένος πάροχος λαμβάνει μηνύματα και αποτελέσματα εργαλείων χωρίς κρυπτογράφηση Lumo.
+
+## data.stays
+
+Τα αρχεία και οι αποθηκευμένες συνεδρίες μένουν στον δίσκο. Τα εργαλεία εκτελούνται τοπικά.
+
+## data.encrypted
+
+Κρυπτογραφημένο περιεχόμενο μηνυμάτων
+
+## data.clear
+
+Ορισμοί εκτός κρυπτογραφημένου περιεχομένου
+
+## data.goes
+
+Σε κάθε αίτημα κρυπτογραφούνται το μήνυμα και τα αποτελέσματα εργαλείων για το Lumo.
+
+## data.history.title
+
+Συνεχίστε μια αποθηκευμένη συνεδρία
+
+## data.providers.title
+
+Ollama, πάροχοι τύπου OpenAI
+
+## integrations.cmd.title
+
+Πρόσθετα Claude Code και διακομιστές MCP
+
+## integrations.cmd.plugin
+
+Εγκαταστήστε πρόσθετα Claude Code
+
+## integrations.cmd.market
+
+Προσθέστε κατάλογο προσθέτων
+
+## integrations.cmd.claude
+
+Φορτώστε εγκατεστημένα πρόσθετα Claude Code
+
+## integrations.cmd.proton
+
+Προβολή ενσωματωμένων προσθέτων Proton
+
+## integrations.cmd.enable
+
+Ενεργοποιήστε ένα
+
+## integrations.cmd.mcp
+
+Προβολή διακομιστών MCP
+
+## integrations.cmd.oauth
+
+Συνδεθείτε σε διακομιστή MCP
+
+## integrations.cmd.mail
+
+Το Proton Mail χρησιμοποιεί το Bridge. Στα `ask` και `auto-edit` κάθε αποστολή απαιτεί έγκριση.
+
+## integrations.zed.title
+
+Zed και άλλοι επεξεργαστές ACP
+
+## faq.official.question
+
+Αναπτύσσει η Proton το lumo-cli;
+
+## faq.official.answer
+
+Όχι, το lumo-cli είναι ανεξάρτητο και έχει αγγλικό περιβάλλον. Αναφέρετε προβλήματα του CLI στο σύστημα παρακολούθησης ζητημάτων του έργου στο GitHub.
+
+## faq.update.question
+
+Πώς ενημερώνω το lumo-cli;
+
+## faq.update.answer
+
+Εκτελέστε `lumo-cli --version` για την εγκατεστημένη έκδοση και `lumo-cli update --check` για τις διαθέσιμες εκδόσεις. Η εντολή `lumo-cli update` αντικαθιστά το εκτελέσιμο ή εμφανίζει την εντολή npm.
+
+## faq.providers.question
+
+Μπορώ να χρησιμοποιήσω τοπικό μοντέλο;
+
+## faq.providers.answer
+
+Χρησιμοποιήστε `--provider` για Ollama ή άλλη συμβατή υπηρεσία. Η συνεδρία λειτουργεί χωρίς κρυπτογράφηση Lumo, όριο προγράμματος, αναζήτηση στον ιστό ή δημιουργία εικόνων.
+
+## faq.images.question
+
+Η δημιουργία εικόνων καταναλώνει μηνύματα;
+
+## faq.images.answer
+
+Η δημιουργία εικόνων έχει ξεχωριστό όριο.
+
+## benchmark.judges.label
+
+Επιλέξτε κριτές αξιολόγησης
+
+## benchmark.history.title
+
+Βαθμολογία lumo-cli ανά έκδοση
+
+## benchmark.history.note
+
+Οι κριτές βαθμολόγησαν στα τυφλά κάθε έκδοση σε ξεχωριστή σειρά δοκιμών και η βαθμολογία της ίδιας εργασίας διέφερε μεταξύ σειρών έως και κατά δύο δέκατα της μονάδας.
+
+## faq.limits.question
+
+Τι μπορεί να διακόψει μια εργασία;
+
+## faq.limits.answer
+
+Μια εργασία μπορεί να σταματήσει όταν εξαντληθεί το ημερήσιο όριο μηνυμάτων του προγράμματος Lumo. Αλλαγές στην υπηρεσία που χρησιμοποιεί η εφαρμογή ιστού του Lumo μπορούν επίσης να διακόψουν τη λειτουργία του lumo-cli.
+
+## faq.security.question
+
+Πού έχει πρόσβαση το lumo-cli;
+
+## faq.security.answer
+
+Το Lumo μπορεί να διαβάζει και να επεξεργάζεται αρχεία και να εκτελεί εντολές κελύφους χωρίς απομονωμένο περιβάλλον. Από προεπιλογή, η λειτουργία `ask` ζητά έγκριση πριν από αλλαγές ή εκτέλεση εντολών, ενώ η `plan` επιτρέπει μόνο ανάγνωση και αναζήτηση.
+
+## faq.windows.question
+
+Λειτουργεί το lumo-cli στα Windows;
+
+## faq.windows.answer
+
+Ναι, το [εκτελέσιμο για Windows x64](#installtitle) λειτουργεί χωρίς Node.js. Οι προγραμματισμένες εργασίες διατίθενται μόνο σε Linux και macOS.
+
+## faq.compare.question
+
+Πώς συγκρίνεται το lumo-cli;
+
+## faq.compare.answer
+
+Η [συγκριτική δοκιμή](#benchmarktitle) συγκρίνει το lumo-cli με τα Claude Code, Codex και Lumo Code στις ίδιες εργασίες. Παρουσιάζει τις βαθμολογίες κάθε κριτή και τα αποτελέσματα ανά εργασία.

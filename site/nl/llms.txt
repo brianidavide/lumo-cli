@@ -4,17 +4,43 @@
 
 De CLI draait op Linux, macOS en Windows en versleutelt de berichtinhoud van elk verzoek aan Lumo. De definities van de hulpmiddelen van de client worden buiten de versleutelde berichtinhoud verzonden. Kies je een andere aanbieder, dan ontvangt die gewone JSON zonder de versleuteling van Lumo. Standaard slaat de CLI het gesprek na elke voltooide stap lokaal op als onversleutelde JSON.
 
+## Benchmark voor agenten
+
+21 december 2026. Elke agent krijgt dezelfde opdracht in een nieuwe map zonder tijdslimiet. De beoordelaars geven blind een cijfer.
+
+- lumo-cli v0.18.2 · Blinde beoordeling 8,6/10 · 2 van 4 · Onofficieel
+- Claude Code 2.1.353 (Opus): 8,8/10 · Gemiddelde plaats 1,8 · Claude Code 8,7, Codex 9,0
+- lumo-cli 0.18.2 (lumo-max, Lumo plan): 8,6/10 · Gemiddelde plaats 2,4 · Claude Code 8,2, Codex 9,0
+- Codex CLI 0.179.0 (gpt-6.2-astra, effort high): 8,4/10 · Gemiddelde plaats 2,3 · Claude Code 7,3, Codex 9,4
+- Lumo Code 0.6.10 (lumo-max, Lumo API key): 7,3/10 · Gemiddelde plaats 3,5 · Claude Code 6,8, Codex 7,8
+
+### Waar lumo-cli achterblijft
+
+- Het uitgavenrapport gaf een verkeerd gemiddelde en schreef een trend aan de verkeerde categorie toe.
+- Het dashboard verwijderde ongevraagd ‘dubbele’ verkoopregels.
+- De bestelcode accepteerde tijdstempels zonder tijdzone.
+- Over de takenreeksen heen had lumo-cli de meeste tijd nodig.
+
+### Planning voor de benchmark
+
+- ◐ In uitvoering: Cijfers en beweringen in het rapport toetsen aan de berekeningen.
+- ✓ Afgerond: Minder berichten en een kortere looptijd in de test.
+- ◐ In uitvoering: Lumo helpen kleine cijfers in afbeeldingen te lezen.
+- ○ Gepland: Ongeldige datums in code en ontbrekende kopstijlen in documenten opsporen.
+
+[Bekijk benchmark](https://brianidavide.github.io/lumo-cli/nl/#benchmarktitle)
+
 ## Installatie en gebruik
 
-- [Installatie en opdrachten](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md): instructies voor v0.18.1 voor geplande taken, Proton Mail Bridge, Proton-plugins, aanbieders en API-sleutels voor Lumo.
+- [Installatie en opdrachten](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md): instructies voor v0.18.2 voor geplande taken, Proton Mail Bridge, Proton-plugins, aanbieders en API-sleutels voor Lumo.
 - [Gepubliceerde versies](https://github.com/brianidavide/lumo-cli/releases): versienotities en zelfstandige downloads voor Linux, macOS en Windows.
 
 ## Technische documentatie
 
-- [Protocolnotities](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/protocollo-lumo.md): aanmelden, chatversleuteling, quota en de verwerking van afbeeldingen. In het Italiaans.
-- [Handleiding voor plugins](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/plugin.md): plugins installeren vanuit een map, een Git-repository of een marktplaats en een plugin instellen voor lumo-cli.
-- De [benchmark voor agenten](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#benchmark) vergelijkt de cijfers van vier agenten bij een blinde beoordeling op tien taken en beschrijft het geplande werk.
-- [Projectplanning](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/ROADMAP.md): mijlpalen met datums en bekende beperkingen.
+- [Protocolnotities](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/docs/protocollo-lumo.md): aanmelden, chatversleuteling, quota en de verwerking van afbeeldingen. In het Italiaans.
+- [Handleiding voor plugins](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/docs/plugin.md): plugins installeren vanuit een map, een Git-repository of een marktplaats en een plugin instellen voor lumo-cli.
+- De [benchmark voor agenten](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#benchmark) vergelijkt de cijfers van vier agenten bij een blinde beoordeling op tien taken en beschrijft het geplande werk.
+- [Projectplanning](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/docs/ROADMAP.md): mijlpalen met datums en bekende beperkingen.
 
 ## Project
 
@@ -24,6 +50,6 @@ De CLI draait op Linux, macOS en Windows en versleutelt de berichtinhoud van elk
 
 ## Veelgestelde vragen
 
-- [Kost lumo-cli geld of heb ik API-tegoed nodig?](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#with-an-api-key): De CLI is gratis en opensource. Standaard deelt de CLI het quotum van je abonnement met de Lumo-webapp. Gebruik je een API-sleutel voor Lumo, dan verbruik je API-tegoed.
-- [Wie beheert mijn Proton-wachtwoord?](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#how-it-works): Je meldt je in een browser aan bij Proton. Proton regelt je wachtwoord, tweefactorauthenticatie en passkeys. De CLI ontvangt sessietokens.
-- [Waar bewaart de CLI mijn aanmeldtokens?](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#where-the-session-is-stored): De CLI gebruikt macOS Keychain of Linux Secret Service als die beschikbaar zijn. Op Windows of zonder sleutelbos bewaart de CLI tokens in ~/.config/lumo-cli/session.json. Een opgeslagen API-sleutel voor Lumo gebruikt dezelfde opslag. Bij bestandsopslag staat de sleutel in api-key.json. Voer lumo-cli status uit om te zien welke opslag in gebruik is.
+- [Kost lumo-cli geld of heb ik API-tegoed nodig?](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#with-an-api-key): De CLI is gratis en opensource. Standaard deelt de CLI het quotum van je abonnement met de Lumo-webapp. Gebruik je een API-sleutel voor Lumo, dan verbruik je API-tegoed.
+- [Wie beheert mijn Proton-wachtwoord?](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#how-it-works): Je meldt je in een browser aan bij Proton. Proton regelt je wachtwoord, tweefactorauthenticatie en passkeys. De CLI ontvangt sessietokens.
+- [Waar bewaart de CLI mijn aanmeldtokens?](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#where-the-session-is-stored): De CLI gebruikt macOS Keychain of Linux Secret Service als die beschikbaar zijn. Op Windows of zonder sleutelbos bewaart de CLI tokens in ~/.config/lumo-cli/session.json. Een opgeslagen API-sleutel voor Lumo gebruikt dezelfde opslag. Bij bestandsopslag staat de sleutel in api-key.json. Voer lumo-cli status uit om te zien welke opslag in gebruik is.

@@ -48,3 +48,7 @@ Cele patru valori din coloana „Model și acces” păstrează formularea în e
 ## Aggiornamento 20/12 (benchmark 0.18)
 
 Am revizuit cele două blocuri despre rezultate și planuri. Am verificat cele opt note și poziții medii din cele patru rânduri ale tabelului, cele patru note individuale ale evaluatorilor, versiunile, datele și linkul către README. Am păstrat virgula zecimală și denumirile din coloana „Model și acces”. „Cifre scrise direct în codul tabloului de bord” redă sensul expresiei „hardcoded dashboard figures”. Am recitit textul în română. `controlli.py` are reguli doar pentru engleză și italiană. Nicio întrebare deschisă.
+
+## Aggiornamento 21/12 (sito nuovo)
+
+Cele 105 blocuri urmează ordinea versiunii engleze. Instrucțiunile folosesc persoana a doua singular, iar «evaluare în orb» arată că evaluatorul nu știe ce agent a produs rezultatul. Recitirea a urmărit condițiile de aprobare, diferența dintre cota planului și creditele API, precum și comenzile de actualizare. `controlli.py` nu acceptă limba română.

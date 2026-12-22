@@ -2,7 +2,20 @@
 // testi/<lingua>/site.md: stesse classi, stessi attributi, stesso ordine, perché CSS, script e prove sono quelli scelti dal proprietario.
 // Ciò che il programma stampa (righe del terminale, comandi, tasti, nomi dei modelli e delle chiamate) resta in inglese: non è testo
 // del sito. Uso: import {renderPagina} from './pagina.mjs'; renderPagina(contesto) → HTML.
+import {readFileSync} from 'node:fs';
 import {inline, semplice, esc, collegamenti} from './md.mjs';
+
+// Quanto è larga, in em del carattere del testo, la parola più lunga che non va a capo (si spezza solo agli spazi e ai trattini): la
+// larghezza di ogni lettera di Inter (400) viene da lavoro/larghezze-inter.json (larghezze-font.py). Il piede al telefono la usa per
+// sapere quante colonne di collegamenti ci stanno (--colonna, pagina.css): le parole lunghe di da, de, et, fi, hu, nl, sv sforavano
+// la loro cella a 320-390 px. Una lettera che la tabella non conosce vale 0,7 em (più larga della media: si sbaglia per eccesso).
+const LARGHEZZE = JSON.parse(readFileSync(new URL('./larghezze-inter.json', import.meta.url), 'utf8'));
+export function parolaLunga(testi) {
+  const larghezza = (w) => [...w].reduce((n, c) => n + (LARGHEZZE[c] ?? 0.7), 0);
+  const pezzi = testi.flatMap((t) => String(t).split(/[\s\u00a0]+/)); // una parola con il trattino (n-orduithe, GPL-3.0-only) resta intera: .intero non la fa andare a capo nel mezzo
+  // 5 % di margine (l'approssimazione non guarda le coppie di lettere) e almeno 7 em, circa 12 caratteri: una colonna più stretta spezza i collegamenti in righe da una parola (l'esame di impaginazione la segna STRETTO)
+  return Math.max(7, Math.ceil(Math.max(0, ...pezzi.map(larghezza)) * 1.05 * 100) / 100);
+}
 
 export const LINGUE = [
   ['bg', 'български', 'bg_BG'], ['cs', 'čeština', 'cs_CZ'], ['da', 'dansk', 'da_DK'], ['de', 'Deutsch', 'de_DE'], ['el', 'Ελληνικά', 'el_GR'],
@@ -76,13 +89,16 @@ export function renderPagina(c) {
   const nVoci = (html) => (html.match(/class="comandi__voce/g) || []).length;
 
   // ---- la testata: le voci in riga al computer (nav.sections), tutte nel menu sotto i 64rem (nav.all) ----
-  // incarico 20: le voci nell'ordine nuovo della pagina; al computer si vedono anche Install e il benchmark (revisione, problema 9),
-  // da 100rem anche modelli e integrazioni; l'esempio è il primo schermo e resta solo nel menu
+  // le voci nell'ordine della pagina (incarico 20); tutte nel menu, Install e il benchmark anche fisse accanto (incarico 25)
   const ORDINE = ['#installtitle', '#benchmarktitle', '#starttitle', '#exampletitle', '#permissionstitle', '#quotatitle', '#datatitle', '#integrationstitle', '#faqtitle'];
   const tutte = collegamenti(T.p('nav.all')).sort((a, b) => ORDINE.indexOf(a.href) - ORDINE.indexOf(b.href));
-  const brevi = new Set([...collegamenti(T.p('nav.sections')).map((l) => l.href), '#installtitle', '#benchmarktitle']);
-  const larghe = new Set(['#quotatitle', '#integrationstitle']);
-  const voci = tutte.map((l) => `<li${brevi.has(l.href) ? '' : larghe.has(l.href) ? ' class="testata__voce--largo"' : ' class="testata__voce--menu"'}><a href="${esc(l.href)}">${esc(l.testo)}</a></li>`).join('\n        ');
+  // incarico 25 (scelta 2 di chi coordina): il menu «Sections» c'è a ogni larghezza ed elenca tutte le sezioni; accanto, fisse, Install e il benchmark,
+  // finché la testata sta in una riga (pagina.js toglie prima la scritta «Page language», poi Install, poi accorcia la lingua al codice, poi toglie la versione,
+  // la parola del menu e per ultimo il benchmark)
+  const voci = tutte.map((l) => `<li><a href="${esc(l.href)}">${esc(l.testo)}</a></li>`).join('\n        ');
+  const FISSE = ['#installtitle', '#benchmarktitle'];
+  const fisse = FISSE.map((h) => tutte.find((l) => l.href === h)).filter(Boolean)
+    .map((l) => `<li class="testata__fissa" data-fissa="${esc(l.href.slice(1))}"><a href="${esc(l.href)}">${esc(l.testo)}</a></li>`).join('');
   const elencoLingue = LINGUE.map(([k, nome]) => {
     if (k === lang) return `<li><a lang="${k}" href="${esc(pubbl.get(k))}" aria-current="true">${esc(nome)}</a></li>`;
     if (pubbl.has(k)) return `<li><a lang="${k}" hreflang="${k}" href="${esc(pubbl.get(k))}">${esc(nome)}</a></li>`;
@@ -147,13 +163,15 @@ export function renderPagina(c) {
   // ================= incarico 20 =================
   // ---- la striscia di stato del primo schermo: versione, voto e posto nell'ultimo benchmark, «non ufficiale», il collegamento ----
   // Parla la lingua della riga di stato del terminale (◆ … │ …); è tutta un collegamento alla sezione del benchmark.
+  // I separatori (│) non sono elementi: sono il ::before di ogni voce tranne la prima, e quelli che finiscono a inizio riga restano fuori dal riquadro che ritaglia
+  // (componenti.css): una striscia che va a capo non comincia né finisce con un │ solo (incarico 22).
   const striscia = `<a class="stato-progetto entra" style="--i:4" href="#benchmarktitle" data-striscia>
-      <span class="t-viola stato-progetto__rombo" aria-hidden="true">◆</span><span class="stato-progetto__voce stato-progetto__voce--versione"><span${lingua}>lumo-cli v${esc(versione)}</span></span><span class="stato-progetto__sep stato-progetto__voce--versione" aria-hidden="true">│</span>
-      ${lumoB ? `<span class="stato-progetto__voce">${tx('status.grade', 'grade, 2 w.')} <strong class="stato-progetto__cifra">${cifra(lumoB.grade)}</strong>/10</span><span class="stato-progetto__sep" aria-hidden="true">│</span>
-      <span class="stato-progetto__voce">${modello('status.rank', '{posto} of {totale}', { posto: `<strong class="stato-progetto__cifra">${postoLumo}</strong>`, totale: B.agents.length })}${ha('status.rank') ? '' : ` <strong class="stato-progetto__cifra">${postoLumo}</strong>/${B.agents.length}`}</span><span class="stato-progetto__sep" aria-hidden="true">│</span>
-      <span class="stato-progetto__voce stato-progetto__data"><time datetime="${esc(B.date)}">${esc(data)}</time></span><span class="stato-progetto__sep stato-progetto__data" aria-hidden="true">│</span>` : ''}
+      <span class="stato-progetto__dentro"><span class="t-viola stato-progetto__rombo" aria-hidden="true">◆</span><span class="stato-progetto__voce stato-progetto__voce--versione"><span${lingua}>lumo-cli v${esc(versione)}</span></span>
+      ${lumoB ? `<span class="stato-progetto__voce stato-progetto__voce--dopo-versione">${tx('status.grade', 'grade, 2 w.')} <strong class="stato-progetto__cifra">${cifra(lumoB.grade)}</strong>/10</span>
+      <span class="stato-progetto__voce">${modello('status.rank', '{posto} of {totale}', { posto: `<strong class="stato-progetto__cifra">${postoLumo}</strong>`, totale: B.agents.length })}${ha('status.rank') ? '' : ` <strong class="stato-progetto__cifra">${postoLumo}</strong>/${B.agents.length}`}</span>
+      <span class="stato-progetto__voce stato-progetto__data"><time datetime="${esc(B.date)}">${esc(data)}</time></span>` : ''}
       <span class="stato-progetto__voce">${tx('status.unofficial', 'unofficial')}</span>
-      <span class="stato-progetto__vai">${tx('status.link', 'see bench, 2 w.')} <span aria-hidden="true">↓</span></span>
+      <span class="stato-progetto__vai">${tx('status.link', 'see bench, 2 w.')} <span aria-hidden="true">↓</span></span></span>
     </a>`;
 
   // ---- il benchmark (spostato dopo l'installazione): tutto disegnato da site/assets/benchmark.json ----
@@ -167,6 +185,15 @@ export function renderPagina(c) {
             <span class="classifica__voto"><span data-voto-testo>${cifra(a.grade)}</span><span class="solo-lettori"> / 10 (${giudici.map((g) => `${esc(g.nome)} ${cifra(a.byJudge[g.k])}`).join(', ')})</span></span>
             <span class="classifica__posto">${cifra(a.place)}</span>
           </li>`).join('\n          ');
+  // la storia: il voto alla cieca di ogni versione provata (benchmark.json → history), con la stessa barra della classifica; l'ultima in viola
+  const storiaDati = Array.isArray(B.history) ? B.history.filter((x) => x && x.version && typeof x.grade === 'number') : [];
+  const storia = storiaDati.length < 2 ? '' : `<div class="banco__storia">
+      <h3 class="banco__sottotitolo">${tx('benchmark.history.title', 'lumo-cli grades by version, 4 words')}</h3>
+      <ol class="storia"${lingua}>
+        ${storiaDati.map((x, i) => `<li class="storia__voce${i === storiaDati.length - 1 ? ' storia__voce--ultima' : ''}" style="--v:${x.grade}"><span class="storia__versione">${esc(x.version)}</span><span class="barra barra--storia" aria-hidden="true"><span class="barra__piena"></span></span><span class="storia__voto">${cifra(x.grade)}</span></li>`).join('\n        ')}
+      </ol>
+      <p class="storia__nota">${tx('benchmark.history.note', 'each grade comes from its own blind series, 1 sentence')}</p>
+    </div>`;
   const sceltaGiudice = `<div class="scelta-modo scelta-giudice" role="radiogroup" aria-label="${esc(txs('benchmark.judges.label') || 'Judges')}">
           <button class="modo" type="button" role="radio" aria-checked="true" data-giudice-scelto="both"><span class="modo__nome">${tx('benchmark.judges.both', 'both judges, 2 words')}</span></button>
           ${giudici.map((g) => `<button class="modo" type="button" role="radio" aria-checked="false" tabindex="-1" data-giudice-scelto="${g.k}"><span class="modo__segno modo__segno--${segnoGiudice[g.k]}" aria-hidden="true"></span><span class="modo__nome"${lingua}>${esc(g.nome)}</span></button>`).join('\n          ')}
@@ -188,7 +215,7 @@ export function renderPagina(c) {
           <tbody>
             ${B.perTask.map((t) => {
     const max = Math.max(...Object.values(t.grades));
-    return `<tr><th scope="row"><code class="compiti__chiave">${esc(t.task)}</code><span class="compiti__cosa">${tx(`benchmark.task.${t.task}`, 'task name: what it asks, 6-10 words')}</span></th>${ordineCompiti.map((k) => {
+    return `<tr><th scope="row"><span class="compiti__cosa">${tx(`benchmark.task.${t.task}`, 'task name: what it asks, 6-10 words')}</span></th>${ordineCompiti.map((k) => {
       const v = t.grades[k]; const primo = v === max;
       return `<td class="${k === 'lumo-cli' ? 'compiti__noi' : ''}${primo ? ' compiti__primo' : ''}" style="--v:${v}"><span class="compiti__voto">${cifra(v)}${primo ? '<span class="compiti__segno" aria-hidden="true">▲</span>' : ''}</span><span class="compiti__barra" aria-hidden="true"></span></td>`;
     }).join('')}</tr>`;
@@ -198,17 +225,18 @@ export function renderPagina(c) {
   const maxMin = Math.max(...B.agents.map((a) => a.minutes || 0)); const maxMsg = Math.max(...B.agents.map((a) => a.messages || 0));
   const lavoro = `<table class="lavoro">
           <caption class="solo-lettori">${tx('benchmark.work.caption', 'table: minutes, messages and checks per series of tasks, 1 sentence')}</caption>
-          <thead><tr><th scope="col">${intestBanco[0]}</th><th scope="col">${tx('benchmark.work.minutes', 'minutes per 10 tasks, 4 words')}</th><th scope="col">${tx('benchmark.work.messages', 'messages per 10 tasks, 4 words')}</th><th scope="col">${tx('benchmark.work.checks', 'automatic checks passed, 3 words')}</th></tr></thead>
+          <thead><tr><th scope="col">${intestBanco[0]}</th><th scope="col">${modello('benchmark.work.minutes', 'minutes per {n} tasks, 4 words', { n: B.tasks })}</th><th scope="col">${modello('benchmark.work.messages', 'messages per {n} tasks, 4 words', { n: B.tasks })}</th><th scope="col">${tx('benchmark.work.checks', 'automatic checks passed, 3 words')}</th></tr></thead>
           <tbody>
             ${B.agents.map((a) => `<tr${a.key === 'lumo-cli' ? ' class="lavoro__noi"' : ''}><th scope="row"${lingua}>${esc(a.name)}</th><td style="--q:${(a.minutes || 0) / maxMin}"><span class="lavoro__cifra">${cifra(a.minutes)}</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:${(a.messages || 0) / maxMsg}"><span class="lavoro__cifra">${a.messages ?? '–'}</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:${a.checks ?? 0}"><span class="lavoro__cifra">${a.checks == null ? '–' : `${Math.round(a.checks * 100)}%`}</span><span class="lavoro__barra" aria-hidden="true"></span></td></tr>`).join('\n            ')}
           </tbody>
         </table>`;
-  // la roadmap viene dai dati (benchmark.json → roadmap: [{key, status}]); le etichette sono testi benchmark.roadmap.<key>
+  // la roadmap viene dai dati (benchmark.json → roadmap: [{key, status}]); le etichette sono testi benchmark.roadmap.<key> e benchmark.roadmap.state.<stato>.
+  // Se un testo di stato non c'è (oggi manca «done»: Codex ha scritto «doing» e «planned») la riga ha solo il segno e la build lo dice nel rapporto: niente segnaposto in una pagina che si pubblica.
   const STATI = { done: ['✓', 'done'], doing: ['◐', 'in progress'], planned: ['○', 'planned'] };
   const tappeDati = Array.isArray(B.roadmap) && B.roadmap.length ? B.roadmap : [];
   if (!tappeDati.length) console.error('benchmark.json: manca roadmap, la lista delle tappe resta vuota');
-  const roadmap = tappeDati.filter((t) => STATI[t.status]).map((t) => `<li class="tappe__voce" data-stato="${esc(t.status)}"><span class="tappe__stato"><span aria-hidden="true">${STATI[t.status][0]}</span> ${tx(`benchmark.roadmap.state.${t.status}`, `«${STATI[t.status][1]}», 1-2 words`)}</span><span class="tappe__cosa">${tx(`benchmark.roadmap.${t.key}`, `what «${t.key}» changes, 1 line`)}</span></li>`).join('\n          ');
-  const perde = [1, 2, 3, 4].map((n) => `<li>${tx(`benchmark.loses.${n}`, 'where lumo-cli loses: task and what went wrong, 1 line')}</li>`).join('\n          ');
+  const roadmap = tappeDati.filter((t) => STATI[t.status]).map((t) => `<li class="tappe__voce" data-stato="${esc(t.status)}"><span class="tappe__stato"><span aria-hidden="true">${STATI[t.status][0]}</span>${ha(`benchmark.roadmap.state.${t.status}`) ? ` ${inline(T.p(`benchmark.roadmap.state.${t.status}`))}` : ''}</span><span class="tappe__cosa">${tx(`benchmark.roadmap.${t.key}`, `what «${t.key}» changes, 1 line`)}</span></li>`).join('\n          ');
+  const perde = [1, 2, 3, 4].map((n) => `<li><span>${tx(`benchmark.loses.${n}`, 'where lumo-cli loses: task and what went wrong, 1 line')}</span></li>`).join('\n          ');
   const sezioneBanco = `<!-- 2. Benchmark: quanto funziona, subito dopo l'installazione; tutti i numeri da assets/benchmark.json -->
 <section class="tratto tratto--superficie" aria-labelledby="benchmarktitle" data-tratto>
   <div class="tratto__dentro banco">
@@ -230,12 +258,13 @@ export function renderPagina(c) {
       </div>
     </div>
     <div class="banco__metodo">
-      <h3 class="banco__sottotitolo" data-richiudi="banco-metodo">${tx('benchmark.method.title', 'how we measure, 3 words')}</h3>
+      <h3 class="banco__sottotitolo">${tx('benchmark.method.title', 'how we measure, 3 words')}</h3>
       <div id="banco-metodo">
       ${scheda}
       ${linkBanco ? `<p class="banco__link"><a href="${esc(linkBanco.href)}">${esc(linkBanco.testo)}</a></p>` : ''}
       </div>
     </div>
+    ${storia}
     <div class="banco__compiti">
       <h3 class="banco__sottotitolo" data-richiudi="compiti-riquadro" data-n="${B.perTask.length}">${tx('benchmark.tasks.title', 'grade per task, 3 words')}</h3>
       <div class="compiti__riquadro" id="compiti-riquadro" tabindex="0" role="region" aria-label="${esc(txs('benchmark.tasks.title') || 'Tasks')}">
@@ -328,7 +357,8 @@ ${head}
   </a>
   <div class="testata__voci">
     <nav class="menu" aria-label="${esc(sp('nav.label'))}" data-aperto="false">
-      <button class="menu__pulsante" type="button" aria-expanded="false" aria-controls="sezioni" aria-label="${esc(sp('nav.menu'))}"><span class="menu__icona" aria-hidden="true"><span></span><span></span></span></button>
+      <ul class="testata__fisse">${fisse}</ul>
+      <button class="menu__pulsante" type="button" aria-expanded="false" aria-controls="sezioni"><span class="menu__icona" aria-hidden="true"><span></span><span></span></span><span class="menu__nome">${esc(sp('nav.menu'))}</span></button>
       <ul class="testata__sezioni" id="sezioni">
         ${voci}
       </ul>
@@ -336,12 +366,12 @@ ${head}
     <div class="lingua" data-aperto="false">
       <button class="lingua__pulsante" type="button" aria-expanded="false" aria-controls="lingue">
         <span class="lingua__etichetta">${h('nav.language')}</span>
-        <span>${h('nav.current')}</span>
+        <span class="lingua__nome">${h('nav.current')}</span><span class="lingua__codice" aria-hidden="true">${esc(lang.toUpperCase())}</span>
         <span class="lingua__freccia" aria-hidden="true">▾</span>
       </button>
       <ul class="lingua__elenco" id="lingue">
         ${elencoLingue}
-        <li class="lingua__nota">${h('lang.unavailable')}</li>
+        ${LINGUE.some(([k]) => !pubbl.has(k)) ? `<li class="lingua__nota">${h('lang.unavailable')}</li>` : ''}
       </ul>
     </div>
   </div>
@@ -352,11 +382,13 @@ ${head}
   <div class="eroe__testo">
     <h1 class="titolo entra" id="titolo" style="--i:1">${titolo}</h1>
     <p class="guida entra" style="--i:2">${h('hero.lead')}</p>
+    <div class="eroe__avvio">
     <div class="azioni entra" style="--i:3">
       <a class="comando" href="${esc(inst.href)}">${esc(inst.testo)} <span class="comando__freccia" aria-hidden="true">↓</span></a>
       ${riga('cmd-npm', cmdNpm)}
     </div>
     ${striscia}
+    </div>
   </div>
 
   <div class="sessione entra" style="--i:2" data-sessione data-etichette-modo="${esc(JSON.stringify(etichetteModo))}">
@@ -537,6 +569,7 @@ ${sezioneBanco}
 <section class="tratto tratto--superficie" aria-labelledby="quotatitle" data-tratto>
   <div class="tratto__dentro quota">
     <h2 class="tratto__titolo" id="quotatitle">${h('quota.title')}</h2>
+    <div class="quota__colonna">
     <div class="quota__scena" data-quota>
       <div class="quota__modelli" role="radiogroup" aria-label="${esc(sp('quota.title'))}">
         <button class="modo" type="button" role="radio" aria-checked="true" data-modello="lumo-max" data-conto="max"><span class="modo__nome">lumo-max</span></button>
@@ -560,8 +593,9 @@ ${sezioneBanco}
         <button class="ripeti" type="button" aria-label="${esc(sp('quota.try'))}" data-ripeti-quota>↻</button>
       </div>
     </div>
+    ${tabellaModelli}
+    </div>
     <div class="quota__testo">
-      ${tabellaModelli}
       <p>${h('quota.rounds', 0)}</p>
       ${etichetta('quota-comandi', tx('quota.cmd.title', 'commands for quota, limits and keys, 6 words'), nVoci(comandiQuota))}
       <div id="quota-comandi">${comandiQuota}
@@ -587,8 +621,8 @@ ${sezioneBanco}
         </div>
         <div class="pacco__piede">
         <ul class="pacco__legenda">
-          <li><span class="pacco__segno pacco__segno--cifrata" aria-hidden="true"></span> ${tx('data.encrypted', 'message content: encrypted, 3 words')}</li>
-          <li><span class="pacco__segno pacco__segno--chiara" aria-hidden="true"></span> ${tx('data.clear', 'tool definitions: in clear, 4 words')}</li>
+          <li><span class="pacco__segno pacco__segno--cifrata" aria-hidden="true"></span> <span>${tx('data.encrypted', 'message content: encrypted, 3 words')}</span></li>
+          <li><span class="pacco__segno pacco__segno--chiara" aria-hidden="true"></span> <span>${tx('data.clear', 'tool definitions: in clear, 4 words')}</span></li>
         </ul>
         <button class="ripeti ripeti--viaggio" type="button" aria-label="${esc(sp('data.replay'))}" data-ripeti-viaggio>↻</button>
         </div>
@@ -601,7 +635,7 @@ ${sezioneBanco}
     </div>
     <div class="dati__altro">
       <details class="apri">
-        <summary class="apri__titolo">${tx('data.history.title', 'saved sessions and resuming, 4 words')}</summary>
+        <summary class="apri__titolo"><span>${tx('data.history.title', 'saved sessions and resuming, 4 words')}</span></summary>
         <div class="apri__dentro">
           <p>${h('data.history', 0)}</p>
           ${comando('cmd-history', T.code('data.history'))}
@@ -609,7 +643,7 @@ ${sezioneBanco}
         </div>
       </details>
       <details class="apri">
-        <summary class="apri__titolo">${tx('data.providers.title', 'other providers (Ollama, OpenAI-compatible), 4 words')}</summary>
+        <summary class="apri__titolo"><span>${tx('data.providers.title', 'other providers (Ollama, OpenAI-compatible), 4 words')}</span></summary>
         <div class="apri__dentro">
           <p>${h('data.providers', 0)}</p>
           ${comando('cmd-providers', T.code('data.providers'))}
@@ -662,11 +696,11 @@ ${sezioneBanco}
       <p class="piede__invito">${h('footer.install')}</p>
       ${riga('cmd-npm-3', cmdNpm, true)}
     </div>
-    <ul class="piede__collegamenti">
+    <ul class="piede__collegamenti" style="--colonna:${parolaLunga(colleg.map((l) => l.testo))}">
       <li class="piede__gatto t-violetto" aria-hidden="true">  /\\_/\\
  ( •ᴥ• )
  ╰─────╯</li>
-      ${colleg.map((l) => `<li><a href="${esc(l.href)}">${esc(l.testo)}</a></li>`).join('\n      ')}
+      ${colleg.map((l) => `<li><a href="${esc(l.href)}"><span>${inline(l.testo)}</span></a></li>`).join('\n      ')}
     </ul>
   </div>
 </footer>

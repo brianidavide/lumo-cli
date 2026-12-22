@@ -1,0 +1,136 @@
+{
+ "video": "m-compiti-apri-chiudi-2.mp4",
+ "larghezza": 390,
+ "altezza": 844,
+ "fotogrammi": 28,
+ "durata": 5077,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 665,
+   "fine": 1064,
+   "durata": 399,
+   "fotogrammi": 13,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.1833,
+   "quota_finale": 0.1815,
+   "transitorio": 0.0696,
+   "come": {
+    "salta": 0.551,
+    "sfuma": 0.242,
+    "altro": 0.207
+   },
+   "meta": 100,
+   "novanta": 299,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 299
+   },
+   "rettangolo": {
+    "x": 0.0625,
+    "y": 0.37764932562620424,
+    "l": 0.8541666666666666,
+    "a": 0.615606936416185
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 665,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 731,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 831,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 898,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 998,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1064,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "misure/m-compiti-apri-chiudi-2/tratto-1.jpg"
+  },
+  {
+   "inizio": 3181,
+   "fine": 3556,
+   "durata": 375,
+   "fotogrammi": 11,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.1793,
+   "quota_finale": 0.1793,
+   "transitorio": 0.1073,
+   "come": {
+    "salta": 0.659,
+    "sfuma": 0.161,
+    "altro": 0.18
+   },
+   "meta": 100,
+   "novanta": 375,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 375
+   },
+   "rettangolo": {
+    "x": 0.0625,
+    "y": 0.3786127167630058,
+    "l": 0.85,
+    "a": 0.6136801541425819
+   },
+   "celle": [
+    {
+     "ms": 2997,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 3181,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3247,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3314,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3381,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3447,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3556,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "misure/m-compiti-apri-chiudi-2/tratto-2.jpg"
+  }
+ ]
+}

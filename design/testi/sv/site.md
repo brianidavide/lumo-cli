@@ -447,7 +447,7 @@ Visa benchmark
 
 ## benchmark.lead
 
-Varje agent får samma uppgift i en ny mapp utan tidsgräns. Bedömarna betygsätter arbetet anonymiserat.
+Varje agent får samma uppgift i en ny mapp utan tidsgräns. Bedömarna betygsätter de anonymiserade resultaten.
 
 ## benchmark.judges.both
 
@@ -593,6 +593,10 @@ Beställningskoden godtog tidsstämplar utan tidszon.
 
 Sett över uppgiftsserierna tog lumo-cli längst tid.
 
+## benchmark.roadmap.state.done
+
+Klart
+
 ## benchmark.roadmap.state.doing
 
 Pågår
@@ -603,7 +607,7 @@ Kontrollera rapportens siffror och påståenden mot beräkningarna.
 
 ## benchmark.roadmap.steps
 
-Minska antalet steg och tidsåtgången för långa uppgifter.
+Färre meddelanden och kortare körtid i testet.
 
 ## benchmark.roadmap.images
 
@@ -663,7 +667,7 @@ Godkännanden, sparade regler och projekttillit
 
 ## permissions.list.flagged
 
-I `ask` och `auto-edit` kräver uppladdningar, `git push`, åtkomst till `.env` och ändringar utanför projektet godkännande även med en allow-regel.
+I `ask` och `auto-edit` kräver uppladdningar, `git push`, åtkomst till `.env` och ändringar utanför projektet godkännande även med en tillåtelseregel.
 
 ## permissions.list.untrusted
 
@@ -775,7 +779,7 @@ Ollama och OpenAI-kompatibla leverantörer
 
 ## integrations.cmd.title
 
-Claude Code-insticksprogram och MCP-servrar
+Tillägg för Claude Code och MCP-servrar
 
 ## integrations.cmd.plugin
 
@@ -848,3 +852,43 @@ Bildgenerering har en egen kvot.
 ## benchmark.judges.label
 
 Välj benchmarkbedömare
+
+## benchmark.history.title
+
+lumo-cli:s betyg per version
+
+## benchmark.history.note
+
+Bedömarna satte betyg blint på varje version i en egen testserie, och betygen för samma arbete skilde sig med upp till två tiondels poäng mellan serierna.
+
+## faq.limits.question
+
+Vad kan avbryta en uppgift?
+
+## faq.limits.answer
+
+En uppgift kan avbrytas när Lumo-abonnemangets dagliga meddelandekvot tar slut. Ändringar i tjänsten som Lumos webbapp använder kan också avbryta lumo-cli.
+
+## faq.security.question
+
+Vad kan lumo-cli komma åt?
+
+## faq.security.answer
+
+Lumo kan läsa och redigera filer och köra skalkommandon utan sandlåda. Standardläget `ask` ber om godkännande före filändringar och kommandokörning, medan `plan` bara tillåter läsning och sökning.
+
+## faq.windows.question
+
+Fungerar lumo-cli på Windows?
+
+## faq.windows.answer
+
+Ja, den [körbara filen för Windows x64](#installtitle) fungerar utan Node.js. Schemalagda uppgifter är bara tillgängliga på Linux och macOS.
+
+## faq.compare.question
+
+Hur står sig lumo-cli?
+
+## faq.compare.answer
+
+[Testet](#benchmarktitle) jämför lumo-cli med Claude Code, Codex och Lumo Code på samma uppgifter. Det visar varje bedömares betyg och resultaten per uppgift.

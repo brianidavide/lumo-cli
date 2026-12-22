@@ -48,3 +48,7 @@ Sju avsnitt i `site.md` har kontrollerats mot engelskan, däribland de två nya 
 I de två uppdaterade avsnitten stämmer styckeindelningen, alla tal och README-länkens mål med den engelska förlagan. Tabellens fyra rader har kontrollerats i ordning. De åtta mätvärdena har svenskt decimalkomma. Agentnamn, versioner och de fyra värdena för modell och åtkomst följer förlagan ordagrant.
 
 ”Hardcoded dashboard figures” återges med ”hårdkodade siffror i en översiktsvy”, i linje med sidans tidigare ordval. De två bedömarnas betyg redovisas var för sig. Ordet ”planerar” markerar vilka ändringar som återstår. Texten har granskats manuellt eftersom `controlli.py` saknar svenska språkregler. Inga öppna frågor.
+
+## Aggiornamento 21/12 (sito nuovo)
+
+De 105 nya blocken omfattar 584 ord. Instruktionerna använder du-tilltal och imperativ. ”Blindbetyg” är kortformen för betyg vid blindbedömning. ”Abonnemangskvot” och ”API-krediter” följer de två sätten att betala för en session. De tio uppgiftsnamnen har sex till tio ord vardera. Kommandon, mallfält och godkännanderegler har jämförts med engelskan. Den språkliga granskningen har gjorts manuellt eftersom controlli.py saknar regler för svenska.

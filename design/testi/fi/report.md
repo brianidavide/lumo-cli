@@ -36,3 +36,7 @@ Ohjeet puhuttelevat lukijaa yksikön toisessa persoonassa. ”Sokkoarvosana” o
 Tarkistin kaksi päivitettyä lohkoa. Taulukon neljän rivin järjestys, kahdeksan lukuarvoa, mallit ja käyttötavat vastaavat englanninkielistä lähdettä. Arvosanoissa ja sijoituksissa käytän desimaalipilkkua. Tarkistin myös README-linkin kohteen.
 
 Kummankin arvioijan antamat arvosanat ovat omassa virkkeessään. Ilmaus ”Suunnitelmissa on” erottaa tulevat muutokset version 0.18 nykyisistä ominaisuuksista. `controlli.py` ei tue suomea. Luin molemmat lohkot läpi ja vertasin niitä lähdetekstiin.
+
+## Aggiornamento 21/12 (sito nuovo)
+
+Uusissa 105 lohkossa on 529 sanaa. Ohjeet puhuttelevat lukijaa yksikön toisessa persoonassa. ”Sokkoarvosana” noudattaa aiempaa taulukko-otsikkoa. ”Tilauskiintiö” ja ”API-krediitit” erottavat mallitaulukon ja maksutavan käsitteet toisistaan. Jokaisessa kymmenessä tehtäväotsikossa on kuudesta kymmeneen sanaa. Vertailin komentoja, paikkamerkkejä ja lupasääntöjä englanninkieliseen tekstiin. Tarkistin kielen itse, koska controlli.py ei tue suomea.

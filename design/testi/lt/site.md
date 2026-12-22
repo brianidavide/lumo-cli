@@ -563,11 +563,11 @@ Palyginkite užduočių serijų trukmę, pranešimų skaičių ir automatines pa
 
 ## benchmark.work.minutes
 
-Minutės per {n} užduočių
+Minutės (užduotys: {n})
 
 ## benchmark.work.messages
 
-Pranešimai per {n} užduočių
+Pranešimai (užduotys: {n})
 
 ## benchmark.work.checks
 
@@ -593,6 +593,10 @@ Užsakymų kodas priėmė laiko žymas be laiko juostos.
 
 Užduočių serijas lumo-cli atliko lėčiausiai.
 
+## benchmark.roadmap.state.done
+
+Atlikta
+
 ## benchmark.roadmap.state.doing
 
 Vykdoma
@@ -603,7 +607,7 @@ Tikrinti ataskaitos skaičius ir teiginius pagal skaičiavimus.
 
 ## benchmark.roadmap.steps
 
-Mažinti ilgų užduočių žingsnių skaičių ir trukmę.
+Teste prireikė mažiau pranešimų ir laiko.
 
 ## benchmark.roadmap.images
 
@@ -631,7 +635,7 @@ Pakreipkite rengiamą atsakymą kita linkme
 
 ## start.keys.queue
 
-Įtraukite kitą užklausą į eilę
+Eilėn įrašykite kitą užklausą
 
 ## start.keys.stop
 
@@ -771,7 +775,7 @@ Tęskite išsaugotą seansą
 
 ## data.providers.title
 
-Ollama ir su OpenAI suderinami teikėjai
+Ollama, OpenAI palaikantys teikėjai
 
 ## integrations.cmd.title
 
@@ -848,3 +852,43 @@ Vaizdų generavimui skirta atskira kvota.
 ## benchmark.judges.label
 
 Pasirinkite palyginimo vertintojus
+
+## benchmark.history.title
+
+lumo-cli versijų įvertinimai
+
+## benchmark.history.note
+
+Kiekviena versija buvo vertinama aklai atskiroje bandymų serijoje, o už tą patį darbą skirtų įvertinimų skirtumas tarp serijų siekė iki dviejų dešimtųjų balo.
+
+## faq.limits.question
+
+Kas gali nutraukti užduotį?
+
+## faq.limits.answer
+
+Užduotis gali nutrūkti išnaudojus Lumo plano dienos pranešimų kvotą. Paslaugos, kuria naudojasi Lumo žiniatinklio programa, pakeitimai taip pat gali sutrikdyti lumo-cli veikimą.
+
+## faq.security.question
+
+Ką gali pasiekti lumo-cli?
+
+## faq.security.answer
+
+Lumo gali skaityti ir redaguoti failus bei vykdyti apvalkalo komandas be izoliuotos aplinkos. Numatytasis režimas `ask` prašo patvirtinimo prieš redaguojant failus ar vykdant komandas, o `plan` leidžia tik skaityti ir ieškoti.
+
+## faq.windows.question
+
+Ar lumo-cli veikia sistemoje Windows?
+
+## faq.windows.answer
+
+Taip, [Windows x64 vykdomasis failas](#installtitle) veikia be Node.js. Suplanuotos užduotys galimos tik Linux ir macOS sistemose.
+
+## faq.compare.question
+
+Kaip lumo-cli sekasi tarp kitų agentų?
+
+## faq.compare.answer
+
+[Bandymuose](#benchmarktitle) lumo-cli lyginama su Claude Code, Codex ir Lumo Code atliekant tas pačias užduotis. Pateikiami kiekvieno vertintojo skirti balai ir kiekvienos užduoties rezultatai.

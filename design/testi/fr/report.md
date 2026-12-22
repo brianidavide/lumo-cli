@@ -42,3 +42,7 @@ Le texte conserve le vouvoiement. « Note à l’aveugle » indique que les juge
 Les deux blocs suivent la structure de l’anglais. Les quatre lignes du tableau conservent les noms, les versions et les libellés d’accès de la source. Les huit valeurs de note et de rang utilisent la virgule décimale. Le lien mène à la même section du README.
 
 Le français ne figure pas parmi les langues de `controlli.py`. La relecture a porté sur les deux essais par agent, les notes attribuées par chaque juge et les dates des essais réutilisés. « Inscrits en dur » désigne les chiffres saisis directement dans le tableau de bord. Le verbe « prévoir » distingue les travaux à venir des changements déjà livrés. Aucun doute en suspens.
+
+## Aggiornamento 21/12 (sito nuovo)
+
+Les 105 blocs suivent l’ordre anglais. Les consignes gardent le vouvoiement et les libellés de commande emploient l’infinitif. « Note à l’aveugle » désigne la note attribuée sans connaître l’auteur du travail. La relecture a porté sur les dates inclusives, les modes d’autorisation et la distinction entre quota du forfait et crédits API. `controlli.py` ne prend pas en charge le français.

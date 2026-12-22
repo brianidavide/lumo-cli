@@ -1,0 +1,1514 @@
+{
+ "en-1440": {
+  "lang": "en",
+  "W": 1440,
+  "sw": 1440,
+  "H": 9918,
+  "schermi": 11.02,
+  "n": 9,
+  "out": [
+   {
+    "t": "tagliato",
+    "tag": "P",
+    "cls": "solo-lettori",
+    "txt": "Suppose README.md contains only # Setup.",
+    "sw": 977,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 8.7, Codex 9.0)",
+    "sw": 396,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 8.2, Codex 9.0)",
+    "sw": 396,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 7.3, Codex 9.4)",
+    "sw": 396,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 6.8, Codex 7.8)",
+    "sw": 396,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Compare the agents’ blind grades for eac",
+    "sw": 318,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Compare time, messages and automatic che",
+    "sw": 500,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "Add web content to this session.",
+    "sw": 256,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Each model draws from the plan allowance",
+    "sw": 330,
+    "cw": 1
+   }
+  ],
+  "scorrevoli": [],
+  "errori": []
+ },
+ "en-390": {
+  "lang": "en",
+  "W": 390,
+  "sw": 390,
+  "H": 8174,
+  "schermi": 9.68,
+  "n": 9,
+  "out": [
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "lingua__etichetta",
+    "txt": "Page language",
+    "sw": 99,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "P",
+    "cls": "solo-lettori",
+    "txt": "Suppose README.md contains only # Setup.",
+    "sw": 977,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 8.7, Codex 9.0)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 8.2, Codex 9.0)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 7.3, Codex 9.4)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 6.8, Codex 7.8)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Compare time, messages and automatic che",
+    "sw": 500,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "Add web content to this session.",
+    "sw": 256,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Each model draws from the plan allowance",
+    "sw": 330,
+    "cw": 1
+   }
+  ],
+  "scorrevoli": [],
+  "errori": []
+ },
+ "en-320": {
+  "lang": "en",
+  "W": 320,
+  "sw": 320,
+  "H": 9220,
+  "schermi": 14.41,
+  "n": 9,
+  "out": [
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "lingua__etichetta",
+    "txt": "Page language",
+    "sw": 99,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "P",
+    "cls": "solo-lettori",
+    "txt": "Suppose README.md contains only # Setup.",
+    "sw": 977,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 8.7, Codex 9.0)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 8.2, Codex 9.0)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 7.3, Codex 9.4)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 6.8, Codex 7.8)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Compare time, messages and automatic che",
+    "sw": 500,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "Add web content to this session.",
+    "sw": 256,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Each model draws from the plan allowance",
+    "sw": 330,
+    "cw": 1
+   }
+  ],
+  "scorrevoli": [],
+  "errori": []
+ },
+ "it-1440": {
+  "lang": "it",
+  "W": 1440,
+  "sw": 1440,
+  "H": 10335,
+  "schermi": 11.48,
+  "n": 9,
+  "out": [
+   {
+    "t": "tagliato",
+    "tag": "P",
+    "cls": "solo-lettori",
+    "txt": "Supponi che README.md contenga solo # Se",
+    "sw": 1156,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 8,7, Codex 9,0)",
+    "sw": 396,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 8,2, Codex 9,0)",
+    "sw": 396,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 7,3, Codex 9,4)",
+    "sw": 396,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 6,8, Codex 7,8)",
+    "sw": 396,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Confronta i voti alla cieca degli agenti",
+    "sw": 387,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Confronta tempi, messaggi e controlli au",
+    "sw": 449,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "Aggiungi contenuti web a questa sessione",
+    "sw": 328,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Ogni modello consuma la quota del piano ",
+    "sw": 330,
+    "cw": 1
+   }
+  ],
+  "scorrevoli": [],
+  "errori": []
+ },
+ "it-390": {
+  "lang": "it",
+  "W": 390,
+  "sw": 390,
+  "H": 8393,
+  "schermi": 9.94,
+  "n": 9,
+  "out": [
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "lingua__etichetta",
+    "txt": "Lingua della pagina",
+    "sw": 128,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "P",
+    "cls": "solo-lettori",
+    "txt": "Supponi che README.md contenga solo # Se",
+    "sw": 1156,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 8,7, Codex 9,0)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 8,2, Codex 9,0)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 7,3, Codex 9,4)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 6,8, Codex 7,8)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Confronta tempi, messaggi e controlli au",
+    "sw": 449,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "Aggiungi contenuti web a questa sessione",
+    "sw": 328,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Ogni modello consuma la quota del piano ",
+    "sw": 330,
+    "cw": 1
+   }
+  ],
+  "scorrevoli": [],
+  "errori": []
+ },
+ "it-320": {
+  "lang": "it",
+  "W": 320,
+  "sw": 320,
+  "H": 9566,
+  "schermi": 14.95,
+  "n": 9,
+  "out": [
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "lingua__etichetta",
+    "txt": "Lingua della pagina",
+    "sw": 128,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "P",
+    "cls": "solo-lettori",
+    "txt": "Supponi che README.md contenga solo # Se",
+    "sw": 1156,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 8,7, Codex 9,0)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 8,2, Codex 9,0)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 7,3, Codex 9,4)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 6,8, Codex 7,8)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Confronta tempi, messaggi e controlli au",
+    "sw": 449,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "Aggiungi contenuti web a questa sessione",
+    "sw": 328,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Ogni modello consuma la quota del piano ",
+    "sw": 330,
+    "cw": 1
+   }
+  ],
+  "scorrevoli": [],
+  "errori": []
+ },
+ "de-1440": {
+  "lang": "de",
+  "W": 1440,
+  "sw": 1440,
+  "H": 10351,
+  "schermi": 11.5,
+  "n": 9,
+  "out": [
+   {
+    "t": "tagliato",
+    "tag": "P",
+    "cls": "solo-lettori",
+    "txt": "Angenommen, README.md enthält nur # Setu",
+    "sw": 1056,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 8,7, Codex 9,0)",
+    "sw": 396,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 8,2, Codex 9,0)",
+    "sw": 396,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 7,3, Codex 9,4)",
+    "sw": 396,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 6,8, Codex 7,8)",
+    "sw": 396,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Vergleiche die Blindbewertungen der Agen",
+    "sw": 382,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Vergleiche Dauer, Nachrichten und automa",
+    "sw": 513,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "Webinhalte zu dieser Sitzung hinzufügen.",
+    "sw": 320,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Die Tabelle zeigt, welches Tarifkontinge",
+    "sw": 402,
+    "cw": 1
+   }
+  ],
+  "scorrevoli": [],
+  "errori": []
+ },
+ "de-390": {
+  "lang": "de",
+  "W": 390,
+  "sw": 390,
+  "H": 8727,
+  "schermi": 10.34,
+  "n": 9,
+  "out": [
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "lingua__etichetta",
+    "txt": "Sprache der Seite",
+    "sw": 118,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "P",
+    "cls": "solo-lettori",
+    "txt": "Angenommen, README.md enthält nur # Setu",
+    "sw": 1056,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 8,7, Codex 9,0)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 8,2, Codex 9,0)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 7,3, Codex 9,4)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 6,8, Codex 7,8)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Vergleiche Dauer, Nachrichten und automa",
+    "sw": 513,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "Webinhalte zu dieser Sitzung hinzufügen.",
+    "sw": 320,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Die Tabelle zeigt, welches Tarifkontinge",
+    "sw": 402,
+    "cw": 1
+   }
+  ],
+  "scorrevoli": [],
+  "errori": []
+ },
+ "de-320": {
+  "lang": "de",
+  "W": 320,
+  "sw": 320,
+  "H": 9789,
+  "schermi": 15.3,
+  "n": 9,
+  "out": [
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "lingua__etichetta",
+    "txt": "Sprache der Seite",
+    "sw": 118,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "P",
+    "cls": "solo-lettori",
+    "txt": "Angenommen, README.md enthält nur # Setu",
+    "sw": 1056,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 8,7, Codex 9,0)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 8,2, Codex 9,0)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 7,3, Codex 9,4)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 6,8, Codex 7,8)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Vergleiche Dauer, Nachrichten und automa",
+    "sw": 513,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "Webinhalte zu dieser Sitzung hinzufügen.",
+    "sw": 320,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Die Tabelle zeigt, welches Tarifkontinge",
+    "sw": 402,
+    "cw": 1
+   }
+  ],
+  "scorrevoli": [],
+  "errori": []
+ },
+ "el-1440": {
+  "lang": "el",
+  "W": 1440,
+  "sw": 1440,
+  "H": 10828,
+  "schermi": 12.03,
+  "n": 9,
+  "out": [
+   {
+    "t": "tagliato",
+    "tag": "P",
+    "cls": "solo-lettori",
+    "txt": "Έστω ότι το README.md περιέχει μόνο το #",
+    "sw": 1195,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 8,7, Codex 9,0)",
+    "sw": 396,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 8,2, Codex 9,0)",
+    "sw": 396,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 7,3, Codex 9,4)",
+    "sw": 396,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 6,8, Codex 7,8)",
+    "sw": 396,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Συγκρίνετε τους βαθμούς των πρακτόρων στ",
+    "sw": 558,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Συγκρίνετε χρόνο, μηνύματα και αυτόματου",
+    "sw": 519,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "Προσθέστε περιεχόμενο από τον ιστό σε αυ",
+    "sw": 440,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Κάθε μοντέλο χρησιμοποιεί το αντίστοιχο ",
+    "sw": 446,
+    "cw": 1
+   }
+  ],
+  "scorrevoli": [],
+  "errori": []
+ },
+ "el-390": {
+  "lang": "el",
+  "W": 390,
+  "sw": 390,
+  "H": 9106,
+  "schermi": 10.79,
+  "n": 9,
+  "out": [
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "lingua__etichetta",
+    "txt": "Γλώσσα σελίδας",
+    "sw": 113,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "P",
+    "cls": "solo-lettori",
+    "txt": "Έστω ότι το README.md περιέχει μόνο το #",
+    "sw": 1195,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 8,7, Codex 9,0)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 8,2, Codex 9,0)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 7,3, Codex 9,4)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 6,8, Codex 7,8)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Συγκρίνετε χρόνο, μηνύματα και αυτόματου",
+    "sw": 519,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "Προσθέστε περιεχόμενο από τον ιστό σε αυ",
+    "sw": 440,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Κάθε μοντέλο χρησιμοποιεί το αντίστοιχο ",
+    "sw": 446,
+    "cw": 1
+   }
+  ],
+  "scorrevoli": [],
+  "errori": []
+ },
+ "el-320": {
+  "lang": "el",
+  "W": 320,
+  "sw": 320,
+  "H": 10492,
+  "schermi": 16.39,
+  "n": 9,
+  "out": [
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "lingua__etichetta",
+    "txt": "Γλώσσα σελίδας",
+    "sw": 113,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "P",
+    "cls": "solo-lettori",
+    "txt": "Έστω ότι το README.md περιέχει μόνο το #",
+    "sw": 1195,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 8,7, Codex 9,0)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 8,2, Codex 9,0)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 7,3, Codex 9,4)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 6,8, Codex 7,8)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Συγκρίνετε χρόνο, μηνύματα και αυτόματου",
+    "sw": 519,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "Προσθέστε περιεχόμενο από τον ιστό σε αυ",
+    "sw": 440,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Κάθε μοντέλο χρησιμοποιεί το αντίστοιχο ",
+    "sw": 446,
+    "cw": 1
+   }
+  ],
+  "scorrevoli": [],
+  "errori": []
+ },
+ "hu-1440": {
+  "lang": "hu",
+  "W": 1440,
+  "sw": 1440,
+  "H": 10609,
+  "schermi": 11.79,
+  "n": 9,
+  "out": [
+   {
+    "t": "tagliato",
+    "tag": "P",
+    "cls": "solo-lettori",
+    "txt": "Tegyük fel, hogy a README.md fájlban csa",
+    "sw": 1201,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 8,7, Codex 9,0)",
+    "sw": 396,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 8,2, Codex 9,0)",
+    "sw": 396,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 7,3, Codex 9,4)",
+    "sw": 396,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 6,8, Codex 7,8)",
+    "sw": 396,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Hasonlítsa össze az ügynökök vakteszten ",
+    "sw": 506,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Hasonlítsa össze a feladatsorok idejét, ",
+    "sw": 541,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "Webes tartalom hozzáadása a munkamenethe",
+    "sw": 336,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Minden modell a feltüntetett csomagkeret",
+    "sw": 357,
+    "cw": 1
+   }
+  ],
+  "scorrevoli": [],
+  "errori": []
+ },
+ "hu-390": {
+  "lang": "hu",
+  "W": 390,
+  "sw": 390,
+  "H": 9086,
+  "schermi": 10.77,
+  "n": 9,
+  "out": [
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "lingua__etichetta",
+    "txt": "Az oldal nyelve",
+    "sw": 100,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "P",
+    "cls": "solo-lettori",
+    "txt": "Tegyük fel, hogy a README.md fájlban csa",
+    "sw": 1201,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 8,7, Codex 9,0)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 8,2, Codex 9,0)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 7,3, Codex 9,4)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 6,8, Codex 7,8)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Hasonlítsa össze a feladatsorok idejét, ",
+    "sw": 541,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "Webes tartalom hozzáadása a munkamenethe",
+    "sw": 336,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Minden modell a feltüntetett csomagkeret",
+    "sw": 357,
+    "cw": 1
+   }
+  ],
+  "scorrevoli": [],
+  "errori": []
+ },
+ "hu-320": {
+  "lang": "hu",
+  "W": 320,
+  "sw": 320,
+  "H": 10113,
+  "schermi": 15.8,
+  "n": 9,
+  "out": [
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "lingua__etichetta",
+    "txt": "Az oldal nyelve",
+    "sw": 100,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "P",
+    "cls": "solo-lettori",
+    "txt": "Tegyük fel, hogy a README.md fájlban csa",
+    "sw": 1201,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 8,7, Codex 9,0)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 8,2, Codex 9,0)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 7,3, Codex 9,4)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 6,8, Codex 7,8)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Hasonlítsa össze a feladatsorok idejét, ",
+    "sw": 541,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "Webes tartalom hozzáadása a munkamenethe",
+    "sw": 336,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Minden modell a feltüntetett csomagkeret",
+    "sw": 357,
+    "cw": 1
+   }
+  ],
+  "scorrevoli": [],
+  "errori": []
+ },
+ "pl-1440": {
+  "lang": "pl",
+  "W": 1440,
+  "sw": 1440,
+  "H": 10370,
+  "schermi": 11.52,
+  "n": 9,
+  "out": [
+   {
+    "t": "tagliato",
+    "tag": "P",
+    "cls": "solo-lettori",
+    "txt": "Załóżmy, że plik README.md zawiera tylko",
+    "sw": 1170,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 8,7, Codex 9,0)",
+    "sw": 396,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 8,2, Codex 9,0)",
+    "sw": 396,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 7,3, Codex 9,4)",
+    "sw": 396,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 6,8, Codex 7,8)",
+    "sw": 396,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Porównanie ocen anonimowych prac agentów",
+    "sw": 504,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Porównanie czasu, wiadomości i automatyc",
+    "sw": 519,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "Dodaj treść z internetu do tej sesji.",
+    "sw": 296,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Każdy model korzysta ze wskazanego limit",
+    "sw": 336,
+    "cw": 1
+   }
+  ],
+  "scorrevoli": [],
+  "errori": []
+ },
+ "pl-390": {
+  "lang": "pl",
+  "W": 390,
+  "sw": 390,
+  "H": 8590,
+  "schermi": 10.18,
+  "n": 9,
+  "out": [
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "lingua__etichetta",
+    "txt": "Język strony",
+    "sw": 85,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "P",
+    "cls": "solo-lettori",
+    "txt": "Załóżmy, że plik README.md zawiera tylko",
+    "sw": 1170,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 8,7, Codex 9,0)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 8,2, Codex 9,0)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 7,3, Codex 9,4)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 6,8, Codex 7,8)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Porównanie czasu, wiadomości i automatyc",
+    "sw": 519,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "Dodaj treść z internetu do tej sesji.",
+    "sw": 296,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Każdy model korzysta ze wskazanego limit",
+    "sw": 336,
+    "cw": 1
+   }
+  ],
+  "scorrevoli": [],
+  "errori": []
+ },
+ "pl-320": {
+  "lang": "pl",
+  "W": 320,
+  "sw": 320,
+  "H": 9769,
+  "schermi": 15.26,
+  "n": 9,
+  "out": [
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "lingua__etichetta",
+    "txt": "Język strony",
+    "sw": 85,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "P",
+    "cls": "solo-lettori",
+    "txt": "Załóżmy, że plik README.md zawiera tylko",
+    "sw": 1170,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 8,7, Codex 9,0)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 8,2, Codex 9,0)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 7,3, Codex 9,4)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "/ 10 (Claude Code 6,8, Codex 7,8)",
+    "sw": 330,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Porównanie czasu, wiadomości i automatyc",
+    "sw": 519,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "SPAN",
+    "cls": "solo-lettori",
+    "txt": "Dodaj treść z internetu do tej sesji.",
+    "sw": 296,
+    "cw": 1
+   },
+   {
+    "t": "tagliato",
+    "tag": "CAPTION",
+    "cls": "solo-lettori",
+    "txt": "Każdy model korzysta ze wskazanego limit",
+    "sw": 336,
+    "cw": 1
+   }
+  ],
+  "scorrevoli": [],
+  "errori": []
+ }
+}

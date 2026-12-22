@@ -58,3 +58,7 @@ Se mantuvo el tuteo en las instrucciones sobre la clave. «Nota a ciegas» es la
 ## Aggiornamento 20/12 (benchmark 0.18)
 
 Se cotejaron los dos bloques con el original inglés. El bloque de resultados tiene cuatro párrafos y una tabla con cuatro filas de datos. La hoja de ruta tiene dos párrafos. Se comprobaron los ocho valores numéricos de la tabla y el destino del enlace al README. Se mantuvieron el tono sobrio y los términos «nota a ciegas» y «puesto medio». La revisión lingüística se hizo por lectura, ya que `controlli.py` no admite español.
+
+## Aggiornamento 21/12 (sito nuovo)
+
+Los 105 bloques siguen el orden del inglés. Se mantiene el tuteo en las instrucciones y el infinitivo en los nombres de las tareas. «A ciegas» indica que el juez desconoce qué agente hizo el trabajo. En la revisión se comprobaron las reglas de aprobación, la cuota de mensajes y los comandos de actualización. `controlli.py` no admite español.

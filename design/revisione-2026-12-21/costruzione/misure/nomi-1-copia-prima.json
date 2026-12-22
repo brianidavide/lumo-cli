@@ -1,0 +1,24 @@
+[
+ {
+  "lingua": "en",
+  "larghezza": 1440,
+  "comandi": 76,
+  "cattivi": [
+   {
+    "ruolo": "link",
+    "nome": "lumo-cli v0.18.1 │ Blind grade 8.6/10 │ 2 of 4 │ Dec 20, 2026 │ Unofficial See benchmark"
+   }
+  ]
+ },
+ {
+  "lingua": "en",
+  "larghezza": 390,
+  "comandi": 51,
+  "cattivi": [
+   {
+    "ruolo": "link",
+    "nome": "Blind grade 8.6/10 │ 2 of 4 │ Unofficial See benchmark"
+   }
+  ]
+ }
+]

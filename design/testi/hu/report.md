@@ -46,3 +46,9 @@ A magázó forma megmaradt. A „vakteszt” itt azt jelenti, hogy az értékel�
 A két blokk bekezdéseinek sorrendje és a README-hivatkozás célja egyezik az angol eredetivel. A táblázat négy ügynökneve, verziószáma és a hozzáférés leírása is egyezik a forrással. A nyolc pontszám és helyezés tizedesvesszővel szerepel.
 
 A `controlli.py` a magyar nyelvet nem támogatja. Kézzel ellenőriztem az értékelők pontszámait és a korábbi futások dátumát. A „közvetlenül a kódba kerültek” az irányítópultba beírt számokra utal. Az ütemterv külön bekezdésben ismerteti a további terveket. Nyitott kérdés nem maradt.
+
+## Aggiornamento 21/12 (sito nuovo)
+
+A 105 blokkban megmaradt a magázó forma és a „vakteszt” elnevezés. Az angol szöveggel összevetve ellenőriztem a tíz feladat nevét, a jóváhagyási feltételeket, a titkosítás hatókörét és az API-kreditek elkülönítését a csomagkerettől. A parancsokat és a változókat a segédprogram is ellenőrizte. A `controlli.py` nem támogatja a magyar nyelvet.
+
+Az új blokkok együttes terjedelme 611 szó.

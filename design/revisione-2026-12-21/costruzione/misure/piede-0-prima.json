@@ -1,0 +1,8762 @@
+[
+ {
+  "lingua": "bg",
+  "larghezza": 320,
+  "collegamenti": [
+   {
+    "testo": "Изходен код",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 188,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Справочник за командите във v0.18.1",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Издания",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 159,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Съобщаване за проблем",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Ръководство за сътрудници",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 192,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Лиценз GPL-3.0-only",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "cs",
+  "larghezza": 320,
+  "collegamenti": [
+   {
+    "testo": "Zdrojový kód",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 187,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Přehled příkazů v0.18.1",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Vydané verze",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 192,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Nahlásit problém",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Jak přispět",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 174,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licence GPL-3.0-only",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "da",
+  "larghezza": 320,
+  "collegamenti": [
+   {
+    "testo": "Kildekode",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 165,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Kommandooversigt for v0.18.1",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 334,
+    "sinistra": 208,
+    "fuori": true,
+    "scorre": false
+   },
+   {
+    "testo": "Udgivelser",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 170,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Rapportér et problem",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Vejledning til bidragydere",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 192,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licens GPL-3.0-only",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": true
+ },
+ {
+  "lingua": "de",
+  "larghezza": 320,
+  "collegamenti": [
+   {
+    "testo": "Quellcode",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 166,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Befehlsreferenz für v0.18.1",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 311,
+    "sinistra": 208,
+    "fuori": true,
+    "scorre": false
+   },
+   {
+    "testo": "Veröffentlichungen",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 223,
+    "sinistra": 100,
+    "fuori": true,
+    "scorre": false
+   },
+   {
+    "testo": "Problem melden",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Leitfaden für Mitwirkende",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 192,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Lizenz GPL-3.0-only",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": true
+ },
+ {
+  "lingua": "el",
+  "larghezza": 320,
+  "collegamenti": [
+   {
+    "testo": "Πηγαίος κώδικας",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 192,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Εντολές της έκδοσης v0.18.1",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Εκδόσεις",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 160,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Αναφορά προβλήματος",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Οδηγός συνεισφοράς",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 192,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Άδεια GPL-3.0-only",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "en",
+  "larghezza": 320,
+  "collegamenti": [
+   {
+    "testo": "Source code",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 183,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "v0.18.1 command reference",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Releases",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 158,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Report an issue",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Contributing guide",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 192,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "GPL-3.0-only license",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "es",
+  "larghezza": 320,
+  "collegamenti": [
+   {
+    "testo": "Código fuente",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 192,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Referencia de comandos de v0.18.1",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Versiones",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 163,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Informar de un problema",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Guía de contribución",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 192,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licencia GPL-3.0-only",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "et",
+  "larghezza": 320,
+  "collegamenti": [
+   {
+    "testo": "Lähtekood",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 170,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Versiooni v0.18.1 käsud",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Väljalasked",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 174,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Teata veast",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 285,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Kaastööjuhend",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 197,
+    "sinistra": 100,
+    "fuori": true,
+    "scorre": false
+   },
+   {
+    "testo": "Litsents GPL-3.0-only",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": true
+ },
+ {
+  "lingua": "fi",
+  "larghezza": 320,
+  "collegamenti": [
+   {
+    "testo": "Lähdekoodi",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 177,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Version v0.18.1 komento-ohje",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Julkaisut",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 158,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Ilmoita ongelmasta",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Osallistumisohje",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 204,
+    "sinistra": 100,
+    "fuori": true,
+    "scorre": false
+   },
+   {
+    "testo": "GPL-3.0-only-lisenssi",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": true
+ },
+ {
+  "lingua": "fr",
+  "larghezza": 320,
+  "collegamenti": [
+   {
+    "testo": "Code source",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 183,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Référence des commandes v0.18.1",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Versions publiées",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 192,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Signaler un problème",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Guide de contribution",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 192,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licence GPL-3.0-only",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "ga",
+  "larghezza": 320,
+  "collegamenti": [
+   {
+    "testo": "Cód foinseach",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 192,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Treoir na n-orduithe do v0.18.1",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Leaganacha foilsithe",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 192,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Tuairiscigh fadhb",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Treoir do rannpháirtithe",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 192,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Ceadúnas GPL-3.0-only",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "hr",
+  "larghezza": 320,
+  "collegamenti": [
+   {
+    "testo": "Izvorni kôd",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 173,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Pregled naredbi za v0.18.1",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Izdanja",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 148,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Prijava problema",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Upute za doprinos projektu",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 192,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licencija GPL-3.0-only",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "hu",
+  "larghezza": 320,
+  "collegamenti": [
+   {
+    "testo": "Forráskód",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 165,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "A v0.18.1 parancsai",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Kiadások",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 160,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Hibajelentés",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 288,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Útmutató közreműködőknek",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 222,
+    "sinistra": 100,
+    "fuori": true,
+    "scorre": false
+   },
+   {
+    "testo": "GPL-3.0-only licenc",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": true
+ },
+ {
+  "lingua": "it",
+  "larghezza": 320,
+  "collegamenti": [
+   {
+    "testo": "Codice sorgente",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 192,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Guida ai comandi v0.18.1",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Versioni pubblicate",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 192,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Segnala un problema",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Guida per contribuire",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 192,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licenza GPL-3.0-only",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "lt",
+  "larghezza": 320,
+  "collegamenti": [
+   {
+    "testo": "Pirminis kodas",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 192,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "v0.18.1 komandų žinynas",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Laidos",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 143,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Pranešti apie problemą",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Kaip prisidėti",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 185,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "GPL-3.0-only licencija",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "lv",
+  "larghezza": 320,
+  "collegamenti": [
+   {
+    "testo": "Pirmkods",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 161,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "v0.18.1 komandu uzziņa",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Laidieni",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 150,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Ziņot par problēmu",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Kā piedalīties projektā",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 192,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "GPL-3.0-only licence",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "mt",
+  "larghezza": 320,
+  "collegamenti": [
+   {
+    "testo": "Kodiċi sors",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 170,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Referenza tal-kmandi ta’ v0.18.1",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Verżjonijiet ippubblikati",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 192,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Irrapporta problema",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Gwida għall-kontributuri",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 192,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Liċenzja GPL-3.0-only",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "nl",
+  "larghezza": 320,
+  "collegamenti": [
+   {
+    "testo": "Broncode",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 163,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Opdrachtenoverzicht voor v0.18.1",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 348,
+    "sinistra": 208,
+    "fuori": true,
+    "scorre": false
+   },
+   {
+    "testo": "Releases",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 158,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Probleem melden",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Bijdragen aan het project",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 192,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "GPL-3.0-only-licentie",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": true
+ },
+ {
+  "lingua": "pl",
+  "larghezza": 320,
+  "collegamenti": [
+   {
+    "testo": "Kod źródłowy",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 189,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Opis poleceń v0.18.1",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Wydania",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 158,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Zgłoś problem",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Jak włączyć się w projekt",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 192,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licencja GPL-3.0-only",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "pt",
+  "larghezza": 320,
+  "collegamenti": [
+   {
+    "testo": "Código-fonte",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 187,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Referência de comandos da versão v0.18.1",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Versões publicadas",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 192,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Comunicar um problema",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Guia de contribuição",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 192,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licença GPL-3.0-only",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "ro",
+  "larghezza": 320,
+  "collegamenti": [
+   {
+    "testo": "Cod sursă",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 166,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Ghidul comenzilor pentru v0.18.1",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Versiuni publicate",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 192,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Raportează o problemă",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Ghid pentru contribuții",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 192,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licența GPL-3.0-only",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "sk",
+  "larghezza": 320,
+  "collegamenti": [
+   {
+    "testo": "Zdrojový kód",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 187,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Prehľad príkazov v0.18.1",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Vydané verzie",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 192,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Nahlásiť problém",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Ako prispieť",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 179,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licencia GPL-3.0-only",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "sl",
+  "larghezza": 320,
+  "collegamenti": [
+   {
+    "testo": "Izvorna koda",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 186,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Pregled ukazov za v0.18.1",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Izdaje",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 140,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Prijava težave",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Navodila za sodelovanje",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 192,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licenca GPL-3.0-only",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "sv",
+  "larghezza": 320,
+  "collegamenti": [
+   {
+    "testo": "Källkod",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 148,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Kommandoreferens för v0.18.1",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 335,
+    "sinistra": 208,
+    "fuori": true,
+    "scorre": false
+   },
+   {
+    "testo": "Utgåvor",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 153,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Rapportera ett problem",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Guide för medverkande",
+    "cella": [
+     100,
+     192
+    ],
+    "destra": 192,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licens GPL-3.0-only",
+    "cella": [
+     208,
+     300
+    ],
+    "destra": 300,
+    "sinistra": 208,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": true
+ },
+ {
+  "lingua": "bg",
+  "larghezza": 340,
+  "collegamenti": [
+   {
+    "testo": "Изходен код",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 188,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Справочник за командите във v0.18.1",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Издания",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 159,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Съобщаване за проблем",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Ръководство за сътрудници",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 202,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Лиценз GPL-3.0-only",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "cs",
+  "larghezza": 340,
+  "collegamenti": [
+   {
+    "testo": "Zdrojový kód",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 187,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Přehled příkazů v0.18.1",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Vydané verze",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 192,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Nahlásit problém",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Jak přispět",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 174,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licence GPL-3.0-only",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "da",
+  "larghezza": 340,
+  "collegamenti": [
+   {
+    "testo": "Kildekode",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 165,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Kommandooversigt for v0.18.1",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 344,
+    "sinistra": 218,
+    "fuori": true,
+    "scorre": false
+   },
+   {
+    "testo": "Udgivelser",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 170,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Rapportér et problem",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Vejledning til bidragydere",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 202,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licens GPL-3.0-only",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": true
+ },
+ {
+  "lingua": "de",
+  "larghezza": 340,
+  "collegamenti": [
+   {
+    "testo": "Quellcode",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 166,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Befehlsreferenz für v0.18.1",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 321,
+    "sinistra": 218,
+    "fuori": true,
+    "scorre": false
+   },
+   {
+    "testo": "Veröffentlichungen",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 223,
+    "sinistra": 100,
+    "fuori": true,
+    "scorre": false
+   },
+   {
+    "testo": "Problem melden",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Leitfaden für Mitwirkende",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 202,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Lizenz GPL-3.0-only",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": true
+ },
+ {
+  "lingua": "el",
+  "larghezza": 340,
+  "collegamenti": [
+   {
+    "testo": "Πηγαίος κώδικας",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 202,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Εντολές της έκδοσης v0.18.1",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Εκδόσεις",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 160,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Αναφορά προβλήματος",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Οδηγός συνεισφοράς",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 202,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Άδεια GPL-3.0-only",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "en",
+  "larghezza": 340,
+  "collegamenti": [
+   {
+    "testo": "Source code",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 183,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "v0.18.1 command reference",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Releases",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 158,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Report an issue",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 319,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Contributing guide",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 202,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "GPL-3.0-only license",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "es",
+  "larghezza": 340,
+  "collegamenti": [
+   {
+    "testo": "Código fuente",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 193,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Referencia de comandos de v0.18.1",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Versiones",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 163,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Informar de un problema",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Guía de contribución",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 202,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licencia GPL-3.0-only",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "et",
+  "larghezza": 340,
+  "collegamenti": [
+   {
+    "testo": "Lähtekood",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 170,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Versiooni v0.18.1 käsud",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Väljalasked",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 174,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Teata veast",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 295,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Kaastööjuhend",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 197,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Litsents GPL-3.0-only",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "fi",
+  "larghezza": 340,
+  "collegamenti": [
+   {
+    "testo": "Lähdekoodi",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 177,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Version v0.18.1 komento-ohje",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Julkaisut",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 158,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Ilmoita ongelmasta",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Osallistumisohje",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 204,
+    "sinistra": 100,
+    "fuori": true,
+    "scorre": false
+   },
+   {
+    "testo": "GPL-3.0-only-lisenssi",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": true
+ },
+ {
+  "lingua": "fr",
+  "larghezza": 340,
+  "collegamenti": [
+   {
+    "testo": "Code source",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 183,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Référence des commandes v0.18.1",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Versions publiées",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 202,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Signaler un problème",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Guide de contribution",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 202,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licence GPL-3.0-only",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "ga",
+  "larghezza": 340,
+  "collegamenti": [
+   {
+    "testo": "Cód foinseach",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 194,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Treoir na n-orduithe do v0.18.1",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Leaganacha foilsithe",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 202,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Tuairiscigh fadhb",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Treoir do rannpháirtithe",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 202,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Ceadúnas GPL-3.0-only",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "hr",
+  "larghezza": 340,
+  "collegamenti": [
+   {
+    "testo": "Izvorni kôd",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 173,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Pregled naredbi za v0.18.1",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Izdanja",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 148,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Prijava problema",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Upute za doprinos projektu",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 202,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licencija GPL-3.0-only",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "hu",
+  "larghezza": 340,
+  "collegamenti": [
+   {
+    "testo": "Forráskód",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 165,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "A v0.18.1 parancsai",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Kiadások",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 160,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Hibajelentés",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 298,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Útmutató közreműködőknek",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 222,
+    "sinistra": 100,
+    "fuori": true,
+    "scorre": false
+   },
+   {
+    "testo": "GPL-3.0-only licenc",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": true
+ },
+ {
+  "lingua": "it",
+  "larghezza": 340,
+  "collegamenti": [
+   {
+    "testo": "Codice sorgente",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 202,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Guida ai comandi v0.18.1",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Versioni pubblicate",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 202,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Segnala un problema",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Guida per contribuire",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 202,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licenza GPL-3.0-only",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "lt",
+  "larghezza": 340,
+  "collegamenti": [
+   {
+    "testo": "Pirminis kodas",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 194,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "v0.18.1 komandų žinynas",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Laidos",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 143,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Pranešti apie problemą",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Kaip prisidėti",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 185,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "GPL-3.0-only licencija",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "lv",
+  "larghezza": 340,
+  "collegamenti": [
+   {
+    "testo": "Pirmkods",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 161,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "v0.18.1 komandu uzziņa",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Laidieni",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 150,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Ziņot par problēmu",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Kā piedalīties projektā",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 202,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "GPL-3.0-only licence",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "mt",
+  "larghezza": 340,
+  "collegamenti": [
+   {
+    "testo": "Kodiċi sors",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 170,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Referenza tal-kmandi ta’ v0.18.1",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Verżjonijiet ippubblikati",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 202,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Irrapporta problema",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Gwida għall-kontributuri",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 202,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Liċenzja GPL-3.0-only",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "nl",
+  "larghezza": 340,
+  "collegamenti": [
+   {
+    "testo": "Broncode",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 163,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Opdrachtenoverzicht voor v0.18.1",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 358,
+    "sinistra": 218,
+    "fuori": true,
+    "scorre": false
+   },
+   {
+    "testo": "Releases",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 158,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Probleem melden",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Bijdragen aan het project",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 202,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "GPL-3.0-only-licentie",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": true
+ },
+ {
+  "lingua": "pl",
+  "larghezza": 340,
+  "collegamenti": [
+   {
+    "testo": "Kod źródłowy",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 189,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Opis poleceń v0.18.1",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Wydania",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 158,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Zgłoś problem",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 312,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Jak włączyć się w projekt",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 202,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licencja GPL-3.0-only",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "pt",
+  "larghezza": 340,
+  "collegamenti": [
+   {
+    "testo": "Código-fonte",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 187,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Referência de comandos da versão v0.18.1",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Versões publicadas",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 202,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Comunicar um problema",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Guia de contribuição",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 202,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licença GPL-3.0-only",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "ro",
+  "larghezza": 340,
+  "collegamenti": [
+   {
+    "testo": "Cod sursă",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 166,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Ghidul comenzilor pentru v0.18.1",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Versiuni publicate",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 202,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Raportează o problemă",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Ghid pentru contribuții",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 202,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licența GPL-3.0-only",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "sk",
+  "larghezza": 340,
+  "collegamenti": [
+   {
+    "testo": "Zdrojový kód",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 187,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Prehľad príkazov v0.18.1",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Vydané verzie",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 195,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Nahlásiť problém",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Ako prispieť",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 179,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licencia GPL-3.0-only",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "sl",
+  "larghezza": 340,
+  "collegamenti": [
+   {
+    "testo": "Izvorna koda",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 186,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Pregled ukazov za v0.18.1",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Izdaje",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 140,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Prijava težave",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 311,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Navodila za sodelovanje",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 202,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licenca GPL-3.0-only",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "sv",
+  "larghezza": 340,
+  "collegamenti": [
+   {
+    "testo": "Källkod",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 148,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Kommandoreferens för v0.18.1",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 345,
+    "sinistra": 218,
+    "fuori": true,
+    "scorre": false
+   },
+   {
+    "testo": "Utgåvor",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 153,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Rapportera ett problem",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Guide för medverkande",
+    "cella": [
+     100,
+     202
+    ],
+    "destra": 202,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licens GPL-3.0-only",
+    "cella": [
+     218,
+     320
+    ],
+    "destra": 320,
+    "sinistra": 218,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": true
+ },
+ {
+  "lingua": "bg",
+  "larghezza": 360,
+  "collegamenti": [
+   {
+    "testo": "Изходен код",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 188,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Справочник за командите във v0.18.1",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Издания",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 159,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Съобщаване за проблем",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Ръководство за сътрудници",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 212,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Лиценз GPL-3.0-only",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "cs",
+  "larghezza": 360,
+  "collegamenti": [
+   {
+    "testo": "Zdrojový kód",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 187,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Přehled příkazů v0.18.1",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Vydané verze",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 192,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Nahlásit problém",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 339,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Jak přispět",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 174,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licence GPL-3.0-only",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "da",
+  "larghezza": 360,
+  "collegamenti": [
+   {
+    "testo": "Kildekode",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 165,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Kommandooversigt for v0.18.1",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 354,
+    "sinistra": 228,
+    "fuori": true,
+    "scorre": false
+   },
+   {
+    "testo": "Udgivelser",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 170,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Rapportér et problem",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Vejledning til bidragydere",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 212,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licens GPL-3.0-only",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": true
+ },
+ {
+  "lingua": "de",
+  "larghezza": 360,
+  "collegamenti": [
+   {
+    "testo": "Quellcode",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 166,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Befehlsreferenz für v0.18.1",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Veröffentlichungen",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 223,
+    "sinistra": 100,
+    "fuori": true,
+    "scorre": false
+   },
+   {
+    "testo": "Problem melden",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 334,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Leitfaden für Mitwirkende",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 212,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Lizenz GPL-3.0-only",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": true
+ },
+ {
+  "lingua": "el",
+  "larghezza": 360,
+  "collegamenti": [
+   {
+    "testo": "Πηγαίος κώδικας",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 212,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Εντολές της έκδοσης v0.18.1",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Εκδόσεις",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 160,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Αναφορά προβλήματος",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Οδηγός συνεισφοράς",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 212,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Άδεια GPL-3.0-only",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "en",
+  "larghezza": 360,
+  "collegamenti": [
+   {
+    "testo": "Source code",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 183,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "v0.18.1 command reference",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Releases",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 158,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Report an issue",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 329,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Contributing guide",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 212,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "GPL-3.0-only license",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "es",
+  "larghezza": 360,
+  "collegamenti": [
+   {
+    "testo": "Código fuente",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 193,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Referencia de comandos de v0.18.1",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Versiones",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 163,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Informar de un problema",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Guía de contribución",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 212,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licencia GPL-3.0-only",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "et",
+  "larghezza": 360,
+  "collegamenti": [
+   {
+    "testo": "Lähtekood",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 170,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Versiooni v0.18.1 käsud",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Väljalasked",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 174,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Teata veast",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 305,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Kaastööjuhend",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 197,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Litsents GPL-3.0-only",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "fi",
+  "larghezza": 360,
+  "collegamenti": [
+   {
+    "testo": "Lähdekoodi",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 177,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Version v0.18.1 komento-ohje",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Julkaisut",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 158,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Ilmoita ongelmasta",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Osallistumisohje",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 204,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "GPL-3.0-only-lisenssi",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "fr",
+  "larghezza": 360,
+  "collegamenti": [
+   {
+    "testo": "Code source",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 183,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Référence des commandes v0.18.1",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Versions publiées",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 212,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Signaler un problème",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Guide de contribution",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 212,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licence GPL-3.0-only",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "ga",
+  "larghezza": 360,
+  "collegamenti": [
+   {
+    "testo": "Cód foinseach",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 194,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Treoir na n-orduithe do v0.18.1",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Leaganacha foilsithe",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 212,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Tuairiscigh fadhb",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Treoir do rannpháirtithe",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 212,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Ceadúnas GPL-3.0-only",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "hr",
+  "larghezza": 360,
+  "collegamenti": [
+   {
+    "testo": "Izvorni kôd",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 173,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Pregled naredbi za v0.18.1",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Izdanja",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 148,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Prijava problema",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 338,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Upute za doprinos projektu",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 212,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licencija GPL-3.0-only",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "hu",
+  "larghezza": 360,
+  "collegamenti": [
+   {
+    "testo": "Forráskód",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 165,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "A v0.18.1 parancsai",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Kiadások",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 160,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Hibajelentés",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 308,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Útmutató közreműködőknek",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 222,
+    "sinistra": 100,
+    "fuori": true,
+    "scorre": false
+   },
+   {
+    "testo": "GPL-3.0-only licenc",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": true
+ },
+ {
+  "lingua": "it",
+  "larghezza": 360,
+  "collegamenti": [
+   {
+    "testo": "Codice sorgente",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 208,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Guida ai comandi v0.18.1",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Versioni pubblicate",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 212,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Segnala un problema",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Guida per contribuire",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 212,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licenza GPL-3.0-only",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "lt",
+  "larghezza": 360,
+  "collegamenti": [
+   {
+    "testo": "Pirminis kodas",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 194,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "v0.18.1 komandų žinynas",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Laidos",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 143,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Pranešti apie problemą",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Kaip prisidėti",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 185,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "GPL-3.0-only licencija",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "lv",
+  "larghezza": 360,
+  "collegamenti": [
+   {
+    "testo": "Pirmkods",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 161,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "v0.18.1 komandu uzziņa",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Laidieni",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 150,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Ziņot par problēmu",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Kā piedalīties projektā",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 212,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "GPL-3.0-only licence",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "mt",
+  "larghezza": 360,
+  "collegamenti": [
+   {
+    "testo": "Kodiċi sors",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 170,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Referenza tal-kmandi ta’ v0.18.1",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Verżjonijiet ippubblikati",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 212,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Irrapporta problema",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Gwida għall-kontributuri",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 212,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Liċenzja GPL-3.0-only",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "nl",
+  "larghezza": 360,
+  "collegamenti": [
+   {
+    "testo": "Broncode",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 163,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Opdrachtenoverzicht voor v0.18.1",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 368,
+    "sinistra": 228,
+    "fuori": true,
+    "scorre": false
+   },
+   {
+    "testo": "Releases",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 158,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Probleem melden",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Bijdragen aan het project",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 212,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "GPL-3.0-only-licentie",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": true
+ },
+ {
+  "lingua": "pl",
+  "larghezza": 360,
+  "collegamenti": [
+   {
+    "testo": "Kod źródłowy",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 189,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Opis poleceń v0.18.1",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Wydania",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 158,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Zgłoś problem",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 322,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Jak włączyć się w projekt",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 212,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licencja GPL-3.0-only",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "pt",
+  "larghezza": 360,
+  "collegamenti": [
+   {
+    "testo": "Código-fonte",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 187,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Referência de comandos da versão v0.18.1",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Versões publicadas",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 212,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Comunicar um problema",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Guia de contribuição",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 212,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licença GPL-3.0-only",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "ro",
+  "larghezza": 360,
+  "collegamenti": [
+   {
+    "testo": "Cod sursă",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 166,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Ghidul comenzilor pentru v0.18.1",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Versiuni publicate",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 212,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Raportează o problemă",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Ghid pentru contribuții",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 212,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licența GPL-3.0-only",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "sk",
+  "larghezza": 360,
+  "collegamenti": [
+   {
+    "testo": "Zdrojový kód",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 187,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Prehľad príkazov v0.18.1",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Vydané verzie",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 195,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Nahlásiť problém",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 339,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Ako prispieť",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 179,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licencia GPL-3.0-only",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "sl",
+  "larghezza": 360,
+  "collegamenti": [
+   {
+    "testo": "Izvorna koda",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 186,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Pregled ukazov za v0.18.1",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Izdaje",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 140,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Prijava težave",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 321,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Navodila za sodelovanje",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 212,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licenca GPL-3.0-only",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "sv",
+  "larghezza": 360,
+  "collegamenti": [
+   {
+    "testo": "Källkod",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 148,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Kommandoreferens för v0.18.1",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 355,
+    "sinistra": 228,
+    "fuori": true,
+    "scorre": false
+   },
+   {
+    "testo": "Utgåvor",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 153,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Rapportera ett problem",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Guide för medverkande",
+    "cella": [
+     100,
+     212
+    ],
+    "destra": 212,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licens GPL-3.0-only",
+    "cella": [
+     228,
+     340
+    ],
+    "destra": 340,
+    "sinistra": 228,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": true
+ },
+ {
+  "lingua": "bg",
+  "larghezza": 390,
+  "collegamenti": [
+   {
+    "testo": "Изходен код",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 188,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Справочник за командите във v0.18.1",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Издания",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 159,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Съобщаване за проблем",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Ръководство за сътрудници",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 227,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Лиценз GPL-3.0-only",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "cs",
+  "larghezza": 390,
+  "collegamenti": [
+   {
+    "testo": "Zdrojový kód",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 187,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Přehled příkazů v0.18.1",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Vydané verze",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 192,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Nahlásit problém",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 354,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Jak přispět",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 174,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licence GPL-3.0-only",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "da",
+  "larghezza": 390,
+  "collegamenti": [
+   {
+    "testo": "Kildekode",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 165,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Kommandooversigt for v0.18.1",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Udgivelser",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 170,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Rapportér et problem",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Vejledning til bidragydere",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 227,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licens GPL-3.0-only",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "de",
+  "larghezza": 390,
+  "collegamenti": [
+   {
+    "testo": "Quellcode",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 166,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Befehlsreferenz für v0.18.1",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Veröffentlichungen",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 223,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Problem melden",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 349,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Leitfaden für Mitwirkende",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 227,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Lizenz GPL-3.0-only",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "el",
+  "larghezza": 390,
+  "collegamenti": [
+   {
+    "testo": "Πηγαίος κώδικας",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 213,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Εντολές της έκδοσης v0.18.1",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Εκδόσεις",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 160,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Αναφορά προβλήματος",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Οδηγός συνεισφοράς",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 227,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Άδεια GPL-3.0-only",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "en",
+  "larghezza": 390,
+  "collegamenti": [
+   {
+    "testo": "Source code",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 183,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "v0.18.1 command reference",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Releases",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 158,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Report an issue",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 344,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Contributing guide",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 222,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "GPL-3.0-only license",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "es",
+  "larghezza": 390,
+  "collegamenti": [
+   {
+    "testo": "Código fuente",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 193,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Referencia de comandos de v0.18.1",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Versiones",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 163,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Informar de un problema",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Guía de contribución",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 227,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licencia GPL-3.0-only",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "et",
+  "larghezza": 390,
+  "collegamenti": [
+   {
+    "testo": "Lähtekood",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 170,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Versiooni v0.18.1 käsud",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Väljalasked",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 174,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Teata veast",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 320,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Kaastööjuhend",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 197,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Litsents GPL-3.0-only",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "fi",
+  "larghezza": 390,
+  "collegamenti": [
+   {
+    "testo": "Lähdekoodi",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 177,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Version v0.18.1 komento-ohje",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Julkaisut",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 158,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Ilmoita ongelmasta",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 366,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Osallistumisohje",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 204,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "GPL-3.0-only-lisenssi",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "fr",
+  "larghezza": 390,
+  "collegamenti": [
+   {
+    "testo": "Code source",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 183,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Référence des commandes v0.18.1",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Versions publiées",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 214,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Signaler un problème",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Guide de contribution",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 227,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licence GPL-3.0-only",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "ga",
+  "larghezza": 390,
+  "collegamenti": [
+   {
+    "testo": "Cód foinseach",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 194,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Treoir na n-orduithe do v0.18.1",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Leaganacha foilsithe",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 227,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Tuairiscigh fadhb",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 356,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Treoir do rannpháirtithe",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 227,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Ceadúnas GPL-3.0-only",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "hr",
+  "larghezza": 390,
+  "collegamenti": [
+   {
+    "testo": "Izvorni kôd",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 173,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Pregled naredbi za v0.18.1",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Izdanja",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 148,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Prijava problema",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 353,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Upute za doprinos projektu",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 227,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licencija GPL-3.0-only",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "hu",
+  "larghezza": 390,
+  "collegamenti": [
+   {
+    "testo": "Forráskód",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 165,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "A v0.18.1 parancsai",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 369,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Kiadások",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 160,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Hibajelentés",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 323,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Útmutató közreműködőknek",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 227,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "GPL-3.0-only licenc",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "it",
+  "larghezza": 390,
+  "collegamenti": [
+   {
+    "testo": "Codice sorgente",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 208,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Guida ai comandi v0.18.1",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Versioni pubblicate",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 225,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Segnala un problema",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Guida per contribuire",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 227,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licenza GPL-3.0-only",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "lt",
+  "larghezza": 390,
+  "collegamenti": [
+   {
+    "testo": "Pirminis kodas",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 194,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "v0.18.1 komandų žinynas",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Laidos",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 143,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Pranešti apie problemą",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Kaip prisidėti",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 185,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "GPL-3.0-only licencija",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "lv",
+  "larghezza": 390,
+  "collegamenti": [
+   {
+    "testo": "Pirmkods",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 161,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "v0.18.1 komandu uzziņa",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Laidieni",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 150,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Ziņot par problēmu",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 368,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Kā piedalīties projektā",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 227,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "GPL-3.0-only licence",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "mt",
+  "larghezza": 390,
+  "collegamenti": [
+   {
+    "testo": "Kodiċi sors",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 170,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Referenza tal-kmandi ta’ v0.18.1",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Verżjonijiet ippubblikati",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 227,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Irrapporta problema",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Gwida għall-kontributuri",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 227,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Liċenzja GPL-3.0-only",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "nl",
+  "larghezza": 390,
+  "collegamenti": [
+   {
+    "testo": "Broncode",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 163,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Opdrachtenoverzicht voor v0.18.1",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 383,
+    "sinistra": 243,
+    "fuori": true,
+    "scorre": false
+   },
+   {
+    "testo": "Releases",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 158,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Probleem melden",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 357,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Bijdragen aan het project",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 227,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "GPL-3.0-only-licentie",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": true
+ },
+ {
+  "lingua": "pl",
+  "larghezza": 390,
+  "collegamenti": [
+   {
+    "testo": "Kod źródłowy",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 189,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Opis poleceń v0.18.1",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Wydania",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 158,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Zgłoś problem",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 337,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Jak włączyć się w projekt",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 227,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licencja GPL-3.0-only",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "pt",
+  "larghezza": 390,
+  "collegamenti": [
+   {
+    "testo": "Código-fonte",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 187,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Referência de comandos da versão v0.18.1",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Versões publicadas",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 227,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Comunicar um problema",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Guia de contribuição",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 227,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licença GPL-3.0-only",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "ro",
+  "larghezza": 390,
+  "collegamenti": [
+   {
+    "testo": "Cod sursă",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 166,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Ghidul comenzilor pentru v0.18.1",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Versiuni publicate",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 216,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Raportează o problemă",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Ghid pentru contribuții",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 227,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licența GPL-3.0-only",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "sk",
+  "larghezza": 390,
+  "collegamenti": [
+   {
+    "testo": "Zdrojový kód",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 187,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Prehľad príkazov v0.18.1",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Vydané verzie",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 195,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Nahlásiť problém",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 354,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Ako prispieť",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 179,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licencia GPL-3.0-only",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "sl",
+  "larghezza": 390,
+  "collegamenti": [
+   {
+    "testo": "Izvorna koda",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 186,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Pregled ukazov za v0.18.1",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Izdaje",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 140,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Prijava težave",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 336,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Navodila za sodelovanje",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 227,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licenca GPL-3.0-only",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "sv",
+  "larghezza": 390,
+  "collegamenti": [
+   {
+    "testo": "Källkod",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 148,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Kommandoreferens för v0.18.1",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Utgåvor",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 153,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Rapportera ett problem",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Guide för medverkande",
+    "cella": [
+     100,
+     227
+    ],
+    "destra": 227,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licens GPL-3.0-only",
+    "cella": [
+     243,
+     370
+    ],
+    "destra": 370,
+    "sinistra": 243,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "bg",
+  "larghezza": 430,
+  "collegamenti": [
+   {
+    "testo": "Изходен код",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 188,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Справочник за командите във v0.18.1",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 410,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Издания",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 159,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Съобщаване за проблем",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 410,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Ръководство за сътрудници",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 247,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Лиценз GPL-3.0-only",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 403,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "cs",
+  "larghezza": 430,
+  "collegamenti": [
+   {
+    "testo": "Zdrojový kód",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 187,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Přehled příkazů v0.18.1",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 410,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Vydané verze",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 192,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Nahlásit problém",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 374,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Jak přispět",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 174,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licence GPL-3.0-only",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 405,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "da",
+  "larghezza": 430,
+  "collegamenti": [
+   {
+    "testo": "Kildekode",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 165,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Kommandooversigt for v0.18.1",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 410,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Udgivelser",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 170,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Rapportér et problem",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 404,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Vejledning til bidragydere",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 247,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licens GPL-3.0-only",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 396,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "de",
+  "larghezza": 430,
+  "collegamenti": [
+   {
+    "testo": "Quellcode",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 166,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Befehlsreferenz für v0.18.1",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 410,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Veröffentlichungen",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 223,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Problem melden",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 369,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Leitfaden für Mitwirkende",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 247,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Lizenz GPL-3.0-only",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 397,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "el",
+  "larghezza": 430,
+  "collegamenti": [
+   {
+    "testo": "Πηγαίος κώδικας",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 213,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Εντολές της έκδοσης v0.18.1",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 410,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Εκδόσεις",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 160,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Αναφορά προβλήματος",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 410,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Οδηγός συνεισφοράς",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 245,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Άδεια GPL-3.0-only",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 392,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "en",
+  "larghezza": 430,
+  "collegamenti": [
+   {
+    "testo": "Source code",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 183,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "v0.18.1 command reference",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 410,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Releases",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 158,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Report an issue",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 364,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Contributing guide",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 222,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "GPL-3.0-only license",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 399,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "es",
+  "larghezza": 430,
+  "collegamenti": [
+   {
+    "testo": "Código fuente",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 193,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Referencia de comandos de v0.18.1",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 410,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Versiones",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 163,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Informar de un problema",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 410,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Guía de contribución",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 235,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licencia GPL-3.0-only",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 408,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "et",
+  "larghezza": 430,
+  "collegamenti": [
+   {
+    "testo": "Lähtekood",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 170,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Versiooni v0.18.1 käsud",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 410,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Väljalasked",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 174,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Teata veast",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 340,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Kaastööjuhend",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 197,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Litsents GPL-3.0-only",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 405,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "fi",
+  "larghezza": 430,
+  "collegamenti": [
+   {
+    "testo": "Lähdekoodi",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 177,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Version v0.18.1 komento-ohje",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 410,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Julkaisut",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 158,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Ilmoita ongelmasta",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 386,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Osallistumisohje",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 204,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "GPL-3.0-only-lisenssi",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 401,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "fr",
+  "larghezza": 430,
+  "collegamenti": [
+   {
+    "testo": "Code source",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 183,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Référence des commandes v0.18.1",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 410,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Versions publiées",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 214,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Signaler un problème",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 402,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Guide de contribution",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 241,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licence GPL-3.0-only",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 405,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "ga",
+  "larghezza": 430,
+  "collegamenti": [
+   {
+    "testo": "Cód foinseach",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 194,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Treoir na n-orduithe do v0.18.1",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 410,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Leaganacha foilsithe",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 235,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Tuairiscigh fadhb",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 376,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Treoir do rannpháirtithe",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 247,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Ceadúnas GPL-3.0-only",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 410,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "hr",
+  "larghezza": 430,
+  "collegamenti": [
+   {
+    "testo": "Izvorni kôd",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 173,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Pregled naredbi za v0.18.1",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 410,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Izdanja",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 148,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Prijava problema",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 373,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Upute za doprinos projektu",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 247,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licencija GPL-3.0-only",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 410,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "hu",
+  "larghezza": 430,
+  "collegamenti": [
+   {
+    "testo": "Forráskód",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 165,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "A v0.18.1 parancsai",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 389,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Kiadások",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 160,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Hibajelentés",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 343,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Útmutató közreműködőknek",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 247,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "GPL-3.0-only licenc",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 392,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "it",
+  "larghezza": 430,
+  "collegamenti": [
+   {
+    "testo": "Codice sorgente",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 208,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Guida ai comandi v0.18.1",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 410,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Versioni pubblicate",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 225,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Segnala un problema",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 402,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Guida per contribuire",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 238,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licenza GPL-3.0-only",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 405,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "lt",
+  "larghezza": 430,
+  "collegamenti": [
+   {
+    "testo": "Pirminis kodas",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 194,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "v0.18.1 komandų žinynas",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 410,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Laidos",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 143,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Pranešti apie problemą",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 410,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Kaip prisidėti",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 185,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "GPL-3.0-only licencija",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 406,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "lv",
+  "larghezza": 430,
+  "collegamenti": [
+   {
+    "testo": "Pirmkods",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 161,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "v0.18.1 komandu uzziņa",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 410,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Laidieni",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 150,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Ziņot par problēmu",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 388,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Kā piedalīties projektā",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 247,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "GPL-3.0-only licence",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 400,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "mt",
+  "larghezza": 430,
+  "collegamenti": [
+   {
+    "testo": "Kodiċi sors",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 170,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Referenza tal-kmandi ta’ v0.18.1",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 410,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Verżjonijiet ippubblikati",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 247,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Irrapporta problema",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 395,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Gwida għall-kontributuri",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 247,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Liċenzja GPL-3.0-only",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 408,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "nl",
+  "larghezza": 430,
+  "collegamenti": [
+   {
+    "testo": "Broncode",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 163,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Opdrachtenoverzicht voor v0.18.1",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 410,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Releases",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 158,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Probleem melden",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 377,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Bijdragen aan het project",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 247,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "GPL-3.0-only-licentie",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 401,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "pl",
+  "larghezza": 430,
+  "collegamenti": [
+   {
+    "testo": "Kod źródłowy",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 189,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Opis poleceń v0.18.1",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 397,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Wydania",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 158,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Zgłoś problem",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 357,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Jak włączyć się w projekt",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 247,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licencja GPL-3.0-only",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 408,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "pt",
+  "larghezza": 430,
+  "collegamenti": [
+   {
+    "testo": "Código-fonte",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 187,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Referência de comandos da versão v0.18.1",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 410,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Versões publicadas",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 228,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Comunicar um problema",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 410,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Guia de contribuição",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 235,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licença GPL-3.0-only",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 405,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "ro",
+  "larghezza": 430,
+  "collegamenti": [
+   {
+    "testo": "Cod sursă",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 166,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Ghidul comenzilor pentru v0.18.1",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 410,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Versiuni publicate",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 216,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Raportează o problemă",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 410,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Ghid pentru contribuții",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 246,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licența GPL-3.0-only",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 402,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "sk",
+  "larghezza": 430,
+  "collegamenti": [
+   {
+    "testo": "Zdrojový kód",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 187,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Prehľad príkazov v0.18.1",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 410,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Vydané verzie",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 195,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Nahlásiť problém",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 374,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Ako prispieť",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 179,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licencia GPL-3.0-only",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 408,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "sl",
+  "larghezza": 430,
+  "collegamenti": [
+   {
+    "testo": "Izvorna koda",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 186,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Pregled ukazov za v0.18.1",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 410,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Izdaje",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 140,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Prijava težave",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 356,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Navodila za sodelovanje",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 247,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licenca GPL-3.0-only",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 405,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ },
+ {
+  "lingua": "sv",
+  "larghezza": 430,
+  "collegamenti": [
+   {
+    "testo": "Källkod",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 148,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Kommandoreferens för v0.18.1",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 410,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Utgåvor",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 153,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Rapportera ett problem",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 410,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Guide för medverkande",
+    "cella": [
+     100,
+     247
+    ],
+    "destra": 247,
+    "sinistra": 100,
+    "fuori": false,
+    "scorre": false
+   },
+   {
+    "testo": "Licens GPL-3.0-only",
+    "cella": [
+     263,
+     410
+    ],
+    "destra": 396,
+    "sinistra": 263,
+    "fuori": false,
+    "scorre": false
+   }
+  ],
+  "guasto": false
+ }
+]

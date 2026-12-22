@@ -10,3 +10,11 @@ design/percorso/prove/
 
 # Task files of the behaviour benchmark are data, whatever their name
 !bench/comportamento/compiti/**/files/**
+# prove del sito del 21/12/2026: foto e video generati, pesanti (restano in locale)
+design/revisione-2026-12-21/costruzione/qa/
+design/revisione-2026-12-21/costruzione/esiti/
+design/revisione-2026-12-21/**/video/
+design/revisione-2026-12-21/costruzione/giro-2/
+design/revisione-2026-12-21/resa/sito-prova-*/
+design/revisione-2026-12-21/resa/partenza*/
+design/revisione-2026-12-21/**/*.mp4

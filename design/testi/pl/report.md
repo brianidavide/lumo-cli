@@ -44,3 +44,9 @@ Sprawdzono siedem bloków względem angielskiego źródła, w tym dwa nowe bloki
 ## Aggiornamento 20/12 (benchmark 0.18)
 
 Dwa zmienione bloki porównano ręcznie z angielskim źródłem. Sprawdzono cztery wiersze tabeli, osiem wartości liczbowych i oceny przyznane przez każdego z sędziów. Zachowano przecinki dziesiętne i dotychczasowe nazwy modeli. „Wpisane na stałe w kodzie pulpitu” oddaje znaczenie „hardcoded dashboard figures”. `controlli.py` nie obsługuje polskiego. Brak otwartych pytań.
+
+## Aggiornamento 21/12 (sito nuovo)
+
+Zachowano bezosobową formę etykiet. „Anonimowe prace” wskazują, że oceniający nie znają autora. Ręcznie sprawdzono opisy zadań, zasady zatwierdzania i rozróżnienie limitu planu od kredytów API.
+
+105/105 · Sprawdzono kolejność, polecenia, zmienne szablonu i liczbę słów. Tekst sprawdzono językowo ręcznie, ponieważ controlli.py nie obsługuje polskiego.

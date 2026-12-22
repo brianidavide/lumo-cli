@@ -1,0 +1,156 @@
+{
+ "video": "en-390-menu-chiudi.mp4",
+ "larghezza": 390,
+ "altezza": 844,
+ "fotogrammi": 14,
+ "durata": 3322,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 466,
+   "fine": 766,
+   "durata": 300,
+   "fotogrammi": 10,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.1676,
+   "quota_finale": 0.1676,
+   "transitorio": 0.0285,
+   "come": {
+    "salta": 0.715,
+    "sfuma": 0.222,
+    "altro": 0.063
+   },
+   "meta": 100,
+   "novanta": 234,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 134
+   },
+   "rettangolo": {
+    "x": 0.06875,
+    "y": 0.03564547206165703,
+    "l": 0.8020833333333334,
+    "a": 0.571290944123314
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 466,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 533,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 600,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 633,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 700,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 766,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "design/revisione-2026-12-21/giudizio/misure/mv-en-390-menu-chiudi/tratto-1.jpg"
+  },
+  {
+   "inizio": 2996,
+   "fine": 2996,
+   "durata": 0,
+   "fotogrammi": 1,
+   "intervallo": null,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.001,
+   "quota_finale": 0.001,
+   "transitorio": 0,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 0,
+   "novanta": 0,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.29375,
+    "y": 0.10211946050096339,
+    "l": 0.39166666666666666,
+    "a": 0.28998073217726394
+   },
+   "celle": [
+    {
+     "ms": 1996,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 2996,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "design/revisione-2026-12-21/giudizio/misure/mv-en-390-menu-chiudi/tratto-2.jpg"
+  },
+  {
+   "inizio": 3322,
+   "fine": 3322,
+   "durata": 0,
+   "fotogrammi": 1,
+   "intervallo": null,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0015,
+   "quota_finale": 0.0015,
+   "transitorio": 0,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 0,
+   "novanta": 0,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.12291666666666666,
+    "y": 0.10404624277456648,
+    "l": 0.7333333333333333,
+    "a": 0.4527938342967245
+   },
+   "celle": [
+    {
+     "ms": 2996,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 3322,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "design/revisione-2026-12-21/giudizio/misure/mv-en-390-menu-chiudi/tratto-3.jpg"
+  }
+ ]
+}

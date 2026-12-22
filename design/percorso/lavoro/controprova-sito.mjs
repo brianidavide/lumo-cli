@@ -23,10 +23,21 @@ const difetti = [
   ['FAQPage diversa dalla pagina', modifica('nl/index.html', (h) => h.replace(/"@type":"Question","name":"[^"]+"/, '"@type":"Question","name":"Altra domanda?"')), 'FAQPage'],
   ['lingua presente senza essere nella sitemap', modifica('sitemap.xml', (h) => h.replace(/\s*<url>\s*<loc>https:\/\/brianidavide\.github\.io\/lumo-cli\/sv\/<\/loc>[^]*?<\/url>/, '')), 'sitemap.xml'],
   ['collegamento di lingua sbagliato', modifica('de/index.html', (h) => h.replace('<a lang="fr" hreflang="fr" href="../fr/">', '<a lang="fr" hreflang="fr" href="../de/">')), 'porta alla pagina giusta'],
-  ['versione del programma non aggiornata', modifica('en/index.html' === '' ? 'index.html' : 'index.html', (h) => h.replace('"softwareVersion":"0.12.0"', '"softwareVersion":"0.4.0"')), 'softwareVersion'],
+  ['versione del programma non aggiornata', modifica('en/index.html' === '' ? 'index.html' : 'index.html', (h) => h.replace(/"softwareVersion":"[^"]+"/, '"softwareVersion":"0.4.0"')), 'softwareVersion'],
   ['testo in inglese in una pagina tradotta', modifica('ro/index.html', (h) => h.replace(/(<h1[^>]*>)[^]*?(<\/h1>)/, '$1<span class="titolo__nome">lumo-cli</span>, an unofficial terminal agent for Proton Lumo$2')), 'nella lingua'],
   ['404 con percorsi relativi (si rompe a ogni profondità)', modifica('404.html', (h) => h.replace(/href="\/lumo-cli\/assets\/pagina\.css"/, 'href="assets/pagina.css"')), '404.html'],
   ['sezione che manca in una lingua', modifica('lt/index.html', (h) => h.replace(/<section class="tratto tratto--superficie" aria-labelledby="benchmarktitle"[^]*?<\/section>/, '')), 'stessa struttura'],
+  // incarico 22: i difetti trovati guardando il sito nuovo, e i controlli che li vedono
+  ['{n} mostrato nell\'intestazione dei minuti', modifica('index.html', (h) => h.replace(/(<table class="lavoro">[^]*?<\/th><th scope="col">)[^<]*/, '$1Minutes per {n} tasks')), 'nessun modello'],
+  ['segnaposto di testo rimasto in una lingua', modifica('pl/index.html', (h) => h.replace('<p class="guida entra"', '<span class="segnaposto" data-testo="x">[[TESTO: da scrivere]]</span><p class="guida entra"')), 'segnaposto di testo'],
+  ['FAQPage con tre domande invece di undici', modifica('fr/index.html', (h) => h.replace(/(\{"@type":"Question"[^]*?\}\}),(\{"@type":"Question"[^]*?\}\}),(\{"@type":"Question"[^]*?\}\}),\{"@type":"Question"[^]*?\}\}(,\{"@type":"Question"[^]*?\}\})*\]/, '$1,$2,$3]')), 'tante domande'],
+  ['voto del benchmark che non è quello dei dati', (s) => { const f = join(s, 'assets/benchmark.json'); const d = JSON.parse(readFileSync(f, 'utf8')); d.agents.find((a) => a.key === 'lumo-cli').grade = 8.0; writeFileSync(f, JSON.stringify(d, null, 1)); }, 'benchmark mostra gli agenti'],
+  ['llms.txt con un voto di una serie vecchia', modifica('de/llms.txt', (h) => h.replace('8,6/10', '8,1/10').replace('Mittlerer Rang 2,2', 'Mittlerer Rang 2,2 · 7,9')), 'llms.txt'],
+  ['llms.txt senza la sezione dello stato', modifica('sv/llms.txt', (h) => h.replace(/\n## [^\n]+\n\n[^\n]*\n\n- lumo-cli v[^]*?(?=\n## )/, '')), 'sezione dello stato'],
+  ['collegamenti fissi della testata fuori dal landmark', modifica('de/index.html', (h) => h.replace(/(<nav class="menu"[^>]*>)\s*(<ul class="testata__fisse">[^]*?<\/ul>)/, '$2$1')), 'landmark «Page sections»'],
+  ['nome tecnico di un compito nella pagina', modifica('fr/index.html', (h) => h.replace(/(<span class="compiti__cosa">)/, '$1ambigua-clienti: ')), 'nomi tecnici dei compiti'],
+  ['storia del benchmark con un voto cambiato', modifica('es/index.html', (h) => h.replace(/(<li class="storia__voce[^"]*" style="--v:)[\d.]+/, '$16.1')), 'storia del benchmark'],
+  ['piede senza la parola più lunga (colonne a occhio)', modifica('da/index.html', (h) => h.replace(/ style="--colonna:[\d.]+"/, '')), '--colonna'],
 ];
 mkdirSync(resolve(dest), {recursive: true});
 let visti = 0;

@@ -439,7 +439,7 @@ Ocjena naslijepo
 
 ## status.unofficial
 
-Neslužbeni alat
+Neslužbeno
 
 ## status.link
 
@@ -593,6 +593,10 @@ Kôd za narudžbe prihvatio je vremenske oznake bez vremenske zone.
 
 Za cijelu je seriju lumo-cli trebao najviše vremena.
 
+## benchmark.roadmap.state.done
+
+Dovršeno
+
 ## benchmark.roadmap.state.doing
 
 U tijeku
@@ -603,7 +607,7 @@ Provjeriti brojke i tvrdnje u izvješćima prema izračunima.
 
 ## benchmark.roadmap.steps
 
-Skratiti trajanje dugih zadataka i smanjiti broj koraka.
+Manje poruka i kraće vrijeme izvođenja na testu.
 
 ## benchmark.roadmap.images
 
@@ -699,7 +703,7 @@ Kada koristiti
 
 ## quota.model.lumo-max
 
-Zadani model za rad na projektu.
+Zadani model za projekt.
 
 ## quota.model.lumo-lite
 
@@ -771,7 +775,7 @@ Nastavite spremljenu sesiju
 
 ## data.providers.title
 
-Ollama i pružatelji kompatibilni s OpenAI-jem
+Ollama, pružatelji kompatibilni s OpenAI-jem
 
 ## integrations.cmd.title
 
@@ -848,3 +852,43 @@ Generiranje slika ima zasebnu kvotu.
 ## benchmark.judges.label
 
 Odaberite ocjenjivače testa
+
+## benchmark.history.title
+
+Ocjene verzija lumo-cli-ja
+
+## benchmark.history.note
+
+Ocjenjivači su svaku verziju ocijenili naslijepo u zasebnoj seriji, a ocjene za isti rad razlikovale su se među serijama za najviše dvije desetine boda.
+
+## faq.limits.question
+
+Što može prekinuti zadatak?
+
+## faq.limits.answer
+
+Zadatak se može prekinuti kada se iscrpi dnevna kvota poruka paketa Lumo. Promjene usluge na koju se oslanja web-aplikacija Lumo također mogu prekinuti rad lumo-cli-ja.
+
+## faq.security.question
+
+Čemu lumo-cli može pristupiti?
+
+## faq.security.answer
+
+Lumo može čitati i uređivati datoteke te izvršavati naredbe ljuske bez izoliranog okruženja. Zadani način rada `ask` traži odobrenje prije izmjena i izvršavanja naredbi, a `plan` dopušta samo čitanje i pretraživanje.
+
+## faq.windows.question
+
+Radi li lumo-cli na Windowsima?
+
+## faq.windows.answer
+
+Da, [izvršna datoteka za Windows x64](#installtitle) radi bez Node.js-a. Zakazani zadaci dostupni su samo na Linuxu i macOS-u.
+
+## faq.compare.question
+
+Kako lumo-cli prolazi u usporedbi?
+
+## faq.compare.answer
+
+U [usporednom testiranju](#benchmarktitle) lumo-cli, Claude Code, Codex i Lumo Code rješavaju iste zadatke. Prikazane su ocjene svakog ocjenjivača i rezultati po zadatku.

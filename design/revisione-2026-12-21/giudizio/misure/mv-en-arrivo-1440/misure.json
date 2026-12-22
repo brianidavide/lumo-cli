@@ -1,0 +1,180 @@
+{
+ "video": "en-arrivo-1440.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 95,
+ "durata": 8910,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 606,
+   "fine": 3194,
+   "durata": 2588,
+   "fotogrammi": 65,
+   "intervallo": 34,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.9902,
+   "quota_finale": 0.9899,
+   "transitorio": 0.0004,
+   "come": {
+    "salta": 0.837,
+    "sfuma": 0.061,
+    "altro": 0.103
+   },
+   "meta": 0,
+   "novanta": 0,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 532
+   },
+   "rettangolo": {
+    "x": 0.008333333333333333,
+    "y": 0.006666666666666667,
+    "l": 0.9729166666666667,
+    "a": 0.9866666666666667
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 606,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1072,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1505,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2021,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2570,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3194,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "design/revisione-2026-12-21/giudizio/misure/mv-en-arrivo-1440/tratto-1.jpg"
+  },
+  {
+   "inizio": 4038,
+   "fine": 4255,
+   "durata": 217,
+   "fotogrammi": 3,
+   "intervallo": 117,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0037,
+   "quota_finale": 0.0037,
+   "transitorio": 0,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 0,
+   "novanta": 217,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.45208333333333334,
+    "y": 0.3233333333333333,
+    "l": 0.2,
+    "a": 0.07
+   },
+   "celle": [
+    {
+     "ms": 3938,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 4038,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 4138,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 4255,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "design/revisione-2026-12-21/giudizio/misure/mv-en-arrivo-1440/tratto-2.jpg"
+  },
+  {
+   "inizio": 4888,
+   "fine": 5321,
+   "durata": 433,
+   "fotogrammi": 5,
+   "intervallo": 116,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.011,
+   "quota_finale": 0.011,
+   "transitorio": 0,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 433,
+   "novanta": 433,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.45208333333333334,
+    "y": 0.37666666666666665,
+    "l": 0.4583333333333333,
+    "a": 0.15666666666666668
+   },
+   "celle": [
+    {
+     "ms": 4855,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 4888,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5005,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5105,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5221,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5321,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "design/revisione-2026-12-21/giudizio/misure/mv-en-arrivo-1440/tratto-3.jpg"
+  }
+ ]
+}

@@ -527,7 +527,7 @@ Contar los pedidos nocturnos según la fecha en Italia
 
 ## benchmark.task.codice-debug-log
 
-Corregir la importación de transferencias y añadir una prueba de regresión
+Reparar la importación de transferencias con una prueba de regresión
 
 ## benchmark.task.codice-feature
 
@@ -547,7 +547,7 @@ Elegir Node.js LTS según las fechas de soporte publicadas
 
 ## benchmark.task.web-css-fix
 
-Arreglar la web móvil del taller manteniendo la versión de escritorio
+Corregir la vista móvil del taller manteniendo la de escritorio
 
 ## benchmark.task.web-dashboard
 
@@ -593,6 +593,10 @@ El código de pedidos aceptaba marcas de tiempo sin zona horaria.
 
 En la serie completa, lumo-cli fue el más lento.
 
+## benchmark.roadmap.state.done
+
+Completado
+
 ## benchmark.roadmap.state.doing
 
 En curso
@@ -603,7 +607,7 @@ Contrastar las cifras y afirmaciones del informe con los cálculos.
 
 ## benchmark.roadmap.steps
 
-Reducir los pasos y el tiempo de las tareas largas.
+Menos mensajes y menos tiempo en la prueba.
 
 ## benchmark.roadmap.images
 
@@ -848,3 +852,43 @@ La generación de imágenes tiene una cuota aparte.
 ## benchmark.judges.label
 
 Selecciona los jueces
+
+## benchmark.history.title
+
+Notas por versión (lumo-cli)
+
+## benchmark.history.note
+
+Los jueces puntuaron a ciegas cada versión en su propia serie y la nota de un mismo trabajo varió hasta dos décimas de punto entre series.
+
+## faq.limits.question
+
+¿Qué puede interrumpir una tarea?
+
+## faq.limits.answer
+
+Una tarea puede detenerse si se agota la cuota diaria de mensajes del plan de Lumo. Los cambios en el servicio que utiliza la aplicación web de Lumo también pueden interrumpir el funcionamiento de lumo-cli.
+
+## faq.security.question
+
+¿A qué puede acceder lumo-cli?
+
+## faq.security.answer
+
+Lumo puede leer y editar archivos y ejecutar órdenes de shell sin un entorno aislado. Por defecto, `ask` pide permiso antes de editar o ejecutar órdenes, mientras que `plan` solo permite leer y buscar.
+
+## faq.windows.question
+
+¿Funciona lumo-cli en Windows?
+
+## faq.windows.answer
+
+Sí, el [ejecutable para Windows x64](#installtitle) funciona sin Node.js. Las tareas programadas solo están disponibles en Linux y macOS.
+
+## faq.compare.question
+
+¿Cómo queda lumo-cli frente a otros?
+
+## faq.compare.answer
+
+La [prueba comparativa](#benchmarktitle) evalúa a lumo-cli, Claude Code, Codex y Lumo Code con las mismas tareas. Muestra las notas de cada juez y los resultados por tarea.

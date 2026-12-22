@@ -475,7 +475,7 @@ Läufe und Bewertungen
 
 ## benchmark.method.judges
 
-Blind bewertende Juroren
+Blindjury
 
 ## benchmark.method.criteria
 
@@ -593,6 +593,10 @@ Der Bestellcode akzeptierte Zeitstempel ohne Zeitzone.
 
 Über die Aufgabenreihen hinweg brauchte lumo-cli am längsten.
 
+## benchmark.roadmap.state.done
+
+Erledigt
+
 ## benchmark.roadmap.state.doing
 
 In Arbeit
@@ -603,7 +607,7 @@ Zahlen und Aussagen im Bericht mit den Berechnungen abgleichen.
 
 ## benchmark.roadmap.steps
 
-Schritte und Zeitaufwand bei langen Aufgaben verringern.
+Weniger Nachrichten und kürzere Laufzeit im Test.
 
 ## benchmark.roadmap.images
 
@@ -651,7 +655,7 @@ Denkmodus ausschalten
 
 ## start.cmd.schedule
 
-Plane Läufe montags bis freitags unter Linux oder macOS. Mit `--mode plan` gilt Lesezugriff.
+Plane Läufe montags bis freitags unter Linux oder macOS. Mit `--mode plan` gilt nur Lesezugriff.
 
 ## start.watch
 
@@ -663,7 +667,7 @@ Freigaben, gespeicherte Regeln und Projektvertrauen
 
 ## permissions.list.flagged
 
-In `ask` und `auto-edit` brauchen Uploads, `git push`, `.env`-Zugriffe und Änderungen außerhalb des Projekts selbst mit Erlaubnisregel eine Freigabe.
+In `ask` und `auto-edit` brauchen Uploads, `git push`, `.env`-Zugriffe und Änderungen außerhalb des Projekts selbst mit Freigaberegel eine Freigabe.
 
 ## permissions.list.untrusted
 
@@ -679,7 +683,7 @@ Deny hat Vorrang vor ask, ask vor allow. Eine ask-Regel gilt auch in `yolo`.
 
 ## permissions.list.trust
 
-Projekt-Hooks und Erlaubnisregeln aktivieren
+Projekt-Hooks und Freigaberegeln aktivieren
 
 ## quota.table.caption
 
@@ -848,3 +852,43 @@ Die Bilderzeugung hat ein eigenes Kontingent.
 ## benchmark.judges.label
 
 Benchmark-Juroren auswählen
+
+## benchmark.history.title
+
+lumo-cli-Bewertungen nach Version
+
+## benchmark.history.note
+
+Die Juroren bewerteten jede Version blind in einer eigenen Testreihe, wobei die Bewertungen derselben Arbeit zwischen den Reihen um bis zu zwei Zehntelpunkte voneinander abwichen.
+
+## faq.limits.question
+
+Was kann eine Aufgabe unterbrechen?
+
+## faq.limits.answer
+
+Eine Aufgabe kann abbrechen, wenn das tägliche Nachrichtenkontingent des Lumo-Tarifs aufgebraucht ist. Änderungen am Dienst hinter der Lumo-Web-App können lumo-cli ebenfalls unterbrechen.
+
+## faq.security.question
+
+Worauf kann lumo-cli zugreifen?
+
+## faq.security.answer
+
+Lumo kann Dateien lesen und bearbeiten und Shell-Befehle ohne Sandbox ausführen. Standardmäßig fragt `ask` vor Änderungen und Befehlen um Erlaubnis, während `plan` nur Lesen und Suchen zulässt.
+
+## faq.windows.question
+
+Läuft lumo-cli unter Windows?
+
+## faq.windows.answer
+
+Ja, die [Programmdatei für Windows x64](#installtitle) läuft ohne Node.js. Geplante Aufgaben sind nur unter Linux und macOS verfügbar.
+
+## faq.compare.question
+
+Wie schneidet lumo-cli im Vergleich ab?
+
+## faq.compare.answer
+
+Der [Benchmark](#benchmarktitle) vergleicht lumo-cli mit Claude Code, Codex und Lumo Code anhand derselben Aufgaben. Er zeigt die Bewertungen der einzelnen Juroren und die Ergebnisse je Aufgabe.

@@ -12,12 +12,17 @@
 .tratto .riga, .tratto .pacco__riga { margin: 0; max-width: none; }
 .tratto .riga-comando { justify-content: space-between; }
 .tratto code { font-family: var(--font-terminale); font-size: var(--testo-piccolo); overflow-wrap: anywhere; }
+/* incarico 25 (build): col testo al 200 % a 320-390 px una parola più lunga della riga (finlandese, danese, svedese, tedesco) spingeva la pagina di lato in una ventina di punti: va a capo dentro di sé solo quando non ci sta, e le voci flessibili possono restringersi sotto la loro parola più lunga */
+:where(.tratto) :where(p, li, dt, dd, summary) { overflow-wrap: break-word; } /* senza peso: le regole con una classe (.pacco__riga, .tratto code) vincono, e «anywhere» di .pacco__riga non viene più scavalcato (il tasto ↻ del viaggio usciva dal riquadro) */
+.avviso > span, .perde li > span, .apri__titolo > span, .viaggio__riga { min-width: 0; }
+.tratto summary.apri__titolo { overflow-wrap: anywhere; }
 .tratto a { color: var(--colore-accento-chiaro); text-underline-offset: var(--spazio-1); }
 .tratto a:hover { color: var(--colore-testo); }
 .tratto a:active { color: var(--colore-accento); }
 
 /* il titolo di un tratto entra quando entra in vista, ma solo il titolo: ogni scena ha poi il suo movimento */
 .js .tratto[data-visto="false"] .tratto__titolo { opacity: 0; transform: translateY(var(--spazio-3)); }
+.tratto__titolo { scroll-margin-top: var(--spazio-5); } /* incarico 22: un salto a #sezione conta il titolo com'è prima di entrare (12 px più in basso): senza margine finiva 12 px sotto la testata fissa */
 .js .tratto[data-visto="true"] .tratto__titolo { transition: opacity var(--durata-lunga) var(--curva-entrata), transform var(--durata-lunga) var(--curva-entrata); }
 
 /* ---------- 1. installazione ---------- */
@@ -38,7 +43,7 @@
 
 /* ---------- 3. permessi ---------- */
 .permessi { display: grid; gap: var(--spazio-7); }
-.modi { margin: var(--spazio-5) 0 var(--spazio-5); display: grid; gap: var(--spazio-3); max-width: var(--larghezza-lettura); }
+.modi { margin: var(--spazio-5) 0 var(--spazio-5); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spazio-3); max-width: var(--larghezza-lettura); }
 .modi > div { padding-left: var(--spazio-4); border-left: var(--linea-fuoco) solid var(--colore-terminale-riga); transition: border-color var(--durata-media) var(--curva-uscita); }
 .modi > div[data-scelto="true"] { border-left-color: var(--colore-accento-chiaro); }
 .modi dt { font-family: var(--font-terminale); font-size: var(--testo-piccolo); }
@@ -65,7 +70,7 @@
 .js .viaggio[data-fase="via"] .pacco { animation: viaggio var(--durata-viaggio) var(--curva-uscita) both; }
 @keyframes viaggio { from { transform: translateX(-35%); opacity: 0; } 20% { opacity: 1; } }
 .viaggio__strada::after { content: "→"; position: absolute; right: var(--spazio-2); top: var(--spazio-1); color: var(--colore-testo-debole); font-family: var(--font-terminale); }
-.ripeti--viaggio { flex: none; margin-left: auto; }
+.ripeti--viaggio { flex: none; margin-left: auto; color: var(--colore-testo-debole); } /* incarico 22: sta sul fondo della pagina, non su quello del terminale: il grigio attenuato del terminale vi dava 4,18:1 */
 .pacco__piede { display: flex; align-items: center; gap: var(--spazio-3); }
 /* a riposo il diagramma dice già che cosa è cifrato e che cosa no: una legenda con lo stesso segno pieno o tratteggiato delle due righe */
 .pacco__legenda { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--spazio-2) var(--spazio-5); font-size: var(--testo-piccolo); color: var(--colore-testo-secondario); }
@@ -106,6 +111,7 @@
 
 /* ---------- 6. modelli e quota ---------- */
 .quota { display: grid; gap: var(--spazio-6); }
+.quota__colonna { display: grid; gap: inherit; min-width: 0; align-content: start; }
 .tratto--superficie .quota__scena { background: var(--colore-terminale); color: var(--colore-terminale-testo); }
 .quota__scena { font-family: var(--font-terminale); font-size: var(--testo-cifra); border: var(--linea) solid var(--colore-terminale-riga); border-radius: var(--raggio-finestra); padding: var(--spazio-5); display: grid; gap: var(--spazio-5);  grid-template-columns: minmax(0, 1fr); }
 .quota__modelli { display: flex; flex-wrap: wrap; gap: var(--spazio-2); font-size: var(--testo-piccolo); }
@@ -133,13 +139,22 @@
 .banco .banco__sottotitolo { margin-top: 0; }
 .banco__link { margin-top: var(--spazio-4); font-size: var(--testo-piccolo); }
 .compiti__riquadro { overflow-x: auto; }
-.banco__perde, .banco__tappe, .banco__lavoro { min-width: 0; }
+.banco__perde, .banco__tappe, .banco__lavoro, .banco__storia { min-width: 0; }
+/* la storia (incarico 25, scelta 3): versione → voto alla cieca, con la barra a celle della classifica; l'ultima versione in viola come la riga di lumo-cli */
+.storia { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; align-items: center; gap: var(--spazio-2) var(--spazio-4); font-family: var(--font-terminale); font-size: var(--testo-piccolo); color: var(--colore-testo-secondario); font-variant-numeric: tabular-nums; }
+.storia__voce { display: contents; }
+.storia__voto { text-align: right; }
+.storia__voce--ultima { color: var(--colore-testo); }
+.storia__voce--ultima .barra__piena { background: repeating-linear-gradient(90deg, var(--colore-accento-chiaro) 0 calc(100% / var(--barra-celle) - var(--barra-fessura)), transparent 0 calc(100% / var(--barra-celle))); }
+.storia__voce--ultima .storia__voto { color: var(--colore-accento-chiaro); }
+.storia__nota { margin: var(--spazio-3) 0 0; font-size: var(--testo-piccolo); }
 
 /* ---------- 8. domande ---------- */
 .domande { display: grid; gap: var(--spazio-6); }
 .domanda { border-bottom: var(--linea) solid var(--colore-bordo); }
 .domanda summary { list-style: none; cursor: pointer; display: flex; gap: var(--spazio-3); align-items: baseline; min-height: var(--tasto-dito); padding: var(--spazio-4) 0; font-family: var(--font-terminale); font-size: var(--testo-corpo); color: var(--colore-testo); transition: color var(--durata-breve) var(--curva-uscita); }
 .domanda summary::-webkit-details-marker { display: none; }
+.domanda__testo { min-width: 0; overflow-wrap: anywhere; } /* incarico 25 (build): una parola lunga della domanda (finlandese, estone, tedesco) non allarga la riga oltre lo schermo con il testo al 200 % */
 .domanda summary:hover { color: var(--colore-accento-chiaro); }
 .domanda summary::after { content: "_"; margin-left: auto; color: var(--colore-accento-chiaro); opacity: 0; }
 .domanda[open] summary::after { opacity: 1; animation: lampeggio var(--lampeggio) var(--curva-terminale) infinite; }
@@ -178,8 +193,10 @@
   .integra { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: start; }
   .quota { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; }
   .quota .tratto__titolo { grid-column: 1 / -1; }
-  .quota__scena { position: sticky; top: calc(var(--altezza-testata) + var(--spazio-5)); } /* la scena accompagna la tabella e i comandi invece di lasciare vuota la colonna (revisione, problema 5) */
-  .banco { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-areas: "testa testa" "classifica metodo" "compiti lavoro" "compiti perde" "compiti tappe"; align-items: start; }
+  /* incarico 25 (build): la scena e la tabella dei modelli stanno insieme a sinistra, il testo e i comandi a destra: le due colonne finiscono alla stessa altezza (la scena sticky lasciava 560 px vuoti a 1440) */
+  .quota__colonna .modelli { margin-bottom: 0; }
+  .banco { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-areas: "testa testa" "classifica metodo" "compiti storia" "compiti lavoro" "compiti perde" "compiti tappe"; align-items: start; }
+  .banco__storia { grid-area: storia; }
   .banco__testa { grid-area: testa; } .banco__classifica { grid-area: classifica; } .banco__metodo { grid-area: metodo; }
   .banco__compiti { grid-area: compiti; } .banco__lavoro { grid-area: lavoro; } .banco__perde { grid-area: perde; } .banco__tappe { grid-area: tappe; }
   .compiti__riquadro { overflow: visible; }
@@ -188,11 +205,13 @@
   .piede__collegamenti { grid-column: 1 / -1; }
 }
 @media (max-width: 63.99rem) {
+  .integra { gap: var(--spazio-3); } /* incarico 25 (build): al telefono i due richiudibili di Integrazioni stanno attaccati (fra «plugin e server MCP» e «Zed» c'erano 48 px, il gap della griglia del computer) */
   .finestra--appesa { position: static; }
 }
 @media (max-width: 39.99rem) {
   .tratto { padding: var(--spazio-5) 0 var(--spazio-6); } /* 24 px sopra e 32 sotto invece di 64 sopra e sotto ogni tratto al telefono, perché la pagina a 390 stia sotto i dieci schermi; il cambio di fondo segna il passaggio */
   /* la prima sessione al telefono: il terminale subito dopo i passi che stampa, prima dei comandi del lavoro (revisione, problema 4) */
+  .avvio { overflow-anchor: none; } /* l'ordine visivo (order) non è quello del documento: con l'ancoraggio dello scorrimento, aprire il terminale spingeva la pagina di 412 px e il tasto toccato usciva dallo schermo, sotto la testata */
   .avvio__passi { display: contents; }
   .avvio .tratto__titolo { order: 1; } .avvio .passi { order: 2; } .avvio > .richiudi__etichetta, .avvio__terminale { order: 3; } .avvio .comandi__titolo { order: 4; margin-top: 0; margin-bottom: 0; } .avvio__comandi { order: 5; } .avvio .comandi { margin-bottom: 0; }
   /* i titoli che diventano pulsanti: niente margine sotto, la riga del pulsante fa da separatore */
@@ -215,11 +234,15 @@
   .permessi { row-gap: var(--spazio-5); }
   /* al telefono la tabella dei modelli è anche la scelta del modello della scena: i cinque tasti sopra la scena non servono due volte */
   .js .quota__modelli { display: none; }
-  /* il piede al telefono: meno aria, i collegamenti in due colonne accanto al gattino */
+  /* il piede al telefono: meno aria, i collegamenti in due colonne accanto al gattino. Le colonne sono quante ne stanno: ognuna larga almeno la parola
+     più lunga dei collegamenti della lingua (--colonna, in em di carattere piccolo, la scrive la build da pagina.mjs); se due non ci stanno (da, nl, sv a
+     320-390 px, o il testo ingrandito) i collegamenti vanno in una colonna sola accanto al gattino e nessuna parola esce dalla sua cella */
   .piede { padding: var(--spazio-7) 0 var(--spazio-6); }
   .piede__dentro { gap: var(--spazio-5); }
-  .piede__collegamenti { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--spazio-4); row-gap: 0; align-items: center; }
-  .piede__collegamenti .piede__gatto { grid-row: span 3; margin-right: 0; }
+  .piede__collegamenti { display: grid; grid-template-columns: var(--larghezza-gatto) repeat(auto-fit, minmax(min(calc(var(--colonna, 6) * var(--testo-piccolo)), calc(100% - var(--larghezza-gatto) - var(--spazio-4))), 1fr)); column-gap: var(--spazio-4); row-gap: 0; align-items: center; }
+  .piede__collegamenti .piede__gatto { grid-row: span 6; margin-right: 0; }
+  .piede__collegamenti a { overflow-wrap: anywhere; }
+  .piede__collegamenti a .intero { display: inline-block; white-space: normal; overflow-wrap: anywhere; max-width: 100%; text-decoration: inherit; text-underline-offset: inherit; } /* una parola con il trattino resta intera (non va a capo al trattino) e il sottolineato la segue; solo se è più larga della colonna (testo al 200 %) si spezza */ /* l'ultima risorsa: con il testo al 200 % una parola più larga della sua colonna si spezza invece di far scorrere la pagina */
   /* le modalità: al telefono si legge solo quella scelta nella finestra accanto (le quattro restano per i lettori di schermo e senza script) */
   .js .modi > div:not([data-scelto="true"]) { display: none; }
   .avvio { gap: var(--spazio-3); }

@@ -1,0 +1,76 @@
+{
+ "video": "en-1440-giudice-codex.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 18,
+ "durata": 4193,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 647,
+   "fine": 1120,
+   "durata": 473,
+   "fotogrammi": 14,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0853,
+   "quota_finale": 0.0841,
+   "transitorio": 0.0205,
+   "come": {
+    "salta": 0.489,
+    "sfuma": 0.178,
+    "altro": 0.334
+   },
+   "meta": 133,
+   "novanta": 300,
+   "passaggio": {
+    "mediana": 66,
+    "novanta": 299
+   },
+   "rettangolo": {
+    "x": 0.06041666666666667,
+    "y": 0.30333333333333334,
+    "l": 0.4666666666666667,
+    "a": 0.3233333333333333
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 647,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 747,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 814,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 913,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 980,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1120,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "design/revisione-2026-12-21/giudizio/misure/mv-en-1440-giudice-codex/tratto-1.jpg"
+  }
+ ]
+}

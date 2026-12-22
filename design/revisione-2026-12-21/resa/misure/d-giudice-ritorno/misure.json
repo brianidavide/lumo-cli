@@ -1,0 +1,76 @@
+{
+ "video": "d-giudice-ritorno.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 17,
+ "durata": 3311,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 534,
+   "fine": 1007,
+   "durata": 473,
+   "fotogrammi": 14,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0898,
+   "quota_finale": 0.0895,
+   "transitorio": 0.0208,
+   "come": {
+    "salta": 0.519,
+    "sfuma": 0.139,
+    "altro": 0.342
+   },
+   "meta": 133,
+   "novanta": 300,
+   "passaggio": {
+    "mediana": 34,
+    "novanta": 300
+   },
+   "rettangolo": {
+    "x": 0.06041666666666667,
+    "y": 0.45,
+    "l": 0.4666666666666667,
+    "a": 0.30666666666666664
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 534,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 634,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 701,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 800,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 867,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1007,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "misure/d-giudice-ritorno/tratto-1.jpg"
+  }
+ ]
+}

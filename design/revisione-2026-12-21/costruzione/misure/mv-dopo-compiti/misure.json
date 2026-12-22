@@ -1,0 +1,136 @@
+{
+ "video": "dopo-390-compiti-apri.mp4",
+ "larghezza": 390,
+ "altezza": 844,
+ "fotogrammi": 31,
+ "durata": 7510,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 552,
+   "fine": 885,
+   "durata": 333,
+   "fotogrammi": 11,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0252,
+   "quota_finale": 0.025,
+   "transitorio": 0.0057,
+   "come": {
+    "salta": 0.821,
+    "sfuma": 0.114,
+    "altro": 0.065
+   },
+   "meta": 33,
+   "novanta": 266,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 100
+   },
+   "rettangolo": {
+    "x": 0.06041666666666667,
+    "y": 0.5096339113680154,
+    "l": 0.8770833333333333,
+    "a": 0.4903660886319846
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 552,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 618,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 685,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 751,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 818,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 885,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "misure/mv-dopo-compiti/tratto-1.jpg"
+  },
+  {
+   "inizio": 5601,
+   "fine": 5975,
+   "durata": 374,
+   "fotogrammi": 11,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0186,
+   "quota_finale": 0.0177,
+   "transitorio": 0.0101,
+   "come": {
+    "salta": 0.965,
+    "sfuma": 0.019,
+    "altro": 0.016
+   },
+   "meta": 66,
+   "novanta": 374,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.06458333333333334,
+    "y": 0.8998073217726397,
+    "l": 0.8708333333333333,
+    "a": 0.1001926782273603
+   },
+   "celle": [
+    {
+     "ms": 5084,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 5601,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5667,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5734,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5801,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5867,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5975,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "misure/mv-dopo-compiti/tratto-2.jpg"
+  }
+ ]
+}

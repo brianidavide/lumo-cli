@@ -1,0 +1,74 @@
+[
+ {
+  "lingua": "en",
+  "larghezza": 1440,
+  "cosa": "elenco delle lingue",
+  "modo": "mouse",
+  "voci": 24,
+  "difetti": [
+   "«български» coperta da section.tratto",
+   "«čeština» coperta da section.tratto",
+   "«dansk» coperta da section.tratto"
+  ]
+ },
+ {
+  "lingua": "en",
+  "larghezza": 1440,
+  "cosa": "elenco delle lingue",
+  "modo": "tastiera",
+  "voci": 24,
+  "difetti": [
+   "«български» coperta da section.tratto",
+   "«čeština» coperta da section.tratto",
+   "«dansk» coperta da section.tratto"
+  ]
+ },
+ {
+  "lingua": "en",
+  "larghezza": 390,
+  "cosa": "elenco delle lingue",
+  "modo": "mouse",
+  "voci": 24,
+  "difetti": [
+   "«български» coperta da p.sessione__nota",
+   "«čeština» coperta da section.eroe",
+   "«dansk» coperta da p.guida"
+  ]
+ },
+ {
+  "lingua": "en",
+  "larghezza": 390,
+  "cosa": "elenco delle lingue",
+  "modo": "tastiera",
+  "voci": 24,
+  "difetti": [
+   "«български» coperta da div.schede__pannello",
+   "«čeština» coperta da p.",
+   "«dansk» coperta da p."
+  ]
+ },
+ {
+  "lingua": "en",
+  "larghezza": 390,
+  "cosa": "menu delle sezioni",
+  "modo": "mouse",
+  "voci": 9,
+  "difetti": [
+   "«Install lumo-c» coperta da p.sessione__nota",
+   "«Agent benchmar» coperta da p.guida",
+   "«First session» coperta da p.guida"
+  ]
+ },
+ {
+  "lingua": "en",
+  "larghezza": 390,
+  "cosa": "menu delle sezioni",
+  "modo": "tastiera",
+  "voci": 9,
+  "difetti": [
+   "«Install lumo-c» coperta da div.schede__pannello",
+   "«Agent benchmar» coperta da p.",
+   "«First session» coperta da div.riga-comando"
+  ]
+ }
+]

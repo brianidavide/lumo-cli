@@ -4,17 +4,43 @@
 
 CLI:t fungerar på Linux, macOS och Windows. Det krypterar meddelandets innehåll vid varje anrop till Lumo. Klientens verktygsdefinitioner skickas utanför det krypterade meddelandeinnehållet. Om du väljer en annan leverantör får den vanlig JSON utan Lumos meddelandekryptering. Som standard sparar CLI:t konversationerna lokalt som okrypterad JSON efter varje avslutat steg.
 
+## Jämförelse av agenter
+
+21 december 2026. Varje agent får samma uppgift i en ny mapp utan tidsgräns. Bedömarna betygsätter de anonymiserade resultaten.
+
+- lumo-cli v0.18.2 · Blindbetyg 8,6/10 · 2 av 4 · Inofficiell
+- Claude Code 2.1.353 (Opus): 8,8/10 · Genomsnittlig placering 1,8 · Claude Code 8,7, Codex 9,0
+- lumo-cli 0.18.2 (lumo-max, Lumo plan): 8,6/10 · Genomsnittlig placering 2,4 · Claude Code 8,2, Codex 9,0
+- Codex CLI 0.179.0 (gpt-6.2-astra, effort high): 8,4/10 · Genomsnittlig placering 2,3 · Claude Code 7,3, Codex 9,4
+- Lumo Code 0.6.10 (lumo-max, Lumo API key): 7,3/10 · Genomsnittlig placering 3,5 · Claude Code 6,8, Codex 7,8
+
+### Där lumo-cli fortfarande förlorar
+
+- Utgiftsrapporten angav ett felaktigt medelvärde och tillskrev en trend fel kategori.
+- Försäljningspanelen tog bort ”dubbletter” bland försäljningsraderna på eget initiativ.
+- Beställningskoden godtog tidsstämplar utan tidszon.
+- Sett över uppgiftsserierna tog lumo-cli längst tid.
+
+### Färdplan för jämförelsen
+
+- ◐ Pågår: Kontrollera rapportens siffror och påståenden mot beräkningarna.
+- ✓ Klart: Färre meddelanden och kortare körtid i testet.
+- ◐ Pågår: Hjälp Lumo att läsa små siffror i bilder.
+- ○ Planerat: Upptäck ogiltiga datum i kod och saknade rubrikformat i dokument.
+
+[Visa benchmark](https://brianidavide.github.io/lumo-cli/sv/#benchmarktitle)
+
 ## Installation och användning
 
-- [Installation och kommandon](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md): Anvisningar för v0.18.1 om schemaläggning, Proton Mail Bridge, Protons insticksprogram, leverantörer och API-nycklar för Lumo.
+- [Installation och kommandon](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md): Anvisningar för v0.18.2 om schemaläggning, Proton Mail Bridge, Protons insticksprogram, leverantörer och API-nycklar för Lumo.
 - [Utgåvor](https://github.com/brianidavide/lumo-cli/releases): Versionsinformation och fristående program för nedladdning till Linux, macOS och Windows.
 
 ## Teknisk dokumentation
 
-- [Protokollanteckningar](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/protocollo-lumo.md): Inloggning, chattkryptering, kvoter och bildhantering. På italienska.
-- [Guide till insticksprogram](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/plugin.md): Installera insticksprogram från en katalog, ett Git-förråd eller en marknadsplats. Konfigurera ett insticksprogram för lumo-cli.
-- [Jämförelse av agenter](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#benchmark) redovisar betygen från blindbedömningen av fyra agenter på tio uppgifter och beskriver det planerade arbetet.
-- [Färdplan](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/docs/ROADMAP.md): Milstolpar med datum och kända begränsningar.
+- [Protokollanteckningar](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/docs/protocollo-lumo.md): Inloggning, chattkryptering, kvoter och bildhantering. På italienska.
+- [Guide till insticksprogram](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/docs/plugin.md): Installera insticksprogram från en katalog, ett Git-förråd eller en marknadsplats. Konfigurera ett insticksprogram för lumo-cli.
+- [Jämförelse av agenter](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#benchmark) redovisar betygen från blindbedömningen av fyra agenter på tio uppgifter och beskriver det planerade arbetet.
+- [Färdplan](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/docs/ROADMAP.md): Milstolpar med datum och kända begränsningar.
 
 ## Projektet
 
@@ -24,6 +50,6 @@ CLI:t fungerar på Linux, macOS och Windows. Det krypterar meddelandets innehål
 
 ## Vanliga frågor
 
-- [Kostar lumo-cli något eller krävs det API-krediter?](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#with-an-api-key): CLI:t är gratis och har öppen källkod. Som standard delar det abonnemangets kvot med Lumos webbapp. Om du använder en API-nyckel för Lumo förbrukar du API-krediter.
-- [Vem hanterar mitt Proton-lösenord?](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#how-it-works): Du loggar in hos Proton i en webbläsare. Proton hanterar ditt lösenord, din tvåfaktorsautentisering och dina lösenordsnycklar. CLI:t tar emot sessionstoken.
-- [Var sparar CLI:t mina inloggningstoken?](https://github.com/brianidavide/lumo-cli/blob/v0.18.1/README.md#where-the-session-is-stored): CLI:t använder macOS Keychain eller Linux Secret Service när de är tillgängliga. I Windows eller utan nyckelring sparas inloggningstoken i ~/.config/lumo-cli/session.json. En sparad API-nyckel för Lumo lagras på samma sätt, med api-key.json vid fillagring. Kör lumo-cli status för att se var uppgifterna lagras.
+- [Kostar lumo-cli något eller krävs det API-krediter?](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#with-an-api-key): CLI:t är gratis och har öppen källkod. Som standard delar det abonnemangets kvot med Lumos webbapp. Om du använder en API-nyckel för Lumo förbrukar du API-krediter.
+- [Vem hanterar mitt Proton-lösenord?](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#how-it-works): Du loggar in hos Proton i en webbläsare. Proton hanterar ditt lösenord, din tvåfaktorsautentisering och dina lösenordsnycklar. CLI:t tar emot sessionstoken.
+- [Var sparar CLI:t mina inloggningstoken?](https://github.com/brianidavide/lumo-cli/blob/v0.18.2/README.md#where-the-session-is-stored): CLI:t använder macOS Keychain eller Linux Secret Service när de är tillgängliga. I Windows eller utan nyckelring sparas inloggningstoken i ~/.config/lumo-cli/session.json. En sparad API-nyckel för Lumo lagras på samma sätt, med api-key.json vid fillagring. Kör lumo-cli status för att se var uppgifterna lagras.
