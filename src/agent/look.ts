@@ -8,7 +8,7 @@ import { existsSync, statSync } from 'node:fs';
 import { readdir, stat } from 'node:fs/promises';
 import { basename, extname, isAbsolute, join, relative, resolve } from 'node:path';
 
-export const VISUAL_EXTENSIONS = new Set(['.html', '.htm', '.svg', '.pdf', '.pptx', '.docx', '.odt', '.odp', '.png', '.jpg', '.jpeg', '.webp']);
+export const VISUAL_EXTENSIONS = new Set(['.html', '.htm', '.svg', '.pdf', '.pptx', '.docx', '.odt', '.odp', '.png', '.jpg', '.jpeg', '.webp', '.mp4', '.webm', '.mov']);
 const SKIP_DIRS = new Set(['lumo-images', 'node_modules', '.git', '.venv', 'venv', '__pycache__', 'target', '.next', '.cache']);
 const MAX_ENTRIES = 4000;
 

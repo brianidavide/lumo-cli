@@ -20,6 +20,7 @@ import JSZip from 'jszip';
 
 import { findChrome, Headless } from '../preview/chrome.js';
 import { pdfjsSource } from '../preview/pdfjs-source.js';
+import { previewVideo, VIDEO_EXTENSIONS } from '../preview/video.js';
 import { str, type LocalTool, type ToolResult } from './types.js';
 
 export const PREVIEW_TOOL_NAME = 'preview';
@@ -32,7 +33,7 @@ const PAGE_TEXT = 1800;
 type Image = { data: string; mimeType: string };
 
 const IMAGE_TYPES: Record<string, string> = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif' };
-export const PREVIEWABLE = new Set(['.html', '.htm', '.svg', '.pdf', '.pptx', '.docx', '.odt', '.odp', ...Object.keys(IMAGE_TYPES)]);
+export const PREVIEWABLE = new Set(['.html', '.htm', '.svg', '.pdf', '.pptx', '.docx', '.odt', '.odp', ...Object.keys(IMAGE_TYPES), ...VIDEO_EXTENSIONS]);
 
 // Measured in the page at a given device width W (on a phone Chrome widens the layout to fit wide
 // content, so innerWidth alone hides an overflow).
@@ -303,7 +304,7 @@ export const previewTool: LocalTool = {
             name: PREVIEW_TOOL_NAME,
             description:
                 'Look at a file the way a person will see it, with measured facts: a web page (.html) at computer and phone width, ' +
-                'an SVG drawing, PDF pages, slides and documents (.pptx/.docx, drawn when LibreOffice is installed), images. ' +
+                'an SVG drawing, PDF pages, slides and documents (.pptx/.docx, drawn when LibreOffice is installed), images, videos (frames of the whole video in one sheet, and how much of it moves). ' +
                 'Use it on everything you make or change that people will look at, before you say it is done, and compare what you ' +
                 'see with the request. Never claim a layout, page count or look you have not checked this way. ' +
                 'It draws every page (or the widths you ask for) in one call and gives a PDF\'s exact text.',
@@ -339,7 +340,15 @@ export const previewTool: LocalTool = {
         if (IMAGE_TYPES[ext]) {
             return { content: `${rel}: image, ${Math.round(info.size / 1024)} KB, attached`, images: [{ data: (await readFile(file)).toString('base64'), mimeType: IMAGE_TYPES[ext]! }] };
         }
-        if (!PREVIEWABLE.has(ext)) return { content: `preview does not draw ${ext || 'this'} files: it draws .html, .svg, .pdf, .pptx, .docx and images. For other files read them, or produce a PDF/HTML/PNG to look at.`, isError: true };
+        if (!PREVIEWABLE.has(ext)) return { content: `preview does not draw ${ext || 'this'} files: it draws .html, .svg, .pdf, .pptx, .docx, images and videos. For other files read them, or produce a PDF/HTML/PNG to look at.`, isError: true };
+        if (VIDEO_EXTENSIONS.has(ext)) {
+            try {
+                const r = await previewVideo(file);
+                return { content: `${rel}\n${r.text}\nThe image(s) are attached: compare them with the request and fix what is wrong before answering.`, images: r.images };
+            } catch (error) {
+                return { content: `preview of ${rel} failed: ${(error as Error).message}`, isError: true };
+            }
+        }
         const office = ['.pptx', '.docx', '.odt', '.odp'].includes(ext);
         let converted: { pdf: string; dir: string } | undefined;
         if (office) {

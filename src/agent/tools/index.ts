@@ -3,6 +3,7 @@ import { editFileTool, listDirTool, readFileTool, writeFileTool } from './files.
 import { fetchUrlTool } from './fetch.js';
 import { readOutputTool } from './read-output.js';
 import { forgetTool, readSessionTool, rememberTool, searchSessionsTool } from './recall.js';
+import { pageToVideoTool } from './page-to-video.js';
 import { previewTool } from './preview.js';
 import { globTool, grepTool } from './search.js';
 import { todoTool } from './todo.js';
@@ -28,6 +29,7 @@ export const ALL_TOOLS: LocalTool[] = [
     forgetTool,
     createArtifactTool(),
     previewTool,
+    pageToVideoTool,
 ];
 
 export function toolByName(name: string): LocalTool | undefined {
