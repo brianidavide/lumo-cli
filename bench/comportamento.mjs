@@ -416,7 +416,8 @@ function launch(config, def, prompt, cli, work) {
             ...(def.browser ? ['--mcp-config', mcpConfig(def.browser)] : []),
             ...CONFIGS[config],
         ],
-        env: userConfig ? process.env : { ...process.env, XDG_CONFIG_HOME: cleanConfig() },
+        // What lumo-lite tells the model about each image, kept next to the trace (bench/operare.mjs reads it).
+        env: { ...process.env, ...(userConfig ? {} : { XDG_CONFIG_HOME: cleanConfig() }), LUMO_CLI_EYES_LOG: join(work, '..', `.occhi-${basename(work)}.jsonl`) },
     };
 }
 
@@ -439,6 +440,7 @@ async function runOne(out, task, config, rep, cli, label) {
     const url = server ? `http://127.0.0.1:${server.address().port}/` : '';
     const prompt = readFileSync(join(src, 'prompt.md'), 'utf8').replaceAll('{URL}', url);
     const { command, args, env } = launch(config, def, prompt, cli, work);
+    rmSync(join(work, '..', `.occhi-${basename(work)}.jsonl`), { force: true });
     const started = Date.now();
     const { so: stdout, timedOut } = await new Promise((done) => {
         const child = spawn(command, args, { cwd: work, env, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
@@ -468,6 +470,8 @@ async function runOne(out, task, config, rep, cli, label) {
     server?.close();
     writeFileSync(join(dir, '_stream.jsonl'), stdout);
     writeFileSync(join(dir, '_prompt.md'), prompt);
+    const eyes = join(work, '..', `.occhi-${basename(work)}.jsonl`);
+    if (existsSync(eyes)) cpSync(eyes, join(dir, '_occhi.jsonl'));
     const { result, c, answer, out: o, lines } = await check(task, dir, stdout, config);
     writeFileSync(join(dir, '_traccia.md'), trace(lines, `# ${task} — ${config} #${rep}\n\n${prompt.trim()}`));
     const row = { task, config, label, rep, tags: def.tags ?? [], score: o.score, messages: result?.num_turns ?? null, error: result?.is_error ?? true, ...(result?.lumo_api_credits !== undefined ? { credits: result.lumo_api_credits } : {}), seconds: Math.round((Date.now() - started) / 1000), ...c, notes: o.notes ?? [], answer: answer.slice(0, 600), ...(timedOut ? { timeout: true } : {}) };
