@@ -115,6 +115,8 @@ const MAX_RECOVERIES = 3;
 const REASONING_KEPT = 6000;
 /** Notes lumo-cli adds to the conversation itself (not the user's words). */
 export const NOTE_PREFIX = '[lumo-cli:';
+/** The notice when a loop ends with an answer written without tools. */
+const LAST_WORD = 'Lumo writes its answer without tools.';
 export const WORK_SUMMARY_PREFIX = '[Summary of the work so far on this request]';
 /** A tool call written as text instead of through function calling (seen live: ":invoke run_shell_command :"). */
 const FAKE_CALL = /(^|\n)\s*(:invoke\b|<invoke\b|<\/?function_calls>|<\/?tool_call>|<\|tool_call|```tool_code)/;
@@ -1319,7 +1321,7 @@ export class Agent {
                     const why = `Lumo repeated the same ${loopName} call ${LOOP_STOP} times with the same result, without progress.`;
                     if (!(await this.goOn(why, emit))) {
                         lastWord = true;
-                        emit({ type: 'notice', message: `${why} Lumo writes its answer without tools.` });
+                        emit({ type: 'notice', message: `${why} ${LAST_WORD}` });
                         this.turns.push({
                             role: 'user',
                             content:
@@ -1688,15 +1690,20 @@ export class Agent {
         let steps = 0;
         const said: string[] = [];
         let failed = false;
+        // A reviewer stopped in a loop still reports what it had verified until then: that report is good.
+        let looped = false;
         const text = await sub
             .run(
                 reviewBrief(request, answer, changes),
                 (e) => {
                     if (e.type === 'turn_end') {
-                        failed = e.isError;
+                        failed = e.isError && (!looped || !e.text.trim() || e.text.startsWith('Stopped:'));
                         steps = e.rounds;
                     }
-                    if (e.type === 'notice' || e.type === 'error') said.push(e.message);
+                    if (e.type === 'notice' || e.type === 'error') {
+                        said.push(e.message);
+                        looped = e.type === 'notice' && (looped || e.message.endsWith(LAST_WORD));
+                    }
                     emit({ type: 'subagent', name: REVIEWER, event: e });
                 },
                 signal,

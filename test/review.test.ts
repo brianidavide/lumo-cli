@@ -49,6 +49,14 @@ describe('the independent review before the answer', () => {
         expect(a.turns.some((t) => t.content.includes('You are an independent reviewer'))).toBe(false);
     });
 
+    it('uses the report of a reviewer that was stopped in a loop', async () => {
+        const again = Array.from({ length: 4 }, (_, i) => call(`l${i}`, 'list_directory', { path: '.' }));
+        mock = installMockLumo([...work(), ...again, say('somma.txt: dice 4, ma 1 + 2 fa 3'), say('Fatto: 3.')]);
+        const a = await agent();
+        expect(await a.run('Somma i numeri', () => {})).toBe('Fatto: 3.');
+        expect(a.turns.some((t) => t.content.includes('1 + 2 fa 3'))).toBe(true);
+    });
+
     it('keeps the answer when the reviewer finds nothing', async () => {
         mock = installMockLumo([...work(), say('REVIEW_OK')]);
         expect(await (await agent()).run('Somma i numeri', () => {})).toBe('Fatto: 4.');
