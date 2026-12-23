@@ -17,7 +17,8 @@ const MAX_NAMED = 40;
 /** Shorter turns are reviewed only when they made a file of some size: a whole page can be written in one step. */
 const MIN_STEPS = 4;
 const MIN_NEW_BYTES = 1000;
-export const NO_PROBLEMS = 'NO PROBLEMS FOUND';
+/** A code, not a sentence: with "NO PROBLEMS FOUND" the live reviewer answered it in Italian (2 of 8, 23/12/2026) and Lumo was called back for nothing. */
+export const NO_PROBLEMS = 'REVIEW_OK';
 export const REVIEWER = 'review';
 
 /** What the reviewer may use: look, read and run. No MCP servers (they can act outside), no file changes. */
@@ -100,7 +101,7 @@ export function reviewBrief(request: string, answer: string, changes: Changes): 
             '3. Compare the final answer with what you found: is everything it claims true?',
         'Do not change any file here; work on copies in the system temp folder if you need to.',
         'Answer with the problems only, the most serious first, one per line: where it is, what is wrong, what you saw that proves it. At most 10. ' +
-            `Leave out matters of taste and anything you did not verify. If there are none, answer exactly: ${NO_PROBLEMS}`,
+            `Leave out matters of taste and anything you did not verify. If there are none, your whole answer is this code, as it is, never translated: ${NO_PROBLEMS}. Never write the code together with a problem.`,
     ].join('\n\n');
 }
 

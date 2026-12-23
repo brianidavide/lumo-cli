@@ -1146,7 +1146,8 @@ export class Agent {
                         }
                     }
                 }
-                if (calls.length === 0 && langRewrites < 2 && !lastWord && !signal?.aborted && !this.opts.jsonSchema) {
+                // Not for the reviewer: its report goes to Lumo, not to the user.
+                if (calls.length === 0 && langRewrites < 2 && !lastWord && !signal?.aborted && !this.opts.jsonSchema && this.opts.subagent?.type !== REVIEWER) {
                     // An answer in another language than the request is usually the model going astray (seen in the
                     // benchmark: a tool-like English line after an Italian request).
                     const off = wrongLanguage(prompt, result.text);
@@ -1685,6 +1686,7 @@ export class Agent {
         await logReview({ start: true, answer });
         const start = await snapshot(this.opts.cwd);
         let steps = 0;
+        const said: string[] = [];
         let failed = false;
         const text = await sub
             .run(
@@ -1694,6 +1696,7 @@ export class Agent {
                         failed = e.isError;
                         steps = e.rounds;
                     }
+                    if (e.type === 'notice' || e.type === 'error') said.push(e.message);
                     emit({ type: 'subagent', name: REVIEWER, event: e });
                 },
                 signal,
@@ -1706,7 +1709,7 @@ export class Agent {
         const names = touched ? [...touched.created, ...touched.changed] : [];
         if (names.length) emit({ type: 'notice', message: `files written while the review ran its checks: ${names.slice(0, 10).join(', ')}${names.length > 10 ? ` and ${names.length - 10} more` : ''}` });
         const report = text.trim();
-        await logReview({ report, failed, steps, touched: names });
+        await logReview({ report, failed, steps, touched: names, said });
         return failed || !report || report.includes(NO_PROBLEMS) ? undefined : report;
     }
 

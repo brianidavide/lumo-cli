@@ -50,7 +50,7 @@ describe('the independent review before the answer', () => {
     });
 
     it('keeps the answer when the reviewer finds nothing', async () => {
-        mock = installMockLumo([...work(), say('NO PROBLEMS FOUND')]);
+        mock = installMockLumo([...work(), say('REVIEW_OK')]);
         expect(await (await agent()).run('Somma i numeri', () => {})).toBe('Fatto: 4.');
     });
 
@@ -71,7 +71,7 @@ describe('the independent review before the answer', () => {
     });
 
     it('reviews a whole file written in one step', async () => {
-        mock = installMockLumo([call('b', 'write_file', { file_path: 'app.txt', content: 'x'.repeat(1500) }), say('Fatto.'), say('NO PROBLEMS FOUND')]);
+        mock = installMockLumo([call('b', 'write_file', { file_path: 'app.txt', content: 'x'.repeat(1500) }), say('Fatto.'), say('REVIEW_OK')]);
         const seen: string[] = [];
         expect(await (await agent()).run('Scrivi app', (e) => e.type === 'subagent' && seen.push(e.name))).toBe('Fatto.');
         expect(seen).toContain('review');
@@ -94,14 +94,14 @@ describe('the independent review before the answer', () => {
             has: (e: string) => e === 'PreToolUse',
             run: async (_e: string, fields: unknown) => (asked.push(fields), { context: [], messages: [] }),
         } as unknown as ConstructorParameters<typeof Agent>[0]['hooks'];
-        mock = installMockLumo([...work(), call('r', 'run_shell_command', { command: 'echo controllo' }), say('NO PROBLEMS FOUND')]);
+        mock = installMockLumo([...work(), call('r', 'run_shell_command', { command: 'echo controllo' }), say('REVIEW_OK')]);
         const a = new Agent({ api: await LumoApi.fromStoredSession(), cwd, model: 'lumo-max', reasoning: false, mode: 'yolo', webSearch: false, images: false, clientType: 'frontend', hooks });
         expect(await a.run('Somma', () => {})).toBe('Fatto: 4.');
         expect(JSON.stringify(asked)).toContain('echo controllo');
     });
 
     it('reads "go on" together with the request before it, without lumo-cli\'s notes or images from tools', async () => {
-        mock = installMockLumo([...work(), say('NO PROBLEMS FOUND')]);
+        mock = installMockLumo([...work(), say('REVIEW_OK')]);
         const a = await agent();
         a.turns.push({ role: 'user', content: 'Somma i numeri' }, { role: 'assistant', content: 'Procedo?' }, { role: 'user', content: '[lumo-cli: nota]' });
         let asked = '';
