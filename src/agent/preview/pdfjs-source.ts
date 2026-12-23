@@ -3,11 +3,11 @@
  * pages. The standalone executable replaces this module with the file's bytes (scripts/build-binary.mjs).
  */
 import { readFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 
 export async function pdfjsSource(): Promise<Buffer | undefined> {
     try {
-        return await readFile(fileURLToPath(import.meta.resolve('unpdf/pdfjs')));
+        return await readFile(createRequire(import.meta.url).resolve('unpdf/pdfjs'));
     } catch {
         return undefined;
     }

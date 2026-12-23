@@ -1,3 +1,7 @@
+import { mkdtemp, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { Agent, type AgentEvent } from '../src/agent/agent.js';
@@ -48,6 +52,20 @@ afterEach(() => {
 });
 
 describe('a step whose connection fails', () => {
+    it('while lumo-lite looks at images is looked at again: the step stays with lumo-max', async () => {
+        const cwd = await mkdtemp(join(tmpdir(), 'lumo-look-'));
+        await writeFile(join(cwd, 'a.png'), Buffer.from('89504e470d0a1a0a0000000d49484452000000010000000108020000009077053e0000000c4944415408d763f8cfc000000301010018dd8db00000000049454e44ae426082', 'hex'));
+        const read = sse([{ choices: [{ delta: { tool_calls: [{ index: 0, id: 'c1', type: 'function', function: { name: 'read_file', arguments: JSON.stringify({ file_path: 'a.png' }) } }] } }] }]);
+        fakeLumo([read, dnsDown(), answer('Un quadrato verde.'), answer('verde')]);
+        const a = new Agent({ api: await LumoApi.fromStoredSession(), cwd, model: 'lumo-max', reasoning: false, mode: 'yolo', webSearch: false, images: false, clientType: 'frontend' });
+        const events: AgentEvent[] = [];
+        expect(await a.run('guarda a.png', (e) => events.push(e))).toBe('verde');
+        expect(chats).toBe(4);
+        const notices = events.filter((e) => e.type === 'notice').map((e) => (e as { message: string }).message);
+        expect(notices.some((n) => n.includes('looking again'))).toBe(true);
+        expect(notices.some((n) => n.includes('cannot see images'))).toBe(false);
+    });
+
     it('is tried again, and the task goes on instead of ending on "fetch failed"', async () => {
         fakeLumo([dnsDown(), dnsDown(), answer('Fatto.')]);
         const a = await agent();

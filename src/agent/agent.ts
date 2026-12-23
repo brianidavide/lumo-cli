@@ -7,6 +7,7 @@ import { withTrailer } from './sign.js';
 import { readArgs } from './args.js';
 import { keepOutput } from './tools/output-store.js';
 import { CircleWatch, circleNote } from './circles.js';
+import { NOTES_CLOSE, NOTES_OPEN, NotesFilter, splitNotes } from './notes-filter.js';
 import { createHash, randomUUID } from 'node:crypto';
 import { appendFileSync } from 'node:fs';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
@@ -31,6 +32,7 @@ import { ASK_USER_TOOL_NAME, askUserToolDefinition, formatAnswers, parseQuestion
 import { systemPrompt } from './prompt.js';
 import { SUMMARY_PREFIX } from './sessions.js';
 import { ALL_TOOLS, toolByName, type LocalTool, type ToolResult } from './tools/index.js';
+import { PAGE_TO_VIDEO_TOOL_NAME } from './tools/page-to-video.js';
 import { PREVIEW_TOOL_NAME } from './tools/preview.js';
 import { enlargeForEyes } from './preview/enlarge.js';
 import { describeError, isLostResume, isTransientNetworkError, networkRetryDelay, pause } from '../lumo/network.js';
@@ -97,6 +99,11 @@ const EYES_PROMPT = [
     'Cover explicitly the points the task and the agent\'s words show it is checking.',
     'Report what you see, not a verdict: never write that the image is fine, correct or ready; the agent judges. Say plainly when something is not visible or you are unsure.',
 ].join('\n');
+/** Under measurement (23/12/2026): a look costs about 33 s, most of it lumo-lite's own writing. LUMO_CLI_EYES=noreason,short tries cheaper looks. */
+const eyesMode = (name: string) => (process.env.LUMO_CLI_EYES ?? '').split(',').includes(name);
+const EYES_SHORT =
+    'Be brief: at most 200 words per image, in short notes. Group elements that are alike and fine in one line; spend the words on ' +
+    'what the task asks about, on exact text and numbers, on proportions, and on every crossing, cut, overlap or defect.';
 /** Rough tokens one image takes in Lumo's context (82 frames of 1080×1920 overflowed 262k, seen live). */
 const IMAGE_TOKENS = 2500;
 /** Turns whose images stay in the conversation; older ones keep lumo-lite's description or a note. */
@@ -136,8 +143,6 @@ function notesMode(): NotesMode {
 const NOTES_RECENT_STEPS = 6;
 const NOTES_RECENT_CHARS = 6000;
 const NOTES_OLD_CHARS = 600;
-const NOTES_OPEN = '[my working notes]';
-const NOTES_CLOSE = '[/my working notes]';
 const NOTES_PROMPT =
     'Your earlier messages in this conversation may start with your own reasoning from that step, between ' +
     `${NOTES_OPEN} and ${NOTES_CLOSE} (or <think> tags): lumo-cli keeps it for you because reasoning is not carried over otherwise. ` +
@@ -483,10 +488,10 @@ export class Agent {
             emit({ type: 'notice', message: `${VISION_MODEL} looks at the images for ${model}` });
             try {
                 for (const t of fresh.reverse()) {
-                    const seen = await this.describeImages(t, signal);
+                    const seen = await this.lookUntilConnected(t, emit, signal);
                     if (!seen) throw new Error('empty description');
                     // LUMO_CLI_EYES_LOG: append each description to a file (to study what the eyes get wrong).
-                    if (process.env.LUMO_CLI_EYES_LOG) appendFileSync(process.env.LUMO_CLI_EYES_LOG, `${JSON.stringify({ at: new Date().toISOString(), id: process.env.LUMO_CLI_ID, seen })}\n`);
+                    if (process.env.LUMO_CLI_EYES_LOG) appendFileSync(process.env.LUMO_CLI_EYES_LOG, `${JSON.stringify({ at: new Date().toISOString(), id: process.env.LUMO_CLI_ID, ...this.lastLook, seen })}\n`);
                     t.content = `${t.content}\n${EYES_MARK}\n${seen}\n[end of ${VISION_MODEL}'s description]`;
                 }
                 return model;
@@ -498,8 +503,37 @@ export class Agent {
         return VISION_MODEL;
     }
 
+    /**
+     * A look whose connection fails is tried again, like any other step. Before (seen 23/12/2026 on a bad
+     * line) the whole step, and with it the decision, went to lumo-lite instead of the chosen model.
+     */
+    private async lookUntilConnected(turn: Turn, emit: (e: AgentEvent) => void, signal?: AbortSignal): Promise<string> {
+        for (let retries = 0; ; ) {
+            try {
+                return await this.describeImages(turn, signal);
+            } catch (err) {
+                if (signal?.aborted || !(isTransientNetworkError(err) || isLostResume(err))) throw err;
+                const wait = networkRetryDelay(retries++);
+                emit({ type: 'notice', message: `no connection to Lumo while looking at the images (${describeError(err)}): looking again in ${Math.round(wait / 1000)}s (attempt ${retries})` });
+                await pause(wait, signal);
+                if (signal?.aborted) throw err;
+            }
+        }
+    }
+
+    /** What the last look cost, for LUMO_CLI_EYES_LOG. */
+    private lastLook: Record<string, number> = {};
+
     /** lumo-lite describes one turn's images for the working model, knowing what the task is. */
-    private async describeImages(turn: Turn, signal?: AbortSignal): Promise<string> {
+    private async describeImages(turn: Turn, signal?: AbortSignal, only?: number): Promise<string> {
+        const total = turn.images!.length;
+        if (only === undefined && total > 1 && eyesMode('split')) {
+            const started = Date.now();
+            const seen = await Promise.all(turn.images!.map((_, i) => this.describeImages(turn, signal, i)));
+            this.lastLook = { lookMs: Date.now() - started };
+            return seen.map((s, i) => `Image ${i + 1} of ${total}:\n${s}`).join('\n\n');
+        }
+        const images = only === undefined ? turn.images! : [turn.images![only]!];
         const asked = this.userPrompts().filter((p) => !p.text.startsWith(TOOL_IMAGES_PREFIX) && !p.text.startsWith(STEER_PREFIX));
         const task = [asked[0]?.text, asked.length > 1 ? asked[asked.length - 1]!.text : undefined].filter(Boolean).join('\n…\n');
         const at = this.turns.indexOf(turn);
@@ -517,7 +551,9 @@ export class Agent {
             .filter((t) => t.role === 'tool_result' && t.content.trim())
             .map((t) => t.content.slice(0, 6000))
             .slice(-2);
-        const pictures = await enlargeForEyes(turn.images!.map((i) => i.data));
+        const started = Date.now();
+        const pictures = await enlargeForEyes(images.map((i) => i.data));
+        const enlarged = Date.now();
         const brief = [
             `The user's task:\n${task.slice(0, 3000) || '(not given)'}`,
             thought ? `What the agent said before looking:\n${thought.slice(-1500)}` : '',
@@ -525,21 +561,23 @@ export class Agent {
             results.length ? `What those tools returned with the images (measured facts and exact text):\n${results.join('\n…\n')}` : '',
             pictures.some((p) => p.note)
                 ? `${pictures.length} picture(s) follow, in order, enlarged so that small text and thin lines are easier to see (sizes below are of the original image; a strip is a consecutive part of one image, top to bottom: describe each image as a whole):\n${pictures.map((p, i) => `picture ${i + 1}: ${p.note ?? 'as it is'}`).join('\n')}`
-                : `${turn.images!.length} image(s) follow, in order.`,
+                : `${images.length} image(s) follow, in order.`,
+            only === undefined ? '' : `The tools returned ${total} images; you are given only number ${only + 1}. Describe that one; the others are described separately.`,
         ]
             .filter(Boolean)
             .join('\n\n');
         const result = await this.complete(
             this.opts.api,
             [
-                { role: 'system', content: EYES_PROMPT },
+                { role: 'system', content: eyesMode('short') ? `${EYES_PROMPT}\n${EYES_SHORT}` : EYES_PROMPT },
                 { role: 'user', content: brief, images: pictures.map((p) => ({ id: randomUUID(), data: p.data })) },
             ],
-            { model: VISION_MODEL, reasoning: true, serverTools: [], clientTools: [], clientType: this.clientType },
+            { model: VISION_MODEL, reasoning: !eyesMode('noreason'), serverTools: [], clientTools: [], clientType: this.clientType },
             () => {},
             signal
         );
         if (result.error) throw new Error(result.error.message);
+        this.lastLook = { enlargeMs: enlarged - started, lookMs: Date.now() - enlarged, reasoningChars: result.reasoning.length };
         return result.text.trim();
     }
 
@@ -892,6 +930,7 @@ export class Agent {
                 this.expireImages();
                 const roundModel = await this.roundModel(emit, signal);
                 const planStep = this.onPlan;
+                const notesFilter = new NotesFilter();
                 let result: CompletionResult;
                 try {
                     result = await this.complete(
@@ -926,11 +965,15 @@ export class Agent {
                                 return;
                             case 'queued':
                             case 'model':
-                            case 'text':
                             case 'reasoning':
                             case 'usage':
                                 emit(ev);
                                 return;
+                            case 'text': {
+                                const text = notesFilter.push(ev.text);
+                                if (text) emit({ type: 'text', text });
+                                return;
+                            }
                             case 'error':
                                 emit(ev);
                                 return;
@@ -1008,7 +1051,15 @@ export class Agent {
                 networkRetries = 0;
                 await Promise.all(pendingImages.splice(0));
                 if (result.usage) lastUsage = result.usage;
+                const heldBack = notesFilter.end();
+                if (heldBack) emit({ type: 'text', text: heldBack });
                 emit({ type: 'text_end' });
+                const clean = splitNotes(result.text);
+                if (clean.notes) {
+                    // Notes with no answer after them end up as "stayed in the reasoning" below: Lumo is asked to write it.
+                    result.text = clean.text;
+                    result.reasoning = [result.reasoning.trim(), clean.notes].filter(Boolean).join('\n');
+                }
                 if (result.reasoning.trim()) lastReasoning = result.reasoning;
 
                 if (result.error) {
@@ -1337,6 +1388,11 @@ export class Agent {
                 if (problems.length) this.flagged.set(file, { at, problems: problems.join('; ') });
                 else this.flagged.delete(file);
             }
+        }
+        else if (name === PAGE_TO_VIDEO_TOOL_NAME && outcome.images?.length) {
+            // The page is the video's source, seen through its frames.
+            mark(input.path);
+            mark(input.output);
         }
         else if (/screenshot/i.test(name) && this.browserFile && !outcome.isError) mark(this.browserFile);
         else if (name === 'read_file' && VISUAL_EXTENSIONS.has(extname(String(input.file_path ?? '')).toLowerCase()) && outcome.images?.length) mark(input.file_path);
