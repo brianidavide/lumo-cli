@@ -7,7 +7,7 @@
  * The reviewer gets the request, the files and the answer, never the reasoning that made them. It says nothing
  * about any kind of task: what to check comes from the request.
  */
-import { readdir, stat } from 'node:fs/promises';
+import { appendFile, readdir, stat } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 
 const SKIP_DIRS = new Set(['lumo-images', 'node_modules', 'venv', '__pycache__', 'target', 'dist', 'build', 'coverage']);
@@ -69,6 +69,12 @@ export function requestText(said: string[]): string {
     // The most recent words count most: older messages give way first.
     while (last.length > 1 && last.join('').length > 8000) last.shift();
     return last.map((t, i) => (i < last.length - 1 ? `(earlier) ${t}` : t)).join('\n\n');
+}
+
+/** For the benchmark: LUMO_CLI_REVIEW_LOG names a file that gets the answer before the review and the report. */
+export async function logReview(entry: Record<string, unknown>): Promise<void> {
+    const file = process.env.LUMO_CLI_REVIEW_LOG;
+    if (file) await appendFile(file, `${JSON.stringify(entry)}\n`).catch(() => {});
 }
 
 /** Small edits and tiny files are not worth the minute or two a review takes. */

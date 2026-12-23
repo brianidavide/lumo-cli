@@ -26,7 +26,7 @@ import { wrongLanguage } from './lang.js';
 import { lookNote, missingNamed, notLookedAt, scanProject, stillFlagged, VISUAL_EXTENSIONS } from './look.js';
 import { BROWSER_GUIDE, browserGuideMode, isBrowserTool } from './browser-guide.js';
 import { memoryPrompt } from './memory.js';
-import { changesSince, NO_PROBLEMS, reviewBrief, REVIEWER, reviewerTool, reviewNote, requestText, snapshot, worthReview, type Changes } from './review.js';
+import { changesSince, logReview, NO_PROBLEMS, reviewBrief, REVIEWER, reviewerTool, reviewNote, requestText, snapshot, worthReview, type Changes } from './review.js';
 import { DELEGATE_TOOL_NAME, delegateToolDefinition, routeModel, type AgentDefinition, type AgentModelTable } from './subagents.js';
 import { skillCatalogue, skillTools, type Skill } from './skills.js';
 import { ASK_USER_TOOL_NAME, askUserToolDefinition, formatAnswers, parseQuestions, type AskUser } from './tools/ask-user.js';
@@ -1682,13 +1682,18 @@ export class Agent {
         });
         const emit = this.emitCurrent;
         emit({ type: 'subagent', name: REVIEWER, event: { type: 'notice', message: `started (${model}): an independent look at the finished work` } });
+        await logReview({ start: true, answer });
         const start = await snapshot(this.opts.cwd);
+        let steps = 0;
         let failed = false;
         const text = await sub
             .run(
                 reviewBrief(request, answer, changes),
                 (e) => {
-                    if (e.type === 'turn_end') failed = e.isError;
+                    if (e.type === 'turn_end') {
+                        failed = e.isError;
+                        steps = e.rounds;
+                    }
                     emit({ type: 'subagent', name: REVIEWER, event: e });
                 },
                 signal,
@@ -1701,6 +1706,7 @@ export class Agent {
         const names = touched ? [...touched.created, ...touched.changed] : [];
         if (names.length) emit({ type: 'notice', message: `files written while the review ran its checks: ${names.slice(0, 10).join(', ')}${names.length > 10 ? ` and ${names.length - 10} more` : ''}` });
         const report = text.trim();
+        await logReview({ report, failed, steps, touched: names });
         return failed || !report || report.includes(NO_PROBLEMS) ? undefined : report;
     }
 
