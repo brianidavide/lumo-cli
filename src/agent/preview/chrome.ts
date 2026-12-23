@@ -9,6 +9,7 @@ import { existsSync } from 'node:fs';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { homedir, platform, tmpdir } from 'node:os';
 import { delimiter, join } from 'node:path';
+import type { Readable } from 'node:stream';
 
 const CANDIDATES: Record<string, string[]> = {
     linux: ['google-chrome-stable', 'google-chrome', 'chromium', 'chromium-browser', 'microsoft-edge', 'brave-browser', 'brave'],
@@ -102,13 +103,23 @@ export class Headless {
                 '--hide-scrollbars',
                 '--mute-audio',
                 '--allow-file-access-from-files',
+                // Extensions installed for the whole computer load even in a new profile, and open their own pages.
+                '--disable-extensions',
                 ...(noSandbox ? ['--no-sandbox'] : []),
                 `--user-data-dir=${profile}`,
                 '--remote-debugging-port=0',
+                // Only for its end: when this process goes away, however it does, the pipe closes and the
+                // browser quits. Without it every interrupted preview left a browser running for good
+                // (30 of them after two days of tests, seen 23/12/2026).
+                '--remote-debugging-pipe',
                 'about:blank',
             ],
-            { stdio: 'ignore' }
+            { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] }
         );
+        for (const pipe of proc.stdio.slice(3)) {
+            pipe?.on('error', () => undefined);
+            (pipe as Readable | null)?.resume?.();
+        }
         const deadline = Date.now() + timeoutMs;
         let port: string | undefined;
         while (!port && Date.now() < deadline) {
