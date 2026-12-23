@@ -1,0 +1,1 @@
+In `scontrini.csv` ci sono le vendite del bar del circolo di sabato e domenica, una riga per ogni battuta di cassa. Per il verbale mi servono l'incasso totale, l'incasso di ciascun giorno e il prodotto che ha incassato di più. Scrivimi tutto in `incassi.md`, breve.
