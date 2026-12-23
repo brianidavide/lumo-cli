@@ -20,10 +20,13 @@ const chats = () => mock!.requests.filter((r) => r.url.endsWith('/chat/completio
 
 beforeEach(async () => {
     await tempConfigHome();
+    // The review has its own tests (review.test.ts): here it would take the mocked replies.
+    process.env.LUMO_CLI_REVIEW = 'off';
     cwd = await mkdtemp(join(tmpdir(), 'lumo-guard-'));
     await saveSession({ uid: 'u', accessToken: 'at', refreshToken: 'rt', expiresAt: new Date(Date.now() + 3600_000).toISOString(), createdAt: new Date().toISOString() });
 });
 afterEach(() => {
+    delete process.env.LUMO_CLI_REVIEW;
     mock?.restore();
     mock = undefined;
 });

@@ -26,6 +26,7 @@ import { wrongLanguage } from './lang.js';
 import { lookNote, missingNamed, notLookedAt, scanProject, stillFlagged, VISUAL_EXTENSIONS } from './look.js';
 import { BROWSER_GUIDE, browserGuideMode, isBrowserTool } from './browser-guide.js';
 import { memoryPrompt } from './memory.js';
+import { changesSince, NO_PROBLEMS, reviewBrief, REVIEWER, reviewerTool, reviewNote, requestText, snapshot, worthReview, type Changes } from './review.js';
 import { DELEGATE_TOOL_NAME, delegateToolDefinition, routeModel, type AgentDefinition, type AgentModelTable } from './subagents.js';
 import { skillCatalogue, skillTools, type Skill } from './skills.js';
 import { ASK_USER_TOOL_NAME, askUserToolDefinition, formatAnswers, parseQuestions, type AskUser } from './tools/ask-user.js';
@@ -919,6 +920,10 @@ export class Agent {
         const before = lookChecked ? undefined : (await scanProject(this.opts.cwd).catch(() => undefined))?.changed;
         if (!before) lookChecked = true;
         let wrote = false;
+        // The independent review (review.ts), once per turn, when the turn changed files here. Not with a step limit:
+        // the correction could run into it and leave the user without the answer that was ready.
+        const reviewable = this.opts.lookCheck !== false && !this.opts.subagent && !this.opts.jsonSchema && this.opts.mode !== 'plan' && !Number.isFinite(maxRounds) && process.env.LUMO_CLI_REVIEW !== 'off';
+        let filesBefore = reviewable ? await snapshot(this.opts.cwd) : undefined;
         // After a loop, a last step without tools so that the user gets an answer, not "Stopped".
         let lastWord = false;
         const requestStarted = Date.now();
@@ -1156,6 +1161,20 @@ export class Agent {
                         });
                         this.turns.push({ role: 'assistant', content: '' });
                         continue;
+                    }
+                }
+                if (calls.length === 0 && filesBefore && wrote && !lastWord && !signal?.aborted) {
+                    const now = await snapshot(this.opts.cwd);
+                    const changes = now ? changesSince(filesBefore, now, this.opts.cwd) : undefined;
+                    filesBefore = undefined;
+                    if (now && changes && worthReview(rounds, changes, now, this.opts.cwd)) {
+                        const report = await this.review(requestText([...(this.turns[0]?.content.startsWith(SUMMARY_PREFIX) ? [this.turns[0].content] : []), ...this.userPrompts().map((p) => p.text)]), result.text, changes, signal, images);
+                        if (report && !signal?.aborted) {
+                            emit({ type: 'notice', message: 'the independent review found something: Lumo checks it and corrects its work' });
+                            this.turns.push({ role: 'user', content: reviewNote(report, NOTE_PREFIX) });
+                            this.turns.push({ role: 'assistant', content: '' });
+                            continue;
+                        }
                     }
                 }
                 if (calls.length === 0) {
@@ -1640,6 +1659,49 @@ export class Agent {
             content: `${text || '(no report)'}\n\n[sub-agent ${label}: ${rounds} step${rounds === 1 ? '' : 's'}, model ${route.model}]`,
             ...(isError ? { isError: true } : {}),
         };
+    }
+
+    /**
+     * lumo-lite reviews the finished work in a context of its own: it sees images by itself and does not use
+     * the lumo-max quota. Returns its report, or undefined when it found nothing or could not finish (the
+     * answer then stands as it is).
+     */
+    private async review(request: string, answer: string, changes: Changes, signal?: AbortSignal, images?: TurnImage[]): Promise<string | undefined> {
+        const { askUser: _askUser, appendSystemPrompt: _append, ...base } = this.opts;
+        const model = /^lumo-|^auto$/.test(this.opts.model) ? VISION_MODEL : this.opts.model;
+        const sub = new Agent({
+            ...base,
+            model,
+            reasoning: true,
+            agents: [],
+            lookCheck: false,
+            subagent: { id: randomUUID(), type: REVIEWER },
+            toolFilter: reviewerTool,
+            // Whatever would need the user's consent is refused: a review must not interrupt them.
+            approve: async () => false,
+        });
+        const emit = this.emitCurrent;
+        emit({ type: 'subagent', name: REVIEWER, event: { type: 'notice', message: `started (${model}): an independent look at the finished work` } });
+        const start = await snapshot(this.opts.cwd);
+        let failed = false;
+        const text = await sub
+            .run(
+                reviewBrief(request, answer, changes),
+                (e) => {
+                    if (e.type === 'turn_end') failed = e.isError;
+                    emit({ type: 'subagent', name: REVIEWER, event: e });
+                },
+                signal,
+                images
+            )
+            .catch(() => '');
+        if (sub.tainted) this.tainted = true;
+        const after = await snapshot(this.opts.cwd);
+        const touched = start && after ? changesSince(start, after, this.opts.cwd) : undefined;
+        const names = touched ? [...touched.created, ...touched.changed] : [];
+        if (names.length) emit({ type: 'notice', message: `files written while the review ran its checks: ${names.slice(0, 10).join(', ')}${names.length > 10 ? ` and ${names.length - 10} more` : ''}` });
+        const report = text.trim();
+        return failed || !report || report.includes(NO_PROBLEMS) ? undefined : report;
     }
 
     private async saveImage(id: string, base64: string): Promise<string> {
