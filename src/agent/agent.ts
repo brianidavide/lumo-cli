@@ -925,7 +925,9 @@ export class Agent {
         // The independent review (review.ts), once per turn, when the turn changed files here. Not with a step limit:
         // the correction could run into it and leave the user without the answer that was ready.
         const reviewable = this.opts.lookCheck !== false && !this.opts.subagent && !this.opts.jsonSchema && this.opts.mode !== 'plan' && !Number.isFinite(maxRounds) && process.env.LUMO_CLI_REVIEW !== 'off';
-        let filesBefore = reviewable ? await snapshot(this.opts.cwd) : undefined;
+        // Read while Lumo writes its first step, not before it: in a large project it would delay every prompt.
+        const scanning = reviewable ? snapshot(this.opts.cwd).catch(() => undefined) : undefined;
+        let reviewed = false;
         // After a loop, a last step without tools so that the user gets an answer, not "Stopped".
         let lastWord = false;
         const requestStarted = Date.now();
@@ -1166,10 +1168,11 @@ export class Agent {
                         continue;
                     }
                 }
-                if (calls.length === 0 && filesBefore && wrote && !lastWord && !signal?.aborted) {
+                const filesBefore = await scanning; // done before any tool of this step can change a file
+                if (calls.length === 0 && filesBefore && !reviewed && wrote && !lastWord && !signal?.aborted) {
                     const now = await snapshot(this.opts.cwd);
                     const changes = now ? changesSince(filesBefore, now, this.opts.cwd) : undefined;
-                    filesBefore = undefined;
+                    reviewed = true;
                     if (now && changes && worthReview(rounds, changes, now, this.opts.cwd)) {
                         const report = await this.review(requestText([...(this.turns[0]?.content.startsWith(SUMMARY_PREFIX) ? [this.turns[0].content] : []), ...this.userPrompts().map((p) => p.text)]), result.text, changes, signal, images);
                         if (report && !signal?.aborted) {

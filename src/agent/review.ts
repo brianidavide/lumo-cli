@@ -11,7 +11,7 @@ import { appendFile, readdir, stat } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 
 const SKIP_DIRS = new Set(['lumo-images', 'node_modules', 'venv', '__pycache__', 'target', 'dist', 'build', 'coverage']);
-const MAX_ENTRIES = 4000;
+const MAX_ENTRIES = 20_000;
 const MAX_NAMED = 40;
 
 /** Shorter turns are reviewed only when they made a file of some size: a whole page can be written in one step. */
@@ -30,16 +30,20 @@ export async function snapshot(cwd: string, depth = 6): Promise<Map<string, stri
     const files = new Map<string, string>();
     let seen = 0;
     const walk = async (dir: string, level: number): Promise<void> => {
-        for (const e of await readdir(dir, { withFileTypes: true }).catch(() => [])) {
-            if (++seen > MAX_ENTRIES) return;
-            if (e.name.startsWith('.')) continue;
-            const full = join(dir, e.name);
-            if (e.isDirectory()) {
-                if (level < depth && !SKIP_DIRS.has(e.name)) await walk(full, level + 1);
-            } else {
-                const s = await stat(full).catch(() => undefined);
-                if (s) files.set(full, `${s.mtimeMs}:${s.size}`);
-            }
+        const entries = (await readdir(dir, { withFileTypes: true }).catch(() => [])).filter((e) => !e.name.startsWith('.'));
+        if ((seen += entries.length) > MAX_ENTRIES) return;
+        await Promise.all(
+            entries
+                .filter((e) => !e.isDirectory())
+                .map(async (e) => {
+                    const full = join(dir, e.name);
+                    const s = await stat(full).catch(() => undefined);
+                    if (s) files.set(full, `${s.mtimeMs}:${s.size}`);
+                })
+        );
+        for (const e of entries) {
+            if (seen > MAX_ENTRIES) return;
+            if (e.isDirectory() && level < depth && !SKIP_DIRS.has(e.name)) await walk(join(dir, e.name), level + 1);
         }
     };
     await walk(cwd, 0);
