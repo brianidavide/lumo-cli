@@ -1,4 +1,5 @@
-import { chmod, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { randomUUID } from 'node:crypto';
+import { chmod, mkdir, readFile, realpath, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 
 import { sessionFile } from '../config.js';
@@ -29,8 +30,18 @@ const valid = (d: Partial<StoredSession> | null | undefined): d is StoredSession
 async function writePrivate(text: string): Promise<void> {
     const file = sessionFile();
     await mkdir(dirname(file), { recursive: true, mode: 0o700 });
-    await writeFile(file, text, { mode: 0o600 });
-    await chmod(file, 0o600);
+    // Written aside and swapped in one step: another lumo-cli reading during a plain write found the file empty
+    // and said "Not signed in". A session.json that is a link stays one.
+    const target = await realpath(file).catch(() => file);
+    const aside = `${target}.${process.pid}.${randomUUID().slice(0, 8)}.tmp`;
+    try {
+        await writeFile(aside, text, { mode: 0o600 });
+        await chmod(aside, 0o600);
+        await rename(aside, target);
+    } catch (error) {
+        await rm(aside, { force: true });
+        throw error;
+    }
 }
 
 export async function loadSession(): Promise<StoredSession | null> {

@@ -1,3 +1,7 @@
+import { mkdtemp } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { Agent, type AgentEvent } from '../src/agent/agent.js';
@@ -31,7 +35,8 @@ function fakeLumo(): void {
 async function agent(confirm?: (why: string) => Promise<boolean>): Promise<Agent> {
     return new Agent({
         api: await LumoApi.fromStoredSession(),
-        cwd: process.cwd(),
+        // Not the project itself: the scans of the turn would read all of it.
+        cwd: await mkdtemp(join(tmpdir(), 'lumo-key-')),
         model: 'lumo-max',
         reasoning: false,
         mode: 'yolo',
