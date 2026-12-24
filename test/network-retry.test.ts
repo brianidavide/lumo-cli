@@ -36,7 +36,7 @@ function fakeLumo(plan: (Error | string | Response)[]): void {
 }
 
 async function agent(): Promise<Agent> {
-    return new Agent({ api: await LumoApi.fromStoredSession(), cwd: process.cwd(), model: 'lumo-max', reasoning: false, mode: 'yolo', webSearch: false, images: false, clientType: 'frontend' });
+    return new Agent({ api: await LumoApi.fromStoredSession(), cwd: await mkdtemp(join(tmpdir(), 'lumo-net-')), model: 'lumo-max', reasoning: false, mode: 'yolo', webSearch: false, images: false, clientType: 'frontend' });
 }
 
 beforeEach(async () => {
@@ -64,7 +64,8 @@ describe('a step whose connection fails', () => {
         const notices = events.filter((e) => e.type === 'notice').map((e) => (e as { message: string }).message);
         expect(notices.some((n) => n.includes('looking again'))).toBe(true);
         expect(notices.some((n) => n.includes('cannot see images'))).toBe(false);
-    });
+        // A real browser starts to enlarge the image: over 5 seconds on GitHub's Linux machines (24/12/2026).
+    }, 60_000);
 
     it('is tried again, and the task goes on instead of ending on "fetch failed"', async () => {
         fakeLumo([dnsDown(), dnsDown(), answer('Fatto.')]);
