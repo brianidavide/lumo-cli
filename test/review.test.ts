@@ -46,7 +46,7 @@ describe('the independent review before the answer', () => {
         const notes = a.turns.filter((t) => t.content.includes('an independent reviewer, who saw only'));
         expect(notes).toHaveLength(1);
         expect(notes[0]!.content).toContain('1 + 2 fa 3');
-        expect(a.turns.some((t) => t.content.includes('You are an independent reviewer'))).toBe(false);
+        expect(a.turns.some((t) => t.content.includes('You are the person who made the request below'))).toBe(false);
     });
 
     it('uses the report of a reviewer that was stopped in a loop', async () => {
@@ -115,7 +115,7 @@ describe('the independent review before the answer', () => {
         let asked = '';
         const run = Agent.prototype.run;
         Agent.prototype.run = function (this: Agent, p: string, ...rest) {
-            if (p.includes('You are an independent reviewer')) asked = p;
+            if (p.includes('You are the person who made the request below')) asked = p;
             return run.call(this, p, ...rest);
         };
         try {

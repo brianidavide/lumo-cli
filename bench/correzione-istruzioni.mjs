@@ -5,7 +5,7 @@
  * Everything happens on copies. Then: checks and rendering, and a folder ready for bench/giudizio.mjs with
  * the work before, the corrected one, Claude's and Codex's.
  *
- *   node bench/correzione-istruzioni.mjs <judged dir> <briefs dir> --out <dir> [--brief punti-deboli] [--jobs 3] [--prepara]
+ *   node bench/correzione-istruzioni.mjs <judged dir> <briefs dir> --out <dir> [--brief punti-deboli] [--jobs 3] [--only a,b] [--reserve N] [--prepara]
  */
 import { spawn, spawnSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
@@ -28,10 +28,15 @@ const parse = (f) => readFileSync(f, 'utf8').split('\n').filter(Boolean).flatMap
 
 const old = JSON.parse(readFileSync(join(root, 'results.json'), 'utf8'));
 const queue = JSON.parse(readFileSync(join(briefs, 'results.json'), 'utf8')).filter((r) => r.brief === brief && r.report.trim() && !r.report.includes('REVIEW_OK'));
+// --only a,b: these tasks, in this order. --reserve N: no new work starts with fewer lumo-max messages left.
+const only = arg('only', '').split(',').filter(Boolean);
+if (only.length) queue.splice(0, queue.length, ...only.map((t) => queue.find((r) => r.task === t)).filter(Boolean));
+const left = () => Number(spawnSync('node', [join(here, '..', 'dist', 'cli', 'main.js'), 'status'], { encoding: 'utf8' }).stdout.match(/"max":(\d+)/)?.[1] ?? 0);
 const rows = [];
 await Promise.all(Array.from({ length: Number(arg('jobs', '3')) }, async () => {
     while (queue.length) {
         const { task, report } = queue.shift();
+        if (arg('reserve') && left() < Number(arg('reserve'))) { console.log(`${task}: non avviato, quota max sotto ${arg('reserve')}`); continue; }
         const run = realpathSync(join(root, `${task}--max--1`));
         const before = realpathSync(join(root, `${task}--max-prima--1`));
         const work = join(homedir(), '.local', 'share', 'lavori', basename(out), `progetto-${randomUUID().slice(0, 6)}`);

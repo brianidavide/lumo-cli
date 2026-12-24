@@ -86,28 +86,34 @@ export function worthReview(steps: number, changes: Changes, now: Map<string, st
 
 const list = (files: string[]) => files.slice(0, MAX_NAMED).join(', ') + (files.length > MAX_NAMED ? ` and ${files.length - MAX_NAMED} more` : '');
 
+/**
+ * Chosen by measure (bench/istruzioni-revisore.mjs, 23/12/2026, lumo-lite on 8 finished works): asked for "the
+ * problems, if any", it found 3 of 14 serious defects; as the person who receives the work, 8; asked besides for
+ * the weakest points instead of a verdict, 10, with more false alarms (14), which Lumo checks before correcting.
+ */
 export function reviewBrief(request: string, answer: string, changes: Changes): string {
     return [
-        'You are an independent reviewer. Somebody was given the request below and delivered the work in this folder. ' +
-            'With several messages, the last ones count: judge the work done for them. ' +
-            'You did not make it: judge the result as the person who asked for it will receive it.',
+        'You are the person who made the request below, and you have just received the finished work in this folder. ' +
+            'You did not make it, and you will be the one to live with its faults. With several messages, the last ones count: judge the work done for them.',
         `The request:\n"""\n${request.trim().slice(0, 8000)}\n"""`,
         `Files created: ${list(changes.created) || 'none'}\nFiles changed: ${list(changes.changed) || 'none'}\n` +
             'The other files were there before. In a git repository, git diff shows what changed.',
-        `Their final answer:\n"""\n${answer.trim().slice(0, 4000)}\n"""`,
-        '1. Before opening the work, list for yourself what the request really requires, explicit and implied, and where a result that looks right could still be wrong.\n' +
-            '2. Then check each point on the real thing: open it, run it, look at it in every form people will use it, recompute it from the original files. ' +
-            'What the work says about itself is not evidence.\n' +
-            '3. Compare the final answer with what you found: is everything it claims true?',
-        'Do not change any file here; work on copies in the system temp folder if you need to.',
-        'Answer with the problems only, the most serious first, one per line: where it is, what is wrong, what you saw that proves it. At most 10. ' +
-            `Leave out matters of taste and anything you did not verify. If there are none, your whole answer is this code, as it is, never translated: ${NO_PROBLEMS}. Never write the code together with a problem.`,
+        `The final answer that came with the work:\n"""\n${answer.trim().slice(0, 4000)}\n"""`,
+        '1. Who will receive or use this, and what will they do with it next? Do it yourself, from start to end, on the real thing: first the normal way, ' +
+            'then the ways that go wrong in real life (a mistake, a missing, extreme or unusual value, a change made later, another device or program).\n' +
+            '2. Then go through it piece by piece, every sentence, number, state and function. Is it true? Is it right in each of the cases it applies to, ' +
+            'not only the common one? Does it deal with everything the request and its sources raise? Would a demanding expert of this craft send it back?\n' +
+            '3. Compare the final answer with what you found: is everything it claims true, and does it say what the person needs to know?',
+        'What the work says about itself is not evidence. Do not change any file here; work on copies in the system temp folder.',
+        'Do not say whether the work is good, and do not list what is right: finished work nearly always has weak points, and your task is to find them. ' +
+            'Answer with the 8 weakest points you verified, the most harmful first, one per line: where it is, what is wrong and for whom, what you saw that ' +
+            `proves it, how it should be instead. Only if you truly verified none, your whole answer is this code, never translated: ${NO_PROBLEMS}`,
     ].join('\n\n');
 }
 
 export function reviewNote(report: string, prefix: string): string {
     return (
-        `${prefix} an independent reviewer, who saw only the request and the finished work, reports:\n${report.trim().slice(0, 6000)}\n\n` +
+        `${prefix} an independent reviewer, who saw only the request and the finished work, reports:\n${report.trim().slice(0, 12000)}\n\n` +
         'Check each point on the real files. Where it is right, correct the work at its source and rebuild; where it is wrong, leave the work as it is. ' +
         'Change nothing else. Look at the result again after your changes. Then write your final answer again, complete, in the language and form the user ' +
         'asked for: it is the only one the user will read, so do not mention the review, earlier versions or corrections. Only claims you have evidence for, ' +
