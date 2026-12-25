@@ -499,7 +499,7 @@ Ograniczenia
 
 ## benchmark.method.limit
 
-Obaj sędziowie również rywalizowali, a każdy agent miał niewiele prób.
+Obaj sędziowie również rywalizowali i ocenili także własną pracę, a każdy agent miał niewiele prób.
 
 ## benchmark.tasks.title
 

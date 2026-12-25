@@ -499,7 +499,7 @@ Límites
 
 ## benchmark.method.limit
 
-Ambos jueces también compitieron y hubo pocas pruebas por agente.
+Ambos jueces también compitieron y puntuaron su propio trabajo; hubo pocas pruebas por agente.
 
 ## benchmark.tasks.title
 

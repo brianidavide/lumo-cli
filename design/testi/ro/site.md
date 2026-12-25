@@ -499,7 +499,7 @@ Limite
 
 ## benchmark.method.limit
 
-Ambii evaluatori au concurat, iar fiecare agent a avut puține încercări.
+Ambii evaluatori au concurat și și-au notat și propria lucrare, iar fiecare agent a avut puține încercări.
 
 ## benchmark.tasks.title
 

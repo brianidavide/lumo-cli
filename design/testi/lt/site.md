@@ -499,7 +499,7 @@ Ribotumai
 
 ## benchmark.method.limit
 
-Abu vertintojai patys varžėsi, o kiekvienas agentas atliko vos kelis bandymus.
+Abu vertintojai patys varžėsi ir vertino ir savo darbą, o kiekvienas agentas atliko vos kelis bandymus.
 
 ## benchmark.tasks.title
 

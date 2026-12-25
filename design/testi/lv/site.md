@@ -499,7 +499,7 @@ Ierobežojumi
 
 ## benchmark.method.limit
 
-Abi vērtētāji paši piedalījās sacensībā, un katram aģentam bija tikai daži mēģinājumi.
+Abi vērtētāji paši piedalījās sacensībā un vērtēja arī savu darbu, un katram aģentam bija tikai daži mēģinājumi.
 
 ## benchmark.tasks.title
 

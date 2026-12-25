@@ -499,7 +499,7 @@ Piirangud
 
 ## benchmark.method.limit
 
-Mõlemad hindajad osalesid ka võistlejana ja iga agent tegi vaid mõne katse.
+Mõlemad hindajad osalesid ka võistlejana ja hindasid ka enda tööd; iga agent tegi vaid mõne katse.
 
 ## benchmark.tasks.title
 
