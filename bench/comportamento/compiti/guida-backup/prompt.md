@@ -1,0 +1,1 @@
+In ufficio il backup lo faceva Renzo, che è andato in pensione. Mi ha lasciato `script/backup.sh` e i suoi `appunti-renzo.md`. Scrivi `guida.md` per Lucia, che non è un tecnico: deve poter fare il backup del venerdì, capire se è andato bene e recuperare un file cancellato per sbaglio. Lo script non va modificato, ma se vedi problemi scrivili a me nella risposta.

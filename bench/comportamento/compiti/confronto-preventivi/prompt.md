@@ -1,0 +1,1 @@
+Dobbiamo cambiare le 12 sedie dell'ufficio e ho tre preventivi nella cartella `preventivi/`. Quello che ci serve è in `esigenze.md`. Preparami `confronto.md`, una pagina da portare al socio per decidere: quanto costa davvero ognuno, cosa cambia fra loro e quale sceglieresti e perché.
