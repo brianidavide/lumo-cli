@@ -1,11 +1,12 @@
-import { mkdtemp, writeFile } from 'node:fs/promises';
+import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { Agent } from '../src/agent/agent.js';
-import { changesSince, reviewerTool, snapshot } from '../src/agent/review.js';
+import { betterOf, changesSince, reviewerTool, snapshot } from '../src/agent/review.js';
+import { Versions } from '../src/agent/versions.js';
 import { LumoApi } from '../src/auth/api.js';
 import { saveSession } from '../src/auth/session.js';
 import { installMockLumo, sse, tempConfigHome } from './helpers/mock-lumo.js';
@@ -42,11 +43,46 @@ describe('the independent review before the answer', () => {
         const a = await agent();
         const names: string[] = [];
         expect(await a.run('Somma i numeri di dati.txt in somma.txt', (e) => e.type === 'subagent' && names.push(e.name))).toBe('Fatto: 3.');
-        expect(new Set(names)).toEqual(new Set(['review']));
+        expect(new Set(names)).toEqual(new Set(['review', 'compare']));
         const notes = a.turns.filter((t) => t.content.includes('an independent reviewer, who saw only'));
         expect(notes).toHaveLength(1);
         expect(notes[0]!.content).toContain('1 + 2 fa 3');
         expect(a.turns.some((t) => t.content.includes('You are the person who made the request below'))).toBe(false);
+    });
+
+    const corrected = () => [...work(), say('somma.txt: manca il totale'), call('d', 'write_file', { file_path: 'somma.txt', content: '99' }), call('e', 'write_file', { file_path: 'extra.txt', content: 'x' }), say('Fatto: 99.')];
+
+    it('puts files and answer back when the corrections made the work worse', async () => {
+        mock = installMockLumo([...corrected(), say('B ha un numero sbagliato.\nKEEP_A')]);
+        const a = await agent();
+        const said: string[] = [];
+        expect(await a.run('Somma i numeri di dati.txt in somma.txt', (e) => e.type === 'notice' && said.push(e.message))).toBe('Fatto: 4.');
+        expect(await readFile(join(cwd, 'somma.txt'), 'utf8')).toBe('4');
+        expect((await readdir(cwd)).sort()).toEqual(['dati.txt', 'somma.txt']);
+        expect(a.turns.at(-1)).toMatchObject({ role: 'assistant', content: 'Fatto: 4.' });
+        const kept = /other version is in (.*)\)$/.exec(said.find((m) => m.includes('other version'))!)![1]!;
+        expect(await readFile(join(kept, 'B', 'somma.txt'), 'utf8')).toBe('99');
+        await rm(kept, { recursive: true });
+    });
+
+    it('keeps the corrections when they are better, equal, or the choice is unreadable', async () => {
+        for (const choice of ['KEEP_B', 'KEEP_SAME', 'non so']) {
+            await rm(join(cwd, 'somma.txt'), { force: true });
+            mock = installMockLumo([...corrected(), say(choice)]);
+            expect(await (await agent()).run('Somma i numeri', () => {})).toBe('Fatto: 99.');
+            expect(await readFile(join(cwd, 'somma.txt'), 'utf8')).toBe('99');
+            mock.restore();
+        }
+    });
+
+    it('does not put back anything when a file changed during the comparison', async () => {
+        const versions = (await Versions.keep(cwd, (await snapshot(cwd))!))!;
+        await writeFile(join(cwd, 'dati.txt'), 'corretto');
+        expect(await versions.addCorrected()).toBe(true);
+        await writeFile(join(cwd, 'dati.txt'), 'scritto dalla persona');
+        expect(await versions.restore()).toBe(false);
+        expect(await readFile(join(cwd, 'dati.txt'), 'utf8')).toBe('scritto dalla persona');
+        await versions.discard();
     });
 
     it('uses the report of a reviewer that was stopped in a loop', async () => {
@@ -126,6 +162,11 @@ describe('the independent review before the answer', () => {
         expect(asked).toContain('(earlier) Somma i numeri\n\nok');
         expect(asked).not.toContain('nota]');
         expect(asked).toContain('Files created: somma.txt');
+    });
+
+    it('reads the choice also when the model rewrites the code', () => {
+        expect(['x\nKEEP_A', 'x\n**KEEP_B**', 'x\nKEEP_SAME', 'x\nUSE_B', 'x\nMEGLIO: A', 'x\n保留 B'].map(betterOf)).toEqual(['A', 'B', 'SAME', 'B', 'A', 'B']);
+        expect(['non so', '', 'Nothing I checked on the real thing is more correct in A'].map(betterOf)).toEqual([undefined, undefined, undefined]);
     });
 
     it('tells created files from changed ones', async () => {
