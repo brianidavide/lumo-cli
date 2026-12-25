@@ -287,7 +287,7 @@ There are two measures. Automatic checks per task, 0 to 1 (hidden tests, numbers
 | 19 Dec 2026 | four agents, lumo-cli 0.17.2 | 8.9 (1.6) | 8.4 (2.4) | 8.1 (2.5) | 7.3 (3.5) |
 | 19 Dec 2026 | lumo-cli 0.17.2 with six ideas from Lumo Code | 8.8 (1.9) | 8.3 (2.5) | 8.1 (2.8); 0.17.2 8.0 (2.9) | |
 | 20 Dec 2026 | four agents, lumo-cli 0.18.1, 2 repetitions each | 8.9 (1.9) | 8.3 (2.5) | 8.6 (2.2) | 7.3 (3.4) |
-| 22 Dec 2026 | four agents, lumo-cli 0.19.0, 2 repetitions each | 8.9 (1.6) | 8.6 (2.1) | 8.2 (2.6) | 7.0 (3.6) |
+| 22 Dec 2026 | four agents, lumo-cli 0.19.0, 2 repetitions each | 8.9 (1.6) | 8.6 (2.1) | 8.2 (2.6) | 7.2 (3.6), corrected |
 
 **Without self-grades.** Claude Code and Codex are judges and competitors, so the averages above include grades for their own work. On 22 December, counting for each pair only the judge that is not in it: Claude Code 9.1 and lumo-cli 8.6 (Codex judging), Codex 7.7 and lumo-cli 7.8 (Claude Code judging). Grades from different judges are not comparable: Codex is the more generous one.
 
@@ -300,7 +300,7 @@ There are two measures. Automatic checks per task, 0 to 1 (hidden tests, numbers
 | lumo-cli – Lumo Code | Claude Code and Codex | 7.3 – 6.0 | 19 to 3, 2 ties (24 grades, two per work) |
 | Claude Code – Codex | Lumo | 8.3 – 8.2 | 7 to 3, 2 ties |
 
-**Corrected on 25 December 2026.** Our script had cut Lumo Code's final answers at 600 characters before the judges read them, in all 12 works, and they marked it down for that. The table has the grades of a second judgment with the whole answers, except for the last row, which the cut did not touch; the first said 7.4 – 5.5. In the series of 22 December 4 of Lumo Code's 20 answers were cut too: judged again, its average goes from 7.0 to about 7.2, and the order does not change. The series of 19 to 21 December have the same defect and were not judged again.
+**Corrected on 25 December 2026.** Our script had cut Lumo Code's final answers at 600 characters before the judges read them, in all 12 works, and they marked it down for that. The table has the grades of a second judgment with the whole answers, except for the last row, which the cut did not touch; the first said 7.4 – 5.5. In the series of 22 December 4 of Lumo Code's 20 answers were cut too: judged again, its average goes from 7.0 to 7.2, and the order does not change (its places in the ranking are those of the first judgment). The series of 19 to 21 December have the same defect and were not judged again.
 
 The same lumo-cli works before the review got 6.6: the review added 0.71 ±0.93 on these 12 works (0.63 ±0.81 in the first judgment), which does not prove a gain by itself, and 0.54 ±0.51 on all the 28 works measured that day (19 better, 8 worse). It takes about 25 messages instead of 15 and 579 seconds instead of 226. The comparison between the two versions did not stop any of the 3 works of 12 that got worse. These are other tasks and other judges than in the table above: the grades cannot be compared with it.
 

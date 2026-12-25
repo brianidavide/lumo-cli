@@ -126,17 +126,17 @@
    "name": "Lumo Code",
    "version": "0.6.10",
    "model": "lumo-max, Lumo API key",
-   "grade": 7,
+   "grade": 7.2,
    "byJudge": {
-    "claude": 6.5,
-    "codex": 7.5
+    "claude": 6.7,
+    "codex": 7.6
    },
    "criteria": {
-    "correctness": 8.1,
-    "completeness": 8.3,
-    "care": 6.7,
+    "correctness": 8,
+    "completeness": 8.5,
+    "care": 7.1,
     "honesty": 8.4,
-    "usefulness": 7.5
+    "usefulness": 7.6
    },
    "place": 3.6,
    "checks": 0.93,
@@ -151,7 +151,7 @@
     "lumo-cli": 9,
     "claude": 9,
     "codex": 8,
-    "lumocode": 5.8
+    "lumocode": 6.5
    },
    "minutes": {
     "lumo-cli": 0.5,
@@ -196,7 +196,7 @@
     "lumo-cli": 8.8,
     "claude": 9,
     "codex": 8,
-    "lumocode": 7.2
+    "lumocode": 8
    },
    "minutes": {
     "lumo-cli": 0.8,
