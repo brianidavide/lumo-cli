@@ -7,6 +7,8 @@ import { withTrailer } from './sign.js';
 import { readArgs } from './args.js';
 import { keepOutput } from './tools/output-store.js';
 import { CircleWatch, circleNote } from './circles.js';
+import { RepeatWatch } from './repeats.js';
+import { Versions } from './versions.js';
 import { NOTES_CLOSE, NOTES_OPEN, NotesFilter, splitNotes } from './notes-filter.js';
 import { createHash, randomUUID } from 'node:crypto';
 import { appendFileSync } from 'node:fs';
@@ -26,6 +28,7 @@ import { wrongLanguage } from './lang.js';
 import { lookNote, missingNamed, notLookedAt, scanProject, stillFlagged, VISUAL_EXTENSIONS } from './look.js';
 import { BROWSER_GUIDE, browserGuideMode, isBrowserTool } from './browser-guide.js';
 import { memoryPrompt } from './memory.js';
+import { betterOf, changesSince, CHOOSER, compareBrief, logReview, NO_PROBLEMS, reviewBrief, REVIEWER, reviewerTool, reviewNote, requestText, snapshot, worthReview, type Changes } from './review.js';
 import { DELEGATE_TOOL_NAME, delegateToolDefinition, routeModel, type AgentDefinition, type AgentModelTable } from './subagents.js';
 import { skillCatalogue, skillTools, type Skill } from './skills.js';
 import { ASK_USER_TOOL_NAME, askUserToolDefinition, formatAnswers, parseQuestions, type AskUser } from './tools/ask-user.js';
@@ -114,6 +117,8 @@ const MAX_RECOVERIES = 3;
 const REASONING_KEPT = 6000;
 /** Notes lumo-cli adds to the conversation itself (not the user's words). */
 export const NOTE_PREFIX = '[lumo-cli:';
+/** The notice when a loop ends with an answer written without tools. */
+const LAST_WORD = 'Lumo writes its answer without tools.';
 export const WORK_SUMMARY_PREFIX = '[Summary of the work so far on this request]';
 /** A tool call written as text instead of through function calling (seen live: ":invoke run_shell_command :"). */
 const FAKE_CALL = /(^|\n)\s*(:invoke\b|<invoke\b|<\/?function_calls>|<\/?tool_call>|<\|tool_call|```tool_code)/;
@@ -169,18 +174,6 @@ export function workingNotes(turns: Turn[], mode: Exclude<NotesMode, 'off'>): Tu
     return out;
 }
 
-/** How many times the same call already gave one same result in the recent steps (2 or more), else undefined. */
-function repeatedResult(recent: string[], name: string, input: unknown): number | undefined {
-    const prefix = `${name}\u0000${JSON.stringify(input)}\u0000`;
-    const counts = new Map<string, number>();
-    for (const k of recent) if (k.startsWith(prefix)) counts.set(k, (counts.get(k) ?? 0) + 1);
-    const most = Math.max(0, ...counts.values());
-    return most >= 2 ? most : undefined;
-}
-
-function callKey(name: string, input: unknown, result: string): string {
-    return `${name}\u0000${JSON.stringify(input)}\u0000${createHash('sha1').update(result).digest('hex')}`;
-}
 const MAX_PARALLEL_DELEGATES = 3;
 
 /** At most `size` tasks at once. */
@@ -895,11 +888,10 @@ export class Agent {
         this.onProgress?.();
         let stopBlocks = 0;
         const maxRounds = this.opts.maxRounds ?? Number.POSITIVE_INFINITY;
-        const recentCalls: string[] = [];
+        const repeats = new RepeatWatch();
         const circles = new CircleWatch();
-        /** The last real result of each recent call, quoted when the same call is blocked; calls blocked once. */
+        /** The last real result of each recent call, quoted when the same call is blocked. */
         const lastResults = new Map<string, string>();
-        const blocked = new Set<string>();
         let recoveries = 0;
         this.roomFloor = 0;
         let overflowRetries = 0;
@@ -919,6 +911,14 @@ export class Agent {
         const before = lookChecked ? undefined : (await scanProject(this.opts.cwd).catch(() => undefined))?.changed;
         if (!before) lookChecked = true;
         let wrote = false;
+        // The independent review (review.ts), once per turn, when the turn changed files here. Not with a step limit:
+        // the correction could run into it and leave the user without the answer that was ready.
+        const reviewable = this.opts.lookCheck !== false && !this.opts.subagent && !this.opts.jsonSchema && this.opts.mode !== 'plan' && !Number.isFinite(maxRounds) && process.env.LUMO_CLI_REVIEW !== 'off';
+        // Read while Lumo writes its first step, not before it: in a large project it would delay every prompt.
+        const scanning = reviewable ? snapshot(this.opts.cwd).catch(() => undefined) : undefined;
+        let reviewed = false;
+        /** The work and the answer before the review's corrections, until the better version is chosen. */
+        let earlier: { versions: Versions; answer: string; request: string } | undefined;
         // After a loop, a last step without tools so that the user gets an answer, not "Stopped".
         let lastWord = false;
         const requestStarted = Date.now();
@@ -1141,7 +1141,8 @@ export class Agent {
                         }
                     }
                 }
-                if (calls.length === 0 && langRewrites < 2 && !lastWord && !signal?.aborted && !this.opts.jsonSchema) {
+                // Not for the reviewer: its report goes to Lumo, not to the user.
+                if (calls.length === 0 && langRewrites < 2 && !lastWord && !signal?.aborted && !this.opts.jsonSchema && this.opts.subagent?.type !== REVIEWER && this.opts.subagent?.type !== CHOOSER) {
                     // An answer in another language than the request is usually the model going astray (seen in the
                     // benchmark: a tool-like English line after an Italian request).
                     const off = wrongLanguage(prompt, result.text);
@@ -1156,6 +1157,39 @@ export class Agent {
                         });
                         this.turns.push({ role: 'assistant', content: '' });
                         continue;
+                    }
+                }
+                const filesBefore = await scanning; // done before any tool of this step can change a file
+                if (calls.length === 0 && filesBefore && !reviewed && wrote && !lastWord && !signal?.aborted) {
+                    const now = await snapshot(this.opts.cwd);
+                    const changes = now ? changesSince(filesBefore, now, this.opts.cwd) : undefined;
+                    reviewed = true;
+                    if (now && changes && worthReview(rounds, changes, now, this.opts.cwd)) {
+                        const request = requestText([...(this.turns[0]?.content.startsWith(SUMMARY_PREFIX) ? [this.turns[0].content] : []), ...this.userPrompts().map((p) => p.text)]);
+                        const report = await this.review(request, result.text, changes, signal, images);
+                        if (report && !signal?.aborted) {
+                            emit({ type: 'notice', message: 'the independent review found something: Lumo checks it and corrects its work' });
+                            const files = await snapshot(this.opts.cwd);
+                            const versions = files ? await Versions.keep(this.opts.cwd, files) : undefined;
+                            if (versions) earlier = { versions, answer: result.text, request };
+                            this.turns.push({ role: 'user', content: reviewNote(report, NOTE_PREFIX) });
+                            this.turns.push({ role: 'assistant', content: '' });
+                            continue;
+                        }
+                    }
+                }
+                if (calls.length === 0 && earlier && !lastWord && !signal?.aborted) {
+                    const { versions, answer, request } = earlier;
+                    earlier = undefined;
+                    if (await this.keepsEarlier(versions, request, answer, result.text, signal, images)) {
+                        emit({ type: 'notice', message: `the version before the corrections was better: files put back as they were (the other version is in ${versions.dir})` });
+                        this.turns.push({
+                            role: 'user',
+                            content: `${NOTE_PREFIX} the version of the work before the review was better: lumo-cli put the files back as they were then. The user got the answer of that version, which follows.]`,
+                        });
+                        this.turns.push({ role: 'assistant', content: answer });
+                        emit({ type: 'text', text: `\n\n${answer}` });
+                        result.text = answer;
                     }
                 }
                 if (calls.length === 0) {
@@ -1202,8 +1236,8 @@ export class Agent {
                     const input = this.signed(call.name, read.input);
                     const started = early.get(call.id);
                     if (!started) emit({ type: 'tool_use', id: call.id, name: call.name, input, local: true });
-                    // The same call that already gave the same result twice is not run a third time.
-                    const same = LOOP_EXEMPT.has(call.name) ? undefined : repeatedResult(recentCalls, call.name, input);
+                    // The same call that already gave the same result twice, with nothing changed since, is not run a third time.
+                    const same = LOOP_EXEMPT.has(call.name) ? undefined : repeats.repeated(call.name, input);
                     const callId = `${call.name}\u0000${JSON.stringify(input)}`;
                     const before = lastResults.get(callId);
                     const outcome: ToolResult = read.unreadable
@@ -1236,10 +1270,7 @@ export class Agent {
                         if (lastResults.size > LOOP_WINDOW) lastResults.delete(lastResults.keys().next().value!);
                     }
                     if (!LOOP_EXEMPT.has(call.name)) {
-                        const key = callKey(call.name, input, outcome.content);
-                        recentCalls.push(key);
-                        if (recentCalls.length > LOOP_WINDOW) recentCalls.shift();
-                        const seen = recentCalls.filter((k) => k === key).length;
+                        const seen = repeats.add(call.name, input, outcome.content, !same && !outcome.isError && !this.tool(call.name)?.readOnly);
                         // Nearly the same calls (not exact repeats, handled just below).
                         const circle = circles.add(call.name, input);
                         if (circle && seen < LOOP_WARN && !same) outcome.content += `\n\n${circleNote(call.name, circle)}`;
@@ -1250,8 +1281,7 @@ export class Agent {
                         }
                         // A blocked call gets one chance to change approach with the tools on (seen on 17/12/2026: tools
                         // off at the first block left a report unfinished that one other command would have made).
-                        if (seen >= LOOP_STOP || (same && blocked.has(callId))) loopName = call.name;
-                        if (same) blocked.add(callId);
+                        if ((same && repeats.refuse(call.name, input)) || seen >= LOOP_STOP) loopName = call.name;
                     }
                     emit({ type: 'tool_result', id: call.id, content: outcome.content, isError: Boolean(outcome.isError), ...(outcome.denied ? { denied: true } : {}) });
                     this.turns.push({
@@ -1299,7 +1329,7 @@ export class Agent {
                     const why = `Lumo repeated the same ${loopName} call ${LOOP_STOP} times with the same result, without progress.`;
                     if (!(await this.goOn(why, emit))) {
                         lastWord = true;
-                        emit({ type: 'notice', message: `${why} Lumo writes its answer without tools.` });
+                        emit({ type: 'notice', message: `${why} ${LAST_WORD}` });
                         this.turns.push({
                             role: 'user',
                             content:
@@ -1310,7 +1340,7 @@ export class Agent {
                         this.turns.push({ role: 'assistant', content: '' });
                         continue;
                     }
-                    recentCalls.length = 0;
+                    repeats.reset();
                     circles.reset();
                 }
                 const left = this.quotaLeft(lastUsage);
@@ -1339,6 +1369,8 @@ export class Agent {
             finalText = describeError(error);
             if (!signal?.aborted) emit({ type: 'error', code: 'exception', message: finalText });
         }
+        // Interrupted or failed while correcting: the files stay as they are, and so does the copy of the version before.
+        if (earlier) emit({ type: 'notice', message: `the work as it was before the corrections is in ${join(earlier.versions.dir, 'A')}` });
         this.stripTrailingEmptyAssistant();
         // Preview problems count for the turn they were measured in.
         this.flagged.clear();
@@ -1640,6 +1672,89 @@ export class Agent {
             content: `${text || '(no report)'}\n\n[sub-agent ${label}: ${rounds} step${rounds === 1 ? '' : 's'}, model ${route.model}]`,
             ...(isError ? { isError: true } : {}),
         };
+    }
+
+    /**
+     * lumo-lite reviews the finished work in a context of its own: it sees images by itself and does not use
+     * the lumo-max quota. Returns its report, or undefined when it found nothing or could not finish (the
+     * answer then stands as it is).
+     */
+    private async review(request: string, answer: string, changes: Changes, signal?: AbortSignal, images?: TurnImage[]): Promise<string | undefined> {
+        const { agent: sub, model } = this.checker(REVIEWER, this.opts.cwd);
+        const emit = this.emitCurrent;
+        emit({ type: 'subagent', name: REVIEWER, event: { type: 'notice', message: `started (${model}): an independent look at the finished work` } });
+        await logReview({ start: true, answer });
+        const start = await snapshot(this.opts.cwd);
+        let steps = 0;
+        const said: string[] = [];
+        let failed = false;
+        // A reviewer stopped in a loop still reports what it had verified until then: that report is good.
+        let looped = false;
+        const text = await sub
+            .run(
+                reviewBrief(request, answer, changes),
+                (e) => {
+                    if (e.type === 'turn_end') {
+                        failed = e.isError && (!looped || !e.text.trim() || e.text.startsWith('Stopped:'));
+                        steps = e.rounds;
+                    }
+                    if (e.type === 'notice' || e.type === 'error') {
+                        said.push(e.message);
+                        looped = e.type === 'notice' && (looped || e.message.endsWith(LAST_WORD));
+                    }
+                    emit({ type: 'subagent', name: REVIEWER, event: e });
+                },
+                signal,
+                images
+            )
+            .catch(() => '');
+        if (sub.tainted) this.tainted = true;
+        const after = await snapshot(this.opts.cwd);
+        const touched = start && after ? changesSince(start, after, this.opts.cwd) : undefined;
+        const names = touched ? [...touched.created, ...touched.changed] : [];
+        if (names.length) emit({ type: 'notice', message: `files written while the review ran its checks: ${names.slice(0, 10).join(', ')}${names.length > 10 ? ` and ${names.length - 10} more` : ''}` });
+        const report = text.trim();
+        await logReview({ report, failed, steps, touched: names, said });
+        return failed || !report || report.includes(NO_PROBLEMS) ? undefined : report;
+    }
+
+    /** An agent with a clean context, for the review and for the choice between two versions. */
+    private checker(type: string, cwd: string): { agent: Agent; model: string } {
+        const { askUser: _askUser, appendSystemPrompt: _append, ...base } = this.opts;
+        const model = /^lumo-|^auto$/.test(this.opts.model) ? VISION_MODEL : this.opts.model;
+        const agent = new Agent({
+            ...base,
+            cwd,
+            model,
+            reasoning: true,
+            agents: [],
+            lookCheck: false,
+            subagent: { id: randomUUID(), type },
+            toolFilter: reviewerTool,
+            // Whatever would need the user's consent is refused: a review must not interrupt them.
+            approve: async () => false,
+        });
+        return { agent, model };
+    }
+
+    /** True when the version before the corrections is better and is back in place. */
+    private async keepsEarlier(versions: Versions, request: string, before: string, after: string, signal?: AbortSignal, images?: TurnImage[]): Promise<boolean> {
+        const emit = this.emitCurrent;
+        let restored = false;
+        try {
+            if (!(await versions.addCorrected())) return false;
+            const { agent, model } = this.checker(CHOOSER, versions.dir);
+            emit({ type: 'subagent', name: CHOOSER, event: { type: 'notice', message: `started (${model}): is the corrected work better than before?` } });
+            const text = await agent.run(compareBrief(request, { A: before, B: after }, this.opts.cwd), (event) => emit({ type: 'subagent', name: CHOOSER, event }), signal, images);
+            const better = betterOf(text);
+            restored = better === 'A' && !signal?.aborted && (await versions.restore());
+            await logReview({ choice: better ?? null, restored, why: text });
+        } catch (err) {
+            emit({ type: 'notice', message: `could not compare the two versions: ${err instanceof Error ? err.message : String(err)}` });
+        } finally {
+            if (!restored) await versions.discard();
+        }
+        return restored;
     }
 
     private async saveImage(id: string, base64: string): Promise<string> {

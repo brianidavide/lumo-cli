@@ -1,0 +1,10 @@
+- venerdì dopo le 17, quando nessuno lavora sui file
+- disco esterno blu (cassetto in basso, chiave da Paola), attaccarlo alla presa USB davanti, aspettare che compaia
+- terminale: `sudo /opt/script/backup.sh`   password di Lucia va bene, è abilitata
+- ci mette 20-40 min, se il disco è quasi pieno di più
+- alla fine dice Backup completato
+- guardare registro.txt sul disco, deve esserci la data
+- staccare SEMPRE con "espelli" prima di togliere il cavo
+- tiene 10 settimane di copie
+- per recuperare: cartella con la data sul disco, dentro è uguale a /dati/ufficio
+- i video non ci sono, sono sul NAS

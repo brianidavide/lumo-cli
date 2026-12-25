@@ -20,10 +20,13 @@ const chats = () => mock!.requests.filter((r) => r.url.endsWith('/chat/completio
 
 beforeEach(async () => {
     await tempConfigHome();
+    // The review has its own tests (review.test.ts): here it would take the mocked replies.
+    process.env.LUMO_CLI_REVIEW = 'off';
     cwd = await mkdtemp(join(tmpdir(), 'lumo-guard-'));
     await saveSession({ uid: 'u', accessToken: 'at', refreshToken: 'rt', expiresAt: new Date(Date.now() + 3600_000).toISOString(), createdAt: new Date().toISOString() });
 });
 afterEach(() => {
+    delete process.env.LUMO_CLI_REVIEW;
     mock?.restore();
     mock = undefined;
 });
@@ -79,6 +82,24 @@ describe('going round in circles', () => {
         expect(results[2]).toMatch(/same result 2 times in the last steps, which was:\n.*x\.txt/);
         expect(results[3]).toContain('x');
         expect(a.turns.some((t) => t.role === 'user' && t.content.includes('tools are now off'))).toBe(false);
+    });
+
+    it('the same call after a change is not a loop, however often it comes', async () => {
+        const edit = (i: number) => call(`e${i}`, 'write_file', { file_path: 'pagina.txt', content: `versione ${i}` });
+        mock = installMockLumo([...Array.from({ length: 5 }, (_, i) => [edit(i), call(`l${i}`, 'list_directory', { path: '.' })]).flat(), say('Fatto.')]);
+        const a = await agent({ lookCheck: false });
+        expect(await a.run('lavora', () => {})).toBe('Fatto.');
+        expect(a.turns.some((t) => t.content.includes('not run: this exact call'))).toBe(false);
+    });
+
+    it('two calls that alternate with the same results are a loop', async () => {
+        const pair = (i: number) => [call(`w${i}`, 'write_file', { file_path: 'x.txt', content: 'x' }), call(`l${i}`, 'list_directory', { path: '.' })];
+        await writeFile(join(cwd, 'x.txt'), 'x');
+        mock = installMockLumo([...Array.from({ length: 8 }, (_, i) => pair(i)).flat(), say('mai')]);
+        const a = await agent({ lookCheck: false });
+        await a.run('lavora', () => {});
+        expect(a.turns.some((t) => t.content.includes('not run: this exact call'))).toBe(true);
+        expect(a.turns.some((t) => t.content.includes('tools are now off'))).toBe(true);
     });
 
     it('asks, and goes on when the user says yes', async () => {
