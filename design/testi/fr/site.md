@@ -499,7 +499,7 @@ Limites
 
 ## benchmark.method.limit
 
-Les deux juges ont participé au comparatif, avec peu d’essais par agent.
+Les deux juges ont participé au comparatif et noté aussi leur propre travail, avec peu d’essais par agent.
 
 ## benchmark.tasks.title
 

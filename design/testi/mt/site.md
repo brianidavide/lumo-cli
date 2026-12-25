@@ -499,7 +499,7 @@ Limiti
 
 ## benchmark.method.limit
 
-Iż-żewġ evalwaturi kkompetew, u kull aġent għamel ftit provi biss.
+Iż-żewġ evalwaturi kkompetew u taw grad lil xogħolhom ukoll, u kull aġent għamel ftit provi biss.
 
 ## benchmark.tasks.title
 

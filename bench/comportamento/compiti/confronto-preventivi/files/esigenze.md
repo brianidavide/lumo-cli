@@ -1,0 +1,6 @@
+- 12 sedie da ufficio, 8 ore al giorno
+- schienale e braccioli regolabili (braccioli almeno in altezza)
+- consegna entro il 31 gennaio 2027
+- tetto di spesa 4.000 euro IVA compresa, tutto incluso
+- le vecchie 12 sedie devono portarle via
+- due persone sono alte più di 1,90

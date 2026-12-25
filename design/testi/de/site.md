@@ -499,7 +499,7 @@ Grenzen
 
 ## benchmark.method.limit
 
-Beide Juroren nahmen selbst teil, mit nur wenigen Läufen pro Agent.
+Beide Juroren nahmen selbst teil und bewerteten auch ihre eigene Arbeit, mit nur wenigen Läufen pro Agent.
 
 ## benchmark.tasks.title
 

@@ -499,7 +499,7 @@ Omezení
 
 ## benchmark.method.limit
 
-Oba hodnotitelé také soutěžili a každý agent absolvoval jen několik pokusů.
+Oba hodnotitelé také soutěžili a hodnotili i vlastní práci; každý agent absolvoval jen několik pokusů.
 
 ## benchmark.tasks.title
 

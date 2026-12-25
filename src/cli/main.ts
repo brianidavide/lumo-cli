@@ -5,7 +5,6 @@
 import { randomUUID } from 'node:crypto';
 import { readFile, rm, writeFile } from 'node:fs/promises';
 import { basename, extname, join, resolve as resolvePath } from 'node:path';
-import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
 import { banner, PromptFrame, violet, type StatusState } from './screen.js';
 import { homedir } from 'node:os';
@@ -25,6 +24,7 @@ import { KEYCHAIN_ACCOUNT as BRIDGE_KEYCHAIN_ACCOUNT, passwordFile as bridgePass
 import { addSchedule, loadSchedules, logFile, removeSchedule, runSchedule, selfCommand } from './schedule.js';
 import { compareVersions, installKind, latestVersion, selfUpdate, updateCommand, updateNotice } from './update.js';
 import { FEEDBACK_CATEGORIES, sendFeedback, type FeedbackCategory } from '../lumo/feedback.js';
+import { openBrowser } from './browser.js';
 import { clipboardImage, Pastes } from './clipboard.js';
 import { forgetAuth } from '../agent/mcp-oauth.js';
 import { PermissionRules, rulesFromSettings, saveAllowRule } from '../agent/rules.js';
@@ -263,18 +263,6 @@ async function loadJsonSchema(arg: string): Promise<{ name: string; schema: Reco
 function fail(msg: string): never {
     process.stderr.write(`${red('error:')} ${msg}\n`);
     process.exit(1);
-}
-
-function openBrowser(url: string): void {
-    const cmd = process.platform === 'darwin' ? 'open' : process.platform === 'win32' ? 'cmd' : 'xdg-open';
-    const args = process.platform === 'win32' ? ['/c', 'start', '', url] : [url];
-    try {
-        const child = spawn(cmd, args, { stdio: 'ignore', detached: true });
-        child.on('error', () => undefined);
-        child.unref();
-    } catch {
-        /* the URL is printed anyway */
-    }
 }
 
 async function cmdLogin(noBrowser: boolean): Promise<void> {

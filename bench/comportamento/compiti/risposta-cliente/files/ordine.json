@@ -1,0 +1,19 @@
+{
+  "numero": 48213,
+  "cliente": "Marta Colombo",
+  "data_ordine": "2026-11-09T18:32:00",
+  "righe": [
+    { "articolo": "Coperta Alpe 130x170", "colore": "grigio", "quantita": 2, "prezzo_unitario": 79.00 },
+    { "articolo": "Cuscino Bosco 45x45", "colore": "sabbia", "quantita": 1, "prezzo_unitario": 34.00 }
+  ],
+  "spedizione": { "tipo": "espressa", "costo": 12.90 },
+  "totale": 204.90,
+  "pagamento": "carta",
+  "eventi": [
+    { "quando": "2026-11-09T18:32:00", "cosa": "ordine ricevuto" },
+    { "quando": "2026-11-12T16:05:00", "cosa": "affidato al corriere" },
+    { "quando": "2026-11-13T11:20:00", "cosa": "tentata consegna, destinatario assente" },
+    { "quando": "2026-11-16T10:02:00", "cosa": "tentata consegna, destinatario assente" },
+    { "quando": "2026-11-17T09:41:00", "cosa": "consegnato" }
+  ]
+}

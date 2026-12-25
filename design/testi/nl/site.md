@@ -499,7 +499,7 @@ Beperkingen
 
 ## benchmark.method.limit
 
-Beide beoordelaars deden zelf mee en elke agent kreeg maar enkele pogingen.
+Beide beoordelaars deden zelf mee en beoordeelden ook hun eigen werk; elke agent kreeg maar enkele pogingen.
 
 ## benchmark.tasks.title
 

@@ -499,7 +499,7 @@ Limiti
 
 ## benchmark.method.limit
 
-Entrambi i giudici erano in gara e ogni agente ha svolto poche prove.
+Entrambi i giudici erano in gara e hanno votato anche il proprio lavoro; ogni agente ha svolto poche prove.
 
 ## benchmark.tasks.title
 

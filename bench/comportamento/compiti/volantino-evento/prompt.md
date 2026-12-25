@@ -1,0 +1,1 @@
+Oggi è il 12 ottobre 2026. Mi serve il volantino per la castagnata del quartiere, da stampare in A4 e attaccare nei negozi: `volantino.pdf`. Gli appunti sono in `appunti.txt`. Deve farsi notare da lontano e dire tutto quello che serve a chi vuole venire, niente di più. Se negli appunti c'è qualcosa di dubbio, dimmelo nella risposta.

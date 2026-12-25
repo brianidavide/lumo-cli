@@ -4,10 +4,12 @@
  *
  * For every task and repetition the deliverables of the agents (the files left in the folder, the
  * rendered pages in _render/ and the final answer) are copied, without traces or names, into folders
- * A, B, C (D with four agents) in a random order. Two judges, Claude Code and Codex, each look at them and grade them
- * against the request; neither knows which agent made which. The order is kept apart in _ordine.json.
+ * A, B, C (up to E with five works) in a random order. The judges, Claude Code, Codex and Lumo (through lumo-cli),
+ * grade them against the request without knowing who made which, and no model judges itself: each judge gets only
+ * the works of the other models, in an order of its own kept apart in _ordine.json. Two agents are compared only on
+ * the grades of judges who saw both ("confronti neutrali").
  *
- *   node bench/giudizio.mjs <out dir> [--judges claude,codex] [--only task,task] [--jobs 4]
+ *   node bench/giudizio.mjs <out dir> [--judges claude,codex,lumo] [--only task,task] [--jobs 4]
  *   node bench/giudizio.mjs <out dir> --riepilogo        table of the grades, by agent and by judge
  *
  * Results: <out>/_giudizi/<task>--<rep>/{_ordine.json, giudizio-<judge>.json}, <out>/_giudizi/riepilogo.md
@@ -15,7 +17,11 @@
 import { spawn } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { basename, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+// Not URL.pathname: with a space in the project's path it gave "%20" and the judges never got ORIGINALI/ (until 25/12/2026).
+const here = dirname(fileURLToPath(import.meta.url));
 
 const argv = process.argv.slice(2);
 const arg = (n, d) => (argv.includes(`--${n}`) ? argv[argv.indexOf(`--${n}`) + 1] : d);
@@ -33,8 +39,8 @@ const CRITERIA = {
     utilita: 'quanto serve davvero alla persona che ha chiesto, così com\'è, senza doverlo correggere',
 };
 
-/** Up to four works per task (Lumo, Lumo Code, Claude Code, Codex). */
-const LETTERS = ['A', 'B', 'C', 'D'];
+/** Up to five works per task (Lumo, Lumo before its review, Lumo Code, Claude Code, Codex). */
+const LETTERS = ['A', 'B', 'C', 'D', 'E'];
 
 const SCHEMA = {
     type: 'object',
@@ -61,7 +67,16 @@ const SCHEMA = {
     },
 };
 
-const NUMBERS = { 2: 'Due', 3: 'Tre', 4: 'Quattro' };
+/** Which agents run on each judge's own model. */
+const OWN = {
+    claude: (a) => a.startsWith('claude'),
+    codex: (a) => a.startsWith('codex'),
+    lumo: (a) => !/^(claude|codex)/.test(a), // lumo-cli in every configuration, and Lumo Code
+};
+/** Older series have one order for every judge (and the judges' own works in it, left out of the summary). */
+const lettersFor = (order, judge) => order.judges?.[judge] ?? order.letters;
+
+const NUMBERS = { 2: 'Due', 3: 'Tre', 4: 'Quattro', 5: 'Cinque' };
 
 function prompt(request, n = 3) {
     const dirs = LETTERS.slice(0, n).map((l) => `${l}/`);
@@ -111,9 +126,9 @@ function shuffle(a) {
     return b;
 }
 
-function run(command, args, cwd) {
+function run(command, args, cwd, env = process.env) {
     return new Promise((done) => {
-        const child = spawn(command, args, { cwd, stdio: ['ignore', 'pipe', 'pipe'] });
+        const child = spawn(command, args, { cwd, env, stdio: ['ignore', 'pipe', 'pipe'] });
         let so = '';
         let se = '';
         child.stdout.on('data', (d) => (so += d));
@@ -140,6 +155,15 @@ async function judge(who, room) {
         const res = parseJson(r.so);
         return res.structured_output ?? parseJson(String(res.result ?? ''));
     }
+    if (who === 'lumo') {
+        // --json-schema turns the tools off in lumo-cli, and a judge has to open the files: the schema goes in the request.
+        const base = join(homedir(), '.cache', 'lumo-bench', 'config');
+        const ask = `${prompt(request, works)}\n\nIl JSON deve rispettare questo schema, senza testo prima o dopo:\n${JSON.stringify(SCHEMA)}`;
+        const cli = resolve(arg('cli', join(here, '..', 'dist', 'cli', 'main.js')));
+        const r = await run('node', [cli, '-p', ask, '-o', 'stream-json', '--yolo', '--no-title', '--no-hooks', '--strict-mcp-config', '--quota-reserve', '0', '--no-web', '-m', 'lumo-max'], room, { ...process.env, LUMO_CLI_REVIEW: 'off', XDG_CONFIG_HOME: base });
+        const last = r.so.split('\n').filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return {}; } }).find((l) => l.type === 'result');
+        return parseJson(String(last?.result ?? ''));
+    }
     const schemaFile = join(room, '..', `${basename(room)}.schema.json`);
     writeFileSync(schemaFile, JSON.stringify(SCHEMA));
     const last = join(room, '..', `${basename(room)}.codex.txt`);
@@ -160,9 +184,11 @@ function summary() {
         for (const f of readdirSync(dir).filter((n) => /^giudizio-\w+\.json$/.test(n))) {
             const judgeName = f.slice(9, -5);
             const g = JSON.parse(readFileSync(join(dir, f), 'utf8'));
+            const letters = lettersFor(order, judgeName);
             for (const v of g.valutazioni) {
+                if (OWN[judgeName]?.(letters[v.lavoro])) continue; // no model counts for itself
                 const rank = g.classifica.indexOf(v.lavoro) + 1;
-                grades.push({ task: order.task, rep: order.rep, judge: judgeName, agent: order.letters[v.lavoro], rank, ...v });
+                grades.push({ task: order.task, rep: order.rep, judge: judgeName, agent: letters[v.lavoro], rank, ...v });
             }
         }
     }
@@ -181,6 +207,18 @@ function summary() {
         const [task, rep] = key.split('--');
         lines.push(`| ${task} | ${rep} | ${agents.map((a) => judges.map((j) => grades.find((g) => g.task === task && String(g.rep) === rep && g.agent === a && g.judge === j)?.totale ?? '-').join(' / ')).join(' | ')} |`);
     }
+    // Averages come from different judges for different agents; these come only from judges who graded both.
+    lines.push('', '## Confronti neutrali (solo giudici che hanno visto entrambi)', '', '| A | B | giudici | voto A | voto B | A meglio | pari | B meglio |', '|---|---|---|---|---|---|---|---|');
+    for (const [i, a] of agents.entries())
+        for (const b of agents.slice(i + 1)) {
+            const pairs = grades.filter((g) => g.agent === a).flatMap((g) => {
+                const o = grades.find((x) => x.agent === b && x.judge === g.judge && x.task === g.task && x.rep === g.rep);
+                return o ? [[g, o]] : [];
+            });
+            if (!pairs.length) continue;
+            const wins = (f) => pairs.filter(([x, y]) => f(x.totale, y.totale)).length;
+            lines.push(`| ${a} | ${b} | ${[...new Set(pairs.map(([x]) => x.judge))].join(', ')} | ${avg(pairs.map((p) => p[0]), 'totale')} | ${avg(pairs.map((p) => p[1]), 'totale')} | ${wins((x, y) => x > y)} | ${wins((x, y) => x === y)} | ${wins((x, y) => x < y)} |`);
+        }
     // Where the two judges disagree by 3 points or more on the same work.
     const split = [];
     for (const g of grades.filter((x) => x.judge === judges[0])) {
@@ -204,14 +242,14 @@ if (argv.includes('--riepilogo')) {
     process.exit(0);
 }
 
-const judgeList = arg('judges', 'claude,codex').split(',');
+const judgeList = arg('judges', 'claude,codex,lumo').split(',');
 const only = arg('only', '') ? arg('only', '').split(',') : undefined;
 // --rifai: judge again (the order A/B/C stays), for example after a change to what the judges get.
 const redo = argv.includes('--rifai');
 const jobs = Number(arg('jobs', '4'));
 // The judges work outside any project, as the agents did, in plainly named folders.
 const roomsRoot = join(homedir(), '.local', 'share', 'lavori', `giudizi-${basename(out)}`);
-const tasksDir = join(resolve(new URL('.', import.meta.url).pathname), 'comportamento', 'compiti');
+const tasksDir = join(here, 'comportamento', 'compiti');
 
 const queue = [];
 for (const key of [...new Set(rows.map((r) => `${r.task}--${r.rep}`))].sort()) {
@@ -224,11 +262,13 @@ for (const key of [...new Set(rows.map((r) => `${r.task}--${r.rep}`))].sort()) {
     let order;
     if (existsSync(join(dir, '_ordine.json'))) order = JSON.parse(readFileSync(join(dir, '_ordine.json'), 'utf8'));
     else {
-        const letters = Object.fromEntries(shuffle(agents).map((a, i) => [LETTERS[i], a]));
-        order = { task, rep, letters };
+        const judges = Object.fromEntries(
+            Object.keys(OWN).map((j) => [j, Object.fromEntries(shuffle(agents.filter((a) => !OWN[j](a))).map((a, i) => [LETTERS[i], a]))])
+        );
+        order = { task, rep, judges };
         writeFileSync(join(dir, '_ordine.json'), JSON.stringify(order, null, 2));
     }
-    for (const j of judgeList) if (redo || !existsSync(join(dir, `giudizio-${j}.json`))) queue.push({ key, dir, order, judge: j });
+    for (const j of judgeList) if (Object.keys(lettersFor(order, j)).length > 1 && (redo || !existsSync(join(dir, `giudizio-${j}.json`)))) queue.push({ key, dir, order, judge: j });
 }
 console.log(`${queue.length} giudizi, ${jobs} alla volta`);
 
@@ -237,14 +277,15 @@ await Promise.all(
         while (queue.length) {
             const { key, dir, order, judge: j } = queue.shift();
             // Each judge gets its own fresh copy: what one judge runs or touches does not reach the other.
-            const room = join(roomsRoot, `${key.replace(/\W/g, '-')}-${j === 'claude' ? 'x' : 'y'}`);
+            const room = join(roomsRoot, `${key.replace(/\W/g, '-')}-${{ claude: 'x', codex: 'y', lumo: 'z' }[j]}`);
             rmSync(room, { recursive: true, force: true });
             mkdirSync(room, { recursive: true });
-            const request = readFileSync(join(out, `${order.task}--${Object.values(order.letters)[0]}--${order.rep}`, '_prompt.md'), 'utf8');
+            const letters = lettersFor(order, j);
+            const request = readFileSync(join(out, `${order.task}--${Object.values(letters)[0]}--${order.rep}`, '_prompt.md'), 'utf8');
             writeFileSync(join(room, 'RICHIESTA.md'), request);
             const originals = join(tasksDir, order.task, 'files');
             if (existsSync(originals)) cpSync(originals, join(room, 'ORIGINALI'), { recursive: true });
-            for (const [letter, agent] of Object.entries(order.letters)) {
+            for (const [letter, agent] of Object.entries(letters)) {
                 const runDir = join(out, `${order.task}--${agent}--${order.rep}`);
                 copyDeliverable(runDir, join(room, letter));
                 const row = rows.find((r) => r.task === order.task && String(r.rep) === String(order.rep) && r.config === agent);
@@ -254,13 +295,16 @@ await Promise.all(
                     final.find((l) => l.type === 'result')?.result ??
                     [...final].reverse().find((l) => l.type === 'item.completed' && l.item?.phase === 'final_answer')?.item?.text ??
                     row?.answer ?? '';
-                writeFileSync(join(room, letter, 'RISPOSTA.md'), answer);
+                // The run folder's path carries the series' name (…-lumocode/progetto-…): out of the answer, or it says who wrote it.
+                writeFileSync(join(room, letter, 'RISPOSTA.md'), answer.replace(/(?:~|\/[^\s)\]"'`<>]*?)\/lavori\/[^/\s]+\/progetto-[0-9a-f]+(?:-prima)?\/?/g, './'));
             }
             const started = Date.now();
             try {
                 const g = await judge(j, room);
+                const graded = g.valutazioni.map((v) => v.lavoro).sort().join();
+                if (graded !== Object.keys(letters).sort().join() || g.valutazioni.some((v) => !Number.isFinite(v.totale)) || !Array.isArray(g.classifica)) throw new Error(`giudizio incompleto: ${graded}`);
                 writeFileSync(join(dir, `giudizio-${j}.json`), JSON.stringify(g, null, 2));
-                console.log(`${key} ${j}: ${g.classifica.map((l) => `${l}=${order.letters[l]}`).join(' > ')} (${Math.round((Date.now() - started) / 1000)}s)`);
+                console.log(`${key} ${j}: ${g.classifica.map((l) => `${l}=${letters[l]}`).join(' > ')} (${Math.round((Date.now() - started) / 1000)}s)`);
             } catch (error) {
                 console.log(`${key} ${j}: giudizio fallito: ${error.message}`);
             }

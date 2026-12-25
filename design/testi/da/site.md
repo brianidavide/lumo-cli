@@ -499,7 +499,7 @@ Begrænsninger
 
 ## benchmark.method.limit
 
-Begge bedømmere deltog selv, og hver agent fik kun få forsøg.
+Begge bedømmere deltog selv og bedømte også deres eget arbejde, og hver agent fik kun få forsøg.
 
 ## benchmark.tasks.title
 

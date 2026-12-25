@@ -499,7 +499,7 @@ Ograničenja
 
 ## benchmark.method.limit
 
-Oba ocjenjivača također su se natjecala, a svaki je agent imao malo pokušaja.
+Oba ocjenjivača također su se natjecala i ocijenila i vlastiti rad, a svaki je agent imao malo pokušaja.
 
 ## benchmark.tasks.title
 

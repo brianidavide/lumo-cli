@@ -343,6 +343,9 @@ async function check(task, dir, stdout, config) {
 const line = (row) =>
     `${row.task.padEnd(20)} ${row.config.padEnd(5)} #${row.rep} score ${String(row.score).padEnd(4)} msgs ${String(row.messages).padEnd(3)} calls ${String(row.calls).padEnd(3)} looked ${row.looked ? 'yes' : 'no '}${row.timeout ? " TIMEOUT" : ""} ${row.seconds}s  ${row.notes.join('; ').slice(0, 120)}`;
 
+/** What the independent review of lumo-cli wrote, and when it began. */
+const reviewLog = (work) => join(work, '..', `.revisione-${basename(work)}.jsonl`);
+
 /** How each agent is started on a task: same prompt, same folder, same browser, no questions asked. */
 function launch(config, def, prompt, cli, work) {
     if (config === 'claude') {
@@ -416,7 +419,8 @@ function launch(config, def, prompt, cli, work) {
             ...(def.browser ? ['--mcp-config', mcpConfig(def.browser)] : []),
             ...CONFIGS[config],
         ],
-        env: userConfig ? process.env : { ...process.env, XDG_CONFIG_HOME: cleanConfig() },
+        // What lumo-lite tells the model about each image, kept next to the trace (bench/operare.mjs reads it).
+        env: { ...process.env, ...(userConfig ? {} : { XDG_CONFIG_HOME: cleanConfig() }), LUMO_CLI_EYES_LOG: join(work, '..', `.occhi-${basename(work)}.jsonl`), LUMO_CLI_REVIEW_LOG: reviewLog(work) },
     };
 }
 
@@ -439,12 +443,25 @@ async function runOne(out, task, config, rep, cli, label) {
     const url = server ? `http://127.0.0.1:${server.address().port}/` : '';
     const prompt = readFileSync(join(src, 'prompt.md'), 'utf8').replaceAll('{URL}', url);
     const { command, args, env } = launch(config, def, prompt, cli, work);
+    rmSync(join(work, '..', `.occhi-${basename(work)}.jsonl`), { force: true });
+    rmSync(reviewLog(work), { force: true });
+    // The folder as it was when the review began (`<config>-prima`): the same work with and without the review.
+    const beforeDir = `${work}-prima`;
+    rmSync(beforeDir, { recursive: true, force: true });
+    let before;
+    let soFar = '';
     const started = Date.now();
+    const watch = setInterval(() => {
+        if (before || !existsSync(reviewLog(work))) return;
+        const first = readFileSync(reviewLog(work), 'utf8').split('\n')[0];
+        before = { answer: JSON.parse(first).answer, seconds: Math.round((Date.now() - started) / 1000), stream: soFar };
+        cpSync(work, beforeDir, { recursive: true, verbatimSymlinks: true });
+    }, 100);
     const { so: stdout, timedOut } = await new Promise((done) => {
         const child = spawn(command, args, { cwd: work, env, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
         let so = '';
         let se = '';
-        child.stdout.on('data', (d) => (so += d));
+        child.stdout.on('data', (d) => (soFar = so += d));
         child.stderr.on('data', (d) => (se += d));
         // Kill the whole group, servers Lumo started included.
         let timedOut = false;
@@ -465,14 +482,30 @@ async function runOne(out, task, config, rep, cli, label) {
             done({ so, timedOut });
         });
     });
+    clearInterval(watch);
     server?.close();
+    if (existsSync(reviewLog(work))) cpSync(reviewLog(work), join(dir, '_revisione.jsonl'));
     writeFileSync(join(dir, '_stream.jsonl'), stdout);
     writeFileSync(join(dir, '_prompt.md'), prompt);
+    const eyes = join(work, '..', `.occhi-${basename(work)}.jsonl`);
+    if (existsSync(eyes)) cpSync(eyes, join(dir, '_occhi.jsonl'));
     const { result, c, answer, out: o, lines } = await check(task, dir, stdout, config);
     writeFileSync(join(dir, '_traccia.md'), trace(lines, `# ${task} — ${config} #${rep}\n\n${prompt.trim()}`));
     const row = { task, config, label, rep, tags: def.tags ?? [], score: o.score, messages: result?.num_turns ?? null, error: result?.is_error ?? true, ...(result?.lumo_api_credits !== undefined ? { credits: result.lumo_api_credits } : {}), seconds: Math.round((Date.now() - started) / 1000), ...c, notes: o.notes ?? [], answer: answer.slice(0, 600), ...(timedOut ? { timeout: true } : {}) };
     console.log(line(row));
-    return row;
+    if (!before) return [row];
+    const twin = join(out, `${task}--${config}-prima--${rep}`);
+    rmSync(twin, { recursive: true, force: true });
+    symlinkSync(beforeDir, twin);
+    const done = parseStream(before.stream).filter((l) => l.type === 'assistant').length;
+    const cut = `${before.stream.slice(0, before.stream.lastIndexOf('\n') + 1)}${JSON.stringify({ type: 'result', is_error: false, result: before.answer, num_turns: done })}\n`;
+    writeFileSync(join(twin, '_stream.jsonl'), cut);
+    writeFileSync(join(twin, '_prompt.md'), prompt);
+    const b = await check(task, twin, cut, config);
+    writeFileSync(join(twin, '_traccia.md'), trace(b.lines, `# ${task} — ${config}-prima #${rep}\n\n${prompt.trim()}`));
+    const first = { ...row, config: `${config}-prima`, score: b.out.score, messages: done, seconds: before.seconds, ...b.c, notes: b.out.notes ?? [], answer: before.answer.slice(0, 600) };
+    console.log(line(first));
+    return [row, first];
 }
 
 /**
@@ -544,7 +577,7 @@ await Promise.all(
     Array.from({ length: jobs }, async () => {
         while (queue.length) {
             const [t, c, r] = queue.shift();
-            rows.push(await runOne(out, t, c, r, cli, label));
+            rows.push(...(await runOne(out, t, c, r, cli, label)));
             writeFileSync(join(out, 'results.json'), JSON.stringify(rows, null, 2));
         }
     })
