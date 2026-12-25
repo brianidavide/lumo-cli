@@ -84,6 +84,24 @@ describe('going round in circles', () => {
         expect(a.turns.some((t) => t.role === 'user' && t.content.includes('tools are now off'))).toBe(false);
     });
 
+    it('the same call after a change is not a loop, however often it comes', async () => {
+        const edit = (i: number) => call(`e${i}`, 'write_file', { file_path: 'pagina.txt', content: `versione ${i}` });
+        mock = installMockLumo([...Array.from({ length: 5 }, (_, i) => [edit(i), call(`l${i}`, 'list_directory', { path: '.' })]).flat(), say('Fatto.')]);
+        const a = await agent({ lookCheck: false });
+        expect(await a.run('lavora', () => {})).toBe('Fatto.');
+        expect(a.turns.some((t) => t.content.includes('not run: this exact call'))).toBe(false);
+    });
+
+    it('two calls that alternate with the same results are a loop', async () => {
+        const pair = (i: number) => [call(`w${i}`, 'write_file', { file_path: 'x.txt', content: 'x' }), call(`l${i}`, 'list_directory', { path: '.' })];
+        await writeFile(join(cwd, 'x.txt'), 'x');
+        mock = installMockLumo([...Array.from({ length: 8 }, (_, i) => pair(i)).flat(), say('mai')]);
+        const a = await agent({ lookCheck: false });
+        await a.run('lavora', () => {});
+        expect(a.turns.some((t) => t.content.includes('not run: this exact call'))).toBe(true);
+        expect(a.turns.some((t) => t.content.includes('tools are now off'))).toBe(true);
+    });
+
     it('asks, and goes on when the user says yes', async () => {
         mock = installMockLumo([...Array.from({ length: 6 }, (_, i) => call(`c${i}`, 'list_directory', { path: '.' })), say('finito')]);
         const asked: string[] = [];

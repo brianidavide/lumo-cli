@@ -7,6 +7,7 @@ import { withTrailer } from './sign.js';
 import { readArgs } from './args.js';
 import { keepOutput } from './tools/output-store.js';
 import { CircleWatch, circleNote } from './circles.js';
+import { RepeatWatch } from './repeats.js';
 import { NOTES_CLOSE, NOTES_OPEN, NotesFilter, splitNotes } from './notes-filter.js';
 import { createHash, randomUUID } from 'node:crypto';
 import { appendFileSync } from 'node:fs';
@@ -172,18 +173,6 @@ export function workingNotes(turns: Turn[], mode: Exclude<NotesMode, 'off'>): Tu
     return out;
 }
 
-/** How many times the same call already gave one same result in the recent steps (2 or more), else undefined. */
-function repeatedResult(recent: string[], name: string, input: unknown): number | undefined {
-    const prefix = `${name}\u0000${JSON.stringify(input)}\u0000`;
-    const counts = new Map<string, number>();
-    for (const k of recent) if (k.startsWith(prefix)) counts.set(k, (counts.get(k) ?? 0) + 1);
-    const most = Math.max(0, ...counts.values());
-    return most >= 2 ? most : undefined;
-}
-
-function callKey(name: string, input: unknown, result: string): string {
-    return `${name}\u0000${JSON.stringify(input)}\u0000${createHash('sha1').update(result).digest('hex')}`;
-}
 const MAX_PARALLEL_DELEGATES = 3;
 
 /** At most `size` tasks at once. */
@@ -898,11 +887,10 @@ export class Agent {
         this.onProgress?.();
         let stopBlocks = 0;
         const maxRounds = this.opts.maxRounds ?? Number.POSITIVE_INFINITY;
-        const recentCalls: string[] = [];
+        const repeats = new RepeatWatch();
         const circles = new CircleWatch();
-        /** The last real result of each recent call, quoted when the same call is blocked; calls blocked once. */
+        /** The last real result of each recent call, quoted when the same call is blocked. */
         const lastResults = new Map<string, string>();
-        const blocked = new Set<string>();
         let recoveries = 0;
         this.roomFloor = 0;
         let overflowRetries = 0;
@@ -1227,8 +1215,8 @@ export class Agent {
                     const input = this.signed(call.name, read.input);
                     const started = early.get(call.id);
                     if (!started) emit({ type: 'tool_use', id: call.id, name: call.name, input, local: true });
-                    // The same call that already gave the same result twice is not run a third time.
-                    const same = LOOP_EXEMPT.has(call.name) ? undefined : repeatedResult(recentCalls, call.name, input);
+                    // The same call that already gave the same result twice, with nothing changed since, is not run a third time.
+                    const same = LOOP_EXEMPT.has(call.name) ? undefined : repeats.repeated(call.name, input);
                     const callId = `${call.name}\u0000${JSON.stringify(input)}`;
                     const before = lastResults.get(callId);
                     const outcome: ToolResult = read.unreadable
@@ -1261,10 +1249,7 @@ export class Agent {
                         if (lastResults.size > LOOP_WINDOW) lastResults.delete(lastResults.keys().next().value!);
                     }
                     if (!LOOP_EXEMPT.has(call.name)) {
-                        const key = callKey(call.name, input, outcome.content);
-                        recentCalls.push(key);
-                        if (recentCalls.length > LOOP_WINDOW) recentCalls.shift();
-                        const seen = recentCalls.filter((k) => k === key).length;
+                        const seen = repeats.add(call.name, input, outcome.content, !same && !outcome.isError && !this.tool(call.name)?.readOnly);
                         // Nearly the same calls (not exact repeats, handled just below).
                         const circle = circles.add(call.name, input);
                         if (circle && seen < LOOP_WARN && !same) outcome.content += `\n\n${circleNote(call.name, circle)}`;
@@ -1275,8 +1260,7 @@ export class Agent {
                         }
                         // A blocked call gets one chance to change approach with the tools on (seen on 17/12/2026: tools
                         // off at the first block left a report unfinished that one other command would have made).
-                        if (seen >= LOOP_STOP || (same && blocked.has(callId))) loopName = call.name;
-                        if (same) blocked.add(callId);
+                        if ((same && repeats.refuse(call.name, input)) || seen >= LOOP_STOP) loopName = call.name;
                     }
                     emit({ type: 'tool_result', id: call.id, content: outcome.content, isError: Boolean(outcome.isError), ...(outcome.denied ? { denied: true } : {}) });
                     this.turns.push({
@@ -1335,7 +1319,7 @@ export class Agent {
                         this.turns.push({ role: 'assistant', content: '' });
                         continue;
                     }
-                    recentCalls.length = 0;
+                    repeats.reset();
                     circles.reset();
                 }
                 const left = this.quotaLeft(lastUsage);
