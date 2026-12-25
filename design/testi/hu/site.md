@@ -499,7 +499,7 @@ Korlátok
 
 ## benchmark.method.limit
 
-Mindkét értékelő versenyzett, és minden ügynök csak néhány próbát végzett.
+Mindkét értékelő versenyzett, és a saját munkáját is pontozta; minden ügynök csak néhány próbát végzett.
 
 ## benchmark.tasks.title
 

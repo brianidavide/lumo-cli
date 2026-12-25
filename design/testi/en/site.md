@@ -483,7 +483,7 @@ Limits
 
 ## benchmark.method.limit
 
-Both judges competed, and each agent ran only a small number of trials.
+Both judges competed and also graded their own work, and each agent ran only a small number of trials.
 
 ## benchmark.tasks.title
 

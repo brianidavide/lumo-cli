@@ -499,7 +499,7 @@ Rajoitukset
 
 ## benchmark.method.limit
 
-Molemmat arvioijat osallistuivat myös kilpailijoina, ja kullakin agentilla oli vain muutama yritys.
+Molemmat arvioijat osallistuivat myös kilpailijoina ja arvioivat myös oman työnsä, ja kullakin agentilla oli vain muutama yritys.
 
 ## benchmark.tasks.title
 

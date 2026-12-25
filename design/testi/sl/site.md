@@ -499,7 +499,7 @@ Omejitve
 
 ## benchmark.method.limit
 
-Ocenjevalca sta tudi tekmovala, vsak agent pa je imel le malo poskusov.
+Ocenjevalca sta tudi tekmovala in ocenila tudi svoje delo, vsak agent pa je imel le malo poskusov.
 
 ## benchmark.tasks.title
 

@@ -499,7 +499,7 @@ Teorainneacha
 
 ## benchmark.method.limit
 
-Bhí an bheirt mholtóirí san iomaíocht agus ní raibh ach beagán rití ag gach gníomhaire.
+Bhí an bheirt mholtóirí san iomaíocht agus thug siad grád dá gcuid oibre féin freisin; ní raibh ach beagán rití ag gach gníomhaire.
 
 ## benchmark.tasks.title
 

@@ -499,7 +499,7 @@ Limites
 
 ## benchmark.method.limit
 
-Ambos os avaliadores participaram na comparação, com poucos ensaios por agente.
+Ambos os avaliadores participaram na comparação e avaliaram também o próprio trabalho, com poucos ensaios por agente.
 
 ## benchmark.tasks.title
 
