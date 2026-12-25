@@ -295,12 +295,14 @@ There are two measures. Automatic checks per task, 0 to 1 (hidden tests, numbers
 
 | Pair | Judge | Grades | Works won |
 |---|---|---|---|
-| Claude Code – lumo-cli | Codex | 8.1 – 7.8 | 6 to 5, 1 tie |
-| Codex – lumo-cli | Claude Code | 7.9 – 7.0 | 9 to 1, 2 ties |
-| lumo-cli – Lumo Code | Claude Code and Codex | 7.4 – 5.5 | 21 to 3 (24 grades, two per work) |
+| Claude Code – lumo-cli | Codex | 8.3 – 7.8 | 8 to 4 |
+| Codex – lumo-cli | Claude Code | 8.0 – 6.9 | 8 to 1, 3 ties |
+| lumo-cli – Lumo Code | Claude Code and Codex | 7.3 – 6.0 | 19 to 3, 2 ties (24 grades, two per work) |
 | Claude Code – Codex | Lumo | 8.3 – 8.2 | 7 to 3, 2 ties |
 
-The same lumo-cli works before the review got 6.8 from both judges: the review added 0.63 ±0.81 on these 12 works, which does not prove a gain by itself, and 0.54 ±0.51 on all the 28 works measured that day (19 better, 8 worse). It takes about 25 messages instead of 15 and 579 seconds instead of 226. The comparison between the two versions did not stop any of the 3 works of 12 that got worse. These are other tasks and other judges than in the table above: the grades cannot be compared with it.
+**Corrected on 25 December 2026.** Our script had cut Lumo Code's final answers at 600 characters before the judges read them, in all 12 works, and they marked it down for that. The table has the grades of a second judgment with the whole answers, except for the last row, which the cut did not touch; the first said 7.4 – 5.5. In the series of 22 December 4 of Lumo Code's 20 answers were cut too: judged again, its average goes from 7.0 to about 7.2, and the order does not change. The series of 19 to 21 December have the same defect and were not judged again.
+
+The same lumo-cli works before the review got 6.6: the review added 0.71 ±0.93 on these 12 works (0.63 ±0.81 in the first judgment), which does not prove a gain by itself, and 0.54 ±0.51 on all the 28 works measured that day (19 better, 8 worse). It takes about 25 messages instead of 15 and 579 seconds instead of 226. The comparison between the two versions did not stop any of the 3 works of 12 that got worse. These are other tasks and other judges than in the table above: the grades cannot be compared with it.
 
 On 22 December, averaging both judges, lumo-cli scored higher than Lumo Code on 7 tasks of 10, the same on 2 and lower on 1, and took about twice as long (17 minutes against 8.5; 116 messages against 121). On 20 December lumo-cli was ahead of Codex in the average for the first time, on 22 December behind it again: grades of different series are not a trend, since the same work moves from one judgment to the next. Lumo Code was last for both judges in all three series. In the automatic checks most tasks are passed by all (20 December: lumo-cli 0.99, Claude Code 1.0, Codex 0.93, Lumo Code 0.93); the blind judgment is what separates them. On 19 December the judges found, against lumo-cli, sentences about data that the CSV contradicts, wrong numbers, and a fact lost between steps, because the model's reasoning was not carried from one step to the next. On 20 December they still found a calculation error and a caption about the wrong category in the PDF report. They also found a hand-written "page 1 of 2" on a one-page document, and dates accepted in formats other than YYYY-MM-DD. On 20 December lumo-cli was the slowest: 147 plan messages and about 23 minutes for the 10 tasks (0.17.2: 180 and about 27). Claude Code and Codex take about 95 messages and 8 minutes.
 

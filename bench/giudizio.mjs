@@ -270,6 +270,16 @@ for (const key of [...new Set(rows.map((r) => `${r.task}--${r.rep}`))].sort()) {
     }
     for (const j of judgeList) if (Object.keys(lettersFor(order, j)).length > 1 && (redo || !existsSync(join(dir, `giudizio-${j}.json`)))) queue.push({ key, dir, order, judge: j });
 }
+/** Lumo Code's stream has no result line: its answer is the last text after the last tool call. */
+function lumoCodeAnswer(events) {
+    let text;
+    for (const e of events) {
+        if (e.type === 'tool_started') text = undefined;
+        else if (e.type === 'assistant_end' && e.text?.trim()) text = e.text;
+    }
+    return text;
+}
+
 console.log(`${queue.length} giudizi, ${jobs} alla volta`);
 
 await Promise.all(
@@ -294,7 +304,10 @@ await Promise.all(
                 const answer =
                     final.find((l) => l.type === 'result')?.result ??
                     [...final].reverse().find((l) => l.type === 'item.completed' && l.item?.phase === 'final_answer')?.item?.text ??
+                    lumoCodeAnswer(final) ??
                     row?.answer ?? '';
+                // results.json keeps only the first 600 characters: until 25/12/2026 Lumo Code's answers reached the judges cut there.
+                if (answer.length >= 600 && answer === row?.answer) throw new Error(`${order.task}--${agent}--${order.rep}: only the cut answer is there, not the whole one`);
                 // The run folder's path carries the series' name (…-lumocode/progetto-…): out of the answer, or it says who wrote it.
                 writeFileSync(join(room, letter, 'RISPOSTA.md'), answer.replace(/(?:~|\/[^\s)\]"'`<>]*?)\/lavori\/[^/\s]+\/progetto-[0-9a-f]+(?:-prima)?\/?/g, './'));
             }
