@@ -691,7 +691,7 @@ kbd { font-family: var(--font-terminale); font-size: var(--testo-minimo); color:
   .classifica__riga { grid-template-columns: minmax(0, 1fr) min(var(--larghezza-cifra), 26%) min(var(--larghezza-cifra), 26%); row-gap: var(--spazio-2); } /* incarico 22: con il testo al 150-200 % le due colonne dei numeri (3,5rem l'una) si prendevano tutto e le barre sparivano; ognuna al più un quarto della riga */
   .classifica__chi { grid-column: 1 / -1; display: flex; flex-wrap: wrap; column-gap: var(--spazio-2); align-items: baseline; }
   .classifica__scala { display: none; }
-  .barra { grid-column: 1; }
+  .classifica__riga .barra { grid-column: 1; } /* solo la classifica: nella storia dei voti la barra resta fra versione e voto */
   .metodo > div { gap: var(--spazio-3); }
   /* la tabella per compito al telefono: il compito e i quattro voti sulla stessa riga, i nomi degli agenti in cima restano mentre si scorre;
      la sigla del compito (identificatore del banco) lascia il posto al nome */
