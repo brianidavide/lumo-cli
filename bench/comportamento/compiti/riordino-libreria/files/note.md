@@ -1,0 +1,7 @@
+- l'ordine parte lunedì 21 dicembre, i libri arrivano dopo 10 giorni
+- vorrei avere copie per 4 settimane di vendite dopo l'arrivo
+- il distributore ha sconto 30% sul prezzo di copertina, 35% se di un titolo prendo almeno 10 copie
+- non più di 900 euro in tutto
+- il 18 novembre una scuola ha comprato 30 copie di "Lettere da Trieste", non ricapita
+- "Nuotare controvento" è fuori catalogo
+- "Il gatto geometra" lo compro direttamente dall'autore, non dal distributore

@@ -1,0 +1,5 @@
+- siamo in 3, casa di 85 mq, riscaldamento a gas
+- condizionatore comprato a fine giugno 2026
+- da ottobre 2026 il fornitore ha cambiato la tariffa (prima 0,29 euro a kWh tutto compreso, adesso 0,31)
+- deumidificatore in cantina acceso dal 10 gennaio a fine febbraio, dopo l'allagamento
+- offerta che ci hanno proposto: 0,27 euro a kWh tutto compreso + 6 euro fissi al mese

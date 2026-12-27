@@ -1,0 +1,7 @@
+- facciamo 18.000 km l'anno, quasi tutti casa-lavoro, 2 viaggi l'anno da 900 km a tratta dai suoceri
+- posto auto in cortile condominiale, senza presa. la colonnina più vicina è a 400 m, 0,65 euro/kWh
+- benzina 1,78 euro/l
+- assicurazione stimata: A 520 euro l'anno, C 610. bollo: A 190, C zero per 5 anni
+- manutenzione stimata: A 450 l'anno, C 180
+- da parte abbiamo 9.000 euro, al mese possiamo spendere al massimo 450 euro tutto compreso
+- dopo 4 anni valore stimato: A 6.500, C 10.500

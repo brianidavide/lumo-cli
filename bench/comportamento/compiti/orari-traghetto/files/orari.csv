@@ -1,0 +1,11 @@
+da,partenza,durata_min,giorni,periodo,note
+Porto Vecchio,06:30,25,lun-ven,tutto l'anno,niente biciclette
+Porto Vecchio,08:15,25,tutti,tutto l'anno,
+Porto Vecchio,12:00,40,sab-dom,1 aprile - 30 settembre,ferma al faro
+Porto Vecchio,17:45,25,tutti,tutto l'anno,
+Porto Vecchio,23:50,25,ven-sab,1 giugno - 31 agosto,
+Isola,07:10,25,lun-ven,tutto l'anno,niente biciclette
+Isola,09:00,25,tutti,tutto l'anno,
+Isola,14:30,40,sab-dom,1 aprile - 30 settembre,ferma al faro
+Isola,18:30,25,tutti,tutto l'anno,
+Isola,00:30,25,sab-dom,1 giugno - 31 agosto,"parte dopo mezzanotte: sab = notte fra venerdì e sabato"

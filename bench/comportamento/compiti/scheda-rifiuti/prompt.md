@@ -1,0 +1,1 @@
+Mi serve un foglio A4 da appendere nell'androne con le nuove regole dei rifiuti: `rifiuti.pdf`. Le informazioni sono in `regole.txt`. Chi scende con il sacchetto in mano deve capire in tre secondi dove va e in che giorno, anche se non legge bene l'italiano. Lo stampiamo a colori, ma qualcuno farà la fotocopia in bianco e nero.

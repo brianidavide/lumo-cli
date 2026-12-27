@@ -1,0 +1,27 @@
+[
+  {
+    "testo": "affitto",
+    "inizio": "2026-08-31",
+    "ogni": "mese"
+  },
+  {
+    "testo": "compleanno di Lia",
+    "inizio": "2024-02-29",
+    "ogni": "anno"
+  },
+  {
+    "testo": "carta e cartone",
+    "inizio": "2026-11-04",
+    "ogni": "settimana"
+  },
+  {
+    "testo": "revisione auto",
+    "inizio": "2027-03-15",
+    "ogni": "mai"
+  },
+  {
+    "testo": "abbonamento bus",
+    "inizio": "2027-01-10",
+    "ogni": "mese"
+  }
+]

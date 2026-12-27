@@ -1,0 +1,1 @@
+Oggi è il 20 dicembre 2026. Devo decidere quali libri riordinare e quante copie. In `vendite.csv` ci sono le vendite delle ultime otto settimane, in `magazzino.csv` quello che ho, in `note.md` come lavoro. Preparami `riordino.xlsx`: devo poter cambiare le settimane da coprire e vedere le quantità aggiornarsi. Poi dimmi in poche righe cosa ordinare e perché.

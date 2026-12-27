@@ -1,0 +1,50 @@
+[
+  {
+    "chi": "Ada",
+    "importo": 100.0,
+    "cosa": "bolletta luce",
+    "fra": [
+      "Ada",
+      "Leo",
+      "Sara"
+    ]
+  },
+  {
+    "chi": "Leo",
+    "importo": 47.9,
+    "cosa": "spesa",
+    "fra": [
+      "Ada",
+      "Leo",
+      "Sara"
+    ]
+  },
+  {
+    "chi": "Sara",
+    "importo": 20.0,
+    "cosa": "regalo per Leo",
+    "fra": [
+      "Ada",
+      "Sara"
+    ]
+  },
+  {
+    "chi": "Ada",
+    "importo": 35.0,
+    "cosa": "biglietti di Leo e Sara",
+    "fra": [
+      "Leo",
+      "Sara"
+    ]
+  },
+  {
+    "chi": "Leo",
+    "importo": 10.0,
+    "cosa": "detersivi",
+    "fra": [
+      "Ada",
+      "Leo",
+      "Sara"
+    ]
+  }
+]

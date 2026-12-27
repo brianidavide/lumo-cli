@@ -27,12 +27,12 @@ describe('reasoning effort', () => {
     afterEach(() => {
         delete process.env.LUMO_CLI_EFFORT;
     });
-    it('is high unless chosen', () => {
-        expect(reasoningEffort()).toBe('high');
-        expect(reasoningEffort('max')).toBe('max');
+    it('is max unless chosen', () => {
+        expect(reasoningEffort()).toBe('max');
+        expect(reasoningEffort('high')).toBe('high');
         process.env.LUMO_CLI_EFFORT = 'medium';
         expect(reasoningEffort('high')).toBe('medium');
         process.env.LUMO_CLI_EFFORT = 'nonsense';
-        expect(reasoningEffort()).toBe('high');
+        expect(reasoningEffort()).toBe('max');
     });
 });
