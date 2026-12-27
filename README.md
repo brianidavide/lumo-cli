@@ -268,7 +268,7 @@ Supported: new and saved sessions (`session/load` replays the conversation), tex
 
 We compare lumo-cli with Claude Code, Codex and Proton's Lumo Code on real tasks, judged blind, to find out what makes Lumo's work better. A change stays in lumo-cli only if the blind judgment does not get worse. The changes are general, never tuned on the benchmark's tasks.
 
-On 27 December 2026, with maximum effort (the default since 0.22), lumo-cli is ahead of Lumo Code, close to Codex and behind Claude Code. On tasks that change existing code it comes last, behind Lumo Code too, because its review adds changes nobody asked for. It is also by far the slowest of the four.
+On 27 December 2026, with maximum effort (the default since 0.22), lumo-cli is ahead of Lumo Code, close to Codex and behind Claude Code. On the three code tasks of that series it comes last, behind Lumo Code too: its review added changes nobody had asked for. It is also by far the slowest of the four.
 
 ### How we measure
 
@@ -311,7 +311,7 @@ On the same tasks, the review of finished work adds 0.54 points with effort `hig
 | lumo-cli – Lumo Code | Claude Code and Codex | 7.3 – 6.0 | 19 to 3, 2 ties (24 grades, two per work) |
 | Claude Code – Codex | Lumo | 8.3 – 8.2 | 7 to 3, 2 ties |
 
-The review does harm on code. On the three code tasks of the ten below, the judges graded the work before and after it (0.22, effort `max`, 2 repetitions). In this separate judgment it went from 8.8 to 7.1. It was worse in 9 grades of 12, equal in 3 and never better. In five of the six works the review made the changes larger, up to five times as many lines.
+The review can also do harm. On the three code tasks of the ten below, the judges graded the work before and after it (0.22, effort `max`, 2 repetitions). In this separate judgment it went from 8.8 to 7.1. It was worse in 9 grades of 12, equal in 3 and never better. In five of the six works the review made the changes larger, up to five times as many lines. On two of the twelve new tasks, also about existing code, the same review had improved the work. We do not know yet what makes the difference. Here the first drafts were already good; on the new tasks the review gained most where the draft was weak.
 
 ### Ten tasks, version by version (18-27 December 2026)
 
