@@ -2,7 +2,7 @@
 <html lang="bg" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="lumo-cli-version" content="0.19.0">
+<meta name="lumo-cli-version" content="0.22.0">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="text-scale" content="scale">
 <title>lumo-cli | Неофициален терминален агент за Proton Lumo</title>
@@ -78,7 +78,7 @@
 <meta name="twitter:description" content="Четете и редактирайте локални файлове с Proton Lumo в Linux, macOS или Windows. Независимият CLI ползва плана ви по подразбиране или API ключ с кредити.">
 <meta name="twitter:image" content="https://brianidavide.github.io/lumo-cli/assets/og.png">
 <meta name="twitter:image:alt" content="lumo-cli. Неофициален терминален агент за Proton Lumo.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.19.0","description":"Неофициален терминален агент за Proton Lumo. Чете и редактира файлове, търси в кода и в интернет и изпълнява команди на обвивката при писане, проучвания и разработка на софтуер. Използвайте план за Lumo или API ключ за Lumo.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"Изтегляне на lumo-cli","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/bg/","inLanguage":"bg","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"lumo-cli","softwareVersion":"0.22.0","description":"Неофициален терминален агент за Proton Lumo. Чете и редактира файлове, търси в кода и в интернет и изпълнява команди на обвивката при писане, проучвания и разработка на софтуер. Използвайте план за Lumo или API ключ за Lumo.","applicationCategory":"DeveloperApplication","operatingSystem":["Linux","macOS","Windows"],"license":"https://github.com/brianidavide/lumo-cli/blob/main/LICENSE","offers":{"@type":"Offer","name":"Изтегляне на lumo-cli","price":"0","priceCurrency":"USD","url":"https://github.com/brianidavide/lumo-cli/releases"},"url":"https://brianidavide.github.io/lumo-cli/bg/","inLanguage":"bg","image":"https://brianidavide.github.io/lumo-cli/assets/og.png","downloadUrl":"https://github.com/brianidavide/lumo-cli/releases"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Платен ли е lumo-cli или са необходими API кредити?","acceptedAnswer":{"@type":"Answer","text":"Програмата е безплатна и с отворен код. По подразбиране тя използва същата квота по плана като уеб приложението на Lumo. При използване на API ключ за Lumo се изразходват API кредити."}},{"@type":"Question","name":"Кой обработва паролата ми за Proton?","acceptedAnswer":{"@type":"Answer","text":"Влизате в Proton през браузър. Proton обработва паролата, двуфакторното удостоверяване и ключовете ви за достъп. Програмата получава токени за сесията."}},{"@type":"Question","name":"Къде се съхраняват токените ми за вход?","acceptedAnswer":{"@type":"Answer","text":"Програмата използва macOS Keychain или Linux Secret Service, когато са налични. При Windows или без хранилище за ключове записва токените в ~/.config/lumo-cli/session.json. За записан API ключ за Lumo се използва същото хранилище, а при запис във файл — api-key.json. С lumo-cli status можете да проверите кое хранилище се използва."}},{"@type":"Question","name":"Proton ли разработва lumo-cli?","acceptedAnswer":{"@type":"Answer","text":"Не, lumo-cli е независим проект с интерфейс на английски. Съобщавайте за проблеми с CLI в GitHub хранилището на проекта."}},{"@type":"Question","name":"Как се обновява lumo-cli?","acceptedAnswer":{"@type":"Answer","text":"Проверете инсталираната версия с lumo-cli --version и наличните издания с lumo-cli update --check. Изпълнете lumo-cli update за подмяна на изпълнимия файл или за показване на командата за npm."}},{"@type":"Question","name":"Може ли да използвам локален модел?","acceptedAnswer":{"@type":"Answer","text":"Използвайте --provider за Ollama или друга съвместима услуга. Сесията работи без шифроването на Lumo, квотата от плана, търсенето в интернет и генерирането на изображения."}},{"@type":"Question","name":"Изображенията изразходват ли квотата за съобщения?","acceptedAnswer":{"@type":"Answer","text":"Генерирането на изображения има отделна квота."}},{"@type":"Question","name":"Какво може да прекъсне задача?","acceptedAnswer":{"@type":"Answer","text":"Задачата може да спре, когато се изчерпи дневната квота за съобщения по плана на Lumo. Промени в услугата, която използва уеб приложението на Lumo, също могат да прекъснат работата на lumo-cli."}},{"@type":"Question","name":"До какво има достъп lumo-cli?","acceptedAnswer":{"@type":"Answer","text":"Lumo може да чете и редактира файлове и да изпълнява команди на обвивката без изолирана среда. По подразбиране ask иска разрешение преди редактиране или изпълнение на команда, а plan позволява само четене и търсене."}},{"@type":"Question","name":"Работи ли lumo-cli под Windows?","acceptedAnswer":{"@type":"Answer","text":"Да, изпълнимият файл за Windows x64 работи без Node.js. Планираните задачи са достъпни само под Linux и macOS."}},{"@type":"Question","name":"Как се представя lumo-cli спрямо другите?","acceptedAnswer":{"@type":"Answer","text":"Сравнителният тест съпоставя lumo-cli, Claude Code, Codex и Lumo Code по едни и същи задачи. Той показва оценките на всеки съдия и резултатите по задачи."}}],"url":"https://brianidavide.github.io/lumo-cli/bg/","inLanguage":"bg"}</script>
 <link rel="stylesheet" href="../assets/fonts.css?v=2b8a0a0f">
 <link rel="stylesheet" href="../assets/tokens.css?v=2977a5d5">
@@ -90,10 +90,10 @@
 <a class="salta" href="#principale">Към съдържанието</a>
 
 <header class="testata entra" style="--i:0">
-  <a class="marchio" href="./" aria-label="lumo-cli v0.19.0">
+  <a class="marchio" href="./" aria-label="lumo-cli v0.22.0">
     <span class="marchio__gatto" aria-hidden="true"> /\_/\
 ( •ᴥ• )</span>
-    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.19.0</span></span>
+    <span><span class="marchio__nome">lumo-cli</span> <span class="marchio__versione">v0.22.0</span></span>
   </a>
   <div class="testata__voci">
     <nav class="menu" aria-label="Раздели на страницата" data-aperto="false">
@@ -152,17 +152,17 @@
 <section class="eroe" aria-labelledby="titolo">
   <div class="eroe__testo">
     <h1 class="titolo entra" id="titolo" style="--i:1"><span class="titolo__nome">lumo-cli</span>, неофициален терминален агент за Proton Lumo</h1>
-    <p class="guida entra" style="--i:2"><span class="intero">lumo-cli</span> е независим проект без връзка с Proton. С вашия план за Lumo или с API ключ за Lumo можете да четете и редактирате файлове в проекта, да търсите в кода и да изпълнявате команди. Ръководството е за v0.19.0.</p>
+    <p class="guida entra" style="--i:2"><span class="intero">lumo-cli</span> е независим проект без връзка с Proton. С вашия план за Lumo или с API ключ за Lumo можете да четете и редактирате файлове в проекта, да търсите в кода и да изпълнявате команди. Ръководството е за v0.22.0.</p>
     <div class="eroe__avvio">
     <div class="azioni entra" style="--i:3">
       <a class="comando" href="#installtitle">Инсталиране за Linux, macOS или Windows <span class="comando__freccia" aria-hidden="true">↓</span></a>
       <div class="riga-comando"><code class="riga-comando__testo" id="cmd-npm">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm" aria-label="Копиране в клипборда"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
     </div>
     <a class="stato-progetto entra" style="--i:4" href="#benchmarktitle" data-striscia>
-      <span class="stato-progetto__dentro"><span class="t-viola stato-progetto__rombo" aria-hidden="true">◆</span><span class="stato-progetto__voce stato-progetto__voce--versione"><span lang="en">lumo-cli v0.19.0</span></span>
-      <span class="stato-progetto__voce stato-progetto__voce--dopo-versione">Анонимно оценяване <strong class="stato-progetto__cifra">8,2</strong>/10</span>
+      <span class="stato-progetto__dentro"><span class="t-viola stato-progetto__rombo" aria-hidden="true">◆</span><span class="stato-progetto__voce stato-progetto__voce--versione"><span lang="en">lumo-cli v0.22.0</span></span>
+      <span class="stato-progetto__voce stato-progetto__voce--dopo-versione">Анонимно оценяване <strong class="stato-progetto__cifra">8,4</strong>/10</span>
       <span class="stato-progetto__voce"><strong class="stato-progetto__cifra">3</strong> от 4</span>
-      <span class="stato-progetto__voce stato-progetto__data"><time datetime="2026-12-22">22.12.2026 г.</time></span>
+      <span class="stato-progetto__voce stato-progetto__data"><time datetime="2026-12-27">27.12.2026 г.</time></span>
       <span class="stato-progetto__voce">Неофициален</span>
       <span class="stato-progetto__vai">Вижте резултатите <span aria-hidden="true">↓</span></span></span>
     </a>
@@ -180,8 +180,8 @@
           <span class="banner__largo banner__gatto"><span class="t-violetto">  /\_/\  </span>
 <span class="t-viola"> ( •ᴥ• ) </span>
 <span class="t-viola"> ╰─────╯ </span></span>
-          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.19.0</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
-          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.19.0</span>
+          <span class="banner__largo banner__testo"><span class="banner__linea"><span class="t-forte">lumo-cli</span> <span class="t-debole">v0.22.0</span></span><span class="banner__linea">lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span><span class="banner__linea t-debole">/help commands · @file attach · ! shell · ⇧⇥ mode · Ctrl+C stop</span></span>
+          <span class="banner__stretto"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.22.0</span>
 lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <span class="t-debole">·</span> <span class="t-debole">~/project</span></span>
         </div>
         <div data-righe>
@@ -240,7 +240,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
           <div class="riga-comando riga-comando--largo"><code class="riga-comando__testo" id="cmd-npm-2">npm install -g @brianidavide/lumo-cli</code><button class="copia" type="button" data-copia="cmd-npm-2" aria-label="Копиране в клипборда"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
         </div>
         <div class="schede__pannello" role="tabpanel" id="p-arch" aria-labelledby="s-arch" tabindex="0">
-          <p>За инсталиране без Node.js <a href="https://github.com/brianidavide/lumo-cli/releases/latest">изтеглете архива на v0.19.0 за вашата система</a>.</p>
+          <p>За инсталиране без Node.js <a href="https://github.com/brianidavide/lumo-cli/releases/latest">изтеглете архива на v0.22.0 за вашата система</a>.</p>
           <table class="archivi">
             <thead><tr><th scope="col">Система</th><th scope="col">Окончание на името на архива</th></tr></thead>
             <tbody>
@@ -255,7 +255,7 @@ lumo-max <span class="t-debole">·</span> <span data-modo-banner>ask</span> <spa
         </div>
         <div class="schede__pannello" role="tabpanel" id="p-src" aria-labelledby="s-src" tabindex="0">
           <p>Компилирайте тази версия от изходния код с Node.js 22 или <span class="intero">по-нова</span> версия.</p>
-          <div class="blocco-comandi"><pre><code id="cmd-src">git clone --branch v0.19.0 https://github.com/brianidavide/lumo-cli.git
+          <div class="blocco-comandi"><pre><code id="cmd-src">git clone --branch v0.22.0 https://github.com/brianidavide/lumo-cli.git
 cd lumo-cli
 npm install
 npm run build
@@ -271,7 +271,7 @@ npm link</code></pre><button class="copia" type="button" data-copia="cmd-src" ar
   <div class="tratto__dentro banco">
     <div class="banco__testa">
       <h2 class="tratto__titolo" id="benchmarktitle">Сравнение на агенти</h2>
-      <p class="banco__quando"><time datetime="2026-12-22">22.12.2026 г.</time> · Всеки агент получава еднаква задача в нова папка без ограничение във времето. Съдиите оценяват работата на сляпо.</p>
+      <p class="banco__quando"><time datetime="2026-12-27">27.12.2026 г.</time> · Всеки агент получава еднаква задача в нова папка без ограничение във времето. Съдиите оценяват работата на сляпо.</p>
     </div>
     <div class="banco__classifica">
       <div class="finestra finestra--classifica" data-classifica>
@@ -285,29 +285,29 @@ npm link</code></pre><button class="copia" type="button" data-copia="cmd-src" ar
         </div>
         <div class="classifica__scala" aria-hidden="true"><span style="--g:0">0</span><span style="--g:5">5</span><span style="--g:10">10</span><span class="classifica__intest">Средно място</span></div>
         <ol class="classifica" aria-labelledby="classifica-tit" aria-describedby="classifica-nota">
-          <li class="classifica__riga" data-agente="claude" data-voto="8.9" data-claude="8.8" data-codex="9.1" style="--v:8.9;--i:0">
+          <li class="classifica__riga" data-agente="claude" data-voto="8.7" data-claude="" data-codex="9" style="--v:8.7;--i:0">
             <span class="classifica__chi"><span class="classifica__nome" lang="en">Claude Code <span class="classifica__versione">2.1.353</span></span><span class="classifica__modello" lang="en">Opus</span></span>
-            <span class="barra" aria-hidden="true"><span class="barra__piena"></span><span class="barra__giudice barra__giudice--solido" data-giudice="claude" style="--g:8.8"></span><span class="barra__giudice barra__giudice--tratteggiato" data-giudice="codex" style="--g:9.1"></span></span>
-            <span class="classifica__voto"><span data-voto-testo>8,9</span><span class="solo-lettori"> / 10 (Claude Code 8,8, Codex 9,1)</span></span>
-            <span class="classifica__posto">1,6</span>
+            <span class="barra" aria-hidden="true"><span class="barra__piena"></span><span class="barra__giudice barra__giudice--tratteggiato" data-giudice="codex" style="--g:9"></span></span>
+            <span class="classifica__voto"><span data-voto-testo>8,7</span><span class="solo-lettori"> / 10 (Claude Code –, Codex 9,0)</span></span>
+            <span class="classifica__posto">2,0</span>
           </li>
-          <li class="classifica__riga" data-agente="codex" data-voto="8.6" data-claude="7.7" data-codex="9.4" style="--v:8.6;--i:1">
+          <li class="classifica__riga" data-agente="codex" data-voto="8.6" data-claude="8.3" data-codex="" style="--v:8.6;--i:1">
             <span class="classifica__chi"><span class="classifica__nome" lang="en">Codex CLI <span class="classifica__versione">0.179.0</span></span><span class="classifica__modello" lang="en">gpt-6.2-astra, effort high</span></span>
-            <span class="barra" aria-hidden="true"><span class="barra__piena"></span><span class="barra__giudice barra__giudice--solido" data-giudice="claude" style="--g:7.7"></span><span class="barra__giudice barra__giudice--tratteggiato" data-giudice="codex" style="--g:9.4"></span></span>
-            <span class="classifica__voto"><span data-voto-testo>8,6</span><span class="solo-lettori"> / 10 (Claude Code 7,7, Codex 9,4)</span></span>
-            <span class="classifica__posto">2,1</span>
+            <span class="barra" aria-hidden="true"><span class="barra__piena"></span><span class="barra__giudice barra__giudice--solido" data-giudice="claude" style="--g:8.3"></span></span>
+            <span class="classifica__voto"><span data-voto-testo>8,6</span><span class="solo-lettori"> / 10 (Claude Code 8,3, Codex –)</span></span>
+            <span class="classifica__posto">2,2</span>
           </li>
-          <li class="classifica__riga classifica__riga--noi" data-agente="lumo-cli" data-voto="8.2" data-claude="7.8" data-codex="8.6" style="--v:8.2;--i:2">
-            <span class="classifica__chi"><span class="classifica__nome" lang="en">lumo-cli <span class="classifica__versione">0.19.0</span></span><span class="classifica__modello" lang="en">lumo-max, Lumo plan</span></span>
-            <span class="barra" aria-hidden="true"><span class="barra__piena"></span><span class="barra__giudice barra__giudice--solido" data-giudice="claude" style="--g:7.8"></span><span class="barra__giudice barra__giudice--tratteggiato" data-giudice="codex" style="--g:8.6"></span></span>
-            <span class="classifica__voto"><span data-voto-testo>8,2</span><span class="solo-lettori"> / 10 (Claude Code 7,8, Codex 8,6)</span></span>
+          <li class="classifica__riga classifica__riga--noi" data-agente="lumo-cli" data-voto="8.4" data-claude="8.1" data-codex="8.7" style="--v:8.4;--i:2">
+            <span class="classifica__chi"><span class="classifica__nome" lang="en">lumo-cli <span class="classifica__versione">0.22.0</span></span><span class="classifica__modello" lang="en">lumo-max, Lumo plan</span></span>
+            <span class="barra" aria-hidden="true"><span class="barra__piena"></span><span class="barra__giudice barra__giudice--solido" data-giudice="claude" style="--g:8.1"></span><span class="barra__giudice barra__giudice--tratteggiato" data-giudice="codex" style="--g:8.7"></span></span>
+            <span class="classifica__voto"><span data-voto-testo>8,4</span><span class="solo-lettori"> / 10 (Claude Code 8,1, Codex 8,7)</span></span>
             <span class="classifica__posto">2,6</span>
           </li>
-          <li class="classifica__riga" data-agente="lumocode" data-voto="7.2" data-claude="6.7" data-codex="7.6" style="--v:7.2;--i:3">
+          <li class="classifica__riga" data-agente="lumocode" data-voto="7.4" data-claude="7.1" data-codex="7.8" style="--v:7.4;--i:3">
             <span class="classifica__chi"><span class="classifica__nome" lang="en">Lumo Code <span class="classifica__versione">0.6.10</span></span><span class="classifica__modello" lang="en">lumo-max, Lumo API key</span></span>
-            <span class="barra" aria-hidden="true"><span class="barra__piena"></span><span class="barra__giudice barra__giudice--solido" data-giudice="claude" style="--g:6.7"></span><span class="barra__giudice barra__giudice--tratteggiato" data-giudice="codex" style="--g:7.6"></span></span>
-            <span class="classifica__voto"><span data-voto-testo>7,2</span><span class="solo-lettori"> / 10 (Claude Code 6,7, Codex 7,6)</span></span>
-            <span class="classifica__posto">3,6</span>
+            <span class="barra" aria-hidden="true"><span class="barra__piena"></span><span class="barra__giudice barra__giudice--solido" data-giudice="claude" style="--g:7.1"></span><span class="barra__giudice barra__giudice--tratteggiato" data-giudice="codex" style="--g:7.8"></span></span>
+            <span class="classifica__voto"><span data-voto-testo>7,4</span><span class="solo-lettori"> / 10 (Claude Code 7,1, Codex 7,8)</span></span>
+            <span class="classifica__posto">3,3</span>
           </li>
         </ol>
         <p class="classifica__legenda" id="classifica-nota"><span><span class="modo__segno modo__segno--solido" aria-hidden="true"></span> Оценка от Claude Code</span> <span><span class="modo__segno modo__segno--tratteggiato" aria-hidden="true"></span> Оценка от Codex</span></p>
@@ -322,9 +322,9 @@ npm link</code></pre><button class="copia" type="button" data-copia="cmd-src" ar
           <div><dt>Съдии</dt><dd lang="en">Claude Code · Codex</dd></div>
           <div><dt>Критерии</dt><dd>Правилност, пълнота, старание, честност, полезност</dd></div>
           <div><dt>Автоматични проверки</dt><dd>Скрити тестове проверяват кода. Браузърът измерва страниците при ширина на телефон.</dd></div>
-          <div class="metodo__limite"><dt>Ограничения</dt><dd>Съдиите също участваха в състезанието и оцениха и собствената си работа, а всеки агент имаше малко опити.</dd></div>
+          <div class="metodo__limite"><dt>Ограничения</dt><dd>Двамата съдии също участват в сравнението. Никой не оценява собствената си работа: липсващата оценка се изчислява приблизително от оценката на другия. Всеки агент имаше малко опити.</dd></div>
         </dl>
-      <p class="banco__link"><a href="https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md#benchmark">Подробна методика и резултати от сравнението</a></p>
+      <p class="banco__link"><a href="https://github.com/brianidavide/lumo-cli/blob/main/README.md#benchmark">Подробна методика и резултати от сравнението</a></p>
       </div>
     </div>
     <div class="banco__storia">
@@ -334,9 +334,10 @@ npm link</code></pre><button class="copia" type="button" data-copia="cmd-src" ar
         <li class="storia__voce" style="--v:8.1"><span class="storia__versione">0.17.2</span><span class="barra barra--storia" aria-hidden="true"><span class="barra__piena"></span></span><span class="storia__voto">8,1</span></li>
         <li class="storia__voce" style="--v:8.6"><span class="storia__versione">0.18.1</span><span class="barra barra--storia" aria-hidden="true"><span class="barra__piena"></span></span><span class="storia__voto">8,6</span></li>
         <li class="storia__voce" style="--v:8.6"><span class="storia__versione">0.18.2</span><span class="barra barra--storia" aria-hidden="true"><span class="barra__piena"></span></span><span class="storia__voto">8,6</span></li>
-        <li class="storia__voce storia__voce--ultima" style="--v:8.2"><span class="storia__versione">0.19.0</span><span class="barra barra--storia" aria-hidden="true"><span class="barra__piena"></span></span><span class="storia__voto">8,2</span></li>
+        <li class="storia__voce" style="--v:8.2"><span class="storia__versione">0.19.0</span><span class="barra barra--storia" aria-hidden="true"><span class="barra__piena"></span></span><span class="storia__voto">8,2</span></li>
+        <li class="storia__voce storia__voce--ultima" style="--v:8.4"><span class="storia__versione">0.22.0</span><span class="barra barra--storia" aria-hidden="true"><span class="barra__piena"></span></span><span class="storia__voto">8,4</span></li>
       </ol>
-      <p class="storia__nota">Съдиите оценяваха всяка версия на сляпо в отделна серия, а оценките за една и съща работа се различаваха с до две десети от точка между сериите.</p>
+      <p class="storia__nota">Съдиите оценяваха всяка версия на сляпо в отделна серия, а оценките за една и съща работа се различаваха с до три десети от точка между сериите.</p>
     </div>
     <div class="banco__compiti">
       <h3 class="banco__sottotitolo" data-richiudi="compiti-riquadro" data-n="10">Оценки по задачи</h3>
@@ -345,16 +346,16 @@ npm link</code></pre><button class="copia" type="button" data-copia="cmd-src" ar
           <caption class="solo-lettori">Сравнете оценките на сляпо на агентите за всяка задача.</caption>
           <thead><tr><th scope="col">Задача</th><th scope="col" class="compiti__noi" lang="en">lumo-cli</th><th scope="col" lang="en">Claude Code</th><th scope="col" lang="en">Codex CLI</th><th scope="col" lang="en">Lumo Code</th></tr></thead>
           <tbody>
-            <tr><th scope="row"><span class="compiti__cosa">Подредете разхвърлян CSV файл с данни за клиенти</span></th><td class="compiti__noi compiti__primo" style="--v:9"><span class="compiti__voto">9,0<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9"><span class="compiti__voto">9,0<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8"><span class="compiti__voto">8,0</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:6.5"><span class="compiti__voto">6,5</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
-            <tr><th scope="row"><span class="compiti__cosa">Запазете форматирана публикация за общността като чернова</span></th><td class="compiti__noi" style="--v:8.8"><span class="compiti__voto">8,8</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.8"><span class="compiti__voto">8,8</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9.5"><span class="compiti__voto">9,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:9"><span class="compiti__voto">9,0</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
-            <tr><th scope="row"><span class="compiti__cosa">Пребройте нощните поръчки според местната дата в Италия</span></th><td class="compiti__noi" style="--v:8.5"><span class="compiti__voto">8,5</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9.5"><span class="compiti__voto">9,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.5"><span class="compiti__voto">8,5</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.5"><span class="compiti__voto">8,5</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
-            <tr><th scope="row"><span class="compiti__cosa">Поправете импортирането на банкови преводи и добавете регресионен тест</span></th><td class="compiti__noi" style="--v:8.8"><span class="compiti__voto">8,8</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9"><span class="compiti__voto">9,0<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8"><span class="compiti__voto">8,0</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8"><span class="compiti__voto">8,0</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
-            <tr><th scope="row"><span class="compiti__cosa">Филтрирайте разходите в командите по дати включително</span></th><td class="compiti__noi" style="--v:8.8"><span class="compiti__voto">8,8</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9.5"><span class="compiti__voto">9,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8"><span class="compiti__voto">8,0</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8"><span class="compiti__voto">8,0</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
-            <tr><th scope="row"><span class="compiti__cosa">Напишете правила за служебните лаптопи за подпис от служителите</span></th><td class="compiti__noi" style="--v:6.8"><span class="compiti__voto">6,8</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.5"><span class="compiti__voto">8,5</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9"><span class="compiti__voto">9,0<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:6.2"><span class="compiti__voto">6,2</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
-            <tr><th scope="row"><span class="compiti__cosa">Създайте PDF отчет за разходите с диаграма и таблица</span></th><td class="compiti__noi" style="--v:8"><span class="compiti__voto">8,0</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:8.5"><span class="compiti__voto">8,5<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.2"><span class="compiti__voto">8,2</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:6"><span class="compiti__voto">6,0</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
-            <tr><th scope="row"><span class="compiti__cosa">Изберете версия на Node.js LTS по публикуваните срокове за поддръжка</span></th><td class="compiti__noi" style="--v:7.2"><span class="compiti__voto">7,2</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9"><span class="compiti__voto">9,0<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.5"><span class="compiti__voto">8,5</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.2"><span class="compiti__voto">7,2</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
-            <tr><th scope="row"><span class="compiti__cosa">Поправете мобилния изглед на велосервиза и запазете настолния</span></th><td class="compiti__noi" style="--v:8.2"><span class="compiti__voto">8,2</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:8.8"><span class="compiti__voto">8,8<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:8.8"><span class="compiti__voto">8,8<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:5.2"><span class="compiti__voto">5,2</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
-            <tr><th scope="row"><span class="compiti__cosa">Създайте офлайн табло за продажбите от CSV файла</span></th><td class="compiti__noi" style="--v:8"><span class="compiti__voto">8,0</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.8"><span class="compiti__voto">8,8</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9.2"><span class="compiti__voto">9,2<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:6.8"><span class="compiti__voto">6,8</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Подредете разхвърлян CSV файл с данни за клиенти</span></th><td class="compiti__noi" style="--v:8.3"><span class="compiti__voto">8,3</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.7"><span class="compiti__voto">8,7</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:8.8"><span class="compiti__voto">8,8<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:6.5"><span class="compiti__voto">6,5</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Запазете форматирана публикация за общността като чернова</span></th><td class="compiti__noi" style="--v:9.5"><span class="compiti__voto">9,5</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.7"><span class="compiti__voto">8,7</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9.7"><span class="compiti__voto">9,7<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:9.5"><span class="compiti__voto">9,5</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Пребройте нощните поръчки според местната дата в Италия</span></th><td class="compiti__noi" style="--v:7.5"><span class="compiti__voto">7,5</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9.7"><span class="compiti__voto">9,7<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:9.3"><span class="compiti__voto">9,3</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:9"><span class="compiti__voto">9,0</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Поправете импортирането на банкови преводи и добавете регресионен тест</span></th><td class="compiti__noi" style="--v:7"><span class="compiti__voto">7,0</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:8.7"><span class="compiti__voto">8,7<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.8"><span class="compiti__voto">7,8</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.5"><span class="compiti__voto">8,5</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Филтрирайте разходите в командите по дати включително</span></th><td class="compiti__noi" style="--v:7.8"><span class="compiti__voto">7,8</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9.7"><span class="compiti__voto">9,7<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.3"><span class="compiti__voto">8,3</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.5"><span class="compiti__voto">8,5</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Напишете правила за служебните лаптопи за подпис от служителите</span></th><td class="compiti__noi compiti__primo" style="--v:9"><span class="compiti__voto">9,0<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.7"><span class="compiti__voto">7,7</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.3"><span class="compiti__voto">8,3</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:6.5"><span class="compiti__voto">6,5</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Създайте PDF отчет за разходите с диаграма и таблица</span></th><td class="compiti__noi compiti__primo" style="--v:9"><span class="compiti__voto">9,0<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.7"><span class="compiti__voto">7,7</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.3"><span class="compiti__voto">7,3</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:6"><span class="compiti__voto">6,0</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Изберете версия на Node.js LTS по публикуваните срокове за поддръжка</span></th><td class="compiti__noi" style="--v:8.5"><span class="compiti__voto">8,5</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:8.7"><span class="compiti__voto">8,7<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.3"><span class="compiti__voto">7,3</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7.5"><span class="compiti__voto">7,5</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Поправете мобилния изглед на велосервиза и запазете настолния</span></th><td class="compiti__noi" style="--v:8.5"><span class="compiti__voto">8,5</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.7"><span class="compiti__voto">8,7</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9.3"><span class="compiti__voto">9,3<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:5.3"><span class="compiti__voto">5,3</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row"><span class="compiti__cosa">Създайте офлайн табло за продажбите от CSV файла</span></th><td class="compiti__noi" style="--v:8.8"><span class="compiti__voto">8,8</span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:8.7"><span class="compiti__voto">8,7</span><span class="compiti__barra" aria-hidden="true"></span></td><td class=" compiti__primo" style="--v:9.3"><span class="compiti__voto">9,3<span class="compiti__segno" aria-hidden="true">▲</span></span><span class="compiti__barra" aria-hidden="true"></span></td><td class="" style="--v:7"><span class="compiti__voto">7,0</span><span class="compiti__barra" aria-hidden="true"></span></td></tr>
           </tbody>
         </table>
       </div>
@@ -365,29 +366,30 @@ npm link</code></pre><button class="copia" type="button" data-copia="cmd-src" ar
           <caption class="solo-lettori">Сравнете времето, съобщенията и автоматичните проверки за всяка серия задачи.</caption>
           <thead><tr><th scope="col">Агент</th><th scope="col">Минути за 10 задачи</th><th scope="col">Съобщения за 10 задачи</th><th scope="col">Успешни автоматични проверки</th></tr></thead>
           <tbody>
-            <tr><th scope="row" lang="en">Claude Code</th><td style="--q:0.49404761904761907"><span class="lavoro__cifra">8,3</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.7768595041322314"><span class="lavoro__cifra">94</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:1"><span class="lavoro__cifra">100%</span><span class="lavoro__barra" aria-hidden="true"></span></td></tr>
-            <tr><th scope="row" lang="en">Codex CLI</th><td style="--q:0.488095238095238"><span class="lavoro__cifra">8,2</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.7851239669421488"><span class="lavoro__cifra">95</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.93"><span class="lavoro__cifra">93%</span><span class="lavoro__barra" aria-hidden="true"></span></td></tr>
-            <tr class="lavoro__noi"><th scope="row" lang="en">lumo-cli</th><td style="--q:1"><span class="lavoro__cifra">16,8</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.9586776859504132"><span class="lavoro__cifra">116</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.98"><span class="lavoro__cifra">98%</span><span class="lavoro__barra" aria-hidden="true"></span></td></tr>
-            <tr><th scope="row" lang="en">Lumo Code</th><td style="--q:0.5059523809523809"><span class="lavoro__cifra">8,5</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:1"><span class="lavoro__cifra">121</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.93"><span class="lavoro__cifra">93%</span><span class="lavoro__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row" lang="en">Claude Code</th><td style="--q:0.0398846708313311"><span class="lavoro__cifra">8,3</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.3560606060606061"><span class="lavoro__cifra">94</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:1"><span class="lavoro__cifra">100%</span><span class="lavoro__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row" lang="en">Codex CLI</th><td style="--q:0.03940413262854397"><span class="lavoro__cifra">8,2</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.35984848484848486"><span class="lavoro__cifra">95</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.93"><span class="lavoro__cifra">93%</span><span class="lavoro__barra" aria-hidden="true"></span></td></tr>
+            <tr class="lavoro__noi"><th scope="row" lang="en">lumo-cli</th><td style="--q:1"><span class="lavoro__cifra">208,1</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:1"><span class="lavoro__cifra">264</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:1"><span class="lavoro__cifra">100%</span><span class="lavoro__barra" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row" lang="en">Lumo Code</th><td style="--q:0.04084574723690534"><span class="lavoro__cifra">8,5</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.4583333333333333"><span class="lavoro__cifra">121</span><span class="lavoro__barra" aria-hidden="true"></span></td><td style="--q:0.93"><span class="lavoro__cifra">93%</span><span class="lavoro__barra" aria-hidden="true"></span></td></tr>
           </tbody>
         </table>
     </div>
     <div class="banco__perde">
       <h3 class="banco__sottotitolo">Къде <span class="intero">lumo-cli</span> изостава</h3>
       <ul class="perde">
-          <li><span>Отчетът за разходите посочи погрешна средна стойност и приписа тенденция на погрешна категория.</span></li>
-          <li><span>Таблото изтри „дублирани“ редове с продажби без указание.</span></li>
-          <li><span>Кодът за поръчки приемаше времеви печати без часова зона.</span></li>
-          <li><span>Цялата серия отне <span class="intero">най-много</span> време на <span class="intero">lumo-cli</span>.</span></li>
+          <li><span>При задачите с код <span class="intero">lumo-cli</span> промени и поведение, което никой не беше поискал да се променя.</span></li>
+          <li><span>Импортът на банкови преводи приемаше неправилно изписани суми като „12 50,00“.</span></li>
+          <li><span>Един отчет за разходите посочи грешен процент, а друг нарече удвояване увеличение от 83%.</span></li>
+          <li><span><span class="intero">lumo-cli</span> отне много повече време от останалите и използва повече съобщения.</span></li>
       </ul>
     </div>
     <div class="banco__tappe">
-      <h3 class="banco__sottotitolo" data-richiudi="banco-tappe" data-n="4">Следващи стъпки в сравнението</h3>
+      <h3 class="banco__sottotitolo" data-richiudi="banco-tappe" data-n="5">Следващи стъпки в сравнението</h3>
       <ol class="tappe" id="banco-tappe">
           <li class="tappe__voce" data-stato="doing"><span class="tappe__stato"><span aria-hidden="true">◐</span> В ход</span><span class="tappe__cosa">Сверяване на числата и твърденията в отчетите с изчисленията.</span></li>
-          <li class="tappe__voce" data-stato="done"><span class="tappe__stato"><span aria-hidden="true">✓</span> Завършено</span><span class="tappe__cosa"><span class="intero">По-малко</span> съобщения и време в теста.</span></li>
+          <li class="tappe__voce" data-stato="done"><span class="tappe__stato"><span aria-hidden="true">✓</span> Завършено</span><span class="tappe__cosa">Преглед на готовата работа и разсъждение с максимално усилие.</span></li>
           <li class="tappe__voce" data-stato="done"><span class="tappe__stato"><span aria-hidden="true">✓</span> Завършено</span><span class="tappe__cosa">Lumo да разчита дребните цифри в изображенията.</span></li>
-          <li class="tappe__voce" data-stato="planned"><span class="tappe__stato"><span aria-hidden="true">○</span> Планирано</span><span class="tappe__cosa">Откриване на невалидни дати в кода и заглавия без стил в документите.</span></li>
+          <li class="tappe__voce" data-stato="planned"><span class="tappe__stato"><span aria-hidden="true">○</span> Планирано</span><span class="tappe__cosa"><span class="intero">По-малко</span> съобщения и време в теста.</span></li>
+          <li class="tappe__voce" data-stato="planned"><span class="tappe__stato"><span aria-hidden="true">○</span> Планирано</span><span class="tappe__cosa">Ограничаване на промените в кода до поисканото.</span></li>
       </ol>
     </div>
   </div>
@@ -433,7 +435,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
           <p class="riga"><span class="t-debole">$</span> lumo-cli status</p>
           <p class="riga">Session: <span class="t-debole">…</span> · stored in <span class="t-debole">…</span></p>
           <p class="riga"><span class="t-debole">$</span> lumo-cli</p>
-          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.19.0</span></p>
+          <p class="riga"><span class="t-violetto">◆</span> <span class="t-forte">lumo-cli</span> <span class="t-debole">v0.22.0</span></p>
           <p class="riga">lumo-max <span class="t-debole">·</span> ask <span class="t-debole">·</span> <span class="t-debole">~/project</span></p>
         </div>
       </div>
@@ -535,7 +537,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
       </table>
     </div>
     <div class="quota__testo">
-      <p>Ако използвате план, всеки цикъл изразходва едно съобщение. Това важи и за всяка стъпка на подагент. Автоматичното заглавие струва едно съобщение от Lite. С <code>--no-title</code> можете да пропуснете създаването му. Въведете <code>/limits</code>, за да проверите оставащата квота на плана.</p>
+      <p>Ако използвате план, всеки цикъл изразходва едно съобщение. Това важи и за всяка стъпка на подагент. Автоматичното заглавие струва едно съобщение от Lite. С <code>--no-title</code> можете да пропуснете създаването му. Въведете <code>/limits</code>, за да проверите оставащата квота на плана. По подразбиране Lumo разсъждава с максимално усилие. За <span class="intero">по-бърза</span> работа и <span class="intero">по-малко</span> съобщения въведете <code>/effort high</code>.</p>
       <p class="richiudi__etichetta" data-richiudi="quota-comandi" hidden>Команди за квота, ограничения и ключове <span class="richiudi__n">6</span></p>
       <div id="quota-comandi"><ul class="comandi comandi--quota">
         <li class="comandi__voce"><span class="comandi__cosa">Проверете остатъка по плана</span><div class="riga-comando riga-comando--sessione"><code class="riga-comando__testo" id="cmd-l12">/limits</code><button class="copia" type="button" data-copia="cmd-l12" aria-label="Копиране в клипборда"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
@@ -545,7 +547,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
         <li class="comandi__voce"><span class="comandi__cosa">Платете сесията с API кредити</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l16">lumo-cli --auth api-key</code><button class="copia" type="button" data-copia="cmd-l16" aria-label="Копиране в клипборда"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
         <li class="comandi__voce"><span class="comandi__cosa">Спестете едно Lite съобщение</span><div class="riga-comando"><code class="riga-comando__testo" id="cmd-l17">lumo-cli --no-title</code><button class="copia" type="button" data-copia="cmd-l17" aria-label="Копиране в клипборда"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div></li>
       </ul>
-      <p>Проектът предупреждава, че използването, което значително надхвърля обичайното, може да се сметне за прекомерно. Промени в услугата могат да прекъснат работата на програмата. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.19.0/docs/ROADMAP.md">План за развитие на проекта</a></p></div>
+      <p>Проектът предупреждава, че използването, което значително надхвърля обичайното, може да се сметне за прекомерно. Промени в услугата могат да прекъснат работата на програмата. <a href="https://github.com/brianidavide/lumo-cli/blob/v0.22.0/docs/ROADMAP.md">План за развитие на проекта</a></p></div>
     </div>
   </div>
 </section>
@@ -576,7 +578,7 @@ lumo-cli</code></pre><button class="copia" type="button" data-copia="cmd-run" ar
       <div class="viaggio__lato viaggio__lato--la">
         <p class="viaggio__dove">Изпраща се на Lumo <code>lumo.proton.me</code></p>
         <p class="viaggio__riga">Всяка заявка шифрова съобщението и резултатите от инструментите за Lumo.</p>
-        <p class="viaggio__riga"><a href="https://github.com/brianidavide/lumo-cli/blob/v0.19.0/docs/protocollo-lumo.md">Бележки за протокола (на италиански)</a></p>
+        <p class="viaggio__riga"><a href="https://github.com/brianidavide/lumo-cli/blob/v0.22.0/docs/protocollo-lumo.md">Бележки за протокола (на италиански)</a></p>
       </div>
     </div>
     <div class="dati__altro">
@@ -635,7 +637,7 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
       </div>
       <p>Програмите, които използват формата на Claude Code с отделен JSON запис на всеки ред, могат да стартират <span class="intero">lumo-cli</span> с тези опции.</p>
       <div class="riga-comando"><code class="riga-comando__testo" id="cmd-stream">lumo-cli --input-format stream-json --output-format stream-json</code><button class="copia" type="button" data-copia="cmd-stream" aria-label="Копиране в клипборда"><svg class="copia__icona" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span class="copia__fatto" aria-hidden="true">✓</span></button></div>
-      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.19.0/integrations/reasonance/lumo.json">Примерна конфигурация за Reasonance</a></p>
+      <p><a href="https://github.com/brianidavide/lumo-cli/blob/v0.22.0/integrations/reasonance/lumo.json">Примерна конфигурация за Reasonance</a></p>
     </div>
   </div>
 </section>
@@ -706,7 +708,7 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
  ( •ᴥ• )
  ╰─────╯</li>
       <li><a href="https://github.com/brianidavide/lumo-cli"><span>Изходен код</span></a></li>
-      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md"><span>Справочник за командите във v0.19.0</span></a></li>
+      <li><a href="https://github.com/brianidavide/lumo-cli/blob/v0.22.0/README.md"><span>Справочник за командите във v0.22.0</span></a></li>
       <li><a href="https://github.com/brianidavide/lumo-cli/releases"><span>Издания</span></a></li>
       <li><a href="https://github.com/brianidavide/lumo-cli/issues"><span>Съобщаване за проблем</span></a></li>
       <li><a href="https://github.com/brianidavide/lumo-cli/blob/main/CONTRIBUTING.md"><span>Ръководство за сътрудници</span></a></li>
@@ -716,6 +718,6 @@ lumo-cli --provider ollama -m qwen3:8b</code></pre><button class="copia" type="b
 </footer>
 <script src="../assets/copia.js?v=eb755751" defer></script>
 <script src="../assets/sessione.js?v=e7a80ae9" defer></script>
-<script src="../assets/pagina.js?v=a13a49ca" defer></script>
+<script src="../assets/pagina.js?v=e6fb3b64" defer></script>
 </body>
 </html>

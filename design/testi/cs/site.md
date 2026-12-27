@@ -320,7 +320,7 @@ Při použití klíče ukazuje stavový řádek kredity API spotřebované v té
 
 ## quota.rounds
 
-V rámci tarifu se za každé kolo odečte jedna zpráva, a to i za každý krok dílčího agenta. Automatický název stojí jednu zprávu Lite. Vytváření názvů vypnete volbou `--no-title`. Zbývající počet zpráv v tarifu zjistíte příkazem `/limits`.
+V rámci tarifu se za každé kolo odečte jedna zpráva, a to i za každý krok dílčího agenta. Automatický název stojí jednu zprávu Lite. Vytváření názvů vypnete volbou `--no-title`. Zbývající počet zpráv v tarifu zjistíte příkazem `/limits`. Lumo ve výchozím nastavení uvažuje s maximálním úsilím. Rychlejší práci a menší spotřebu zpráv zajistí příkaz `/effort high`.
 
 Lumo používá nástroje, dokud nezíská vše potřebné k odpovědi. Ve výchozím nastavení je počet kroků neomezený. Lumo se zastaví při pátém shodném volání se stejným výsledkem nebo když počet zbývajících zpráv v tarifu klesne na úroveň rezervy či pod ni. Výchozí rezerva je 50 zpráv. V interaktivní relaci se CLI zeptá, zda má pokračovat. Rezervu nastavíte volbou `--quota-reserve <n>` a počet kroků můžete omezit volbou `--max-turns <n>`.
 
@@ -346,30 +346,18 @@ Tabulka u čtyř agentů uvádí průměrnou známku při hodnocení naslepo, pr
 
 ## benchmark.results
 
-Každý agent dostane stejné zadání a stejné soubory v nové složce. Čas ani počet kroků nejsou omezené. Automatické kontroly se liší podle úlohy. Patří mezi ně například skryté testy nebo měření stránek při šířce displeje telefonu. Oba hodnotitelé, Claude Code a Codex, si každý zvlášť prohlédnou anonymizované výsledky v náhodném pořadí, udělí jim 0 až 10 bodů a sestaví vlastní pořadí. Při každém běhu se také zaznamenává postup uvažování agenta, volání nástrojů a jejich výsledky.
-
 | Agent | Známka naslepo (0–10) | Průměrné umístění | Model a přístup |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8,9 | 1,9 | Opus |
-| lumo-cli 0.18.1 | 8,6 | 2,2 | `lumo-max`, Lumo plan |
-| Codex CLI 0.179.0 | 8,3 | 2,5 | gpt-6.2-astra, effort high |
-| Lumo Code 0.6.10 (Proton) | 7,3 | 3,4 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8,7 | 2,0 | Opus |
+| Codex CLI 0.179.0 | 8,6 | 2,2 | gpt-6.2-astra, effort high |
+| lumo-cli 0.22.0 | 8,4 | 2,6 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7,4 | 3,3 | `lumo-max`, Lumo API key |
 
-Ve srovnání z 20. prosince 2026 řešil každý agent každou z deseti úloh dvakrát. Podle průměru známek obou hodnotitelů se lumo-cli umístil druhý za Claude Code a před agenty Codex a Lumo Code. Poprvé tak předstihl Codex. Ve srovnání tří agentů získal lumo-cli 0.17.1 průměrně 7,9 bodu a verze 0.17.2 získala 8,0 bodu a při opakování 8,3. Ve srovnání čtyř agentů získala verze 0.17.2 známku 8,1 a verze 0.18.1 známku 8,6.
-
-Ve zprávě od lumo-cli našli hodnotitelé chybně vypočtený průměr a popisek odkazující na nesprávnou kategorii. V přehledovém panelu byly hodnoty zapsané přímo v kódu. Deset úloh zabralo lumo-cli přibližně 23 minut, takže zůstal nejpomalejší. Claude Code dal agentovi lumo-cli 8,4 bodu a agentovi Codex 7,1. Codex dal sobě 9,4 bodu a lumo-cli 8,8. Srovnání znovu využilo oba běhy každého z agentů Claude Code a Codex z 18. prosince a jeden běh Lumo Code z 19. prosince.
-
-[Podrobný postup a výsledky srovnání](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+[Podrobný postup a výsledky srovnání](https://github.com/brianidavide/lumo-cli/blob/main/README.md#benchmark)
 
 ## benchmark.roadmap.title
 
 Další vývoj a testování
-
-## benchmark.roadmap
-
-Verze 0.17.2 přidala kontroly před ohlášením dokončené práce a měření stránek při šířce od 320 pixelů. Verze 0.18 uchovává pracovní poznámky mezi kroky, seskupuje nezávislá volání nástrojů do jedné odpovědi a upozorňuje na opakovaná volání.
-
-Tým plánuje ověřovat čísla i tvrzení podle výsledků výpočtů, snížit počet kroků i čas potřebný na dlouhé úlohy a zlepšit způsob, jakým Lumo čte obrázky. Tým dělá obecné změny a nikdy je neladí podle testovacích úloh. Ponechá je pouze tehdy, pokud se známky při hodnocení naslepo udrží nebo zlepší.
 
 ## faq.title
 
@@ -499,7 +487,7 @@ Omezení
 
 ## benchmark.method.limit
 
-Oba hodnotitelé také soutěžili a hodnotili i vlastní práci; každý agent absolvoval jen několik pokusů.
+Oba hodnotitelé jsou zároveň účastníky srovnání. Žádný nehodnotí vlastní práci: chybějící známka je odhadnuta podle známky druhého. Každý agent absolvoval jen několik pokusů.
 
 ## benchmark.tasks.title
 
@@ -579,19 +567,19 @@ Kde lumo-cli zaostává
 
 ## benchmark.loses.1
 
-Výkaz výdajů uváděl chybný průměr a přiřadil trend nesprávné kategorii.
+V úlohách s kódem měnil lumo-cli i chování, o jehož změnu nikdo nežádal.
 
 ## benchmark.loses.2
 
-Přehled bez pokynu odstranil „duplicitní“ řádky prodejů.
+Import bankovních převodů přijímal chybně zapsané částky, například „12 50,00“.
 
 ## benchmark.loses.3
 
-Kód objednávek přijímal časové údaje bez časového pásma.
+Jeden přehled výdajů uváděl chybné procento, jiný označil nárůst o 83 % za zdvojnásobení.
 
 ## benchmark.loses.4
 
-Celá série úloh zabrala lumo-cli nejvíce času.
+lumo-cli potřeboval mnohem více času než ostatní a spotřeboval více zpráv.
 
 ## benchmark.roadmap.state.done
 
@@ -604,6 +592,10 @@ Probíhá
 ## benchmark.roadmap.numbers
 
 Ověřovat čísla i tvrzení ve výkazech podle výpočtů.
+
+## benchmark.roadmap.review
+
+Kontrola hotové práce a uvažování s maximálním úsilím.
 
 ## benchmark.roadmap.steps
 
@@ -619,7 +611,7 @@ Plánováno
 
 ## benchmark.roadmap.details
 
-Odhalovat neplatná data v kódu a chybějící styly nadpisů v dokumentech.
+Omezit změny kódu na to, co bylo zadáno.
 
 ## start.first
 
@@ -859,7 +851,7 @@ Hodnocení lumo-cli podle verzí
 
 ## benchmark.history.note
 
-Hodnotitelé posuzovali každou verzi naslepo v samostatné sérii a hodnocení téže práce se mezi sériemi lišilo až o dvě desetiny bodu.
+Hodnotitelé posuzovali každou verzi naslepo v samostatné sérii a hodnocení téže práce se mezi sériemi lišilo až o tři desetiny bodu.
 
 ## faq.limits.question
 

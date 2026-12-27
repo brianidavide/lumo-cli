@@ -320,7 +320,7 @@ Com uma chave, a linha de estado mostra os créditos de API gastos na sessão. S
 
 ## quota.rounds
 
-Num plano, cada ronda consome uma mensagem. Cada passo de um subagente também conta como uma ronda. Gerar um título automático custa uma mensagem Lite. Usa `--no-title` para dispensar os títulos automáticos. Introduz `/limits` para consultar o saldo do plano.
+Num plano, cada ronda consome uma mensagem. Cada passo de um subagente também conta como uma ronda. Gerar um título automático custa uma mensagem Lite. Usa `--no-title` para dispensar os títulos automáticos. Introduz `/limits` para consultar o saldo do plano. Por predefinição, o Lumo raciocina com o esforço máximo. Para trabalhar mais depressa e gastar menos mensagens, introduz `/effort high`.
 
 O Lumo usa ferramentas até conseguir responder. Por predefinição, não há limite de passos. O Lumo para à quinta chamada idêntica com o mesmo resultado ou quando o saldo de mensagens do plano atinge a reserva ou fica abaixo dela. A reserva predefinida é de 50 mensagens. Nas sessões interativas, a CLI pergunta se queres continuar. Define a reserva com `--quota-reserve <n>` ou um limite de passos com `--max-turns <n>`.
 
@@ -346,30 +346,18 @@ A tabela compara quatro agentes pela nota média na avaliação cega e pela posi
 
 ## benchmark.results
 
-Cada agente recebe o mesmo pedido e os mesmos ficheiros numa pasta nova, sem limite de tempo ou de passos. As verificações automáticas variam consoante a tarefa e incluem testes ocultos e medições de páginas à largura de um telemóvel. Claude Code e Codex examinam, cada um por si, os resultados anónimos por ordem aleatória, atribuem-lhes notas de 0 a 10 e ordenam-nos. Cada execução regista também o raciocínio do agente, as chamadas a ferramentas e os resultados.
-
 | Agente | Nota na avaliação cega (0–10) | Posição média | Modelo e acesso |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8,9 | 1,9 | Opus |
-| lumo-cli 0.18.1 | 8,6 | 2,2 | `lumo-max`, Lumo plan |
-| Codex CLI 0.179.0 | 8,3 | 2,5 | gpt-6.2-astra, effort high |
-| Lumo Code 0.6.10 (Proton) | 7,3 | 3,4 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8,7 | 2,0 | Opus |
+| Codex CLI 0.179.0 | 8,6 | 2,2 | gpt-6.2-astra, effort high |
+| lumo-cli 0.22.0 | 8,4 | 2,6 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7,4 | 3,3 | `lumo-max`, Lumo API key |
 
-Na comparação de 20 de dezembro de 2026, cada agente executou duas vezes cada uma das dez tarefas. Pela média das notas dos dois avaliadores, o lumo-cli ficou em segundo lugar, atrás do Claude Code e à frente do Codex e do Lumo Code. Foi a primeira vez que ficou à frente do Codex. Na comparação entre três agentes, o lumo-cli 0.17.1 obteve uma média de 7,9 e a versão 0.17.2 obteve 8,0 e, na repetição, 8,3. Na comparação entre quatro agentes, a versão 0.17.2 obteve 8,1 e a 0.18.1 obteve 8,6.
-
-Os avaliadores encontraram uma média errada no relatório do lumo-cli, uma legenda que indicava a categoria errada e valores inscritos diretamente no código do painel. Com cerca de 23 minutos por conjunto de dez tarefas, o lumo-cli continuou a ser o mais lento. O Claude Code deu 8,4 ao lumo-cli e 7,1 ao Codex. O Codex atribuiu a si próprio 9,4 e ao lumo-cli 8,8. A comparação reutilizou as duas execuções de 18 de dezembro de cada um dos agentes Claude Code e Codex e uma execução do Lumo Code de 19 de dezembro.
-
-[Método e resultados completos da comparação](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+[Método e resultados completos da comparação](https://github.com/brianidavide/lumo-cli/blob/main/README.md#benchmark)
 
 ## benchmark.roadmap.title
 
 Roteiro da comparação
-
-## benchmark.roadmap
-
-A versão 0.17.2 passou a verificar o trabalho antes de o dar por concluído e a medir as páginas a partir de 320 píxeis de largura. A versão 0.18 conserva notas de trabalho entre passos, agrupa chamadas independentes a ferramentas na mesma resposta e avisa quando há chamadas repetidas.
-
-O projeto prevê verificar os valores e as afirmações com base nos cálculos, reduzir o número de passos e o tempo nas tarefas longas e melhorar a leitura de imagens pelo Lumo. O projeto nunca adapta as alterações às tarefas do teste e só mantém alterações de aplicação geral se as notas da avaliação cega se mantiverem ou melhorarem.
 
 ## faq.title
 
@@ -499,7 +487,7 @@ Limites
 
 ## benchmark.method.limit
 
-Ambos os avaliadores participaram na comparação e avaliaram também o próprio trabalho, com poucos ensaios por agente.
+Os dois avaliadores também participam na comparação. Nenhum avalia o próprio trabalho: a nota em falta é estimada a partir da nota do outro. Houve poucos ensaios por agente.
 
 ## benchmark.tasks.title
 
@@ -579,19 +567,19 @@ Onde o lumo-cli ainda perde
 
 ## benchmark.loses.1
 
-O relatório de despesas dava uma média errada e atribuía uma tendência à categoria errada.
+Nas tarefas de código, também alterou comportamentos que ninguém tinha pedido para mudar.
 
 ## benchmark.loses.2
 
-O painel eliminou linhas de vendas «duplicadas» por iniciativa própria.
+A importação de transferências aceitava montantes mal formados, como «12 50,00».
 
 ## benchmark.loses.3
 
-O código das encomendas aceitava datas e horas sem fuso horário.
+Um relatório de despesas indicava uma percentagem errada e outro chamava duplicação a uma subida de 83 %.
 
 ## benchmark.loses.4
 
-Na série completa, o lumo-cli foi o mais lento.
+Demorou muito mais do que os outros e usou mais mensagens.
 
 ## benchmark.roadmap.state.done
 
@@ -604,6 +592,10 @@ Em curso
 ## benchmark.roadmap.numbers
 
 Conferir números e afirmações dos relatórios com os cálculos.
+
+## benchmark.roadmap.review
+
+Rever o trabalho concluído e raciocinar com o esforço máximo.
 
 ## benchmark.roadmap.steps
 
@@ -619,7 +611,7 @@ Previsto
 
 ## benchmark.roadmap.details
 
-Detetar datas inválidas no código e títulos sem estilo nos documentos.
+Limitar as alterações ao código ao que foi pedido.
 
 ## start.first
 
@@ -859,7 +851,7 @@ Notas por versão (lumo-cli)
 
 ## benchmark.history.note
 
-Os avaliadores classificaram cada versão às cegas numa série própria e as notas atribuídas ao mesmo trabalho variaram até duas décimas de ponto entre séries.
+Os avaliadores classificaram cada versão às cegas numa série própria e as notas atribuídas ao mesmo trabalho variaram até três décimas de ponto entre séries.
 
 ## faq.limits.question
 

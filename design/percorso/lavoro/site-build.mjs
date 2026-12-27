@@ -312,7 +312,7 @@ function sezioneLlms({ T, lang, banco: B, versione, url }) {
     `## ${semplice(T.p('benchmark.title'))}`, '',
     `${data}. ${semplice(T.p('benchmark.lead'))}`, '',
     `- lumo-cli v${versione} · ${semplice(T.p('status.grade'))} ${cifra(lumo.grade)}/10 · ${modello('status.rank', { posto, totale: B.agents.length })} · ${semplice(T.p('status.unofficial'))}`,
-    ...B.agents.map((a) => `- ${a.name}${a.version ? ` ${a.version}` : a.key === 'lumo-cli' ? ` ${versione}` : ''} (${a.model}): ${cifra(a.grade)}/10 · ${intest[2]} ${cifra(a.place)} · ${B.judges.map((g, i) => `${g} ${cifra(a.byJudge[i === 0 ? 'claude' : 'codex'])}`).join(', ')}`),
+    ...B.agents.map((a) => `- ${a.name}${a.version ? ` ${a.version}` : a.key === 'lumo-cli' ? ` ${versione}` : ''} (${a.model}): ${cifra(a.grade)}/10 · ${intest[2]} ${cifra(a.place)} · ${B.judges.map((g, i) => [g, a.byJudge[i === 0 ? 'claude' : 'codex']]).filter(([, v]) => v != null).map(([g, v]) => `${g} ${cifra(v)}`).join(', ')}`),
     '', `### ${semplice(T.p('benchmark.loses.title'))}`, '',
     ...[1, 2, 3, 4].filter((n) => T.ha(`benchmark.loses.${n}`)).map((n) => `- ${semplice(T.p(`benchmark.loses.${n}`))}`),
     '', `### ${semplice(T.p('benchmark.roadmap.title'))}`, '',

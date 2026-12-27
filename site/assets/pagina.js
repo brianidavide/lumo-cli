@@ -259,12 +259,14 @@
       scelte.forEach((x) => { const si = x === b; x.setAttribute('aria-checked', String(si)); x.tabIndex = si ? 0 : -1; });
       classifica.dataset.giudice = g;
       delete classifica.dataset.arrivo;
-      const voto = (r) => Number(g === 'both' ? r.dataset.voto : r.dataset[g]);
+      // un giudice non vota il lavoro del proprio modello: quella riga mostra un trattino e va in fondo
+      const grezzo = (r) => (g === 'both' ? r.dataset.voto : r.dataset[g]);
+      const voto = (r) => (grezzo(r) === '' ? 0 : Number(grezzo(r)));
       const prima = new Map(righe.map((r) => [r, r.getBoundingClientRect().top]));
       righe.forEach((r) => {
         r.style.setProperty('--v', voto(r));
         const t = r.querySelector('[data-voto-testo]');
-        const nuovo = fmt.format(voto(r));
+        const nuovo = grezzo(r) === '' ? '–' : fmt.format(voto(r));
         if (t.textContent !== nuovo) { t.textContent = nuovo; r.dataset.votoCambiato = 'false'; void r.offsetWidth; r.dataset.votoCambiato = 'true'; }
       });
       // a parità di voto resta l'ordine di prima (quello della media)

@@ -6,41 +6,42 @@ A CLI funciona em Linux, macOS e Windows. Cifra o conteúdo das mensagens em cad
 
 ## Comparação de agentes
 
-22 de dezembro de 2026. Cada agente recebe o mesmo pedido numa pasta nova, sem limite de tempo. Os avaliadores dão as notas às cegas.
+27 de dezembro de 2026. Cada agente recebe o mesmo pedido numa pasta nova, sem limite de tempo. Os avaliadores dão as notas às cegas.
 
-- lumo-cli v0.19.0 · Nota cega 8,2/10 · 3 em 4 · Não oficial
-- Claude Code 2.1.353 (Opus): 8,9/10 · Posição média 1,6 · Claude Code 8,8, Codex 9,1
-- Codex CLI 0.179.0 (gpt-6.2-astra, effort high): 8,6/10 · Posição média 2,1 · Claude Code 7,7, Codex 9,4
-- lumo-cli 0.19.0 (lumo-max, Lumo plan): 8,2/10 · Posição média 2,6 · Claude Code 7,8, Codex 8,6
-- Lumo Code 0.6.10 (lumo-max, Lumo API key): 7,2/10 · Posição média 3,6 · Claude Code 6,7, Codex 7,6
+- lumo-cli v0.22.0 · Nota cega 8,4/10 · 3 em 4 · Não oficial
+- Claude Code 2.1.353 (Opus): 8,7/10 · Posição média 2,0 · Codex 9,0
+- Codex CLI 0.179.0 (gpt-6.2-astra, effort high): 8,6/10 · Posição média 2,2 · Claude Code 8,3
+- lumo-cli 0.22.0 (lumo-max, Lumo plan): 8,4/10 · Posição média 2,6 · Claude Code 8,1, Codex 8,7
+- Lumo Code 0.6.10 (lumo-max, Lumo API key): 7,4/10 · Posição média 3,3 · Claude Code 7,1, Codex 7,8
 
 ### Onde o lumo-cli ainda perde
 
-- O relatório de despesas dava uma média errada e atribuía uma tendência à categoria errada.
-- O painel eliminou linhas de vendas «duplicadas» por iniciativa própria.
-- O código das encomendas aceitava datas e horas sem fuso horário.
-- Na série completa, o lumo-cli foi o mais lento.
+- Nas tarefas de código, também alterou comportamentos que ninguém tinha pedido para mudar.
+- A importação de transferências aceitava montantes mal formados, como «12 50,00».
+- Um relatório de despesas indicava uma percentagem errada e outro chamava duplicação a uma subida de 83 %.
+- Demorou muito mais do que os outros e usou mais mensagens.
 
 ### Roteiro da comparação
 
 - ◐ Em curso: Conferir números e afirmações dos relatórios com os cálculos.
-- ✓ Concluído: Menos mensagens e menos tempo no teste.
+- ✓ Concluído: Rever o trabalho concluído e raciocinar com o esforço máximo.
 - ✓ Concluído: Ajudar o Lumo a ler algarismos pequenos nas imagens.
-- ○ Previsto: Detetar datas inválidas no código e títulos sem estilo nos documentos.
+- ○ Previsto: Menos mensagens e menos tempo no teste.
+- ○ Previsto: Limitar as alterações ao código ao que foi pedido.
 
 [Ver comparação](https://brianidavide.github.io/lumo-cli/pt/#benchmarktitle)
 
 ## Instalação e utilização
 
-- [Instalação e comandos](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md): instruções da versão v0.19.0 para agendamento de tarefas, Proton Mail Bridge, plugins da Proton, fornecedores e chaves da API do Lumo.
+- [Instalação e comandos](https://github.com/brianidavide/lumo-cli/blob/v0.22.0/README.md): instruções da versão v0.22.0 para agendamento de tarefas, Proton Mail Bridge, plugins da Proton, fornecedores e chaves da API do Lumo.
 - [Versões publicadas](https://github.com/brianidavide/lumo-cli/releases): notas de lançamento e executáveis autónomos para Linux, macOS e Windows.
 
 ## Documentação técnica
 
-- [Notas sobre o protocolo](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/docs/protocollo-lumo.md): início de sessão, cifragem de conversas, quota e tratamento de imagens. Em italiano.
-- [Guia de plugins](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/docs/plugin.md): como instalar plugins a partir de uma pasta, de um repositório Git ou de um catálogo e configurar um plugin para o lumo-cli.
-- [Comparação de agentes](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md#benchmark) compara as notas atribuídas em avaliação cega a quatro agentes em dez tarefas e descreve o trabalho previsto.
-- [Roteiro](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/docs/ROADMAP.md): etapas do projeto com as respetivas datas e limitações conhecidas.
+- [Notas sobre o protocolo](https://github.com/brianidavide/lumo-cli/blob/v0.22.0/docs/protocollo-lumo.md): início de sessão, cifragem de conversas, quota e tratamento de imagens. Em italiano.
+- [Guia de plugins](https://github.com/brianidavide/lumo-cli/blob/v0.22.0/docs/plugin.md): como instalar plugins a partir de uma pasta, de um repositório Git ou de um catálogo e configurar um plugin para o lumo-cli.
+- [Comparação de agentes](https://github.com/brianidavide/lumo-cli/blob/main/README.md#benchmark) compara as notas atribuídas em avaliação cega a quatro agentes em dez tarefas e descreve o trabalho previsto.
+- [Roteiro](https://github.com/brianidavide/lumo-cli/blob/v0.22.0/docs/ROADMAP.md): etapas do projeto com as respetivas datas e limitações conhecidas.
 
 ## Projeto
 
@@ -50,6 +51,6 @@ A CLI funciona em Linux, macOS e Windows. Cifra o conteúdo das mensagens em cad
 
 ## Perguntas frequentes
 
-- [O lumo-cli é pago ou exige créditos de API?](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md#with-an-api-key): A CLI é gratuita e de código aberto. Por predefinição, partilha a quota do plano com a aplicação Web do Lumo. Usar uma chave da API do Lumo consome créditos de API.
-- [Quem gere a minha palavra-passe da Proton?](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md#how-it-works): Inicias sessão na Proton através de um navegador. A Proton gere a tua palavra-passe, a autenticação de dois fatores e as chaves de acesso. A CLI recebe tokens de sessão.
-- [Onde guarda a CLI os meus tokens de autenticação?](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md#where-the-session-is-stored): A CLI usa o macOS Keychain ou o Linux Secret Service quando disponíveis. Em Windows ou na ausência de um porta-chaves, guarda os tokens em ~/.config/lumo-cli/session.json. Uma chave da API do Lumo fica guardada da mesma forma. Se for guardada em ficheiro, fica em api-key.json. Executa lumo-cli status para verificar o armazenamento utilizado.
+- [O lumo-cli é pago ou exige créditos de API?](https://github.com/brianidavide/lumo-cli/blob/v0.22.0/README.md#with-an-api-key): A CLI é gratuita e de código aberto. Por predefinição, partilha a quota do plano com a aplicação Web do Lumo. Usar uma chave da API do Lumo consome créditos de API.
+- [Quem gere a minha palavra-passe da Proton?](https://github.com/brianidavide/lumo-cli/blob/v0.22.0/README.md#how-it-works): Inicias sessão na Proton através de um navegador. A Proton gere a tua palavra-passe, a autenticação de dois fatores e as chaves de acesso. A CLI recebe tokens de sessão.
+- [Onde guarda a CLI os meus tokens de autenticação?](https://github.com/brianidavide/lumo-cli/blob/v0.22.0/README.md#where-the-session-is-stored): A CLI usa o macOS Keychain ou o Linux Secret Service quando disponíveis. Em Windows ou na ausência de um porta-chaves, guarda os tokens em ~/.config/lumo-cli/session.json. Uma chave da API do Lumo fica guardada da mesma forma. Se for guardada em ficheiro, fica em api-key.json. Executa lumo-cli status para verificar o armazenamento utilizado.

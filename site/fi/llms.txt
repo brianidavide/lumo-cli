@@ -6,41 +6,42 @@ Komentorivityökalu toimii Linuxissa, macOS:ssä ja Windowsissa. Se salaa jokais
 
 ## Agenttien vertailu
 
-22. joulukuuta 2026. Kukin agentti saa saman tehtävän uudessa kansiossa ilman aikarajaa. Arvioijat pisteyttävät työt sokkona.
+27. joulukuuta 2026. Kukin agentti saa saman tehtävän uudessa kansiossa ilman aikarajaa. Arvioijat pisteyttävät työt sokkona.
 
-- lumo-cli v0.19.0 · Sokkoarvosana 8,2/10 · 3/4 · Epävirallinen
-- Claude Code 2.1.353 (Opus): 8,9/10 · Keskimääräinen sijoitus 1,6 · Claude Code 8,8, Codex 9,1
-- Codex CLI 0.179.0 (gpt-6.2-astra, effort high): 8,6/10 · Keskimääräinen sijoitus 2,1 · Claude Code 7,7, Codex 9,4
-- lumo-cli 0.19.0 (lumo-max, Lumo plan): 8,2/10 · Keskimääräinen sijoitus 2,6 · Claude Code 7,8, Codex 8,6
-- Lumo Code 0.6.10 (lumo-max, Lumo API key): 7,2/10 · Keskimääräinen sijoitus 3,6 · Claude Code 6,7, Codex 7,6
+- lumo-cli v0.22.0 · Sokkoarvosana 8,4/10 · 3/4 · Epävirallinen
+- Claude Code 2.1.353 (Opus): 8,7/10 · Keskimääräinen sijoitus 2,0 · Codex 9,0
+- Codex CLI 0.179.0 (gpt-6.2-astra, effort high): 8,6/10 · Keskimääräinen sijoitus 2,2 · Claude Code 8,3
+- lumo-cli 0.22.0 (lumo-max, Lumo plan): 8,4/10 · Keskimääräinen sijoitus 2,6 · Claude Code 8,1, Codex 8,7
+- Lumo Code 0.6.10 (lumo-max, Lumo API key): 7,4/10 · Keskimääräinen sijoitus 3,3 · Claude Code 7,1, Codex 7,8
 
 ### Missä lumo-cli jää jälkeen
 
-- Kuluraportissa keskiarvo oli väärin ja kehityssuunta yhdistettiin väärään luokkaan.
-- Koontinäyttö poisti myyntirivejä pyytämättä ”kaksoiskappaleina”.
-- Tilauskoodi hyväksyi aikaleimat ilman aikavyöhykettä.
-- Tehtäväsarjoissa lumo-cli käytti eniten aikaa.
+- Kooditehtävissä lumo-cli muutti myös toimintaa, jota kukaan ei ollut pyytänyt muuttamaan.
+- Tilisiirtojen tuonti hyväksyi virheellisiä summia, kuten ”12 50,00”.
+- Yhdessä kuluraportissa oli väärä prosenttiluku, toinen kutsui 83 prosentin nousua kaksinkertaistumiseksi.
+- lumo-cli käytti paljon enemmän aikaa kuin muut ja enemmän viestejä.
 
 ### Kehityssuunnitelma
 
 - ◐ Työn alla: Vertaa raportin lukuja ja väitteitä laskelmiin.
-- ✓ Valmis: Testissä vähemmän viestejä lyhyemmässä ajassa.
+- ✓ Valmis: Valmiin työn tarkistus ja päättely suurimmalla teholla.
 - ✓ Valmis: Auta Lumoa lukemaan kuvista pieniä numeroita.
-- ○ Suunnitteilla: Tunnista virheelliset päivämäärät koodissa ja puuttuvat otsikkotyylit asiakirjoissa.
+- ○ Suunnitteilla: Testissä vähemmän viestejä lyhyemmässä ajassa.
+- ○ Suunnitteilla: Rajaa koodimuutokset siihen, mitä on pyydetty.
 
 [Katso vertailu](https://brianidavide.github.io/lumo-cli/fi/#benchmarktitle)
 
 ## Asennus ja käyttö
 
-- [Asennus ja komennot](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md): Version v0.19.0 ohjeet ajastukseen, Proton Mail Bridgen, Proton-lisäosien, palveluntarjoajien ja Lumon API-avainten käyttöön.
+- [Asennus ja komennot](https://github.com/brianidavide/lumo-cli/blob/v0.22.0/README.md): Version v0.22.0 ohjeet ajastukseen, Proton Mail Bridgen, Proton-lisäosien, palveluntarjoajien ja Lumon API-avainten käyttöön.
 - [Julkaistut versiot](https://github.com/brianidavide/lumo-cli/releases): Julkaisutiedot ja itsenäisesti toimivat ohjelmapaketit Linuxille, macOS:lle ja Windowsille.
 
 ## Tekniset ohjeet
 
-- [Protokollan kuvaus](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/docs/protocollo-lumo.md): Kirjautuminen, keskustelujen salaus, kiintiö ja kuvien käsittely. Italiaksi.
-- [Lisäosaopas](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/docs/plugin.md): Lisäosan asentaminen kansiosta, Git-tietovarastosta tai lisäosaluettelosta ja sen asetusten määrittäminen lumo-cli:tä varten.
-- [Agenttien vertailu](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md#benchmark) esittelee neljän agentin sokkoarvosanat kymmenestä tehtävästä ja kertoo jatkosuunnitelmista.
-- [Etenemissuunnitelma](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/docs/ROADMAP.md): Päivätyt välitavoitteet ja tunnetut rajoitukset.
+- [Protokollan kuvaus](https://github.com/brianidavide/lumo-cli/blob/v0.22.0/docs/protocollo-lumo.md): Kirjautuminen, keskustelujen salaus, kiintiö ja kuvien käsittely. Italiaksi.
+- [Lisäosaopas](https://github.com/brianidavide/lumo-cli/blob/v0.22.0/docs/plugin.md): Lisäosan asentaminen kansiosta, Git-tietovarastosta tai lisäosaluettelosta ja sen asetusten määrittäminen lumo-cli:tä varten.
+- [Agenttien vertailu](https://github.com/brianidavide/lumo-cli/blob/main/README.md#benchmark) esittelee neljän agentin sokkoarvosanat kymmenestä tehtävästä ja kertoo jatkosuunnitelmista.
+- [Etenemissuunnitelma](https://github.com/brianidavide/lumo-cli/blob/v0.22.0/docs/ROADMAP.md): Päivätyt välitavoitteet ja tunnetut rajoitukset.
 
 ## Projekti
 
@@ -50,6 +51,6 @@ Komentorivityökalu toimii Linuxissa, macOS:ssä ja Windowsissa. Se salaa jokais
 
 ## Usein kysytyt kysymykset
 
-- [Maksaako lumo-cli tai tarvitaanko siihen API-krediittejä?](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md#with-an-api-key): Komentorivityökalu on ilmainen ja sen lähdekoodi on avoin. Se käyttää oletusarvoisesti samaa tilauskiintiötä kuin Lumon verkkosovellus. Lumon API-avaimen käyttö kuluttaa API-krediittejä.
-- [Kuka käsittelee Proton-salasanani?](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md#how-it-works): Kirjaudut Proton-tilillesi selaimessa. Proton käsittelee salasanasi, kaksivaiheisen tunnistautumisen ja pääsyavaimet. Komentorivityökalu saa istuntotunnisteet.
-- [Missä komentorivityökalu säilyttää kirjautumistunnisteeni?](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md#where-the-session-is-stored): Komentorivityökalu käyttää macOS Keychain- tai Linux Secret Service -säilöä, jos sellainen on saatavilla. Windowsissa tai ilman avainnippua se tallentaa tunnisteet tiedostoon ~/.config/lumo-cli/session.json. Lumon API-avain tallentuu samaan säilöön. Tiedostoon tallennettaessa sen nimi on api-key.json. Tarkista käytössä oleva säilö komennolla lumo-cli status.
+- [Maksaako lumo-cli tai tarvitaanko siihen API-krediittejä?](https://github.com/brianidavide/lumo-cli/blob/v0.22.0/README.md#with-an-api-key): Komentorivityökalu on ilmainen ja sen lähdekoodi on avoin. Se käyttää oletusarvoisesti samaa tilauskiintiötä kuin Lumon verkkosovellus. Lumon API-avaimen käyttö kuluttaa API-krediittejä.
+- [Kuka käsittelee Proton-salasanani?](https://github.com/brianidavide/lumo-cli/blob/v0.22.0/README.md#how-it-works): Kirjaudut Proton-tilillesi selaimessa. Proton käsittelee salasanasi, kaksivaiheisen tunnistautumisen ja pääsyavaimet. Komentorivityökalu saa istuntotunnisteet.
+- [Missä komentorivityökalu säilyttää kirjautumistunnisteeni?](https://github.com/brianidavide/lumo-cli/blob/v0.22.0/README.md#where-the-session-is-stored): Komentorivityökalu käyttää macOS Keychain- tai Linux Secret Service -säilöä, jos sellainen on saatavilla. Windowsissa tai ilman avainnippua se tallentaa tunnisteet tiedostoon ~/.config/lumo-cli/session.json. Lumon API-avain tallentuu samaan säilöön. Tiedostoon tallennettaessa sen nimi on api-key.json. Tarkista käytössä oleva säilö komennolla lumo-cli status.

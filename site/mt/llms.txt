@@ -6,41 +6,42 @@ Is-CLI taħdem fuq Linux, macOS u Windows. Tiċċifra l-kontenut tal-messaġġi 
 
 ## Tqabbil tal-aġenti
 
-22 ta’ Diċembru 2026. Kull aġent jirċievi l-istess talba f’folder ġdid bla limitu ta’ ħin. L-evalwaturi jimmarkaw ix-xogħol mingħajr ma jafu ta’ min hu.
+27 ta’ Diċembru 2026. Kull aġent jirċievi l-istess talba f’folder ġdid bla limitu ta’ ħin. L-evalwaturi jimmarkaw ix-xogħol mingħajr ma jafu ta’ min hu.
 
-- lumo-cli v0.19.0 · Marka anonima 8.2/10 · 3 minn 4 · Mhux uffiċjali
-- Claude Code 2.1.353 (Opus): 8.9/10 · Pożizzjoni medja 1.6 · Claude Code 8.8, Codex 9.1
-- Codex CLI 0.179.0 (gpt-6.2-astra, effort high): 8.6/10 · Pożizzjoni medja 2.1 · Claude Code 7.7, Codex 9.4
-- lumo-cli 0.19.0 (lumo-max, Lumo plan): 8.2/10 · Pożizzjoni medja 2.6 · Claude Code 7.8, Codex 8.6
-- Lumo Code 0.6.10 (lumo-max, Lumo API key): 7.2/10 · Pożizzjoni medja 3.6 · Claude Code 6.7, Codex 7.6
+- lumo-cli v0.22.0 · Marka anonima 8.4/10 · 3 minn 4 · Mhux uffiċjali
+- Claude Code 2.1.353 (Opus): 8.7/10 · Pożizzjoni medja 2.0 · Codex 9.0
+- Codex CLI 0.179.0 (gpt-6.2-astra, effort high): 8.6/10 · Pożizzjoni medja 2.2 · Claude Code 8.3
+- lumo-cli 0.22.0 (lumo-max, Lumo plan): 8.4/10 · Pożizzjoni medja 2.6 · Claude Code 8.1, Codex 8.7
+- Lumo Code 0.6.10 (lumo-max, Lumo API key): 7.4/10 · Pożizzjoni medja 3.3 · Claude Code 7.1, Codex 7.8
 
 ### Fejn jitlef lumo-cli
 
-- Ir-rapport tal-ispejjeż ta medja żbaljata u attribwixxa xejra lill-kategorija żbaljata.
-- Il-pannell neħħa ringieli tal-bejgħ “duplikati” mingħajr struzzjonijiet.
-- Il-kodiċi tal-ordnijiet aċċetta marki tal-ħin mingħajr żona tal-ħin.
-- Fis-sensiliet ta’ kompiti, lumo-cli ħa l-iktar ħin.
+- Fil-kompiti tal-kodiċi, lumo-cli biddel ukoll imġiba li ħadd ma kien talab li tinbidel.
+- L-importazzjoni tat-trasferimenti bankarji aċċettat ammonti miktuba ħażin bħal “12 50,00”.
+- Rapport wieħed tal-ispejjeż ta perċentwal żbaljat, u ieħor sejjaħ żieda ta’ 83% irduppjar.
+- lumo-cli ħa ħafna aktar ħin mill-oħrajn u uża aktar messaġġi.
 
 ### Pjan ta’ ħidma
 
 - ◐ Għaddej: Ivverifika ċ-ċifri u l-istqarrijiet tar-rapport mal-kalkoli.
-- ✓ Lest: Inqas messaġġi f’inqas ħin fit-test.
+- ✓ Lest: Reviżjoni tax-xogħol lest u raġunament bl-akbar sforz.
 - ✓ Lest: Għin lil Lumo jaqra ċifri żgħar fl-immaġnijiet.
-- ○ Ippjanat: Sib dati invalidi fil-kodiċi u stili nieqsa mill-intestaturi tad-dokumenti.
+- ○ Ippjanat: Inqas messaġġi f’inqas ħin fit-test.
+- ○ Ippjanat: Żomm il-bidliet fil-kodiċi f’dak li ntalab.
 
 [Ara l-paragun](https://brianidavide.github.io/lumo-cli/mt/#benchmarktitle)
 
 ## Installazzjoni u użu
 
-- [Installazzjoni u kmandi](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md): Struzzjonijiet għal v0.19.0 dwar l-iskedar, Proton Mail Bridge, il-plugins ta’ Proton, il-fornituri u ċ-ċwievet tal-API ta’ Lumo.
+- [Installazzjoni u kmandi](https://github.com/brianidavide/lumo-cli/blob/v0.22.0/README.md): Struzzjonijiet għal v0.22.0 dwar l-iskedar, Proton Mail Bridge, il-plugins ta’ Proton, il-fornituri u ċ-ċwievet tal-API ta’ Lumo.
 - [Verżjonijiet ippubblikati](https://github.com/brianidavide/lumo-cli/releases): Noti dwar kull verżjoni u programmi awtonomi għat-tniżżil għal Linux, macOS u Windows.
 
 ## Dokumentazzjoni teknika
 
-- [Noti dwar il-protokoll](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/docs/protocollo-lumo.md): Id-dħul fil-kont, iċ-ċifrar taċ-chat, il-kwota u l-ipproċessar tal-immaġnijiet. Bit-Taljan.
-- [Gwida għall-plugins](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/docs/plugin.md): Kif tinstalla plugins minn fowlder, repożitorju Git jew katalgu tal-plugins, u kif tikkonfigura plugin għal lumo-cli.
-- [Tqabbil tal-aġenti](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md#benchmark) iqabbel il-marki li ngħataw erba’ aġenti fuq għaxar kompiti bla ma kien magħruf ta’ min kien ix-xogħol, u jiddeskrivi x-xogħol ippjanat.
-- [Pjan tal-proġett](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/docs/ROADMAP.md): Stadji bid-dati tagħhom u limiti magħrufa.
+- [Noti dwar il-protokoll](https://github.com/brianidavide/lumo-cli/blob/v0.22.0/docs/protocollo-lumo.md): Id-dħul fil-kont, iċ-ċifrar taċ-chat, il-kwota u l-ipproċessar tal-immaġnijiet. Bit-Taljan.
+- [Gwida għall-plugins](https://github.com/brianidavide/lumo-cli/blob/v0.22.0/docs/plugin.md): Kif tinstalla plugins minn fowlder, repożitorju Git jew katalgu tal-plugins, u kif tikkonfigura plugin għal lumo-cli.
+- [Tqabbil tal-aġenti](https://github.com/brianidavide/lumo-cli/blob/main/README.md#benchmark) iqabbel il-marki li ngħataw erba’ aġenti fuq għaxar kompiti bla ma kien magħruf ta’ min kien ix-xogħol, u jiddeskrivi x-xogħol ippjanat.
+- [Pjan tal-proġett](https://github.com/brianidavide/lumo-cli/blob/v0.22.0/docs/ROADMAP.md): Stadji bid-dati tagħhom u limiti magħrufa.
 
 ## Proġett
 
@@ -50,6 +51,6 @@ Is-CLI taħdem fuq Linux, macOS u Windows. Tiċċifra l-kontenut tal-messaġġi 
 
 ## Mistoqsijiet frekwenti
 
-- [lumo-cli għandu xi spiża jew jeħtieġ krediti tal-API?](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md#with-an-api-key): Is-CLI hija bla ħlas u l-kodiċi sors tagħha huwa miftuħ. B’mod prestabbilit, taqsam il-kwota tal-pjan mal-applikazzjoni tal-web ta’ Lumo. L-użu ta’ ċavetta tal-API ta’ Lumo jikkonsma krediti tal-API.
-- [Min jieħu ħsieb il-password tiegħi ta’ Proton?](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md#how-it-works): Tidħol fil-kont ta’ Proton permezz ta’ brawżer. Proton jieħu ħsieb il-password, l-awtentikazzjoni b’żewġ fatturi u l-passkeys tiegħek. Is-CLI tirċievi t-tokens tas-sessjoni.
-- [Fejn jinħażnu t-tokens tad-dħul tiegħi meta nuża s-CLI?](https://github.com/brianidavide/lumo-cli/blob/v0.19.0/README.md#where-the-session-is-stored): Is-CLI tuża macOS Keychain jew Linux Secret Service meta jkunu disponibbli. Fuq Windows jew meta ma jkunx hemm keychain, taħżen it-tokens f’~/.config/lumo-cli/session.json. Ċavetta tal-API ta’ Lumo tinħażen bl-istess mod. Għall-ħżin f’fajl jintuża api-key.json. Ħaddem lumo-cli status biex tara fejn jinħażnu l-kredenzjali.
+- [lumo-cli għandu xi spiża jew jeħtieġ krediti tal-API?](https://github.com/brianidavide/lumo-cli/blob/v0.22.0/README.md#with-an-api-key): Is-CLI hija bla ħlas u l-kodiċi sors tagħha huwa miftuħ. B’mod prestabbilit, taqsam il-kwota tal-pjan mal-applikazzjoni tal-web ta’ Lumo. L-użu ta’ ċavetta tal-API ta’ Lumo jikkonsma krediti tal-API.
+- [Min jieħu ħsieb il-password tiegħi ta’ Proton?](https://github.com/brianidavide/lumo-cli/blob/v0.22.0/README.md#how-it-works): Tidħol fil-kont ta’ Proton permezz ta’ brawżer. Proton jieħu ħsieb il-password, l-awtentikazzjoni b’żewġ fatturi u l-passkeys tiegħek. Is-CLI tirċievi t-tokens tas-sessjoni.
+- [Fejn jinħażnu t-tokens tad-dħul tiegħi meta nuża s-CLI?](https://github.com/brianidavide/lumo-cli/blob/v0.22.0/README.md#where-the-session-is-stored): Is-CLI tuża macOS Keychain jew Linux Secret Service meta jkunu disponibbli. Fuq Windows jew meta ma jkunx hemm keychain, taħżen it-tokens f’~/.config/lumo-cli/session.json. Ċavetta tal-API ta’ Lumo tinħażen bl-istess mod. Għall-ħżin f’fajl jintuża api-key.json. Ħaddem lumo-cli status biex tara fejn jinħażnu l-kredenzjali.

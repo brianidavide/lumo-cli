@@ -320,7 +320,7 @@ Izmantojot atslēgu, statusa rindā redzams, cik API kredītu iztērēts šajā 
 
 ## quota.rounds
 
-Izmantojot plānu, katrs cikls patērē vienu ziņojumu. Arī katrs apakšaģenta solis patērē vienu ziņojumu. Automātiska nosaukuma izveide maksā vienu Lite ziņojumu. Ar `--no-title` var izlaist nosaukuma izveidi. Ievadiet `/limits`, lai pārbaudītu, cik ziņojumu plānā atlicis.
+Izmantojot plānu, katrs cikls patērē vienu ziņojumu. Arī katrs apakšaģenta solis patērē vienu ziņojumu. Automātiska nosaukuma izveide maksā vienu Lite ziņojumu. Ar `--no-title` var izlaist nosaukuma izveidi. Ievadiet `/limits`, lai pārbaudītu, cik ziņojumu plānā atlicis. Pēc noklusējuma Lumo spriež ar maksimālu piepūli. Lai strādātu ātrāk un tērētu mazāk ziņojumu, ievadiet `/effort high`.
 
 Lumo izmanto rīkus, līdz var sniegt atbildi. Pēc noklusējuma soļu skaits nav ierobežots. Lumo apstājas, ja piektais identiskais izsaukums dod to pašu rezultātu. Tas apstājas arī tad, ja atlikušo plāna ziņojumu skaits sasniedz rezervi (pēc noklusējuma 50) vai nokrītas zem tās. Interaktīvā sesijā Lumo jautā, vai turpināt. Rezervi iestatiet ar `--quota-reserve <n>`, bet soļu skaita ierobežojumu ar `--max-turns <n>`.
 
@@ -346,30 +346,18 @@ Tabulā norādīti četru aģentu vidējie aklie vērtējumi un vidējās vietas
 
 ## benchmark.results
 
-Katrs aģents saņem vienu un to pašu pieprasījumu un failus jaunā mapē. Laiks un soļu skaits nav ierobežots. Automātiskās pārbaudes atšķiras atkarībā no uzdevuma. Piemēram, tiek palaisti slēpti testi vai mērītas lapas tālruņa ekrāna platumā. Claude Code un Codex katrs atsevišķi nejaušā secībā pārbauda darbus, nezinot to autorus, piešķir no 0 līdz 10 punktiem un sarindo darbus pa vietām. Katrā mēģinājumā tiek pierakstīta arī aģenta domu gaita, rīku izsaukumi un rezultāti.
-
 | Aģents | Aklais vērtējums (0–10) | Vidējā vieta | Modelis un piekļuve |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8,9 | 1,9 | Opus |
-| lumo-cli 0.18.1 | 8,6 | 2,2 | `lumo-max`, Lumo plan |
-| Codex CLI 0.179.0 | 8,3 | 2,5 | gpt-6.2-astra, effort high |
-| Lumo Code 0.6.10 (Proton) | 7,3 | 3,4 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8,7 | 2,0 | Opus |
+| Codex CLI 0.179.0 | 8,6 | 2,2 | gpt-6.2-astra, effort high |
+| lumo-cli 0.22.0 | 8,4 | 2,6 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7,4 | 3,3 | `lumo-max`, Lumo API key |
 
-2026. gada 20. decembra salīdzinājumā katrs aģents katru no desmit uzdevumiem izpildīja divreiz. Pēc abu vērtētāju piešķirto punktu vidējā skaita lumo-cli ieņēma otro vietu aiz Claude Code, apsteidzot Codex un Lumo Code. Šī bija pirmā reize, kad lumo-cli apsteidza Codex. Trīs aģentu salīdzinājumā lumo-cli 0.17.1 vidēji ieguva 7,9 punktus, bet 0.17.2 ieguva 8,0 punktus un atkārtotā mēģinājumā – 8,3. Četru aģentu salīdzinājumā 0.17.2 saņēma 8,1 punktu, bet 0.18.1 – 8,6.
-
-Vērtētāji lumo-cli pārskatā atrada kļūdaini aprēķinātu vidējo vērtību, bet attēla parakstā bija norādīta nepareiza kategorija. Informācijas paneļa skaitļi bija ierakstīti tieši kodā. Desmit uzdevumiem lumo-cli patērēja aptuveni 23 minūtes un joprojām bija lēnākais aģents. Claude Code piešķīra lumo-cli 8,4 punktus, bet Codex – 7,1. Codex sev piešķīra 9,4 punktus, bet lumo-cli – 8,8. Salīdzinājumā atkārtoti izmantoja abu 18. decembra Claude Code mēģinājumu, abu tās pašas dienas Codex mēģinājumu un viena 19. decembra Lumo Code mēģinājuma rezultātus.
-
-[Pilns salīdzināšanas metožu un rezultātu apraksts](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+[Pilns salīdzināšanas metožu un rezultātu apraksts](https://github.com/brianidavide/lumo-cli/blob/main/README.md#benchmark)
 
 ## benchmark.roadmap.title
 
 Turpmāko darbu plāns
-
-## benchmark.roadmap
-
-Kopš 0.17.2 versijas lumo-cli pārbauda darbu, pirms ziņo, ka tas ir pabeigts, un mēra lapas platumā no 320 pikseļiem. Versija 0.18 saglabā darba piezīmes starp soļiem, apvieno neatkarīgus rīku izsaukumus vienā atbildē un brīdina par atkārtotiem izsaukumiem.
-
-Projekta autori plāno pārbaudīt skaitļus un apgalvojumus pēc aprēķiniem, samazināt soļu skaitu un izpildes laiku garos uzdevumos un uzlabot Lumo spēju nolasīt attēlus. Autori nekad nepielāgo izmaiņas salīdzinājuma uzdevumiem. Vispārīgas izmaiņas viņi patur tikai tad, ja aklie vērtējumi paliek tādi paši vai uzlabojas.
 
 ## faq.title
 
@@ -499,7 +487,7 @@ Ierobežojumi
 
 ## benchmark.method.limit
 
-Abi vērtētāji paši piedalījās sacensībā un vērtēja arī savu darbu, un katram aģentam bija tikai daži mēģinājumi.
+Abi vērtētāji arī paši piedalās salīdzinājumā. Neviens nevērtē savu darbu: trūkstošais vērtējums ir aplēsts pēc otra vērtētāja vērtējuma. Katram aģentam bija tikai daži mēģinājumi.
 
 ## benchmark.tasks.title
 
@@ -579,19 +567,19 @@ Kur lumo-cli vēl atpaliek
 
 ## benchmark.loses.1
 
-Izdevumu pārskatā bija nepareizs vidējais rādītājs, un tendence bija piedēvēta nepareizajai kategorijai.
+Koda uzdevumos lumo-cli mainīja arī darbību, kuru neviens nebija lūdzis mainīt.
 
 ## benchmark.loses.2
 
-Panelī bez norādījuma tika dzēstas šķietami dublētas pārdošanas rindas.
+Bankas pārskaitījumu imports pieņēma nepareizi pierakstītas summas, piemēram, “12 50,00”.
 
 ## benchmark.loses.3
 
-Pasūtījumu kods pieņēma laika zīmogus bez laika joslas.
+Vienā izdevumu pārskatā bija nepareizs procents, citā 83 % pieaugums bija nosaukts par dubultošanos.
 
 ## benchmark.loses.4
 
-Uzdevumu sērijās lumo-cli patērēja visvairāk laika.
+lumo-cli patērēja daudz vairāk laika nekā pārējie un izmantoja vairāk ziņojumu.
 
 ## benchmark.roadmap.state.done
 
@@ -604,6 +592,10 @@ Procesā
 ## benchmark.roadmap.numbers
 
 Pārbaudīt pārskata skaitļus un apgalvojumus pēc aprēķiniem.
+
+## benchmark.roadmap.review
+
+Pabeigtā darba pārskatīšana un spriešana ar maksimālu piepūli.
 
 ## benchmark.roadmap.steps
 
@@ -619,7 +611,7 @@ Plānots
 
 ## benchmark.roadmap.details
 
-Atklāt nederīgus datumus kodā un trūkstošus virsrakstu stilus dokumentos.
+Koda izmaiņās aprobežoties ar to, kas ir lūgts.
 
 ## start.first
 
@@ -859,7 +851,7 @@ lumo-cli vērtējumi pa versijām
 
 ## benchmark.history.note
 
-Katru versiju vērtēja akli atsevišķā testu sērijā, un par vienu un to pašu darbu vērtējumi dažādās sērijās atšķīrās līdz divām punkta desmitdaļām.
+Katru versiju vērtēja akli atsevišķā testu sērijā, un par vienu un to pašu darbu vērtējumi dažādās sērijās atšķīrās līdz trim punkta desmitdaļām.
 
 ## faq.limits.question
 

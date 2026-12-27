@@ -320,7 +320,7 @@ Naudojant raktą, būsenos eilutėje rodoma, kiek API kreditų išleista per š�
 
 ## quota.rounds
 
-Kiekvienas vykdymo ciklas sunaudoja vieną plano žinutę. Tai galioja ir kiekvienam pagalbinio agento žingsniui. Automatinei antraštei sukurti reikia vienos Lite žinutės. Naudokite `--no-title`, jei antraštės nereikia. Įvedę `/limits` patikrinsite, kiek plane liko žinučių.
+Kiekvienas vykdymo ciklas sunaudoja vieną plano žinutę. Tai galioja ir kiekvienam pagalbinio agento žingsniui. Automatinei antraštei sukurti reikia vienos Lite žinutės. Naudokite `--no-title`, jei antraštės nereikia. Įvedę `/limits` patikrinsite, kiek plane liko žinučių. Pagal numatytąją nuostatą „Lumo“ samprotauja didžiausiomis pastangomis. Kad darbas vyktų greičiau ir reikėtų mažiau žinučių, įveskite `/effort high`.
 
 Lumo naudoja įrankius tol, kol galės atsakyti. Pagal numatytąsias nuostatas žingsnių skaičius neribojamas. Lumo sustoja, kai penktas toks pat įrankio iškvietimas duoda tą patį rezultatą. Darbas taip pat sustoja, kai likusių plano žinučių skaičius pasiekia nustatytą atsargą (pagal numatytąsias nuostatas – 50) arba nukrinta žemiau jos. Interaktyviame seanse Lumo klausia, ar tęsti. Žinučių atsargą nustatykite su `--quota-reserve <n>`, o žingsnių ribą – su `--max-turns <n>`.
 
@@ -346,30 +346,18 @@ Lentelėje pateikti keturių agentų dešimties užduočių aklojo vertinimo bal
 
 ## benchmark.results
 
-Kiekvienas agentas gauna tą pačią užklausą ir tuos pačius failus naujame aplanke. Laikas ir žingsnių skaičius neribojami. Automatinės patikros priklauso nuo užduoties. Pavyzdžiui, vykdomi paslėpti testai arba matuojami puslapiai telefono pločio ekrane. Claude Code ir Codex atskirai atsitiktine tvarka peržiūri darbus nežinodami jų autorių, skiria nuo 0 iki 10 balų ir paskirsto vietas. Kaskart taip pat įrašomi agento samprotavimai, įrankių iškvietimai ir rezultatai.
-
 | Agentas | Aklojo vertinimo balas (0–10) | Vidutinė vieta | Modelis ir prieiga |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8,9 | 1,9 | Opus |
-| lumo-cli 0.18.1 | 8,6 | 2,2 | `lumo-max`, Lumo plan |
-| Codex CLI 0.179.0 | 8,3 | 2,5 | gpt-6.2-astra, effort high |
-| Lumo Code 0.6.10 (Proton) | 7,3 | 3,4 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8,7 | 2,0 | Opus |
+| Codex CLI 0.179.0 | 8,6 | 2,2 | gpt-6.2-astra, effort high |
+| lumo-cli 0.22.0 | 8,4 | 2,6 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7,4 | 3,3 | `lumo-max`, Lumo API key |
 
-2026 m. gruodžio 20 d. palyginimas apėmė dešimt užduočių. Kiekvienas agentas kiekvieną užduotį atliko po du kartus. Pagal abiejų vertintojų balų vidurkį lumo-cli užėmė antrą vietą po Claude Code, aplenkusi Codex ir Lumo Code. Tai pirmas kartas, kai lumo-cli aplenkė Codex. Lyginant tris agentus, lumo-cli 0.17.1 vidutiniškai gavo 7,9 balo, o 0.17.2 – 8,0 balo ir 8,3 balo pakartojus bandymą. Lyginant keturis agentus, 0.17.2 gavo 8,1 balo, o 0.18.1 – 8,6 balo.
-
-Vertintojai lumo-cli ataskaitoje rado klaidingą vidurkį, o iliustracijos apraše buvo nurodyta ne ta kategorija. Suvestinės skaičiai buvo įrašyti tiesiai į kodą. Dešimčiai užduočių lumo-cli ir toliau sugaišo daugiausia laiko – apie 23 minutes. Claude Code skyrė lumo-cli 8,4 balo, o Codex – 7,1. Codex sau skyrė 9,4 balo, o lumo-cli – 8,8. Palyginimui pakartotinai panaudoti abiejų gruodžio 18 d. Claude Code bandymų, abiejų tos pačios dienos Codex bandymų ir vieno gruodžio 19 d. Lumo Code bandymo rezultatai.
-
-[Išsamus palyginimo metodikos ir rezultatų aprašas](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+[Išsamus palyginimo metodikos ir rezultatų aprašas](https://github.com/brianidavide/lumo-cli/blob/main/README.md#benchmark)
 
 ## benchmark.roadmap.title
 
 Tolesnių darbų planas
-
-## benchmark.roadmap
-
-Nuo 0.17.2 versijos lumo-cli patikrina darbą prieš pranešdama, kad jį baigė, ir matuoja puslapius nuo 320 pikselių pločio. 0.18 versija išsaugo darbo užrašus tarp žingsnių, nepriklausomus įrankių iškvietimus sugrupuoja viename atsakyme ir įspėja apie pasikartojančius iškvietimus.
-
-Projekto autoriai planuoja pagal skaičiavimus tikrinti skaičius ir teiginius, mažinti ilgų užduočių žingsnių skaičių bei trukmę ir tobulinti Lumo gebėjimą skaityti vaizdus. Pakeitimų autoriai niekada nederina prie palyginimo užduočių. Bendro pobūdžio pakeitimus jie palieka tik tada, kai aklojo vertinimo balai išlieka tokie patys arba pagerėja.
 
 ## faq.title
 
@@ -499,7 +487,7 @@ Ribotumai
 
 ## benchmark.method.limit
 
-Abu vertintojai patys varžėsi ir vertino ir savo darbą, o kiekvienas agentas atliko vos kelis bandymus.
+Abu vertintojai ir patys dalyvauja palyginime. Nė vienas nevertina savo darbo: trūkstamas balas apskaičiuojamas apytiksliai pagal kito vertintojo balą. Kiekvienas agentas atliko vos kelis bandymus.
 
 ## benchmark.tasks.title
 
@@ -579,19 +567,19 @@ Kur lumo-cli dar atsilieka
 
 ## benchmark.loses.1
 
-Išlaidų ataskaitoje vidurkis buvo klaidingas, o tendencija priskirta kitai kategorijai.
+Kodo užduotyse lumo-cli pakeitė ir tokį veikimą, kurio niekas neprašė keisti.
 
 ## benchmark.loses.2
 
-Iš pardavimo suvestinės be nurodymo pašalintos „pasikartojančios“ eilutės.
+Banko pavedimų importas priėmė netaisyklingas sumas, pavyzdžiui, „12 50,00“.
 
 ## benchmark.loses.3
 
-Užsakymų kodas priėmė laiko žymas be laiko juostos.
+Vienoje išlaidų ataskaitoje buvo klaidingas procentas, kitoje 83 % augimas pavadintas padvigubėjimu.
 
 ## benchmark.loses.4
 
-Užduočių serijas lumo-cli atliko lėčiausiai.
+lumo-cli užtruko daug ilgiau nei kiti ir sunaudojo daugiau žinučių.
 
 ## benchmark.roadmap.state.done
 
@@ -605,9 +593,13 @@ Vykdoma
 
 Tikrinti ataskaitos skaičius ir teiginius pagal skaičiavimus.
 
+## benchmark.roadmap.review
+
+Užbaigto darbo peržiūra ir samprotavimas didžiausiomis pastangomis.
+
 ## benchmark.roadmap.steps
 
-Teste prireikė mažiau pranešimų ir laiko.
+Mažiau pranešimų ir trumpesnis bandymų laikas.
 
 ## benchmark.roadmap.images
 
@@ -619,7 +611,7 @@ Planuojama
 
 ## benchmark.roadmap.details
 
-Aptikti netinkamas datas kode ir trūkstamus antraščių stilius dokumentuose.
+Kode keisti tik tai, ko prašyta.
 
 ## start.first
 
@@ -859,7 +851,7 @@ lumo-cli versijų įvertinimai
 
 ## benchmark.history.note
 
-Kiekviena versija buvo vertinama aklai atskiroje bandymų serijoje, o už tą patį darbą skirtų įvertinimų skirtumas tarp serijų siekė iki dviejų dešimtųjų balo.
+Kiekviena versija buvo vertinama aklai atskiroje bandymų serijoje, o už tą patį darbą skirtų įvertinimų skirtumas tarp serijų siekė iki trijų dešimtųjų balo.
 
 ## faq.limits.question
 

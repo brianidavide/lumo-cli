@@ -320,7 +320,7 @@ Kun käytät avainta, tilarivillä näkyy istunnon aikana kulutettujen API-kredi
 
 ## quota.rounds
 
-Tilauksen kiintiöstä kuluu yksi viesti joka kierroksella, myös jokaisessa aliagentin vaiheessa. Otsikon luominen automaattisesti maksaa yhden Lite-viestin. Voit ohittaa otsikon luonnin valitsimella `--no-title`. Tarkista tilauksen jäljellä oleva kiintiö komennolla `/limits`.
+Tilauksen kiintiöstä kuluu yksi viesti joka kierroksella, myös jokaisessa aliagentin vaiheessa. Otsikon luominen automaattisesti maksaa yhden Lite-viestin. Voit ohittaa otsikon luonnin valitsimella `--no-title`. Tarkista tilauksen jäljellä oleva kiintiö komennolla `/limits`. Lumo päättelee oletuksena suurimmalla teholla. Kun haluat nopeampaa työtä ja vähemmän viestejä, anna komento `/effort high`.
 
 Lumo käyttää työkaluja, kunnes se pystyy vastaamaan. Vaiheiden määrää ei oletusarvoisesti rajoiteta. Lumo pysähtyy, kun viides samanlainen työkalukutsu antaa saman tuloksen tai kun tilauksen viestejä on jäljellä enintään varalle jätetty määrä (oletuksena 50). Vuorovaikutteisessa istunnossa Lumo kysyy, jatketaanko. Aseta varalle jätettävien viestien määrä valitsimella `--quota-reserve <n>` tai vaiheiden enimmäismäärä valitsimella `--max-turns <n>`.
 
@@ -346,30 +346,18 @@ Taulukossa näkyvät neljän agentin keskimääräiset sokkoarvosanat ja sijoitu
 
 ## benchmark.results
 
-Kukin agentti saa saman pyynnön ja samat tiedostot uuteen kansioon. Aikaa tai vaiheiden määrää ei rajoiteta. Automaattiset tarkistukset vaihtelevat tehtävän mukaan. Niihin kuuluu esimerkiksi piilotestien suorittaminen ja sivujen mittaaminen puhelimen näytön leveydellä. Claude Code ja Codex käyvät kumpikin nimettömät tulokset läpi satunnaisessa järjestyksessä, antavat niille arvosanat asteikolla 0–10 ja asettavat ne paremmuusjärjestykseen. Jokaisesta ajosta tallennetaan myös agentin päättely, työkalukutsut ja niiden tulokset.
-
 | Agentti | Sokkoarvosana (0–10) | Keskimääräinen sijoitus | Malli ja käyttötapa |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8,9 | 1,9 | Opus |
-| lumo-cli 0.18.1 | 8,6 | 2,2 | `lumo-max`, Lumo plan |
-| Codex CLI 0.179.0 | 8,3 | 2,5 | gpt-6.2-astra, effort high |
-| Lumo Code 0.6.10 (Proton) | 7,3 | 3,4 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8,7 | 2,0 | Opus |
+| Codex CLI 0.179.0 | 8,6 | 2,2 | gpt-6.2-astra, effort high |
+| lumo-cli 0.22.0 | 8,4 | 2,6 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7,4 | 3,3 | `lumo-max`, Lumo API key |
 
-Joulukuun 20. päivän 2026 vertailussa kukin agentti teki kaikki kymmenen tehtävää kahdesti. Kahden arvioijan arvosanojen keskiarvon perusteella lumo-cli sijoittui toiseksi Claude Coden jälkeen ja Codexin ja Lumo Coden edelle. Tämä oli ensimmäinen kerta, kun lumo-cli sijoittui Codexin edelle. Kolmen agentin vertailussa lumo-cli 0.17.1 sai keskiarvoksi 7,9. Versio 0.17.2 sai arvosanan 8,0 ja uusinta-ajossa 8,3. Neljän agentin vertailussa versio 0.17.2 sai arvosanan 8,1 ja versio 0.18.1 arvosanan 8,6.
-
-Arvioijat löysivät lumo-cli:n raportista väärin lasketun keskiarvon ja kuvatekstin, jossa mainittiin väärä luokka. Koontinäytön luvut oli kirjoitettu suoraan koodiin. Kymmeneen tehtävään kului lumo-cli:ltä noin 23 minuuttia, ja se oli edelleen hitain agentti. Claude Code antoi lumo-cli:lle arvosanan 8,4 ja Codexille 7,1. Codex antoi itselleen arvosanan 9,4 ja lumo-cli:lle 8,8. Vertailussa käytettiin uudelleen Claude Coden ja Codexin molempia ajoja joulukuun 18. päivältä sekä yhtä Lumo Coden ajoa joulukuun 19. päivältä.
-
-[Vertailumenetelmät ja kaikki tulokset](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+[Vertailumenetelmät ja kaikki tulokset](https://github.com/brianidavide/lumo-cli/blob/main/README.md#benchmark)
 
 ## benchmark.roadmap.title
 
 Kehityssuunnitelma
-
-## benchmark.roadmap
-
-Versiosta 0.17.2 alkaen lumo-cli tarkistaa työn ennen kuin ilmoittaa sen valmistuneen ja mittaa sivuja 320 pikselin leveydestä alkaen. Versio 0.18 säilyttää muistiinpanot vaiheiden välillä, kokoaa toisistaan riippumattomat työkalukutsut samaan vastaukseen ja varoittaa toistuvista kutsuista.
-
-Suunnitelmissa on tarkistaa luvut ja aineistoa koskevat väitteet laskelmista, vähentää pitkien tehtävien vaiheita, lyhentää niihin kuluvaa aikaa ja parantaa Lumon kykyä tulkita kuvia. Projekti tekee vain yleiskäyttöisiä muutoksia eikä sovita niitä vertailutehtäviin. Muutos pidetään vain, jos sokkoarvosanat pysyvät ennallaan tai paranevat.
 
 ## faq.title
 
@@ -499,7 +487,7 @@ Rajoitukset
 
 ## benchmark.method.limit
 
-Molemmat arvioijat osallistuivat myös kilpailijoina ja arvioivat myös oman työnsä, ja kullakin agentilla oli vain muutama yritys.
+Molemmat arvioijat ovat myös mukana vertailussa. Kumpikaan ei arvioi omaa työtään: puuttuva arvosana arvioidaan toisen antaman perusteella. Kullakin agentilla oli vain muutama yritys.
 
 ## benchmark.tasks.title
 
@@ -579,19 +567,19 @@ Missä lumo-cli jää jälkeen
 
 ## benchmark.loses.1
 
-Kuluraportissa keskiarvo oli väärin ja kehityssuunta yhdistettiin väärään luokkaan.
+Kooditehtävissä lumo-cli muutti myös toimintaa, jota kukaan ei ollut pyytänyt muuttamaan.
 
 ## benchmark.loses.2
 
-Koontinäyttö poisti myyntirivejä pyytämättä ”kaksoiskappaleina”.
+Tilisiirtojen tuonti hyväksyi virheellisiä summia, kuten ”12 50,00”.
 
 ## benchmark.loses.3
 
-Tilauskoodi hyväksyi aikaleimat ilman aikavyöhykettä.
+Yhdessä kuluraportissa oli väärä prosenttiluku, toinen kutsui 83 prosentin nousua kaksinkertaistumiseksi.
 
 ## benchmark.loses.4
 
-Tehtäväsarjoissa lumo-cli käytti eniten aikaa.
+lumo-cli käytti paljon enemmän aikaa kuin muut ja enemmän viestejä.
 
 ## benchmark.roadmap.state.done
 
@@ -604,6 +592,10 @@ Työn alla
 ## benchmark.roadmap.numbers
 
 Vertaa raportin lukuja ja väitteitä laskelmiin.
+
+## benchmark.roadmap.review
+
+Valmiin työn tarkistus ja päättely suurimmalla teholla.
 
 ## benchmark.roadmap.steps
 
@@ -619,7 +611,7 @@ Suunnitteilla
 
 ## benchmark.roadmap.details
 
-Tunnista virheelliset päivämäärät koodissa ja puuttuvat otsikkotyylit asiakirjoissa.
+Rajaa koodimuutokset siihen, mitä on pyydetty.
 
 ## start.first
 
@@ -859,7 +851,7 @@ lumo-cli:n arvosanat versioittain
 
 ## benchmark.history.note
 
-Arvioijat pisteyttivät kunkin version sokkona omassa testisarjassaan, ja saman työn arvosana vaihteli sarjojen välillä enintään kaksi kymmenesosaa pisteestä.
+Arvioijat pisteyttivät kunkin version sokkona omassa testisarjassaan, ja saman työn arvosana vaihteli sarjojen välillä enintään kolme kymmenesosaa pisteestä.
 
 ## faq.limits.question
 

@@ -320,7 +320,7 @@ Con una chiave, la riga di stato mostra i crediti API spesi nella sessione. Se h
 
 ## quota.rounds
 
-Sul piano, ogni turno consuma un messaggio, compreso ogni passaggio di un sottoagente. Ogni titolo automatico costa un messaggio Lite. Usa `--no-title` per disattivare i titoli automatici. Digita `/limits` per verificare quanti messaggi restano sul piano.
+Sul piano, ogni turno consuma un messaggio, compreso ogni passaggio di un sottoagente. Ogni titolo automatico costa un messaggio Lite. Usa `--no-title` per disattivare i titoli automatici. Digita `/limits` per verificare quanti messaggi restano sul piano. Lumo ragiona con lo sforzo massimo per impostazione predefinita. Per finire prima e usare meno messaggi, digita `/effort high`.
 
 Lumo usa gli strumenti finché non è in grado di rispondere. Il numero di passaggi non ha un limite predefinito. Lumo si ferma alla quinta chiamata identica con lo stesso risultato. Si ferma anche quando i messaggi rimasti sul piano sono pari o inferiori alla riserva, che di norma è di 50 messaggi. Nelle sessioni interattive Lumo chiede se vuoi continuare. Puoi impostare la riserva con `--quota-reserve <n>` o un limite di passaggi con `--max-turns <n>`.
 
@@ -346,30 +346,18 @@ Per quattro agenti su dieci compiti, la tabella confronta il voto medio alla cie
 
 ## benchmark.results
 
-Ogni agente riceve la stessa richiesta e gli stessi file in una cartella nuova, senza limiti di tempo o di passaggi. I controlli automatici variano in base al compito. Per esempio, il benchmark esegue test nascosti o misura le pagine alla larghezza dello schermo di un telefono. Claude Code e Codex esaminano ciascuno i risultati anonimi in ordine casuale, assegnano un voto da 0 a 10 e stilano una classifica. Per ogni esecuzione il benchmark registra anche il ragionamento dell’agente, le chiamate agli strumenti e i risultati.
-
 | Agente | Voto alla cieca (0–10) | Posizione media | Modello e accesso |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8,9 | 1,9 | Opus |
-| lumo-cli 0.18.1 | 8,6 | 2,2 | `lumo-max`, Lumo plan |
-| Codex CLI 0.179.0 | 8,3 | 2,5 | gpt-6.2-astra, effort high |
-| Lumo Code 0.6.10 (Proton) | 7,3 | 3,4 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8,7 | 2,0 | Opus |
+| Codex CLI 0.179.0 | 8,6 | 2,2 | gpt-6.2-astra, effort high |
+| lumo-cli 0.22.0 | 8,4 | 2,6 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7,4 | 3,3 | `lumo-max`, Lumo API key |
 
-Nel confronto del 20 dicembre 2026 ogni agente ha svolto due volte ciascuno dei dieci compiti. In base alla media dei voti dei due giudici, lumo-cli è arrivato secondo, dietro Claude Code e davanti a Codex e Lumo Code. È la prima volta che supera Codex. Nel confronto fra tre agenti, la media di lumo-cli 0.17.1 era di 7,9. La 0.17.2 ha ottenuto 8,0, poi 8,3 nella prova successiva. Nel confronto a quattro il voto è stato di 8,1 per la 0.17.2 e di 8,6 per la 0.18.1.
-
-I giudici hanno trovato nei lavori di lumo-cli una media errata nel report e una didascalia che indicava la categoria sbagliata. Nel cruscotto alcune cifre erano inserite direttamente nel codice. Con circa 23 minuti per dieci compiti, lumo-cli è rimasto il più lento. Claude Code ha dato 8,4 a lumo-cli e 7,1 a Codex. Codex ha dato 9,4 a sé stesso e 8,8 a lumo-cli. Il confronto ha riutilizzato entrambe le prove del 18 dicembre per Claude Code e per Codex e una prova di Lumo Code del 19 dicembre.
-
-[Metodo e risultati completi del benchmark](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+[Metodo e risultati completi del benchmark](https://github.com/brianidavide/lumo-cli/blob/main/README.md#benchmark)
 
 ## benchmark.roadmap.title
 
 Roadmap del benchmark
-
-## benchmark.roadmap
-
-Con la versione 0.17.2 lumo-cli verifica il lavoro prima di dichiararlo concluso e misura le pagine a partire da 320 pixel di larghezza. La versione 0.18 conserva gli appunti di lavoro tra i passaggi, raggruppa le chiamate indipendenti agli strumenti in una risposta e segnala le chiamate ripetute.
-
-Il progetto prevede di verificare cifre e affermazioni sui dati confrontandole con i calcoli. Prevede anche di ridurre i passaggi e i tempi nei compiti lunghi e migliorare il modo in cui Lumo legge le immagini. Introduce solo modifiche di carattere generale, senza adattarle ai compiti del benchmark. Le mantiene solo se i voti alla cieca restano stabili o migliorano.
 
 ## faq.title
 
@@ -499,7 +487,7 @@ Limiti
 
 ## benchmark.method.limit
 
-Entrambi i giudici erano in gara e hanno votato anche il proprio lavoro; ogni agente ha svolto poche prove.
+I due giudici sono anche in gara. Nessuno dei due vota il proprio lavoro: il voto mancante è stimato da quello dell’altro. Ogni agente ha svolto poche prove.
 
 ## benchmark.tasks.title
 
@@ -579,19 +567,19 @@ Dove perde ancora lumo-cli
 
 ## benchmark.loses.1
 
-Nel report spese la media era sbagliata e una tendenza era attribuita alla categoria errata.
+Nei compiti di codice ha cambiato anche comportamenti che nessuno aveva chiesto di toccare.
 
 ## benchmark.loses.2
 
-Il cruscotto ha eliminato vendite «duplicate» di propria iniziativa.
+L’importazione dei bonifici accettava importi malformati come «12 50,00».
 
 ## benchmark.loses.3
 
-Il codice degli ordini accettava orari senza fuso.
+Un report spese riportava una percentuale errata, un altro chiamava raddoppio un aumento dell’83%.
 
 ## benchmark.loses.4
 
-Sull’intera serie lumo-cli ha impiegato più tempo di tutti.
+Ha impiegato molto più tempo degli altri e usato più messaggi.
 
 ## benchmark.roadmap.state.done
 
@@ -604,6 +592,10 @@ In corso
 ## benchmark.roadmap.numbers
 
 Verificare cifre e affermazioni dei report rifacendo i calcoli.
+
+## benchmark.roadmap.review
+
+Rivedere il lavoro finito e ragionare con lo sforzo massimo.
 
 ## benchmark.roadmap.steps
 
@@ -619,7 +611,7 @@ Previsto
 
 ## benchmark.roadmap.details
 
-Rilevare date non valide nel codice e titoli senza stile nei documenti.
+Limitare le modifiche al codice a ciò che è stato chiesto.
 
 ## start.first
 
@@ -859,7 +851,7 @@ Voti lumo-cli per versione
 
 ## benchmark.history.note
 
-I giudici hanno valutato ogni versione alla cieca in una serie distinta, con scarti fino a due decimi di punto tra serie per lo stesso lavoro.
+I giudici hanno valutato ogni versione alla cieca in una serie distinta, con scarti fino a tre decimi di punto tra serie per lo stesso lavoro.
 
 ## faq.limits.question
 

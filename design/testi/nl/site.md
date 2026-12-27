@@ -320,7 +320,7 @@ Met een sleutel toont de statusregel hoeveel API-tegoed je in deze sessie hebt v
 
 ## quota.rounds
 
-Bij een abonnement kost elke ronde één bericht, ook elke stap van een subagent. Een automatische titel kost één Lite-bericht. Met `--no-title` sla je automatische titels over. Voer `/limits` in om het aantal resterende berichten van je abonnement te bekijken.
+Bij een abonnement kost elke ronde één bericht, ook elke stap van een subagent. Een automatische titel kost één Lite-bericht. Met `--no-title` sla je automatische titels over. Voer `/limits` in om het aantal resterende berichten van je abonnement te bekijken. Lumo redeneert standaard met maximale inspanning. Voer `/effort high` in om sneller te werken en minder berichten te gebruiken.
 
 Lumo gebruikt hulpmiddelen totdat het kan antwoorden. Standaard is er geen maximumaantal stappen. Lumo stopt bij de vijfde identieke aanroep met hetzelfde resultaat. Het stopt ook zodra het aantal resterende berichten van je abonnement op of onder de ingestelde reserve komt. De reserve is standaard 50 berichten. In een interactieve sessie vraagt Lumo of je wilt doorgaan. Stel de reserve in met `--quota-reserve <n>` of het maximumaantal stappen met `--max-turns <n>`.
 
@@ -346,30 +346,18 @@ Voor vier agenten op tien taken vergelijkt de tabel het gemiddelde cijfer bij de
 
 ## benchmark.results
 
-Elke agent krijgt hetzelfde verzoek en dezelfde bestanden in een nieuwe map, zonder limiet op de tijd of het aantal stappen. De automatische controles verschillen per taak. Zo voert de benchmark verborgen tests uit of meet hij pagina’s op de schermbreedte van een telefoon. Claude Code en Codex bekijken elk de geanonimiseerde resultaten in willekeurige volgorde, geven cijfers van 0 tot 10 en stellen een ranglijst op. Bij elke uitvoering legt de benchmark ook de redenering van de agent, de aanroepen van hulpmiddelen en de resultaten vast.
-
 | Agent | Cijfer bij blinde beoordeling (0–10) | Gemiddelde plaats | Model en toegang |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8,9 | 1,9 | Opus |
-| lumo-cli 0.18.1 | 8,6 | 2,2 | `lumo-max`, Lumo plan |
-| Codex CLI 0.179.0 | 8,3 | 2,5 | gpt-6.2-astra, effort high |
-| Lumo Code 0.6.10 (Proton) | 7,3 | 3,4 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8,7 | 2,0 | Opus |
+| Codex CLI 0.179.0 | 8,6 | 2,2 | gpt-6.2-astra, effort high |
+| lumo-cli 0.22.0 | 8,4 | 2,6 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7,4 | 3,3 | `lumo-max`, Lumo API key |
 
-In de vergelijking van 20 december 2026 voerde elke agent elk van de tien taken twee keer uit. Op basis van de gemiddelde cijfers van beide beoordelaars werd lumo-cli tweede, achter Claude Code en voor Codex en Lumo Code. Voor het eerst eindigde lumo-cli voor Codex. In de vergelijking met drie agenten haalde lumo-cli 0.17.1 gemiddeld een 7,9. Versie 0.17.2 kreeg een 8,0 en bij herhaling een 8,3. Met vier agenten kreeg 0.17.2 een 8,1 en 0.18.1 een 8,6.
-
-De beoordelaars vonden bij lumo-cli een verkeerd berekend gemiddelde in het rapport, een bijschrift dat de verkeerde categorie noemde en cijfers die rechtstreeks in de code van het dashboard stonden. Met ongeveer 23 minuten per tien taken bleef lumo-cli de langzaamste. Claude Code gaf lumo-cli een 8,4 en Codex een 7,1. Codex gaf zichzelf een 9,4 en lumo-cli een 8,8. De vergelijking gebruikte voor Claude Code en Codex telkens beide uitvoeringen van 18 december opnieuw en voor Lumo Code één uitvoering van 19 december.
-
-[Volledige methode en resultaten van de benchmark](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+[Volledige methode en resultaten van de benchmark](https://github.com/brianidavide/lumo-cli/blob/main/README.md#benchmark)
 
 ## benchmark.roadmap.title
 
 Planning voor de benchmark
-
-## benchmark.roadmap
-
-Sinds versie 0.17.2 controleert lumo-cli het werk voordat het meldt dat de taak klaar is en meet het pagina’s vanaf een breedte van 320 pixels. Versie 0.18 bewaart werkaantekeningen tussen stappen, groepeert onafhankelijke aanroepen van hulpmiddelen in één antwoord en waarschuwt bij herhaalde aanroepen.
-
-Het project wil cijfers en beweringen toetsen aan berekeningen, lange taken in minder stappen en minder tijd uitvoeren en verbeteren hoe Lumo afbeeldingen leest. Het project stemt wijzigingen nooit af op de benchmarktaken. Het behoudt algemene wijzigingen alleen als de cijfers bij de blinde beoordeling gelijk blijven of stijgen.
 
 ## faq.title
 
@@ -499,7 +487,7 @@ Beperkingen
 
 ## benchmark.method.limit
 
-Beide beoordelaars deden zelf mee en beoordeelden ook hun eigen werk; elke agent kreeg maar enkele pogingen.
+De twee beoordelaars doen zelf ook mee. Geen van beide beoordeelt het eigen werk: het ontbrekende cijfer is geschat op basis van dat van de ander. Elke agent kreeg maar enkele pogingen.
 
 ## benchmark.tasks.title
 
@@ -579,19 +567,19 @@ Waar lumo-cli achterblijft
 
 ## benchmark.loses.1
 
-Het uitgavenrapport gaf een verkeerd gemiddelde en schreef een trend aan de verkeerde categorie toe.
+Bij codetaken veranderde lumo-cli ook gedrag waar niemand om had gevraagd.
 
 ## benchmark.loses.2
 
-Het dashboard verwijderde ongevraagd ‘dubbele’ verkoopregels.
+De import van overboekingen accepteerde ongeldige bedragen zoals ‘12 50,00’.
 
 ## benchmark.loses.3
 
-De bestelcode accepteerde tijdstempels zonder tijdzone.
+Eén uitgavenrapport noemde een onjuist percentage, een ander noemde een stijging van 83% een verdubbeling.
 
 ## benchmark.loses.4
 
-Over de takenreeksen heen had lumo-cli de meeste tijd nodig.
+lumo-cli had veel meer tijd nodig dan de andere en gebruikte meer berichten.
 
 ## benchmark.roadmap.state.done
 
@@ -604,6 +592,10 @@ In uitvoering
 ## benchmark.roadmap.numbers
 
 Cijfers en beweringen in het rapport toetsen aan de berekeningen.
+
+## benchmark.roadmap.review
+
+Afgerond werk nakijken en met maximale inspanning redeneren.
 
 ## benchmark.roadmap.steps
 
@@ -619,7 +611,7 @@ Gepland
 
 ## benchmark.roadmap.details
 
-Ongeldige datums in code en ontbrekende kopstijlen in documenten opsporen.
+Codewijzigingen beperken tot wat is gevraagd.
 
 ## start.first
 
@@ -859,7 +851,7 @@ lumo-cli per versie beoordeeld
 
 ## benchmark.history.note
 
-De beoordelaars gaven elke versie blind een cijfer in een eigen testreeks, en het verschil tussen reeksen liep voor hetzelfde werk op tot twee tienden van een punt.
+De beoordelaars gaven elke versie blind een cijfer in een eigen testreeks, en het verschil tussen reeksen liep voor hetzelfde werk op tot drie tienden van een punt.
 
 ## faq.limits.question
 
