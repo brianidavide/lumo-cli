@@ -15,7 +15,7 @@ export type ClientType = 'frontend' | 'lumo_desktop' | 'api';
 export interface BodyOptions {
     model: ModelChoice;
     reasoning: boolean;
-    /** How hard to think when reasoning is on (default high: max tripled the time per step for little gain, 17/12/2026). */
+    /** How hard to think when reasoning is on (default: DEFAULT_EFFORT). */
     effort?: ReasoningEffort;
     serverTools: ServerToolName[];
     clientTools: FunctionTool[];
@@ -35,10 +35,20 @@ export interface BodyOptions {
 export const REASONING_EFFORTS = ['medium', 'high', 'max'] as const;
 export type ReasoningEffort = (typeof REASONING_EFFORTS)[number];
 
-/** The effort for this run: LUMO_CLI_EFFORT (medium, high, max), else the option, else high. */
+/** Judged blind on 12 tasks run twice, max gives better work than high (26-27/12/2026); it takes longer and more messages. */
+export const DEFAULT_EFFORT: ReasoningEffort = 'max';
+
+export const parseEffort = (text: unknown): ReasoningEffort | undefined => REASONING_EFFORTS.find((e) => e === text);
+
+/** Chosen with --effort, /effort or settings.json: one for the whole program, sub-agents and review included. */
+let chosen: ReasoningEffort | undefined;
+export function setEffort(effort: ReasoningEffort | undefined): void {
+    chosen = effort;
+}
+
+/** What the user chose (--effort and /effort win over LUMO_CLI_EFFORT, see main.ts), else the option, else the default. */
 export function reasoningEffort(option?: ReasoningEffort): ReasoningEffort {
-    const env = process.env.LUMO_CLI_EFFORT as ReasoningEffort | undefined;
-    return env && REASONING_EFFORTS.includes(env) ? env : (option ?? 'high');
+    return chosen ?? parseEffort(process.env.LUMO_CLI_EFFORT) ?? option ?? DEFAULT_EFFORT;
 }
 
 export const IMAGE_ASPECT_RATIOS = ['1:1', '2:3', '3:2', '9:16', '16:9'] as const;

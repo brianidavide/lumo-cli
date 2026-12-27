@@ -15,7 +15,7 @@ Fonti (studiate da copie locali, non incluse nel repository; i sorgenti di Proto
 ## Corpo richiesta (`core/chat-completions.ts`)
 - `model`: `lumo-lite` | `lumo-max` | `apertus-15` | `lumo-preview`
 - `messages`: ruoli OpenAI + ruolo non standard `lumo_tool_call` (contenuto = JSON della tool call, cifrabile)
-- `reasoning_effort`: `high` | `none`
+- `reasoning_effort`: `medium` | `high` | `max` | `none` (lumo-cli sends `max` unless told otherwise)
 - `tools` + `tool_choice: auto`: mix di
   - tool server-side solo-nome: `web_search`, `web_extract`, `generate_image`, `edit_image`, `describe_image`, `weather`, `stock`, `cryptocurrency`, `proton_info`
   - function tool client-side in formato OpenAI → eseguiti sul client (così fa l'app desktop con i Connectors)

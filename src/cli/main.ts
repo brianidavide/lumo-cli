@@ -47,7 +47,7 @@ import { fetchCreditsView, formatCredits, spending } from '../lumo/credits.js';
 import { loginWithBrowser } from '../auth/fork.js';
 import { clearSession, loadSession, saveSession, sessionStore } from '../auth/session.js';
 import { CLI_VERSION, sessionsDir } from '../config.js';
-import { IMAGE_ASPECT_RATIOS, type ClientType, type ImageAspectRatio } from '../lumo/body.js';
+import { DEFAULT_EFFORT, IMAGE_ASPECT_RATIOS, parseEffort, REASONING_EFFORTS, reasoningEffort, setEffort, type ClientType, type ImageAspectRatio } from '../lumo/body.js';
 import { contextWindows, fetchLimits, fetchModels, servedModel } from '../lumo/client.js';
 import { MODELS, type ModelChoice, type StreamUsage, type TurnImage } from '../lumo/types.js';
 import { fetchUsage, formatUsage } from '../lumo/usage.js';
@@ -102,7 +102,8 @@ Options:
       --base-url <url>      An OpenAI-compatible endpoint by address (with --provider: overrides its address)
   -m, --model <name>        ${MODELS.join(' | ')} (default: lumo-max)
       --no-thinking         Turn reasoning (thinking) off; it is on by default ("thinking": false in settings.json)
-                            How hard Lumo thinks: LUMO_CLI_EFFORT=medium|high|max (default high)
+      --effort <level>      How hard Lumo thinks: medium | high | max (default: ${DEFAULT_EFFORT}; also LUMO_CLI_EFFORT, or "effort"
+                            in settings.json). Less effort is faster and takes fewer messages
       --mode <mode>         ask (default) | auto-edit | yolo | plan
       --auto-edit           Same as --mode auto-edit: edit files without asking, ask before commands
       --yolo                Same as --mode yolo: run actions without asking
@@ -156,7 +157,7 @@ Interactive commands:
   /agents             sub-agents and the model each one uses
   /plugins            loaded plugins
   /commands           custom commands (.lumo/commands, plugins); run them as /<name> [args]
-  /skills             list local skills       /thinking, /clear, /help, /exit
+  /skills             list local skills       /thinking, /effort, /clear, /help, /exit
 `;
 
 interface Options {
@@ -1366,6 +1367,16 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
                     agent.setReasoning(opts.thinking);
                     process.stdout.write(`thinking: ${opts.thinking ? 'on' : 'off'}\n`);
                     break;
+                case 'effort': {
+                    const effort = parseEffort(arg.trim());
+                    if (effort) setEffort(effort);
+                    process.stdout.write(
+                        arg.trim() && !effort
+                            ? `unknown effort "${arg.trim()}": ${REASONING_EFFORTS.join(', ')}\n`
+                            : `effort: ${reasoningEffort()}${effort ? '' : ` (${REASONING_EFFORTS.join(', ')})`}${agent.reasoning ? '' : '; thinking is off, so it has no effect'}\n`
+                    );
+                    break;
+                }
                 case 'limits':
                     try {
                         process.stdout.write(`${JSON.stringify(await fetchLimits(await LumoApi.fromStoredSession()))}\n`);
@@ -1663,6 +1674,7 @@ async function main(): Promise<void> {
             'max-turns': { type: 'string' },
             'quota-reserve': { type: 'string' },
             'no-thinking': { type: 'boolean' },
+            effort: { type: 'string' },
             acp: { type: 'boolean' },
             json: { type: 'boolean' },
             // Accepted for compatibility with hosts that launch Claude-style CLIs.
@@ -2061,6 +2073,14 @@ async function main(): Promise<void> {
     const windowText = values['context-window'] ?? fromSettings('contextWindow');
     const contextWindow = windowText ? parseTokens(windowText) : undefined;
     if (windowText && !contextWindow) fail(`invalid --context-window "${windowText}" (tokens, like 128k)`);
+
+    // --effort, then LUMO_CLI_EFFORT, then settings.json.
+    const effortText = values.effort ?? (parseEffort(process.env.LUMO_CLI_EFFORT) ? undefined : fromSettings('effort'));
+    if (effortText !== undefined) {
+        const effort = parseEffort(effortText);
+        if (!effort) fail(`unknown effort "${effortText}" (${REASONING_EFFORTS.join(', ')})`);
+        setEffort(effort);
+    }
 
     const reserveText = values['quota-reserve'] ?? fromSettings('quotaReserve');
     const quotaReserve = reserveText === undefined ? LOW_QUOTA_RESERVE : Number.parseInt(reserveText, 10);
