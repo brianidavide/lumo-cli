@@ -131,11 +131,11 @@ Besides reading, writing and searching files and running commands: `edit` takes 
 
 `preview` opens what Lumo makes (web pages at computer and phone width, SVG, PDF, images, videos; `.pptx`/`.docx` drawn when LibreOffice is installed) and measures overflow, small text and console errors. `page_to_video` records an animated web page into an MP4 without audio. Web pages, SVG, PDF and `page_to_video` need Chrome, Chromium, Edge or Brave; videos need `ffmpeg`.
 
-**Independent review.** When a turn has changed files in at least four steps, or created a file of 1 KB or more, a second Lumo (`lumo-lite`, so it does not count against the `lumo-max` quota) checks the finished work before you get the answer. It sees your request, the files and the answer, not the reasoning that made them; it has no file-writing tools or MCP servers, but it can run shell commands, with your hooks and rules, and whatever would need your consent is refused. If it finds problems, Lumo checks them and corrects its work once; then `lumo-lite` compares the work before and after the corrections and, if they made it worse, the earlier files and answer come back (not compared above 200 MB or 5,000 files: the corrections stay). It takes time and messages: in our tests, work that creates files took about two and a half times as long and 25 messages instead of 15. `LUMO_CLI_REVIEW=off` turns it off; it does not run in plan mode, with `--max-turns` or with a JSON schema.
+**Independent review.** When a turn has changed files in at least four steps, or created a file of 1 KB or more, a second Lumo (`lumo-lite`, so it does not count against the `lumo-max` quota) checks the finished work before you get the answer. It sees your request, the files and the answer, not the reasoning that made them; it has no file-writing tools or MCP servers, but it can run shell commands, with your hooks and rules, and whatever would need your consent is refused. If it finds problems, Lumo checks them and corrects its work once; then `lumo-lite` compares the work before and after the corrections and, if they made it worse, the earlier files and answer come back (not compared above 200 MB or 5,000 files: the corrections stay). It takes time and messages: in our tests with effort `high`, work that creates files took about two and a half times as long and 25 messages instead of 15. `LUMO_CLI_REVIEW=off` turns it off; it does not run in plan mode, with `--max-turns` or with a JSON schema.
 
-Long jobs (builds, renders, test suites, servers) run in the background: `run_shell_command` with `run_in_background` returns an id at once, `shell_output` reads the new output and can wait for the end, and `shell_kill` stops the job. Background jobs end when lumo-cli exits. For work of several steps Lumo keeps a task list with `todo_write`, shown whole in the terminal.
+Long jobs (builds, renders, test suites, servers) run in the background: `run_shell_command` with `run_in_background` returns an id at once, `shell_output` reads the new output and can wait for the end, and `shell_kill` stops the job. Background jobs end when lumo-cli exits, and so does what a command leaves running, such as a server or a browser. For work of several steps Lumo keeps a task list with `todo_write`, shown whole in the terminal.
 
-There is no fixed limit on steps: Lumo works until it answers without calling a tool, as Claude Code does, and Esc stops it. Two guards take the place of the limit. When Lumo repeats the same call with the same result and nothing has changed in between, it is told to change approach, and at the fifth time the task stops. When the plan has 50 messages or fewer left, the task stops (`--quota-reserve <n>` or `quotaReserve` in settings.json; `0` turns it off). In an interactive session both ask you whether to go on. `--max-turns <n>` still sets a limit. An answer that is cut off at the length limit, or that stays in the reasoning with nothing written, does not end the task: Lumo goes on from the end of its reasoning. A tool call written as text is sent back to be called for real. When the connection to Lumo fails (no network, DNS, a dropped connection, a 502/503/504 from a gateway), the step is tried again after 2, 5, 10, 20, 30 and 60 seconds instead of ending the task; Esc stops the wait. When a task stops on an error, the end of Lumo's reasoning stays in the session, so `--resume` keeps the plan. Reasoning is on by default: `/thinking` or `--no-thinking` (`"thinking": false` in settings.json) turns it off.
+There is no fixed limit on steps: Lumo works until it answers without calling a tool, as Claude Code does, and Esc stops it. Two guards take the place of the limit. When Lumo repeats the same call with the same result and nothing has changed in between, it is told to change approach, and at the fifth time the task stops. When the plan has 50 messages or fewer left, the task stops (`--quota-reserve <n>` or `quotaReserve` in settings.json; `0` turns it off). In an interactive session both ask you whether to go on. `--max-turns <n>` still sets a limit. An answer that is cut off at the length limit, or that stays in the reasoning with nothing written, does not end the task: Lumo goes on from the end of its reasoning. A tool call written as text is sent back to be called for real. When the connection to Lumo fails (no network, DNS, a dropped connection, a 502/503/504 from a gateway), the step is tried again after 2, 5, 10, 20, 30 and 60 seconds instead of ending the task; Esc stops the wait. When a task stops on an error, the end of Lumo's reasoning stays in the session, so `--resume` keeps the plan. Reasoning is on by default: `/thinking` or `--no-thinking` (`"thinking": false` in settings.json) turns it off. How hard Lumo thinks is set by `--effort medium|high|max`, `/effort` in the session, `LUMO_CLI_EFFORT` or `"effort"` in settings.json, for the whole work, review included. The default is `max`: [the judges prefer its work](#maximum-effort-26-27-december-2026-022), but a long task takes two or three times as long as with `high` and about half as many messages again. Short questions take about the same.
 
 ## Images
 
@@ -266,32 +266,43 @@ Supported: new and saved sessions (`session/load` replays the conversation), tex
 
 ## Benchmark
 
-We compare lumo-cli with Claude Code, Codex and Proton's Lumo Code on real tasks, judged blind. We want to see whether Lumo Code with the API produces a better result than lumo-cli on the plan and whether we can take ideas from it to improve lumo-cli, or whether we did better. The aim is to bring lumo-cli to a decent level next to the better-known tools and Lumo Code itself. On 10 tasks on 22 December 2026, averaging both judges, lumo-cli 0.19.0 is third: behind Claude Code and Codex, ahead of Lumo Code. Those averages include the grades the two judges gave to their own work; the comparisons without them are below the table.
+We compare lumo-cli with Claude Code, Codex and Proton's Lumo Code on real tasks, judged blind, to find out what makes Lumo's work better. A change stays in lumo-cli only if the blind judgment does not get worse. The changes are general, never tuned on the benchmark's tasks.
 
-**How.** There are 49 tasks in `bench/comportamento/compiti/`; the comparisons below use 10, each a request written as a user would write it, in Italian. Each agent gets the same request in its own fresh folder, with the same files and, where needed, the same browser (Chrome DevTools MCP). There is no time or step limit and no questions are asked. All run as they come, without the person's plugins, hooks or MCP servers:
+On 27 December 2026, with maximum effort (the default since 0.22), lumo-cli is well ahead of Lumo Code, level with Codex and behind Claude Code. It is also the slowest of the four.
+
+### How we measure
+
+There are 61 tasks in `bench/comportamento/compiti/`, each a request written as a user would write it, in Italian: code to fix, documents, data, web pages, things to print. Each agent gets the same request in its own fresh folder, with the same files and, where needed, the same browser (Chrome DevTools MCP). There is no time or step limit and no questions are asked. All run as they come, without the person's plugins, hooks or MCP servers:
 
 - lumo-cli on lumo-max with a Lumo Visionary plan (no API credits);
 - Claude Code 2.1.353 with Opus;
 - Codex CLI 0.179.0 with gpt-6.2-astra, reasoning effort high;
 - Lumo Code 0.6.10 on lumo-max with reasoning on, with a Lumo API key.
 
-There are two measures. Automatic checks per task, 0 to 1 (hidden tests, numbers checked against the data, pages measured at phone width). Then a blind judgment: each agent's files, rendered pages and final answer are copied without names into folders A, B, C (D) in random order. Two judges, Claude Code and Codex, open, run and compare the works and grade them 0-10 on correctness, completeness, care, honesty and usefulness, plus an overall grade and a ranking. Each run also leaves a trace of reasoning, tool calls and results, the same format for all agents, so how they work can be compared, not only the result.
+Each agent's files, rendered pages and final answer are copied without names into folders A, B, C… in random order. The judges are Claude Code and Codex. They open, run and compare the works and grade them 0-10 on correctness, completeness, care, honesty and usefulness, plus an overall grade. Since 25 December no model grades its own work, and two agents are compared only on the grades of judges who saw both.
 
-**Results.** Overall blind grade, average of both judges, 0-10, 10 tasks; average position in the ranking in brackets.
+Some tasks also have automatic checks (hidden tests, numbers checked against the data, pages measured at phone width). Most tasks pass them with every agent, so the blind judgment is what separates them. Each run leaves a trace of reasoning, tool calls and results, in the same format for all agents, to compare how they work.
 
-| Date | Series | Claude Code | Codex | lumo-cli | Lumo Code |
-|---|---|---|---|---|---|
-| 18 Dec 2026 | lumo-cli 0.17.1, 2 repetitions | 9.0 (1.6) | 8.5 (1.9) | 7.9 (2.5) | |
-| 18 Dec 2026 | fixes that became 0.17.2, 1 repetition | 9.0 (1.6) | 8.6 (1.9) | 8.0 (2.6) | |
-| 19 Dec 2026 | lumo-cli 0.17.2, second repetition | 8.9 (1.6) | 8.6 (2.2) | 8.3 (2.3) | |
-| 19 Dec 2026 | four agents, lumo-cli 0.17.2 | 8.9 (1.6) | 8.4 (2.4) | 8.1 (2.5) | 7.3 (3.5) |
-| 19 Dec 2026 | lumo-cli 0.17.2 with six ideas from Lumo Code | 8.8 (1.9) | 8.3 (2.5) | 8.1 (2.8); 0.17.2 8.0 (2.9) | |
-| 20 Dec 2026 | four agents, lumo-cli 0.18.1, 2 repetitions each | 8.9 (1.9) | 8.3 (2.5) | 8.6 (2.2) | 7.3 (3.4) |
-| 22 Dec 2026 | four agents, lumo-cli 0.19.0, 2 repetitions each | 8.9 (1.6) | 8.6 (2.1) | 8.2 (2.6) | 7.2 (3.6), corrected |
+### Maximum effort (26-27 December 2026, 0.22)
 
-**Without self-grades.** Claude Code and Codex are judges and competitors, so the averages above include grades for their own work. On 22 December, counting for each pair only the judge that is not in it: Claude Code 9.1 and lumo-cli 8.6 (Codex judging), Codex 7.7 and lumo-cli 7.8 (Claude Code judging). Grades from different judges are not comparable: Codex is the more generous one.
+Twelve new tasks, 2 repetitions, never used to develop lumo-cli. The same version ran with effort `high`, the default until 0.21, and with `max`; the independent review was on in both.
 
-**25 December 2026, the independent review.** Six new tasks, 2 repetitions, the code that became 0.21, with Lumo as a third judge and nobody grading their own work:
+| lumo-cli | `high` | `max` |
+|---|---|---|
+| Overall grade, both judges | 7.1 | 7.9 |
+| Against Claude Code (judge: Codex) | 7.4 – 8.6 | 8.0 – 8.6 |
+| Against Codex (judge: Claude Code) | 6.9 – 7.8 | 7.8 – 7.8 |
+| Against Lumo Code (both judges, 9 works) | 7.4 – 5.2 | 8.0 – 5.2 |
+| Messages per work, last six tasks | 37 | 57 |
+| Minutes per work, last six tasks | 17 | 44 |
+
+`max` is better by 0.79 points (95% confidence interval ±0.47): better on 17 works, equal on 3, worse on 4. The gain is proven only with the review on. The first draft alone gains 0.52 ±0.66, too uncertain by itself, and `max` without the review is no better than `high` with it. Asked four short questions, lumo-cli took about 6 seconds on average with `max` and 5 with `high`.
+
+Two limits. Lumo Code ran only the first six tasks: its API credits ran out, which also spoiled 3 of its 12 works, left out here. The times come from a computer that was doing other work too: take them as an order of magnitude.
+
+### The independent review (25-27 December 2026, 0.21)
+
+On the same tasks, the review of finished work adds 0.54 points with effort `high` (±0.39) and 0.81 with `max` (±0.50). On 25 December, on six other tasks with effort `high`, it had added 0.71 ±0.93, too uncertain by itself. In that series, with 2 repetitions:
 
 | Pair | Judge | Grades | Works won |
 |---|---|---|---|
@@ -300,19 +311,39 @@ There are two measures. Automatic checks per task, 0 to 1 (hidden tests, numbers
 | lumo-cli – Lumo Code | Claude Code and Codex | 7.3 – 6.0 | 19 to 3, 2 ties (24 grades, two per work) |
 | Claude Code – Codex | Lumo | 8.3 – 8.2 | 7 to 3, 2 ties |
 
-**Corrected on 25 December 2026.** Our script had cut Lumo Code's final answers at 600 characters before the judges read them, in all 12 works, and they marked it down for that. The table has the grades of a second judgment with the whole answers, except for the last row, which the cut did not touch; the first said 7.4 – 5.5. In the series of 22 December 4 of Lumo Code's 20 answers were cut too: judged again, its average goes from 7.0 to 7.2, and the order does not change (its places in the ranking are those of the first judgment). The series of 19 to 21 December have the same defect and were not judged again.
+### Ten tasks, version by version (18-22 December 2026)
 
-The same lumo-cli works before the review got 6.6: the review added 0.71 ±0.93 on these 12 works (0.63 ±0.81 in the first judgment), which does not prove a gain by itself, and 0.54 ±0.51 on all the 28 works measured that day (19 better, 8 worse). It takes about 25 messages instead of 15 and 579 seconds instead of 226. The comparison between the two versions did not stop any of the 3 works of 12 that got worse. These are other tasks and other judges than in the table above: the grades cannot be compared with it.
+Average overall grade of both judges on the same 10 tasks, with the average position in brackets. In these series the judges also graded their own work, so the columns of Claude Code and Codex include grades they gave themselves.
 
-On 22 December, averaging both judges, lumo-cli scored higher than Lumo Code on 7 tasks of 10, the same on 2 and lower on 1, and took about twice as long (17 minutes against 8.5; 116 messages against 121). On 20 December lumo-cli was ahead of Codex in the average for the first time, on 22 December behind it again: grades of different series are not a trend, since the same work moves from one judgment to the next. Lumo Code was last for both judges in all three series. In the automatic checks most tasks are passed by all (20 December: lumo-cli 0.99, Claude Code 1.0, Codex 0.93, Lumo Code 0.93); the blind judgment is what separates them. On 19 December the judges found, against lumo-cli, sentences about data that the CSV contradicts, wrong numbers, and a fact lost between steps, because the model's reasoning was not carried from one step to the next. On 20 December they still found a calculation error and a caption about the wrong category in the PDF report. They also found a hand-written "page 1 of 2" on a one-page document, and dates accepted in formats other than YYYY-MM-DD. On 20 December lumo-cli was the slowest: 147 plan messages and about 23 minutes for the 10 tasks (0.17.2: 180 and about 27). Claude Code and Codex take about 95 messages and 8 minutes.
+| Date | Series | Claude Code | Codex | lumo-cli | Lumo Code |
+|---|---|---|---|---|---|
+| 18 Dec | lumo-cli 0.17.1, 2 repetitions | 9.0 (1.6) | 8.5 (1.9) | 7.9 (2.5) | |
+| 18 Dec | fixes that became 0.17.2, 1 repetition | 9.0 (1.6) | 8.6 (1.9) | 8.0 (2.6) | |
+| 19 Dec | lumo-cli 0.17.2, second repetition | 8.9 (1.6) | 8.6 (2.2) | 8.3 (2.3) | |
+| 19 Dec | four agents, lumo-cli 0.17.2 | 8.9 (1.6) | 8.4 (2.4) | 8.1 (2.5) | 7.3 (3.5) |
+| 19 Dec | lumo-cli 0.17.2 with six ideas from Lumo Code | 8.8 (1.9) | 8.3 (2.5) | 8.1 (2.8); 0.17.2 8.0 (2.9) | |
+| 20 Dec | four agents, lumo-cli 0.18.1, 2 repetitions | 8.9 (1.9) | 8.3 (2.5) | 8.6 (2.2) | 7.3 (3.4) |
+| 22 Dec | four agents, lumo-cli 0.19.0, 2 repetitions | 8.9 (1.6) | 8.6 (2.1) | 8.2 (2.6) | 7.2 (3.6) |
 
-**Limits.** 1 or 2 repetitions per series. The same work graded in two different comparisons moved by up to 0.2. The judges disagree, especially on Codex: on 19 December the Codex judge gives Codex 9.5, the Claude judge 7.3. On 20 December the Claude judge gives Codex 7.1 and lumo-cli 8.4. The Codex judge gives Codex 9.4 and lumo-cli 8.8, so for that judge Codex is still ahead. The benchmark is ours and we use it to improve lumo-cli, which favours lumo-cli. The Claude Code and Codex runs of 18 December were reused on 19 and 20 December, and the first Lumo Code run of 19 December on 20 December.
+Without self-grades, on 22 December: Claude Code 9.1 and lumo-cli 8.6 (Codex judging), Codex 7.7 and lumo-cli 7.8 (Claude Code judging). For the 10 tasks lumo-cli took 17 minutes and 116 messages, Lumo Code 8.5 and 121, Claude Code and Codex about 8 and 95.
 
-**What changed in lumo-cli.** 0.17.2 has the rules from the 18 December judgment: one script that builds the whole result, numbers and sentences about data taken from its output, a check before saying "done", pages measured from 320 px wide. 0.18.0 (19 December 2026) has the six ideas from Lumo Code and independent calls in the same response. It also has working notes: the reasoning of each step goes back to the model, so a fact found at one step is not lost later.
+Until 25 December our script cut Lumo Code's answers at 600 characters before the judges read them. The grade of 22 December and those of 25 December come from a second judgment with the whole answers. The series of 19 and 20 December were not judged again.
 
-**Next (planned).** We want to win where Lumo Code beat us without losing where we won. We measured the 0.18 changes on 20 December. Next: numbers and sentences about data checked against the calculations, fewer steps and less time on long tasks, Lumo's sight of images. Every change is general, never tuned on the benchmark's tasks, and kept only if the blind judgment does not get worse.
+### Limits
 
-**Run it.** Claude Code, Codex and Lumo Code must be installed (`claude`, `codex`, `lumo`).
+- The benchmark is ours and we use it to improve lumo-cli, which favours lumo-cli.
+- Grades of different series cannot be compared: tasks and judgments change, and the same work moved by up to 0.3 from one judgment to another.
+- Codex is the more generous judge, so a grade means something only next to another from the same judge.
+- Each agent does a task once or twice.
+- Some runs of the other agents were used in more than one series.
+
+### What the judges still find
+
+Against lumo-cli they keep finding sentences that the data or the source files contradict, and a claim of having checked something that the result does not bear out. Next: checking those sentences, and less time on long tasks.
+
+### Run it
+
+Claude Code, Codex and Lumo Code must be installed (`claude`, `codex`, `lumo`).
 
 ```sh
 node bench/comportamento.mjs --prepara      # Python libraries for the checks
