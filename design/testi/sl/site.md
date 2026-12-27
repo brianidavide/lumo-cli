@@ -320,7 +320,7 @@ Ko uporabite ključ, vrstica stanja prikazuje porabo dobroimetja za API v tej se
 
 ## quota.rounds
 
-V paketu vsak krog porabi eno sporočilo. To velja tudi za vsak korak podagenta. Samodejni naslov porabi eno sporočilo Lite. Samodejne naslove izklopite z `--no-title`. Preostalo kvoto paketa preverite z `/limits`.
+V paketu vsak krog porabi eno sporočilo. To velja tudi za vsak korak podagenta. Samodejni naslov porabi eno sporočilo Lite. Samodejne naslove izklopite z `--no-title`. Preostalo kvoto paketa preverite z `/limits`. Lumo privzeto sklepa z največjim naporom. Za hitrejše delo in manj sporočil vnesite `/effort high`.
 
 Lumo uporablja orodja, dokler ne more odgovoriti. Število korakov privzeto ni omejeno. Lumo se ustavi ob petem enakem klicu z enakim rezultatom ali ko število preostalih sporočil v paketu doseže rezervo (privzeto 50) ali pade pod njo. V interaktivni seji CLI vpraša, ali naj nadaljuje. Rezervo nastavite z `--quota-reserve <n>`, največje število korakov pa z `--max-turns <n>`.
 
@@ -346,30 +346,18 @@ Tabela primerja povprečne ocene pri slepem ocenjevanju in povprečne uvrstitve 
 
 ## benchmark.results
 
-Vsak agent v novi mapi dobi isto zahtevo in iste datoteke. Čas in število korakov nista omejena. Samodejna preverjanja so odvisna od naloge. Med drugim vključujejo izvajanje skritih testov in merjenje strani pri širini zaslona telefona. Claude Code in Codex vsak zase pregledata anonimizirane izdelke v naključnem vrstnem redu, jih ocenita od 0 do 10 in jih razvrstita. Pri vsaki izvedbi se zabeležijo tudi sklepanje agenta, klici orodij in njihovi rezultati.
-
 | Agent | Slepa ocena (0–10) | Povprečna uvrstitev | Model in dostop |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8,9 | 1,9 | Opus |
-| lumo-cli 0.18.1 | 8,6 | 2,2 | `lumo-max`, Lumo plan |
-| Codex CLI 0.179.0 | 8,3 | 2,5 | gpt-6.2-astra, effort high |
-| Lumo Code 0.6.10 (Proton) | 7,3 | 3,4 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8,7 | 2,0 | Opus |
+| Codex CLI 0.179.0 | 8,6 | 2,2 | gpt-6.2-astra, effort high |
+| lumo-cli 0.22.0 | 8,4 | 2,6 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7,4 | 3,3 | `lumo-max`, Lumo API key |
 
-V primerjavi 20. decembra 2026 je vsak agent vsako od desetih nalog opravil dvakrat. Po povprečju ocen obeh ocenjevalcev se je lumo-cli uvrstil na drugo mesto, za Claude Code ter pred Codex in Lumo Code. Tokrat je prvič prehitel Codex. V primerjavi treh agentov je lumo-cli 0.17.1 dobil povprečno oceno 7,9, različica 0.17.2 pa oceno 8,0 in ob ponovitvi 8,3. V primerjavi štirih agentov je različica 0.17.2 dobila oceno 8,1, različica 0.18.1 pa 8,6.
-
-Ocenjevalca sta v izdelkih lumo-cli našla napačno povprečje v poročilu, opis z napačno kategorijo in številke, zapisane neposredno v kodi nadzorne plošče. Za deset nalog je lumo-cli potreboval približno 23 minut in je ostal najpočasnejši. Claude Code je agentu lumo-cli dal višjo oceno kot agentu Codex (8,4 proti 7,1). Codex je sebe ocenil višje kot lumo-cli (9,4 proti 8,8). V primerjavi so ponovno uporabili rezultate obeh izvedb za vsakega od agentov Claude Code in Codex z 18. decembra ter ene izvedbe Lumo Code z 19. decembra.
-
-[Celoten opis postopka in rezultati primerjave](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+[Celoten opis postopka in rezultati primerjave](https://github.com/brianidavide/lumo-cli/blob/main/README.md#benchmark)
 
 ## benchmark.roadmap.title
 
 Načrt preizkusov
-
-## benchmark.roadmap
-
-Od različice 0.17.2 lumo-cli preveri rezultat, preden sporoči, da je delo končano, in meri strani pri širinah od 320 slikovnih pik naprej. Različica 0.18 med koraki hrani delovne zapiske, neodvisne klice orodij združi v enem odgovoru in opozarja na ponavljajoče se klice.
-
-Projekt načrtuje preverjanje številk in trditev o podatkih z izračuni, manj korakov in krajši čas pri dolgih nalogah ter izboljšave pri tem, kako Lumo bere slike. Projekt sprememb nikoli ne prilagaja nalogam preizkusa. Splošne spremembe obdrži le, če slepe ocene ostanejo enake ali se izboljšajo.
 
 ## faq.title
 
@@ -499,7 +487,7 @@ Omejitve
 
 ## benchmark.method.limit
 
-Ocenjevalca sta tudi tekmovala in ocenila tudi svoje delo, vsak agent pa je imel le malo poskusov.
+Ocenjevalca tudi sama sodelujeta v primerjavi. Nobeden ne ocenjuje svojega dela: manjkajoča ocena je ocenjena na podlagi ocene drugega. Vsak agent je imel le malo poskusov.
 
 ## benchmark.tasks.title
 
@@ -579,19 +567,19 @@ Kje lumo-cli zaostaja
 
 ## benchmark.loses.1
 
-Poročilo o stroških je navedlo napačno povprečje in pripisalo trend napačni kategoriji.
+Pri nalogah s kodo je lumo-cli spremenil tudi vedenje, za katero nihče ni zahteval spremembe.
 
 ## benchmark.loses.2
 
-Nadzorna plošča je brez navodil odstranila »podvojene« prodajne vrstice.
+Uvoz bančnih nakazil je sprejel napačno zapisane zneske, na primer »12 50,00«.
 
 ## benchmark.loses.3
 
-Koda za naročila je sprejela časovne žige brez časovnega pasu.
+Eno poročilo o stroških je navedlo napačen odstotek, drugo je 83-odstotno rast označilo za podvojitev.
 
 ## benchmark.loses.4
 
-Za serijo nalog je lumo-cli porabil največ časa.
+lumo-cli je potreboval precej več časa kot drugi in porabil več sporočil.
 
 ## benchmark.roadmap.state.done
 
@@ -604,6 +592,10 @@ V teku
 ## benchmark.roadmap.numbers
 
 Preveriti številke in trditve v poročilih z izračuni.
+
+## benchmark.roadmap.review
+
+Pregled končanega dela in sklepanje z največjim naporom.
 
 ## benchmark.roadmap.steps
 
@@ -619,7 +611,7 @@ Načrtovano
 
 ## benchmark.roadmap.details
 
-Zaznati neveljavne datume v kodi in manjkajoče sloge naslovov v dokumentih.
+Spremembe kode omejiti na zahtevano.
 
 ## start.first
 
@@ -859,7 +851,7 @@ Ocene različic lumo-cli
 
 ## benchmark.history.note
 
-Ocenjevalca sta vsako različico ocenila na slepo v ločeni seriji, ocene za isto delo pa so se med serijami razlikovale za največ dve desetinki točke.
+Ocenjevalca sta vsako različico ocenila na slepo v ločeni seriji, ocene za isto delo pa so se med serijami razlikovale za največ tri desetinke točke.
 
 ## faq.limits.question
 

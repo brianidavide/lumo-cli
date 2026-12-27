@@ -268,7 +268,7 @@ Supported: new and saved sessions (`session/load` replays the conversation), tex
 
 We compare lumo-cli with Claude Code, Codex and Proton's Lumo Code on real tasks, judged blind, to find out what makes Lumo's work better. A change stays in lumo-cli only if the blind judgment does not get worse. The changes are general, never tuned on the benchmark's tasks.
 
-On 27 December 2026, with maximum effort (the default since 0.22), lumo-cli is well ahead of Lumo Code, level with Codex and behind Claude Code. It is also the slowest of the four.
+On 27 December 2026, with maximum effort (the default since 0.22), lumo-cli is ahead of Lumo Code, close to Codex and behind Claude Code. On tasks that change existing code it comes last, behind Lumo Code too, because its review adds changes nobody asked for. It is also by far the slowest of the four.
 
 ### How we measure
 
@@ -311,9 +311,11 @@ On the same tasks, the review of finished work adds 0.54 points with effort `hig
 | lumo-cli – Lumo Code | Claude Code and Codex | 7.3 – 6.0 | 19 to 3, 2 ties (24 grades, two per work) |
 | Claude Code – Codex | Lumo | 8.3 – 8.2 | 7 to 3, 2 ties |
 
-### Ten tasks, version by version (18-22 December 2026)
+The review does harm on code. On the three code tasks of the ten below, the judges graded the work before and after it (0.22, effort `max`, 2 repetitions). In this separate judgment it went from 8.8 to 7.1. It was worse in 9 grades of 12, equal in 3 and never better. In five of the six works the review made the changes larger, up to five times as many lines.
 
-Average overall grade of both judges on the same 10 tasks, with the average position in brackets. In these series the judges also graded their own work, so the columns of Claude Code and Codex include grades they gave themselves.
+### Ten tasks, version by version (18-27 December 2026)
+
+Average overall grade of both judges on the same 10 tasks, with the average position in brackets. Until 22 December the judges also graded their own work, so the columns of Claude Code and Codex include grades they gave themselves. On 27 December they did not. The missing grade is estimated from the other judge's, moved by 0.65, the average gap between the two judges on the works both graded.
 
 | Date | Series | Claude Code | Codex | lumo-cli | Lumo Code |
 |---|---|---|---|---|---|
@@ -324,8 +326,20 @@ Average overall grade of both judges on the same 10 tasks, with the average posi
 | 19 Dec | lumo-cli 0.17.2 with six ideas from Lumo Code | 8.8 (1.9) | 8.3 (2.5) | 8.1 (2.8); 0.17.2 8.0 (2.9) | |
 | 20 Dec | four agents, lumo-cli 0.18.1, 2 repetitions | 8.9 (1.9) | 8.3 (2.5) | 8.6 (2.2) | 7.3 (3.4) |
 | 22 Dec | four agents, lumo-cli 0.19.0, 2 repetitions | 8.9 (1.6) | 8.6 (2.1) | 8.2 (2.6) | 7.2 (3.6) |
+| 27 Dec | four agents, lumo-cli 0.22.0, 2 repetitions | 8.7 (2.0) | 8.6 (2.2) | 8.4 (2.6) | 7.4 (3.3) |
 
-Without self-grades, on 22 December: Claude Code 9.1 and lumo-cli 8.6 (Codex judging), Codex 7.7 and lumo-cli 7.8 (Claude Code judging). For the 10 tasks lumo-cli took 17 minutes and 116 messages, Lumo Code 8.5 and 121, Claude Code and Codex about 8 and 95.
+Grades actually given, without self-grades and estimates:
+
+| Judge | lumo-cli version | Other agent | lumo-cli | Lumo Code |
+|---|---|---|---|---|
+| Codex | 0.19.0 | Claude Code 9.1 | 8.6 | 7.6 |
+| Codex | 0.22.0 | Claude Code 9.0 | 8.7 | 7.8 |
+| Claude Code | 0.19.0 | Codex 7.7 | 7.8 | 6.7 |
+| Claude Code | 0.22.0 | Codex 8.3 | 8.1 | 7.1 |
+
+From 0.19.0 to 0.22.0 lumo-cli rose on the document (6.8 to 9.0), the web research (7.2 to 8.5) and the PDF report (8.0 to 9.0). It fell on the three code tasks (8.7 to 7.4 on average).
+
+For the 10 tasks lumo-cli 0.22.0 took 208 minutes and 264 messages, against 17 and 116 for 0.19.0. Lumo Code took 8.5 minutes and 121 messages, Claude Code and Codex about 8 and 95. On 27 December the computer was doing other work too, so the 208 minutes are an order of magnitude.
 
 Until 25 December our script cut Lumo Code's answers at 600 characters before the judges read them. The grade of 22 December and those of 25 December come from a second judgment with the whole answers. The series of 19 and 20 December were not judged again.
 
@@ -335,11 +349,11 @@ Until 25 December our script cut Lumo Code's answers at 600 characters before th
 - Grades of different series cannot be compared: tasks and judgments change, and the same work moved by up to 0.3 from one judgment to another.
 - Codex is the more generous judge, so a grade means something only next to another from the same judge.
 - Each agent does a task once or twice.
-- Some runs of the other agents were used in more than one series.
+- Some runs of the other agents were used in more than one series: on 27 December only lumo-cli ran again, against the others' runs already used on 22 December.
 
 ### What the judges still find
 
-Against lumo-cli they keep finding sentences that the data or the source files contradict, and a claim of having checked something that the result does not bear out. Next: checking those sentences, and less time on long tasks.
+Against lumo-cli they keep finding sentences that the data or the source files contradict, such as an 83% rise called a doubling. In code they find changes outside the request, and a bank transfer import that accepts malformed amounts such as `12 50,00`. Next: keeping code changes within the request, checking the sentences about data, and less time on long tasks.
 
 ### Run it
 

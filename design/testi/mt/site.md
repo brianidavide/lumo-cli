@@ -320,7 +320,7 @@ Meta tuża ċavetta, il-linja tal-istatus turi l-krediti tal-API li ntużaw fis-
 
 ## quota.rounds
 
-Bil-pjan, kull ċiklu juża messaġġ wieħed. Dan jgħodd ukoll għal kull pass ta’ sottoaġent. Kull titlu awtomatiku jiswa messaġġ wieħed ta’ Lite. Uża `--no-title` biex taqbeż it-titli. Daħħal `/limits` biex tara l-bilanċ tal-pjan.
+Bil-pjan, kull ċiklu juża messaġġ wieħed. Dan jgħodd ukoll għal kull pass ta’ sottoaġent. Kull titlu awtomatiku jiswa messaġġ wieħed ta’ Lite. Uża `--no-title` biex taqbeż it-titli. Daħħal `/limits` biex tara l-bilanċ tal-pjan. Lumo jirraġuna bl-akbar sforz b’mod awtomatiku. Għal xogħol aktar mgħaġġel u inqas messaġġi, daħħal `/effort high`.
 
 Lumo juża l-għodod sakemm ikun jista’ jwieġeb. Ma hemmx limitu prestabbilit għall-għadd ta’ passi. Lumo jieqaf mal-ħames sejħa identika li tagħti l-istess riżultat. Jieqaf ukoll meta l-għadd ta’ messaġġi li fadal fil-pjan jinżel sal-livell tar-riżerva jew taħtu. Ir-riżerva prestabbilita hija ta’ 50 messaġġ. F’sessjoni interattiva Lumo jistaqsik jekk tridx tkompli. Issettja r-riżerva b’`--quota-reserve <n>` jew il-limitu tal-passi b’`--max-turns <n>`.
 
@@ -346,30 +346,18 @@ It-tabella tqabbel erba’ aġenti skont il-marka medja mogħtija bla ma jkun ma
 
 ## benchmark.results
 
-Kull aġent jirċievi l-istess talba u l-istess fajls f’folder ġdid, bla limitu ta’ ħin jew ta’ passi. Il-kontrolli awtomatiċi jvarjaw skont il-kompitu. Fosthom hemm testijiet moħbija u kejl tal-paġni fil-wisa’ ta’ skrin tat-telefon. Claude Code u Codex jeżaminaw ir-riżultati separatament, f’ordni każwali u bla ma jkunu jafu ta’ min huma. Kull wieħed jagħti marka minn 0 sa 10 u jikklassifika r-riżultati. F’kull prova jiġu rreġistrati wkoll ir-raġunament tal-aġent, is-sejħiet lill-għodod u r-riżultati tagħhom.
-
 | Aġent | Marka fuq xogħol anonimu (0–10) | Pożizzjoni medja | Mudell u aċċess |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8.9 | 1.9 | Opus |
-| lumo-cli 0.18.1 | 8.6 | 2.2 | `lumo-max`, Lumo plan |
-| Codex CLI 0.179.0 | 8.3 | 2.5 | gpt-6.2-astra, effort high |
-| Lumo Code 0.6.10 (Proton) | 7.3 | 3.4 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8.7 | 2.0 | Opus |
+| Codex CLI 0.179.0 | 8.6 | 2.2 | gpt-6.2-astra, effort high |
+| lumo-cli 0.22.0 | 8.4 | 2.6 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7.4 | 3.3 | `lumo-max`, Lumo API key |
 
-Fit-tqabbil tal-20 ta’ Diċembru 2026, kull aġent għamel kull wieħed mill-għaxar kompiti darbtejn. Skont il-medja tal-marki taż-żewġ evalwaturi, lumo-cli ġie t-tieni, wara Claude Code u qabel Codex u Lumo Code. Din kienet l-ewwel darba li lumo-cli ġie qabel Codex. Fit-tqabbil bejn tliet aġenti, lumo-cli 0.17.1 kiseb medja ta’ 7.9 u l-verżjoni 0.17.2 kisbet 8.0, imbagħad 8.3 fit-tieni prova. Fit-tqabbil bejn erba’ aġenti, il-verżjoni 0.17.2 kisbet 8.1 u l-verżjoni 0.18.1 kisbet 8.6.
-
-L-evalwaturi sabu medja żbaljata fir-rapport ta’ lumo-cli, didaskalija li semmiet il-kategorija żbaljata u ċifri miktuba direttament fil-kodiċi tal-pannell. B’madwar 23 minuta għal kull għaxar kompiti, lumo-cli baqa’ l-aktar aġent bil-mod. Claude Code ta 8.4 lil lumo-cli u 7.1 lil Codex. Codex ta 9.4 lilu nnifsu u 8.8 lil lumo-cli. Għal dan it-tqabbil reġgħu ntużaw iż-żewġ provi li kull wieħed minn Claude Code u Codex għamel fit-18 ta’ Diċembru, kif ukoll prova waħda ta’ Lumo Code mid-19 ta’ Diċembru.
-
-[Il-metodu u r-riżultati sħaħ tat-tqabbil](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+[Il-metodu u r-riżultati sħaħ tat-tqabbil](https://github.com/brianidavide/lumo-cli/blob/main/README.md#benchmark)
 
 ## benchmark.roadmap.title
 
 Pjan ta’ ħidma
-
-## benchmark.roadmap
-
-Il-verżjoni 0.17.2 żiedet kontrolli qabel ma l-aġent jgħid li lesta x-xogħol, kif ukoll kejl tal-paġni minn wisa’ ta’ 320 pixel ’il fuq. Il-verżjoni 0.18 iżżomm in-noti tax-xogħol minn pass għal ieħor, tiġbor sejħiet indipendenti lill-għodod fi tweġiba waħda u twissi meta s-sejħiet jirrepetu ruħhom.
-
-Il-proġett beħsiebu jqabbel iċ-ċifri u l-istqarrijiet dwar id-data mal-kalkoli, inaqqas l-għadd ta’ passi u l-ħin meħtieġ għal kompiti twal, u jtejjeb il-mod kif Lumo jaqra l-immaġnijiet. Il-proġett qatt ma jadatta l-bidliet għall-kompiti tat-tqabbil. Iżomm bidliet ta’ applikazzjoni ġenerali biss jekk il-marki mogħtija bla ma jkun magħruf l-awtur jibqgħu l-istess jew jitjiebu.
 
 ## faq.title
 
@@ -499,7 +487,7 @@ Limiti
 
 ## benchmark.method.limit
 
-Iż-żewġ evalwaturi kkompetew u taw grad lil xogħolhom ukoll, u kull aġent għamel ftit provi biss.
+Iż-żewġ evalwaturi jieħdu sehem ukoll fit-tqabbil. L-ebda wieħed ma jagħti marka lil xogħlu: il-marka nieqsa hija stmata minn dik tal-ieħor. Kull aġent għamel ftit provi biss.
 
 ## benchmark.tasks.title
 
@@ -579,19 +567,19 @@ Fejn jitlef lumo-cli
 
 ## benchmark.loses.1
 
-Ir-rapport tal-ispejjeż ta medja żbaljata u attribwixxa xejra lill-kategorija żbaljata.
+Fil-kompiti tal-kodiċi, lumo-cli biddel ukoll imġiba li ħadd ma kien talab li tinbidel.
 
 ## benchmark.loses.2
 
-Il-pannell neħħa ringieli tal-bejgħ “duplikati” mingħajr struzzjonijiet.
+L-importazzjoni tat-trasferimenti bankarji aċċettat ammonti miktuba ħażin bħal “12 50,00”.
 
 ## benchmark.loses.3
 
-Il-kodiċi tal-ordnijiet aċċetta marki tal-ħin mingħajr żona tal-ħin.
+Rapport wieħed tal-ispejjeż ta perċentwal żbaljat, u ieħor sejjaħ żieda ta’ 83% irduppjar.
 
 ## benchmark.loses.4
 
-Fis-sensiliet ta’ kompiti, lumo-cli ħa l-iktar ħin.
+lumo-cli ħa ħafna aktar ħin mill-oħrajn u uża aktar messaġġi.
 
 ## benchmark.roadmap.state.done
 
@@ -604,6 +592,10 @@ Għaddej
 ## benchmark.roadmap.numbers
 
 Ivverifika ċ-ċifri u l-istqarrijiet tar-rapport mal-kalkoli.
+
+## benchmark.roadmap.review
+
+Reviżjoni tax-xogħol lest u raġunament bl-akbar sforz.
 
 ## benchmark.roadmap.steps
 
@@ -619,7 +611,7 @@ Ippjanat
 
 ## benchmark.roadmap.details
 
-Sib dati invalidi fil-kodiċi u stili nieqsa mill-intestaturi tad-dokumenti.
+Żomm il-bidliet fil-kodiċi f’dak li ntalab.
 
 ## start.first
 
@@ -859,7 +851,7 @@ Marki tal-verżjonijiet ta’ lumo-cli
 
 ## benchmark.history.note
 
-L-evalwaturi taw marka lil kull verżjoni f’serje għaliha mingħajr ma kienu jafu min għamel ix-xogħol, u l-marki għall-istess xogħol varjaw sa żewġ deċimi ta’ punt bejn serje u oħra.
+L-evalwaturi taw marka lil kull verżjoni f’serje għaliha mingħajr ma kienu jafu min għamel ix-xogħol, u l-marki għall-istess xogħol varjaw sa tliet deċimi ta’ punt bejn serje u oħra.
 
 ## faq.limits.question
 

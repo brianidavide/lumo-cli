@@ -320,7 +320,7 @@ Le heochair, taispeánann an líne stádais na creidiúintí API a caitheadh sa 
 
 ## quota.rounds
 
-Má tá plean in úsáid agat, ídítear teachtaireacht amháin in aghaidh gach babhta, gach céim de chuid foghníomhaire san áireamh. Cosnaíonn teideal uathoibríoch teachtaireacht Lite amháin. Úsáid `--no-title` chun na teidil sin a fhágáil ar lár. Cuir isteach `/limits` chun iarmhéid an phlean a sheiceáil.
+Má tá plean in úsáid agat, ídítear teachtaireacht amháin in aghaidh gach babhta, gach céim de chuid foghníomhaire san áireamh. Cosnaíonn teideal uathoibríoch teachtaireacht Lite amháin. Úsáid `--no-title` chun na teidil sin a fhágáil ar lár. Cuir isteach `/limits` chun iarmhéid an phlean a sheiceáil. De réir réamhshocraithe, réasúnaíonn Lumo leis an iarracht is mó. Le haghaidh obair níos tapúla agus níos lú teachtaireachtaí, cuir isteach `/effort high`.
 
 Úsáideann Lumo uirlisí go dtí gur féidir leis freagra a thabhairt. De réir réamhshocraithe, níl teorainn le líon na gcéimeanna. Stopann sé má dhéantar an glao céanna den chúigiú huair agus má fhaightear an toradh céanna. Stopann sé freisin má bhíonn líon na dteachtaireachtaí atá fágtha ar an bplean cothrom leis an gcúlchiste (50 de réir réamhshocraithe) nó faoina bhun. I seisiún idirghníomhach, fiafraíonn an CLI díot ar mhaith leat leanúint ar aghaidh. Socraigh an cúlchiste le `--quota-reserve <n>` nó cuir teorainn le líon na gcéimeanna le `--max-turns <n>`.
 
@@ -346,30 +346,18 @@ Léiríonn an tábla meánghrád an mheasúnaithe dhaill agus meánáit gach cea
 
 ## benchmark.results
 
-Faigheann gach gníomhaire an t-iarratas céanna agus na comhaid chéanna i bhfillteán nua. Níl teorainn ama ná teorainn le líon na gcéimeanna. Braitheann na seiceálacha uathoibríocha ar an tasc. Mar shampla, ritear tástálacha folaithe nó tomhaistear leathanaigh ar leithead scáileáin fóin. Scrúdaíonn Claude Code agus Codex na torthaí anaithnidithe in ord randamach, gach ceann acu ar leith. Tugann siad gráid ó 0 go 10 agus cuireann siad na torthaí in ord fiúntais. I ngach rith, taifeadtar réasúnaíocht an ghníomhaire, na glaonna ar uirlisí agus na torthaí.
-
 | Gníomhaire | Grád sa mheasúnú dall (0–10) | Meánáit | Samhail agus rochtain |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8.9 | 1.9 | Opus |
-| lumo-cli 0.18.1 | 8.6 | 2.2 | `lumo-max`, Lumo plan |
-| Codex CLI 0.179.0 | 8.3 | 2.5 | gpt-6.2-astra, effort high |
-| Lumo Code 0.6.10 (Proton) | 7.3 | 3.4 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8.7 | 2.0 | Opus |
+| Codex CLI 0.179.0 | 8.6 | 2.2 | gpt-6.2-astra, effort high |
+| lumo-cli 0.22.0 | 8.4 | 2.6 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7.4 | 3.3 | `lumo-max`, Lumo API key |
 
-Sa chomparáid ar an 20 Nollaig 2026, rinne gach gníomhaire gach ceann de na deich dtasc faoi dhó. Ar mheán na ngrád ón dá mholtóir, tháinig lumo-cli sa dara háit, i ndiaidh Claude Code agus roimh Codex agus Lumo Code. Ba í seo an chéad uair a tháinig lumo-cli chun tosaigh ar Codex. Sa chomparáid idir trí ghníomhaire, fuair lumo-cli 0.17.1 meánghrád 7.9 agus fuair 0.17.2 grád 8.0, ansin 8.3 sa dara rith. Sa chomparáid idir ceithre ghníomhaire, fuair 0.17.2 grád 8.1 agus fuair 0.18.1 grád 8.6.
-
-Fuair na moltóirí meán mícheart i dtuarascáil lumo-cli. Luadh an chatagóir mhícheart sa téacs faoi fhíor agus bhí figiúirí scríofa go díreach i gcód na deaise. Ba é lumo-cli an gníomhaire ba mhoille fós. Thóg na deich dtasc thart ar 23 nóiméad air. Thug Claude Code 8.4 do lumo-cli agus 7.1 do Codex. Thug Codex 9.4 dó féin agus 8.8 do lumo-cli. Úsáideadh an dá rith a rinne Claude Code agus an dá rith a rinne Codex ar an 18 Nollaig arís, mar aon le rith amháin a rinne Lumo Code ar an 19 Nollaig.
-
-[Modhanna agus torthaí iomlána na comparáide](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+[Modhanna agus torthaí iomlána na comparáide](https://github.com/brianidavide/lumo-cli/blob/main/README.md#benchmark)
 
 ## benchmark.roadmap.title
 
 Plean oibre na comparáide
-
-## benchmark.roadmap
-
-Ó leagan 0.17.2, déanann lumo-cli seiceálacha sula ndeir sé go bhfuil an obair críochnaithe agus tomhaiseann sé leathanaigh ag leithid ó 320 picteilín ar aghaidh. Coinníonn leagan 0.18 nótaí oibre idir céimeanna, cuireann sé glaonna neamhspleácha ar uirlisí in aon fhreagra amháin agus tugann sé rabhadh má dhéantar glaonna arís.
-
-Tá sé beartaithe figiúirí agus ráitis faoi na sonraí a sheiceáil i gcoinne na ríomhanna, líon na gcéimeanna agus an t-am a chaitear ar thascanna fada a laghdú, agus feabhas a chur ar an gcaoi a léann Lumo íomhánna. Ní chuirtear athruithe in oiriúint do thascanna na comparáide riamh. Ní choinnítear athrú ginearálta ach amháin má fhanann na gráid sa mheasúnú dall mar atá nó má fheabhsaíonn siad.
 
 ## faq.title
 
@@ -499,7 +487,7 @@ Teorainneacha
 
 ## benchmark.method.limit
 
-Bhí an bheirt mholtóirí san iomaíocht agus thug siad grád dá gcuid oibre féin freisin; ní raibh ach beagán rití ag gach gníomhaire.
+Tá an bheirt mholtóirí sa chomparáid freisin. Ní thugann ceachtar acu grád dá chuid oibre féin: meastar an grád atá in easnamh ó ghrád an mholtóra eile. Ní raibh ach beagán rití ag gach gníomhaire.
 
 ## benchmark.tasks.title
 
@@ -579,19 +567,19 @@ Laigí reatha lumo-cli
 
 ## benchmark.loses.1
 
-Bhí an meán mícheart sa tuarascáil chaiteachais agus cuireadh treocht i leith na catagóire mícheart.
+I dtascanna cóid, d’athraigh lumo-cli iompar nár iarr aon duine a athrú.
 
 ## benchmark.loses.2
 
-Bhain an deais sraitheanna díolacháin «dúblacha» gan treoir.
+Ghlac iompórtáil na n-aistrithe bainc le méideanna míchumtha amhail “12 50,00”.
 
 ## benchmark.loses.3
 
-Ghlac cód na n-orduithe le stampaí ama gan chrios ama.
+Thug tuarascáil chostais amháin céatadán mícheart, agus thug ceann eile dúbailt ar mhéadú 83%.
 
 ## benchmark.loses.4
 
-Thóg lumo-cli an t-am is faide thar na sraitheanna tascanna.
+Thóg lumo-cli i bhfad níos mó ama ná na cinn eile agus d’úsáid sé níos mó teachtaireachtaí.
 
 ## benchmark.roadmap.state.done
 
@@ -604,6 +592,10 @@ Ar siúl
 ## benchmark.roadmap.numbers
 
 Seiceáil figiúirí agus maímh na tuarascála de réir na ríomhanna.
+
+## benchmark.roadmap.review
+
+Obair chríochnaithe a athbhreithniú agus réasúnú leis an iarracht is mó.
 
 ## benchmark.roadmap.steps
 
@@ -619,7 +611,7 @@ Beartaithe
 
 ## benchmark.roadmap.details
 
-Aimsigh dátaí neamhbhailí sa chód agus stíleanna ceannteidil atá in easnamh i ndoiciméid.
+Athruithe ar chód a choinneáil laistigh den mhéid a iarradh.
 
 ## start.first
 
@@ -859,7 +851,7 @@ Grád gach leagain lumo-cli
 
 ## benchmark.history.note
 
-Thug na moltóirí grád dall do gach leagan ina shraith féin, agus bhí suas le dhá dheichiú de phointe idir na gráid a fuair an obair chéanna i sraitheanna éagsúla.
+Thug na moltóirí grád dall do gach leagan ina shraith féin, agus bhí suas le thrí dheichiú de phointe idir na gráid a fuair an obair chéanna i sraitheanna éagsúla.
 
 ## faq.limits.question
 

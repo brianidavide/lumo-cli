@@ -320,7 +320,7 @@ Avec une clé, la ligne d’état indique les crédits API dépensés pendant la
 
 ## quota.rounds
 
-Avec un forfait, chaque tour consomme un message, y compris chaque étape d’un sous-agent. Chaque titre automatique coûte un message Lite. Utilisez `--no-title` pour désactiver les titres automatiques. Saisissez `/limits` pour consulter le solde de votre forfait.
+Avec un forfait, chaque tour consomme un message, y compris chaque étape d’un sous-agent. Chaque titre automatique coûte un message Lite. Utilisez `--no-title` pour désactiver les titres automatiques. Saisissez `/limits` pour consulter le solde de votre forfait. Par défaut, Lumo raisonne avec l’effort maximal. Pour aller plus vite et consommer moins de messages, saisissez `/effort high`.
 
 Lumo utilise les outils jusqu’à ce qu’il puisse répondre. Par défaut, le nombre d’étapes est illimité. Lumo s’arrête au cinquième appel identique donnant le même résultat. Il s’arrête aussi si le solde de messages du forfait atteint la réserve (50 par défaut) ou passe en dessous. En session interactive, la CLI vous demande si vous souhaitez continuer. Réglez la réserve avec `--quota-reserve <n>` ou limitez le nombre d’étapes avec `--max-turns <n>`.
 
@@ -346,30 +346,18 @@ Le tableau compare quatre agents sur dix tâches selon leur note moyenne à l’
 
 ## benchmark.results
 
-Chaque agent reçoit la même demande et les mêmes fichiers dans un nouveau dossier, sans limite de temps ni de nombre d’étapes. Les contrôles automatiques varient selon la tâche. Ils consistent par exemple à lancer des tests cachés ou à mesurer des pages à la largeur d’un écran de téléphone. Claude Code et Codex examinent chacun les résultats anonymisés dans un ordre aléatoire, leur attribuent une note de 0 à 10 et les classent. Chaque essai conserve aussi une trace du raisonnement de l’agent, de ses appels d’outils et de leurs résultats.
-
 | Agent | Note à l’aveugle (0–10) | Rang moyen | Modèle et accès |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8,9 | 1,9 | Opus |
-| lumo-cli 0.18.1 | 8,6 | 2,2 | `lumo-max`, Lumo plan |
-| Codex CLI 0.179.0 | 8,3 | 2,5 | gpt-6.2-astra, effort high |
-| Lumo Code 0.6.10 (Proton) | 7,3 | 3,4 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8,7 | 2,0 | Opus |
+| Codex CLI 0.179.0 | 8,6 | 2,2 | gpt-6.2-astra, effort high |
+| lumo-cli 0.22.0 | 8,4 | 2,6 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7,4 | 3,3 | `lumo-max`, Lumo API key |
 
-La comparaison du 20 décembre 2026 portait sur dix tâches, avec deux essais par tâche et par agent. D’après la moyenne des notes des deux juges, lumo-cli s’est classé deuxième, derrière Claude Code et devant Codex et Lumo Code. C’est la première fois qu’il devance Codex. Dans la comparaison à trois agents, lumo-cli 0.17.1 a obtenu une moyenne de 7,9 et la version 0.17.2 a obtenu 8,0, puis 8,3 lors d’un nouvel essai. Dans la comparaison à quatre agents, la version 0.17.2 a obtenu 8,1 et la version 0.18.1 a obtenu 8,6.
-
-Dans le rapport de lumo-cli, les juges ont relevé une moyenne erronée et une légende qui désignait la mauvaise catégorie. Dans le tableau de bord, des chiffres étaient inscrits en dur. Avec environ 23 minutes pour dix tâches, lumo-cli restait le plus lent. Claude Code a donné 8,4 à lumo-cli et 7,1 à Codex. Codex s’est donné 9,4 et a attribué 8,8 à lumo-cli. La comparaison a repris les deux essais du 18 décembre pour chacun des agents Claude Code et Codex, ainsi qu’un essai de Lumo Code du 19 décembre.
-
-[Méthode et résultats détaillés de la comparaison](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+[Méthode et résultats détaillés de la comparaison](https://github.com/brianidavide/lumo-cli/blob/main/README.md#benchmark)
 
 ## benchmark.roadmap.title
 
 Feuille de route
-
-## benchmark.roadmap
-
-La version 0.17.2 vérifie le travail avant de l’annoncer comme terminé et mesure les pages à partir de 320 pixels de large. La version 0.18 conserve des notes de travail d’une étape à l’autre, regroupe les appels d’outils indépendants dans une même réponse et signale les appels répétés.
-
-Le projet prévoit de vérifier les chiffres et les affirmations sur les données en les comparant aux résultats des calculs. Il prévoit aussi de réduire le nombre d’étapes et le temps consacré aux tâches longues, et d’améliorer la lecture des images par Lumo. Le projet n’adapte jamais les modifications aux tâches de la comparaison. Il ne retient les modifications de portée générale que si les notes à l’aveugle se maintiennent ou progressent.
 
 ## faq.title
 
@@ -499,7 +487,7 @@ Limites
 
 ## benchmark.method.limit
 
-Les deux juges ont participé au comparatif et noté aussi leur propre travail, avec peu d’essais par agent.
+Les deux juges participent aussi au comparatif. Aucun ne note son propre travail : la note manquante est estimée d’après celle de l’autre. Il y a eu peu d’essais par agent.
 
 ## benchmark.tasks.title
 
@@ -579,19 +567,19 @@ Où lumo-cli reste en retrait
 
 ## benchmark.loses.1
 
-Le rapport de dépenses donnait une moyenne erronée et attribuait une tendance à la mauvaise catégorie.
+Dans les tâches de code, il a aussi modifié des comportements que personne n’avait demandé de changer.
 
 ## benchmark.loses.2
 
-Des ventes jugées « en double » ont été supprimées sans consigne.
+L’import des virements acceptait des montants mal formés comme « 12 50,00 ».
 
 ## benchmark.loses.3
 
-Le code des commandes acceptait des horodatages sans fuseau horaire.
+Un rapport de dépenses donnait un pourcentage faux, un autre qualifiait de doublement une hausse de 83 %.
 
 ## benchmark.loses.4
 
-Sur la série, lumo-cli a pris le plus de temps.
+Il a mis bien plus de temps que les autres et utilisé plus de messages.
 
 ## benchmark.roadmap.state.done
 
@@ -604,6 +592,10 @@ En cours
 ## benchmark.roadmap.numbers
 
 Vérifier chiffres et conclusions des rapports à partir des calculs.
+
+## benchmark.roadmap.review
+
+Relire le travail terminé et raisonner avec l’effort maximal.
 
 ## benchmark.roadmap.steps
 
@@ -619,7 +611,7 @@ Prévu
 
 ## benchmark.roadmap.details
 
-Repérer les dates invalides du code et les titres sans style des documents.
+Limiter les modifications du code à ce qui est demandé.
 
 ## start.first
 
@@ -859,7 +851,7 @@ Notes lumo-cli par version
 
 ## benchmark.history.note
 
-Les juges ont noté chaque version à l’aveugle dans une série distincte, et les notes attribuées à un travail identique ont varié de deux dixièmes de point au plus d’une série à l’autre.
+Les juges ont noté chaque version à l’aveugle dans une série distincte, et les notes attribuées à un travail identique ont varié de trois dixièmes de point au plus d’une série à l’autre.
 
 ## faq.limits.question
 

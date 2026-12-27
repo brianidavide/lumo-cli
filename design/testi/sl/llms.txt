@@ -13,7 +13,7 @@ CLI deluje v sistemih Linux, macOS in Windows. Pri vsaki zahtevi za Lumo šifrir
 
 - [Opombe o protokolu](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/protocollo-lumo.md): Prijava, šifriranje klepeta, kvote in obdelava slik. V italijanščini.
 - [Vodnik za vtičnike](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/plugin.md): Kako namestite vtičnik iz mape ali repozitorija Git ali pa s tržnice in ga nastavite za lumo-cli.
-- [Primerjava agentov](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark) primerja slepe ocene štirih agentov pri desetih nalogah in opisuje načrtovano delo.
+- [Primerjava agentov](https://github.com/brianidavide/lumo-cli/blob/main/README.md#benchmark) primerja slepe ocene štirih agentov pri desetih nalogah in opisuje načrtovano delo.
 - [Načrt razvoja](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/docs/ROADMAP.md): Mejniki z datumi in znane omejitve.
 
 ## Projekt

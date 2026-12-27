@@ -320,7 +320,7 @@ Kulcs használatakor az állapotsor mutatja a munkamenetben elköltött API-kred
 
 ## quota.rounds
 
-A csomag keretéből minden forduló egy üzenetet használ fel. Ez az alügynökök minden egyes lépésére is vonatkozik. Az automatikus címadás egy Lite-üzenetbe kerül. A `--no-title` kapcsolóval kihagyhatja a címadást. A `/limits` paranccsal ellenőrizheti, mennyi maradt a keretből.
+A csomag keretéből minden forduló egy üzenetet használ fel. Ez az alügynökök minden egyes lépésére is vonatkozik. Az automatikus címadás egy Lite-üzenetbe kerül. A `--no-title` kapcsolóval kihagyhatja a címadást. A `/limits` paranccsal ellenőrizheti, mennyi maradt a keretből. A Lumo alapértelmezés szerint a legnagyobb ráfordítással gondolkodik. Gyorsabb munkához és kevesebb üzenethez írja be: `/effort high`.
 
 Lumo addig használja az eszközöket, amíg választ nem tud adni. A lépések számának alapértelmezés szerint nincs felső határa. Lumo megáll az ötödik azonos hívásnál, ha az eredmény is ugyanaz. Akkor is megáll, ha a csomagban legfeljebb annyi üzenet marad, amennyi a tartalék (alapértelmezés szerint 50). Interaktív munkamenetben megkérdezi, hogy folytassa-e. A tartalékot a `--quota-reserve <n>`, a lépések felső határát a `--max-turns <n>` kapcsolóval állíthatja be.
 
@@ -346,30 +346,18 @@ A táblázat négy ügynök átlagpontszámát és átlagos helyezését hasonl�
 
 ## benchmark.results
 
-Mindegyik ügynök új mappában kapja meg ugyanazt a kérést és ugyanazokat a fájlokat. Sem az idő, sem a lépések száma nincs korlátozva. Az automatikus ellenőrzés feladatonként eltér. Egyes feladatoknál rejtett tesztek futnak, másoknál telefonkijelző szélességére állítva mérik meg az oldalakat. A Claude Code és a Codex külön-külön, véletlen sorrendben vizsgálja meg a névtelen eredményeket, 0-tól 10-ig pontozza, majd rangsorolja őket. A napló minden futásnál rögzíti az ügynök gondolatmenetét, az eszközhívásait és azok eredményét.
-
 | Ügynök | Pontszám a vakteszten (0–10) | Átlagos helyezés | Modell és hozzáférés |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8,9 | 1,9 | Opus |
-| lumo-cli 0.18.1 | 8,6 | 2,2 | `lumo-max`, Lumo plan |
-| Codex CLI 0.179.0 | 8,3 | 2,5 | gpt-6.2-astra, effort high |
-| Lumo Code 0.6.10 (Proton) | 7,3 | 3,4 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8,7 | 2,0 | Opus |
+| Codex CLI 0.179.0 | 8,6 | 2,2 | gpt-6.2-astra, effort high |
+| lumo-cli 0.22.0 | 8,4 | 2,6 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7,4 | 3,3 | `lumo-max`, Lumo API key |
 
-A 2026. december 20-i összehasonlításban mindegyik ügynök kétszer végezte el mind a tíz feladatot. A két értékelő pontszámainak átlaga alapján a lumo-cli a második helyen végzett, a Claude Code mögött, a Codex és a Lumo Code előtt. Ekkor előzte meg először a Codexet. Három ügynök összehasonlításakor a lumo-cli 0.17.1 átlagosan 7,9 pontot ért el. A 0.17.2 először 8,0, majd az ismétléskor 8,3 pontot kapott. Négy ügynök összehasonlításakor a 0.17.2 pontszáma 8,1, a 0.18.1 pontszáma 8,6 volt.
-
-Az értékelők szerint a lumo-cli jelentésében hibás volt egy átlag, és az egyik ábrafelirat téves kategóriát nevezett meg. Az irányítópulton egyes számok közvetlenül a kódba kerültek. Tíz feladathoz körülbelül 23 percre volt szüksége a lumo-cli-nek, így továbbra is ez volt a leglassabb ügynök. A Claude Code a lumo-cli-nek 8,4, a Codexnek 7,1 pontot adott. A Codex saját munkáját 9,4, a lumo-cli munkáját 8,8 pontra értékelte. Az összehasonlításhoz a Claude Code és a Codex két-két december 18-i futását, valamint a Lumo Code egyik december 19-i futását használták fel újra.
-
-[A mérés módszerei és részletes eredményei](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+[A mérés módszerei és részletes eredményei](https://github.com/brianidavide/lumo-cli/blob/main/README.md#benchmark)
 
 ## benchmark.roadmap.title
 
 A mérések ütemterve
-
-## benchmark.roadmap
-
-A 0.17.2 ellenőrzi a munkát, mielőtt késznek nyilvánítaná, és már 320 pixel szélességtől méri az oldalakat. A 0.18 megőrzi a munkajegyzeteket a lépések között, egy válaszba csoportosítja a független eszközhívásokat, és jelzi az ismétlődő hívásokat.
-
-A fejlesztők tervei között szerepel, hogy a számokat és az adatokról tett állításokat összevetik a számítások eredményével. A hosszú feladatoknál csökkenteni tervezik a lépések számát és a futásidőt, és javítani szeretnék a Lumo képfeldolgozását. A módosításokat soha nem szabják a mérés feladataira. Az általános módosításokat is csak akkor tartják meg, ha a vakteszten kapott pontszámok nem romlanak.
 
 ## faq.title
 
@@ -499,7 +487,7 @@ Korlátok
 
 ## benchmark.method.limit
 
-Mindkét értékelő versenyzett, és a saját munkáját is pontozta; minden ügynök csak néhány próbát végzett.
+A két értékelő maga is részt vesz az összehasonlításban. Egyik sem pontozza a saját munkáját: a hiányzó pontszámot a másik értékelőéből becsüljük. Minden ügynök csak néhány próbát végzett.
 
 ## benchmark.tasks.title
 
@@ -579,19 +567,19 @@ A lumo-cli lemaradása
 
 ## benchmark.loses.1
 
-A kiadásjelentés hibás átlagot adott meg, és rossz kategóriához rendelt egy trendet.
+A kódolási feladatokban a lumo-cli olyan működést is módosított, amelynek a módosítását senki sem kérte.
 
 ## benchmark.loses.2
 
-Az irányítópult utasítás nélkül törölte a „duplikált” értékesítési sorokat.
+A banki átutalások importálása hibásan írt összegeket is elfogadott, például: „12 50,00”.
 
 ## benchmark.loses.3
 
-A rendeléskezelő kód elfogadta az időzóna nélküli időbélyegeket.
+Az egyik költségjelentés hibás százalékot adott meg, egy másik megduplázódásnak nevezett egy 83%-os növekedést.
 
 ## benchmark.loses.4
 
-A feladatsorok végrehajtása a lumo-cli esetében tartott a legtovább.
+A lumo-cli sokkal több időt igényelt, mint a többiek, és több üzenetet használt.
 
 ## benchmark.roadmap.state.done
 
@@ -604,6 +592,10 @@ Folyamatban
 ## benchmark.roadmap.numbers
 
 A jelentés számainak és állításainak összevetése a számításokkal.
+
+## benchmark.roadmap.review
+
+A kész munka átnézése és gondolkodás a legnagyobb ráfordítással.
 
 ## benchmark.roadmap.steps
 
@@ -619,7 +611,7 @@ Tervezett
 
 ## benchmark.roadmap.details
 
-Érvénytelen dátumok felismerése a kódban és hiányzó címsorstílusoké a dokumentumokban.
+A kódmódosítások korlátozása arra, amit kértek.
 
 ## start.first
 
@@ -859,7 +851,7 @@ A lumo-cli pontszámai verziónként
 
 ## benchmark.history.note
 
-Az értékelők minden verziót külön sorozatban, vakon pontoztak, és ugyanaz a munka a különböző sorozatokban akár két tized ponttal eltérő pontszámot kapott.
+Az értékelők minden verziót külön sorozatban, vakon pontoztak, és ugyanaz a munka a különböző sorozatokban akár három tized ponttal eltérő pontszámot kapott.
 
 ## faq.limits.question
 

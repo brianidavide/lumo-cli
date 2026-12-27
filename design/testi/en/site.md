@@ -324,7 +324,7 @@ With a key, the status line shows API credits spent this session. With plan sign
 
 ## quota.rounds
 
-On a plan, each round uses one message, including each sub-agent step. Automatic titles cost one Lite message. Use `--no-title` to skip them. Enter `/limits` to check the plan balance.
+On a plan, each round uses one message, including each sub-agent step. Automatic titles cost one Lite message. Use `--no-title` to skip them. Enter `/limits` to check the plan balance. Lumo thinks at maximum effort by default. For quicker work and fewer messages, enter `/effort high`.
 
 Lumo uses tools until it can answer. There is no default step limit. It stops on the fifth identical call with the same result or when remaining plan messages fall to or below the reserve (50 by default). Interactive sessions ask whether to continue. Set the reserve with `--quota-reserve <n>` or a step limit with `--max-turns <n>`.
 
@@ -350,30 +350,18 @@ The table compares four agents by average blind grade and rank on ten tasks and 
 
 ## benchmark.results
 
-Each agent gets the same request and files in a fresh folder, with no time or step limit. Automatic checks vary by task. Examples include running hidden tests and measuring pages at phone width. Claude Code and Codex each inspect the anonymized results in random order, grade them from 0 to 10 and rank them. Each run also records the agent’s reasoning, tool calls and results.
-
 | Agent | Blind grade (0–10) | Average rank | Model and access |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8.9 | 1.9 | Opus |
-| lumo-cli 0.18.1 | 8.6 | 2.2 | `lumo-max`, Lumo plan |
-| Codex CLI 0.179.0 | 8.3 | 2.5 | gpt-6.2-astra, effort high |
-| Lumo Code 0.6.10 (Proton) | 7.3 | 3.4 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8.7 | 2.0 | Opus |
+| Codex CLI 0.179.0 | 8.6 | 2.2 | gpt-6.2-astra, effort high |
+| lumo-cli 0.22.0 | 8.4 | 2.6 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7.4 | 3.3 | `lumo-max`, Lumo API key |
 
-The 20 December 2026 comparison covered ten tasks, each run twice per agent. On the average of both judges, lumo-cli placed second, behind Claude Code and ahead of Codex and Lumo Code. This was its first lead over Codex. With three agents, lumo-cli 0.17.1 averaged 7.9 and 0.17.2 scored 8.0, then 8.3 on a repeat. With four agents, 0.17.2 scored 8.1 and 0.18.1 scored 8.6.
-
-The judges found a wrong average in lumo-cli’s report, a caption naming the wrong category and hardcoded dashboard figures. At about 23 minutes per ten tasks, lumo-cli remained the slowest. Claude Code rated lumo-cli above Codex (8.4 to 7.1). Codex rated itself above lumo-cli (9.4 to 8.8). The comparison reused both Claude Code and Codex runs from 18 December and one Lumo Code run from 19 December.
-
-[Full benchmark methods and results](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+[Full benchmark methods and results](https://github.com/brianidavide/lumo-cli/blob/main/README.md#benchmark)
 
 ## benchmark.roadmap.title
 
 Benchmark roadmap
-
-## benchmark.roadmap
-
-Version 0.17.2 added checks before declaring work complete and page measurements from 320 pixels wide. Version 0.18 keeps working notes between steps, groups independent tool calls in one response and warns about repeated calls.
-
-Plans include checking figures and claims against calculations, reducing steps and time on long tasks and improving how Lumo reads images. The project never tailors changes to benchmark tasks and keeps general changes only if blind grades hold or improve.
 
 ## faq.title
 
@@ -483,7 +471,7 @@ Limits
 
 ## benchmark.method.limit
 
-Both judges competed and also graded their own work, and each agent ran only a small number of trials.
+The two judges are also agents in the comparison. Neither grades its own work: the missing grade is estimated from the other judge’s. Each agent ran only a few trials.
 
 ## benchmark.tasks.title
 
@@ -563,19 +551,19 @@ Where lumo-cli still loses
 
 ## benchmark.loses.1
 
-The expense report gave a wrong average and attributed a trend to the wrong category.
+In code tasks it also changed behaviour nobody had asked it to touch.
 
 ## benchmark.loses.2
 
-The dashboard removed “duplicate” sales rows without instructions.
+The bank transfer import accepted malformed amounts such as “12 50,00”.
 
 ## benchmark.loses.3
 
-The order code accepted timestamps without a time zone.
+One expense report gave a wrong percentage, another called an 83% rise a doubling.
 
 ## benchmark.loses.4
 
-Across the task series, lumo-cli took the longest.
+It took far longer than the others and used more messages.
 
 ## benchmark.roadmap.state.done
 
@@ -588,6 +576,10 @@ In progress
 ## benchmark.roadmap.numbers
 
 Check report figures and claims against the calculations.
+
+## benchmark.roadmap.review
+
+Review finished work and think at maximum effort.
 
 ## benchmark.roadmap.steps
 
@@ -603,7 +595,7 @@ Planned
 
 ## benchmark.roadmap.details
 
-Catch invalid dates in code and missing heading styles in documents.
+Keep code changes within what was asked.
 
 ## start.first
 
@@ -843,7 +835,7 @@ lumo-cli grades by version
 
 ## benchmark.history.note
 
-Judges graded each version blind in its own series, and grades for identical work varied by up to two tenths of a point between series.
+Judges graded each version blind in its own series, and grades for identical work varied by up to three tenths of a point between series.
 
 ## faq.limits.question
 

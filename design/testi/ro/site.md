@@ -320,7 +320,7 @@ Când folosești o cheie, linia de stare arată creditele API consumate în sesi
 
 ## quota.rounds
 
-Pe un plan Lumo, fiecare rundă consumă un mesaj, inclusiv fiecare pas al unui subagent. Generarea automată a unui titlu costă un mesaj Lite. Folosește `--no-title` pentru a omite titlurile automate. Introdu `/limits` pentru a vedea soldul planului.
+Pe un plan Lumo, fiecare rundă consumă un mesaj, inclusiv fiecare pas al unui subagent. Generarea automată a unui titlu costă un mesaj Lite. Folosește `--no-title` pentru a omite titlurile automate. Introdu `/limits` pentru a vedea soldul planului. Lumo raționează implicit cu efort maxim. Pentru o lucrare mai rapidă și mai puține mesaje, introdu `/effort high`.
 
 Lumo folosește instrumentele până când poate răspunde. Implicit, numărul de pași este nelimitat. Lumo se oprește la al cincilea apel identic cu același rezultat sau când numărul de mesaje rămase în plan ajunge la nivelul rezervei ori scade sub el. Rezerva implicită este de 50 de mesaje. În sesiunile interactive, CLI-ul te întreabă dacă vrei să continui. Stabilește rezerva cu `--quota-reserve <n>` sau limita de pași cu `--max-turns <n>`.
 
@@ -346,30 +346,18 @@ Tabelul compară patru agenți după nota medie la evaluarea în orb și poziți
 
 ## benchmark.results
 
-Fiecare agent primește aceeași cerere și aceleași fișiere într-un director nou, fără limită de timp sau de pași. Verificările automate diferă de la o sarcină la alta și includ teste ascunse și măsurarea paginilor la lățimea ecranului unui telefon. Claude Code și Codex examinează fiecare rezultatele anonimizate în ordine aleatorie, le dau note de la 0 la 10 și le clasează. La fiecare rulare se înregistrează și raționamentul agentului, apelurile la instrumente și rezultatele lor.
-
 | Agent | Notă în orb (0–10) | Poziție medie | Model și acces |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8,9 | 1,9 | Opus |
-| lumo-cli 0.18.1 | 8,6 | 2,2 | `lumo-max`, Lumo plan |
-| Codex CLI 0.179.0 | 8,3 | 2,5 | gpt-6.2-astra, effort high |
-| Lumo Code 0.6.10 (Proton) | 7,3 | 3,4 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8,7 | 2,0 | Opus |
+| Codex CLI 0.179.0 | 8,6 | 2,2 | gpt-6.2-astra, effort high |
+| lumo-cli 0.22.0 | 8,4 | 2,6 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7,4 | 3,3 | `lumo-max`, Lumo API key |
 
-Comparația din 20 decembrie 2026 a cuprins zece sarcini. Fiecare agent a executat fiecare sarcină de două ori. După media notelor celor doi evaluatori, lumo-cli s-a clasat pe locul al doilea, după Claude Code și înaintea agenților Codex și Lumo Code. A fost prima dată când lumo-cli a depășit Codex. În comparația între trei agenți, lumo-cli 0.17.1 a obținut media 7,9, iar versiunea 0.17.2 a obținut 8,0, apoi 8,3 la repetarea testului. În comparația între patru agenți, versiunea 0.17.2 a obținut 8,1, iar versiunea 0.18.1 a obținut 8,6.
-
-Evaluatorii au găsit o medie greșită în raportul întocmit de lumo-cli, o legendă care indica altă categorie și cifre scrise direct în codul tabloului de bord. Cu aproximativ 23 de minute pentru zece sarcini, lumo-cli a rămas cel mai lent. Claude Code i-a dat nota 8,4 lui lumo-cli și 7,1 lui Codex. Codex și-a dat nota 9,4, iar lui lumo-cli i-a dat 8,8. Comparația a refolosit rezultatele din 18 decembrie pentru ambele rulări ale fiecăruia dintre agenții Claude Code și Codex, precum și rezultatele unei rulări Lumo Code din 19 decembrie.
-
-[Metoda de evaluare și rezultatele complete](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+[Metoda de evaluare și rezultatele complete](https://github.com/brianidavide/lumo-cli/blob/main/README.md#benchmark)
 
 ## benchmark.roadmap.title
 
 Etapele evaluării
-
-## benchmark.roadmap
-
-Versiunea 0.17.2 a introdus verificări înainte ca agentul să declare lucrul încheiat și măsurători ale paginilor începând de la o lățime de 320 de pixeli. Versiunea 0.18 păstrează notițele de lucru între pași, grupează apelurile independente la instrumente în același răspuns și semnalează apelurile repetate.
-
-Proiectul urmărește să verifice cifrele și afirmațiile pe baza calculelor, să reducă numărul de pași și timpul necesar pentru sarcinile lungi și să îmbunătățească modul în care Lumo citește imaginile. Proiectul nu adaptează niciodată modificările la sarcinile din evaluare și păstrează modificările cu aplicare generală doar dacă notele în orb se mențin sau cresc.
 
 ## faq.title
 
@@ -499,7 +487,7 @@ Limite
 
 ## benchmark.method.limit
 
-Ambii evaluatori au concurat și și-au notat și propria lucrare, iar fiecare agent a avut puține încercări.
+Cei doi evaluatori participă și ei la comparație. Niciunul nu își notează propria lucrare: nota lipsă este estimată pe baza notei celuilalt. Fiecare agent a avut puține încercări.
 
 ## benchmark.tasks.title
 
@@ -579,19 +567,19 @@ Unde pierde încă lumo-cli
 
 ## benchmark.loses.1
 
-Raportul de cheltuieli indica o medie greșită și atribuia o tendință altei categorii.
+La sarcinile de cod, lumo-cli a schimbat și comportamente pe care nimeni nu ceruse să le modifice.
 
 ## benchmark.loses.2
 
-Tabloul de bord a eliminat nejustificat vânzări considerate „duplicate”.
+Importul transferurilor bancare accepta sume scrise greșit, precum „12 50,00”.
 
 ## benchmark.loses.3
 
-Codul pentru comenzi accepta marcaje temporale fără fus orar.
+Un raport de cheltuieli indica un procent greșit, iar altul numea dublare o creștere de 83 %.
 
 ## benchmark.loses.4
 
-Dintre agenți, lumo-cli a terminat seria cel mai târziu.
+lumo-cli a avut nevoie de mult mai mult timp decât ceilalți și a folosit mai multe mesaje.
 
 ## benchmark.roadmap.state.done
 
@@ -604,6 +592,10 @@ Finalizat
 ## benchmark.roadmap.numbers
 
 Verificarea cifrelor și afirmațiilor din rapoarte pe baza calculelor.
+
+## benchmark.roadmap.review
+
+Revizuirea lucrărilor terminate și raționament cu efort maxim.
 
 ## benchmark.roadmap.steps
 
@@ -619,7 +611,7 @@ Planificat
 
 ## benchmark.roadmap.details
 
-Detectarea datelor nevalide în cod și a titlurilor fără stil în documente.
+Limitarea modificărilor de cod la ceea ce s-a cerut.
 
 ## start.first
 
@@ -859,7 +851,7 @@ Notele lumo-cli pe versiuni
 
 ## benchmark.history.note
 
-Evaluatorii au notat fiecare versiune în orb într-o serie separată, iar notele pentru aceeași lucrare au variat cu până la două zecimi de punct între serii.
+Evaluatorii au notat fiecare versiune în orb într-o serie separată, iar notele pentru aceeași lucrare au variat cu până la trei zecimi de punct între serii.
 
 ## faq.limits.question
 
