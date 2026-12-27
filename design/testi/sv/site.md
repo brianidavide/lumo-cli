@@ -320,7 +320,7 @@ När du använder en nyckel visar statusraden hur många API-krediter du har fö
 
 ## quota.rounds
 
-Med ett abonnemang förbrukar varje omgång ett meddelande. Det gäller även varje steg som en underagent utför. En automatisk titel kostar ett Lite-meddelande. Hoppa över automatiska titlar med `--no-title`. Skriv `/limits` för att se hur många meddelanden du har kvar.
+Med ett abonnemang förbrukar varje omgång ett meddelande. Det gäller även varje steg som en underagent utför. En automatisk titel kostar ett Lite-meddelande. Hoppa över automatiska titlar med `--no-title`. Skriv `/limits` för att se hur många meddelanden du har kvar. Lumo resonerar med maximal insats som standard. Skriv `/effort high` för snabbare arbete och färre meddelanden.
 
 Lumo använder verktyg tills det kan svara. Som standard finns ingen gräns för antalet steg. Lumo stannar om det gör samma anrop en femte gång med samma resultat. Det stannar också om antalet meddelanden som återstår i abonnemanget är lika med eller lägre än reserven (50 som standard). I en interaktiv session frågar Lumo om du vill fortsätta. Ange reserven med `--quota-reserve <n>` eller en steggräns med `--max-turns <n>`.
 
@@ -346,30 +346,18 @@ Tabellen visar fyra agenters genomsnittliga betyg vid blindbedömning och deras 
 
 ## benchmark.results
 
-Varje agent får samma instruktion och filer i en ny mapp, utan gräns för tid eller antal steg. De automatiska kontrollerna varierar med uppgiften. De kan exempelvis köra dolda tester eller mäta webbsidor vid mobilbredd. Claude Code och Codex granskar var för sig de anonymiserade resultaten i slumpmässig ordning, sätter betyg från 0 till 10 och rangordnar dem. Vid varje körning registreras också agentens resonemang, verktygsanrop och resultat.
-
 | Agent | Betyg vid blindbedömning (0–10) | Genomsnittlig placering | Modell och åtkomst |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8,9 | 1,9 | Opus |
-| lumo-cli 0.18.1 | 8,6 | 2,2 | `lumo-max`, Lumo plan |
-| Codex CLI 0.179.0 | 8,3 | 2,5 | gpt-6.2-astra, effort high |
-| Lumo Code 0.6.10 (Proton) | 7,3 | 3,4 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8,7 | 2,0 | Opus |
+| Codex CLI 0.179.0 | 8,6 | 2,2 | gpt-6.2-astra, effort high |
+| lumo-cli 0.22.0 | 8,4 | 2,6 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7,4 | 3,3 | `lumo-max`, Lumo API key |
 
-I jämförelsen den 20 december 2026 gjorde varje agent tio uppgifter två gånger vardera. Sett till medelvärdet av de båda bedömarnas betyg kom lumo-cli på andra plats, efter Claude Code och före Codex och Lumo Code. Det var första gången lumo-cli placerade sig före Codex. I jämförelsen med tre agenter fick lumo-cli 0.17.1 i genomsnitt 7,9. Version 0.17.2 fick 8,0 och vid nästa körning 8,3. Med fyra agenter fick 0.17.2 betyget 8,1 och 0.18.1 fick 8,6.
-
-Bedömarna hittade ett felaktigt medelvärde i rapporten från lumo-cli, en bildtext som angav fel kategori och hårdkodade siffror i en översiktsvy. Med cirka 23 minuter för tio uppgifter var lumo-cli fortfarande långsammast. Claude Code gav lumo-cli 8,4 och Codex 7,1. Codex gav sig självt 9,4 och lumo-cli 8,8. Jämförelsen återanvände båda körningarna från den 18 december för såväl Claude Code som Codex, och en körning från den 19 december för Lumo Code.
-
-[Metod och fullständiga resultat](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+[Metod och fullständiga resultat](https://github.com/brianidavide/lumo-cli/blob/main/README.md#benchmark)
 
 ## benchmark.roadmap.title
 
 Färdplan för jämförelsen
-
-## benchmark.roadmap
-
-Version 0.17.2 införde kontroller innan agenten meddelar att arbetet är klart och mätningar av webbsidor från 320 pixlars bredd. Version 0.18 sparar arbetsanteckningar mellan stegen, samlar oberoende verktygsanrop i samma svar och varnar för upprepade anrop.
-
-Projektet planerar att kontrollera siffror och påståenden mot beräkningarna, minska antalet steg och tidsåtgången för långa uppgifter och förbättra Lumos bildtolkning. Projektet anpassar aldrig ändringarna till testuppgifterna och behåller generella ändringar bara om betygen vid blindbedömning är oförändrade eller högre.
 
 ## faq.title
 
@@ -499,7 +487,7 @@ Begränsningar
 
 ## benchmark.method.limit
 
-Båda bedömarna deltog själva och bedömde även sitt eget arbete; varje agent fick bara några få försök.
+De två bedömarna deltar själva i jämförelsen. Ingen av dem bedömer sitt eget arbete: det betyg som saknas uppskattas utifrån den andras. Varje agent fick bara några få försök.
 
 ## benchmark.tasks.title
 
@@ -579,19 +567,19 @@ Där lumo-cli fortfarande förlorar
 
 ## benchmark.loses.1
 
-Utgiftsrapporten angav ett felaktigt medelvärde och tillskrev en trend fel kategori.
+I koduppgifter ändrade lumo-cli även beteenden som ingen hade bett om att få ändrade.
 
 ## benchmark.loses.2
 
-Försäljningspanelen tog bort ”dubbletter” bland försäljningsraderna på eget initiativ.
+Importen av banköverföringar godtog felskrivna belopp som ”12 50,00”.
 
 ## benchmark.loses.3
 
-Beställningskoden godtog tidsstämplar utan tidszon.
+En utgiftsrapport angav fel procentsats, en annan kallade en ökning på 83 % för en fördubbling.
 
 ## benchmark.loses.4
 
-Sett över uppgiftsserierna tog lumo-cli längst tid.
+lumo-cli tog mycket längre tid än de andra och använde fler meddelanden.
 
 ## benchmark.roadmap.state.done
 
@@ -604,6 +592,10 @@ Pågår
 ## benchmark.roadmap.numbers
 
 Kontrollera rapportens siffror och påståenden mot beräkningarna.
+
+## benchmark.roadmap.review
+
+Granska färdigt arbete och resonera med maximal insats.
 
 ## benchmark.roadmap.steps
 
@@ -619,7 +611,7 @@ Planerat
 
 ## benchmark.roadmap.details
 
-Upptäck ogiltiga datum i kod och saknade rubrikformat i dokument.
+Håll kodändringar inom det som efterfrågats.
 
 ## start.first
 
@@ -859,7 +851,7 @@ lumo-cli:s betyg per version
 
 ## benchmark.history.note
 
-Bedömarna satte betyg blint på varje version i en egen testserie, och betygen för samma arbete skilde sig med upp till två tiondels poäng mellan serierna.
+Bedömarna satte betyg blint på varje version i en egen testserie, och betygen för samma arbete skilde sig med upp till tre tiondels poäng mellan serierna.
 
 ## faq.limits.question
 

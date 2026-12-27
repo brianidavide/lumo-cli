@@ -320,7 +320,7 @@ Med en nøgle viser statuslinjen, hvor mange API-kreditter du har brugt i sessio
 
 ## quota.rounds
 
-Med et abonnement bruger hver runde én besked. Det gælder også hvert trin, en underagent udfører. En automatisk titel koster én Lite-besked. Spring automatiske titler over med `--no-title`. Skriv `/limits` for at se, hvor mange beskeder du har tilbage.
+Med et abonnement bruger hver runde én besked. Det gælder også hvert trin, en underagent udfører. En automatisk titel koster én Lite-besked. Spring automatiske titler over med `--no-title`. Skriv `/limits` for at se, hvor mange beskeder du har tilbage. Lumo ræsonnerer som standard med maksimal indsats. Skriv `/effort high` for hurtigere arbejde og færre beskeder.
 
 Lumo bruger værktøjer, indtil den kan svare. Som standard er der ingen grænse for antallet af trin. Lumo stopper ved det femte identiske kald med samme resultat. Lumo stopper også, når antallet af beskeder tilbage på abonnementet når ned på eller under reserven. Reserven er som standard 50 beskeder. I en interaktiv session bliver du spurgt, om du vil fortsætte. Angiv reserven med `--quota-reserve <n>` eller en grænse for antallet af trin med `--max-turns <n>`.
 
@@ -346,30 +346,18 @@ Tabellen viser fire agenters gennemsnitlige point ved blindbedømmelse og gennem
 
 ## benchmark.results
 
-Hver agent får samme opgave og samme filer i en ny mappe uden grænse for tid eller antal trin. De automatiske kontroller afhænger af opgaven. De kan f.eks. køre skjulte tests eller måle sider ved en skærmbredde, der svarer til en telefon. Claude Code og Codex gennemgår hver især de anonymiserede resultater i tilfældig rækkefølge, giver dem fra 0 til 10 point og rangordner dem. For hver kørsel registreres agentens ræsonnement, værktøjskald og resultater.
-
 | Agent | Point ved blindbedømmelse (0–10) | Gennemsnitlig placering | Model og adgang |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8,9 | 1,9 | Opus |
-| lumo-cli 0.18.1 | 8,6 | 2,2 | `lumo-max`, Lumo plan |
-| Codex CLI 0.179.0 | 8,3 | 2,5 | gpt-6.2-astra, effort high |
-| Lumo Code 0.6.10 (Proton) | 7,3 | 3,4 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8,7 | 2,0 | Opus |
+| Codex CLI 0.179.0 | 8,6 | 2,2 | gpt-6.2-astra, effort high |
+| lumo-cli 0.22.0 | 8,4 | 2,6 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7,4 | 3,3 | `lumo-max`, Lumo API key |
 
-I sammenligningen den 20. december 2026 arbejdede hver agent med hver af de ti opgaver to gange. Målt på gennemsnittet af de to bedømmeres point lå lumo-cli på andenpladsen efter Claude Code og foran Codex og Lumo Code. Det var første gang, lumo-cli lå foran Codex. I sammenligningen af tre agenter fik lumo-cli 0.17.1 i gennemsnit 7,9 point. Version 0.17.2 fik 8,0 point og ved en gentagelse 8,3. I sammenligningen af fire agenter fik version 0.17.2 8,1 point og version 0.18.1 8,6.
-
-I rapporten fra lumo-cli fandt bedømmerne et forkert beregnet gennemsnit og en billedtekst, der angav den forkerte kategori. På dashboardet var tallene skrevet direkte ind i koden. Med cirka 23 minutter for de ti opgaver var lumo-cli stadig langsomst. Claude Code gav lumo-cli 8,4 point og Codex 7,1. Codex gav sig selv 9,4 point og lumo-cli 8,8. Sammenligningen genbrugte begge kørsler for hver af agenterne Claude Code og Codex fra den 18. december og én kørsel for Lumo Code fra den 19. december.
-
-[Se hele metoden og alle resultaterne](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+[Se hele metoden og alle resultaterne](https://github.com/brianidavide/lumo-cli/blob/main/README.md#benchmark)
 
 ## benchmark.roadmap.title
 
 Plan for sammenligningen
-
-## benchmark.roadmap
-
-Fra version 0.17.2 kontrollerer lumo-cli arbejdet, før det melder opgaven færdig, og måler sider fra 320 pixels i bredden. Version 0.18 gemmer arbejdsnoter mellem trin, samler uafhængige værktøjskald i ét svar og advarer om gentagne kald.
-
-Projektet planlægger at kontrollere tal og udsagn mod beregningerne, bruge færre trin og mindre tid på lange opgaver og forbedre Lumos læsning af billeder. Projektet tilpasser aldrig ændringer til testopgaverne og beholder kun generelle ændringer, hvis pointtallet ved blindbedømmelsen holder sig eller stiger.
 
 ## faq.title
 
@@ -499,7 +487,7 @@ Begrænsninger
 
 ## benchmark.method.limit
 
-Begge bedømmere deltog selv og bedømte også deres eget arbejde, og hver agent fik kun få forsøg.
+De to bedømmere deltager også selv i sammenligningen. Ingen af dem bedømmer sit eget arbejde: den manglende karakter anslås ud fra den andens. Hver agent fik kun få forsøg.
 
 ## benchmark.tasks.title
 
@@ -579,19 +567,19 @@ Hvor lumo-cli stadig taber
 
 ## benchmark.loses.1
 
-Udgiftsrapporten angav et forkert gennemsnit og tilskrev en tendens den forkerte kategori.
+I kodeopgaver ændrede lumo-cli også adfærd, som ingen havde bedt om at få ændret.
 
 ## benchmark.loses.2
 
-Dashboardet fjernede »dubletter« blandt salgsrækkerne uden at være bedt om det.
+Importen af bankoverførsler accepterede forkert skrevne beløb som »12 50,00«.
 
 ## benchmark.loses.3
 
-Ordrekoden accepterede tidsstempler uden tidszone.
+Én udgiftsrapport angav en forkert procentsats, en anden kaldte en stigning på 83 % en fordobling.
 
 ## benchmark.loses.4
 
-På tværs af opgaveserierne tog lumo-cli længst tid.
+lumo-cli brugte langt mere tid end de andre og flere beskeder.
 
 ## benchmark.roadmap.state.done
 
@@ -604,6 +592,10 @@ I gang
 ## benchmark.roadmap.numbers
 
 Tjek rapportens tal og påstande mod beregningerne.
+
+## benchmark.roadmap.review
+
+Gennemgang af færdigt arbejde og ræsonnement med maksimal indsats.
 
 ## benchmark.roadmap.steps
 
@@ -619,7 +611,7 @@ Planlagt
 
 ## benchmark.roadmap.details
 
-Find ugyldige datoer i kode og manglende overskriftstypografier i dokumenter.
+Hold kodeændringer inden for det, der er bedt om.
 
 ## start.first
 
@@ -859,7 +851,7 @@ Karakterer for hver lumo-cli-version
 
 ## benchmark.history.note
 
-Bedømmerne vurderede hver version blindt i en særskilt serie, og karaktererne for det samme arbejde varierede med op til to tiendedele point mellem serierne.
+Bedømmerne vurderede hver version blindt i en særskilt serie, og karaktererne for det samme arbejde varierede med op til tre tiendedele point mellem serierne.
 
 ## faq.limits.question
 

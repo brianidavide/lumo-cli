@@ -320,7 +320,7 @@ Mit einem Schlüssel zeigt die Statuszeile die in dieser Sitzung verbrauchten AP
 
 ## quota.rounds
 
-Bei einem Lumo-Tarif verbraucht jede Runde eine Nachricht, auch jeder einzelne Schritt eines Subagenten. Jeder automatische Titel kostet eine Lite-Nachricht. Mit `--no-title` überspringst du die Titel. Mit `/limits` prüfst du dein verbleibendes Kontingent.
+Bei einem Lumo-Tarif verbraucht jede Runde eine Nachricht, auch jeder einzelne Schritt eines Subagenten. Jeder automatische Titel kostet eine Lite-Nachricht. Mit `--no-title` überspringst du die Titel. Mit `/limits` prüfst du dein verbleibendes Kontingent. Lumo denkt standardmäßig mit maximalem Aufwand nach. Mit `/effort high` arbeitet es schneller und verbraucht weniger Nachrichten.
 
 Lumo nutzt Werkzeuge, bis es antworten kann. Standardmäßig gibt es keine Obergrenze für die Zahl der Schritte. Beim fünften identischen Aufruf mit demselben Ergebnis hält Lumo an. Dasselbe gilt, wenn das verbleibende Tarifkontingent die Reserve erreicht oder unterschreitet. Die Reserve beträgt standardmäßig 50 Nachrichten. In interaktiven Sitzungen fragt die CLI, ob du fortfahren möchtest. Mit `--quota-reserve <n>` legst du die Reserve fest, mit `--max-turns <n>` eine Obergrenze für die Zahl der Schritte.
 
@@ -346,30 +346,18 @@ Die Tabelle zeigt für vier Agenten die mittlere Punktzahl in der Blindbewertung
 
 ## benchmark.results
 
-Jeder Agent erhält dieselbe Aufgabe und dieselben Dateien in einem neuen Ordner, ohne Zeitlimit oder Begrenzung der Schrittzahl. Die automatischen Prüfungen hängen von der Aufgabe ab. Sie führen etwa verdeckte Tests aus oder vermessen Seiten bei der Bildschirmbreite eines Smartphones. Claude Code und Codex prüfen die anonymisierten Ergebnisse jeweils in zufälliger Reihenfolge, vergeben 0 bis 10 Punkte und bestimmen die Rangfolge. Jeder Durchlauf protokolliert die Überlegungen des Agenten, seine Werkzeugaufrufe und deren Ergebnisse.
-
 | Agent | Blindbewertung (0–10) | Mittlerer Rang | Modell und Zugang |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8,9 | 1,9 | Opus |
-| lumo-cli 0.18.1 | 8,6 | 2,2 | `lumo-max`, Lumo plan |
-| Codex CLI 0.179.0 | 8,3 | 2,5 | gpt-6.2-astra, effort high |
-| Lumo Code 0.6.10 (Proton) | 7,3 | 3,4 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8,7 | 2,0 | Opus |
+| Codex CLI 0.179.0 | 8,6 | 2,2 | gpt-6.2-astra, effort high |
+| lumo-cli 0.22.0 | 8,4 | 2,6 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7,4 | 3,3 | `lumo-max`, Lumo API key |
 
-Der Vergleich vom 20. Dezember 2026 umfasste zehn Aufgaben, die jeder Agent zweimal bearbeitete. Im Mittel der beiden Bewertungen belegte lumo-cli den zweiten Platz hinter Claude Code und vor Codex und Lumo Code. Damit lag lumo-cli erstmals vor Codex. Beim Vergleich mit drei Agenten erzielte lumo-cli 0.17.1 im Schnitt 7,9 Punkte. Version 0.17.2 kam auf 8,0 und bei einer Wiederholung auf 8,3 Punkte. Im Vergleich mit vier Agenten erhielt Version 0.17.2 dann 8,1 Punkte und Version 0.18.1 8,6 Punkte.
-
-Die Prüfer fanden im Bericht von lumo-cli einen falsch berechneten Mittelwert und eine Bildunterschrift, die die falsche Kategorie nannte. Im Dashboard waren Zahlen fest im Code hinterlegt. Mit rund 23 Minuten für zehn Aufgaben blieb lumo-cli der langsamste Agent. Claude Code gab lumo-cli 8,4 Punkte und Codex 7,1. Codex gab sich selbst 9,4 Punkte und lumo-cli 8,8. In den Vergleich flossen für Claude Code und Codex jeweils beide Durchläufe vom 18. Dezember ein, für Lumo Code ein Durchlauf vom 19. Dezember.
-
-[Vollständige Methodik und Ergebnisse](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+[Vollständige Methodik und Ergebnisse](https://github.com/brianidavide/lumo-cli/blob/main/README.md#benchmark)
 
 ## benchmark.roadmap.title
 
 Entwicklungsplan
-
-## benchmark.roadmap
-
-Seit Version 0.17.2 prüft lumo-cli die Arbeit, bevor es eine Aufgabe als erledigt meldet, und vermisst Seiten ab 320 Pixel Breite. Version 0.18 bewahrt Arbeitsnotizen zwischen den Schritten auf, bündelt unabhängige Werkzeugaufrufe in einer Antwort und warnt vor wiederholten Aufrufen.
-
-Das Projekt plant, Zahlen und Aussagen anhand der Berechnungen zu prüfen. Bei langen Aufgaben soll lumo-cli mit weniger Schritten und weniger Zeit auskommen. Außerdem soll Lumo Bilder besser lesen können. Das Projekt schneidet Änderungen nie auf die Benchmarkaufgaben zu. Es behält allgemeine Änderungen nur bei, wenn die Punktzahlen in der Blindbewertung gleich bleiben oder steigen.
 
 ## faq.title
 
@@ -499,7 +487,7 @@ Grenzen
 
 ## benchmark.method.limit
 
-Beide Juroren nahmen selbst teil und bewerteten auch ihre eigene Arbeit, mit nur wenigen Läufen pro Agent.
+Die beiden Juroren nehmen auch selbst am Vergleich teil. Keiner bewertet die eigene Arbeit: Die fehlende Note wird aus der des anderen geschätzt. Pro Agent gab es nur wenige Läufe.
 
 ## benchmark.tasks.title
 
@@ -579,19 +567,19 @@ Wo lumo-cli zurückliegt
 
 ## benchmark.loses.1
 
-Der Ausgabenbericht nannte einen falschen Durchschnitt und schrieb eine Entwicklung der falschen Kategorie zu.
+Bei Code-Aufgaben änderte lumo-cli auch Verhalten, das niemand ändern lassen wollte.
 
 ## benchmark.loses.2
 
-Das Dashboard entfernte vermeintlich doppelte Verkaufszeilen ohne Auftrag.
+Der Überweisungsimport akzeptierte fehlerhafte Beträge wie „12 50,00“.
 
 ## benchmark.loses.3
 
-Der Bestellcode akzeptierte Zeitstempel ohne Zeitzone.
+Ein Ausgabenbericht nannte einen falschen Prozentwert, ein anderer bezeichnete einen Anstieg von 83 % als Verdopplung.
 
 ## benchmark.loses.4
 
-Über die Aufgabenreihen hinweg brauchte lumo-cli am längsten.
+lumo-cli brauchte weit mehr Zeit als die anderen und mehr Nachrichten.
 
 ## benchmark.roadmap.state.done
 
@@ -604,6 +592,10 @@ In Arbeit
 ## benchmark.roadmap.numbers
 
 Zahlen und Aussagen im Bericht mit den Berechnungen abgleichen.
+
+## benchmark.roadmap.review
+
+Fertige Arbeit prüfen und mit maximalem Aufwand nachdenken.
 
 ## benchmark.roadmap.steps
 
@@ -619,7 +611,7 @@ Geplant
 
 ## benchmark.roadmap.details
 
-Ungültige Datumsangaben im Code und fehlende Überschriftenformate in Dokumenten erkennen.
+Codeänderungen auf das Verlangte beschränken.
 
 ## start.first
 
@@ -859,7 +851,7 @@ lumo-cli-Bewertungen nach Version
 
 ## benchmark.history.note
 
-Die Juroren bewerteten jede Version blind in einer eigenen Testreihe, wobei die Bewertungen derselben Arbeit zwischen den Reihen um bis zu zwei Zehntelpunkte voneinander abwichen.
+Die Juroren bewerteten jede Version blind in einer eigenen Testreihe, wobei die Bewertungen derselben Arbeit zwischen den Reihen um bis zu drei Zehntelpunkte voneinander abwichen.
 
 ## faq.limits.question
 

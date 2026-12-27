@@ -320,7 +320,7 @@ Przy korzystaniu z klucza wiersz stanu pokazuje liczbę kredytów API zużytych 
 
 ## quota.rounds
 
-W ramach planu każda runda zużywa jedną wiadomość. Dotyczy to również każdego kroku podagenta. Automatyczne nadanie tytułu kosztuje jedną wiadomość Lite. Opcja `--no-title` wyłącza nadawanie tytułów. Polecenie `/limits` pokazuje, ile wiadomości pozostało w planie.
+W ramach planu każda runda zużywa jedną wiadomość. Dotyczy to również każdego kroku podagenta. Automatyczne nadanie tytułu kosztuje jedną wiadomość Lite. Opcja `--no-title` wyłącza nadawanie tytułów. Polecenie `/limits` pokazuje, ile wiadomości pozostało w planie. Domyślnie Lumo rozumuje z maksymalnym wysiłkiem. Aby pracować szybciej i zużywać mniej wiadomości, wpisz `/effort high`.
 
 Lumo korzysta z narzędzi, aż będzie w stanie odpowiedzieć. Domyślnie liczba kroków jest nieograniczona. Lumo zatrzymuje się przy piątym identycznym wywołaniu z tym samym wynikiem. Zatrzymuje się również, gdy liczba pozostałych wiadomości w planie spadnie do poziomu rezerwy (domyślnie 50) lub poniżej. W sesji interaktywnej pyta wtedy, czy kontynuować. Opcja `--quota-reserve <n>` ustawia rezerwę, a `--max-turns <n>` ogranicza liczbę kroków.
 
@@ -346,30 +346,18 @@ Tabela porównuje średnie oceny anonimowych prac i średnie miejsca czterech ag
 
 ## benchmark.results
 
-Każdy agent otrzymuje to samo polecenie i te same pliki w nowym folderze, bez ograniczeń czasu ani liczby kroków. Automatyczne kontrole zależą od zadania. Obejmują m.in. uruchamianie ukrytych testów i pomiary stron przy szerokości ekranu telefonu. Claude Code i Codex osobno przeglądają anonimowe prace w losowej kolejności. Każdy z nich przyznaje oceny od 0 do 10 i ustala kolejność prac. Z każdego przebiegu pozostaje też zapis rozumowania agenta, wywołań narzędzi i ich wyników.
-
 | Agent | Ocena anonimowej pracy (0–10) | Średnie miejsce | Model i sposób dostępu |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8,9 | 1,9 | Opus |
-| lumo-cli 0.18.1 | 8,6 | 2,2 | `lumo-max`, Lumo plan |
-| Codex CLI 0.179.0 | 8,3 | 2,5 | gpt-6.2-astra, effort high |
-| Lumo Code 0.6.10 (Proton) | 7,3 | 3,4 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8,7 | 2,0 | Opus |
+| Codex CLI 0.179.0 | 8,6 | 2,2 | gpt-6.2-astra, effort high |
+| lumo-cli 0.22.0 | 8,4 | 2,6 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7,4 | 3,3 | `lumo-max`, Lumo API key |
 
-W porównaniu z 20 grudnia 2026 r. każdy agent dwukrotnie wykonał każde z dziesięciu zadań. Według średniej ocen obu sędziów lumo-cli zajął drugie miejsce, za Claude Code, a przed Codex i Lumo Code. Po raz pierwszy wyprzedził Codex. W porównaniu trzech agentów lumo-cli 0.17.1 uzyskał średnio 7,9, a wersja 0.17.2 uzyskała 8,0 i po powtórzeniu 8,3. W porównaniu czterech agentów wersja 0.17.2 uzyskała 8,1, a wersja 0.18.1 uzyskała 8,6.
-
-W pracach lumo-cli sędziowie znaleźli błędnie obliczoną średnią w raporcie, podpis wskazujący niewłaściwą kategorię oraz liczby wpisane na stałe w kodzie pulpitu. Wykonanie dziesięciu zadań zajmowało lumo-cli około 23 minut. Nadal był najwolniejszy. Claude Code przyznał lumo-cli ocenę 8,4, a agentowi Codex 7,1. Codex przyznał sobie 9,4, a lumo-cli 8,8. W porównaniu ponownie wykorzystano po dwa przebiegi Claude Code i Codex z 18 grudnia oraz jeden przebieg Lumo Code z 19 grudnia.
-
-[Pełny opis metody i wyniki porównania](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+[Pełny opis metody i wyniki porównania](https://github.com/brianidavide/lumo-cli/blob/main/README.md#benchmark)
 
 ## benchmark.roadmap.title
 
 Plan dalszych prac
-
-## benchmark.roadmap
-
-Od wersji 0.17.2 agent sprawdza wyniki przed zgłoszeniem ukończenia pracy i mierzy strony od szerokości 320 pikseli. Wersja 0.18 zachowuje notatki robocze między krokami, grupuje niezależne wywołania narzędzi w jednej odpowiedzi i ostrzega o powtarzających się wywołaniach.
-
-Zespół planuje sprawdzać zgodność liczb i stwierdzeń z wynikami obliczeń, zmniejszyć liczbę kroków i skrócić czas wykonywania długich zadań oraz poprawić odczyt obrazów przez Lumo. Zespół nigdy nie dostosowuje zmian do zadań testowych. Zachowuje zmiany o ogólnym zastosowaniu tylko wtedy, gdy oceny anonimowych prac utrzymują się lub rosną.
 
 ## faq.title
 
@@ -499,7 +487,7 @@ Ograniczenia
 
 ## benchmark.method.limit
 
-Obaj sędziowie również rywalizowali i ocenili także własną pracę, a każdy agent miał niewiele prób.
+Obaj sędziowie też biorą udział w porównaniu. Żaden nie ocenia własnej pracy: brakującą ocenę szacuje się na podstawie oceny drugiego. Każdy agent miał niewiele prób.
 
 ## benchmark.tasks.title
 
@@ -579,19 +567,19 @@ Gdzie lumo-cli nadal przegrywa
 
 ## benchmark.loses.1
 
-Raport wydatków podał błędną średnią i przypisał trend niewłaściwej kategorii.
+W zadaniach z kodem lumo-cli zmieniał też działanie, o którego zmianę nikt nie prosił.
 
 ## benchmark.loses.2
 
-Panel bez polecenia usunął „zduplikowane” wiersze sprzedaży.
+Import przelewów przyjmował błędnie zapisane kwoty, na przykład „12 50,00”.
 
 ## benchmark.loses.3
 
-Kod obsługi zamówień przyjmował znaczniki czasu bez strefy czasowej.
+Jeden raport wydatków podawał błędny procent, inny nazwał wzrost o 83% podwojeniem.
 
 ## benchmark.loses.4
 
-W całej serii lumo-cli potrzebował najwięcej czasu.
+lumo-cli potrzebował znacznie więcej czasu niż pozostali i zużył więcej wiadomości.
 
 ## benchmark.roadmap.state.done
 
@@ -604,6 +592,10 @@ W toku
 ## benchmark.roadmap.numbers
 
 Sprawdzać liczby i twierdzenia w raportach na podstawie obliczeń.
+
+## benchmark.roadmap.review
+
+Przegląd gotowej pracy i rozumowanie z maksymalnym wysiłkiem.
 
 ## benchmark.roadmap.steps
 
@@ -619,7 +611,7 @@ Planowane
 
 ## benchmark.roadmap.details
 
-Wykrywać nieprawidłowe daty w kodzie i brak stylów nagłówków w dokumentach.
+Ograniczać zmiany w kodzie do tego, o co poproszono.
 
 ## start.first
 
@@ -859,7 +851,7 @@ Oceny lumo-cli według wersji
 
 ## benchmark.history.note
 
-Sędziowie oceniali każdą wersję w ciemno w osobnej serii, a oceny tej samej pracy różniły się między seriami nawet o dwie dziesiąte punktu.
+Sędziowie oceniali każdą wersję w ciemno w osobnej serii, a oceny tej samej pracy różniły się między seriami nawet o trzy dziesiąte punktu.
 
 ## faq.limits.question
 

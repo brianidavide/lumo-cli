@@ -320,7 +320,7 @@ Võtme kasutamisel näitab olekurida seansi jooksul kulutatud API-krediiti. Kui 
 
 ## quota.rounds
 
-Paketiga kulub igale voorule üks sõnum, ka alamagendi igale sammule. Automaatsele pealkirjale kulub üks Lite’i sõnum. Pealkirjast loobumiseks kasuta valikut `--no-title`. Paketi jääki näed käsuga `/limits`.
+Paketiga kulub igale voorule üks sõnum, ka alamagendi igale sammule. Automaatsele pealkirjale kulub üks Lite’i sõnum. Pealkirjast loobumiseks kasuta valikut `--no-title`. Paketi jääki näed käsuga `/limits`. Vaikimisi arutleb Lumo suurima pingutusega. Kiirema töö ja väiksema sõnumikulu jaoks sisesta `/effort high`.
 
 Lumo kasutab tööriistu seni, kuni saab vastata. Vaikimisi pole sammude arv piiratud. Lumo peatub, kui viies ühesugune tööriistakutse annab sama tulemuse või kui paketi sõnumijääk langeb reservini (vaikimisi 50) või alla selle. Interaktiivses seansis küsib Lumo, kas jätkata. Reservi saad määrata valikuga `--quota-reserve <n>` ja sammude ülempiiri valikuga `--max-turns <n>`.
 
@@ -346,30 +346,18 @@ Tabelis on nelja agendi keskmine pimehindamise hinne ja keskmine koht kümne ül
 
 ## benchmark.results
 
-Iga agent saab sama päringu ja samad failid uues kaustas. Aega ega sammude arvu ei piirata. Automaatkontrollid sõltuvad ülesandest. Näiteks käivitatakse peidetud teste või mõõdetakse lehti telefoni ekraani laiusel. Claude Code ja Codex vaatavad kumbki anonüümitud tulemused juhuslikus järjekorras läbi, hindavad neid skaalal 0–10 ja seavad need paremusjärjestusse. Igal katsel salvestatakse ka agendi arutluskäik, tööriistakutsed ja nende tulemused.
-
 | Agent | Pimehindamise hinne (0–10) | Keskmine koht | Mudel ja ligipääs |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8,9 | 1,9 | Opus |
-| lumo-cli 0.18.1 | 8,6 | 2,2 | `lumo-max`, Lumo plan |
-| Codex CLI 0.179.0 | 8,3 | 2,5 | gpt-6.2-astra, effort high |
-| Lumo Code 0.6.10 (Proton) | 7,3 | 3,4 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8,7 | 2,0 | Opus |
+| Codex CLI 0.179.0 | 8,6 | 2,2 | gpt-6.2-astra, effort high |
+| lumo-cli 0.22.0 | 8,4 | 2,6 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7,4 | 3,3 | `lumo-max`, Lumo API key |
 
-20. detsembri 2026 võrdluses lahendas iga agent kõiki kümmet ülesannet kaks korda. Kahe hindaja hinnete keskmise järgi jäi lumo-cli Claude Code’i järel teiseks ning edestas Codexit ja Lumo Code’i. See oli esimene võrdlus, kus lumo-cli edestas Codexit. Kolme agendi võrdluses sai lumo-cli 0.17.1 keskmiseks hindeks 7,9. Versioon 0.17.2 sai hindeks 8,0 ja korduskatsel 8,3. Nelja agendi võrdluses sai versioon 0.17.2 hindeks 8,1 ja versioon 0.18.1 hindeks 8,6.
-
-Hindajad leidsid lumo-cli aruandest valesti arvutatud keskmise ja joonise allkirja, kus oli nimetatud vale kategooria. Koondvaate arvud olid otse koodi kirjutatud. Kümne ülesande peale kulus lumo-cli-l umbes 23 minutit ja see oli endiselt kõige aeglasem agent. Claude Code andis lumo-cli-le 8,4 ja Codexile 7,1 punkti. Codex andis endale 9,4 ja lumo-cli-le 8,8 punkti. Võrdluses kasutati uuesti Claude Code’i ja Codexi mõlema 18. detsembri katse tulemusi ning Lumo Code’i ühe 19. detsembri katse tulemusi.
-
-[Võrdluse metoodika ja kõik tulemused](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+[Võrdluse metoodika ja kõik tulemused](https://github.com/brianidavide/lumo-cli/blob/main/README.md#benchmark)
 
 ## benchmark.roadmap.title
 
 Edasine töö
-
-## benchmark.roadmap
-
-Alates versioonist 0.17.2 kontrollib lumo-cli tulemust enne töö valminuks kuulutamist ja mõõdab lehti alates 320 piksli laiusest. Versioon 0.18 säilitab sammude vahel töömärkmed, koondab sõltumatud tööriistakutsed ühte vastusesse ja hoiatab korduvate kutsete eest.
-
-Kavas on võrrelda arve ja andmete kohta esitatud väiteid arvutuste tulemustega, vähendada pikkade ülesannete sammude arvu ja ajakulu ning parandada Lumo pilditõlgendust. Projektis tehakse üldisi muudatusi ega kohandata neid võrdlusülesannete järgi. Muudatus jääb alles ainult siis, kui pimehindamise hinded püsivad või paranevad.
 
 ## faq.title
 
@@ -499,7 +487,7 @@ Piirangud
 
 ## benchmark.method.limit
 
-Mõlemad hindajad osalesid ka võistlejana ja hindasid ka enda tööd; iga agent tegi vaid mõne katse.
+Mõlemad hindajad osalevad ka ise võrdluses. Kumbki ei hinda oma tööd: puuduv hinne on tuletatud teise hindaja hindest. Iga agent tegi vaid mõne katse.
 
 ## benchmark.tasks.title
 
@@ -579,19 +567,19 @@ Milles lumo-cli maha jääb
 
 ## benchmark.loses.1
 
-Kuluaruandes oli vale keskmine ja suundumus seoti vale kategooriaga.
+Koodiülesannetes muutis lumo-cli ka käitumist, mida keegi polnud palunud muuta.
 
 ## benchmark.loses.2
 
-Müügiülevaade eemaldas küsimata müügiridu, mida pidas kordusteks.
+Pangaülekannete import aktsepteeris vigaseid summasid, näiteks „12 50,00“.
 
 ## benchmark.loses.3
 
-Tellimuste kood lubas ajavööndita ajatempleid.
+Ühes kuluaruandes oli vale protsent, teine nimetas 83% kasvu kahekordistumiseks.
 
 ## benchmark.loses.4
 
-Ülesandesarjade peale kulus lumo-cli-l kõige rohkem aega.
+lumo-cli-l kulus palju rohkem aega kui teistel ja rohkem sõnumeid.
 
 ## benchmark.roadmap.state.done
 
@@ -605,9 +593,13 @@ Töös
 
 Võrdle aruande arve ja väiteid arvutuste tulemustega.
 
+## benchmark.roadmap.review
+
+Valmis töö ülevaatus ja arutlemine suurima pingutusega.
+
 ## benchmark.roadmap.steps
 
-Testis kulus vähem sõnumeid ja aega.
+Testis vähem sõnumeid ja lühem aeg.
 
 ## benchmark.roadmap.images
 
@@ -619,7 +611,7 @@ Kavas
 
 ## benchmark.roadmap.details
 
-Tuvasta koodis vigased kuupäevad ja dokumentides puuduvad pealkirjalaadid.
+Piira koodimuudatused sellega, mida on palutud.
 
 ## start.first
 
@@ -859,7 +851,7 @@ lumo-cli hinded versioonide kaupa
 
 ## benchmark.history.note
 
-Iga versioon sai oma hinde eraldi katseseeria pimehindamisel ning sama töö hinded erinesid seeriate vahel kuni kahe kümnendiku punkti võrra.
+Iga versioon sai oma hinde eraldi katseseeria pimehindamisel ning sama töö hinded erinesid seeriate vahel kuni kolme kümnendiku punkti võrra.
 
 ## faq.limits.question
 

@@ -179,9 +179,9 @@ export function renderPagina(c) {
   const giudici = [{ k: 'claude', nome: B.judges[0] || 'Claude Code' }, { k: 'codex', nome: B.judges[1] || 'Codex' }];
   const segnoGiudice = { claude: 'solido', codex: 'tratteggiato' };
   const nomeAgente = (a) => `<span class="classifica__nome"${lingua}>${esc(a.name)}${a.version ? ` <span class="classifica__versione">${esc(a.version)}</span>` : a.key === 'lumo-cli' ? ` <span class="classifica__versione">${esc(versione)}</span>` : ''}</span>`;
-  const righeClassifica = B.agents.map((a, i) => `<li class="classifica__riga${a.key === 'lumo-cli' ? ' classifica__riga--noi' : ''}" data-agente="${esc(a.key)}" data-voto="${a.grade}" data-claude="${a.byJudge.claude}" data-codex="${a.byJudge.codex}" style="--v:${a.grade};--i:${i}">
+  const righeClassifica = B.agents.map((a, i) => `<li class="classifica__riga${a.key === 'lumo-cli' ? ' classifica__riga--noi' : ''}" data-agente="${esc(a.key)}" data-voto="${a.grade}" data-claude="${a.byJudge.claude ?? ''}" data-codex="${a.byJudge.codex ?? ''}" style="--v:${a.grade};--i:${i}">
             <span class="classifica__chi">${nomeAgente(a)}<span class="classifica__modello"${lingua}>${esc(a.model)}</span></span>
-            <span class="barra" aria-hidden="true"><span class="barra__piena"></span>${giudici.map((g) => `<span class="barra__giudice barra__giudice--${segnoGiudice[g.k]}" data-giudice="${g.k}" style="--g:${a.byJudge[g.k]}"></span>`).join('')}</span>
+            <span class="barra" aria-hidden="true"><span class="barra__piena"></span>${giudici.filter((g) => a.byJudge[g.k] != null).map((g) => `<span class="barra__giudice barra__giudice--${segnoGiudice[g.k]}" data-giudice="${g.k}" style="--g:${a.byJudge[g.k]}"></span>`).join('')}</span>
             <span class="classifica__voto"><span data-voto-testo>${cifra(a.grade)}</span><span class="solo-lettori"> / 10 (${giudici.map((g) => `${esc(g.nome)} ${cifra(a.byJudge[g.k])}`).join(', ')})</span></span>
             <span class="classifica__posto">${cifra(a.place)}</span>
           </li>`).join('\n          ');

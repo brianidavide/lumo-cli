@@ -320,7 +320,7 @@ Kad koristite ključ, redak stanja prikazuje koliko je kredita za API potrošeno
 
 ## quota.rounds
 
-U paketu svaki krug troši jednu poruku, uključujući svaki korak podagenta. Automatski naslov troši jednu poruku iz kvote za Lite. Automatske naslove isključite opcijom `--no-title`. Naredbom `/limits` provjerite preostalu kvotu paketa.
+U paketu svaki krug troši jednu poruku, uključujući svaki korak podagenta. Automatski naslov troši jednu poruku iz kvote za Lite. Automatske naslove isključite opcijom `--no-title`. Naredbom `/limits` provjerite preostalu kvotu paketa. Lumo prema zadanim postavkama zaključuje uz najveći napor. Za brži rad i manje poruka unesite `/effort high`.
 
 Lumo koristi alate dok ne bude mogao odgovoriti. Prema zadanim postavkama nema ograničenja broja koraka. Zaustavlja se pri petom istovjetnom pozivu s istim rezultatom ili kad broj preostalih poruka u paketu padne na razinu pričuve ili ispod nje. Zadana je pričuva 50 poruka. U interaktivnoj sesiji Lumo vas pita želite li nastaviti. Pričuvu postavite opcijom `--quota-reserve <n>`, a ograničenje broja koraka opcijom `--max-turns <n>`.
 
@@ -346,30 +346,18 @@ Tablica uspoređuje četiri agenta prema prosječnoj ocjeni naslijepo i prosječ
 
 ## benchmark.results
 
-Svaki agent dobiva isti zahtjev i iste datoteke u novoj mapi. Nema vremenskog ograničenja ni ograničenja broja koraka. Automatske provjere ovise o zadatku. Primjerice, pokreću se skriveni testovi ili se stranice mjere na širini zaslona telefona. Claude Code i Codex zasebno pregledavaju anonimizirane rezultate nasumičnim redoslijedom, ocjenjuju ih od 0 do 10 i rangiraju ih. Pri svakom izvođenju bilježe se i agentovo zaključivanje, pozivi alata i rezultati.
-
 | Agent | Ocjena naslijepo (0–10) | Prosječno mjesto | Model i pristup |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8,9 | 1,9 | Opus |
-| lumo-cli 0.18.1 | 8,6 | 2,2 | `lumo-max`, Lumo plan |
-| Codex CLI 0.179.0 | 8,3 | 2,5 | gpt-6.2-astra, effort high |
-| Lumo Code 0.6.10 (Proton) | 7,3 | 3,4 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8,7 | 2,0 | Opus |
+| Codex CLI 0.179.0 | 8,6 | 2,2 | gpt-6.2-astra, effort high |
+| lumo-cli 0.22.0 | 8,4 | 2,6 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7,4 | 3,3 | `lumo-max`, Lumo API key |
 
-U usporedbi od 20. prosinca 2026. svaki je agent dvaput izveo svaki od deset zadataka. Prema prosjeku ocjena obaju ocjenjivača, lumo-cli zauzeo je drugo mjesto, iza alata Claude Code, a ispred alata Codex i Lumo Code. Prvi je put bio ispred alata Codex. U usporedbi triju agenata lumo-cli 0.17.1 dobio je prosječnu ocjenu 7,9, a verzija 0.17.2 dobila je 8,0 pa 8,3 pri ponovljenom izvođenju. U usporedbi četiriju agenata verzija 0.17.2 dobila je 8,1, a verzija 0.18.1 dobila je 8,6.
-
-Ocjenjivači su u izvještaju koji je izradio lumo-cli našli pogrešno izračunat prosjek i opis ispod slike u kojem je navedena pogrešna kategorija. Brojke na nadzornoj ploči bile su upisane izravno u kôd. S oko 23 minute za deset zadataka lumo-cli i dalje je bio najsporiji. Claude Code dao je alatu lumo-cli ocjenu 8,4, a alatu Codex 7,1. Codex je sebi dao 9,4, a alatu lumo-cli 8,8. U usporedbi su ponovno upotrijebljena oba izvođenja svakog od alata Claude Code i Codex od 18. prosinca te jedno izvođenje alata Lumo Code od 19. prosinca.
-
-[Metode i rezultati usporedbe u cijelosti](https://github.com/brianidavide/lumo-cli/blob/v0.12.0/README.md#benchmark)
+[Metode i rezultati usporedbe u cijelosti](https://github.com/brianidavide/lumo-cli/blob/main/README.md#benchmark)
 
 ## benchmark.roadmap.title
 
 Plan daljnjih provjera
-
-## benchmark.roadmap
-
-Od verzije 0.17.2 lumo-cli provjerava rad prije nego što ga proglasi dovršenim i mjeri stranice na širinama od 320 piksela naviše. Verzija 0.18 čuva radne bilješke između koraka, grupira neovisne pozive alata u jednom odgovoru i upozorava na ponovljene pozive.
-
-U planu je provjeravati brojke i tvrdnje prema rezultatima izračuna, smanjiti broj koraka i skratiti vrijeme rada na dugim zadacima te poboljšati način na koji Lumo čita slike. Projekt nikada ne prilagođava izmjene zadacima iz usporedbe. Opće izmjene zadržava samo ako ocjene naslijepo ostanu iste ili se poboljšaju.
 
 ## faq.title
 
@@ -499,7 +487,7 @@ Ograničenja
 
 ## benchmark.method.limit
 
-Oba ocjenjivača također su se natjecala i ocijenila i vlastiti rad, a svaki je agent imao malo pokušaja.
+Oba ocjenjivača i sama sudjeluju u usporedbi. Nijedan ne ocjenjuje vlastiti rad: ocjena koja nedostaje procjenjuje se prema ocjeni drugoga. Svaki je agent imao malo pokušaja.
 
 ## benchmark.tasks.title
 
@@ -579,19 +567,19 @@ Gdje lumo-cli zaostaje
 
 ## benchmark.loses.1
 
-Izvješće o troškovima navelo je pogrešan prosjek i pripisalo trend pogrešnoj kategoriji.
+U zadacima s kodom lumo-cli je mijenjao i ponašanje koje nitko nije tražio da se mijenja.
 
 ## benchmark.loses.2
 
-Nadzorna ploča bez upute je uklonila „dvostruke” retke prodaje.
+Uvoz bankovnih prijenosa prihvaćao je pogrešno zapisane iznose, primjerice „12 50,00”.
 
 ## benchmark.loses.3
 
-Kôd za narudžbe prihvatio je vremenske oznake bez vremenske zone.
+Jedno izvješće o troškovima navelo je pogrešan postotak, a drugo je rast od 83 % nazvalo udvostručenjem.
 
 ## benchmark.loses.4
 
-Za cijelu je seriju lumo-cli trebao najviše vremena.
+lumo-cli je trebao mnogo više vremena od ostalih i potrošio više poruka.
 
 ## benchmark.roadmap.state.done
 
@@ -604,6 +592,10 @@ U tijeku
 ## benchmark.roadmap.numbers
 
 Provjeriti brojke i tvrdnje u izvješćima prema izračunima.
+
+## benchmark.roadmap.review
+
+Pregled gotovog rada i zaključivanje uz najveći napor.
 
 ## benchmark.roadmap.steps
 
@@ -619,7 +611,7 @@ Planirano
 
 ## benchmark.roadmap.details
 
-Otkrivati nevaljane datume u kodu i naslove bez stilova u dokumentima.
+Ograničiti izmjene koda na ono što je zatraženo.
 
 ## start.first
 
@@ -859,7 +851,7 @@ Ocjene verzija lumo-cli-ja
 
 ## benchmark.history.note
 
-Ocjenjivači su svaku verziju ocijenili naslijepo u zasebnoj seriji, a ocjene za isti rad razlikovale su se među serijama za najviše dvije desetine boda.
+Ocjenjivači su svaku verziju ocijenili naslijepo u zasebnoj seriji, a ocjene za isti rad razlikovale su se među serijama za najviše tri desetine boda.
 
 ## faq.limits.question
 

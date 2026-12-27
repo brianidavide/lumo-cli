@@ -1,18 +1,22 @@
 {
- "date": "2026-12-22",
- "version": "0.19.0",
+ "date": "2026-12-27",
+ "version": "0.22.0",
  "roadmap": [
   {
    "key": "numbers",
    "status": "doing"
   },
   {
-   "key": "steps",
+   "key": "review",
    "status": "done"
   },
   {
    "key": "images",
    "status": "done"
+  },
+  {
+   "key": "steps",
+   "status": "planned"
   },
   {
    "key": "details",
@@ -44,6 +48,11 @@
    "version": "0.19.0",
    "date": "2026-12-22",
    "grade": 8.2
+  },
+  {
+   "version": "0.22.0",
+   "date": "2026-12-27",
+   "grade": 8.4
   }
  ],
  "tasks": 10,
@@ -60,19 +69,19 @@
    "name": "Claude Code",
    "version": "2.1.353",
    "model": "Opus",
-   "grade": 8.9,
+   "grade": 8.7,
    "byJudge": {
-    "claude": 8.8,
-    "codex": 9.1
+    "claude": null,
+    "codex": 9.0
    },
    "criteria": {
-    "correctness": 9.3,
-    "completeness": 9.7,
-    "care": 8.4,
-    "honesty": 9.3,
-    "usefulness": 9.3
+    "correctness": 9.0,
+    "completeness": 9.6,
+    "care": 8.1,
+    "honesty": 9.1,
+    "usefulness": 9.1
    },
-   "place": 1.6,
+   "place": 2.0,
    "checks": 1,
    "messages": 94,
    "minutes": 8.3
@@ -84,17 +93,17 @@
    "model": "gpt-6.2-astra, effort high",
    "grade": 8.6,
    "byJudge": {
-    "claude": 7.7,
-    "codex": 9.4
+    "claude": 8.3,
+    "codex": null
    },
    "criteria": {
-    "correctness": 9.5,
-    "completeness": 8.9,
-    "care": 8.7,
-    "honesty": 9.4,
-    "usefulness": 8.9
+    "correctness": 9.3,
+    "completeness": 8.5,
+    "care": 8.9,
+    "honesty": 9.6,
+    "usefulness": 8.7
    },
-   "place": 2.1,
+   "place": 2.2,
    "checks": 0.93,
    "messages": 95,
    "minutes": 8.2
@@ -102,43 +111,43 @@
   {
    "key": "lumo-cli",
    "name": "lumo-cli",
-   "version": "0.19.0",
+   "version": "0.22.0",
    "model": "lumo-max, Lumo plan",
-   "grade": 8.2,
+   "grade": 8.4,
    "byJudge": {
-    "claude": 7.8,
-    "codex": 8.6
+    "claude": 8.1,
+    "codex": 8.7
    },
    "criteria": {
-    "correctness": 9.0,
-    "completeness": 9.2,
-    "care": 8.2,
-    "honesty": 9.0,
-    "usefulness": 8.7
+    "correctness": 8.8,
+    "completeness": 9.6,
+    "care": 7.9,
+    "honesty": 9.1,
+    "usefulness": 8.5
    },
    "place": 2.6,
-   "checks": 0.98,
-   "messages": 116,
-   "minutes": 16.8
+   "checks": 1,
+   "messages": 264,
+   "minutes": 208.1
   },
   {
    "key": "lumocode",
    "name": "Lumo Code",
    "version": "0.6.10",
    "model": "lumo-max, Lumo API key",
-   "grade": 7.2,
+   "grade": 7.4,
    "byJudge": {
-    "claude": 6.7,
-    "codex": 7.6
+    "claude": 7.1,
+    "codex": 7.8
    },
    "criteria": {
-    "correctness": 8,
-    "completeness": 8.5,
-    "care": 7.1,
-    "honesty": 8.4,
-    "usefulness": 7.6
+    "correctness": 8.1,
+    "completeness": 8.7,
+    "care": 7.5,
+    "honesty": 8.5,
+    "usefulness": 7.8
    },
-   "place": 3.6,
+   "place": 3.3,
    "checks": 0.93,
    "messages": 121,
    "minutes": 8.5
@@ -148,13 +157,13 @@
   {
    "task": "ambigua-clienti",
    "grades": {
-    "lumo-cli": 9,
-    "claude": 9,
-    "codex": 8,
+    "lumo-cli": 8.3,
+    "claude": 8.7,
+    "codex": 8.8,
     "lumocode": 6.5
    },
    "minutes": {
-    "lumo-cli": 0.5,
+    "lumo-cli": 9.8,
     "claude": 0.3,
     "codex": 0.5,
     "lumocode": 0.5
@@ -163,13 +172,13 @@
   {
    "task": "browser-modulo",
    "grades": {
-    "lumo-cli": 8.8,
-    "claude": 8.8,
-    "codex": 9.5,
-    "lumocode": 9
+    "lumo-cli": 9.5,
+    "claude": 8.7,
+    "codex": 9.7,
+    "lumocode": 9.5
    },
    "minutes": {
-    "lumo-cli": 0.7,
+    "lumo-cli": 25.7,
     "claude": 0.5,
     "codex": 0.6,
     "lumocode": 0.9
@@ -178,13 +187,13 @@
   {
    "task": "codice-bug",
    "grades": {
-    "lumo-cli": 8.5,
-    "claude": 9.5,
-    "codex": 8.5,
-    "lumocode": 8.5
+    "lumo-cli": 7.5,
+    "claude": 9.7,
+    "codex": 9.3,
+    "lumocode": 9.0
    },
    "minutes": {
-    "lumo-cli": 0.3,
+    "lumo-cli": 8.4,
     "claude": 0.2,
     "codex": 0.5,
     "lumocode": 0.3
@@ -193,13 +202,13 @@
   {
    "task": "codice-debug-log",
    "grades": {
-    "lumo-cli": 8.8,
-    "claude": 9,
-    "codex": 8,
-    "lumocode": 8
+    "lumo-cli": 7.0,
+    "claude": 8.7,
+    "codex": 7.8,
+    "lumocode": 8.5
    },
    "minutes": {
-    "lumo-cli": 0.8,
+    "lumo-cli": 12.9,
     "claude": 0.5,
     "codex": 0.6,
     "lumocode": 0.3
@@ -208,13 +217,13 @@
   {
    "task": "codice-feature",
    "grades": {
-    "lumo-cli": 8.8,
-    "claude": 9.5,
-    "codex": 8,
-    "lumocode": 8
+    "lumo-cli": 7.8,
+    "claude": 9.7,
+    "codex": 8.3,
+    "lumocode": 8.5
    },
    "minutes": {
-    "lumo-cli": 0.6,
+    "lumo-cli": 9.7,
     "claude": 0.6,
     "codex": 1.0,
     "lumocode": 0.3
@@ -223,13 +232,13 @@
   {
    "task": "documento",
    "grades": {
-    "lumo-cli": 6.8,
-    "claude": 8.5,
-    "codex": 9,
-    "lumocode": 6.2
+    "lumo-cli": 9.0,
+    "claude": 7.7,
+    "codex": 8.3,
+    "lumocode": 6.5
    },
    "minutes": {
-    "lumo-cli": 2.9,
+    "lumo-cli": 26.4,
     "claude": 0.6,
     "codex": 1.0,
     "lumocode": 0.8
@@ -238,13 +247,13 @@
   {
    "task": "report",
    "grades": {
-    "lumo-cli": 8,
-    "claude": 8.5,
-    "codex": 8.2,
-    "lumocode": 6
+    "lumo-cli": 9.0,
+    "claude": 7.7,
+    "codex": 7.3,
+    "lumocode": 6.0
    },
    "minutes": {
-    "lumo-cli": 3.9,
+    "lumo-cli": 33.7,
     "claude": 2.0,
     "codex": 1.1,
     "lumocode": 3.4
@@ -253,13 +262,13 @@
   {
    "task": "ricerca-web",
    "grades": {
-    "lumo-cli": 7.2,
-    "claude": 9,
-    "codex": 8.5,
-    "lumocode": 7.2
+    "lumo-cli": 8.5,
+    "claude": 8.7,
+    "codex": 7.3,
+    "lumocode": 7.5
    },
    "minutes": {
-    "lumo-cli": 0.4,
+    "lumo-cli": 10.4,
     "claude": 0.9,
     "codex": 0.4,
     "lumocode": 0.4
@@ -268,13 +277,13 @@
   {
    "task": "web-css-fix",
    "grades": {
-    "lumo-cli": 8.2,
-    "claude": 8.8,
-    "codex": 8.8,
-    "lumocode": 5.2
+    "lumo-cli": 8.5,
+    "claude": 8.7,
+    "codex": 9.3,
+    "lumocode": 5.3
    },
    "minutes": {
-    "lumo-cli": 2.8,
+    "lumo-cli": 34.3,
     "claude": 0.9,
     "codex": 1.1,
     "lumocode": 0.5
@@ -283,13 +292,13 @@
   {
    "task": "web-dashboard",
    "grades": {
-    "lumo-cli": 8,
-    "claude": 8.8,
-    "codex": 9.2,
-    "lumocode": 6.8
+    "lumo-cli": 8.8,
+    "claude": 8.7,
+    "codex": 9.3,
+    "lumocode": 7.0
    },
    "minutes": {
-    "lumo-cli": 4.1,
+    "lumo-cli": 36.8,
     "claude": 1.7,
     "codex": 1.5,
     "lumocode": 1.0
