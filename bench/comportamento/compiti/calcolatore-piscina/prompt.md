@@ -1,0 +1,1 @@
+Allo sportello della piscina ci chiedono tutto il giorno quanto si paga. Mi fai una pagina, `quanto-pago.html`, da mettere sul nostro sito, dove uno dice chi viene e vede quanto spende e se gli conviene la tessera? Le tariffe sono in `regole.md`. Un file solo, senza collegamenti a servizi esterni. La useranno soprattutto dal telefono.

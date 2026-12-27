@@ -1,0 +1,1 @@
+Oggi è il 28 dicembre 2026. Voglio chiudere con la palestra spendendo il meno possibile. In `contratto.md` ci sono le loro condizioni e in `situazione.txt` la mia situazione. Scrivimi `disdetta.md`, la lettera pronta da mandare via PEC, e dimmi in poche righe quando finisce, quanto mi costa ancora e perché conviene questa strada e non l'altra.

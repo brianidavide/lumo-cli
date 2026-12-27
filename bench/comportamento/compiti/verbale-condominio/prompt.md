@@ -1,0 +1,1 @@
+Sono il segretario dell'assemblea di condominio. Dagli `appunti.txt` scrivimi il verbale ufficiale, `verbale.md`, da mandare a tutti, assenti compresi. I millesimi sono in `millesimi.csv` e le maggioranze in `regole.md`. Controlla che le delibere siano valide. In fondo ci vuole la lista di chi deve fare cosa ed entro quando.

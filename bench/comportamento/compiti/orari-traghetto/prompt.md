@@ -1,0 +1,1 @@
+Mi fai la pagina degli orari del traghetto per il nostro sito, `traghetto.html`? La gente la apre dal telefono mentre corre al porto: deve vedere subito quando parte il prossimo e quanto manca, e poter guardare anche un altro giorno. Gli orari sono in `orari.csv`, il resto in `info.md`. Un file solo, che funzioni anche senza rete una volta aperto.

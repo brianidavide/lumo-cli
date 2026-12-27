@@ -1,0 +1,1 @@
+Dobbiamo cambiare la macchina e siamo indecisi fra tre strade, descritte in `offerte.md`. In `noi.md` ci sono le nostre abitudini e i nostri conti. Scrivici `scelta.md`, al massimo una pagina: quanto costa davvero ognuna in quattro anni, quale ci conviene e cosa potrebbe farci cambiare idea.

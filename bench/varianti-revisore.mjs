@@ -41,7 +41,9 @@ const lumo = (prompt, cwd, file, extra) => new Promise((ok) => {
 });
 const pool = async (items, fn) => { const q = [...items]; await Promise.all(Array.from({ length: Number(arg('jobs', '4')) }, async () => { while (q.length) { const x = q.shift(); try { await fn(x); } catch (e) { console.log(`FALLITO ${x.id ?? ''}: ${e.message}`); } } })); };
 
-const works = readdirSync(root).filter((n) => /--max-prima--\d+$/.test(n)).sort().map((n) => {
+// --only task--rep,...: scripts left in /tmp by a work already corrected would give its corrections away.
+const only = arg('only', '').split(',').filter(Boolean);
+const works = readdirSync(root).filter((n) => /--max-prima--\d+$/.test(n) && (!only.length || only.includes(n.replace('--max-prima--', '--')))).sort().map((n) => {
     const [task, , rep] = n.split('--');
     const before = realpathSync(join(root, n));
     return { id: `${task}--${rep}`, task, rep, before, request: readFileSync(join(before, '_prompt.md'), 'utf8'), answer: result(join(before, '_stream.jsonl')).result };
@@ -102,11 +104,11 @@ if (phase === 'correzioni') {
         const run = realpathSync(join(root, `${w.task}--max--${w.rep}`));
         const work = room(`progetto-${randomUUID().slice(0, 6)}`);
         copy(w.before, work);
-        const sid = parse(join(run, '_stream.jsonl')).find((l) => l.subtype === 'init').session_id;
+        const { session_id: sid, cwd } = parse(join(run, '_stream.jsonl')).find((l) => l.subtype === 'init');
         const from = JSON.parse(readFileSync(join(sessions, `${sid}.json`), 'utf8'));
         const cut = from.turns.findIndex((t) => t.role === 'user' && t.content.includes('an independent reviewer, who saw only'));
         const id = randomUUID();
-        const text = JSON.stringify({ ...from, id, turns: cut < 0 ? from.turns : from.turns.slice(0, cut) }).replaceAll(run, work);
+        const text = JSON.stringify({ ...from, id, turns: cut < 0 ? from.turns : from.turns.slice(0, cut) }).replaceAll(cwd ?? run, work); // where Lumo worked: <dir> may hold copies
         const last = JSON.parse(text).turns.at(-1);
         if (last.role !== 'assistant' || !last.content.trim()) throw new Error('la sessione tagliata non finisce con una risposta');
         writeFileSync(join(sessions, `${id}.json`), text, { mode: 0o600 });

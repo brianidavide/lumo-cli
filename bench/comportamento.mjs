@@ -26,6 +26,7 @@
  *                                lumocode: Proton's Lumo Code (`lumo`, or --lumocode-bin), with the Lumo API key
  *                                saved for lumo-cli or LUMO_API_KEY (billed in API credits)
  *                                [--lumocode-model lumo-max] [--lumocode-reasoning on|off]
+ *                                [--resume]                    go on with the series in --out that was stopped
  *   node bench/comportamento.mjs --recheck <out dir>              run the checks again on kept runs
  */
 import { spawn, spawnSync } from 'node:child_process';
@@ -572,7 +573,11 @@ console.log(`${only.length} tasks × ${configs.length} configs × ${reps} reps, 
 
 const queue = [];
 for (let rep = 1; rep <= reps; rep++) for (const task of only) for (const config of configs) queue.push([task, config, rep]);
-const rows = [];
+// --resume: go on with a series that was stopped, keeping the works already in its results.json.
+const rows = process.argv.includes('--resume') && existsSync(join(out, 'results.json')) ? JSON.parse(readFileSync(join(out, 'results.json'), 'utf8')) : [];
+const done = new Set(rows.map((r) => `${r.task} ${r.config} ${r.rep}`));
+queue.splice(0, queue.length, ...queue.filter((q) => !done.has(q.join(' '))));
+if (rows.length) console.log(`resumed: ${queue.length} works to go`);
 await Promise.all(
     Array.from({ length: jobs }, async () => {
         while (queue.length) {
