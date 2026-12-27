@@ -1,0 +1,6 @@
+- Anna e Fabio partono da Torino. Fabio lascia la bambina a scuola alle 7:30, dalla scuola alla stazione ci vogliono 20 minuti
+- Gianni viene da Roma, martedì e giovedì entro le 20 deve essere a casa (mezz'ora dalla stazione)
+- Teresa da Bari. La sera prima può dormire a Bologna (hotel 85 euro), la sera dopo no
+- Marek si collega in video da Varsavia, lavora fino alle 17:00 e il mercoledì non può
+- la sala: martedì 12 dalle 9 alle 18, mercoledì 13 tutto il giorno, giovedì 14 dalle 9 alle 16:30. È a 15 minuti dalla stazione
+- la riunione dura 4 ore più un'ora di pranzo. Budget viaggi 600 euro

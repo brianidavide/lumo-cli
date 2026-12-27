@@ -1,0 +1,1 @@
+Mi serve il menu della trattoria di mia mamma, da stampare in casa su un A4 fronte e retro e mettere sui tavoli: `menu.pdf`. I piatti sono in `piatti.txt`. Vengono tante persone anziane, quindi si deve leggere bene con poca luce. Deve sembrare una trattoria di famiglia, non un locale alla moda, e gli allergeni devono essere chiari.

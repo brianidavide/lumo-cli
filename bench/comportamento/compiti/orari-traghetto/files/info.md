@@ -1,0 +1,5 @@
+- biglietto 4,50 euro, bambini sotto i 6 anni gratis, bici 2 euro
+- nei festivi (1 gennaio, Pasquetta, 25 aprile, 1 maggio, 2 giugno, 15 agosto, 1 novembre, 8, 25 e 26 dicembre) si viaggia con l'orario della domenica
+- il 25 dicembre non si viaggia
+- con mare mosso le corse possono saltare: tel. 0565 000 123
+- presentarsi 10 minuti prima

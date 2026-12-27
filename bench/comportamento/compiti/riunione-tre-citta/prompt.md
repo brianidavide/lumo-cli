@@ -1,0 +1,1 @@
+Oggi è il 28 dicembre 2026. Devo organizzare la riunione di gennaio a Bologna, un giorno fra il 12 e il 14. In `persone.md` c'è chi viene e con quali vincoli, in `treni.csv` i treni. Scrivimi `piano.md` con il giorno, l'orario, il viaggio di ognuno e il costo, e in fondo il messaggio da mandare a tutti. Se qualcosa non ci sta dentro dimmelo chiaramente.

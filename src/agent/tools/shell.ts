@@ -44,10 +44,25 @@ function killGroup(child: ReturnType<typeof spawn>): void {
 /** Commands running in the foreground now (each in a process group of its own). */
 const running = new Set<ReturnType<typeof spawn>>();
 
-/** Stop every command lumo-cli started that is still running, in the foreground or in the background. */
+/** Commands that ended but left a process of their group running (`server &`, a script that opens a browser). */
+const leftBehind = new Set<ReturnType<typeof spawn>>();
+
+function noteLeftBehind(child: ReturnType<typeof spawn>): void {
+    if (process.platform === 'win32' || !child.pid) return;
+    try {
+        process.kill(-child.pid, 0);
+        leftBehind.add(child);
+    } catch {
+        /* the whole group is gone */
+    }
+}
+
+/** Stop every command lumo-cli started that is still running, in the foreground or in the background, and what they left running. */
 export function stopAllCommands(): void {
     for (const j of jobs.values()) if (j.ended === undefined) j.kill();
     for (const child of running) killGroup(child);
+    for (const child of leftBehind) killGroup(child);
+    leftBehind.clear();
 }
 
 /**
@@ -93,6 +108,7 @@ function startBackground(command: string, cwd: string): BackgroundJob {
         child.on('close', (code) => {
             job.code = code;
             job.ended = Date.now();
+            noteLeftBehind(child);
             resolve();
         });
     });
@@ -161,7 +177,10 @@ export const shellTool: LocalTool = {
                 detached: !isWin,
             });
             running.add(child);
-            child.once('close', () => running.delete(child));
+            child.once('close', () => {
+                running.delete(child);
+                noteLeftBehind(child);
+            });
             child.once('error', () => running.delete(child));
             let stdout = '';
             let stderr = '';
