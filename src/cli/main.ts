@@ -2149,6 +2149,14 @@ async function main(): Promise<void> {
     return runInteractive(opts, prompt);
 }
 
+// `lumo-cli -p … | head`: the reader has closed the pipe, so there is nobody left to write to. Exit quietly, as other commands do.
+for (const stream of [process.stdout, process.stderr]) {
+    stream.on('error', (error: NodeJS.ErrnoException) => {
+        if (error.code === 'EPIPE') process.exit(0);
+        throw error;
+    });
+}
+
 main()
     .then(() => mcpHub?.close())
     .catch((error: unknown) => {

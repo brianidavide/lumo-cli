@@ -1,3 +1,6 @@
+import { spawn } from 'node:child_process';
+import { join } from 'node:path';
+
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { shellTool, stopAllCommands } from '../src/agent/tools/shell.js';
@@ -25,4 +28,16 @@ describe.skipIf(process.platform === 'win32')('what a command leaves running', (
         stopAllCommands();
         expect(await gone(pid)).toBe(true);
     });
+});
+
+describe.skipIf(process.platform === 'win32')('a reader that closes the pipe', () => {
+    it('ends lumo-cli without a stack trace', async () => {
+        const child = spawn(process.execPath, ['--import', 'tsx', join('src', 'cli', 'main.ts'), '--help'], { stdio: ['ignore', 'pipe', 'pipe'] });
+        let stderr = '';
+        child.stderr.on('data', (d: Buffer) => (stderr += d.toString()));
+        child.stdout.destroy();
+        const code = await new Promise((resolve) => child.on('close', resolve));
+        expect(stderr).toBe('');
+        expect(code).toBe(0);
+    }, 30_000);
 });
