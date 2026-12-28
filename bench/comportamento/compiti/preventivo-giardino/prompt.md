@@ -1,0 +1,1 @@
+Dagli appunti in `appunti.txt` prepara il preventivo per la signora Ferri, in un file `preventivo.html` che stamperò su un foglio A4 e le porterò domani. Deve capire che cosa paga e che cosa resta fuori.

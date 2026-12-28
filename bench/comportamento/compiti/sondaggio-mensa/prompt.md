@@ -1,0 +1,1 @@
+In `risposte.csv` ci sono le risposte al sondaggio sulla mensa della scuola. Mi serve per la riunione di domani con i genitori un foglio `sintesi.md` di una pagina: com'è andata, che cosa chiedono di più, e che cosa non possiamo dire con questi dati.
