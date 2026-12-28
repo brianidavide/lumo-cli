@@ -119,10 +119,22 @@ export function reviewBrief(request: string, answer: string, changes: Changes): 
     ].join('\n\n');
 }
 
+/**
+ * The request sets the limit of the corrections. On 27/12/2026, on three code tasks whose first version was already good, the
+ * corrections made the work worse: the reviewer's points were nearly all true, and nearly all about something nobody had asked for.
+ * Chosen among three wordings on 12 works, same drafts and reports, same blind judgment: 8.4 against 7.7 of the note before
+ * (code 7.1 -> 8.7, the rest 8.3 -> 8.1). Telling apart what Lumo made anew from what was there before did worse (7.9 and 8.2).
+ */
 export function reviewNote(report: string, prefix: string): string {
     return (
         `${prefix} an independent reviewer, who saw only the request and the finished work, reports:\n${report.trim().slice(0, 12000)}\n\n` +
-        'Check each point on the real files. Where it is right, correct the work at its source and rebuild; where it is wrong, leave the work as it is. ' +
+        'Check each point on the real files, then sort it by the request, before you touch anything:\n' +
+        '- the work does not do what was asked, says something untrue, spoils something that was right before, or lacks something the user cannot do without ' +
+        'for the use they asked it for: correct it at its source and rebuild;\n' +
+        '- the point is wrong: leave the work as it is;\n' +
+        '- the point is true but goes beyond the request: leave the work as it is. If it can do real harm, tell the user in one sentence of the final answer, and they will decide.\n' +
+        'What was there before your work and the request does not ask to change stays exactly as it was: what it accepts and refuses, what it prints, its tests, its text. ' +
+        'If your work already changed some of it without need, put it back. Every line changed is a line the user has to check. ' +
         'Change nothing else. Look at the result again after your changes. Then write your final answer again, complete, in the language and form the user ' +
         'asked for: it is the only one the user will read, so do not mention the review, earlier versions or corrections. Only claims you have evidence for, ' +
         'and say plainly what stays unsolved.]'
@@ -146,6 +158,8 @@ export function compareBrief(request: string, answers: { A: string; B: string },
         '1. Find every difference between A and B, in the files and in the answers.\n' +
             '2. For each difference that matters, check on the real thing which version is right: open it, run it, look at it, compare it with the request and its sources.\n' +
             '3. Do with each version what you would do with the work next. Which one could you use as it is, with fewer corrections by hand?',
+        'The request sets the limits of the work. Where a version changes how something that was already there works, or what it accepts, and the request did not ask for it, ' +
+            'that is a fault of that version, also when the change looks like an improvement. A case that neither the request nor its sources raise does not decide.',
         'Something wrong, lost, broken or invented weighs more than something added. More text or more functions are not a merit in themselves; neither is an answer ' +
             'that says more was checked. Do not change A or B; work on copies in the system temp folder.',
         'Answer with the differences that decided, one per line, with what you saw. Then a last line with one of these codes alone, never translated: KEEP_A, KEEP_B, or KEEP_SAME if neither is better.',

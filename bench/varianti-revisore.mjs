@@ -13,11 +13,12 @@ import { randomUUID } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-import { betterOf, compareBrief, NO_PROBLEMS, reviewBrief, reviewNote } from '../dist/agent/review.js';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
+/** LUMO_DIST: another build, to try instructions while the usual one is in use. */
+const dist = resolve(process.env.LUMO_DIST ?? join(here, '..', 'dist'));
+const { betterOf, compareBrief, NO_PROBLEMS, reviewBrief, reviewNote } = await import(pathToFileURL(join(dist, 'agent', 'review.js')).href);
 const argv = process.argv.slice(2);
 const arg = (n, d) => (argv.includes(`--${n}`) ? argv[argv.indexOf(`--${n}`) + 1] : d);
 const [phase, root, out] = [argv[0], resolve(argv[1]), resolve(arg('out'))];
@@ -27,13 +28,14 @@ const sessions = join(config, 'lumo-cli', 'sessions');
 const parse = (f) => (existsSync(f) ? readFileSync(f, 'utf8') : '').split('\n').filter(Boolean).flatMap((l) => { try { return [JSON.parse(l)]; } catch { return []; } });
 const result = (f) => parse(f).find((l) => l.type === 'result');
 const files = (dir, at = '') => readdirSync(join(dir, at)).flatMap((n) => {
-    if (n.startsWith('_') || n.startsWith('.') || n === 'node_modules') return [];
+    // The bench's own files (_prompt.md, _stream.jsonl…), not Python's __init__.py: until 27/12/2026 the copies lost those too.
+    if ((n.startsWith('_') && !n.startsWith('__')) || n === '__pycache__' || n.startsWith('.') || n === 'node_modules') return [];
     return statSync(join(dir, at, n)).isDirectory() ? files(dir, join(at, n)) : [join(at, n)];
 });
 const copy = (from, to) => { mkdirSync(to, { recursive: true }); for (const f of files(from)) cpSync(join(from, f), join(to, f), { recursive: true }); };
 const room = (name) => { const d = join(homedir(), '.local', 'share', 'lavori', basename(out), name); rmSync(d, { recursive: true, force: true }); mkdirSync(d, { recursive: true }); return d; };
 const lumo = (prompt, cwd, file, extra) => new Promise((ok) => {
-    const child = spawn('node', [join(here, '..', 'dist', 'cli', 'main.js'), ...extra, '-p', prompt, '-o', 'stream-json', '--yolo', '--no-title', '--no-hooks', '--strict-mcp-config', '--quota-reserve', '0', '--no-web'], { cwd, env: { ...process.env, LUMO_CLI_REVIEW: 'off', XDG_CONFIG_HOME: config }, stdio: ['ignore', 'pipe', 'pipe'] });
+    const child = spawn('node', [join(dist, 'cli', 'main.js'), ...extra, '-p', prompt, '-o', 'stream-json', '--yolo', '--no-title', '--no-hooks', '--strict-mcp-config', '--quota-reserve', '0', '--no-web'], { cwd, env: { ...process.env, LUMO_CLI_REVIEW: 'off', XDG_CONFIG_HOME: config }, stdio: ['ignore', 'pipe', 'pipe'] });
     let so = '', se = '';
     child.stdout.on('data', (d) => (so += d));
     child.stderr.on('data', (d) => (se += d));

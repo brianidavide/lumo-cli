@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteca di quartiere La Lanterna</title>
+<meta name="description" content="Biblioteca La Lanterna, via Salici 3. Aperta dal lunedì al venerdì.">
+<style>
+  :root { --verde: #1f5c4a; --carta: #fbf7ef; --testo: #2b2a27; --oro: #c98a1b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 18px/1.6 Georgia, serif; color: var(--testo); background: var(--carta); }
+  header { background: var(--verde); color: #fff; padding: 2.5rem 1.25rem; text-align: center; }
+  header h1 { margin: 0; font-size: 2.2rem; }
+  header p { margin: .4rem 0 0; }
+  main { max-width: 44rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+  h2 { color: var(--verde); border-bottom: 3px solid var(--oro); display: inline-block; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: .5rem .25rem; border-bottom: 1px solid #ded5c3; }
+  .oggi { font-weight: bold; }
+  footer { text-align: center; padding: 1.25rem; font-size: .9rem; background: #efe7d6; }
+</style>
+</head>
+<body>
+<header>
+  <h1>La Lanterna</h1>
+  <p>Biblioteca di quartiere, via Salici 3</p>
+</header>
+<main>
+  <p>Libri, giornali e una sala studio con 24 posti. Siamo aperti cinque giorni alla settimana, e l'iscrizione è gratuita.</p>
+  <h2>Orari</h2>
+  <table id="orari">
+    <tr data-giorno="1"><th>Lunedì</th><td>14:00–18:00</td></tr>
+    <tr data-giorno="2"><th>Martedì</th><td>9:30–18:00</td></tr>
+    <tr data-giorno="3"><th>Mercoledì</th><td>9:30–18:00</td></tr>
+    <tr data-giorno="4"><th>Giovedì</th><td>9:30–18:00</td></tr>
+    <tr data-giorno="5"><th>Venerdì</th><td>9:30–18:00</td></tr>
+    <tr data-giorno="6"><th>Sabato</th><td>chiuso</td></tr>
+    <tr data-giorno="0"><th>Domenica</th><td>chiuso</td></tr>
+  </table>
+  <h2>Prestito</h2>
+  <p>Cinque libri per trenta giorni. Si possono restituire anche a biblioteca chiusa, nella cassetta accanto al portone.</p>
+  <h2>Ora del racconto</h2>
+  <p>Ogni mercoledì alle 17:00, per bambini dai 4 agli 8 anni.</p>
+</main>
+<footer>Aperti dal lunedì al venerdì · Tel. 055 010 2030</footer>
+<script>
+  document.querySelector(`[data-giorno="${new Date().getDay()}"]`).classList.add('oggi');
+</script>
+</body>
+</html>
