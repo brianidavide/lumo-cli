@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { Agent } from '../src/agent/agent.js';
-import { betterOf, changesSince, reviewerTool, snapshot } from '../src/agent/review.js';
+import { betterOf, changesSince, compareBrief, reviewerTool, reviewNote, snapshot } from '../src/agent/review.js';
 import { Versions } from '../src/agent/versions.js';
 import { LumoApi } from '../src/auth/api.js';
 import { saveSession } from '../src/auth/session.js';
@@ -162,6 +162,14 @@ describe('the independent review before the answer', () => {
         expect(asked).toContain('(earlier) Somma i numeri\n\nok');
         expect(asked).not.toContain('nota]');
         expect(asked).toContain('Files created: somma.txt');
+    });
+
+    it('holds the corrections and the choice to what the request asks (27/12/2026: true points nobody had asked for spoiled good work)', () => {
+        const note = reviewNote('1. A dict is accepted too.', '[lumo-cli:');
+        expect(note).toContain('1. A dict is accepted too.');
+        expect(note).toMatch(/true but goes beyond the request: leave the work as it is/);
+        expect(note).toMatch(/there before your work .* stays exactly as it was/);
+        expect(compareBrief('fix it', { A: 'a', B: 'b' })).toMatch(/the request did not ask for it, that is a fault of that version/);
     });
 
     it('reads the choice also when the model rewrites the code', () => {
