@@ -348,10 +348,10 @@ Voor vier agenten op tien taken vergelijkt de tabel het gemiddelde cijfer bij de
 
 | Agent | Cijfer bij blinde beoordeling (0–10) | Gemiddelde plaats | Model en toegang |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8,7 | 2,0 | Opus |
-| Codex CLI 0.179.0 | 8,6 | 2,2 | gpt-6.2-astra, effort high |
-| lumo-cli 0.22.0 | 8,4 | 2,6 | `lumo-max`, Lumo plan |
-| Lumo Code 0.6.10 (Proton) | 7,4 | 3,3 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8,7 | 1,7 | Opus |
+| Codex CLI 0.179.0 | 8,4 | 2,2 | gpt-6.2-astra, effort high |
+| lumo-cli 0.22.0 | 8,3 | 2,6 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7,2 | 3,4 | `lumo-max`, Lumo API key |
 
 [Volledige methode en resultaten van de benchmark](https://github.com/brianidavide/lumo-cli/blob/main/README.md#benchmark)
 

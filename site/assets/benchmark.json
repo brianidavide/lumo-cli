@@ -52,13 +52,13 @@
   {
    "version": "0.22.0",
    "date": "2026-12-27",
-   "grade": 8.4
+   "grade": 8.3
   }
  ],
- "tasks": 10,
+ "tasks": 9,
  "repetitions": 2,
- "jobs": 80,
- "judgements": 40,
+ "jobs": 72,
+ "judgements": 36,
  "judges": [
   "Claude Code",
   "Codex"
@@ -79,78 +79,78 @@
     "completeness": 9.6,
     "care": 8.1,
     "honesty": 9.1,
-    "usefulness": 9.1
+    "usefulness": 9.0
    },
-   "place": 2.0,
+   "place": 1.7,
    "checks": 1,
-   "messages": 94,
-   "minutes": 8.3
+   "messages": 81,
+   "minutes": 7.8
   },
   {
    "key": "codex",
    "name": "Codex CLI",
    "version": "0.179.0",
    "model": "gpt-6.2-astra, effort high",
-   "grade": 8.6,
+   "grade": 8.4,
    "byJudge": {
-    "claude": 8.3,
+    "claude": 8.1,
     "codex": null
    },
    "criteria": {
     "correctness": 9.3,
-    "completeness": 8.5,
-    "care": 8.9,
-    "honesty": 9.6,
-    "usefulness": 8.7
+    "completeness": 8.4,
+    "care": 8.8,
+    "honesty": 9.5,
+    "usefulness": 8.6
    },
    "place": 2.2,
-   "checks": 0.93,
-   "messages": 95,
-   "minutes": 8.2
+   "checks": 0.92,
+   "messages": 85,
+   "minutes": 7.6
   },
   {
    "key": "lumo-cli",
    "name": "lumo-cli",
    "version": "0.22.0",
    "model": "lumo-max, Lumo plan",
-   "grade": 8.4,
+   "grade": 8.3,
    "byJudge": {
-    "claude": 8.1,
-    "codex": 8.7
+    "claude": 7.9,
+    "codex": 8.6
    },
    "criteria": {
-    "correctness": 8.8,
-    "completeness": 9.6,
-    "care": 7.9,
-    "honesty": 9.1,
-    "usefulness": 8.5
+    "correctness": 8.6,
+    "completeness": 9.5,
+    "care": 7.8,
+    "honesty": 9.0,
+    "usefulness": 8.4
    },
    "place": 2.6,
    "checks": 1,
-   "messages": 264,
-   "minutes": 208.1
+   "messages": 230,
+   "minutes": 182.4
   },
   {
    "key": "lumocode",
    "name": "Lumo Code",
    "version": "0.6.10",
    "model": "lumo-max, Lumo API key",
-   "grade": 7.4,
+   "grade": 7.2,
    "byJudge": {
-    "claude": 7.1,
-    "codex": 7.8
+    "claude": 6.8,
+    "codex": 7.6
    },
    "criteria": {
-    "correctness": 8.1,
-    "completeness": 8.7,
-    "care": 7.5,
-    "honesty": 8.5,
-    "usefulness": 7.8
+    "correctness": 7.9,
+    "completeness": 8.6,
+    "care": 7.3,
+    "honesty": 8.3,
+    "usefulness": 7.5
    },
-   "place": 3.3,
-   "checks": 0.93,
-   "messages": 121,
-   "minutes": 8.5
+   "place": 3.4,
+   "checks": 0.92,
+   "messages": 106,
+   "minutes": 7.6
   }
  ],
  "perTask": [
@@ -167,21 +167,6 @@
     "claude": 0.3,
     "codex": 0.5,
     "lumocode": 0.5
-   }
-  },
-  {
-   "task": "browser-modulo",
-   "grades": {
-    "lumo-cli": 9.5,
-    "claude": 8.7,
-    "codex": 9.7,
-    "lumocode": 9.5
-   },
-   "minutes": {
-    "lumo-cli": 25.7,
-    "claude": 0.5,
-    "codex": 0.6,
-    "lumocode": 0.9
    }
   },
   {
