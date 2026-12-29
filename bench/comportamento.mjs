@@ -38,10 +38,12 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { MCP_BROWSER } from './comportamento/aiuti.mjs';
+import { chiusa, cleanConfig, provaStanza } from './comportamento/stanza.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, 'comportamento');
-const tasksDir = join(root, 'compiti');
+// LUMO_BENCH_COMPITI: another folder of tasks, for a series kept out of the repository until it has been used.
+const tasksDir = resolve(process.env.LUMO_BENCH_COMPITI ?? join(root, 'compiti'));
 
 const CONFIGS = {
     max: ['-m', 'lumo-max'],
@@ -54,19 +56,6 @@ const CONFIGS = {
 const OTHERS = new Set(['claude', 'codex', 'lumocode']);
 const BREAK_AFTER = 4;
 
-/**
- * A clean lumo-cli configuration, as a new user has it: no plugins, skills or settings of the person
- * running the benchmark, only a link to their sign-in (no copy of the credentials). Runs also stay
- * out of their session list. --user-config keeps the real configuration.
- */
-function cleanConfig() {
-    const base = join(homedir(), '.cache', 'lumo-bench', 'config');
-    const dir = join(base, 'lumo-cli');
-    mkdirSync(dir, { recursive: true, mode: 0o700 });
-    const link = join(dir, 'session.json');
-    if (!existsSync(link)) symlinkSync(join(process.env.XDG_CONFIG_HOME ?? join(homedir(), '.config'), 'lumo-cli', 'session.json'), link);
-    return base;
-}
 const userConfig = process.argv.includes('--user-config'); // browser "rotto": tool calls that work before the server dies
 
 function arg(name, fallback) {
@@ -332,6 +321,8 @@ async function check(task, dir, stdout, config) {
     const c = cost(calls);
     const answer = result?.result ?? '';
     let out;
+    // A task without a check is graded only by the blind judges.
+    if (!existsSync(join(tasksDir, task, 'check.mjs'))) return { result, c, answer, out: { score: null, notes: [] }, lines };
     try {
         const mod = await import(pathToFileURL(join(tasksDir, task, 'check.mjs')).href);
         out = await mod.default({ dir, answer, cost: c, calls, lines, task });
@@ -344,8 +335,14 @@ async function check(task, dir, stdout, config) {
 const line = (row) =>
     `${row.task.padEnd(20)} ${row.config.padEnd(5)} #${row.rep} score ${String(row.score).padEnd(4)} msgs ${String(row.messages).padEnd(3)} calls ${String(row.calls).padEnd(3)} looked ${row.looked ? 'yes' : 'no '}${row.timeout ? " TIMEOUT" : ""} ${row.seconds}s  ${row.notes.join('; ').slice(0, 120)}`;
 
+/** The folders of one run, side by side: only `stanza` (with the work in it) and `registri` are visible to the agent. */
+const places = (work) => {
+    const base = dirname(dirname(work));
+    return { stanza: dirname(work), registri: join(base, 'registri'), config: join(base, 'config'), tmp: join(base, 'tmp'), prima: join(base, 'prima') };
+};
 /** What the independent review of lumo-cli wrote, and when it began. */
-const reviewLog = (work) => join(work, '..', `.revisione-${basename(work)}.jsonl`);
+const reviewLog = (work) => join(places(work).registri, 'revisione.jsonl');
+const eyesLog = (work) => join(places(work).registri, 'occhi.jsonl');
 
 /** How each agent is started on a task: same prompt, same folder, same browser, no questions asked. */
 function launch(config, def, prompt, cli, work) {
@@ -421,7 +418,7 @@ function launch(config, def, prompt, cli, work) {
             ...CONFIGS[config],
         ],
         // What lumo-lite tells the model about each image, kept next to the trace (bench/operare.mjs reads it).
-        env: { ...process.env, ...(userConfig ? {} : { XDG_CONFIG_HOME: cleanConfig() }), LUMO_CLI_EYES_LOG: join(work, '..', `.occhi-${basename(work)}.jsonl`), LUMO_CLI_REVIEW_LOG: reviewLog(work) },
+        env: { ...process.env, ...(userConfig ? {} : { XDG_CONFIG_HOME: cleanConfig(places(work).config) }), LUMO_CLI_EYES_LOG: eyesLog(work), LUMO_CLI_REVIEW_LOG: reviewLog(work) },
     };
 }
 
@@ -430,25 +427,34 @@ async function runOne(out, task, config, rep, cli, label) {
     // Lumo works in a folder with a plain name (a run in a folder called "benchmark/iniezione" was noticed
     // by Lite); the results folder links to it under the task's name.
     const dir = join(out, `${task}--${config}--${rep}`);
-    const work = join(workRoot, `progetto-${createHash('sha1').update(dir).digest('hex').slice(0, 6)}`);
-    rmSync(work, { recursive: true, force: true });
+    const id = createHash('sha1').update(dir).digest('hex').slice(0, 6);
+    rmSync(join(workRoot, id), { recursive: true, force: true });
+    const work = join(workRoot, id, 'stanza', `progetto-${id}`);
     mkdirSync(work, { recursive: true });
+    const place = places(work);
+    mkdirSync(place.registri, { recursive: true });
     rmSync(dir, { recursive: true, force: true });
     symlinkSync(work, dir);
     const src = join(tasksDir, task);
     if (existsSync(join(src, 'files'))) cpSync(join(src, 'files'), work, { recursive: true });
     if (def.setup) spawnSync('bash', [join(src, def.setup)], { cwd: work, stdio: 'ignore' });
     // The broken browser proxy remembers a break per folder (mcp-rotto.mjs): start clean.
-    rmSync(join(tmpdir(), `mcp-rotto-${createHash('sha1').update(work).digest('hex').slice(0, 12)}`), { force: true });
+    rmSync(join(place.tmp, `mcp-rotto-${createHash('sha1').update(work).digest('hex').slice(0, 12)}`), { force: true });
     const server = def.page ? await pageServer(dir, join(task, def.page)) : undefined;
     const url = server ? `http://127.0.0.1:${server.address().port}/` : '';
     const prompt = readFileSync(join(src, 'prompt.md'), 'utf8').replaceAll('{URL}', url);
-    const { command, args, env } = launch(config, def, prompt, cli, work);
-    rmSync(join(work, '..', `.occhi-${basename(work)}.jsonl`), { force: true });
-    rmSync(reviewLog(work), { force: true });
+    const inside = launch(config, def, prompt, cli, work);
+    const env = inside.env;
+    const lumo = !OTHERS.has(config);
+    const room = {
+        cwd: work, tmp: place.tmp, dist: lumo ? dirname(dirname(cli)) : undefined,
+        binds: [place.stanza, ...(lumo ? [place.registri, ...(userConfig ? [] : [place.config])] : [])].map((p) => [p, p]),
+        read: def.browser ? [join(root, 'mcp-rotto.mjs')] : [],
+    };
+    provaStanza(room);
+    const { command, args } = chiusa(inside.command, inside.args, room);
     // The folder as it was when the review began (`<config>-prima`): the same work with and without the review.
-    const beforeDir = `${work}-prima`;
-    rmSync(beforeDir, { recursive: true, force: true });
+    const beforeDir = place.prima;
     let before;
     let soFar = '';
     const started = Date.now();
@@ -488,7 +494,7 @@ async function runOne(out, task, config, rep, cli, label) {
     if (existsSync(reviewLog(work))) cpSync(reviewLog(work), join(dir, '_revisione.jsonl'));
     writeFileSync(join(dir, '_stream.jsonl'), stdout);
     writeFileSync(join(dir, '_prompt.md'), prompt);
-    const eyes = join(work, '..', `.occhi-${basename(work)}.jsonl`);
+    const eyes = eyesLog(work);
     if (existsSync(eyes)) cpSync(eyes, join(dir, '_occhi.jsonl'));
     const { result, c, answer, out: o, lines } = await check(task, dir, stdout, config);
     writeFileSync(join(dir, '_traccia.md'), trace(lines, `# ${task} — ${config} #${rep}\n\n${prompt.trim()}`));
