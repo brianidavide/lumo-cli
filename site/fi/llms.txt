@@ -8,11 +8,11 @@ Komentorivityökalu toimii Linuxissa, macOS:ssä ja Windowsissa. Se salaa jokais
 
 27. joulukuuta 2026. Kukin agentti saa saman tehtävän uudessa kansiossa ilman aikarajaa. Arvioijat pisteyttävät työt sokkona.
 
-- lumo-cli v0.22.0 · Sokkoarvosana 8,4/10 · 3/4 · Epävirallinen
-- Claude Code 2.1.353 (Opus): 8,7/10 · Keskimääräinen sijoitus 2,0 · Codex 9,0
-- Codex CLI 0.179.0 (gpt-6.2-astra, effort high): 8,6/10 · Keskimääräinen sijoitus 2,2 · Claude Code 8,3
-- lumo-cli 0.22.0 (lumo-max, Lumo plan): 8,4/10 · Keskimääräinen sijoitus 2,6 · Claude Code 8,1, Codex 8,7
-- Lumo Code 0.6.10 (lumo-max, Lumo API key): 7,4/10 · Keskimääräinen sijoitus 3,3 · Claude Code 7,1, Codex 7,8
+- lumo-cli v0.22.1 · Sokkoarvosana 8,3/10 · 3/4 · Epävirallinen
+- Claude Code 2.1.353 (Opus): 8,7/10 · Keskimääräinen sijoitus 1,7 · Codex 9,0
+- Codex CLI 0.179.0 (gpt-6.2-astra, effort high): 8,4/10 · Keskimääräinen sijoitus 2,2 · Claude Code 8,1
+- lumo-cli 0.22.0 (lumo-max, Lumo plan): 8,3/10 · Keskimääräinen sijoitus 2,6 · Claude Code 7,9, Codex 8,6
+- Lumo Code 0.6.10 (lumo-max, Lumo API key): 7,2/10 · Keskimääräinen sijoitus 3,4 · Claude Code 6,8, Codex 7,6
 
 ### Missä lumo-cli jää jälkeen
 
@@ -33,15 +33,15 @@ Komentorivityökalu toimii Linuxissa, macOS:ssä ja Windowsissa. Se salaa jokais
 
 ## Asennus ja käyttö
 
-- [Asennus ja komennot](https://github.com/brianidavide/lumo-cli/blob/v0.22.0/README.md): Version v0.22.0 ohjeet ajastukseen, Proton Mail Bridgen, Proton-lisäosien, palveluntarjoajien ja Lumon API-avainten käyttöön.
+- [Asennus ja komennot](https://github.com/brianidavide/lumo-cli/blob/v0.22.1/README.md): Version v0.22.1 ohjeet ajastukseen, Proton Mail Bridgen, Proton-lisäosien, palveluntarjoajien ja Lumon API-avainten käyttöön.
 - [Julkaistut versiot](https://github.com/brianidavide/lumo-cli/releases): Julkaisutiedot ja itsenäisesti toimivat ohjelmapaketit Linuxille, macOS:lle ja Windowsille.
 
 ## Tekniset ohjeet
 
-- [Protokollan kuvaus](https://github.com/brianidavide/lumo-cli/blob/v0.22.0/docs/protocollo-lumo.md): Kirjautuminen, keskustelujen salaus, kiintiö ja kuvien käsittely. Italiaksi.
-- [Lisäosaopas](https://github.com/brianidavide/lumo-cli/blob/v0.22.0/docs/plugin.md): Lisäosan asentaminen kansiosta, Git-tietovarastosta tai lisäosaluettelosta ja sen asetusten määrittäminen lumo-cli:tä varten.
+- [Protokollan kuvaus](https://github.com/brianidavide/lumo-cli/blob/v0.22.1/docs/protocollo-lumo.md): Kirjautuminen, keskustelujen salaus, kiintiö ja kuvien käsittely. Italiaksi.
+- [Lisäosaopas](https://github.com/brianidavide/lumo-cli/blob/v0.22.1/docs/plugin.md): Lisäosan asentaminen kansiosta, Git-tietovarastosta tai lisäosaluettelosta ja sen asetusten määrittäminen lumo-cli:tä varten.
 - [Agenttien vertailu](https://github.com/brianidavide/lumo-cli/blob/main/README.md#benchmark) esittelee neljän agentin sokkoarvosanat kymmenestä tehtävästä ja kertoo jatkosuunnitelmista.
-- [Etenemissuunnitelma](https://github.com/brianidavide/lumo-cli/blob/v0.22.0/docs/ROADMAP.md): Päivätyt välitavoitteet ja tunnetut rajoitukset.
+- [Etenemissuunnitelma](https://github.com/brianidavide/lumo-cli/blob/v0.22.1/docs/ROADMAP.md): Päivätyt välitavoitteet ja tunnetut rajoitukset.
 
 ## Projekti
 
@@ -51,6 +51,6 @@ Komentorivityökalu toimii Linuxissa, macOS:ssä ja Windowsissa. Se salaa jokais
 
 ## Usein kysytyt kysymykset
 
-- [Maksaako lumo-cli tai tarvitaanko siihen API-krediittejä?](https://github.com/brianidavide/lumo-cli/blob/v0.22.0/README.md#with-an-api-key): Komentorivityökalu on ilmainen ja sen lähdekoodi on avoin. Se käyttää oletusarvoisesti samaa tilauskiintiötä kuin Lumon verkkosovellus. Lumon API-avaimen käyttö kuluttaa API-krediittejä.
-- [Kuka käsittelee Proton-salasanani?](https://github.com/brianidavide/lumo-cli/blob/v0.22.0/README.md#how-it-works): Kirjaudut Proton-tilillesi selaimessa. Proton käsittelee salasanasi, kaksivaiheisen tunnistautumisen ja pääsyavaimet. Komentorivityökalu saa istuntotunnisteet.
-- [Missä komentorivityökalu säilyttää kirjautumistunnisteeni?](https://github.com/brianidavide/lumo-cli/blob/v0.22.0/README.md#where-the-session-is-stored): Komentorivityökalu käyttää macOS Keychain- tai Linux Secret Service -säilöä, jos sellainen on saatavilla. Windowsissa tai ilman avainnippua se tallentaa tunnisteet tiedostoon ~/.config/lumo-cli/session.json. Lumon API-avain tallentuu samaan säilöön. Tiedostoon tallennettaessa sen nimi on api-key.json. Tarkista käytössä oleva säilö komennolla lumo-cli status.
+- [Maksaako lumo-cli tai tarvitaanko siihen API-krediittejä?](https://github.com/brianidavide/lumo-cli/blob/v0.22.1/README.md#with-an-api-key): Komentorivityökalu on ilmainen ja sen lähdekoodi on avoin. Se käyttää oletusarvoisesti samaa tilauskiintiötä kuin Lumon verkkosovellus. Lumon API-avaimen käyttö kuluttaa API-krediittejä.
+- [Kuka käsittelee Proton-salasanani?](https://github.com/brianidavide/lumo-cli/blob/v0.22.1/README.md#how-it-works): Kirjaudut Proton-tilillesi selaimessa. Proton käsittelee salasanasi, kaksivaiheisen tunnistautumisen ja pääsyavaimet. Komentorivityökalu saa istuntotunnisteet.
+- [Missä komentorivityökalu säilyttää kirjautumistunnisteeni?](https://github.com/brianidavide/lumo-cli/blob/v0.22.1/README.md#where-the-session-is-stored): Komentorivityökalu käyttää macOS Keychain- tai Linux Secret Service -säilöä, jos sellainen on saatavilla. Windowsissa tai ilman avainnippua se tallentaa tunnisteet tiedostoon ~/.config/lumo-cli/session.json. Lumon API-avain tallentuu samaan säilöön. Tiedostoon tallennettaessa sen nimi on api-key.json. Tarkista käytössä oleva säilö komennolla lumo-cli status.

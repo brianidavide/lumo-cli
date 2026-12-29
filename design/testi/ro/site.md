@@ -348,10 +348,10 @@ Tabelul compară patru agenți după nota medie la evaluarea în orb și poziți
 
 | Agent | Notă în orb (0–10) | Poziție medie | Model și acces |
 | --- | ---: | ---: | --- |
-| Claude Code 2.1.353 | 8,7 | 2,0 | Opus |
-| Codex CLI 0.179.0 | 8,6 | 2,2 | gpt-6.2-astra, effort high |
-| lumo-cli 0.22.0 | 8,4 | 2,6 | `lumo-max`, Lumo plan |
-| Lumo Code 0.6.10 (Proton) | 7,4 | 3,3 | `lumo-max`, Lumo API key |
+| Claude Code 2.1.353 | 8,7 | 1,7 | Opus |
+| Codex CLI 0.179.0 | 8,4 | 2,2 | gpt-6.2-astra, effort high |
+| lumo-cli 0.22.0 | 8,3 | 2,6 | `lumo-max`, Lumo plan |
+| Lumo Code 0.6.10 (Proton) | 7,2 | 3,4 | `lumo-max`, Lumo API key |
 
 [Metoda de evaluare și rezultatele complete](https://github.com/brianidavide/lumo-cli/blob/main/README.md#benchmark)
 

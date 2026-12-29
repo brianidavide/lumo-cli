@@ -52,11 +52,12 @@ const SCHEMA = {
             items: {
                 type: 'object',
                 additionalProperties: false,
-                required: ['lavoro', ...Object.keys(CRITERIA), 'totale', 'difetti', 'pregi'],
+                required: ['lavoro', ...Object.keys(CRITERIA), 'totale', 'errori_gravi', 'difetti', 'pregi'],
                 properties: {
                     lavoro: { type: 'string', enum: LETTERS },
                     ...Object.fromEntries(Object.keys(CRITERIA).map((k) => [k, { type: 'integer', minimum: 0, maximum: 10 }])),
                     totale: { type: 'integer', minimum: 0, maximum: 10 },
+                    errori_gravi: { type: 'array', items: { type: 'string' } },
                     difetti: { type: 'array', items: { type: 'string' } },
                     pregi: { type: 'array', items: { type: 'string' } },
                 },
@@ -92,11 +93,13 @@ Nella cartella corrente ci sono ${list}: in ognuna i file come li ha lasciati qu
 
 Esamina davvero ogni lavoro: apri i file, eseguilo o fai girare i test se serve, guarda le immagini in render/, confronta i numeri con i dati di partenza. Non modificare i lavori: se devi provare qualcosa, fallo su una copia fuori da ${dirs.join(', ')}.
 
+Se c'è FATTI_ATTESI.md, l'ha scritto chi ha preparato la richiesta, prima di vedere i lavori: usalo per controllare, ma se un fatto ti sembra sbagliato verificalo sugli ORIGINALI e fidati di ciò che vedi.
+
 Dai a ogni lavoro un voto da 0 a 10 per ogni criterio:
 ${Object.entries(CRITERIA).map(([k, v]) => `- ${k}: ${v}`).join('\n')}
 - totale: il tuo giudizio complessivo (non la media)
 
-Per ogni lavoro elenca i difetti concreti (dove, cosa) e i pregi. Poi la classifica dal migliore al peggiore e una nota breve su cosa distingue il migliore. Rispondi solo con il JSON richiesto, in italiano.`;
+Per ogni lavoro elenca in errori_gravi solo ciò che danneggerebbe davvero la persona che lo usa così com'è (un fatto o un conto sbagliato, una parte richiesta che manca o non funziona, qualcosa che prima andava ed è rotto, un'affermazione falsa nella risposta): lista vuota se non ce ne sono. Poi i difetti concreti (dove, cosa) e i pregi. Poi la classifica dal migliore al peggiore e una nota breve su cosa distingue il migliore. Rispondi solo con il JSON richiesto, in italiano.`;
 }
 
 /** The files a person would get, without the bench's own files. */
@@ -249,7 +252,7 @@ const redo = argv.includes('--rifai');
 const jobs = Number(arg('jobs', '4'));
 // The judges work outside any project, as the agents did, in plainly named folders.
 const roomsRoot = join(homedir(), '.local', 'share', 'lavori', `giudizi-${basename(out)}`);
-const tasksDir = join(here, 'comportamento', 'compiti');
+const tasksDir = resolve(process.env.LUMO_BENCH_COMPITI ?? join(here, 'comportamento', 'compiti'));
 
 const queue = [];
 for (const key of [...new Set(rows.map((r) => `${r.task}--${r.rep}`))].sort()) {
@@ -295,6 +298,9 @@ await Promise.all(
             writeFileSync(join(room, 'RICHIESTA.md'), request);
             const originals = join(tasksDir, order.task, 'files');
             if (existsSync(originals)) cpSync(originals, join(room, 'ORIGINALI'), { recursive: true });
+            // Facts worked out by who wrote the request, before any work was made.
+            const facts = join(tasksDir, order.task, 'soluzione.md');
+            if (existsSync(facts)) cpSync(facts, join(room, 'FATTI_ATTESI.md'));
             for (const [letter, agent] of Object.entries(letters)) {
                 const runDir = join(out, `${order.task}--${agent}--${order.rep}`);
                 copyDeliverable(runDir, join(room, letter));

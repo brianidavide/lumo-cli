@@ -40,6 +40,15 @@ describe('images from tools', () => {
         expect(r.images).toEqual([{ data: PNG.toString('base64'), mimeType: 'image/png' }]);
     });
 
+    it('read_file with several paths shows the images and reads the texts (29/12/2026: PNGs came back as unreadable text)', async () => {
+        await writeFile(join(cwd, 'nota.txt'), 'ciao');
+        const r = await readFileTool.run({ file_paths: ['shot.png', 'nota.txt', ...Array(4).fill('shot.png')] }, { cwd });
+        expect(r.content).toContain('1\tciao');
+        expect(r.content).not.toContain('\uFFFD');
+        expect(r.images).toHaveLength(4);
+        expect(r.content).toContain('read it in another');
+    });
+
     it('with lumo-max, lumo-lite describes the images for the task and lumo-max keeps the step', async () => {
         mock = installMockLumo([
             call('c1', 'read_file', { file_path: 'shot.png' }),

@@ -15,7 +15,7 @@ export type ClientType = 'frontend' | 'lumo_desktop' | 'api';
 export interface BodyOptions {
     model: ModelChoice;
     reasoning: boolean;
-    /** How hard to think when reasoning is on (default: DEFAULT_EFFORT). */
+    /** How hard to think when reasoning is on, for this request alone: a sub-agent's own effort (default: the user's choice). */
     effort?: ReasoningEffort;
     serverTools: ServerToolName[];
     clientTools: FunctionTool[];
@@ -40,15 +40,15 @@ export const DEFAULT_EFFORT: ReasoningEffort = 'max';
 
 export const parseEffort = (text: unknown): ReasoningEffort | undefined => REASONING_EFFORTS.find((e) => e === text);
 
-/** Chosen with --effort, /effort or settings.json: one for the whole program, sub-agents and review included. */
+/** Chosen with --effort, /effort or settings.json: one for the whole program, sub-agents that do not say theirs and the review included. */
 let chosen: ReasoningEffort | undefined;
 export function setEffort(effort: ReasoningEffort | undefined): void {
     chosen = effort;
 }
 
-/** What the user chose (--effort and /effort win over LUMO_CLI_EFFORT, see main.ts), else the option, else the default. */
-export function reasoningEffort(option?: ReasoningEffort): ReasoningEffort {
-    return chosen ?? parseEffort(process.env.LUMO_CLI_EFFORT) ?? option ?? DEFAULT_EFFORT;
+/** The request's own effort, else what the user chose (--effort and /effort win over LUMO_CLI_EFFORT, see main.ts), else the default. */
+export function reasoningEffort(own?: ReasoningEffort): ReasoningEffort {
+    return own ?? chosen ?? parseEffort(process.env.LUMO_CLI_EFFORT) ?? DEFAULT_EFFORT;
 }
 
 export const IMAGE_ASPECT_RATIOS = ['1:1', '2:3', '3:2', '9:16', '16:9'] as const;

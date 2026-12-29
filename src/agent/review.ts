@@ -7,8 +7,9 @@
  * The reviewer gets the request, the files and the answer, never the reasoning that made them. It says nothing
  * about any kind of task: what to check comes from the request.
  */
-import { appendFile, readdir, stat } from 'node:fs/promises';
-import { join, relative } from 'node:path';
+import { appendFile, mkdir, mkdtemp, readdir, stat, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { dirname, join, relative } from 'node:path';
 
 const SKIP_DIRS = new Set(['lumo-images', 'node_modules', 'venv', '__pycache__', 'target', 'dist', 'build', 'coverage']);
 const MAX_ENTRIES = 20_000;
@@ -19,6 +20,14 @@ const MIN_STEPS = 4;
 const MIN_NEW_BYTES = 1000;
 /** A code, not a sentence: with "NO PROBLEMS FOUND" the live reviewer answered it in Italian (2 of 8, 23/12/2026) and Lumo was called back for nothing. */
 export const NO_PROBLEMS = 'REVIEW_OK';
+/** The codes of a reply that stand alone on their line, in order: one inside a sentence ("I do not return REVIEW_OK") says nothing. */
+const codesAlone = (text: string): string[] => text.split('\n').map((l) => l.replace(/^[\s*_`#>-]+|[\s*_`.]+$/g, '')).filter((l) => /^(REVIEW_OK|KEEP_(A|B|SAME))$/.test(l));
+/**
+ * The code counts alone, or as the last line. A reviewer that went round in circles wrote it in passing in 46,000 characters
+ * of thoughts, with 7 points found, and its review was lost (29/12/2026).
+ */
+export const foundNothing = (report: string): boolean => codesAlone(report.trim().split('\n').at(-1)!)[0] === NO_PROBLEMS;
+
 export const REVIEWER = 'review';
 export const CHOOSER = 'compare';
 
@@ -54,10 +63,11 @@ export async function snapshot(cwd: string, depth = 6): Promise<Map<string, stri
 export interface Changes {
     created: string[];
     changed: string[];
+    deleted: string[];
 }
 
 export function changesSince(before: Map<string, string>, now: Map<string, string>, cwd: string): Changes {
-    const out: Changes = { created: [], changed: [] };
+    const out: Changes = { created: [], changed: [], deleted: [...before.keys()].filter((f) => !now.has(f)).map((f) => relative(cwd, f)) };
     for (const [file, mark] of now) {
         const was = before.get(file);
         if (was === undefined) out.created.push(relative(cwd, file));
@@ -77,6 +87,26 @@ export function requestText(said: string[]): string {
     return last.map((t, i) => (i < last.length - 1 ? `(earlier) ${t}` : t)).join('\n\n');
 }
 
+/**
+ * The changed files as they were before this turn, in a folder of their own: without them, outside a git repository, the
+ * reviewer went looking for them in the user's other folders (28/12/2026). `edits` are the turn's changes, oldest first.
+ * A file that a command had already changed before the first edit is left out: its size is not the one at the start.
+ */
+export async function keepOriginals(edits: { path: string; before: string | null }[], changes: Changes, start: Map<string, string>, cwd: string): Promise<{ dir: string; files: string[] } | undefined> {
+    const files = changes.changed.flatMap((name) => {
+        const path = join(cwd, name);
+        const before = edits.find((e) => e.path === path)?.before;
+        return typeof before === 'string' && Buffer.byteLength(before) === Number(start.get(path)?.split(':')[1]) ? [{ name, before }] : [];
+    });
+    if (!files.length) return undefined;
+    const dir = await mkdtemp(join(tmpdir(), 'lumo-before-'));
+    for (const f of files) {
+        await mkdir(dirname(join(dir, f.name)), { recursive: true });
+        await writeFile(join(dir, f.name), f.before);
+    }
+    return { dir, files: files.map((f) => f.name) };
+}
+
 /** For the benchmark: LUMO_CLI_REVIEW_LOG names a file that gets the answer before the review and the report. */
 export async function logReview(entry: Record<string, unknown>): Promise<void> {
     const file = process.env.LUMO_CLI_REVIEW_LOG;
@@ -85,7 +115,7 @@ export async function logReview(entry: Record<string, unknown>): Promise<void> {
 
 /** Small edits and tiny files are not worth the minute or two a review takes. */
 export function worthReview(steps: number, changes: Changes, now: Map<string, string>, cwd: string): boolean {
-    if (changes.created.length + changes.changed.length === 0) return false;
+    if (changes.created.length + changes.changed.length + changes.deleted.length === 0) return false;
     return steps >= MIN_STEPS || changes.created.some((f) => Number(now.get(join(cwd, f))?.split(':')[1]) >= MIN_NEW_BYTES);
 }
 
@@ -99,13 +129,17 @@ const list = (files: string[]) => files.slice(0, MAX_NAMED).join(', ') + (files.
  * the smallest correction. A third of the messages, but it missed real defects: +0.50 against +0.78 for this brief in the
  * same blind judgment. What limits the damage is the choice between the two versions (compareBrief).
  */
-export function reviewBrief(request: string, answer: string, changes: Changes): string {
+export function reviewBrief(request: string, answer: string, changes: Changes, originals?: { dir: string; files: string[] }): string {
     return [
         'You are the person who made the request below, and you have just received the finished work in this folder. ' +
             'You did not make it, and you will be the one to live with its faults. With several messages, the last ones count: judge the work done for them.',
         `The request:\n"""\n${request.trim().slice(0, 8000)}\n"""`,
-        `Files created: ${list(changes.created) || 'none'}\nFiles changed: ${list(changes.changed) || 'none'}\n` +
-            'The other files were there before. In a git repository, git diff shows what changed.',
+        `Files created: ${list(changes.created) || 'none'}\nFiles changed: ${list(changes.changed) || 'none'}\n${changes.deleted.length ? `Files deleted: ${list(changes.deleted)}\n` : ''}` +
+            'The other files were there before. ' +
+            (originals
+                ? `As they were before this work, ${originals.files.length < changes.changed.length ? list(originals.files) : 'the changed files'} are in ${originals.dir}, with the same names: ` +
+                  'compare them to see what changed. That folder is a copy made for you, not part of the work.'
+                : 'In a git repository, git diff shows what changed.'),
         `The final answer that came with the work:\n"""\n${answer.trim().slice(0, 4000)}\n"""`,
         '1. Who will receive or use this, and what will they do with it next? Do it yourself, from start to end, on the real thing: first the normal way, ' +
             'then the ways that go wrong in real life (a mistake, a missing, extreme or unusual value, a change made later, another device or program).\n' +
@@ -168,8 +202,10 @@ export function compareBrief(request: string, answers: { A: string; B: string },
 
 /** The code, or a short last line that ends with the letter: the model sometimes rewrites the code ("USE_B", "MEGLIO: A", "保留 B"). */
 export function betterOf(text: string): Better | undefined {
-    const code = [...text.matchAll(/\bKEEP_(A|B|SAME)\b/g)].at(-1)?.[1];
-    if (code) return code as Better;
+    const code = codesAlone(text).at(-1);
+    if (code?.startsWith('KEEP_')) return code.slice(5) as Better;
     const last = text.trim().split('\n').at(-1)!.trim();
+    const atEnd = /\bKEEP_(A|B|SAME)[\s.*_`]*$/.exec(last)?.[1];
+    if (atEnd) return atEnd as Better;
     return last.length <= 30 ? (/(?:^|[\s_:*`])(A|B|SAME)[\s.*`]*$/.exec(last)?.[1] as Better | undefined) : undefined;
 }
