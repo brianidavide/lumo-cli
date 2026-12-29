@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { Agent, type AgentEvent, type ApprovalRequest } from '../src/agent/agent.js';
-import { agentDirs, loadAgents, parseAgentFile, routeModel } from '../src/agent/subagents.js';
+import { agentDirs, DEFAULT_AGENT_MODELS, loadAgents, parseAgentFile, routeModel } from '../src/agent/subagents.js';
 import { LumoApi } from '../src/auth/api.js';
 import { saveSession } from '../src/auth/session.js';
 import { installMockLumo, sse, tempConfigHome } from './helpers/mock-lumo.js';
@@ -50,6 +50,15 @@ describe('agent definitions', () => {
         expect(routeModel(reader, {}, parent)).toMatchObject({ model: 'lumo-lite', via: 'agent file' });
         expect(routeModel(research, {}, parent)).toMatchObject({ model: 'lumo-max', via: 'haiku → inherit (no agentModels entry)' });
         expect(routeModel(research, { haiku: { model: 'lumo-lite', reasoning: true } }, parent)).toMatchObject({ model: 'lumo-lite', reasoning: true });
+    });
+
+    it('applies the effort written in the role, which then thinks', () => {
+        const role = (effort?: string) => ({ name: 'r', description: '', instructions: 'x', source: 'f', model: 'haiku', ...(effort ? { effort } : {}) });
+        const parent = { model: 'lumo-max' as const, reasoning: false };
+        expect(routeModel(role('high'), DEFAULT_AGENT_MODELS, parent)).toMatchObject({ model: 'lumo-lite', reasoning: true, effort: 'high' });
+        expect([routeModel(role('low'), {}, parent).effort, routeModel(role('xhigh'), {}, parent).effort]).toEqual(['medium', 'max']);
+        expect(routeModel(role(), DEFAULT_AGENT_MODELS, parent)).toMatchObject({ reasoning: false, effort: undefined });
+        expect(routeModel({ ...role(), model: 'opus' }, DEFAULT_AGENT_MODELS, parent)).toMatchObject({ model: 'lumo-max', reasoning: true });
     });
 });
 

@@ -16,7 +16,7 @@ import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { extname, isAbsolute, join, resolve } from 'node:path';
 
 import { isPlanQuotaError, type LumoApi } from '../auth/api.js';
-import type { ClientType, ImageAspectRatio } from '../lumo/body.js';
+import type { ClientType, ImageAspectRatio, ReasoningEffort } from '../lumo/body.js';
 import { cleanExternal } from './hidden-text.js';
 import type { PermissionRules } from './rules.js';
 import { CHARS_PER_TOKEN, KEEP_RECENT_TOKENS, usedTokens } from './context.js';
@@ -28,7 +28,7 @@ import { wrongLanguage } from './lang.js';
 import { lookNote, missingNamed, notLookedAt, scanProject, stillFlagged, VISUAL_EXTENSIONS } from './look.js';
 import { BROWSER_GUIDE, browserGuideMode, isBrowserTool } from './browser-guide.js';
 import { memoryPrompt } from './memory.js';
-import { betterOf, changesSince, CHOOSER, compareBrief, logReview, NO_PROBLEMS, reviewBrief, REVIEWER, reviewerTool, reviewNote, requestText, snapshot, worthReview, type Changes } from './review.js';
+import { betterOf, changesSince, CHOOSER, compareBrief, foundNothing, keepOriginals, logReview, reviewBrief, REVIEWER, reviewerTool, reviewNote, requestText, snapshot, worthReview, type Changes } from './review.js';
 import { DELEGATE_TOOL_NAME, delegateToolDefinition, routeModel, type AgentDefinition, type AgentModelTable } from './subagents.js';
 import { skillCatalogue, skillTools, type Skill } from './skills.js';
 import { ASK_USER_TOOL_NAME, askUserToolDefinition, formatAnswers, parseQuestions, type AskUser } from './tools/ask-user.js';
@@ -88,6 +88,8 @@ export type AgentEvent =
 const VISION_MODEL: ModelChoice = 'lumo-lite';
 export const seesImages = (model: ModelChoice) => model === 'lumo-lite' || model === 'auto';
 const MAX_IMAGES_PER_ROUND = 4;
+const IMAGE_SERVER_TOOLS = new Set(['generate_image', 'edit_image']);
+const MAX_SERVER_RESULT = 20_000;
 /** Starts lumo-lite's description of images inside the turn that carries them. */
 const EYES_MARK = '[What lumo-lite sees in these images, described for you because your model cannot see them:]';
 const EYES_PROMPT = [
@@ -224,6 +226,8 @@ export interface AgentOptions {
     cwd: string;
     model: ModelChoice;
     reasoning: boolean;
+    /** The effort of this agent alone (a sub-agent's file says it), instead of the user's choice. */
+    effort?: ReasoningEffort;
     mode: PermissionMode;
     webSearch: boolean;
     images: boolean;
@@ -904,6 +908,9 @@ export class Agent {
         let isError = false;
         const pendingImages: Promise<void>[] = [];
         const serverCalls = new Map<string, string>();
+        /** What Lumo's own tools (web search, page text...) answered in this step, kept for the next ones. */
+        let serverResults: { id: string; name: string; arguments: unknown; content: string }[] = [];
+        const serverInputs = new Map<string, unknown>();
         let lookChecked = this.opts.lookCheck === false;
         // Every final answer is checked, not only the first: after the other checks Lumo may write it again in another language.
         let langRewrites = 0;
@@ -917,6 +924,7 @@ export class Agent {
         // Read while Lumo writes its first step, not before it: in a large project it would delay every prompt.
         const scanning = reviewable ? snapshot(this.opts.cwd).catch(() => undefined) : undefined;
         let reviewed = false;
+        const firstEdit = this.undoStack.length;
         /** The work and the answer before the review's corrections, until the better version is chosen. */
         let earlier: { versions: Versions; answer: string; request: string } | undefined;
         // After a loop, a last step without tools so that the user gets an answer, not "Stopped".
@@ -931,6 +939,7 @@ export class Agent {
                 const roundModel = await this.roundModel(emit, signal);
                 const planStep = this.onPlan;
                 const notesFilter = new NotesFilter();
+                serverResults = [];
                 let result: CompletionResult;
                 try {
                     result = await this.complete(
@@ -939,6 +948,7 @@ export class Agent {
                     {
                         model: roundModel,
                         reasoning: this.opts.reasoning,
+                        ...(this.opts.effort ? { effort: this.opts.effort } : {}),
                         serverTools: lastWord ? [] : this.serverTools(),
                         clientTools: lastWord ? [] : this.clientTools(),
                         clientType: this.clientType,
@@ -981,12 +991,14 @@ export class Agent {
                                 // Announce (no arguments) then dispatch (with arguments): show the dispatch only.
                                 serverCalls.set(ev.id, ev.name);
                                 if (ev.arguments !== undefined) {
+                                    serverInputs.set(ev.id, safeParse(ev.arguments));
                                     emit({ type: 'tool_use', id: ev.id, name: ev.name, input: safeParse(ev.arguments), local: false });
                                 }
                                 return;
                             case 'server_tool_result':
                                 if (serverCalls.get(ev.id) && EXTERNAL_SERVER_TOOLS.has(serverCalls.get(ev.id)!)) this.tainted = true;
                                 emit({ type: 'tool_result', id: ev.id, content: ev.content, isError: false });
+                                if (!IMAGE_SERVER_TOOLS.has(serverCalls.get(ev.id) ?? '')) serverResults.push({ id: ev.id, name: serverCalls.get(ev.id) ?? 'server_tool', arguments: serverInputs.get(ev.id) ?? {}, content: ev.content });
                                 return;
                             case 'image':
                                 pendingImages.push(
@@ -1072,6 +1084,12 @@ export class Agent {
                 }
 
                 this.stripTrailingEmptyAssistant();
+                // Lumo's servers ran these inside the step and do not keep them: without this the next step, a resumed
+                // session and the user's next question had the answer but not what it was based on (29/12/2026).
+                for (const { content, ...call } of serverResults) {
+                    const kept = content.length > MAX_SERVER_RESULT ? `${content.slice(0, MAX_SERVER_RESULT)}\n[cut: ${content.length - MAX_SERVER_RESULT} more characters]` : content;
+                    this.turns.push({ role: 'tool_call', content: JSON.stringify(call) }, { role: 'tool_result', content: cleanExternal(kept).text });
+                }
                 // The step's reasoning stays with it: Lumo's API drops reasoning fields, so without this the
                 // model sees what it did at each step but not why (see workingNotes).
                 const thought = notesMode() === 'off' ? '' : result.reasoning.trim();
@@ -1166,7 +1184,15 @@ export class Agent {
                     reviewed = true;
                     if (now && changes && worthReview(rounds, changes, now, this.opts.cwd)) {
                         const request = requestText([...(this.turns[0]?.content.startsWith(SUMMARY_PREFIX) ? [this.turns[0].content] : []), ...this.userPrompts().map((p) => p.text)]);
-                        const report = await this.review(request, result.text, changes, signal, images);
+                        const originals = await keepOriginals(this.undoStack.slice(firstEdit), changes, filesBefore, this.opts.cwd).catch(() => undefined);
+                        const brief = reviewBrief(request, result.text, changes, originals);
+                        await logReview({ start: true, answer: result.text });
+                        // A service error (2 reviews in 12 on 28/12/2026) is worth a second try; after that, say it.
+                        let review = await this.review(brief, signal, images);
+                        if (review.failed && !signal?.aborted) review = await this.review(brief, signal, images);
+                        if (review.failed && !signal?.aborted) emit({ type: 'notice', message: 'the independent review could not finish: this work was not reviewed' });
+                        if (originals) await rm(originals.dir, { recursive: true, force: true }).catch(() => {});
+                        const report = review.report;
                         if (report && !signal?.aborted) {
                             emit({ type: 'notice', message: 'the independent review found something: Lumo checks it and corrects its work' });
                             const files = await snapshot(this.opts.cwd);
@@ -1645,6 +1671,7 @@ export class Agent {
             ...base,
             model: route.model,
             reasoning: route.reasoning,
+            ...(route.effort ? { effort: route.effort } : {}),
             agents: [],
             subagent: { id: randomUUID(), type: label },
             toolFilter,
@@ -1676,14 +1703,12 @@ export class Agent {
 
     /**
      * lumo-lite reviews the finished work in a context of its own: it sees images by itself and does not use
-     * the lumo-max quota. Returns its report, or undefined when it found nothing or could not finish (the
-     * answer then stands as it is).
+     * the lumo-max quota. Without a report the answer stands as it is: it found nothing, or `failed`.
      */
-    private async review(request: string, answer: string, changes: Changes, signal?: AbortSignal, images?: TurnImage[]): Promise<string | undefined> {
+    private async review(brief: string, signal?: AbortSignal, images?: TurnImage[]): Promise<{ report?: string; failed: boolean }> {
         const { agent: sub, model } = this.checker(REVIEWER, this.opts.cwd);
         const emit = this.emitCurrent;
         emit({ type: 'subagent', name: REVIEWER, event: { type: 'notice', message: `started (${model}): an independent look at the finished work` } });
-        await logReview({ start: true, answer });
         const start = await snapshot(this.opts.cwd);
         let steps = 0;
         const said: string[] = [];
@@ -1692,7 +1717,7 @@ export class Agent {
         let looped = false;
         const text = await sub
             .run(
-                reviewBrief(request, answer, changes),
+                brief,
                 (e) => {
                     if (e.type === 'turn_end') {
                         failed = e.isError && (!looped || !e.text.trim() || e.text.startsWith('Stopped:'));
@@ -1707,15 +1732,15 @@ export class Agent {
                 signal,
                 images
             )
-            .catch(() => '');
+            .catch(() => ((failed = true), ''));
         if (sub.tainted) this.tainted = true;
         const after = await snapshot(this.opts.cwd);
         const touched = start && after ? changesSince(start, after, this.opts.cwd) : undefined;
-        const names = touched ? [...touched.created, ...touched.changed] : [];
+        const names = touched ? [...touched.created, ...touched.changed, ...touched.deleted] : [];
         if (names.length) emit({ type: 'notice', message: `files written while the review ran its checks: ${names.slice(0, 10).join(', ')}${names.length > 10 ? ` and ${names.length - 10} more` : ''}` });
         const report = text.trim();
         await logReview({ report, failed, steps, touched: names, said });
-        return failed || !report || report.includes(NO_PROBLEMS) ? undefined : report;
+        return failed || !report ? { failed: true } : foundNothing(report) ? { failed: false } : { report, failed: false };
     }
 
     /** An agent with a clean context, for the review and for the choice between two versions. */

@@ -10,8 +10,8 @@
  */
 import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
-import { homedir } from 'node:os';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
+import { homedir, tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -35,14 +35,24 @@ const files = (dir, at = '') => readdirSync(join(dir, at)).flatMap((n) => {
 const copy = (from, to) => { mkdirSync(to, { recursive: true }); for (const f of files(from)) cpSync(join(from, f), join(to, f), { recursive: true }); };
 const room = (name) => { const d = join(homedir(), '.local', 'share', 'lavori', basename(out), name); rmSync(d, { recursive: true, force: true }); mkdirSync(d, { recursive: true }); return d; };
 const lumo = (prompt, cwd, file, extra) => new Promise((ok) => {
-    const child = spawn('node', [join(dist, 'cli', 'main.js'), ...extra, '-p', prompt, '-o', 'stream-json', '--yolo', '--no-title', '--no-hooks', '--strict-mcp-config', '--quota-reserve', '0', '--no-web'], { cwd, env: { ...process.env, LUMO_CLI_REVIEW: 'off', XDG_CONFIG_HOME: config }, stdio: ['ignore', 'pipe', 'pipe'] });
+    const checker = extra.includes('lumo-lite'); // the reviewer and the chooser
+    const child = spawn('node', [...(checker ? ['--import', pathToFileURL(join(here, 'solo-revisore.mjs')).href] : []), join(dist, 'cli', 'main.js'), ...extra, '-p', prompt, '-o', 'stream-json', '--yolo', '--no-title', '--no-hooks', '--strict-mcp-config', '--quota-reserve', '0', '--no-web'], { cwd, env: { ...process.env, LUMO_BENCH_DIST: dist, LUMO_CLI_REVIEW: 'off', XDG_CONFIG_HOME: config }, stdio: ['ignore', 'pipe', 'pipe'] });
     let so = '', se = '';
-    child.stdout.on('data', (d) => (so += d));
+    // Each event carries its time of arrival (`at`, ms): it says where the time goes, the model or the tools.
+    let part = '';
+    child.stdout.setEncoding('utf8');
+    child.stdout.on('data', (d) => {
+        const lines = (part + d).split('\n');
+        part = lines.pop();
+        for (const l of lines) so += l.startsWith('{') ? `{"at":${Date.now()},${l.slice(1)}\n` : `${l}\n`;
+    });
     child.stderr.on('data', (d) => (se += d));
-    child.on('close', () => { if (se.trim()) console.log(`${basename(file)} stderr: ${se.slice(0, 300)}`); writeFileSync(file, so); ok(); });
+    child.on('close', () => { if (se.trim()) console.log(`${basename(file)} stderr: ${se.slice(0, 300)}`); writeFileSync(file, so + part); ok(); });
 });
 const pool = async (items, fn) => { const q = [...items]; await Promise.all(Array.from({ length: Number(arg('jobs', '4')) }, async () => { while (q.length) { const x = q.shift(); try { await fn(x); } catch (e) { console.log(`FALLITO ${x.id ?? ''}: ${e.message}`); } } })); };
 
+/** --sforzo: the effort of the reviewer and of the chooser. */
+const effort = arg('sforzo') ? ['--effort', arg('sforzo')] : [];
 // --only task--rep,...: scripts left in /tmp by a work already corrected would give its corrections away.
 const only = arg('only', '').split(',').filter(Boolean);
 const works = readdirSync(root).filter((n) => /--max-prima--\d+$/.test(n) && (!only.length || only.includes(n.replace('--max-prima--', '--')))).sort().map((n) => {
@@ -63,7 +73,7 @@ if (phase === 'scelta') {
         const other = w.beforeIs === 'A' ? 'B' : 'A';
         copy(w.before, join(dir, w.beforeIs));
         copy(after, join(dir, other));
-        await lumo(compareBrief(w.request, { [w.beforeIs]: w.answer, [other]: result(join(after, '_stream.jsonl')).result }), dir, file, ['-m', 'lumo-lite']);
+        await lumo(compareBrief(w.request, { [w.beforeIs]: w.answer, [other]: result(join(after, '_stream.jsonl')).result }), dir, file, ['-m', 'lumo-lite', ...effort]);
     });
     // Read last: the judges may have worked meanwhile.
     const votesFile = join(root, '_giudizi', 'voti.json');
@@ -87,7 +97,13 @@ if (phase === 'rapporti') {
         const changes = { created: mine.filter((f) => !existsSync(join(originals, f))), changed: mine.filter((f) => existsSync(join(originals, f)) && !same(f)) };
         const dir = room(`${w.id}-rapporto`);
         copy(w.before, dir);
-        await lumo(reviewBrief(w.request, w.answer, changes), dir, file, ['-m', 'lumo-lite']);
+        // --originali: the changed files as they were, in a folder of their own.
+        let before;
+        if (argv.includes('--originali') && changes.changed.length) {
+            before = mkdtempSync(join(tmpdir(), 'lumo-before-'));
+            for (const f of changes.changed) cpSync(join(originals, f), join(before, f), { recursive: true });
+        }
+        await lumo(reviewBrief(w.request, w.answer, changes, before && { dir: before, files: changes.changed }), dir, file, ['-m', 'lumo-lite', ...effort]);
         const r = result(file);
         console.log(`${w.id}: ${r?.num_turns} messaggi, ${(r?.result ?? '').split('\n').filter((l) => l.trim()).length} righe${r?.is_error ? ', ERRORE' : ''}`);
     });

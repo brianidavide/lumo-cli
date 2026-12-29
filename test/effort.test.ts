@@ -15,14 +15,12 @@ describe('reasoning effort', () => {
         expect(reasoningEffort()).toBe(DEFAULT_EFFORT);
     });
 
-    it('takes the choice of the user first, then LUMO_CLI_EFFORT, then the option', () => {
+    it('takes the request\'s own first, then the choice of the user, then LUMO_CLI_EFFORT', () => {
         process.env.LUMO_CLI_EFFORT = 'max';
-        expect(reasoningEffort('medium')).toBe('max');
+        expect(reasoningEffort()).toBe('max');
         setEffort('medium');
         expect(reasoningEffort()).toBe('medium');
-        setEffort(undefined);
-        delete process.env.LUMO_CLI_EFFORT;
-        expect(reasoningEffort('medium')).toBe('medium');
+        expect(reasoningEffort('high')).toBe('high');
     });
 
     it('ignores a level that does not exist', () => {

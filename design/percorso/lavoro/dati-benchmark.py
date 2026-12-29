@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Numbers of the site's benchmark section, from one judged comparison folder of bench/.
 
-    python3 design/percorso/lavoro/dati-benchmark.py <comparison dir> <date> <lumo-cli version> > site/assets/benchmark.json
+    python3 design/percorso/lavoro/dati-benchmark.py <comparison dir> <date> <lumo-cli version> [tasks left out, for every agent] > site/assets/benchmark.json
+
+27/12/2026 is published without browser-modulo: both lumo-cli works had opened the task's own check.mjs (found on 29/12).
 
 The page draws bars, the per-task table and the work figures from this file, so the 24 languages
 translate only labels and a new series changes numbers in one place. Agent keys are the bench
@@ -22,6 +24,7 @@ from pathlib import Path
 out = Path(sys.argv[1]).expanduser()
 date = sys.argv[2]
 version = sys.argv[3]
+WITHOUT = set(sys.argv[4].split(",")) if len(sys.argv) > 4 else set()
 # The roadmap's state; its labels are texts of the site (benchmark.roadmap.<key>), translated.
 ROADMAP = [
     {"key": "numbers", "status": "doing"},   # numbers and statements about data checked against the calculations
@@ -57,6 +60,8 @@ for d in sorted((out / "_giudizi").iterdir()):
     if not order.exists():
         continue
     o = json.loads(order.read_text())
+    if o["task"] in WITHOUT:
+        continue
     for judge in JUDGES:
         f = d / f"giudizio-{judge}.json"
         if not f.exists():
@@ -92,7 +97,7 @@ agents = sorted({w[2] for w in works}, key=lambda a: ["claude", "codex", "lumoco
 lumo_key = next(a for a in agents if a not in OTHERS)
 mean = lambda xs: math.floor(statistics.mean(xs) * 10 + 0.5 + 1e-9) / 10 if xs else None  # half up, as in riepilogo.md
 
-results = [r for r in json.loads((out / "results.json").read_text())]
+results = [r for r in json.loads((out / "results.json").read_text()) if r["task"] not in WITHOUT]
 by_agent = defaultdict(list)
 for r in results:
     by_agent[r["config"]].append(r)
@@ -112,7 +117,7 @@ for a in agents:
         "criteria": {CRITERIA_EN[c]: mean([grade(w, c) for w in ws]) for c in CRITERIA},
         "place": mean([place(w) for w in ws]),
         "checks": round(statistics.mean([r["score"] for r in runs]), 2) if runs else None,
-        # per series of 10 tasks: sums divided by the repetitions
+        # per series of tasks: sums divided by the repetitions
         "messages": round(sum(r["messages"] for r in runs) / reps) if runs else None,
         "minutes": round(sum(r["seconds"] for r in runs) / reps / 60, 1) if runs else None,
     })

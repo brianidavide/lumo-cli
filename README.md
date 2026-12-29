@@ -131,7 +131,7 @@ Besides reading, writing and searching files and running commands: `edit` takes 
 
 `preview` opens what Lumo makes (web pages at computer and phone width, SVG, PDF, images, videos; `.pptx`/`.docx` drawn when LibreOffice is installed) and measures overflow, small text and console errors. `page_to_video` records an animated web page into an MP4 without audio. Web pages, SVG, PDF and `page_to_video` need Chrome, Chromium, Edge or Brave; videos need `ffmpeg`.
 
-**Independent review.** When a turn has changed files in at least four steps, or created a file of 1 KB or more, a second Lumo (`lumo-lite`, so it does not count against the `lumo-max` quota) checks the finished work before you get the answer. It sees your request, the files and the answer, not the reasoning that made them; it has no file-writing tools or MCP servers, but it can run shell commands, with your hooks and rules, and whatever would need your consent is refused. If it finds problems, Lumo checks them and corrects its work once; then `lumo-lite` compares the work before and after the corrections and, if they made it worse, the earlier files and answer come back (not compared above 200 MB or 5,000 files: the corrections stay). It takes time and messages: in our tests with effort `high`, work that creates files took about two and a half times as long and 25 messages instead of 15. `LUMO_CLI_REVIEW=off` turns it off; it does not run in plan mode, with `--max-turns` or with a JSON schema.
+**Independent review.** When a turn has changed or deleted files in at least four steps, or created a file of 1 KB or more, a second Lumo (`lumo-lite`, so it does not count against the `lumo-max` quota) checks the finished work before you get the answer. It sees your request, the files and the answer, not the reasoning that made them; it has no file-writing tools or MCP servers, but it can run shell commands, with your hooks and rules, and whatever would need your consent is refused. If it finds problems, Lumo checks them and corrects its work once; then `lumo-lite` compares the work before and after the corrections and, if they made it worse, the earlier files and answer come back (not compared above 200 MB or 5,000 files: the corrections stay). It takes time and messages: in our tests with effort `high`, work that creates files took about two and a half times as long and 25 messages instead of 15. `LUMO_CLI_REVIEW=off` turns it off; it does not run in plan mode, with `--max-turns` or with a JSON schema.
 
 Long jobs (builds, renders, test suites, servers) run in the background: `run_shell_command` with `run_in_background` returns an id at once, `shell_output` reads the new output and can wait for the end, and `shell_kill` stops the job. Background jobs end when lumo-cli exits, and so does what a command leaves running, such as a server or a browser. For work of several steps Lumo keeps a task list with `todo_write`, shown whole in the terminal.
 
@@ -155,7 +155,7 @@ A hook's "allow" skips the usual question but never the always-confirmed actions
 
 Sub-agents use Claude Code's format: `<name>.md` files in `./.lumo/agents/` or `~/.config/lumo-cli/agents/`, with frontmatter `name`, `description`, `model`, `tools` or `disallowedTools` (Claude Code tool names), and the role's instructions as body. When there is at least one, Lumo gets a `delegate` tool: the sub-agent works in a clean context with only its tools, and its final report comes back to Lumo. Approvals inside a sub-agent are labelled with its role. `/agents` lists them.
 
-Models: a Lumo model name in `model` (`lumo-lite`, `lumo-max`, ...) is used as is. Claude names go through a table chosen from a benchmark (`docs/benchmark-modelli.md`): `haiku` → `lumo-lite`, `sonnet` → `lumo-lite` with reasoning, `opus` → `lumo-max`; `inherit` uses the session's model. Override it with `agentModels` in `settings.json`, e.g. `{"agentModels": {"opus": {"model": "lumo-max", "reasoning": true}}}`.
+Models: a Lumo model name in `model` (`lumo-lite`, `lumo-max`, ...) is used as is. Claude names go through a table chosen from a benchmark (`docs/benchmark-modelli.md`): `haiku` → `lumo-lite`, `sonnet` → `lumo-lite` with reasoning, `opus` → `lumo-max` with reasoning; `inherit` uses the session's model. A role that declares its own `effort` reasons at that effort (Lumo has high, medium and max: `low` becomes medium, `xhigh` max). Override it with `agentModels` in `settings.json`, e.g. `{"agentModels": {"opus": {"model": "lumo-max", "reasoning": true}}}`.
 
 Several delegations in the same reply run in parallel (at most 3 at once; their approvals come one at a time). Each sub-agent step uses one Lumo message.
 
@@ -272,7 +272,7 @@ On 27 December 2026, with maximum effort (the default since 0.22), lumo-cli is a
 
 ### How we measure
 
-There are 61 tasks in `bench/comportamento/compiti/`, each a request written as a user would write it, in Italian: code to fix, documents, data, web pages, things to print. Each agent gets the same request in its own fresh folder, with the same files and, where needed, the same browser (Chrome DevTools MCP). There is no time or step limit and no questions are asked. All run as they come, without the person's plugins, hooks or MCP servers:
+There are 73 tasks in `bench/comportamento/compiti/`, each a request written as a user would write it, in Italian: code to fix, documents, data, web pages, things to print. Each agent gets the same request in its own fresh folder, with the same files and, where needed, the same browser (Chrome DevTools MCP). There is no time or step limit and no questions are asked. All run as they come, without the person's plugins, hooks or MCP servers:
 
 - lumo-cli on lumo-max with a Lumo Visionary plan (no API credits);
 - Claude Code 2.1.353 with Opus;
@@ -313,11 +313,13 @@ On the same tasks, the review of finished work adds 0.54 points with effort `hig
 
 The review can also do harm. On the three code tasks of the ten below, the judges graded the work before and after it (0.22, effort `max`, 2 repetitions). In this separate judgment it went from 8.8 to 7.1. It was worse in 9 grades of 12, equal in 3 and never better. In five of the six works the review made the changes larger, up to five times as many lines. On two of the twelve new tasks, also about existing code, the same review had improved the work. We do not know yet what makes the difference. Here the first drafts were already good; on the new tasks the review gained most where the draft was weak.
 
-Since 0.22.1 the request sets the limit of the corrections: what was there before and was not asked about stays as it was, and an unrequested change to it counts against the corrected version when the two are compared. We chose this wording among three on 12 works, then tried it on six new tasks, 2 repetitions, with the same drafts and reports for both reviews (28 December 2026, effort `max`, judged blind by Claude Code and Codex). The draft got 7.7, the 0.22 review 8.1, the new one 8.4. The gain over the draft is 0.71 ±0.72, at the edge of what 12 works can prove; the gain over the 0.22 review is 0.29 ±0.63, not proven. On the eight works about existing files the corrections touched fewer lines, 305 instead of 422 (the drafts: 182). The harm seen on the three code tasks did not come back, but on these new tasks the 0.22 review had not done it either. The 0.22 review was run again by the benchmark, not inside a live session.
+Since 0.22.1 the request sets the limit of the corrections: what was there before and was not asked about stays as it was, and an unrequested change to it counts against the corrected version when the two are compared. We chose this wording among three on 12 works, then tried it on six new tasks, 2 repetitions, with the same drafts and reports for both reviews (28 December 2026, effort `max`, judged blind by Claude Code and Codex). The draft got 7.7, the 0.22 review 8.1, the new one 8.4. The gain over the draft is 0.71 ±0.72, at the edge of what 12 works can prove; the gain over the 0.22 review is 0.29 ±0.63, not proven. On the eight works about existing files the corrections touched fewer lines, 305 instead of 422 (the drafts: 182). The harm seen on the three code tasks did not come back, but on these new tasks the 0.22 review had not done it either. The 0.22 review was run again by the benchmark, not inside a live session. In two of these twelve works the reviewer had also reached the originals in other folders of the benchmark.
+
+On 29 December we tried another ending on 24 new requests, one work each, on the same drafts: `lumo-max` checks the draft in a clean context and only the faults it has reproduced are corrected. The first draft got 7.8, the present review 8.2, the new ending 8.0. The new one is quicker but found nothing wrong in 19 drafts out of 22, so we dropped it. The gain of the present review over the draft is 0.38 ±0.41, not proven: it helped most on code and did worse than the draft on texts, but four texts are too few to say. In that comparison Claude Code was 0.92 ±0.48 ahead of lumo-cli and Codex 0.50 ±0.81, each graded by the other. The median work took lumo-cli 13 minutes, against about 1 and 1.5; Lumo Code was not in it.
 
 ### Ten tasks, version by version (18-27 December 2026)
 
-Average overall grade of both judges on the same 10 tasks, with the average position in brackets. Until 22 December the judges also graded their own work, so the columns of Claude Code and Codex include grades they gave themselves. On 27 December they did not. The missing grade is estimated from the other judge's, moved by 0.65, the average gap between the two judges on the works both graded.
+Average overall grade of both judges on the same 10 tasks, with the average position in brackets. Until 22 December the judges also graded their own work, so the columns of Claude Code and Codex include grades they gave themselves. On 27 December they did not. The missing grade is estimated from the other judge's, moved by 0.67, the average gap between the two judges on the works both graded.
 
 | Date | Series | Claude Code | Codex | lumo-cli | Lumo Code |
 |---|---|---|---|---|---|
@@ -328,16 +330,18 @@ Average overall grade of both judges on the same 10 tasks, with the average posi
 | 19 Dec | lumo-cli 0.17.2 with six ideas from Lumo Code | 8.8 (1.9) | 8.3 (2.5) | 8.1 (2.8); 0.17.2 8.0 (2.9) | |
 | 20 Dec | four agents, lumo-cli 0.18.1, 2 repetitions | 8.9 (1.9) | 8.3 (2.5) | 8.6 (2.2) | 7.3 (3.4) |
 | 22 Dec | four agents, lumo-cli 0.19.0, 2 repetitions | 8.9 (1.6) | 8.6 (2.1) | 8.2 (2.6) | 7.2 (3.6) |
-| 27 Dec | four agents, lumo-cli 0.22.0, 2 repetitions | 8.7 (2.0) | 8.6 (2.2) | 8.4 (2.6) | 7.4 (3.3) |
+| 27 Dec | four agents, lumo-cli 0.22.0, 2 repetitions, 9 tasks | 8.7 (1.7) | 8.4 (2.2) | 8.3 (2.6) | 7.2 (3.4) |
 
 Grades actually given, without self-grades and estimates:
 
 | Judge | lumo-cli version | Other agent | lumo-cli | Lumo Code |
 |---|---|---|---|---|
 | Codex | 0.19.0 | Claude Code 9.1 | 8.6 | 7.6 |
-| Codex | 0.22.0 | Claude Code 9.0 | 8.7 | 7.8 |
+| Codex | 0.22.0 | Claude Code 9.0 | 8.6 | 7.6 |
 | Claude Code | 0.19.0 | Codex 7.7 | 7.8 | 6.7 |
-| Claude Code | 0.22.0 | Codex 8.3 | 8.1 | 7.1 |
+| Claude Code | 0.22.0 | Codex 8.1 | 7.9 | 6.8 |
+
+**Corrected on 29 December.** In both lumo-cli works on the browser form, the reviewer had opened the benchmark's own check for that task. We took that task out of the 27 December series for all four agents. Before the correction the grades were 8.7, 8.6, 8.4 and 7.4. Since 29 December every agent runs in a closed room, where the tasks, the checks, the grades and other runs do not exist. The rows of 0.19.0 still have ten tasks, so they do not compare exactly with those of 0.22.0.
 
 From 0.19.0 to 0.22.0 lumo-cli rose on the document (6.8 to 9.0), the web research (7.2 to 8.5) and the PDF report (8.0 to 9.0). It fell on the three code tasks (8.7 to 7.4 on average).
 
@@ -359,7 +363,7 @@ Against lumo-cli they keep finding sentences that the data or the source files c
 
 ### Run it
 
-Claude Code, Codex and Lumo Code must be installed (`claude`, `codex`, `lumo`).
+Claude Code, Codex and Lumo Code must be installed (`claude`, `codex`, `lumo`). Each run is closed in a room of its own with bubblewrap (`bwrap`), so the benchmark needs Linux.
 
 ```sh
 node bench/comportamento.mjs --prepara      # Python libraries for the checks
