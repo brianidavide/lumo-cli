@@ -363,7 +363,7 @@ Against lumo-cli they keep finding sentences that the data or the source files c
 
 ### Run it
 
-Claude Code, Codex and Lumo Code must be installed (`claude`, `codex`, `lumo`).
+Claude Code, Codex and Lumo Code must be installed (`claude`, `codex`, `lumo`). Each run is closed in a room of its own with bubblewrap (`bwrap`), so the benchmark needs Linux.
 
 ```sh
 node bench/comportamento.mjs --prepara      # Python libraries for the checks
