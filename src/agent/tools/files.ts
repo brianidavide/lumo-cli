@@ -4,7 +4,7 @@ import { dirname, isAbsolute, relative, resolve, extname } from 'node:path';
 
 import { officeText, OFFICE_EXTENSIONS } from '../../documents/read-office.js';
 import { pdfText } from '../attachments.js';
-import { num, str, truncate, type LocalTool, type ToolContext } from './types.js';
+import { num, str, truncate, type LocalTool, type ToolContext, type ToolResult } from './types.js';
 import { syntaxNote, syntaxProblem } from './syntax.js';
 
 export function resolvePath(ctx: ToolContext, p: string): string {
@@ -18,6 +18,8 @@ function show(ctx: ToolContext, p: string): string {
 
 const IMAGE_TYPES: Record<string, string> = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp' };
 export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+/** As many as the agent passes on from one step. */
+const IMAGES_AT_ONCE = 4;
 
 /** The text of a file: PDFs and office documents extracted, other files as UTF-8. */
 async function textOf(file: string): Promise<string> {
@@ -37,13 +39,13 @@ export const readFileTool: LocalTool = {
             description:
                 'Read a file from the local machine. Text files come back as numbered lines (use offset/limit for large ' +
                 'files); PDFs and office documents (docx, odt, xlsx, ods, rtf) as their extracted text; images (png, jpg, gif, ' +
-                'webp) are shown to you so you can look at them. To read several text files at once, give file_paths instead. ' +
+                'webp) are shown to you so you can look at them. To read several files at once, give file_paths instead. ' +
                 'One read gives whole lines up to about 25k characters; when it stops before the end it lists what the rest of the file defines, with line numbers.',
             parameters: {
                 type: 'object',
                 properties: {
                     file_path: { type: 'string', description: 'Path of the file, absolute or relative to the working directory' },
-                    file_paths: { type: 'array', items: { type: 'string' }, description: 'Several files to read in one call (text, PDF, office; at most 10)' },
+                    file_paths: { type: 'array', items: { type: 'string' }, description: 'Several files to read in one call (at most 10, of which 4 images)' },
                     offset: { type: 'number', description: 'First line to read, 1-based (optional)' },
                     limit: { type: 'number', description: 'Maximum number of lines to read (optional, default 2000)' },
                 },
@@ -56,8 +58,17 @@ export const readFileTool: LocalTool = {
         if (Array.isArray(args.file_paths) && args.file_paths.length) {
             const paths = args.file_paths.map(String).slice(0, 10);
             const parts: string[] = [];
+            const images: NonNullable<ToolResult['images']> = [];
             for (const p of paths) {
                 try {
+                    const type = IMAGE_TYPES[extname(p).toLowerCase()];
+                    if (type) {
+                        const bytes = await readFile(resolvePath(ctx, p));
+                        const why = bytes.length > MAX_IMAGE_BYTES ? `too large to show (max ${MAX_IMAGE_BYTES} bytes)` : images.length >= IMAGES_AT_ONCE ? `not shown: at most ${IMAGES_AT_ONCE} images in one call, read it in another` : '';
+                        if (!why) images.push({ data: bytes.toString('base64'), mimeType: type });
+                        parts.push(`==> ${p} <==\n[image, ${bytes.length} bytes: ${why || 'attached for you to look at'}]`);
+                        continue;
+                    }
                     const text = await textOf(resolvePath(ctx, p));
                     const lines = text.split('\n');
                     const width = String(Math.min(lines.length, 2000)).length;
@@ -66,7 +77,7 @@ export const readFileTool: LocalTool = {
                     parts.push(`==> ${p} <==\nError: ${(error as Error).message}`);
                 }
             }
-            return { content: truncate(parts.join('\n\n')) };
+            return { content: truncate(parts.join('\n\n')), ...(images.length ? { images } : {}) };
         }
         const file = resolvePath(ctx, str(args, 'file_path'));
         const mime = IMAGE_TYPES[extname(file).toLowerCase()];

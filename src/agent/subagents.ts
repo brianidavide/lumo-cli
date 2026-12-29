@@ -13,6 +13,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { configDir } from '../config.js';
+import { parseEffort, type ReasoningEffort } from '../lumo/body.js';
 import { MODELS, type FunctionTool, type ModelChoice } from '../lumo/types.js';
 import { parseSkillMarkdown } from './skills.js';
 
@@ -37,11 +38,14 @@ export interface ModelRoute {
 /** settings.json `agentModels`: {"haiku": {"model": "lumo-lite", "reasoning": false}, ...}. */
 export type AgentModelTable = Record<string, ModelRoute>;
 
-/** From the benchmark (docs/benchmark-modelli.md): same quality on lite and max, lite is cheaper and faster. */
+/**
+ * From the benchmark of 12/12/2026 (docs/benchmark-modelli.md), whose tasks were too easy to tell lite from max. `opus` marks
+ * the roles that judge and decide: it thinks, since reasoning at full effort is what raised the grade most (26-27/12/2026).
+ */
 export const DEFAULT_AGENT_MODELS: AgentModelTable = {
     haiku: { model: 'lumo-lite', reasoning: false },
     sonnet: { model: 'lumo-lite', reasoning: true },
-    opus: { model: 'lumo-max', reasoning: false },
+    opus: { model: 'lumo-max', reasoning: true },
 };
 
 export const DELEGATE_TOOL_NAME = 'delegate';
@@ -98,8 +102,18 @@ export async function loadAgents(dirs: string[], prefix = ''): Promise<AgentDefi
     return [...out.values()];
 }
 
-/** Model and reasoning for a sub-agent: explicit Lumo model, then the table, then the parent's. */
+/** Claude Code's levels in Lumo's three. */
+const roleEffort = (text: string | undefined): ReasoningEffort | undefined => parseEffort({ low: 'medium', xhigh: 'max' }[text ?? ''] ?? text);
+
+/** Model, reasoning and effort for a sub-agent. An effort in its file means that it thinks. */
 export function routeModel(def: AgentDefinition | undefined, table: AgentModelTable, parent: { model: ModelChoice; reasoning: boolean }) {
+    const route = modelRoute(def, table, parent);
+    const effort = roleEffort(def?.effort?.toLowerCase());
+    return effort ? { ...route, reasoning: true, effort } : { ...route, effort };
+}
+
+/** Explicit Lumo model, then the table, then the parent's. */
+function modelRoute(def: AgentDefinition | undefined, table: AgentModelTable, parent: { model: ModelChoice; reasoning: boolean }) {
     // A row for this agent by name (a plugin's .lumo-plugin agentModels, or the user's) comes first.
     const own = def ? table[def.name] : undefined;
     if (own) return { model: own.model ?? parent.model, reasoning: own.reasoning ?? parent.reasoning, via: `agentModels["${def!.name}"]` };

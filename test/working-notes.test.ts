@@ -31,7 +31,8 @@ describe('reasoning effort', () => {
         expect(reasoningEffort()).toBe('max');
         expect(reasoningEffort('high')).toBe('high');
         process.env.LUMO_CLI_EFFORT = 'medium';
-        expect(reasoningEffort('high')).toBe('medium');
+        expect(reasoningEffort()).toBe('medium');
+        expect(reasoningEffort('high')).toBe('high');
         process.env.LUMO_CLI_EFFORT = 'nonsense';
         expect(reasoningEffort()).toBe('max');
     });

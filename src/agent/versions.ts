@@ -50,9 +50,8 @@ export class Versions {
     async addCorrected(): Promise<boolean> {
         const now = await snapshot(this.cwd);
         if (!now || now.size > MAX_FILES) return false;
-        const { created, changed } = changesSince(this.original, now, this.cwd);
-        const gone = [...this.original.keys()].some((f) => !now.has(f));
-        if (!created.length && !changed.length && !gone) return false;
+        const { created, changed, deleted } = changesSince(this.original, now, this.cwd);
+        if (!created.length && !changed.length && !deleted.length) return false;
         await copyAll(this.cwd, now, join(this.dir, 'B'));
         this.corrected = now;
         return true;
