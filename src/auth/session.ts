@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { chmod, mkdir, readFile, realpath, rename, rm, writeFile } from 'node:fs/promises';
+import { chmod, mkdir, open, readFile, realpath, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 
 import { sessionFile } from '../config.js';
@@ -41,6 +41,26 @@ async function writePrivate(text: string): Promise<void> {
     } catch (error) {
         await rm(aside, { force: true });
         throw error;
+    }
+}
+
+/**
+ * One lumo-cli process at a time: the others wait here. The lock sits next to the real session.json, so processes with
+ * different configuration folders linked to the same session share it. One older than `staleMs` was left by a dead process.
+ * Where the lock cannot be written, work goes on without it.
+ */
+export async function lockSession(staleMs: number): Promise<() => Promise<void>> {
+    const lock = `${await realpath(sessionFile()).catch(() => sessionFile())}.lock`;
+    for (;;) {
+        try {
+            await (await open(lock, 'wx', 0o600)).close();
+            return () => rm(lock, { force: true }).catch(() => {});
+        } catch (error) {
+            if ((error as NodeJS.ErrnoException).code !== 'EEXIST') return async () => {};
+        }
+        const age = await stat(lock).then((s) => Date.now() - s.mtimeMs, () => 0);
+        if (age > staleMs) await rm(lock, { force: true }).catch(() => {});
+        else await new Promise((done) => setTimeout(done, 100));
     }
 }
 

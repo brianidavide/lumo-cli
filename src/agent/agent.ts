@@ -115,6 +115,18 @@ const IMAGE_TOKENS = 2500;
 const KEEP_IMAGE_TURNS = 2;
 /** Times a turn is sent back to work after an answer cut short or a tool call written as text. */
 const MAX_RECOVERIES = 3;
+/** How many times an unusable --json-schema answer is asked for again. */
+const MAX_JSON_RETRIES = 2;
+
+/** What makes the answer to a JSON schema unusable. Only what is certain: a value like "x" can be right. */
+function jsonProblem(text: string): string | undefined {
+    const dots = (v: unknown): boolean => (typeof v === 'string' ? /^\s*(\.{3,}|…)\s*$/.test(v) : v !== null && typeof v === 'object' && Object.values(v).some(dots));
+    try {
+        return dots(JSON.parse(text)) ? 'has "..." in place of the content' : undefined;
+    } catch {
+        return 'is not complete JSON';
+    }
+}
 /** The end of the reasoning kept when an answer is cut short. */
 const REASONING_KEPT = 6000;
 /** Notes lumo-cli adds to the conversation itself (not the user's words). */
@@ -589,6 +601,9 @@ export class Agent {
         const memory = memoryPrompt(this.opts.cwd);
         if (memory) parts.push(memory);
         if (this.opts.appendSystemPrompt) parts.push(this.opts.appendSystemPrompt);
+        // The service holds the answer to the schema's shape without telling the model what it is: on one request lumo-max gave
+        // 4 empty or placeholder answers out of 4, and none out of 4 once it could read the schema (30/12/2026).
+        if (this.opts.jsonSchema) parts.push(`Your answer must be only JSON in this schema, with the real content in every field:\n${JSON.stringify(this.opts.jsonSchema.schema)}`);
         // A /compact summary is stored as the first turn (so it is saved with the session) but sent
         // as context in the system message: no fake exchange that could pull the reply off-language.
         let turns = this.turns;
@@ -1102,6 +1117,19 @@ export class Agent {
                         (c.name === DELEGATE_TOOL_NAME && this.canDelegate()) ||
                         ((c.name === SEARCH_TOOLS_DEFINITION.function.name || c.name === ENABLE_TOOLS_DEFINITION.function.name) && this.deferredTools().length > 0)
                 );
+                const wrong = this.opts.jsonSchema && calls.length === 0 && !signal?.aborted ? jsonProblem(result.text) : undefined;
+                if (wrong && recoveries < MAX_JSON_RETRIES) {
+                    recoveries++;
+                    emit({ type: 'notice', message: `the JSON answer ${wrong}: Lumo is asked to write it again` });
+                    const cut = result.finishReason === 'length' ? ' It was cut off at the length limit: keep your reasoning and the values shorter.' : '';
+                    this.turns.push({ role: 'user', content: `${NOTE_PREFIX} your last answer ${wrong}.${cut} Write the whole answer again, with the real content in every field.]` });
+                    this.turns.push({ role: 'assistant', content: '' });
+                    continue;
+                }
+                if (wrong) {
+                    emit({ type: 'error', code: 'json_answer', message: `the answer ${wrong}` });
+                    isError = true;
+                }
                 if (calls.length === 0 && !this.opts.jsonSchema && recoveries < MAX_RECOVERIES) {
                     // Not a real end: cut at the output limit (often inside long reasoning), or a tool call written as text.
                     // Lumo ends a normal answer with finish_reason "stop" (seen live); "length", or no reason with nothing written, is a cut.
