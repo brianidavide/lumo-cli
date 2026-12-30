@@ -248,7 +248,7 @@ async function officeToPdf(file: string): Promise<{ pdf: string; dir: string } |
     const bin = soffice();
     if (!bin) return undefined;
     const dir = await mkdtemp(join(tmpdir(), 'lumo-office-'));
-    await new Promise<void>((ok) => execFile(bin, ['--headless', '--convert-to', 'pdf', '--outdir', dir, file], { timeout: 180_000 }, () => ok()));
+    await new Promise<void>((ok) => execFile(bin, ['--headless', '--convert-to', 'pdf', '--outdir', dir, file], { timeout: 180_000, windowsHide: true }, () => ok()));
     const pdf = join(dir, file.split(/[\\/]/).pop()!.replace(/\.\w+$/, '.pdf'));
     return existsSync(pdf) ? { pdf, dir } : undefined;
 }

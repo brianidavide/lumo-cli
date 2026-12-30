@@ -12,8 +12,8 @@ import { Versions } from './versions.js';
 import { NOTES_CLOSE, NOTES_OPEN, NotesFilter, splitNotes } from './notes-filter.js';
 import { createHash, randomUUID } from 'node:crypto';
 import { appendFileSync } from 'node:fs';
-import { mkdir, rm, writeFile } from 'node:fs/promises';
-import { extname, isAbsolute, join, resolve } from 'node:path';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { dirname, extname, isAbsolute, join, resolve } from 'node:path';
 
 import { isPlanQuotaError, type LumoApi } from '../auth/api.js';
 import type { ClientType, ImageAspectRatio, ReasoningEffort } from '../lumo/body.js';
@@ -191,18 +191,20 @@ export function workingNotes(turns: Turn[], mode: Exclude<NotesMode, 'off'>): Tu
 const MAX_PARALLEL_DELEGATES = 3;
 
 /** At most `size` tasks at once. */
-class Semaphore {
+export class Semaphore {
     private active = 0;
     private readonly waiting: (() => void)[] = [];
     constructor(private readonly size: number) {}
     async run<T>(task: () => Promise<T>): Promise<T> {
+        // who waits takes over the place of who ends: nobody can slip in between
         if (this.active >= this.size) await new Promise<void>((r) => this.waiting.push(r));
-        this.active++;
+        else this.active++;
         try {
             return await task();
         } finally {
-            this.active--;
-            this.waiting.shift()?.();
+            const next = this.waiting.shift();
+            if (next) next();
+            else this.active--;
         }
     }
 }
@@ -280,6 +282,8 @@ export interface AgentOptions {
     askUser?: AskUser;
     /** Asked when a call needs the user's confirmation. Without it such calls are denied. */
     approve?: (req: ApprovalRequest) => Promise<boolean>;
+    /** Told about each file Lumo changed, with what it held before (null: it was not there). */
+    onChange?: (path: string, before: string | null) => void;
     /** Steps per prompt; none by default: Lumo works until it answers without a tool (as Claude Code). */
     maxRounds?: number;
     /**
@@ -295,6 +299,13 @@ export interface AgentOptions {
     contextLimit?: () => number | undefined;
     /** The model's context window in tokens, for the meter after each step's results. */
     contextWindow?: () => number | undefined;
+}
+
+/** Write a file as it was, or remove it when it did not exist. */
+async function putFile(path: string, content: string | null): Promise<void> {
+    if (content === null) return rm(path, { force: true });
+    await mkdir(dirname(path), { recursive: true });
+    await writeFile(path, content, 'utf8');
 }
 
 export class Agent {
@@ -321,6 +332,8 @@ export class Agent {
     private hookStop: string | undefined;
     /** File contents before each change Lumo made, newest last, for /undo. */
     private readonly undoStack: { path: string; before: string | null }[] = [];
+    /** Changes taken back with undo(), newest last, for redo(). Emptied when Lumo changes a file again. */
+    private redoStack: { path: string; content: string | null; creates: boolean }[] = [];
     /** Messages typed during a turn, for its next step. */
     private steering: string[] = [];
     /** Context estimate after the last attempt to make room in this request (see makeRoom). */
@@ -411,6 +424,14 @@ export class Agent {
     /** A message for the turn in progress: Lumo reads it at its next step (after the current tools). */
     steer(text: string): void {
         this.steering.push(text);
+    }
+
+    /** Take back a message Lumo has not read yet. False when it is too late. */
+    unsteer(text: string): boolean {
+        const i = this.steering.indexOf(text);
+        if (i < 0) return false;
+        this.steering.splice(i, 1);
+        return true;
     }
 
     /** Messages not read yet (the turn ended first): the caller sends them as the next prompt. */
@@ -658,14 +679,34 @@ export class Agent {
 
     /** Undo the last file change Lumo made. Returns what was undone, or undefined when nothing is left. */
     async undo(): Promise<{ path: string; removed: boolean } | undefined> {
-        const last = this.undoStack.pop();
+        const last = this.undoStack.at(-1);
         if (!last) return undefined;
-        if (last.before === null) {
-            await rm(last.path, { force: true });
-            return { path: last.path, removed: true };
-        }
-        await writeFile(last.path, last.before, 'utf8');
-        return { path: last.path, removed: false };
+        const content = await readFile(last.path, 'utf8').catch(() => null);
+        await putFile(last.path, last.before);
+        this.undoStack.pop();
+        this.redoStack.push({ path: last.path, content, creates: last.before === null });
+        return { path: last.path, removed: last.before === null };
+    }
+
+    /** Put back what the last undo() took away. Undefined when there is nothing to put back. */
+    async redo(): Promise<{ path: string; removed: boolean } | undefined> {
+        const last = this.redoStack.at(-1);
+        if (!last) return undefined;
+        const before = await readFile(last.path, 'utf8').catch(() => null);
+        await putFile(last.path, last.content);
+        this.redoStack.pop();
+        this.undoStack.push({ path: last.path, before });
+        return { path: last.path, removed: last.content === null };
+    }
+
+    /** What undo() and redo() would act on now. */
+    get history(): { undo?: { path: string; removes: boolean }; redo?: { path: string; creates: boolean } } {
+        const u = this.undoStack.at(-1);
+        const r = this.redoStack.at(-1);
+        return {
+            ...(u ? { undo: { path: u.path, removes: u.before === null } } : {}),
+            ...(r ? { redo: { path: r.path, creates: r.creates } } : {}),
+        };
     }
 
     /** Prompts the user typed, oldest first, with their index in `turns`. */
@@ -1495,6 +1536,16 @@ export class Agent {
         this.opts.confirmContinue = fn;
     }
 
+    /** Move the person's side of the conversation somewhere else: from the terminal to the window. */
+    setPerson(p: Pick<AgentOptions, 'approve' | 'askUser' | 'confirmContinue' | 'onChange'>): void {
+        Object.assign(this.opts, p);
+    }
+
+    /** Files Lumo changed in this session, oldest change first, as they were before each change. */
+    get changes(): readonly { path: string; before: string | null }[] {
+        return this.undoStack;
+    }
+
     /** Decide whether a call runs, is denied, or needs the user's confirmation. */
     decide(name: string, input: Record<string, unknown>): { action: 'allow' } | { action: 'deny'; why: string } | { action: 'ask'; reason?: string } {
         const tool = this.tool(name);
@@ -1529,7 +1580,7 @@ export class Agent {
             if (!parsed.ok) {
                 return { content: JSON.stringify({ ok: false, error: parsed.error, message: 'Correct the reported fields and call ask_user_questions again.' }), isError: true };
             }
-            return { content: formatAnswers(await this.opts.askUser(parsed.questions)) };
+            return { content: formatAnswers(await this.approvals.run(() => this.opts.askUser!(parsed.questions))) };
         }
         if (name === DELEGATE_TOOL_NAME && this.canDelegate()) {
             const hooks = this.opts.hooks;
@@ -1588,13 +1639,16 @@ export class Agent {
                     };
                 }
             } else {
-                const ok = await this.opts.approve({
-                    name,
-                    summary: tool.describe(input),
-                    input,
-                    ...(decision.reason ? { reason: decision.reason } : {}),
-                    ...(change ? { change } : {}),
-                });
+                // One question at a time, with those of the sub-agents: an answer must go to the one the person reads.
+                const ok = await this.approvals.run(() =>
+                    this.opts.approve!({
+                        name,
+                        summary: tool.describe(input),
+                        input,
+                        ...(decision.reason ? { reason: decision.reason } : {}),
+                        ...(change ? { change } : {}),
+                    })
+                );
                 if (!ok) return { content: 'The user denied this action.', isError: true, denied: true };
             }
         }
@@ -1603,7 +1657,11 @@ export class Agent {
         }
         try {
             let result = await tool.run(input, { cwd: this.opts.cwd, ...(signal ? { signal } : {}) });
-            if (change && !result.isError) this.undoStack.push({ path: change.path, before: change.before });
+            if (change && !result.isError) {
+                this.undoStack.push({ path: change.path, before: change.before });
+                this.redoStack = [];
+                this.opts.onChange?.(change.path, change.before);
+            }
             const outside = tool.external || (name === 'read_file' && typeof input.file_path === 'string' && isOutsideProject(this.opts.cwd, input.file_path));
             if (outside) {
                 const cleaned = cleanExternal(result.content);

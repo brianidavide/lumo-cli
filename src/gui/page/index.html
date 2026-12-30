@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="text-scale" content="scale">
+<meta name="color-scheme" content="light dark">
+<title>lumo-cli</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="caratteri.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="componenti.css">
+<script src="view.js"></script>
+<script src="prefs.js"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="simboli">
+  <symbol id="i-piu" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></symbol>
+  <symbol id="i-invia" viewBox="0 0 20 20"><path d="M10 16V4M5 9l5-5 5 5"/></symbol>
+  <symbol id="i-chiudi" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></symbol>
+  <symbol id="i-indietro" viewBox="0 0 20 20"><path d="M16 10H4M9 5l-5 5 5 5"/></symbol>
+  <symbol id="i-foglio" viewBox="0 0 20 20"><path d="M5 2.5h7l3.5 3.5v11.5H5zM12 2.5V6h3.5"/></symbol>
+  <symbol id="i-fuori" viewBox="0 0 20 20"><path d="M11 4h5v5M16 4l-7 7M14 12v4H4V6h4"/></symbol>
+</svg>
+
+<a class="salta" href="#messaggio" data-t="salta"></a>
+<noscript><p class="senza-script">This window needs JavaScript. In the terminal, lumo-cli works without it.</p></noscript>
+
+<div class="app" data-stato="inizio" data-foglio="chiuso">
+  <div class="lato">
+    <header class="testata">
+      <div class="testata__luogo"><p class="testata__nome"><span data-t="nome"></span> <span class="debole" data-versione></span></p></div>
+      <div class="testata__comandi">
+        <button type="button" class="piano" popovertarget="pop-aiuto" data-t="aiuto"></button>
+        <button type="button" class="piano" popovertarget="pop-vista" data-t="vista"></button>
+        <button type="button" class="piano file-aperto" data-riapri hidden><svg class="icona" aria-hidden="true"><use href="#i-foglio"/></svg><span data-riapri-nome></span></button>
+      </div>
+    </header>
+
+    <main class="conversazione">
+      <div class="registro" role="region" data-t-label="conversazione" tabindex="-1"><div class="colonna" data-turni></div></div>
+
+      <div class="banco colonna">
+        <div class="rete" data-rete hidden><p data-t="persoBreve"></p><button type="button" class="bordato" data-rete-cosa data-t="persoCosa"></button></div>
+        <div class="attivita">
+          <div class="attivita__testo">
+            <div class="cartella"><h1 data-cartella data-t="avvio"></h1><p class="cartella__percorso" data-percorso></p><button type="button" class="bordato cartella__cambia" popovertarget="pop-cartella" data-cambia data-t="cartellaCambia" hidden></button></div>
+            <p class="lavoro" data-lavoro hidden><span data-lavoro-testo></span><span class="lavoro__tempo" data-lavoro-tempo></span></p>
+          </div>
+          <button type="button" class="bordato ferma" data-ferma hidden><span data-t="ferma"></span> <kbd data-t="tastoEsc"></kbd></button>
+          <div class="gatto" aria-hidden="true"><pre class="gatto__corpo"> /\_/\
+<span data-faccia>( •ᴥ• )</span></pre></div>
+        </div>
+        <form class="campo" data-campo novalidate>
+          <label class="solo-lettori" for="messaggio" data-t="campoEtichetta"></label>
+          <ul class="attese" data-attese data-t-label="atteseNome" hidden></ul>
+          <ul class="allegati" data-allegati data-t-label="allegatiNome" hidden></ul>
+          <textarea id="messaggio" rows="1" dir="auto" data-t-placeholder="campoArrivo" aria-describedby="campo-errore"></textarea>
+          <div class="campo__riga">
+            <button type="button" class="piano piano--icona" data-allega><svg class="icona" aria-hidden="true"><use href="#i-piu"/></svg><span class="solo-lettori" data-t="allega"></span></button>
+            <button type="button" class="piano stato" popovertarget="pop-modello"><span class="stato__primo"><span class="segno" aria-hidden="true">◆</span><span data-modello></span></span><span class="debole stato__sforzo" data-sforzo></span></button>
+            <button type="button" class="piano stato stato--fermo" popovertarget="pop-modo"><span class="segno stato__segno" aria-hidden="true" data-modo-segno hidden>!</span><span class="debole stato__parola" data-t="modo"></span><span data-modo></span><span class="stato__dice" data-modo-dice data-t="modoNonChiede" hidden></span></button>
+            <button type="button" class="piano stato stato--uso" popovertarget="pop-uso"><span class="stato__primo"><span class="barra" aria-hidden="true" data-barra></span><span class="debole stato__contesto" data-contesto-parola data-t="contesto"></span><span data-contesto></span></span><span class="debole stato__quota" data-quota></span><span class="solo-lettori" data-uso-nome data-t="usoNome"></span></button>
+            <div class="campo__azioni">
+              <button type="button" class="bordato coda" data-coda data-t="coda" hidden></button>
+              <button type="submit" class="pieno invia"><span data-invia data-t="invia"></span><svg class="icona" aria-hidden="true"><use href="#i-invia"/></svg></button>
+            </div>
+          </div>
+          <input type="file" multiple hidden data-file>
+          <div class="rilascio" data-rilascio hidden><p><strong data-t="rilascioTitolo"></strong><span data-t="rilascio"></span></p></div>
+        </form>
+        <p class="errore-campo" id="campo-errore" data-errore></p>
+      </div>
+    </main>
+  </div>
+
+  <aside class="foglio" aria-labelledby="foglio-nome" hidden>
+    <header class="foglio__testata">
+      <button type="button" class="piano foglio__indietro" data-chiudi><svg class="icona" aria-hidden="true"><use href="#i-indietro"/></svg><span class="foglio__indietro-nome" data-t="ritorno"></span></button>
+      <h2 class="foglio__nome" id="foglio-nome"><svg class="icona" aria-hidden="true"><use href="#i-foglio"/></svg><span data-foglio-nome></span></h2>
+      <div class="foglio__strumenti">
+        <div class="viste" role="tablist" data-t-label="vistaNome">
+          <button type="button" role="tab" id="t-anteprima" aria-controls="v-anteprima" data-vista="anteprima" data-t="anteprima"></button>
+          <button type="button" role="tab" id="t-differenze" aria-controls="v-differenze" data-vista="differenze"><span data-t="differenze"></span> <span class="viste__conta" data-conta></span></button>
+        </div>
+        <div class="foglio__azioni">
+          <a class="piano foglio__fuori" data-fuori target="_blank" rel="noopener" data-t-title="nuovaSchedaNota" hidden><svg class="icona" aria-hidden="true"><use href="#i-fuori"/></svg><span class="foglio__fuori-nome" data-t="nuovaScheda"></span><span class="solo-lettori" data-fuori-file></span></a>
+          <button type="button" class="piano piano--icona foglio__chiudi" data-chiudi><svg class="icona" aria-hidden="true"><use href="#i-chiudi"/></svg><span class="solo-lettori" data-chiudi-nome data-t="chiudi"></span></button>
+        </div>
+      </div>
+    </header>
+    <nav class="foglio__elenco" data-t-label="elencoNome" data-elenco hidden><ul></ul></nav>
+    <div class="foglio__corpo">
+      <section class="vista vista--anteprima" id="v-anteprima" role="tabpanel" aria-labelledby="t-anteprima"><p class="foglio__vuoto" data-vuoto hidden></p></section>
+      <section class="vista vista--differenze" id="v-differenze" role="tabpanel" aria-labelledby="t-differenze" tabindex="0"><div class="differenze" data-differenze></div></section>
+    </div>
+    <div class="foglio__ultima" data-ultima hidden></div>
+    <div class="foglio__avviso" data-avviso hidden><p data-t="domandaSotto"></p><button type="button" class="pieno" data-vai-domanda data-t="vaiDomanda"></button></div>
+  </aside>
+</div>
+
+<div class="tendina" id="pop-modello" popover role="dialog" data-t-label="modelloNome">
+  <fieldset><legend data-t="modelloTitolo"></legend><div data-scelte-modello></div></fieldset>
+  <fieldset><legend data-t="sforzoTitolo"></legend><div data-scelte-sforzo></div>
+    <label class="scelta scelta--corta"><input type="checkbox" name="ragiona" aria-describedby="nota-ragiona"><span data-t="ragiona"></span></label>
+    <p class="tendina__nota" id="nota-ragiona" data-t="ragionaNota"></p></fieldset>
+  <p class="tendina__nota tendina__tasti" data-t="frecce"></p>
+</div>
+<div class="tendina" id="pop-modo" popover role="dialog" data-t-label="modoNome">
+  <fieldset><legend data-t="modoTitolo"></legend><div data-scelte-modo></div></fieldset>
+  <p class="tendina__nota tendina__tasti" data-t="frecce"></p>
+</div>
+<div class="tendina" id="pop-uso" popover role="dialog" data-t-label="contestoTitolo" tabindex="-1">
+  <h2 data-t="contestoTitolo"></h2>
+  <p><span class="barra" aria-hidden="true" data-barra-tacche></span> <b data-contesto-pieno></b></p>
+  <p data-t="contestoSpiega"></p>
+  <h2 data-t="restantiTitolo" data-restanti-titolo></h2>
+  <dl class="coppie" data-restanti></dl>
+  <p class="tendina__nota" data-restanti-nota></p>
+</div>
+<div class="tendina" id="pop-cartella" popover role="dialog" aria-labelledby="cartella-titolo">
+  <h2 id="cartella-titolo" data-t="cartellaTitolo"></h2>
+  <p class="tendina__nota" data-t="cartellaNota"></p>
+  <div data-cartelle></div>
+  <button type="button" class="bordato" data-cartella-altra data-t="cartellaAltra"></button>
+  <form data-cartella-scrivi hidden novalidate><label for="cartella-via" data-t="cartellaVia"></label><input type="text" id="cartella-via" class="domande__testo" autocomplete="off" spellcheck="false"><button type="submit" class="bordato" data-t="cartellaVai"></button></form>
+  <p class="errore-campo" role="alert" data-cartella-errore></p>
+</div>
+<div class="tendina" id="pop-vista" popover role="dialog" data-t-label="vistaTitolo">
+  <fieldset><legend data-t="tema"></legend><div class="gruppo">
+    <label class="scelta scelta--corta"><input type="radio" name="tema" value="sistema" checked><span data-t="temaSistema"></span></label>
+    <label class="scelta scelta--corta"><input type="radio" name="tema" value="chiaro"><span data-t="temaChiaro"></span></label>
+    <label class="scelta scelta--corta"><input type="radio" name="tema" value="scuro"><span data-t="temaScuro"></span></label></div></fieldset>
+  <fieldset><legend data-t="colori"></legend><div class="gruppo">
+    <label class="scelta scelta--corta"><input type="radio" name="colori" value="tema" checked><span data-t="coloriTema"></span></label>
+    <label class="scelta scelta--corta"><input type="radio" name="colori" value="miei"><span data-t="coloriMiei"></span></label></div>
+    <div class="gruppo gruppo--colori" data-miei hidden>
+      <label class="colore"><span data-t="coloreTesto"></span> <input type="color" name="testo" value="#181716"></label>
+      <label class="colore"><span data-t="coloreFondo"></span> <input type="color" name="fondo" value="#f5f0eb"></label>
+      <p class="tendina__nota" data-rapporto role="status"></p></div></fieldset>
+  <fieldset><legend data-t="quando"></legend>
+    <label class="scelta scelta--corta"><input type="radio" name="apertura" value="si" checked><span data-t="apriAccanto"></span></label>
+    <label class="scelta scelta--corta"><input type="radio" name="apertura" value="no"><span data-t="aspettaApri"></span></label></fieldset>
+  <fieldset><legend data-t="altre"></legend>
+    <label class="scelta scelta--corta"><input type="checkbox" name="moto" checked><span data-t="movimento"></span></label>
+    <label class="scelta scelta--corta"><input type="checkbox" name="tasti" checked><span data-t="tastiYNA"></span></label>
+    <label class="scelta scelta--corta"><input type="checkbox" name="avvisi" aria-describedby="nota-avvisi"><span data-t="avvisami"></span></label>
+    <p class="tendina__nota" id="nota-avvisi" data-nota-avvisi hidden></p></fieldset>
+  <fieldset><legend data-t="partenza"></legend>
+    <label class="scelta scelta--corta"><input type="checkbox" name="avvio" aria-describedby="nota-avvio"><span data-t="sempreFinestra"></span></label>
+    <p class="tendina__nota" id="nota-avvio" data-nota-avvio data-t="partenzaNo"></p></fieldset>
+</div>
+<div class="tendina tendina--aiuto" id="pop-aiuto" popover role="dialog" data-t-label="aiutoNome" tabindex="-1">
+  <h2 data-t="aiutoFare"></h2>
+  <p><span data-t="aiutoScrivi"></span><span data-promessa></span></p>
+  <p data-t="aiutoCorreggi"></p>
+  <p data-t="aiutoAnnulla"></p>
+  <p data-t="aiutoComandi"></p>
+  <h2 data-t="aiutoTasti"></h2>
+  <dl class="coppie coppie--tasti" data-tasti></dl>
+  <h2 data-t="aiutoChiusura"></h2>
+  <p data-t="aiutoChiudi"></p>
+  <h2 data-t="aiutoTerminale"></h2>
+  <p data-t="aiutoAvvio"></p>
+  <h2 data-t="aiutoSu"></h2>
+  <p data-t="aiutoSuTesto"></p>
+</div>
+
+<div class="sipario" data-sipario role="alertdialog" aria-modal="true" aria-labelledby="sipario-titolo" aria-describedby="sipario-testo" hidden>
+  <div class="sipario__dentro">
+    <pre class="sipario__gatto" aria-hidden="true"> /\_/\
+( ×ᴥ× )</pre>
+    <h2 id="sipario-titolo" data-sipario-titolo></h2>
+    <div id="sipario-testo" data-sipario-testo></div>
+    <div class="risposte" data-sipario-comandi></div>
+  </div>
+</div>
+
+<p class="solo-lettori" role="status" aria-live="polite" data-voce></p>
+</body>
+</html>

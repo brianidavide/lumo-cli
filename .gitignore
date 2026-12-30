@@ -18,3 +18,14 @@ design/revisione-2026-12-21/costruzione/giro-2/
 design/revisione-2026-12-21/resa/sito-prova-*/
 design/revisione-2026-12-21/resa/partenza*/
 design/revisione-2026-12-21/**/*.mp4
+# prove della finestra (dicembre 2026): foto e video generati, restano in locale
+design/gui/costruzione/prove/
+design/gui/giudizio/**/prove/
+design/gui/**/*.webm
+design/gui/**/*.mp4
+design/gui/direzione/prove/
+design/gui/riferimenti/**/scaricati/
+design/gui/riferimenti/**/fonti/
+design/gui/riferimenti/**/*.png
+design/gui/riferimenti/**/*.jpg
+design/gui/riferimenti/**/*.webp

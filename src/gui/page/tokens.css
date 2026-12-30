@@ -1,0 +1,140 @@
+/* lumo-cli gui, direzione «Il foglio esce dalla conversazione». File unico dei token: nomi per ruolo, tema chiaro e scuro insieme.
+   light-dark(chiaro, scuro): il primo valore vale nel tema chiaro, il secondo nello scuro; decide color-scheme (tema del computer, o la scelta della persona).
+   «sito» = valore di design/percorso/tokens.css, approvato dal proprietario. I rapporti di contrasto scritti qui vengono da lavoro/contrasti.mjs; il reso lo misura contrasto-qa.mjs. */
+:root {
+  color-scheme: light dark;
+
+  /* ---- Colori: la conversazione ---- */
+  --colore-fondo: light-dark(#eeebea, #181716);            /* base: chiaro da tailscale (bordo e fasce, 1); scuro il fondo del sito (suno-studio) */
+  --colore-superficie: light-dark(#ffffff, #232222);       /* base: chiaro aether-1, tailscale; scuro la superficie del sito (tailscale) */
+  --colore-sopra: light-dark(#f7f5f4, #2e2d2d);            /* base: chiaro fondo di tailscale, più luminoso del piano: al passaggio il comando si accende invece di sporcarsi; scuro #2e2d2d tailscale */
+  --colore-bordo: light-dark(#cfc9c6, #3b3938);            /* scelta: filo che separa e non serve a capire; tinta di #eeebea e di #2e2d2d, un gradino oltre perché si veda anche in pieno sole */
+  --colore-bordo-campo: #7d7977;                           /* scelta: bordo di campi, comandi e stati, uguale nei due temi: 3,63:1 sul chiaro, 4,15:1 sullo scuro (WCAG 1.4.11) */
+  --colore-testo: light-dark(#181716, #f5f0eb);            /* base: chiaro ottografie, 15,1:1; scuro il testo del sito, 15,8:1 */
+  --colore-testo-debole: light-dark(#4a4746, #b4b0ad);     /* scelta: 7,8:1 e 8,3:1. Nel sito i testi attenuati sono #a3a3a3 e #8d8a88 (5,2:1): non reggono AAA; stessa tinta, un gradino verso il testo */
+
+  /* ---- Colori: il prodotto e l'accento (visione) ---- */
+  --colore-gatto: light-dark(#7c3aed, #c084fc);            /* visione: il violetto del terminale; nel chiaro la stessa tinta più scura (4,8:1, è un disegno) */
+  --colore-accento: light-dark(#5b21b6, #cfa3fd);          /* scelta: il viola come testo. #8b5cf6 dà 3,6:1 e 4,2:1, #c084fc 6,8:1 sul fondo: sotto 7. Stessa tinta, 7,6:1 nel chiaro e 8,8:1 nello scuro */
+  --colore-accento-segno: #8b5cf6;                         /* visione: il viola del terminale resta dov'è un segno e non un testo: ◆ e la barra del contesto (3,6:1 e 4,2:1, soglia 3) */
+  --colore-comando: light-dark(#5b21b6, #c084fc);          /* visione: il pulsante pieno; scuro come nel sito, chiaro la stessa tinta */
+  --colore-comando-sopra: light-dark(#181716, #f5f0eb);    /* base: come nel sito, al passaggio il comando prende il colore del testo */
+  --colore-comando-testo: light-dark(#ffffff, #0e0e11);    /* scelta: 9,0:1 e 7,3:1; nel sito #181716 su #c084fc dà 6,8:1, sotto AAA: qui il nero del terminale */
+
+  /* ---- Colori: il foglio (la finestra di lavoro) ---- */
+  --colore-foglio: light-dark(#ffffff, #0e0e11);           /* scelta: scuro il fondo del terminale del sito; chiaro carta bianca, l'unica superficie bianca grande, così il lavoro si stacca dalla conversazione */
+  --colore-foglio-bordo: light-dark(#cfc9c6, #343437);     /* scelta: scuro la riga del terminale del sito; chiaro il filo della conversazione */
+  --colore-strumento: light-dark(#164e63, #22d3ee);        /* scelta: il ciano delle chiamate agli strumenti (sito); nel chiaro la stessa tinta a 7,7:1 */
+  --colore-aggiunta: light-dark(#14532d, #4ade80);         /* scelta: il verde delle righe aggiunte (sito); nel chiaro 7,9:1 sul suo fondo */
+  --colore-aggiunta-fondo: light-dark(#e3f3e6, #14251a);   /* scelta: la riga aggiunta si vede anche senza leggere il segno; il testo sopra resta oltre 7:1 */
+  --colore-rimozione: light-dark(#7f1d1d, #fca5a5);        /* scelta: il rosso del sito (#f87171, 6,5:1) più chiaro nello scuro (8,8:1), più scuro nel chiaro (8,4:1) */
+  --colore-rimozione-fondo: light-dark(#fbe6e4, #2c1819);  /* scelta: come sopra, per la riga tolta */
+  --colore-domanda: light-dark(#713f12, #facc15);          /* scelta: il giallo del «?» (sito); nel chiaro la stessa tinta bruna, 7,3:1 */
+  --colore-dietro: light-dark(#e2dedc, #2e2d2d);           /* scelta: il piano dietro l'anteprima, perché una pagina bianca abbia un bordo */
+  --colore-anteprima: #ffffff;                             /* scelta: una pagina senza fondo si vede su bianco, come nel browser */
+
+  /* ---- Colori scelti dalla persona (WCAG 1.4.8): lo script li cambia ---- */
+  --persona-testo: #181716;                                /* scelta: punto di partenza, il testo del tema chiaro */
+  --persona-fondo: #f5f0eb;                                /* base: suno-studio, ottografie; punto di partenza */
+
+  /* ---- Caratteri ---- */
+  --font-testo: "Inter", "Lumo simboli", system-ui, sans-serif;                 /* base: Inter, misurato in tailscale; visione del proprietario */
+  --font-terminale: "JetBrains Mono", "Lumo simboli", ui-monospace, monospace;  /* sostituto: come nel sito, di SF Mono (tailscale) ed Ember Modern Mono (aws-builder); visione del proprietario */
+  --testo-titolo: clamp(2rem, 1.2rem + 3.1vw, 3.75rem); /* scelta: la scala del titolo del sito, qui per il nome della cartella; il minimo 32 px, come il titolo del sito al telefono */
+  --testo-titolo-chiuso: 1rem;       /* scelta: il nome della cartella quando la conversazione è partita: orienta, non annuncia */
+  --testo-richiesta: 1.1875rem;      /* scelta: 19 px, la guida del sito: ciò che chiede la persona è il titolo del suo tratto */
+  --testo-corpo: 1rem;               /* base: 16 px, tailscale e aws-builder */
+  --testo-piccolo: 0.875rem;         /* base: 14 px, tailscale e suno-studio */
+  --testo-schermo-largo: 118.75%;    /* scelta: 19 px al posto di 16 da 2240 px in su. Provati 100, 112,5, 118,75 e 125% (prove/correzioni/larghezza): l'anteprima resta quasi uguale; a 125%, a 2240 px, la pagina e le differenze non starebbero più affiancate */
+  --testo-minimo: 0.8125rem;         /* scelta: 13 px, come nel sito; il testo più piccolo dell'interfaccia */
+  --testo-gatto-grande: clamp(1.25rem, 0.8rem + 1.9vw, 2.25rem); /* scelta: all'arrivo il gattino è alto quanto il nome della cartella */
+  --testo-gatto: 1.125rem;           /* scelta: 18 px, durante la sessione: si legge l'espressione, non ruba lo sguardo */
+  --interlinea-titolo: 1.1;          /* scelta: come nel sito, un po' più aperta perché un nome lungo può andare a capo */
+  --interlinea-corpo: 1.6;           /* scelta: oltre l'1,5 di WCAG 1.4.8 */
+  --interlinea-comando: 1.3;         /* scelta: etichette dei comandi, una riga sola */
+  --interlinea-gatto: 1.12;          /* scelta: le orecchie toccano la faccia, come nel banner del terminale */
+  --spaziatura-titolo: -0.03em;      /* scelta: come nel sito */
+  --peso-titolo: 650;                /* scelta: come nel sito */
+  --peso-forte: 600;                 /* base: Inter 600, tailscale */
+  --peso-normale: 400;               /* base */
+  --peso-mono-forte: 700;            /* scelta: il grassetto di JetBrains Mono, come nel terminale */
+
+  /* ---- Spazi ---- */
+  --spazio-1: 0.25rem;
+  --spazio-2: 0.5rem;
+  --spazio-3: 0.75rem;
+  --spazio-4: 1rem;
+  --spazio-5: 1.5rem;
+  --spazio-6: 2rem;
+  --spazio-7: 3rem;
+  --spazio-8: 4rem;
+  --spazio-paragrafo: 2.4em;         /* scelta: una volta e mezza l'interlinea (1,6 × 1,5), come chiede WCAG 1.4.8 */
+  --margine: clamp(0.75rem, 3vw, 2rem); /* scelta: 32 px al computer, 12 px a 320 */
+  --tasto: 2.75rem;                  /* scelta: 44 px, il lato minimo di ogni area da toccare (WCAG 2.5.5, sito) */
+  --grondaia: 1.75rem;               /* scelta: la colonna dei segni › ✻ ● ?, così tutto il testo comincia sulla stessa verticale */
+  --larghezza-testo: 38rem;          /* scelta: 608 px con la grondaia; il testo resta sotto gli 80 caratteri (WCAG 1.4.8) */
+  --larghezza-risposta: 35.75rem;    /* scelta: grondaia compresa: la riga più lunga misurata è di 78 caratteri (il limite di WCAG 1.4.8 è 80) */
+  --larghezza-conversazione: 42rem;  /* scelta: la colonna del testo più i margini. È la stessa con una o due colonne: aprendo il foglio nessuna riga va a capo in un altro punto */
+  --larghezza-tendina: 23rem;        /* scelta: le spiegazioni dei comandi, circa 45 caratteri */
+  --larghezza-aiuto: 34rem;          /* scelta: l'aiuto ha paragrafi, non etichette */
+  --larghezza-differenze: 36rem;     /* scelta: su uno schermo largo le differenze stanno accanto all'anteprima con circa 60 caratteri per riga */
+  --larghezza-comandi: 11.5rem;      /* scelta: a 320 px Demo, Help e View su una riga, il file riaperto sotto; il resto è del nome e del percorso */
+  --larghezza-invia: 8.125rem;       /* scelta: ci stanno «Send now» e «Answer yes» con la freccia, e «Answer» non sposta gli altri comandi quando si scrive */
+  --larghezza-riga: 2.25rem;         /* scelta: tre cifre in monospazio, il numero di riga */
+  --altezza-testata: 3.25rem;        /* scelta: 52 px: il tasto da 44 più il respiro; nel sito 72, qui lo spazio è del lavoro */
+  --altezza-foglio-basso: 12rem;     /* scelta: in una finestra bassa la pagina tiene almeno 192 px e il foglio scorre intero */
+  --altezza-campo: 9rem;             /* scelta: dopo sei righe il campo scorre invece di coprire la conversazione */
+  --altezza-schermo: 100dvh;         /* scelta: l'altezza della finestra */
+  --larghezza-schermo: 100vw;        /* scelta: la larghezza della finestra, per tenere le tendine dentro */
+  --barra-scorrimento: 0px;          /* scelta: larghezza della barra di scorrimento, misurata dallo script: il testo resta in asse con il campo */
+  --meta: 50%;                       /* scelta: metà, per centrare */
+  --tutto: 100%;                     /* scelta: tutto lo spazio del contenitore */
+
+  /* ---- Forme ---- */
+  --raggio-comando: 6px;             /* base: tailscale, come nel sito */
+  --raggio-foglio: 14px;             /* scelta: la finestra del terminale nel sito; qui foglio, scheda della domanda e campo */
+  --raggio-tasto: 4px;               /* base: pentagram-archive, come nel sito */
+  --linea: 1px;                      /* scelta: come nel sito */
+  --linea-forte: 2px;                /* scelta: la voce scelta e la barra delle differenze */
+  --linea-fuoco: 3px;                /* scelta: 3 px, oltre i 2 richiesti da WCAG 2.4.13; nel sito erano 2 */
+  --stacco-fuoco: 2px;               /* scelta: il fuoco non tocca il comando */
+  --ombra-foglio: 0 1.5rem 3rem -1.5rem light-dark(#b7b0ac, #000000); /* scelta: come la finestra del sito, più corta; nel chiaro la tinta del piano */
+  --ombra-tendina: 0 1.5rem 3rem -1.5rem light-dark(#b7b0ac, transparent); /* scelta: come il foglio; nello scuro niente, perché cadeva su Send e ne abbassava il contrasto a 5,3 */
+
+  /* ---- Tempi e curve ---- */
+  --durata-breve: 150ms;             /* base: tailscale 150 ms, come nel sito */
+  --durata-media: 300ms;             /* base: tailscale */
+  --durata-lunga: 400ms;             /* base: tailscale 400 ms */
+  --durata-foglio: 620ms;            /* scelta: il foglio attraversa fino a mezzo schermo e la conversazione gli fa posto; a 400 ms non si vedeva da dove usciva */
+  --durata-foglio-uscita: 420ms;     /* scelta: torna nella sua riga, più breve dell'apertura come in Tailscale, Pixis e Suno (D2) */
+  --durata-partenza: 520ms;          /* scelta: il campo scende dal centro al fondo e il gattino con lui */
+  --durata-traccia: 1200ms;          /* scelta: come nel sito: le righe appena cambiate restano segnate poco più di un secondo */
+  --ritardo-gatto: 350ms;            /* scelta: prima il campo, poi il gattino che si affaccia */
+  --passo-gatto: 900ms;              /* scelta: mentre Lumo lavora gli occhi cambiano lato ogni 0,9 s: circa uno sguardo al secondo, lontano dai tre lampi di WCAG 2.3.2 */
+  --curva-entrata: cubic-bezier(0, 0, 0.2, 1);    /* base: misurata in due riferimenti, come nel sito */
+  --curva-uscita: cubic-bezier(0.4, 0, 0.2, 1);   /* base: misurata in cinque riferimenti, come nel sito */
+  --curva-foglio: cubic-bezier(0.3, 0, 0.1, 1);   /* scelta: parte piano, così si vede staccarsi dalla scheda, e si posa senza rimbalzo */
+  --pausa-parola: 28ms;              /* scelta: la risposta arriva parola per parola, vicino alla battuta del sito (26 ms) */
+
+  /* ---- Catalogo (solo impaginazione del catalogo) ---- */
+  --catalogo-pagina: 76rem;          /* scelta: due colonne di prove; il testo resta a 38rem */
+  --catalogo-campione: 17rem;        /* scelta: larghezza minima di un campione */
+  --catalogo-colore: 3.5rem;         /* scelta: altezza di un campione di colore */
+  --catalogo-schermo: 56.25rem;      /* scelta: 900 px, l'altezza di un portatile: la schermata viva si riduce intera */
+  --catalogo-scheda: 14rem;          /* scelta: dieci righe di codice */
+  --catalogo-cornice: 40rem;         /* scelta: altezza delle schermate vive */
+}
+:root[data-tema="chiaro"] { color-scheme: light; }
+:root[data-tema="scuro"] { color-scheme: dark; }
+
+/* I colori scelti dalla persona sostituiscono ogni ruolo: resta il disegno, cambiano testo e fondo (WCAG 1.4.8). */
+:root[data-colori="miei"] {
+  --colore-fondo: var(--persona-fondo); --colore-superficie: var(--persona-fondo); --colore-sopra: var(--persona-fondo);
+  --colore-foglio: var(--persona-fondo); --colore-dietro: var(--persona-fondo);
+  --colore-aggiunta-fondo: var(--persona-fondo); --colore-rimozione-fondo: var(--persona-fondo);
+  --colore-testo: var(--persona-testo); --colore-testo-debole: var(--persona-testo); --colore-bordo: var(--persona-testo);
+  --colore-bordo-campo: var(--persona-testo); --colore-foglio-bordo: var(--persona-testo);
+  --colore-gatto: var(--persona-testo); --colore-accento: var(--persona-testo); --colore-accento-segno: var(--persona-testo);
+  --colore-strumento: var(--persona-testo); --colore-aggiunta: var(--persona-testo); --colore-rimozione: var(--persona-testo); --colore-domanda: var(--persona-testo);
+  --colore-comando: var(--persona-testo); --colore-comando-sopra: var(--persona-testo); --colore-comando-testo: var(--persona-fondo);
+}

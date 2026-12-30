@@ -44,7 +44,7 @@ function matchesIgnored(p: string, g: string): boolean {
 
 function hasRipgrep(): Promise<boolean> {
     return new Promise((res) => {
-        const p = spawn('rg', ['--version'], { stdio: 'ignore' });
+        const p = spawn('rg', ['--version'], { stdio: 'ignore', windowsHide: true });
         p.on('error', () => res(false));
         p.on('exit', (code) => res(code === 0));
     });
@@ -81,7 +81,7 @@ export const grepTool: LocalTool = {
             if (fileGlob) rgArgs.push('--glob', fileGlob);
             rgArgs.push('--', pattern, target);
             const out = await new Promise<string>((res, rej) => {
-                const p = spawn('rg', rgArgs, { cwd: ctx.cwd });
+                const p = spawn('rg', rgArgs, { cwd: ctx.cwd, windowsHide: true });
                 let buf = '';
                 p.stdout.on('data', (d: Buffer) => (buf += d.toString()));
                 p.on('error', rej);

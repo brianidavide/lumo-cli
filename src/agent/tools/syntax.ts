@@ -9,7 +9,7 @@ import { extname } from 'node:path';
 
 function check(bin: string, args: string[]): Promise<string | undefined> {
     return new Promise((resolve) => {
-        execFile(bin, args, { timeout: 10_000 }, (err, _out, stderr) => {
+        execFile(bin, args, { timeout: 10_000, windowsHide: true }, (err, _out, stderr) => {
             if (!err) return resolve(undefined);
             // The checker itself is missing or timed out: say nothing.
             if ((err as NodeJS.ErrnoException).code === 'ENOENT' || err.killed) return resolve(undefined);

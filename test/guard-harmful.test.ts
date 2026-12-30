@@ -1,3 +1,7 @@
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { Agent, type PermissionMode } from '../src/agent/agent.js';
@@ -60,7 +64,7 @@ describe('commands refused whatever the mode', () => {
     });
     afterEach(() => mock?.restore());
     const make = async (mode: PermissionMode, extra = {}) =>
-        new Agent({ api: await LumoApi.fromStoredSession(), cwd: '/tmp', model: 'lumo-lite', reasoning: false, mode, webSearch: false, images: false, clientType: 'frontend', ...extra });
+        new Agent({ api: await LumoApi.fromStoredSession(), cwd: mkdtempSync(join(tmpdir(), 'lumo-test-')), model: 'lumo-lite', reasoning: false, mode, webSearch: false, images: false, clientType: 'frontend', ...extra });
 
     it('is denied in yolo too, unless the user wrote an allow rule for it', async () => {
         const yolo = await make('yolo');

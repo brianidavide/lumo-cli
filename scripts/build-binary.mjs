@@ -9,8 +9,8 @@
  * get the file inlined, since a single executable has no such folder.
  */
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { build } from 'esbuild';
@@ -53,6 +53,26 @@ const pdfjsAsset = {
     },
 };
 
+// The window's page (HTML, CSS, scripts, fonts): carry its bytes.
+const pageAssets = {
+    name: 'page-assets',
+    setup(b) {
+        b.onLoad({ filter: /gui[\\/]assets\.ts$/ }, (args) => {
+            const page = join(root, 'src', 'gui', 'page');
+            const files = Object.fromEntries(
+                readdirSync(page, { recursive: true, withFileTypes: true })
+                    .filter((f) => f.isFile())
+                    .map((f) => join(f.parentPath, f.name))
+                    .map((f) => [relative(page, f).split(sep).join('/'), readFileSync(f).toString('base64')])
+            );
+            const read = 'return readFile(new URL(`./page/${name}`, import.meta.url)).catch(() => undefined);';
+            const src = readFileSync(args.path, 'utf8');
+            if (!src.includes(read)) throw new Error('gui/assets.ts changed: update the page-assets plugin');
+            return { contents: `const FILES: Record<string, string> = ${JSON.stringify(files)};\n${src.replace(read, () => "return Object.hasOwn(FILES, name) ? Buffer.from(FILES[name]!, 'base64') : undefined;")}`, loader: 'ts' };
+        });
+    },
+};
+
 const bundle = join(out, 'lumo-cli.mjs');
 await build({
     entryPoints: [join(root, 'src/cli/main.ts')],
@@ -62,7 +82,7 @@ await build({
     target: 'node22',
     outfile: bundle,
     logLevel: 'error',
-    plugins: [inlineAssets, pdfjsAsset],
+    plugins: [inlineAssets, pdfjsAsset, pageAssets],
     define: { 'process.env.LUMO_CLI_BUNDLED': '"1"' },
     banner: {
         js:

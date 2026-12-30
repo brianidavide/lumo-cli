@@ -235,7 +235,7 @@ export async function removeSchedule(id: string, backend = detectBackend()): Pro
     return true;
 }
 
-function notify(title: string, body: string): void {
+export function notify(title: string, body: string): void {
     const text = body.replace(/\s+/g, ' ').slice(0, 200);
     if (process.platform === 'darwin') {
         execFile('osascript', ['-e', `display notification ${JSON.stringify(text)} with title ${JSON.stringify(title)}`], () => undefined);
