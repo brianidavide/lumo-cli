@@ -172,6 +172,14 @@ describe('the independent review before the answer', () => {
         expect(compareBrief('fix it', { A: 'a', B: 'b' })).toMatch(/the request did not ask for it, that is a fault of that version/);
     });
 
+    it('does not show the chooser where the live project is: it already has the corrections (29/12/2026: B was taken for the original)', () => {
+        const brief = compareBrief('fix it', { A: 'see /home/u/shop/a.md and /home/u/shop.', B: 'see /home/u/shop/b.md, not /home/u/shopping' }, '/home/u/shop');
+        expect(brief).toContain('see ./a.md and ..');
+        expect(brief).toContain('see ./b.md, not /home/u/shopping');
+        expect(brief).toContain('without installed packages');
+        expect(brief.replace('/home/u/shopping', '')).not.toContain('/home/u/shop');
+    });
+
     it('reads the choice also when the model rewrites the code', () => {
         expect(['x\nKEEP_A', 'x\n**KEEP_B**', 'x\nKEEP_SAME', 'x\nUSE_B', 'x\nMEGLIO: A', 'x\n保留 B'].map(betterOf)).toEqual(['A', 'B', 'SAME', 'B', 'A', 'B']);
         expect(['non so', '', 'Nothing I checked on the real thing is more correct in A'].map(betterOf)).toEqual([undefined, undefined, undefined]);

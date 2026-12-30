@@ -253,7 +253,7 @@ Supported: new and saved sessions (`session/load` replays the conversation), tex
 
 ## More options
 
-- `--json-schema '<schema>'` (or a file): Lumo answers only with JSON matching the schema, and stdout carries just that JSON. One round, no tools.
+- `--json-schema '<schema>'` (or a file): Lumo answers only with JSON matching the schema, and stdout carries just that JSON. No tools. An answer that is cut or has "..." in place of the content is asked for again, twice at most; if it stays unusable the command ends with an error.
 - `--aspect 16:9`: proportions of generated images (`1:1`, `2:3`, `3:2`, `9:16`, `16:9`).
 - `--answer-now`: when Lumo Max is busy, answer with Lite instead of waiting (Lumo's "Answer now").
 - New interactive sessions get a title from Lumo (one Lite message); `--no-title` turns it off.
