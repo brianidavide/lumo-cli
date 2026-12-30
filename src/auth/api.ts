@@ -7,7 +7,7 @@
 import { activeProvider } from '../providers/index.js';
 import { ACCOUNT_API, APP_VERSION_HEADER, LUMO_API, LUMO_KEY_API } from '../config.js';
 import { apiKey } from './apikey.js';
-import { loadSession, saveSession, type StoredSession } from './session.js';
+import { loadSession, lockSession, saveSession, type StoredSession } from './session.js';
 
 export type AuthMode = 'plan' | 'api-key' | 'provider';
 
@@ -68,6 +68,8 @@ interface RefreshResponse {
     ExpiresIn?: number;
 }
 
+const REFRESH_TIMEOUT = 25_000;
+
 async function refresh(session: StoredSession): Promise<StoredSession> {
     const body = JSON.stringify({
         UID: session.uid,
@@ -86,6 +88,7 @@ async function refresh(session: StoredSession): Promise<StoredSession> {
                 'x-pm-appversion': APP_VERSION_HEADER,
             },
             body,
+            signal: AbortSignal.timeout(REFRESH_TIMEOUT),
         });
         if (res.ok) {
             const data = (await res.json()) as RefreshResponse;
@@ -109,7 +112,8 @@ async function refresh(session: StoredSession): Promise<StoredSession> {
  * the second fail ("Invalid refresh token", seen on 21/12/2026: `lumo-cli status` asks for limits and
  * models at once). Requests of this process share the refresh under way; and since other lumo-cli
  * processes (parallel runs) may have refreshed already, the saved session is read first and again
- * after a failure.
+ * after a failure. A lock file makes the other processes wait: on 29/12/2026 nine started together just as the token
+ * expired, several used the same one, and Proton ended the whole session: only a new sign-in helped.
  */
 const refreshing = new Map<string, Promise<StoredSession>>();
 export function renewSession(session: StoredSession): Promise<StoredSession> {
@@ -121,14 +125,19 @@ export function renewSession(session: StoredSession): Promise<StoredSession> {
                 const disk = await loadSession().catch(() => null);
                 return disk && disk.uid === session.uid && disk.refreshToken !== session.refreshToken ? disk : undefined;
             };
-            const saved = await newer();
-            if (saved && Date.parse(saved.expiresAt) - Date.now() > 60_000) return saved;
+            const unlock = await lockSession(2 * REFRESH_TIMEOUT + 10_000);
             try {
-                return await refresh(saved ?? session);
-            } catch (error) {
-                const later = await newer();
-                if (later) return later;
-                throw error;
+                const saved = await newer();
+                if (saved && Date.parse(saved.expiresAt) - Date.now() > 60_000) return saved;
+                try {
+                    return await refresh(saved ?? session);
+                } catch (error) {
+                    const later = await newer();
+                    if (later) return later;
+                    throw error;
+                }
+            } finally {
+                await unlock();
             }
         })().finally(() => setTimeout(() => refreshing.delete(key), 1000));
         refreshing.set(key, p);
