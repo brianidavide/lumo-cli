@@ -1,3 +1,7 @@
+import { mkdtemp } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { LumoApi } from '../src/auth/api.js';
@@ -117,7 +121,7 @@ describe('json schema answers', () => {
         try {
             const agent = new Agent({
                 api: await LumoApi.fromStoredSession(),
-                cwd: '/tmp',
+                cwd: await mkdtemp(join(tmpdir(), 'lumo-schema-')), // not /tmp itself: Lumo looks through its folder,
                 model: 'lumo-max',
                 reasoning: false,
                 mode: 'yolo',
