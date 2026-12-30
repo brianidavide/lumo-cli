@@ -35,7 +35,7 @@ describe('the icon among the applications', () => {
         expect(await stat(join(home, '.local/share/icons/hicolor/scalable/apps/lumo-cli.svg')).catch(() => undefined)).toBeUndefined();
     });
 
-    it.skipIf(!has('gio'))('Linux: the desktop starts it with every argument whole', async () => {
+    it.skipIf(process.platform !== 'linux' || !has('gio'))('Linux: the desktop starts it with every argument whole', async () => {
         const home = await mkdtemp(join(tmpdir(), 'lumo-icon-'));
         const dir = join(home, "it's 100% $my `dir`");
         await mkdir(dir);

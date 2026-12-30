@@ -38,6 +38,10 @@ ok('Lumo has its folder', existsSync(join(home, 'Lumo')));
 if (url) ok('the page answers', (await fetch(url)).status === 200);
 ok('one lumo-cli is running', lumo().length === 1, lumo().join('\n'));
 
+if (platform === 'win32') {
+    const aperte = execFileSync('powershell.exe', ['-NoProfile', '-Command', "Get-Process lumo-cli -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | ForEach-Object { $_.Id }"], { encoding: 'utf8' }).trim();
+    ok('no console stays open', !aperte, aperte);
+}
 const tolta = spawnSync(cmd[0], [...cmd.slice(1), 'icon', 'remove'], { encoding: 'utf8' });
 ok('the icon is removed', tolta.status === 0 && !existsSync(icona), `${tolta.stdout}${tolta.stderr}`);
 for (const l of lumo()) try { process.kill(Number.parseInt(l, 10)); } catch { /* gone */ }
