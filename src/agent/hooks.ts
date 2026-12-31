@@ -195,6 +195,7 @@ function runCommand(h: HookCommand, stdin: string, cwd: string, pluginRoot?: str
         const shell = process.platform === 'win32' ? 'powershell.exe' : 'bash';
         const args = process.platform === 'win32' ? ['-NoProfile', '-Command', command] : ['-c', command];
         const child = spawn(shell, args, {
+            windowsHide: true,
             cwd,
             env: {
                 ...process.env,

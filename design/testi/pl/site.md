@@ -399,7 +399,7 @@ Polecenie `lumo-cli --version` podaje zainstalowaną wersję, a `lumo-cli update
 
 ## nav.all
 
-[Instalacja lumo-cli](#installtitle) · [Pierwsza sesja](#starttitle) · [Przykład edycji](#exampletitle) · [Uprawnienia](#permissionstitle) · [Przechowywanie danych](#datatitle) · [Integracje](#integrationstitle) · [Modele i limity](#quotatitle) · [Porównanie agentów](#benchmarktitle) · [FAQ](#faqtitle)
+[Instalacja lumo-cli](#installtitle) · [Pierwsza sesja](#starttitle) · [Lumo w oknie](#windowtitle) · [Przykład edycji](#exampletitle) · [Uprawnienia](#permissionstitle) · [Przechowywanie danych](#datatitle) · [Integracje](#integrationstitle) · [Modele i limity](#quotatitle) · [Porównanie agentów](#benchmarktitle) · [FAQ](#faqtitle)
 
 ## data.replay
 
@@ -884,3 +884,43 @@ Jak wypada lumo-cli na tle konkurencji?
 ## faq.compare.answer
 
 [Test porównawczy](#benchmarktitle) zestawia lumo-cli z Claude Code, Codex i Lumo Code na tych samych zadaniach. Podaje oceny każdego sędziego i wyniki poszczególnych zadań.
+
+## window.title
+
+Lumo w oknie
+
+## window.lead
+
+W systemach Linux, macOS i Windows ikona z kotkiem wśród aplikacji otwiera Lumo w oknie bez użycia terminala. Obok rozmowy widać podgląd strony lub pliku utworzonego przez Lumo. Interfejs jest w języku angielskim.
+
+## window.alt
+
+Po lewej rozmowa z Lumo, po prawej podgląd strony internetowej, którą Lumo utworzył dla piekarni.
+
+## window.cmd.icon
+
+Dodanie ikony i domyślne uruchamianie w oknie
+
+## window.cmd.gui
+
+Otwarcie okna w bieżącym katalogu
+
+## window.cmd.move
+
+Przeniesienie tej rozmowy z terminala do okna
+
+## window.cmd.remove
+
+Usunięcie ikony i powrót do terminala
+
+## window.note
+
+Przy pierwszym uruchomieniu lumo-cli pyta jednorazowo, czy dodać ikonę. Po uruchomieniu z ikony Lumo pracuje w katalogu `~/Lumo`. Przed pierwszą wiadomością można wybrać inny katalog.
+
+## faq.terminal.question
+
+Czy można używać lumo-cli bez terminala?
+
+## faq.terminal.answer
+
+Tak. Po instalacji ikona otwiera [Lumo w oknie](#windowtitle). Aby zainstalować lumo-cli, nadal trzeba wykonać polecenie instalacji lub raz uruchomić pobrany plik wykonywalny z terminala.

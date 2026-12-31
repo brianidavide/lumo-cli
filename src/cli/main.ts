@@ -2,14 +2,17 @@
 /**
  * lumo-cli — unofficial agentic terminal client for Proton Lumo, using your Lumo plan.
  */
+import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
-import { readFile, rm, writeFile } from 'node:fs/promises';
+import { appendFileSync } from 'node:fs';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { basename, extname, join, resolve as resolvePath } from 'node:path';
 import { createInterface } from 'node:readline';
 import { banner, PromptFrame, violet, type StatusState } from './screen.js';
 import { homedir } from 'node:os';
 import { parseArgs } from 'node:util';
 
+import { Allowances, type ApprovalAnswer } from '../agent/allowances.js';
 import { Agent, LOW_QUOTA_RESERVE, PERMISSION_MODES, parseMode, TOOL_IMAGES_PREFIX, type AgentEvent, type ApprovalRequest, type PermissionMode } from '../agent/agent.js';
 import { memoryDir, memoryFacts, memoryFiles, remember } from '../agent/memory.js';
 import { loadSkills, skillDirs, type Skill } from '../agent/skills.js';
@@ -21,13 +24,21 @@ import { activeProvider, customProviders, deleteProviderKey, PRESETS, providerMo
 import { providerCompletion } from '../providers/openai.js';
 import { disableProtonPlugins, enabledProtonPlugins, enableProtonPlugins, PROTON_CATALOG, protonPluginDirs } from '../proton-plugins/index.js';
 import { KEYCHAIN_ACCOUNT as BRIDGE_KEYCHAIN_ACCOUNT, passwordFile as bridgePasswordFile, serveProtonMail } from '../mail/proton-mail.js';
-import { addSchedule, loadSchedules, logFile, removeSchedule, runSchedule, selfCommand } from './schedule.js';
+import { addSchedule, loadSchedules, logFile, notify, removeSchedule, runSchedule, selfCommand } from './schedule.js';
 import { compareVersions, installKind, latestVersion, selfUpdate, updateCommand, updateNotice } from './update.js';
 import { FEEDBACK_CATEGORIES, sendFeedback, type FeedbackCategory } from '../lumo/feedback.js';
 import { openBrowser } from './browser.js';
+import { asset } from '../gui/assets.js';
+import { makeLumoFolder } from '../gui/folders.js';
+import { hasLauncher, makeLauncher, removeLauncher, staleLauncher } from '../gui/launcher.js';
+import { firstMention, readPrefs, saveAlwaysOpen } from '../gui/prefs.js';
+import { runGui, type GuiConversation } from '../gui/run.js';
+import { inEditor, noWindowReason } from '../gui/window.js';
+import { showHiddenText } from '../agent/hidden-text.js';
+import { makeRoomBefore } from '../agent/room.js';
 import { clipboardImage, Pastes } from './clipboard.js';
 import { forgetAuth } from '../agent/mcp-oauth.js';
-import { PermissionRules, rulesFromSettings, saveAllowRule } from '../agent/rules.js';
+import { rulesFromSettings } from '../agent/rules.js';
 import { isTrusted, projectNeedsTrust, trustFolder } from '../agent/trust.js';
 import { compactLimit, DEFAULT_COMPACT_AT, KEEP_RECENT_TOKENS, CHARS_PER_TOKEN, parseCompactAt, parseTokens, usedTokens, type CompactAt } from '../agent/context.js';
 import { attachBlocks, attachMentions } from '../agent/attachments.js';
@@ -41,12 +52,12 @@ import { isEphemeral, latestSession, listSessions, loadSession as loadSavedSessi
 import { interpretReply, type AskUser, type QuestionAnswer } from '../agent/tools/ask-user.js';
 import { shellTool } from '../agent/tools/shell.js';
 import { ALL_TOOLS } from '../agent/tools/index.js';
-import { ApiError, LumoApi, setPreferredAuth } from '../auth/api.js';
+import { ApiError, LumoApi, NotSignedInError, setPreferredAuth } from '../auth/api.js';
 import { apiKey, clearApiKey, saveApiKey, setApiKeyOverride } from '../auth/apikey.js';
 import { fetchCreditsView, formatCredits, spending } from '../lumo/credits.js';
 import { loginWithBrowser } from '../auth/fork.js';
 import { clearSession, loadSession, saveSession, sessionStore } from '../auth/session.js';
-import { CLI_VERSION, sessionsDir } from '../config.js';
+import { CLI_VERSION, configDir, sessionsDir } from '../config.js';
 import { DEFAULT_EFFORT, IMAGE_ASPECT_RATIOS, parseEffort, REASONING_EFFORTS, reasoningEffort, setEffort, type ClientType, type ImageAspectRatio } from '../lumo/body.js';
 import { contextWindows, fetchLimits, fetchModels, servedModel } from '../lumo/client.js';
 import { MODELS, type ModelChoice, type StreamUsage, type TurnImage } from '../lumo/types.js';
@@ -92,6 +103,8 @@ Usage:
   lumo-cli mcp enable|disable <name>  Turn a server on or off;  mcp tools <name>: its tools
   lumo-cli auth status --json       Machine-readable sign-in check
   lumo-cli [options] [prompt]       Interactive session (prompt optional)
+  lumo-cli gui [options]            The same session in a window of its own (/gui moves an open one there)
+  lumo-cli icon [remove]            Add lumo-cli to your applications, with its icon (it opens the window); or remove it
   lumo-cli -p "prompt" [options]    Run one prompt and exit
 
 Options:
@@ -129,6 +142,7 @@ Options:
       --max-turns <n>       At most n Lumo messages per prompt (default: no limit, Lumo works until it is done)
       --quota-reserve <n>   Stop and ask when the plan has n messages left during a task (default ${LOW_QUOTA_RESERVE}; 0 never;
                             quotaReserve in settings.json). Without anyone to ask (-p), the task stops there
+      --terminal            Start in the terminal also when the window is set to open by itself ("gui": true in settings.json)
       --acp                 Speak the Agent Client Protocol on stdio (Zed and other ACP editors)
       --session-id <id>     Use this session id (new session)
   -r, --resume <id>         Resume a saved session
@@ -153,6 +167,7 @@ Interactive commands:
   /image <file>       attach an image          /usage, /limits    usage, API credits, remaining quota
   !<command>          run a shell command yourself; its output goes with your next message
   /undo               undo Lumo's last file change
+  /gui                go on with this conversation in a window
   /mcp                MCP servers and their tools
   /agents             sub-agents and the model each one uses
   /plugins            loaded plugins
@@ -262,6 +277,10 @@ async function loadJsonSchema(arg: string): Promise<{ name: string; schema: Reco
 }
 
 function fail(msg: string): never {
+    if (iconLog && process.platform === 'win32') {
+        const said = `${msg}\n\n${iconLog}`.replace(/'/g, "''");
+        spawn('powershell.exe', ['-NoProfile', '-STA', '-Command', `Add-Type -AssemblyName System.Windows.Forms; [void][Windows.Forms.MessageBox]::Show('${said}','lumo-cli could not start')`], { detached: true, windowsHide: true, stdio: 'ignore' }).unref();
+    } else if (iconLog) notify('lumo-cli could not start', `${msg} (${iconLog})`);
     process.stderr.write(`${red('error:')} ${msg}\n`);
     process.exit(1);
 }
@@ -672,6 +691,179 @@ async function runPrint(opts: Options, prompt: string): Promise<void> {
     process.exitCode = isError ? 1 : 0;
 }
 
+/** One conversation of the window: `opts.cwd` is its folder, `given` the terminal's agent when it comes from there. */
+async function windowConversation(opts: Options, given?: Agent): Promise<GuiConversation & { model(): ModelChoice }> {
+    // Not signed in: the window asks.
+    let api = await LumoApi.fromStoredSession().catch((e: unknown) => {
+        if (e instanceof NotSignedInError) return undefined;
+        throw e;
+    });
+    let windows: Awaited<ReturnType<typeof windowsOnce>> = api ? await windowsOnce(api) : new Map();
+    const provider = activeProvider();
+    let agent: Agent | undefined = given;
+    let usage: StreamUsage | undefined;
+    let titled = Boolean(opts.name) || Boolean((await loadSavedSession(opts.sessionId))?.title);
+    let titling: Promise<unknown> = Promise.resolve();
+    let name = opts.name;
+    const contextWindow = () => opts.contextWindow ?? (agent && windows.get(servedModel(agent.model)));
+    return {
+        cwd: opts.cwd,
+        model: () => agent?.model ?? opts.model,
+        agent: async (side) => {
+            if (!api) {
+                const signed = await side.signIn(async (onUrl, signal) => {
+                    await saveSession(await loginWithBrowser({ signal, onUrl: (url) => (onUrl(url), openBrowser(url)) }));
+                });
+                if (!signed) return undefined;
+                api = await LumoApi.fromStoredSession();
+                windows = await windowsOnce(api);
+            }
+            agent ??= await makeAgent(opts, side.approve, side.askUser, side.confirmTrust);
+            agent.setPerson({ approve: side.approve, askUser: side.askUser, confirmContinue: side.confirmContinue, onChange: side.onChange });
+            return agent;
+        },
+        contextWindow,
+        expand: (line) => customCommand(line, opts.cwd),
+        apiKey: () => !provider && Boolean(agent) && !agent!.onPlan,
+        ...(provider ? { provider: provider.name } : {}),
+        remaining: async () => (api?.mode === 'plan' ? ((await fetchLimits(api!)) as StatusState['remaining']) : undefined),
+        runTurn: async (a, text, images, onEvent, signal) => {
+            const save = async () => {
+                await saveTurns(opts.sessionId, opts.cwd, a.turns, name);
+                name = undefined;
+            };
+            const say = (message: string, failed?: boolean) => onEvent(failed ? { type: 'error', code: 'compact', message } : { type: 'notice', message });
+            if (await makeRoomBefore(a, { limit: compactLimit(opts.compactAt, contextWindow()), usedTokens: usedTokens(usage), window: contextWindow(), signal, save, say })) usage = undefined;
+            await withProgressSaves(
+                a,
+                save,
+                () =>
+                    a.run(
+                        text,
+                        (e) => {
+                            if (e.type === 'turn_end' && e.usage) usage = e.usage;
+                            onEvent(e);
+                        },
+                        signal,
+                        images.length ? images : undefined
+                    ),
+                saveFailed
+            );
+            await save();
+            if (opts.titles && !titled) {
+                titled = true;
+                titling = a.title().then(
+                    (title) => (title ? saveTurns(opts.sessionId, opts.cwd, a.turns, title) : undefined),
+                    () => undefined
+                );
+            }
+        },
+        done: async () => {
+            await Promise.race([titling, new Promise((r) => setTimeout(r, 10_000).unref())]);
+            if (agent?.turns.length) process.stdout.write(dim(isEphemeral() ? 'Session not saved (--no-save).\n' : `Session saved. Resume with: lumo-cli -r ${opts.sessionId} (add gui for the window)\n`));
+        },
+    };
+}
+
+/** Turns the window on (it opens by itself, and has an icon among the applications) or off. Returns where the icon is. */
+async function setWindow(on: boolean): Promise<string | undefined> {
+    if (!on) {
+        await removeLauncher();
+        await saveAlwaysOpen(false);
+        return undefined;
+    }
+    await saveAlwaysOpen(true);
+    return drawIcon();
+}
+
+const drawIcon = async (): Promise<string> => makeLauncher(await selfCommand(), CLI_VERSION, async (name) => (await asset(`icon/${name}`))?.body);
+
+/** The window (`lumo-cli gui`, the icon), or the terminal's conversation moved into it (`/gui`, with its agent). */
+async function runWindow(opts: Options, given?: Agent, fromIcon = false): Promise<void> {
+    const stop = new AbortController();
+    const interrupt = () => stop.abort();
+    process.once('SIGINT', interrupt);
+    process.once('SIGTERM', interrupt);
+    try {
+        let current = await windowConversation(opts, given);
+        await runGui({
+            ...current,
+            signal: stop.signal,
+            fromIcon,
+            say: (text) => void process.stdout.write(dim(text)),
+            saveAlwaysOpen: async (on) => void (await setWindow(on)),
+            another: async (cwd) => {
+                await mcpHub?.close();
+                mcpHub = undefined; // its servers were started for the other folder
+                const { name: _name, ...rest } = opts;
+                current = await windowConversation({ ...rest, cwd, sessionId: randomUUID(), resume: false, model: current.model() });
+                return current;
+            },
+        });
+    } finally {
+        process.off('SIGINT', interrupt);
+        process.off('SIGTERM', interrupt);
+    }
+}
+
+/**
+ * The icon has no terminal: what goes wrong is kept in a file and said by the system. On Windows the link opens a
+ * console: lumo-cli starts itself again without one, and that one closes. True: another process goes on.
+ */
+async function startedFromIcon(): Promise<boolean> {
+    if (process.platform === 'win32' && process.env.LUMO_CLI_ICON !== '1') {
+        const [cmd, ...args] = await selfCommand();
+        spawn(cmd!, [...args, ...process.argv.slice(2)], { detached: true, windowsHide: true, stdio: 'ignore', env: { ...process.env, LUMO_CLI_ICON: '1' } }).unref();
+        return true;
+    }
+    await mkdir(configDir(), { recursive: true, mode: 0o700 });
+    const log = join(configDir(), 'gui.log');
+    await writeFile(log, '', { mode: 0o600 });
+    process.stderr.write = ((text: string | Uint8Array) => (appendFileSync(log, text), true)) as typeof process.stderr.write;
+    process.stdout.write = (() => true) as typeof process.stdout.write;
+    iconLog = log;
+    return false;
+}
+let iconLog: string | undefined;
+
+const FIRST_START = `
+  You can chat with Lumo in a separate window using your mouse and keyboard.
+  What Lumo creates appears beside your messages.
+  The kitten icon opens that window. You won't need this terminal.
+  Your plan and Lumo's permissions stay the same.
+  lumo-cli asks only once. Type n to stay here. You can add the icon later.
+`;
+const ICON_WHERE: Partial<Record<NodeJS.Platform, string>> = {
+    darwin: 'Find the icon in your Applications folder (~/Applications) or use Spotlight.',
+    win32: 'Look for the kitten icon in the Start menu.',
+};
+
+async function makeIcon(): Promise<void> {
+    try {
+        await setWindow(true);
+        process.stdout.write(`${ICON_WHERE[process.platform] ?? 'Look for the kitten icon in your applications menu.'}\n`);
+    } catch (error) {
+        process.stdout.write(yellow(`Could not add the icon (${(error as Error).message}). To try again, type lumo-cli icon.\n`));
+    }
+}
+
+/** The question of the first start. */
+async function wantsWindow(): Promise<boolean> {
+    process.stdout.write(`${FIRST_START}\n`);
+    const rl = createInterface({ input: process.stdin, output: process.stdout });
+    const a = await new Promise<string>((r) => {
+        rl.once('close', () => r(''));
+        rl.question(`${yellow('?')} Add the kitten icon to your apps and open the window now? [y/N] `, r);
+    });
+    rl.close();
+    if (!/^\s*(y|yes|s|si|sì)\s*$/i.test(a)) {
+        process.stdout.write('To add the icon later, type lumo-cli icon in this terminal.\n');
+        return false;
+    }
+    await makeIcon();
+    return true;
+}
+
 /** Numbered-menu UI for Lumo's multiple-choice questions, on top of any line reader. */
 function terminalAskUser(readLine: (q: string) => Promise<string>): AskUser {
     return async (questions) => {
@@ -711,7 +903,7 @@ function lineReader(): (q: string) => Promise<string> {
 /** The diff of a file change, colored, for the approval prompt. */
 function printChange(req: ApprovalRequest): void {
     if (!req.change) return;
-    const lines = unifiedDiff(req.change.before, req.change.after);
+    const lines = unifiedDiff(req.change.before, req.change.after).map(showHiddenText);
     process.stdout.write(
         `${lines
             .map((l) => (l.startsWith('@@') ? cyan(l) : l.startsWith('+') ? green(l) : l.startsWith('-') ? red(l) : dim(l)))
@@ -991,45 +1183,18 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
     };
     const ask = (q: string) => readLine(q, true);
     const nextPrompt = (q: string) => readLine(q, false);
-    const alwaysAllowed = new Set<string>();
-
-    const allowedFiles = new Set<string>();
-    /** Rules saved with [s] during this session (they are also in the project's settings.local.json). */
-    const alwaysRules = new PermissionRules();
-    let savedRules = 0;
+    const allowances = new Allowances(opts.cwd);
     const agent = await makeAgent(opts, async (req) => {
-        // "always" never covers calls that must be confirmed whatever the mode.
-        if (!req.reason && alwaysAllowed.has(req.name)) return true;
-        if (!req.reason && alwaysRules.match(req.name, req.input, opts.cwd)?.action === 'allow') return true;
-        if (!req.reason && req.change && allowedFiles.has(req.change.path)) return true;
+        if (allowances.covers(req)) return true;
         frame.suspend();
         printApproval(req);
         const a = (await ask(approvalQuestion(req, !req.reason, approvalLook()))).trim().toLowerCase();
         frame.resume();
-        if (!req.reason && (a === 'a' || a === 'always')) {
-            alwaysAllowed.add(req.name);
-            return true;
-        }
-        if (!req.reason && req.change && a === 'f') {
-            allowedFiles.add(req.change.path);
-            return true;
-        }
-        if (!req.reason && a === 's') {
-            const rule = PermissionRules.suggest(req.name, req.input, opts.cwd);
-            const file = await saveAllowRule(opts.cwd, rule);
-            alwaysRules.add('allow', [rule]);
-            savedRules++;
-            // The rule is the user's own: trust the folder for it, unless that would also switch on
-            // hooks or allow rules the project brought itself.
-            if (!(await isTrusted(opts.cwd))) {
-                const need = await projectNeedsTrust(opts.cwd);
-                if (need.hooks === 0 && need.allow <= savedRules) await trustFolder(opts.cwd);
-                else process.stdout.write(dim('(the folder is not trusted: the saved rule applies from the next session only after lumo-cli trust)\n'));
-            }
-            process.stdout.write(dim(`saved "${rule}" in ${file}\n`));
-            return true;
-        }
-        return a === 'y' || a === 'yes';
+        const said = { y: 'y', yes: 'y', a: 'a', always: 'a', f: 'f', s: 's' }[a] as ApprovalAnswer | undefined;
+        const r = await allowances.answer(req, said ?? 'n');
+        if (r.untrusted) process.stdout.write(dim('(the folder is not trusted: the saved rule applies from the next session only after lumo-cli trust)\n'));
+        if (r.rule) process.stdout.write(dim(`saved "${r.rule}" in ${r.file}\n`));
+        return r.ok;
     }, terminalAskUser(ask), async (need) => /^y(es)?$/i.test((await ask(trustQuestion(need, opts.cwd))).trim()));
     // No step limit: when a guard trips (quota low, Lumo going round in circles) the person decides.
     agent.setConfirmContinue(async (why) => {
@@ -1215,24 +1380,15 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
     };
     const turn = async (prompt: string) => {
         current = new AbortController();
-        const limit = compactLimit(opts.compactAt, renderer.contextWindow);
-        // The last usage lags a step and leaves images out: take the larger of it and lumo-cli's own estimate.
-        const used = Math.max(usedTokens(lastUsage) ?? 0, agent.contextEstimate()) || undefined;
-        if (limit && used && used >= limit) {
-            // First the free step: clear old tool output. Summarize only if that is not enough.
-            const freed = Math.round(agent.pruneToolOutputs() / CHARS_PER_TOKEN);
-            if (used - freed < limit * 0.8) {
-                process.stdout.write(dim(`context ${Math.round((used / (renderer.contextWindow ?? used)) * 100)}% full: cleared old tool output (about ${Math.round(freed / 1000)}k tokens)\n`));
-                await save();
-            } else {
-                process.stdout.write(dim(`context ${Math.round((used / (renderer.contextWindow ?? used)) * 100)}% full: summarizing the older part of the conversation (one message)…\n`));
-                try {
-                    await agent.compact('', current.signal, { trigger: 'auto', keepRecentChars: KEEP_RECENT_TOKENS * CHARS_PER_TOKEN });
-                    await save();
-                } catch (error) {
-                    process.stdout.write(red(`compact failed: ${(error as Error).message}\n`));
-                }
-            }
+        const room = await makeRoomBefore(agent, {
+            limit: compactLimit(opts.compactAt, renderer.contextWindow),
+            usedTokens: usedTokens(lastUsage),
+            window: renderer.contextWindow,
+            signal: current.signal,
+            save,
+            say: (text, failed) => void process.stdout.write(`${failed ? red(text) : dim(text)}\n`),
+        });
+        if (room) {
             lastShare = undefined;
             lastUsage = undefined;
         }
@@ -1316,6 +1472,7 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
 
     if (initialPrompt) await turn(initialPrompt);
 
+    let toWindow = false;
     repl: for (;;) {
         let line: string;
         try {
@@ -1346,6 +1503,16 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
                 case 'exit':
                 case 'quit':
                     break repl;
+                case 'gui': {
+                    const why = noWindowReason();
+                    if (why) {
+                        process.stdout.write(yellow(`the window cannot open here: ${why}\n`));
+                        break;
+                    }
+                    await save();
+                    toWindow = true;
+                    break repl;
+                }
                 case 'help':
                     process.stdout.write(HELP);
                     break;
@@ -1611,6 +1778,10 @@ async function runInteractive(opts: Options, initialPrompt: string | undefined):
         await turn(input);
     }
     rl.close();
+    if (toWindow) {
+        if (tty) process.stdout.write('\x1b[?2004l');
+        return runWindow(opts, agent);
+    }
     // Let a title still on its way be saved (bounded wait).
     await Promise.race([titling, new Promise((r) => setTimeout(r, 10_000).unref())]);
     process.stdout.write(dim(isEphemeral() ? '\nSession not saved (--no-save).\n' : `\nSession saved. Resume with: lumo-cli -r ${opts.sessionId} (or -c in this folder)\n`));
@@ -1676,6 +1847,8 @@ async function main(): Promise<void> {
             'no-thinking': { type: 'boolean' },
             effort: { type: 'string' },
             acp: { type: 'boolean' },
+            terminal: { type: 'boolean' },
+            'from-icon': { type: 'boolean' },
             json: { type: 'boolean' },
             // Accepted for compatibility with hosts that launch Claude-style CLIs.
             verbose: { type: 'boolean' },
@@ -1791,6 +1964,14 @@ async function main(): Promise<void> {
         return;
     }
     if (first === 'status') return cmdStatus();
+    if (first === 'icon') {
+        if (rest[0] === 'remove') {
+            await setWindow(false);
+            process.stdout.write('Icon removed. lumo-cli now starts in the terminal. Your conversations and files stay on this computer.\n');
+        } else if (rest.length) fail('use lumo-cli icon or lumo-cli icon remove');
+        else await makeIcon();
+        return;
+    }
     if (first === 'trust') {
         const dir = resolvePath(rest[0] ?? values.cwd ?? process.cwd());
         await trustFolder(dir);
@@ -2058,7 +2239,9 @@ async function main(): Promise<void> {
     if (!['text', 'stream-json'].includes(outputFormat)) fail(`unknown output format "${outputFormat}"`);
     if (!['text', 'stream-json'].includes(inputFormat)) fail(`unknown input format "${inputFormat}"`);
 
-    const cwd = values.cwd ?? process.cwd();
+    const fromIcon = Boolean(values['from-icon']) && first === 'gui';
+    if (fromIcon && (await startedFromIcon())) return;
+    const cwd = values.cwd ?? (fromIcon ? await makeLumoFolder() : process.cwd());
     const fromSettings = (key: string): string | undefined => {
         for (const { data } of settingsList) if (typeof data[key] === 'string' || typeof data[key] === 'number') return String(data[key]);
         return undefined;
@@ -2131,6 +2314,12 @@ async function main(): Promise<void> {
 
     const prompt = [first, ...rest].filter((x): x is string => typeof x === 'string').join(' ') || undefined;
 
+    if (first === 'gui' && !rest.length) {
+        if (values.acp || values.print || outputFormat !== 'text' || inputFormat !== 'text') fail('gui opens a window: it does not go with -p, --acp or stream-json');
+        const why = noWindowReason();
+        if (why) fail(`the window cannot open here: ${why}`);
+        return runWindow(opts, undefined, fromIcon);
+    }
     if (values.acp) return runAcp(opts);
     if (outputFormat === 'stream-json' || inputFormat === 'stream-json') {
         if (inputFormat !== 'stream-json' && !prompt) fail('a prompt is required with --output-format stream-json');
@@ -2145,6 +2334,13 @@ async function main(): Promise<void> {
         }
         if (!p) fail('-p needs a prompt');
         return runPrint(opts, p);
+    }
+    // The window by itself only when the person chose it there, and only for a plain start at a terminal.
+    if (!prompt && !values.terminal && process.stdin.isTTY && process.stdout.isTTY && !noWindowReason() && !inEditor() && !process.env.CI) {
+        // lumo-cli or Node.js may have moved since the icon was made
+        if (await staleLauncher(await selfCommand(), CLI_VERSION)) await drawIcon().catch(() => undefined);
+        if ((await readPrefs()).alwaysOpen) return runWindow(opts);
+        if (!opts.resume && !(await hasLauncher()) && (await firstMention()) && (await wantsWindow())) return runWindow(opts);
     }
     return runInteractive(opts, prompt);
 }

@@ -399,7 +399,7 @@ Nainštalovanú verziu zistíte príkazom `lumo-cli --version`. Dostupnosť nov�
 
 ## nav.all
 
-[Inštalácia lumo-cli](#installtitle) · [Prvá relácia](#starttitle) · [Príklad úpravy](#exampletitle) · [Oprávnenia](#permissionstitle) · [Údaje a úložisko](#datatitle) · [Integrácie](#integrationstitle) · [Modely a kvóty](#quotatitle) · [Porovnanie agentov](#benchmarktitle) · [Časté otázky](#faqtitle)
+[Inštalácia lumo-cli](#installtitle) · [Prvá relácia](#starttitle) · [Lumo v okne](#windowtitle) · [Príklad úpravy](#exampletitle) · [Oprávnenia](#permissionstitle) · [Údaje a úložisko](#datatitle) · [Integrácie](#integrationstitle) · [Modely a kvóty](#quotatitle) · [Porovnanie agentov](#benchmarktitle) · [Časté otázky](#faqtitle)
 
 ## data.replay
 
@@ -884,3 +884,43 @@ Ako obstojí lumo-cli medzi ostatnými agentmi?
 ## faq.compare.answer
 
 [Benchmark](#benchmarktitle) porovnáva lumo-cli s nástrojmi Claude Code, Codex a Lumo Code pri rovnakých úlohách. Uvádza známky jednotlivých hodnotiteľov a výsledky podľa úloh.
+
+## window.title
+
+Lumo v okne
+
+## window.lead
+
+V systémoch Linux, macOS a Windows spustíte Lumo v okne bez terminálu ikonou s mačiatkom medzi aplikáciami. Vedľa konverzácie si môžete pozrieť náhľad stránky alebo súboru, ktorý Lumo vytvorí. Rozhranie je v angličtine.
+
+## window.alt
+
+Vľavo je konverzácia s Lumo a vpravo náhľad webovej stránky, ktorú Lumo vytvorilo pre pekáreň.
+
+## window.cmd.icon
+
+Pridať ikonu a predvolene spúšťať v okne
+
+## window.cmd.gui
+
+Otvoriť okno pre aktuálny priečinok
+
+## window.cmd.move
+
+Presunúť túto konverzáciu z terminálu do okna
+
+## window.cmd.remove
+
+Odstrániť ikonu a vrátiť sa do terminálu
+
+## window.note
+
+Pri prvom spustení sa lumo-cli raz opýta, či má pridať ikonu. Keď Lumo spustíte z ikony, pracuje v priečinku `~/Lumo`. Pred odoslaním prvej správy si môžete zvoliť iný priečinok.
+
+## faq.terminal.question
+
+Dá sa lumo-cli používať bez terminálu?
+
+## faq.terminal.answer
+
+Áno. Po inštalácii ikona otvorí [Lumo v okne](#windowtitle). Na inštaláciu lumo-cli treba zadať inštalačný príkaz alebo raz spustiť stiahnutý spustiteľný súbor z terminálu.

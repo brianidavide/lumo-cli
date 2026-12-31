@@ -399,7 +399,7 @@ A `lumo-cli --version` megmutatja a telepített verziót, a `lumo-cli update --c
 
 ## nav.all
 
-[lumo-cli telepítése](#installtitle) · [Első munkamenet](#starttitle) · [Szerkesztési példa](#exampletitle) · [Jogosultságok](#permissionstitle) · [Adatok és tárolás](#datatitle) · [Integrációk](#integrationstitle) · [Modellek és keretek](#quotatitle) · [Ügynökök összehasonlítása](#benchmarktitle) · [GYIK](#faqtitle)
+[lumo-cli telepítése](#installtitle) · [Első munkamenet](#starttitle) · [Lumo külön ablakban](#windowtitle) · [Szerkesztési példa](#exampletitle) · [Jogosultságok](#permissionstitle) · [Adatok és tárolás](#datatitle) · [Integrációk](#integrationstitle) · [Modellek és keretek](#quotatitle) · [Ügynökök összehasonlítása](#benchmarktitle) · [GYIK](#faqtitle)
 
 ## data.replay
 
@@ -884,3 +884,43 @@ Hogyan teljesít a lumo-cli másokhoz képest?
 ## faq.compare.answer
 
 Az [összehasonlító teszt](#benchmarktitle) ugyanazokon a feladatokon méri össze a lumo-cli, a Claude Code, a Codex és a Lumo Code teljesítményét. Közli az egyes értékelők pontszámait és a feladatonkénti eredményeket.
+
+## window.title
+
+Lumo külön ablakban
+
+## window.lead
+
+Linuxon, macOS-en és Windowson az alkalmazások között található kiscicát ábrázoló ikon terminál nélkül, külön ablakban nyitja meg a Lumót. A beszélgetés mellett megtekintheti a Lumo által készített oldal vagy fájl előnézetét. A kezelőfelület angol nyelvű.
+
+## window.alt
+
+Balra a Lumóval folytatott beszélgetés, jobbra annak a weboldalnak az előnézete, amelyet a Lumo egy pékségnek készített.
+
+## window.cmd.icon
+
+Ikon hozzáadása és ablakos indítás alapértelmezésként
+
+## window.cmd.gui
+
+Ablak megnyitása az aktuális könyvtárhoz
+
+## window.cmd.move
+
+A beszélgetés áthelyezése a terminálból az ablakba
+
+## window.cmd.remove
+
+Ikon eltávolítása és visszatérés a terminálhoz
+
+## window.note
+
+A lumo-cli az első indításkor egyszer kérdez rá, hogy hozzáadja-e az ikont. Ha az ikonról indítja, a Lumo a `~/Lumo` könyvtárban dolgozik. Az első üzenet előtt másik könyvtárat is választhat.
+
+## faq.terminal.question
+
+Használhatom a lumo-cli-t terminál nélkül?
+
+## faq.terminal.answer
+
+Igen. A telepítés után az ikon [külön ablakban nyitja meg a Lumót](#windowtitle). A lumo-cli telepítéséhez továbbra is futtatnia kell a telepítőparancsot, vagy egyszer el kell indítania a letöltött futtatható fájlt a terminálból.

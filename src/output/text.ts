@@ -1,4 +1,5 @@
 /** Human-readable terminal rendering of agent events. */
+import { printable } from '../agent/hidden-text.js';
 import type { AgentEvent } from '../agent/agent.js';
 import type { StreamUsage } from '../lumo/types.js';
 import { fit, type WorkingIndicator } from '../cli/screen.js';
@@ -120,7 +121,18 @@ export class TextRenderer {
         if (!this.atLineStart) this.w('\n');
     }
 
-    handle(ev: AgentEvent): void {
+    /** On a screen, what Lumo writes and programs answer must not carry terminal commands; a pipe gets it as it is. */
+    private clean(ev: AgentEvent): AgentEvent {
+        if (!this.pretty && !(this.out as NodeJS.WriteStream).isTTY) return ev;
+        if (ev.type === 'text' || ev.type === 'reasoning') return { ...ev, text: printable(ev.text) };
+        if (ev.type === 'tool_result') return { ...ev, content: printable(ev.content) };
+        if (ev.type === 'notice' || ev.type === 'error') return { ...ev, message: printable(ev.message) };
+        if (ev.type === 'subagent') return { ...ev, event: this.clean(ev.event) };
+        return ev;
+    }
+
+    handle(raw: AgentEvent): void {
+        const ev = this.clean(raw);
         switch (ev.type) {
             case 'queued':
                 if (this.queuedShown) return;

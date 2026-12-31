@@ -16,7 +16,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json && node scripts/copy-page.mjs",
     "dev": "tsx src/cli/main.ts",
     "check": "tsc --noEmit",
     "test": "vitest run",

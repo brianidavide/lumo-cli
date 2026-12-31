@@ -399,7 +399,7 @@ Jei prieinama macOS Keychain arba Linux Secret Service saugykla, CLI ją naudoja
 
 ## nav.all
 
-[Įdiegti lumo-cli](#installtitle) · [Pirmasis seansas](#starttitle) · [Pakeitimo pavyzdys](#exampletitle) · [Leidimai](#permissionstitle) · [Duomenys ir saugojimas](#datatitle) · [Integracija](#integrationstitle) · [Modeliai ir kvota](#quotatitle) · [Agentų palyginimas](#benchmarktitle) · [DUK](#faqtitle)
+[Įdiegti lumo-cli](#installtitle) · [Pirmasis seansas](#starttitle) · [Lumo atskirame lange](#windowtitle) · [Pakeitimo pavyzdys](#exampletitle) · [Leidimai](#permissionstitle) · [Duomenys ir saugojimas](#datatitle) · [Integracija](#integrationstitle) · [Modeliai ir kvota](#quotatitle) · [Agentų palyginimas](#benchmarktitle) · [DUK](#faqtitle)
 
 ## data.replay
 
@@ -884,3 +884,43 @@ Kaip lumo-cli sekasi tarp kitų agentų?
 ## faq.compare.answer
 
 [Bandymuose](#benchmarktitle) lumo-cli lyginama su Claude Code, Codex ir Lumo Code atliekant tas pačias užduotis. Pateikiami kiekvieno vertintojo skirti balai ir kiekvienos užduoties rezultatai.
+
+## window.title
+
+Lumo atskirame lange
+
+## window.lead
+
+Linux, macOS ir Windows sistemose tarp programų rasite piktogramą su kačiuku, kuri atveria Lumo atskirame lange be terminalo. Šalia pokalbio galite peržiūrėti Lumo sukurtą puslapį ar failą. Sąsaja pateikiama anglų kalba.
+
+## window.alt
+
+Kairėje matyti pokalbis su Lumo, dešinėje – kepyklai Lumo sukurto tinklalapio peržiūra.
+
+## window.cmd.icon
+
+Pridėkite piktogramą ir nustatykite numatytąjį paleidimą lange
+
+## window.cmd.gui
+
+Atverkite langą darbui dabartiniame aplanke
+
+## window.cmd.move
+
+Perkelkite šį pokalbį iš terminalo į langą
+
+## window.cmd.remove
+
+Pašalinkite piktogramą ir grįžkite į terminalą
+
+## window.note
+
+Ar pridėti piktogramą, lumo-cli paklausia tik pirmą kartą paleidus. Paleidus iš piktogramos, Lumo dirba aplanke `~/Lumo`. Prieš išsiųsdami pirmąją žinutę galite pasirinkti kitą aplanką.
+
+## faq.terminal.question
+
+Ar galima naudoti lumo-cli be terminalo?
+
+## faq.terminal.answer
+
+Taip. Įdiegus programą, piktograma atveria [Lumo atskirame lange](#windowtitle). Norėdami įdiegti lumo-cli, vis tiek turite įvykdyti diegimo komandą arba vieną kartą iš terminalo paleisti atsisiųstą vykdomąjį failą.

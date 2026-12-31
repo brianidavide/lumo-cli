@@ -399,7 +399,7 @@ Kör `lumo-cli --version` för att se vilken version du har installerad eller `l
 
 ## nav.all
 
-[Installera lumo-cli](#installtitle) · [Första sessionen](#starttitle) · [Exempel på filändring](#exampletitle) · [Behörigheter](#permissionstitle) · [Data och lagring](#datatitle) · [Integrationer](#integrationstitle) · [Modeller och kvoter](#quotatitle) · [Jämförelse av agenter](#benchmarktitle) · [Vanliga frågor](#faqtitle)
+[Installera lumo-cli](#installtitle) · [Första sessionen](#starttitle) · [Lumo i ett fönster](#windowtitle) · [Exempel på filändring](#exampletitle) · [Behörigheter](#permissionstitle) · [Data och lagring](#datatitle) · [Integrationer](#integrationstitle) · [Modeller och kvoter](#quotatitle) · [Jämförelse av agenter](#benchmarktitle) · [Vanliga frågor](#faqtitle)
 
 ## data.replay
 
@@ -884,3 +884,43 @@ Hur står sig lumo-cli?
 ## faq.compare.answer
 
 [Testet](#benchmarktitle) jämför lumo-cli med Claude Code, Codex och Lumo Code på samma uppgifter. Det visar varje bedömares betyg och resultaten per uppgift.
+
+## window.title
+
+Lumo i ett fönster
+
+## window.lead
+
+På Linux, macOS och Windows öppnar du Lumo i ett fönster utan terminal via ikonen med kattungen bland dina appar. Bredvid konversationen kan du förhandsgranska sidan eller filen som Lumo skapar. Gränssnittet är på engelska.
+
+## window.alt
+
+Till vänster syns konversationen med Lumo och till höger en förhandsvisning av webbsidan som Lumo gjorde åt ett bageri.
+
+## window.cmd.icon
+
+Lägg till ikonen, starta framöver i fönstret
+
+## window.cmd.gui
+
+Öppna ett fönster för den aktuella mappen
+
+## window.cmd.move
+
+Flytta konversationen från terminalen till fönstret
+
+## window.cmd.remove
+
+Ta bort ikonen, starta i terminalen igen
+
+## window.note
+
+Första gången du startar lumo-cli frågar programmet en gång om du vill lägga till ikonen. När du öppnar Lumo via ikonen arbetar det i mappen `~/Lumo`. Du kan välja en annan mapp innan du skickar ditt första meddelande.
+
+## faq.terminal.question
+
+Kan jag använda lumo-cli utan terminal?
+
+## faq.terminal.answer
+
+Ja. Efter installationen öppnar ikonen [Lumo i ett fönster](#windowtitle). För att installera lumo-cli behöver du fortfarande köra installationskommandot eller starta det nedladdade programmet en gång från en terminal.

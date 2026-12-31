@@ -85,6 +85,7 @@ function startBackground(command: string, cwd: string): BackgroundJob {
         env: { ...process.env, CI: process.env.CI ?? '1', PAGER: 'cat', GIT_PAGER: 'cat' },
         stdio: ['ignore', 'pipe', 'pipe'],
         detached: process.platform !== 'win32',
+        windowsHide: true, // from the icon there is no console: Windows would open one for each command
     });
     const job: BackgroundJob = { id: `bg-${nextJob++}`, command, output: '', read: 0, dropped: 0, started: Date.now(), kill: () => killGroup(child), done: Promise.resolve() };
     const add = (d: Buffer) => {
@@ -175,6 +176,7 @@ export const shellTool: LocalTool = {
                 env: { ...process.env, CI: process.env.CI ?? '1', PAGER: 'cat', GIT_PAGER: 'cat' },
                 stdio: ['ignore', 'pipe', 'pipe'],
                 detached: !isWin,
+                windowsHide: true,
             });
             running.add(child);
             child.once('close', () => {
