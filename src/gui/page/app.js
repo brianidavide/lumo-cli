@@ -98,6 +98,7 @@ function scriviStato(s) {
     $('[name=avvio]').checked = s.prefs.alwaysOpen;
     const nota = $('[data-nota-avvio]');
     nota.replaceChildren(...componi(s.prefs.alwaysOpen ? T.partenzaSi : T.partenzaNo));
+    $('[data-offerta]').hidden = !s.prefs.offerIcon;
 
     // a mode chosen while a question is open counts from the next step
     if (prima && prima.mode !== s.mode) {
@@ -151,14 +152,15 @@ function partenza() {
     const h = $('h1', c);
     const b = $('.banco');
     const g = $('.gatto');
-    const r = { h: h.getBoundingClientRect(), b: b.getBoundingClientRect(), g: g.getBoundingClientRect() };
+    // the field, not all that is under it: the icon's question goes away
+    const r = { h: h.getBoundingClientRect(), b: modulo.getBoundingClientRect(), g: g.getBoundingClientRect() };
     app.dataset.stato = 'sessione';
     $('.testata__luogo').replaceChildren(c);
     scriviDomanda();
     if (!sposta()) return;
     const t = { duration: durata('--durata-partenza'), easing: curva('--curva-foglio') };
     const h2 = h.getBoundingClientRect();
-    const b2 = b.getBoundingClientRect();
+    const b2 = modulo.getBoundingClientRect();
     const g2 = g.getBoundingClientRect();
     h.style.transformOrigin = g.style.transformOrigin = 'top left';
     muovi(b, [{ transform: `translateY(${r.b.bottom - b2.bottom}px)` }, { transform: 'none' }], t);
@@ -697,6 +699,19 @@ $('#pop-vista').addEventListener('input', async (e) => {
     colori();
     if (name !== 'avvio') salvaVista();
 });
+
+/** The icon, asked once on the first screen: the message field stays free, and a first message closes it. */
+async function rispondiOfferta(si) {
+    const r = await comando(st.chiave, { do: 'prefs', ...(si ? { alwaysOpen: true } : { offerIcon: false }) });
+    if (!r.ok) return errore(r.rete ? T.nonArrivato : T.rifiutato(r.error));
+    errore('');
+    $('[data-offerta]').hidden = true;
+    voce(si ? T.offertaFatta : T.offertaNoFatta);
+    $('[data-offerta-esito]').textContent = si ? T.offertaFatta : T.offertaNoFatta;
+    campo.focus();
+}
+$('[data-offerta-si]').onclick = () => rispondiOfferta(true);
+$('[data-offerta-no]').onclick = () => rispondiOfferta(false);
 for (const [k, v] of Object.entries(pref)) {
     const i = $(`#pop-vista [name="${k}"][value="${v}"]`);
     if (i) i.checked = true;

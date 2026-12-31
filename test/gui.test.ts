@@ -39,10 +39,10 @@ afterEach(() => {
 const call = (id: string, name: string, args: object) => sse([{ choices: [{ delta: { tool_calls: [{ index: 0, id, type: 'function', function: { name, arguments: JSON.stringify(args) } }] } }] }]);
 const says = (content: string) => sse([{ choices: [{ delta: { content } }] }]);
 
-async function session(extra: { tools?: LocalTool[]; mode?: 'ask' | 'yolo'; expand?: (line: string) => Promise<string | undefined> } = {}) {
+async function session(extra: { tools?: LocalTool[]; mode?: 'ask' | 'yolo'; expand?: (line: string) => Promise<string | undefined>; offerIcon?: boolean } = {}) {
     const s = new GuiSession({
         cwd,
-        prefs: { alwaysOpen: false, view: {} },
+        prefs: { alwaysOpen: false, view: {}, ...(extra.offerIcon ? { offerIcon: true } : {}) },
         saveAlwaysOpen,
         saveView,
         previewUrl: (p) => `preview:${p}`,
@@ -426,6 +426,19 @@ describe('start-up', () => {
         expect(await readFile(file, 'utf8')).toBe('{rotto');
         expect(await readPrefs()).toEqual({ alwaysOpen: false, view: { tema: 'scuro' } });
         expect([await firstMention(), await firstMention()]).toEqual([true, false]);
+    });
+
+    it('asks about the icon until it is answered: a no saves nothing, a yes is saved', async () => {
+        const offered = (s: GuiSession) => (s.log.findLast((e) => e.type === 'state') as Extract<GuiEvent, { type: 'state' }>).state.prefs.offerIcon;
+        const no = await session({ offerIcon: true });
+        expect(offered(no)).toBe(true);
+        expect(await no.command({ do: 'prefs', offerIcon: false })).toEqual({ ok: true });
+        expect([offered(no), (await readPrefs()).alwaysOpen]).toEqual([false, false]);
+        // The page is told: the state sent before still says what it said.
+        expect(no.log.filter((e) => e.type === 'state').map((e) => e.state.prefs.offerIcon)).toEqual([true, false]);
+        const yes = await session({ offerIcon: true });
+        expect(await yes.command({ do: 'prefs', alwaysOpen: true })).toEqual({ ok: true });
+        expect([offered(yes), (await readPrefs()).alwaysOpen]).toEqual([false, true]);
     });
 
     it('ends at once also while it asks whether to trust the folder', async () => {
