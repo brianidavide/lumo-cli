@@ -1,6 +1,8 @@
 # lumo-cli
 
-An unofficial terminal agent for [Proton Lumo](https://lumo.proton.me), in the style of Claude Code and Codex. It runs on your Lumo plan, the same usage you have in the browser, so you need no API credits. If you have a Lumo API key, it can use that instead (billed in API credits, like Lumo Code). It lets Lumo work on the machine where it is installed: it reads and edits files, searches code, runs commands and installs dependencies. Lumo's own web search and image generation work too.
+An unofficial terminal agent for [Proton Lumo](https://lumo.proton.me), in the style of Claude Code and Codex. It runs on your Lumo plan, the same usage you have in the browser, so you need no API credits. If you have a Lumo API key, it can use that instead (billed in API credits, like Lumo Code). It lets Lumo work on the machine where it is installed: it reads and edits files, searches code, runs commands and installs dependencies. Lumo's own web search and image generation work too. Use it in the terminal or [in a window](#in-a-window).
+
+![The lumo-cli window: the conversation with Lumo on the left, the page Lumo made for a bakery on the right](https://brianidavide.github.io/lumo-cli/assets/finestra.webp)
 
 > **Not affiliated with Proton.** lumo-cli is an independent project. It talks to the same service as the Lumo web app, and it may stop working if Proton changes it.
 
@@ -40,8 +42,7 @@ npm link        # puts `lumo-cli` on your PATH
 lumo-cli login                 # once
 lumo-cli status                # remaining usage and models
 lumo-cli                       # interactive session in the current folder
-lumo-cli gui                   # interactive session in a browser window
-lumo-cli icon                  # add the kitten icon to your apps: it opens the window (icon remove: take it away)
+lumo-cli gui                   # interactive session in a window; the first time it asks whether to add the icon to your apps
 lumo-cli -p "explain this repo" --plan     # one prompt, read-only
 lumo-cli -p "add tests for utils.ts" --yolo   # one prompt, acts without asking
 lumo-cli -r <session-id>       # resume a session
@@ -104,11 +105,19 @@ Long tool output (a big file, a long build log, an MCP answer) reaches Lumo cut 
 
 ## In a window
 
-On first launch in a terminal, `lumo-cli` asks once whether to add the kitten icon and open the window. To add it later, run `lumo-cli icon`. Find it in the Linux applications menu, `~/Applications` on macOS or the Windows Start menu.
+```sh
+lumo-cli gui
+```
+
+| Lumo asks before it changes a file | Every changed line, with undo |
+| --- | --- |
+| ![A permission request with the lines Lumo wants to change](https://brianidavide.github.io/lumo-cli/assets/finestra-permesso.webp) | ![The changes to a file, line by line](https://brianidavide.github.io/lumo-cli/assets/finestra-modifiche.webp) |
+
+On first launch in a terminal, `lumo-cli` asks once whether to add the kitten icon and open the window. If you start with `lumo-cli gui`, the window asks instead, once, below the message field. To add it later, run `lumo-cli gui` and open **View**. Find it in the Linux applications menu, `~/Applications` on macOS or the Windows Start menu.
 
 When you open the window from the icon, Lumo works in `~/Lumo` without a terminal. Errors go to `~/.config/lumo-cli/gui.log`. Before your first message, choose **Change folder** to start a new conversation in another folder. If asked to sign in, select **Open Proton sign-in page**.
 
-In **View**, **Open this window and keep the icon in my apps** makes the window the default (`"gui": true` in `settings.json`). Turn it off or run `lumo-cli icon remove` to remove the icon and start in the terminal again. Use `lumo-cli --terminal` for one session. The window never opens automatically with `-p`, in scripts or editors, over SSH or without a display.
+In **View**, **Open this window and keep the icon in my apps** makes the window the default (`"gui": true` in `settings.json`). Turn it off to remove the icon and start in the terminal again. Use `lumo-cli --terminal` for one session. The window never opens automatically with `-p`, in scripts or editors, over SSH or without a display.
 
 `lumo-cli gui` opens a window without toolbars in Chrome, Edge, Chromium or Brave if available. Otherwise it opens your browser. `lumo-cli gui -r <id>` resumes a session. Same Lumo, same permissions and rules.
 

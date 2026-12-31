@@ -10,6 +10,8 @@ import type { Question } from '../agent/tools/ask-user.js';
 export interface GuiPrefs {
     /** Start the window instead of the terminal (lumo-cli --terminal still opens the terminal). */
     alwaysOpen: boolean;
+    /** Ask, before the first message, whether to add the icon: until the person answers. */
+    offerIcon?: boolean;
     view: GuiView;
 }
 
@@ -125,7 +127,7 @@ export type GuiCommand =
     | { do: 'set'; model?: string; effort?: string; thinking?: boolean; mode?: string }
     | { do: 'undo' }
     | { do: 'redo' }
-    | { do: 'prefs'; alwaysOpen?: boolean; view?: GuiView }
+    | { do: 'prefs'; alwaysOpen?: boolean; offerIcon?: false; view?: GuiView }
     /** Work in another folder, a new conversation: this one, or the one chosen in the system's dialog. */
     | { do: 'folder'; path?: string };
 

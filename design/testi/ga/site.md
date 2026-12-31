@@ -897,9 +897,21 @@ Ar Linux, macOS agus Windows, osclaíonn deilbhín an phiscín i measc d’aipea
 
 An comhrá le Lumo ar chlé agus réamhamharc ar an leathanach gréasáin a rinne Lumo do bhácús ar dheis.
 
-## window.cmd.icon
+## window.fig.ask
 
-Cuir deilbhín leis chun fuinneog a réamhshocrú
+Fiafraíonn Lumo díot sula n-athraíonn sé comhad
+
+## window.fig.changes
+
+Gach líne a athraíodh, le cnaipe chun í a chealú
+
+## window.fig.dark
+
+An téama dorcha
+
+## window.fig.start
+
+An chéad uair, an cheist faoin deilbhín
 
 ## window.cmd.gui
 
@@ -909,13 +921,9 @@ Oscail fuinneog don fhillteán reatha
 
 Bog an comhrá seo chun na fuinneoige
 
-## window.cmd.remove
-
-Bain an deilbhín, fill ar an teirminéal
-
 ## window.note
 
-An chéad uair a ritheann tú lumo-cli, fiafraíonn sé díot aon uair amháin an mian leat an deilbhín a chur leis. Nuair a osclaíonn tú Lumo leis an deilbhín, oibríonn sé san fhillteán `~/Lumo`. Is féidir leat fillteán eile a roghnú sula seolann tú do chéad teachtaireacht.
+An chéad uair a ritheann tú lumo-cli, fiafraíonn sé díot aon uair amháin an mian leat an deilbhín a chur leis. Nuair a osclaíonn tú Lumo leis an deilbhín, oibríonn sé san fhillteán `~/Lumo`. Is féidir leat fillteán eile a roghnú sula seolann tú do chéad teachtaireacht. Is féidir leat é a chur leis nó a bhaint níos déanaí in **View**.
 
 ## faq.terminal.question
 

@@ -897,9 +897,21 @@ V systémoch Linux, macOS a Windows spustíte Lumo v okne bez terminálu ikonou 
 
 Vľavo je konverzácia s Lumo a vpravo náhľad webovej stránky, ktorú Lumo vytvorilo pre pekáreň.
 
-## window.cmd.icon
+## window.fig.ask
 
-Pridať ikonu a predvolene spúšťať v okne
+Lumo sa opýta, skôr než zmení súbor
+
+## window.fig.changes
+
+Každý zmenený riadok s tlačidlom na vrátenie
+
+## window.fig.dark
+
+Tmavý motív
+
+## window.fig.start
+
+Prvýkrát sa okno opýta na ikonu
 
 ## window.cmd.gui
 
@@ -909,13 +921,9 @@ Otvoriť okno pre aktuálny priečinok
 
 Presunúť túto konverzáciu z terminálu do okna
 
-## window.cmd.remove
-
-Odstrániť ikonu a vrátiť sa do terminálu
-
 ## window.note
 
-Pri prvom spustení sa lumo-cli raz opýta, či má pridať ikonu. Keď Lumo spustíte z ikony, pracuje v priečinku `~/Lumo`. Pred odoslaním prvej správy si môžete zvoliť iný priečinok.
+Pri prvom spustení sa lumo-cli raz opýta, či má pridať ikonu. Keď Lumo spustíte z ikony, pracuje v priečinku `~/Lumo`. Pred odoslaním prvej správy si môžete zvoliť iný priečinok. Neskôr ju môžete pridať alebo odstrániť v ponuke **View**.
 
 ## faq.terminal.question
 

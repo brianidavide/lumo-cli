@@ -897,9 +897,21 @@ Su Linux, macOS e Windows l’icona del gattino tra le applicazioni apre Lumo in
 
 A sinistra la conversazione con Lumo e a destra l’anteprima della pagina web che Lumo ha creato per un forno.
 
-## window.cmd.icon
+## window.fig.ask
 
-Aggiungi l’icona e imposta l’avvio in finestra
+Lumo chiede prima di modificare un file
+
+## window.fig.changes
+
+Ogni riga modificata, con il pulsante per annullare
+
+## window.fig.dark
+
+Il tema scuro
+
+## window.fig.start
+
+La prima volta, la domanda sull’icona
 
 ## window.cmd.gui
 
@@ -909,13 +921,9 @@ Apri una finestra per la cartella corrente
 
 Sposta la conversazione dal terminale alla finestra
 
-## window.cmd.remove
-
-Togli l’icona e torna al terminale
-
 ## window.note
 
-Al primo avvio, lumo-cli chiede una sola volta se vuoi aggiungere l’icona. Se apri Lumo dall’icona, la cartella di lavoro è `~/Lumo`. Puoi scegliere un’altra cartella prima di inviare il primo messaggio.
+Al primo avvio, lumo-cli chiede una sola volta se vuoi aggiungere l’icona. Se apri Lumo dall’icona, la cartella di lavoro è `~/Lumo`. Puoi scegliere un’altra cartella prima di inviare il primo messaggio. Puoi aggiungerla o toglierla anche dopo, in **View**.
 
 ## faq.terminal.question
 

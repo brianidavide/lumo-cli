@@ -897,9 +897,21 @@ Pe Linux, macOS și Windows, pictograma cu pisoiul din lista de aplicații desch
 
 În stânga, conversația cu Lumo. În dreapta, o previzualizare a paginii web pe care Lumo a creat-o pentru o brutărie.
 
-## window.cmd.icon
+## window.fig.ask
 
-Adaugă pictograma și setează pornirea în fereastră
+Lumo întreabă înainte să modifice un fișier
+
+## window.fig.changes
+
+Fiecare linie modificată, cu buton de anulare
+
+## window.fig.dark
+
+Tema întunecată
+
+## window.fig.start
+
+Prima dată, întrebarea despre pictogramă
 
 ## window.cmd.gui
 
@@ -909,13 +921,9 @@ Deschide o fereastră în directorul curent
 
 Mută această conversație în fereastră
 
-## window.cmd.remove
-
-Elimină pictograma și revino la terminal
-
 ## window.note
 
-La prima pornire, lumo-cli te întreabă o singură dată dacă vrei să adaugi pictograma. Când pornești Lumo de la pictogramă, acesta lucrează în `~/Lumo`. Poți alege alt director înainte de a trimite primul mesaj.
+La prima pornire, lumo-cli te întreabă o singură dată dacă vrei să adaugi pictograma. Când pornești Lumo de la pictogramă, acesta lucrează în `~/Lumo`. Poți alege alt director înainte de a trimite primul mesaj. O poți adăuga sau elimina mai târziu din **View**.
 
 ## faq.terminal.question
 

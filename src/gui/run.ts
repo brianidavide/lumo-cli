@@ -50,6 +50,8 @@ export interface GuiRunOptions extends GuiConversation {
     fromIcon?: boolean;
     /** Turns the window on or off as the normal start (setting and icon). */
     saveAlwaysOpen?: (on: boolean) => Promise<void>;
+    /** Whether to ask, on the first screen, to add the icon. */
+    offerIcon?: () => Promise<boolean>;
     /** Opens the address; a test gives its own. */
     open?: (url: string) => 'window' | 'browser';
     signal?: AbortSignal;
@@ -87,6 +89,7 @@ export async function runGui(o: GuiRunOptions): Promise<void> {
     };
     o.signal?.addEventListener('abort', () => end(), { once: true });
     try {
+        let offerIcon = (await o.offerIcon?.()) ?? false;
         while (now) {
             const c: GuiConversation = now;
             now = undefined;
@@ -95,9 +98,10 @@ export async function runGui(o: GuiRunOptions): Promise<void> {
             await rememberFolder(c.cwd).catch(() => undefined);
             let move!: (path: string) => void;
             const moved = new Promise<string>((r) => (move = r));
+            const prefs = { ...(await readPrefs()), offerIcon };
             session = new GuiSession({
                 cwd: c.cwd,
-                prefs: await readPrefs(),
+                prefs,
                 saveAlwaysOpen: o.saveAlwaysOpen ?? saveAlwaysOpen,
                 saveView,
                 previewUrl: (p) => preview.url(p),
@@ -151,6 +155,7 @@ export async function runGui(o: GuiRunOptions): Promise<void> {
                 await c.done?.();
                 preview.stop();
             }
+            offerIcon = prefs.offerIcon; // not answered yet: asked again in the other folder
             if (next) now = await o.another!(next);
         }
     } finally {

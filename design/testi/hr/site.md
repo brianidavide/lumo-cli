@@ -897,9 +897,21 @@ Na Linuxu, macOS-u i Windowsu među aplikacijama je ikona s mačićem koja otvar
 
 Lijevo je razgovor s Lumom, a desno pregled web-stranice koju je Lumo izradio za pekarnicu.
 
-## window.cmd.icon
+## window.fig.ask
 
-Dodajte ikonu i uključite pokretanje u prozoru
+Lumo pita prije nego što promijeni datoteku
+
+## window.fig.changes
+
+Svaki promijenjeni redak, s gumbom za poništavanje
+
+## window.fig.dark
+
+Tamna tema
+
+## window.fig.start
+
+Prvi put: pitanje o ikoni
 
 ## window.cmd.gui
 
@@ -909,13 +921,9 @@ Otvorite prozor za trenutnu mapu
 
 Premjestite ovaj razgovor iz terminala u prozor
 
-## window.cmd.remove
-
-Uklonite ikonu i vratite se u terminal
-
 ## window.note
 
-Pri prvom pokretanju lumo-cli samo jednom pita želite li dodati ikonu. Kad otvorite Lumo putem ikone, radi u mapi `~/Lumo`. Prije prve poruke možete odabrati drugu mapu.
+Pri prvom pokretanju lumo-cli samo jednom pita želite li dodati ikonu. Kad otvorite Lumo putem ikone, radi u mapi `~/Lumo`. Prije prve poruke možete odabrati drugu mapu. Poslije je možete dodati ili ukloniti u izborniku **View**.
 
 ## faq.terminal.question
 

@@ -219,6 +219,13 @@ button.passo__riga:hover .passo__esito, .passo__riga--perche:hover { text-decora
 .errore-campo:not(:empty) { margin-top: var(--spazio-2); padding-left: var(--spazio-3); color: var(--colore-rimozione); font-size: var(--testo-piccolo); }
 .errore-campo:not(:empty)::before { content: "✗ "; }
 #pop-cartella .errore-campo { padding-left: 0; }
+
+/* ---------- l'icona, chiesta una volta sotto il campo: solo prima del primo messaggio ---------- */
+.offerta { margin-top: var(--spazio-5); padding-left: var(--spazio-3); }
+.offerta__titolo { font-size: var(--testo-corpo); font-weight: var(--peso-forte); }
+.offerta__nota, .offerta__esito { color: var(--colore-testo-debole); font-size: var(--testo-piccolo); }
+.offerta__esito:not(:empty) { margin-top: var(--spazio-4); padding-left: var(--spazio-3); }
+.app:not([data-stato="inizio"]) :is(.offerta, .offerta__esito), .app[data-domanda] .offerta { display: none; }
 .domanda__perche .errore-campo { margin: 0 0 var(--spazio-2); padding-left: var(--grondaia); }
 .campo--risponde { border-color: var(--colore-domanda); }
 .attese { list-style: none; border-bottom: var(--linea) solid var(--colore-bordo); }

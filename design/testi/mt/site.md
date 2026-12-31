@@ -897,9 +897,21 @@ Fuq Linux, macOS u Windows, l-ikona tal-qattus żgħir fost l-apps tiegħek tift
 
 Fuq ix-xellug hemm il-konversazzjoni ma’ Lumo. Fuq il-lemin hemm dehra minn qabel tal-paġna web li Lumo ħoloq għal forn.
 
-## window.cmd.icon
+## window.fig.ask
 
-Żid ikona biex tibda f’tieqa b’mod prestabbilit
+Lumo jistaqsi qabel ma jibdel fajl
+
+## window.fig.changes
+
+Kull linja mibdula, b’buttuna biex tħassar il-bidla
+
+## window.fig.dark
+
+It-tema skura
+
+## window.fig.start
+
+L-ewwel darba, il-mistoqsija dwar l-ikona
 
 ## window.cmd.gui
 
@@ -909,13 +921,9 @@ Iftaħ tieqa mill-fowlder li qiegħed fih
 
 Mexxi din il-konversazzjoni għat-tieqa
 
-## window.cmd.remove
-
-Neħħi l-ikona u erġa’ lura fit-terminal
-
 ## window.note
 
-L-ewwel darba li tħaddem lumo-cli, jistaqsik darba biss jekk tridx iżżid l-ikona. Meta tiftaħ lil Lumo mill-ikona, jaħdem fil-fowlder `~/Lumo`. Tista’ tagħżel fowlder ieħor qabel tibgħat l-ewwel messaġġ.
+L-ewwel darba li tħaddem lumo-cli, jistaqsik darba biss jekk tridx iżżid l-ikona. Meta tiftaħ lil Lumo mill-ikona, jaħdem fil-fowlder `~/Lumo`. Tista’ tagħżel fowlder ieħor qabel tibgħat l-ewwel messaġġ. Tista’ żżidha jew tneħħiha aktar tard minn **View**.
 
 ## faq.terminal.question
 

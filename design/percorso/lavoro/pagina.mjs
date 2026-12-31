@@ -306,13 +306,14 @@ export function renderPagina(c) {
     { id: 'start.cmd.schedule', cosa: 'schedule a weekday run (Linux, macOS); add --mode plan for read-only, 1 line', cmd: T.code('work.schedules') },
   ], 'comandi--avvio');
 
-  // ---- la finestra (v0.23): i quattro comandi; la schermata è vera, fatta da design/gui/costruzione/foto-sito.ts ----
+  // ---- la finestra (v0.23): i due comandi; le schermate sono vere, fatte da design/gui/costruzione/foto-sito*.ts ----
   const comandiFinestra = elencoComandi([
-    { id: 'window.cmd.icon', cosa: 'add the icon, 3-7 words', cmd: 'lumo-cli icon' },
     { id: 'window.cmd.gui', cosa: 'open the window for this folder, 3-7 words', cmd: 'lumo-cli gui' },
     { id: 'window.cmd.move', cosa: 'move the open conversation there, 3-7 words', cmd: '/gui', sessione: true },
-    { id: 'window.cmd.remove', cosa: 'remove the icon, 3-7 words', cmd: 'lumo-cli icon remove' },
   ], 'comandi--app');
+
+  const fotoFinestra = [['ask', 'finestra-permesso.webp'], ['changes', 'finestra-modifiche.webp'], ['dark', 'finestra-scuro.webp'], ['start', 'finestra-inizio.webp']]
+    .map(([k, f]) => `<figure><img src="${asset(f)}" width="1120" height="966" loading="lazy" decoding="async" alt=""><figcaption>${h(`window.fig.${k}`)}</figcaption></figure>`).join('\n      ');
 
   // ---- integrazioni: un paragrafo, poi i comandi per gruppo ----
   const comandiIntegra = elencoComandi([
@@ -536,6 +537,9 @@ ${sezioneBanco}
     </div>
     <div class="app__comandi">${comandiFinestra}</div>
     <img class="app__foto" src="${asset('finestra.webp')}" width="1600" height="1000" loading="lazy" decoding="async" alt="${esc(sp('window.alt'))}">
+    <div class="app__altre">
+      ${fotoFinestra}
+    </div>
   </div>
 </section>
 

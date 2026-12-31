@@ -897,9 +897,21 @@ På Linux, macOS och Windows öppnar du Lumo i ett fönster utan terminal via ik
 
 Till vänster syns konversationen med Lumo och till höger en förhandsvisning av webbsidan som Lumo gjorde åt ett bageri.
 
-## window.cmd.icon
+## window.fig.ask
 
-Lägg till ikonen, starta framöver i fönstret
+Lumo frågar innan det ändrar en fil
+
+## window.fig.changes
+
+Varje ändrad rad, med möjlighet att ångra
+
+## window.fig.dark
+
+Det mörka temat
+
+## window.fig.start
+
+Första gången: frågan om ikonen
 
 ## window.cmd.gui
 
@@ -909,13 +921,9 @@ Lägg till ikonen, starta framöver i fönstret
 
 Flytta konversationen från terminalen till fönstret
 
-## window.cmd.remove
-
-Ta bort ikonen, starta i terminalen igen
-
 ## window.note
 
-Första gången du startar lumo-cli frågar programmet en gång om du vill lägga till ikonen. När du öppnar Lumo via ikonen arbetar det i mappen `~/Lumo`. Du kan välja en annan mapp innan du skickar ditt första meddelande.
+Första gången du startar lumo-cli frågar programmet en gång om du vill lägga till ikonen. När du öppnar Lumo via ikonen arbetar det i mappen `~/Lumo`. Du kan välja en annan mapp innan du skickar ditt första meddelande. Du kan lägga till eller ta bort den senare under **View**.
 
 ## faq.terminal.question
 
