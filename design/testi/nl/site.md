@@ -897,9 +897,21 @@ Het pictogram van een katje tussen je apps opent Lumo op Linux, macOS en Windows
 
 Links staat het gesprek met Lumo en rechts zie je een voorbeeld van de webpagina die Lumo voor een bakkerij heeft gemaakt.
 
-## window.cmd.icon
+## window.fig.ask
 
-Pictogram toevoegen, voortaan in een venster starten
+Lumo vraagt het voordat het een bestand wijzigt
+
+## window.fig.changes
+
+Elke gewijzigde regel, met een knop voor ongedaan maken
+
+## window.fig.dark
+
+Het donkere thema
+
+## window.fig.start
+
+De eerste keer: de vraag over het pictogram
 
 ## window.cmd.gui
 
@@ -909,13 +921,9 @@ Venster openen voor de huidige map
 
 Dit gesprek naar het venster verplaatsen
 
-## window.cmd.remove
-
-Pictogram verwijderen, weer in de terminal starten
-
 ## window.note
 
-De eerste keer dat je lumo-cli start, vraagt het programma één keer of je het pictogram wilt toevoegen. Als je Lumo via het pictogram opent, werkt het in de map `~/Lumo`. Je kunt een andere map kiezen voordat je je eerste bericht verstuurt.
+De eerste keer dat je lumo-cli start, vraagt het programma één keer of je het pictogram wilt toevoegen. Als je Lumo via het pictogram opent, werkt het in de map `~/Lumo`. Je kunt een andere map kiezen voordat je je eerste bericht verstuurt. Je kunt het later toevoegen of verwijderen via **View**.
 
 ## faq.terminal.question
 

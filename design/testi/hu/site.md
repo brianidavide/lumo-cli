@@ -897,9 +897,21 @@ Linuxon, macOS-en és Windowson az alkalmazások között található kiscicát 
 
 Balra a Lumóval folytatott beszélgetés, jobbra annak a weboldalnak az előnézete, amelyet a Lumo egy pékségnek készített.
 
-## window.cmd.icon
+## window.fig.ask
 
-Ikon hozzáadása és ablakos indítás alapértelmezésként
+A Lumo kérdez, mielőtt módosít egy fájlt
+
+## window.fig.changes
+
+Minden módosított sor, visszavonás gombbal
+
+## window.fig.dark
+
+A sötét téma
+
+## window.fig.start
+
+Első alkalommal az ikonra vonatkozó kérdés
 
 ## window.cmd.gui
 
@@ -909,13 +921,9 @@ Ablak megnyitása az aktuális könyvtárhoz
 
 A beszélgetés áthelyezése a terminálból az ablakba
 
-## window.cmd.remove
-
-Ikon eltávolítása és visszatérés a terminálhoz
-
 ## window.note
 
-A lumo-cli az első indításkor egyszer kérdez rá, hogy hozzáadja-e az ikont. Ha az ikonról indítja, a Lumo a `~/Lumo` könyvtárban dolgozik. Az első üzenet előtt másik könyvtárat is választhat.
+A lumo-cli az első indításkor egyszer kérdez rá, hogy hozzáadja-e az ikont. Ha az ikonról indítja, a Lumo a `~/Lumo` könyvtárban dolgozik. Az első üzenet előtt másik könyvtárat is választhat. Később a **View** menüben adhatja hozzá vagy távolíthatja el.
 
 ## faq.terminal.question
 

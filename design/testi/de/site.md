@@ -897,9 +897,21 @@ Das Kätzchensymbol in deiner App-Übersicht öffnet Lumo unter Linux, macOS und
 
 Links ist die Unterhaltung mit Lumo zu sehen, rechts eine Vorschau der Webseite, die Lumo für eine Bäckerei erstellt hat.
 
-## window.cmd.icon
+## window.fig.ask
 
-Symbol hinzufügen und künftig im Fenster starten
+Lumo fragt, bevor es eine Datei ändert
+
+## window.fig.changes
+
+Jede geänderte Zeile, mit Rückgängig-Schaltfläche
+
+## window.fig.dark
+
+Das dunkle Design
+
+## window.fig.start
+
+Beim ersten Mal die Frage nach dem Symbol
 
 ## window.cmd.gui
 
@@ -909,13 +921,9 @@ Fenster für den aktuellen Ordner öffnen
 
 Unterhaltung aus dem Terminal ins Fenster verschieben
 
-## window.cmd.remove
-
-Symbol entfernen und wieder im Terminal starten
-
 ## window.note
 
-Beim ersten Start fragt lumo-cli einmal, ob du das Symbol hinzufügen möchtest. Wenn du Lumo über das Symbol öffnest, arbeitet es im Ordner `~/Lumo`. Bevor du die erste Nachricht schickst, kannst du einen anderen Ordner auswählen.
+Beim ersten Start fragt lumo-cli einmal, ob du das Symbol hinzufügen möchtest. Wenn du Lumo über das Symbol öffnest, arbeitet es im Ordner `~/Lumo`. Bevor du die erste Nachricht schickst, kannst du einen anderen Ordner auswählen. Unter **View** kannst du es später hinzufügen oder entfernen.
 
 ## faq.terminal.question
 

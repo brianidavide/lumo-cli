@@ -897,9 +897,21 @@ W systemach Linux, macOS i Windows ikona z kotkiem wśród aplikacji otwiera Lum
 
 Po lewej rozmowa z Lumo, po prawej podgląd strony internetowej, którą Lumo utworzył dla piekarni.
 
-## window.cmd.icon
+## window.fig.ask
 
-Dodanie ikony i domyślne uruchamianie w oknie
+Lumo pyta, zanim zmieni plik
+
+## window.fig.changes
+
+Każdy zmieniony wiersz i przycisk cofania
+
+## window.fig.dark
+
+Ciemny motyw
+
+## window.fig.start
+
+Za pierwszym razem pytanie o ikonę
 
 ## window.cmd.gui
 
@@ -909,13 +921,9 @@ Otwarcie okna w bieżącym katalogu
 
 Przeniesienie tej rozmowy z terminala do okna
 
-## window.cmd.remove
-
-Usunięcie ikony i powrót do terminala
-
 ## window.note
 
-Przy pierwszym uruchomieniu lumo-cli pyta jednorazowo, czy dodać ikonę. Po uruchomieniu z ikony Lumo pracuje w katalogu `~/Lumo`. Przed pierwszą wiadomością można wybrać inny katalog.
+Przy pierwszym uruchomieniu lumo-cli pyta jednorazowo, czy dodać ikonę. Po uruchomieniu z ikony Lumo pracuje w katalogu `~/Lumo`. Przed pierwszą wiadomością można wybrać inny katalog. Później można ją dodać lub usunąć w menu **View**.
 
 ## faq.terminal.question
 

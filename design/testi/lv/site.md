@@ -897,9 +897,21 @@ Linux, macOS un Windows lietotņu sarakstā ir ikona ar kaķēnu, kas atver Lumo
 
 Kreisajā pusē ir saruna ar Lumo, bet labajā pusē – priekšskatījums tīmekļa lapai, ko Lumo izveidoja maiznīcai.
 
-## window.cmd.icon
+## window.fig.ask
 
-Pievienojiet ikonu, lai Lumo turpmāk atvērtos logā
+Lumo jautā, pirms maina failu
+
+## window.fig.changes
+
+Katra mainītā rinda ar atsaukšanas pogu
+
+## window.fig.dark
+
+Tumšais motīvs
+
+## window.fig.start
+
+Pirmajā reizē — jautājums par ikonu
 
 ## window.cmd.gui
 
@@ -909,13 +921,9 @@ Atveriet logu darbam pašreizējā mapē
 
 Pārvietojiet šo sarunu no termināļa uz logu
 
-## window.cmd.remove
-
-Noņemiet ikonu un atgriezieties terminālī
-
 ## window.note
 
-Pirmajā palaišanas reizē lumo-cli vienreiz jautā, vai pievienot ikonu. Palaižot Lumo ar ikonu, tas strādā mapē `~/Lumo`. Pirms pirmā ziņojuma varat izvēlēties citu mapi.
+Pirmajā palaišanas reizē lumo-cli vienreiz jautā, vai pievienot ikonu. Palaižot Lumo ar ikonu, tas strādā mapē `~/Lumo`. Pirms pirmā ziņojuma varat izvēlēties citu mapi. Vēlāk to varat pievienot vai noņemt izvēlnē **View**.
 
 ## faq.terminal.question
 

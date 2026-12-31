@@ -897,9 +897,21 @@ V sistemih Linux, macOS in Windows ikona z muckom med aplikacijami odpre Lumo v 
 
 Na levi je pogovor z Lumom, na desni pa predogled spletne strani, ki jo je Lumo izdelal za pekarno.
 
-## window.cmd.icon
+## window.fig.ask
 
-Dodajte ikono za privzeti zagon v oknu
+Lumo vpraša, preden spremeni datoteko
+
+## window.fig.changes
+
+Vsaka spremenjena vrstica z gumbom za razveljavitev
+
+## window.fig.dark
+
+Temna tema
+
+## window.fig.start
+
+Prvič: vprašanje o ikoni
 
 ## window.cmd.gui
 
@@ -909,13 +921,9 @@ Odprite okno za trenutno mapo
 
 Premaknite pogovor iz terminala v okno
 
-## window.cmd.remove
-
-Odstranite ikono in spet zaganjajte v terminalu
-
 ## window.note
 
-Ob prvem zagonu vas lumo-cli enkrat vpraša, ali želite dodati ikono. Ko odprete Lumo prek ikone, deluje v mapi `~/Lumo`. Preden pošljete prvo sporočilo, lahko izberete drugo mapo.
+Ob prvem zagonu vas lumo-cli enkrat vpraša, ali želite dodati ikono. Ko odprete Lumo prek ikone, deluje v mapi `~/Lumo`. Preden pošljete prvo sporočilo, lahko izberete drugo mapo. Pozneje jo lahko dodate ali odstranite v meniju **View**.
 
 ## faq.terminal.question
 

@@ -145,7 +145,7 @@ function costruisciT(x, en, lang) {
 const scrivi = (f, testo) => { mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, testo); rapporto.file.push(relative(USCITA, f)); };
 const copia = (da, a) => { mkdirSync(dirname(a), { recursive: true }); copyFileSync(da, a); rapporto.file.push(relative(USCITA, a)); };
 const impronta = (f) => createHash('sha256').update(readFileSync(f)).digest('hex').slice(0, 8);
-const FILE_PAGINA = ['fonts.css', 'tokens.css', 'componenti.css', 'pagina.css', 'copia.js', 'sessione.js', 'pagina.js', 'finestra.webp'];
+const FILE_PAGINA = ['fonts.css', 'tokens.css', 'componenti.css', 'pagina.css', 'copia.js', 'sessione.js', 'pagina.js', 'finestra.webp', 'finestra-permesso.webp', 'finestra-modifiche.webp', 'finestra-scuro.webp', 'finestra-inizio.webp'];
 const colore = (nome) => (/--colore-fondo:\s*(#[0-9a-f]{6})/i.exec(leggi(join(PERCORSO, 'tokens.css'))) || [])[1];
 
 // ------------------------------------------------------------ il capo della pagina: SEO, GEO, Open Graph

@@ -897,9 +897,21 @@ Em Linux, macOS e Windows, o ícone do gatinho entre as tuas aplicações abre o
 
 À esquerda, a conversa com o Lumo. À direita, a pré-visualização da página web que o Lumo criou para uma padaria.
 
-## window.cmd.icon
+## window.fig.ask
 
-Adiciona ícone e predefine arranque em janela
+O Lumo pergunta antes de alterar um ficheiro
+
+## window.fig.changes
+
+Cada linha alterada, com opção de anular
+
+## window.fig.dark
+
+O tema escuro
+
+## window.fig.start
+
+Da primeira vez, a pergunta sobre o ícone
 
 ## window.cmd.gui
 
@@ -909,13 +921,9 @@ Abre uma janela na pasta atual
 
 Move esta conversa para a janela
 
-## window.cmd.remove
-
-Remove o ícone e volta ao terminal
-
 ## window.note
 
-No primeiro arranque, o lumo-cli pergunta uma única vez se queres adicionar o ícone. Quando abres o Lumo pelo ícone, ele trabalha na pasta `~/Lumo`. Podes escolher outra pasta antes de enviares a primeira mensagem.
+No primeiro arranque, o lumo-cli pergunta uma única vez se queres adicionar o ícone. Quando abres o Lumo pelo ícone, ele trabalha na pasta `~/Lumo`. Podes escolher outra pasta antes de enviares a primeira mensagem. Podes adicioná-lo ou removê-lo mais tarde em **View**.
 
 ## faq.terminal.question
 
