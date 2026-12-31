@@ -399,7 +399,7 @@ Naredbom `lumo-cli --version` provjerite instaliranu inačicu, a naredbom `lumo-
 
 ## nav.all
 
-[Instalacija alata lumo-cli](#installtitle) · [Prva sesija](#starttitle) · [Primjer izmjene](#exampletitle) · [Dopuštenja](#permissionstitle) · [Podaci i pohrana](#datatitle) · [Integracije](#integrationstitle) · [Modeli i kvote](#quotatitle) · [Usporedba agenata](#benchmarktitle) · [Česta pitanja](#faqtitle)
+[Instalacija alata lumo-cli](#installtitle) · [Prva sesija](#starttitle) · [Lumo u prozoru](#windowtitle) · [Primjer izmjene](#exampletitle) · [Dopuštenja](#permissionstitle) · [Podaci i pohrana](#datatitle) · [Integracije](#integrationstitle) · [Modeli i kvote](#quotatitle) · [Usporedba agenata](#benchmarktitle) · [Česta pitanja](#faqtitle)
 
 ## data.replay
 
@@ -884,3 +884,43 @@ Kako lumo-cli prolazi u usporedbi?
 ## faq.compare.answer
 
 U [usporednom testiranju](#benchmarktitle) lumo-cli, Claude Code, Codex i Lumo Code rješavaju iste zadatke. Prikazane su ocjene svakog ocjenjivača i rezultati po zadatku.
+
+## window.title
+
+Lumo u prozoru
+
+## window.lead
+
+Na Linuxu, macOS-u i Windowsu među aplikacijama je ikona s mačićem koja otvara Lumo u prozoru bez terminala. Uz razgovor možete vidjeti pregled stranice ili datoteke koju Lumo izradi. Sučelje je na engleskom.
+
+## window.alt
+
+Lijevo je razgovor s Lumom, a desno pregled web-stranice koju je Lumo izradio za pekarnicu.
+
+## window.cmd.icon
+
+Dodajte ikonu i uključite pokretanje u prozoru
+
+## window.cmd.gui
+
+Otvorite prozor za trenutnu mapu
+
+## window.cmd.move
+
+Premjestite ovaj razgovor iz terminala u prozor
+
+## window.cmd.remove
+
+Uklonite ikonu i vratite se u terminal
+
+## window.note
+
+Pri prvom pokretanju lumo-cli samo jednom pita želite li dodati ikonu. Kad otvorite Lumo putem ikone, radi u mapi `~/Lumo`. Prije prve poruke možete odabrati drugu mapu.
+
+## faq.terminal.question
+
+Mogu li koristiti lumo-cli bez terminala?
+
+## faq.terminal.answer
+
+Da. Nakon instalacije ikona otvara [Lumo u prozoru](#windowtitle). Za instalaciju alata lumo-cli još uvijek trebate pokrenuti instalacijsku naredbu ili jednom pokrenuti preuzetu izvršnu datoteku iz terminala.

@@ -399,7 +399,7 @@ Mit `lumo-cli --version` prüfst du die installierte Version, mit `lumo-cli upda
 
 ## nav.all
 
-[lumo-cli installieren](#installtitle) · [Erste Sitzung](#starttitle) · [Änderungsbeispiel](#exampletitle) · [Berechtigungen](#permissionstitle) · [Daten und Speicherung](#datatitle) · [Integrationen](#integrationstitle) · [Modelle und Kontingente](#quotatitle) · [Agentenvergleich](#benchmarktitle) · [FAQ](#faqtitle)
+[lumo-cli installieren](#installtitle) · [Erste Sitzung](#starttitle) · [Lumo im Fenster](#windowtitle) · [Änderungsbeispiel](#exampletitle) · [Berechtigungen](#permissionstitle) · [Daten und Speicherung](#datatitle) · [Integrationen](#integrationstitle) · [Modelle und Kontingente](#quotatitle) · [Agentenvergleich](#benchmarktitle) · [FAQ](#faqtitle)
 
 ## data.replay
 
@@ -884,3 +884,43 @@ Wie schneidet lumo-cli im Vergleich ab?
 ## faq.compare.answer
 
 Der [Benchmark](#benchmarktitle) vergleicht lumo-cli mit Claude Code, Codex und Lumo Code anhand derselben Aufgaben. Er zeigt die Bewertungen der einzelnen Juroren und die Ergebnisse je Aufgabe.
+
+## window.title
+
+Lumo im Fenster
+
+## window.lead
+
+Das Kätzchensymbol in deiner App-Übersicht öffnet Lumo unter Linux, macOS und Windows in einem Fenster ohne Terminal. Neben der Unterhaltung siehst du eine Vorschau der Seite oder Datei, die Lumo erstellt. Die Oberfläche ist auf Englisch.
+
+## window.alt
+
+Links ist die Unterhaltung mit Lumo zu sehen, rechts eine Vorschau der Webseite, die Lumo für eine Bäckerei erstellt hat.
+
+## window.cmd.icon
+
+Symbol hinzufügen und künftig im Fenster starten
+
+## window.cmd.gui
+
+Fenster für den aktuellen Ordner öffnen
+
+## window.cmd.move
+
+Unterhaltung aus dem Terminal ins Fenster verschieben
+
+## window.cmd.remove
+
+Symbol entfernen und wieder im Terminal starten
+
+## window.note
+
+Beim ersten Start fragt lumo-cli einmal, ob du das Symbol hinzufügen möchtest. Wenn du Lumo über das Symbol öffnest, arbeitet es im Ordner `~/Lumo`. Bevor du die erste Nachricht schickst, kannst du einen anderen Ordner auswählen.
+
+## faq.terminal.question
+
+Kann ich lumo-cli ohne Terminal nutzen?
+
+## faq.terminal.answer
+
+Ja. Nach der Installation öffnet das Symbol [Lumo im Fenster](#windowtitle). Um lumo-cli zu installieren, musst du weiterhin den Installationsbefehl ausführen oder das heruntergeladene Programm einmal im Terminal starten.

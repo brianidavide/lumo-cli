@@ -1,6 +1,6 @@
 # lumo-cli
 
-> lumo-cli je neoficiálny terminálový agent pre Proton Lumo. Číta a upravuje lokálne súbory, prehľadáva kód a web a spúšťa príkazy shellu pri písaní, výskume a vývoji. Môžete použiť plán Lumo alebo kľúč k API Lumo. Projekt je nezávislý a nie je prepojený so spoločnosťou Proton.
+> lumo-cli je neoficiálny terminálový agent pre Proton Lumo. Číta a upravuje lokálne súbory, prehľadáva kód a web a spúšťa príkazy shellu pri písaní, výskume a vývoji. Po inštalácii ikona s mačiatkom otvorí Lumo v okne bez terminálu. Môžete použiť plán Lumo alebo kľúč k API Lumo. Projekt je nezávislý a nie je prepojený so spoločnosťou Proton.
 
 CLI beží v Linuxe, macOS a vo Windows. V každej požiadavke na Lumo šifruje obsah správ. Definície nástrojov klienta sa prenášajú mimo zašifrovaného tela správy. Ak si vyberiete iného poskytovateľa, dostane bežný JSON bez šifrovania používaného v Lumo. V predvolenom nastavení ukladá CLI konverzácie po každom dokončenom kroku lokálne ako nešifrovaný JSON.
 

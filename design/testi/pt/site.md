@@ -399,7 +399,7 @@ Executa `lumo-cli --version` para ver a versão instalada ou `lumo-cli update --
 
 ## nav.all
 
-[Instalar lumo-cli](#installtitle) · [Primeira sessão](#starttitle) · [Exemplo de edição](#exampletitle) · [Permissões](#permissionstitle) · [Dados e armazenamento](#datatitle) · [Integrações](#integrationstitle) · [Modelos e quota](#quotatitle) · [Comparação de agentes](#benchmarktitle) · [FAQ](#faqtitle)
+[Instalar lumo-cli](#installtitle) · [Primeira sessão](#starttitle) · [Lumo numa janela](#windowtitle) · [Exemplo de edição](#exampletitle) · [Permissões](#permissionstitle) · [Dados e armazenamento](#datatitle) · [Integrações](#integrationstitle) · [Modelos e quota](#quotatitle) · [Comparação de agentes](#benchmarktitle) · [FAQ](#faqtitle)
 
 ## data.replay
 
@@ -884,3 +884,43 @@ Como se compara o lumo-cli?
 ## faq.compare.answer
 
 O [teste comparativo](#benchmarktitle) compara o lumo-cli com o Claude Code, o Codex e o Lumo Code nas mesmas tarefas. Apresenta as notas de cada avaliador e os resultados por tarefa.
+
+## window.title
+
+Lumo numa janela
+
+## window.lead
+
+Em Linux, macOS e Windows, o ícone do gatinho entre as tuas aplicações abre o Lumo numa janela sem recorrer ao terminal. Ao lado da conversa, podes pré-visualizar a página ou o ficheiro que o Lumo cria. A interface está em inglês.
+
+## window.alt
+
+À esquerda, a conversa com o Lumo. À direita, a pré-visualização da página web que o Lumo criou para uma padaria.
+
+## window.cmd.icon
+
+Adiciona ícone e predefine arranque em janela
+
+## window.cmd.gui
+
+Abre uma janela na pasta atual
+
+## window.cmd.move
+
+Move esta conversa para a janela
+
+## window.cmd.remove
+
+Remove o ícone e volta ao terminal
+
+## window.note
+
+No primeiro arranque, o lumo-cli pergunta uma única vez se queres adicionar o ícone. Quando abres o Lumo pelo ícone, ele trabalha na pasta `~/Lumo`. Podes escolher outra pasta antes de enviares a primeira mensagem.
+
+## faq.terminal.question
+
+Posso usar o lumo-cli sem terminal?
+
+## faq.terminal.answer
+
+Sim. Depois da instalação, o ícone abre o [Lumo numa janela](#windowtitle). Para instalar o lumo-cli, ainda precisas de um terminal para executar o comando de instalação ou abrir uma vez o executável descarregado.

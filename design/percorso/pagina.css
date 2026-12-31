@@ -35,6 +35,12 @@
 
 /* ---------- 2. prima sessione: i passi scorrono, il terminale resta e stampa il passo in vista ---------- */
 .avvio { display: grid; gap: var(--spazio-7); }
+.app { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spazio-6); }
+.app__testo { display: grid; gap: var(--spazio-4); max-width: var(--larghezza-lettura); }
+.app__testo p { margin: 0; }
+.app__nota { color: var(--colore-testo-debole); }
+.app__comandi .comandi { margin: 0; }
+.app__foto { display: block; width: 100%; height: auto; border: 1px solid var(--colore-bordo); border-radius: var(--raggio-finestra); }
 .passo { padding: var(--spazio-5) 0; border-top: var(--linea) solid var(--colore-bordo); }
 .passo .riga-comando, .passo .blocco-comandi { margin-bottom: var(--spazio-4); max-width: var(--larghezza-lettura); }
 .schermo--avvio { min-height: calc(15 * var(--interlinea-terminale) * 1em); }
@@ -181,6 +187,8 @@
 @media (min-width: 64rem) {
   .installa { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; }
   .avvio { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+  .app { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .app__foto { grid-column: 1 / -1; }
   .avvio__terminale { position: sticky; top: calc(var(--altezza-testata) + var(--spazio-5)); align-self: start; } /* sotto la testata fissa */
   .finestra--appesa { position: static; }
   .permessi { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }

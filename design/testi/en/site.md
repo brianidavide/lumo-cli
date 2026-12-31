@@ -28,7 +28,7 @@ Sections
 
 ## nav.all
 
-[Install lumo-cli](#installtitle) · [First session](#starttitle) · [Example edit](#exampletitle) · [Permissions](#permissionstitle) · [Data and storage](#datatitle) · [Integrations](#integrationstitle) · [Models and quota](#quotatitle) · [Agent benchmark](#benchmarktitle) · [FAQ](#faqtitle)
+[Install lumo-cli](#installtitle) · [First session](#starttitle) · [Lumo in a window](#windowtitle) · [Example edit](#exampletitle) · [Permissions](#permissionstitle) · [Data and storage](#datatitle) · [Integrations](#integrationstitle) · [Models and quota](#quotatitle) · [Agent benchmark](#benchmarktitle) · [FAQ](#faqtitle)
 
 ## nav.language
 
@@ -868,3 +868,43 @@ How does lumo-cli compare?
 ## faq.compare.answer
 
 The [benchmark](#benchmarktitle) compares lumo-cli with Claude Code, Codex and Lumo Code on the same tasks. It gives each judge’s grades and the results by task.
+
+## window.title
+
+Lumo in a window
+
+## window.lead
+
+On Linux, macOS and Windows, the kitten icon in your apps opens Lumo in a window without a terminal. Beside the conversation, you can preview the page or file Lumo creates. The interface is in English.
+
+## window.alt
+
+On the left is the conversation with Lumo. On the right is a preview of the page Lumo made for a bakery.
+
+## window.cmd.icon
+
+Add icon, open a window by default
+
+## window.cmd.gui
+
+Open a window for the current folder
+
+## window.cmd.move
+
+Move this terminal conversation to the window
+
+## window.cmd.remove
+
+Remove icon, start in the terminal again
+
+## window.note
+
+On first launch, lumo-cli asks once whether to add the icon. When you open Lumo from the icon, it works in `~/Lumo`. You can choose another folder before your first message.
+
+## faq.terminal.question
+
+Can I use lumo-cli without a terminal?
+
+## faq.terminal.answer
+
+Yes. After installation, the icon opens [Lumo in a window](#windowtitle). For installation, you still need a terminal to run the install command or start the downloaded executable once.

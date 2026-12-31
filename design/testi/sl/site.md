@@ -399,7 +399,7 @@ Z ukazom `lumo-cli --version` preverite nameščeno različico, z ukazom `lumo-c
 
 ## nav.all
 
-[Namestitev lumo-cli](#installtitle) · [Prva seja](#starttitle) · [Primer urejanja](#exampletitle) · [Dovoljenja](#permissionstitle) · [Podatki in shranjevanje](#datatitle) · [Povezave](#integrationstitle) · [Modeli in kvote](#quotatitle) · [Primerjava agentov](#benchmarktitle) · [Pogosta vprašanja](#faqtitle)
+[Namestitev lumo-cli](#installtitle) · [Prva seja](#starttitle) · [Lumo v oknu](#windowtitle) · [Primer urejanja](#exampletitle) · [Dovoljenja](#permissionstitle) · [Podatki in shranjevanje](#datatitle) · [Povezave](#integrationstitle) · [Modeli in kvote](#quotatitle) · [Primerjava agentov](#benchmarktitle) · [Pogosta vprašanja](#faqtitle)
 
 ## data.replay
 
@@ -884,3 +884,43 @@ Kako se odreže med drugimi agenti?
 ## faq.compare.answer
 
 [Preizkus](#benchmarktitle) primerja lumo-cli z agenti Claude Code, Codex in Lumo Code pri istih nalogah. Prikazuje ocene vsakega ocenjevalca in rezultate po nalogah.
+
+## window.title
+
+Lumo v oknu
+
+## window.lead
+
+V sistemih Linux, macOS in Windows ikona z muckom med aplikacijami odpre Lumo v oknu brez terminala. Ob pogovoru si lahko ogledate predogled strani ali datoteke, ki jo ustvari Lumo. Uporabniški vmesnik je v angleščini.
+
+## window.alt
+
+Na levi je pogovor z Lumom, na desni pa predogled spletne strani, ki jo je Lumo izdelal za pekarno.
+
+## window.cmd.icon
+
+Dodajte ikono za privzeti zagon v oknu
+
+## window.cmd.gui
+
+Odprite okno za trenutno mapo
+
+## window.cmd.move
+
+Premaknite pogovor iz terminala v okno
+
+## window.cmd.remove
+
+Odstranite ikono in spet zaganjajte v terminalu
+
+## window.note
+
+Ob prvem zagonu vas lumo-cli enkrat vpraša, ali želite dodati ikono. Ko odprete Lumo prek ikone, deluje v mapi `~/Lumo`. Preden pošljete prvo sporočilo, lahko izberete drugo mapo.
+
+## faq.terminal.question
+
+Ali lahko lumo-cli uporabljam brez terminala?
+
+## faq.terminal.answer
+
+Da. Po namestitvi ikona odpre [Lumo v oknu](#windowtitle). Za namestitev lumo-cli morate še vedno izvesti namestitveni ukaz ali preneseni program enkrat zagnati iz terminala.

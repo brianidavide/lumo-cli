@@ -399,7 +399,7 @@ Is-CLI tuża macOS Keychain jew Linux Secret Service meta jkunu disponibbli. Fuq
 
 ## nav.all
 
-[Installa lumo-cli](#installtitle) · [L-ewwel sessjoni](#starttitle) · [Eżempju ta’ bidla](#exampletitle) · [Permessi](#permissionstitle) · [Data u ħżin](#datatitle) · [Integrazzjonijiet](#integrationstitle) · [Mudelli u kwota](#quotatitle) · [Tqabbil tal-aġenti](#benchmarktitle) · [Mistoqsijiet frekwenti](#faqtitle)
+[Installa lumo-cli](#installtitle) · [L-ewwel sessjoni](#starttitle) · [Lumo f’tieqa](#windowtitle) · [Eżempju ta’ bidla](#exampletitle) · [Permessi](#permissionstitle) · [Data u ħżin](#datatitle) · [Integrazzjonijiet](#integrationstitle) · [Mudelli u kwota](#quotatitle) · [Tqabbil tal-aġenti](#benchmarktitle) · [Mistoqsijiet frekwenti](#faqtitle)
 
 ## data.replay
 
@@ -884,3 +884,43 @@ Kif jitqabbel lumo-cli mal-aġenti l-oħra?
 ## faq.compare.answer
 
 It-[test komparattiv](#benchmarktitle) iqabbel lil lumo-cli ma’ Claude Code, Codex u Lumo Code fuq l-istess kompiti. Juri l-marki ta’ kull evalwatur u r-riżultati għal kull kompitu.
+
+## window.title
+
+Lumo f’tieqa
+
+## window.lead
+
+Fuq Linux, macOS u Windows, l-ikona tal-qattus żgħir fost l-apps tiegħek tiftaħ lil Lumo f’tieqa mingħajr terminal. Ħdejn il-konversazzjoni tista’ tara dehra minn qabel tal-paġna jew tal-fajl li joħloq Lumo. L-interfaċċa hi bl-Ingliż.
+
+## window.alt
+
+Fuq ix-xellug hemm il-konversazzjoni ma’ Lumo. Fuq il-lemin hemm dehra minn qabel tal-paġna web li Lumo ħoloq għal forn.
+
+## window.cmd.icon
+
+Żid ikona biex tibda f’tieqa b’mod prestabbilit
+
+## window.cmd.gui
+
+Iftaħ tieqa mill-fowlder li qiegħed fih
+
+## window.cmd.move
+
+Mexxi din il-konversazzjoni għat-tieqa
+
+## window.cmd.remove
+
+Neħħi l-ikona u erġa’ lura fit-terminal
+
+## window.note
+
+L-ewwel darba li tħaddem lumo-cli, jistaqsik darba biss jekk tridx iżżid l-ikona. Meta tiftaħ lil Lumo mill-ikona, jaħdem fil-fowlder `~/Lumo`. Tista’ tagħżel fowlder ieħor qabel tibgħat l-ewwel messaġġ.
+
+## faq.terminal.question
+
+Nista’ nuża lumo-cli mingħajr terminal?
+
+## faq.terminal.answer
+
+Iva. Wara l-installazzjoni, l-ikona tiftaħ [lil Lumo f’tieqa](#windowtitle). Biex tinstalla lumo-cli, għad trid tuża terminal biex tħaddem il-kmand tal-installazzjoni jew tħaddem darba l-fajl eżegwibbli li niżżilt.

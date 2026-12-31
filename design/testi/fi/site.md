@@ -399,7 +399,7 @@ Tarkista asennettu versio komennolla `lumo-cli --version` ja uudempien julkaisuj
 
 ## nav.all
 
-[Asenna lumo-cli](#installtitle) · [Ensimmäinen istunto](#starttitle) · [Esimerkkimuokkaus](#exampletitle) · [Käyttöoikeudet](#permissionstitle) · [Tiedot ja tallennus](#datatitle) · [Integraatiot](#integrationstitle) · [Mallit ja kiintiö](#quotatitle) · [Agenttien vertailu](#benchmarktitle) · [UKK](#faqtitle)
+[Asenna lumo-cli](#installtitle) · [Ensimmäinen istunto](#starttitle) · [Lumo omassa ikkunassa](#windowtitle) · [Esimerkkimuokkaus](#exampletitle) · [Käyttöoikeudet](#permissionstitle) · [Tiedot ja tallennus](#datatitle) · [Integraatiot](#integrationstitle) · [Mallit ja kiintiö](#quotatitle) · [Agenttien vertailu](#benchmarktitle) · [UKK](#faqtitle)
 
 ## data.replay
 
@@ -884,3 +884,43 @@ Miten lumo-cli pärjää vertailussa?
 ## faq.compare.answer
 
 [Vertailussa](#benchmarktitle) lumo-cli, Claude Code, Codex ja Lumo Code suorittavat samat tehtävät. Vertailu näyttää kunkin arvioijan antamat arvosanat ja tehtäväkohtaiset tulokset.
+
+## window.title
+
+Lumo omassa ikkunassa
+
+## window.lead
+
+Linuxissa, macOS:ssä ja Windowsissa sovellusten joukossa oleva kissanpentukuvake avaa Lumon omaan ikkunaan ilman päätettä. Keskustelun vieressä näet esikatselun Lumon luomasta sivusta tai tiedostosta. Käyttöliittymä on englanninkielinen.
+
+## window.alt
+
+Vasemmalla näkyy keskustelu Lumon kanssa ja oikealla esikatselu verkkosivusta, jonka Lumo teki leipomolle.
+
+## window.cmd.icon
+
+Lisää kuvake ja käynnistä jatkossa ikkunassa
+
+## window.cmd.gui
+
+Avaa ikkuna nykyistä kansiota varten
+
+## window.cmd.move
+
+Siirrä päätteen keskustelu ikkunaan
+
+## window.cmd.remove
+
+Poista kuvake ja käynnistä taas päätteessä
+
+## window.note
+
+Ensimmäisellä käynnistyskerralla lumo-cli kysyy kerran, haluatko lisätä kuvakkeen. Kun avaat Lumon kuvakkeesta, se käyttää kansiota `~/Lumo`. Voit valita toisen kansion ennen kuin lähetät ensimmäisen viestisi.
+
+## faq.terminal.question
+
+Voinko käyttää lumo-cli:tä ilman päätettä?
+
+## faq.terminal.answer
+
+Kyllä. Asennuksen jälkeen kuvake avaa [Lumon omaan ikkunaan](#windowtitle). Asenna lumo-cli suorittamalla asennuskomento tai käynnistämällä ladattu ohjelma kerran päätteestä.

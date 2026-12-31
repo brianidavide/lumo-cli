@@ -1,6 +1,6 @@
 # lumo-cli
 
-> lumo-cli on Proton Lumo mitteametlik terminaliagent kirjutamiseks, uurimistööks ja arenduseks. See loeb ja muudab kohalikke faile, otsib koodist ja veebist ning täidab shellikäske. Kasuta Lumo paketti või Lumo API-võtit. Projekt on sõltumatu ega ole Protoniga seotud.
+> lumo-cli on Proton Lumo mitteametlik terminaliagent kirjutamiseks, uurimistööks ja arenduseks. See loeb ja muudab kohalikke faile, otsib koodist ja veebist ning täidab shellikäske. Pärast paigaldamist avab kassipoja ikoon Lumo aknas ilma terminalita. Kasuta Lumo paketti või Lumo API-võtit. Projekt on sõltumatu ega ole Protoniga seotud.
 
 Käsureaprogramm töötab Linuxis, macOS-is ja Windowsis. See krüptib iga Lumole saadetava päringu sõnumisisu. Kliendi tööriistade kirjeldused saadetakse väljaspool krüptitud sõnumikeha. Kui valid teise teenusepakkuja, saab ta andmed tavalise JSON-ina ilma Lumo krüptimiseta. Vaikimisi salvestab käsureaprogramm vestluse iga sammu lõpus kohalikus arvutis krüptimata JSON-ina.
 

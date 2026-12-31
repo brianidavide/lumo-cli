@@ -399,7 +399,7 @@ Voer `lumo-cli --version` uit om de geïnstalleerde versie te zien of `lumo-cli 
 
 ## nav.all
 
-[lumo-cli installeren](#installtitle) · [Eerste sessie](#starttitle) · [Voorbeeldwijziging](#exampletitle) · [Machtigingen](#permissionstitle) · [Gegevens en opslag](#datatitle) · [Koppelingen](#integrationstitle) · [Modellen en quota](#quotatitle) · [Benchmark voor agenten](#benchmarktitle) · [FAQ](#faqtitle)
+[lumo-cli installeren](#installtitle) · [Eerste sessie](#starttitle) · [Lumo in een venster](#windowtitle) · [Voorbeeldwijziging](#exampletitle) · [Machtigingen](#permissionstitle) · [Gegevens en opslag](#datatitle) · [Koppelingen](#integrationstitle) · [Modellen en quota](#quotatitle) · [Benchmark voor agenten](#benchmarktitle) · [FAQ](#faqtitle)
 
 ## data.replay
 
@@ -884,3 +884,43 @@ Hoe scoort lumo-cli tegenover andere agenten?
 ## faq.compare.answer
 
 De [benchmark](#benchmarktitle) vergelijkt lumo-cli met Claude Code, Codex en Lumo Code op dezelfde taken. Je ziet de cijfers van elke beoordelaar en de resultaten per taak.
+
+## window.title
+
+Lumo in een venster
+
+## window.lead
+
+Het pictogram van een katje tussen je apps opent Lumo op Linux, macOS en Windows in een venster zonder terminal. Naast het gesprek zie je een voorbeeld van de pagina of het bestand dat Lumo maakt. De interface is in het Engels.
+
+## window.alt
+
+Links staat het gesprek met Lumo en rechts zie je een voorbeeld van de webpagina die Lumo voor een bakkerij heeft gemaakt.
+
+## window.cmd.icon
+
+Pictogram toevoegen, voortaan in een venster starten
+
+## window.cmd.gui
+
+Venster openen voor de huidige map
+
+## window.cmd.move
+
+Dit gesprek naar het venster verplaatsen
+
+## window.cmd.remove
+
+Pictogram verwijderen, weer in de terminal starten
+
+## window.note
+
+De eerste keer dat je lumo-cli start, vraagt het programma één keer of je het pictogram wilt toevoegen. Als je Lumo via het pictogram opent, werkt het in de map `~/Lumo`. Je kunt een andere map kiezen voordat je je eerste bericht verstuurt.
+
+## faq.terminal.question
+
+Kan ik lumo-cli zonder terminal gebruiken?
+
+## faq.terminal.answer
+
+Ja. Na de installatie opent het pictogram [Lumo in een venster](#windowtitle). Om lumo-cli te installeren, moet je nog wel de installatieopdracht uitvoeren of het gedownloade programma één keer vanuit een terminal starten.

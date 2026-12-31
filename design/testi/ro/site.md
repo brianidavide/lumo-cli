@@ -399,7 +399,7 @@ Rulează `lumo-cli --version` pentru a vedea versiunea instalată sau `lumo-cli 
 
 ## nav.all
 
-[Instalează lumo-cli](#installtitle) · [Prima sesiune](#starttitle) · [Exemplu de modificare](#exampletitle) · [Permisiuni](#permissionstitle) · [Date și stocare](#datatitle) · [Integrări](#integrationstitle) · [Modele și cote](#quotatitle) · [Evaluarea agenților](#benchmarktitle) · [Întrebări frecvente](#faqtitle)
+[Instalează lumo-cli](#installtitle) · [Prima sesiune](#starttitle) · [Lumo într-o fereastră](#windowtitle) · [Exemplu de modificare](#exampletitle) · [Permisiuni](#permissionstitle) · [Date și stocare](#datatitle) · [Integrări](#integrationstitle) · [Modele și cote](#quotatitle) · [Evaluarea agenților](#benchmarktitle) · [Întrebări frecvente](#faqtitle)
 
 ## data.replay
 
@@ -884,3 +884,43 @@ Cum se compară cu alți agenți?
 ## faq.compare.answer
 
 [Testul comparativ](#benchmarktitle) evaluează lumo-cli, Claude Code, Codex și Lumo Code pe aceleași sarcini. Prezintă notele fiecărui evaluator și rezultatele pe sarcini.
+
+## window.title
+
+Lumo într-o fereastră
+
+## window.lead
+
+Pe Linux, macOS și Windows, pictograma cu pisoiul din lista de aplicații deschide Lumo într-o fereastră, fără terminal. Lângă conversație, poți vedea o previzualizare a paginii sau a fișierului creat de Lumo. Interfața este în limba engleză.
+
+## window.alt
+
+În stânga, conversația cu Lumo. În dreapta, o previzualizare a paginii web pe care Lumo a creat-o pentru o brutărie.
+
+## window.cmd.icon
+
+Adaugă pictograma și setează pornirea în fereastră
+
+## window.cmd.gui
+
+Deschide o fereastră în directorul curent
+
+## window.cmd.move
+
+Mută această conversație în fereastră
+
+## window.cmd.remove
+
+Elimină pictograma și revino la terminal
+
+## window.note
+
+La prima pornire, lumo-cli te întreabă o singură dată dacă vrei să adaugi pictograma. Când pornești Lumo de la pictogramă, acesta lucrează în `~/Lumo`. Poți alege alt director înainte de a trimite primul mesaj.
+
+## faq.terminal.question
+
+Pot folosi lumo-cli fără terminal?
+
+## faq.terminal.answer
+
+Da. După instalare, pictograma deschide [Lumo într-o fereastră](#windowtitle). Pentru a instala lumo-cli, ai nevoie în continuare de un terminal, de unde rulezi comanda de instalare sau pornești o dată executabilul descărcat.

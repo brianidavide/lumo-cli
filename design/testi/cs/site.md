@@ -399,7 +399,7 @@ Nainstalovanou verzi zjistíte příkazem `lumo-cli --version`. Dostupnost nově
 
 ## nav.all
 
-[Instalace lumo-cli](#installtitle) · [První relace](#starttitle) · [Příklad úpravy](#exampletitle) · [Oprávnění](#permissionstitle) · [Data a úložiště](#datatitle) · [Integrace](#integrationstitle) · [Modely a kvóty](#quotatitle) · [Srovnání agentů](#benchmarktitle) · [Časté dotazy](#faqtitle)
+[Instalace lumo-cli](#installtitle) · [První relace](#starttitle) · [Lumo v okně](#windowtitle) · [Příklad úpravy](#exampletitle) · [Oprávnění](#permissionstitle) · [Data a úložiště](#datatitle) · [Integrace](#integrationstitle) · [Modely a kvóty](#quotatitle) · [Srovnání agentů](#benchmarktitle) · [Časté dotazy](#faqtitle)
 
 ## data.replay
 
@@ -884,3 +884,43 @@ Jak obstojí lumo-cli ve srovnání?
 ## faq.compare.answer
 
 [Srovnávací test](#benchmarktitle) porovnává lumo-cli, Claude Code, Codex a Lumo Code na stejných úlohách. Uvádí známky jednotlivých hodnotitelů i výsledky podle úloh.
+
+## window.title
+
+Lumo v okně
+
+## window.lead
+
+V Linuxu, macOS a Windows spustíte Lumo v okně bez terminálu ikonou s kotětem mezi aplikacemi. Vedle konverzace se zobrazí náhled stránky nebo souboru, který Lumo vytvoří. Rozhraní je v angličtině.
+
+## window.alt
+
+Vlevo je konverzace s Lumo, vpravo náhled webové stránky, kterou Lumo vytvořilo pro pekárnu.
+
+## window.cmd.icon
+
+Přidat ikonu a nastavit okno jako výchozí
+
+## window.cmd.gui
+
+Otevřít okno pro aktuální složku
+
+## window.cmd.move
+
+Přesunout tuto konverzaci z terminálu do okna
+
+## window.cmd.remove
+
+Odebrat ikonu a vrátit se k terminálu
+
+## window.note
+
+Při prvním spuštění se lumo-cli jednou zeptá, zda má přidat ikonu. Po spuštění z ikony pracuje Lumo ve složce `~/Lumo`. Než odešlete první zprávu, můžete zvolit jinou složku.
+
+## faq.terminal.question
+
+Lze lumo-cli používat bez terminálu?
+
+## faq.terminal.answer
+
+Ano. Po instalaci ikona otevře [Lumo v okně](#windowtitle). K instalaci lumo-cli je stále potřeba zadat instalační příkaz nebo jednou spustit stažený spustitelný soubor z terminálu.

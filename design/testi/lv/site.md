@@ -399,7 +399,7 @@ Izpildiet `lumo-cli --version`, lai uzzinātu instalēto versiju, vai `lumo-cli 
 
 ## nav.all
 
-[Instalēt lumo-cli](#installtitle) · [Pirmā sesija](#starttitle) · [Labojuma piemērs](#exampletitle) · [Atļaujas](#permissionstitle) · [Dati un glabāšana](#datatitle) · [Integrācija](#integrationstitle) · [Modeļi un kvota](#quotatitle) · [Aģentu salīdzinājums](#benchmarktitle) · [BUJ](#faqtitle)
+[Instalēt lumo-cli](#installtitle) · [Pirmā sesija](#starttitle) · [Lumo atsevišķā logā](#windowtitle) · [Labojuma piemērs](#exampletitle) · [Atļaujas](#permissionstitle) · [Dati un glabāšana](#datatitle) · [Integrācija](#integrationstitle) · [Modeļi un kvota](#quotatitle) · [Aģentu salīdzinājums](#benchmarktitle) · [BUJ](#faqtitle)
 
 ## data.replay
 
@@ -884,3 +884,43 @@ Kā lumo-cli veicas salīdzinājumā ar citiem?
 ## faq.compare.answer
 
 [Salīdzinošajā testā](#benchmarktitle) lumo-cli salīdzina ar Claude Code, Codex un Lumo Code, visiem dodot vienādus uzdevumus. Tajā norādīti katra vērtētāja piešķirtie punkti un katra uzdevuma rezultāti.
+
+## window.title
+
+Lumo atsevišķā logā
+
+## window.lead
+
+Linux, macOS un Windows lietotņu sarakstā ir ikona ar kaķēnu, kas atver Lumo atsevišķā logā bez termināļa. Blakus sarunai varat priekšskatīt Lumo izveidoto lapu vai failu. Saskarne ir angļu valodā.
+
+## window.alt
+
+Kreisajā pusē ir saruna ar Lumo, bet labajā pusē – priekšskatījums tīmekļa lapai, ko Lumo izveidoja maiznīcai.
+
+## window.cmd.icon
+
+Pievienojiet ikonu, lai Lumo turpmāk atvērtos logā
+
+## window.cmd.gui
+
+Atveriet logu darbam pašreizējā mapē
+
+## window.cmd.move
+
+Pārvietojiet šo sarunu no termināļa uz logu
+
+## window.cmd.remove
+
+Noņemiet ikonu un atgriezieties terminālī
+
+## window.note
+
+Pirmajā palaišanas reizē lumo-cli vienreiz jautā, vai pievienot ikonu. Palaižot Lumo ar ikonu, tas strādā mapē `~/Lumo`. Pirms pirmā ziņojuma varat izvēlēties citu mapi.
+
+## faq.terminal.question
+
+Vai varu izmantot lumo-cli bez termināļa?
+
+## faq.terminal.answer
+
+Jā. Pēc instalēšanas ikona atver [Lumo atsevišķā logā](#windowtitle). Lai instalētu lumo-cli, joprojām jāizpilda instalēšanas komanda vai vienreiz no termināļa jāpalaiž lejupielādētais izpildfails.
