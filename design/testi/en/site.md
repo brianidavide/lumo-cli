@@ -881,9 +881,21 @@ On Linux, macOS and Windows, the kitten icon in your apps opens Lumo in a window
 
 On the left is the conversation with Lumo. On the right is a preview of the page Lumo made for a bakery.
 
-## window.cmd.icon
+## window.fig.ask
 
-Add icon, open a window by default
+Lumo asks before it changes a file
+
+## window.fig.changes
+
+Every changed line, with undo
+
+## window.fig.dark
+
+The dark theme
+
+## window.fig.start
+
+The first time, a question about the icon
 
 ## window.cmd.gui
 
@@ -893,13 +905,9 @@ Open a window for the current folder
 
 Move this terminal conversation to the window
 
-## window.cmd.remove
-
-Remove icon, start in the terminal again
-
 ## window.note
 
-On first launch, lumo-cli asks once whether to add the icon. When you open Lumo from the icon, it works in `~/Lumo`. You can choose another folder before your first message.
+On first launch, lumo-cli asks once whether to add the icon. When you open Lumo from the icon, it works in `~/Lumo`. You can choose another folder before your first message. You can add or remove it later in **View**.
 
 ## faq.terminal.question
 

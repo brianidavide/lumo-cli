@@ -897,9 +897,21 @@ Sous Linux, macOS et Windows, l’icône du chaton parmi vos applications ouvre 
 
 À gauche, la conversation avec Lumo. À droite, un aperçu de la page web que Lumo a créée pour une boulangerie.
 
-## window.cmd.icon
+## window.fig.ask
 
-Ajouter l’icône pour démarrer désormais en fenêtre
+Lumo demande avant de modifier un fichier
+
+## window.fig.changes
+
+Chaque ligne modifiée, avec un bouton d’annulation
+
+## window.fig.dark
+
+Le thème sombre
+
+## window.fig.start
+
+La première fois, une question sur l’icône
 
 ## window.cmd.gui
 
@@ -909,13 +921,9 @@ Ouvrir une fenêtre dans le répertoire courant
 
 Déplacer cette conversation dans la fenêtre
 
-## window.cmd.remove
-
-Retirer l’icône et revenir au terminal
-
 ## window.note
 
-Au premier lancement, lumo-cli vous demande une seule fois si vous souhaitez ajouter l’icône. Quand vous lancez Lumo depuis l’icône, il travaille dans `~/Lumo`. Vous pouvez choisir un autre répertoire avant d’envoyer votre premier message.
+Au premier lancement, lumo-cli vous demande une seule fois si vous souhaitez ajouter l’icône. Quand vous lancez Lumo depuis l’icône, il travaille dans `~/Lumo`. Vous pouvez choisir un autre répertoire avant d’envoyer votre premier message. Vous pourrez l’ajouter ou la retirer plus tard dans **View**.
 
 ## faq.terminal.question
 

@@ -103,8 +103,8 @@ Usage:
   lumo-cli mcp enable|disable <name>  Turn a server on or off;  mcp tools <name>: its tools
   lumo-cli auth status --json       Machine-readable sign-in check
   lumo-cli [options] [prompt]       Interactive session (prompt optional)
-  lumo-cli gui [options]            The same session in a window of its own (/gui moves an open one there)
-  lumo-cli icon [remove]            Add lumo-cli to your applications, with its icon (it opens the window); or remove it
+  lumo-cli gui [options]            The same session in a window of its own (/gui moves an open one there).
+                                    View, in the window, adds lumo-cli to your applications or removes it
   lumo-cli -p "prompt" [options]    Run one prompt and exit
 
 Options:
@@ -792,6 +792,8 @@ async function runWindow(opts: Options, given?: Agent, fromIcon = false): Promis
             fromIcon,
             say: (text) => void process.stdout.write(dim(text)),
             saveAlwaysOpen: async (on) => void (await setWindow(on)),
+            // Once, here or in the terminal; a conversation already begun has no first screen to ask on.
+            offerIcon: async () => !given && !opts.resume && !(await hasLauncher()) && (await firstMention()),
             another: async (cwd) => {
                 await mcpHub?.close();
                 mcpHub = undefined; // its servers were started for the other folder
@@ -843,7 +845,7 @@ async function makeIcon(): Promise<void> {
         await setWindow(true);
         process.stdout.write(`${ICON_WHERE[process.platform] ?? 'Look for the kitten icon in your applications menu.'}\n`);
     } catch (error) {
-        process.stdout.write(yellow(`Could not add the icon (${(error as Error).message}). To try again, type lumo-cli icon.\n`));
+        process.stdout.write(yellow(`Could not add the icon (${(error as Error).message}). To try again, run lumo-cli gui and open View.\n`));
     }
 }
 
@@ -857,7 +859,7 @@ async function wantsWindow(): Promise<boolean> {
     });
     rl.close();
     if (!/^\s*(y|yes|s|si|sì)\s*$/i.test(a)) {
-        process.stdout.write('To add the icon later, type lumo-cli icon in this terminal.\n');
+        process.stdout.write('To add the icon later, run lumo-cli gui and open View.\n');
         return false;
     }
     await makeIcon();
@@ -1964,6 +1966,7 @@ async function main(): Promise<void> {
         return;
     }
     if (first === 'status') return cmdStatus();
+    // Before 0.23.1 the icon had a command of its own: `gui` and View do it now, and this still answers.
     if (first === 'icon') {
         if (rest[0] === 'remove') {
             await setWindow(false);

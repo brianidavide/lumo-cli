@@ -897,9 +897,21 @@ Linuxissa, macOS:ssä ja Windowsissa sovellusten joukossa oleva kissanpentukuvak
 
 Vasemmalla näkyy keskustelu Lumon kanssa ja oikealla esikatselu verkkosivusta, jonka Lumo teki leipomolle.
 
-## window.cmd.icon
+## window.fig.ask
 
-Lisää kuvake ja käynnistä jatkossa ikkunassa
+Lumo kysyy ennen kuin se muuttaa tiedostoa
+
+## window.fig.changes
+
+Jokainen muutettu rivi ja kumoamispainike
+
+## window.fig.dark
+
+Tumma teema
+
+## window.fig.start
+
+Ensimmäisellä kerralla kysymys kuvakkeesta
 
 ## window.cmd.gui
 
@@ -909,13 +921,9 @@ Avaa ikkuna nykyistä kansiota varten
 
 Siirrä päätteen keskustelu ikkunaan
 
-## window.cmd.remove
-
-Poista kuvake ja käynnistä taas päätteessä
-
 ## window.note
 
-Ensimmäisellä käynnistyskerralla lumo-cli kysyy kerran, haluatko lisätä kuvakkeen. Kun avaat Lumon kuvakkeesta, se käyttää kansiota `~/Lumo`. Voit valita toisen kansion ennen kuin lähetät ensimmäisen viestisi.
+Ensimmäisellä käynnistyskerralla lumo-cli kysyy kerran, haluatko lisätä kuvakkeen. Kun avaat Lumon kuvakkeesta, se käyttää kansiota `~/Lumo`. Voit valita toisen kansion ennen kuin lähetät ensimmäisen viestisi. Voit lisätä tai poistaa sen myöhemmin kohdassa **View**.
 
 ## faq.terminal.question
 

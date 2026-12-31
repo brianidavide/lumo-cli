@@ -897,9 +897,21 @@ Linux, macOS ir Windows sistemose tarp programų rasite piktogramą su kačiuku,
 
 Kairėje matyti pokalbis su Lumo, dešinėje – kepyklai Lumo sukurto tinklalapio peržiūra.
 
-## window.cmd.icon
+## window.fig.ask
 
-Pridėkite piktogramą ir nustatykite numatytąjį paleidimą lange
+Lumo klausia prieš keisdamas failą
+
+## window.fig.changes
+
+Kiekviena pakeista eilutė su atšaukimo mygtuku
+
+## window.fig.dark
+
+Tamsioji tema
+
+## window.fig.start
+
+Pirmą kartą – klausimas dėl piktogramos
 
 ## window.cmd.gui
 
@@ -909,13 +921,9 @@ Atverkite langą darbui dabartiniame aplanke
 
 Perkelkite šį pokalbį iš terminalo į langą
 
-## window.cmd.remove
-
-Pašalinkite piktogramą ir grįžkite į terminalą
-
 ## window.note
 
-Ar pridėti piktogramą, lumo-cli paklausia tik pirmą kartą paleidus. Paleidus iš piktogramos, Lumo dirba aplanke `~/Lumo`. Prieš išsiųsdami pirmąją žinutę galite pasirinkti kitą aplanką.
+Ar pridėti piktogramą, lumo-cli paklausia tik pirmą kartą paleidus. Paleidus iš piktogramos, Lumo dirba aplanke `~/Lumo`. Prieš išsiųsdami pirmąją žinutę galite pasirinkti kitą aplanką. Vėliau ją galite pridėti arba pašalinti meniu **View**.
 
 ## faq.terminal.question
 

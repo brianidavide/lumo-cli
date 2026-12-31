@@ -897,9 +897,21 @@ Linuxis, macOS-is ja Windowsis avab rakenduste seas olev kassipoja ikoon Lumo ak
 
 Vasakul on vestlus Lumoga, paremal Lumo loodud pagariäri veebilehe eelvaade.
 
-## window.cmd.icon
+## window.fig.ask
 
-Lisa ikoon ja käivita edaspidi aknas
+Lumo küsib enne faili muutmist luba
+
+## window.fig.changes
+
+Kõik muudetud read koos tagasivõtmise nupuga
+
+## window.fig.dark
+
+Tume kujundus
+
+## window.fig.start
+
+Esimesel korral küsimus ikooni kohta
 
 ## window.cmd.gui
 
@@ -909,13 +921,9 @@ Ava praeguse kausta jaoks aken
 
 Vii vestlus terminalist aknasse
 
-## window.cmd.remove
-
-Eemalda ikoon ja käivita taas terminalis
-
 ## window.note
 
-Esimesel käivitamisel küsib lumo-cli ühe korra, kas soovid ikooni lisada. Kui avad Lumo ikooni kaudu, töötab see kaustas `~/Lumo`. Enne esimese sõnumi saatmist saad valida teise kausta.
+Esimesel käivitamisel küsib lumo-cli ühe korra, kas soovid ikooni lisada. Kui avad Lumo ikooni kaudu, töötab see kaustas `~/Lumo`. Enne esimese sõnumi saatmist saad valida teise kausta. Saad selle hiljem lisada või eemaldada menüüs **View**.
 
 ## faq.terminal.question
 

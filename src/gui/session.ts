@@ -214,7 +214,7 @@ export class GuiSession {
                 ...(this.opts.provider ? { provider: this.opts.provider } : {}),
                 ...(undo ? { undo: { name: this.name(undo.path), removes: undo.removes } } : {}),
                 ...(redo ? { redo: { name: this.name(redo.path), creates: redo.creates } } : {}),
-                prefs: this.opts.prefs,
+                prefs: { ...this.opts.prefs }, // a copy: push() compares it with the one sent before
                 folders: this.opts.folders ?? [],
             },
         });
@@ -471,6 +471,8 @@ export class GuiSession {
                 await this.opts.saveAlwaysOpen(Boolean(c.alwaysOpen));
                 prefs.alwaysOpen = Boolean(c.alwaysOpen);
             }
+            // Chosen here or in View, or refused: either way it is answered.
+            if (c.alwaysOpen !== undefined || c.offerIcon === false) prefs.offerIcon = false;
             if (c.view !== undefined) {
                 prefs.view = cleanView(c.view);
                 await this.opts.saveView(prefs.view);

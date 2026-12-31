@@ -897,9 +897,21 @@ På Linux, macOS og Windows åbner ikonet med killingen blandt dine apps Lumo i 
 
 Til venstre ses samtalen med Lumo og til højre en forhåndsvisning af den webside, Lumo har lavet til et bageri.
 
-## window.cmd.icon
+## window.fig.ask
 
-Tilføj ikonet, start fremover i et vindue
+Lumo spørger, før det ændrer en fil
+
+## window.fig.changes
+
+Hver ændret linje, med mulighed for at fortryde
+
+## window.fig.dark
+
+Det mørke tema
+
+## window.fig.start
+
+Første gang: spørgsmålet om ikonet
 
 ## window.cmd.gui
 
@@ -909,13 +921,9 @@ Tilføj ikonet, start fremover i et vindue
 
 Flyt samtalen fra terminalen til vinduet
 
-## window.cmd.remove
-
-Fjern ikonet, start igen i terminalen
-
 ## window.note
 
-Første gang du starter lumo-cli, spørger programmet én gang, om du vil tilføje ikonet. Når du åbner Lumo fra ikonet, arbejder det i mappen `~/Lumo`. Du kan vælge en anden mappe, før du sender din første besked.
+Første gang du starter lumo-cli, spørger programmet én gang, om du vil tilføje ikonet. Når du åbner Lumo fra ikonet, arbejder det i mappen `~/Lumo`. Du kan vælge en anden mappe, før du sender din første besked. Du kan tilføje eller fjerne det senere under **View**.
 
 ## faq.terminal.question
 
