@@ -201,6 +201,8 @@ button.passo__riga:hover .passo__esito, .passo__riga--perche:hover { text-decora
 .stato--fermo { flex: none; }
 .stato--uso { flex-shrink: 100; }
 @container campo (min-width: 36rem) { .campo__riga { flex-wrap: nowrap; } }
+/* «yolo never asks» is the longest: with Queue and Send now it needs a little more, and until there it takes two rows as when narrow */
+@container campo (min-width: 36rem) and (max-width: 38rem) { .campo__riga:has(.stato--senza) { flex-wrap: wrap; } }
 /* Before Lumo has said what it runs (the folder-trust question comes first) there is nothing to show. */
 .app:not([data-pronto]) .campo__riga > .stato { visibility: hidden; }
 @container campo (max-width: 35.99rem) { .app[data-lavora] :is(.stato__sforzo, .stato__quota:not(.stato__quota--sola)) { display: none; } } /* with no context yet the quota is all the button shows: it stays */
