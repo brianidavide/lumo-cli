@@ -190,9 +190,10 @@ export class LumoApi {
      * credits and, if so, switch this session to the key. Every agent sharing this API (sub-agents in
      * parallel) waits for the same answer, and the question is not asked again in the session.
      */
-    async fallBackToKey(ask: (why: string) => Promise<boolean>, why: string): Promise<boolean> {
+    async fallBackToKey(ask: ((why: string) => Promise<boolean>) | undefined, why: string): Promise<boolean> {
         if (this.key) return true;
-        if (this.provider || this.keyDeclined) return false;
+        // Nobody to ask (-p, the review): not a no from the user, who is asked when their own turn needs it.
+        if (this.provider || this.keyDeclined || !ask) return false;
         this.switching ??= (async () => {
             const key = await apiKey();
             if (!key) return false;

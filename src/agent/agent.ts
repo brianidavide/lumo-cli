@@ -1085,7 +1085,7 @@ export class Agent {
                     if (!signal?.aborted && planStep && isPlanQuotaError(err)) {
                         emit({ type: 'text_end' });
                         const why = "Your plan's daily Lumo quota is used up. Your Lumo API key can carry on, billed in API credits (not your plan) until the end of this session.";
-                        if (await this.opts.api.fallBackToKey((w) => this.goOn(w, emit), why)) {
+                        if (await this.opts.api.fallBackToKey(this.opts.confirmContinue && ((w) => this.goOn(w, emit)), why)) {
                             emit({ type: 'notice', message: 'Going on with the API key: billed in API credits.' });
                             rounds--;
                             continue;
@@ -1831,7 +1831,9 @@ export class Agent {
 
     /** An agent with a clean context, for the review and for the choice between two versions. */
     private checker(type: string, cwd: string): { agent: Agent; model: string } {
-        const { askUser: _askUser, appendSystemPrompt: _append, ...base } = this.opts;
+        // It never asks: a question here (going on in a loop, a low quota) would leave work already finished waiting for
+        // someone who may be away. Without `confirmContinue` it stops by itself and reports what it has verified.
+        const { askUser: _askUser, confirmContinue: _confirm, appendSystemPrompt: _append, ...base } = this.opts;
         const model = /^lumo-|^auto$/.test(this.opts.model) ? VISION_MODEL : this.opts.model;
         const agent = new Agent({
             ...base,

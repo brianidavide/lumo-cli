@@ -105,6 +105,15 @@ describe('plan first, then the API key', () => {
         expect(calls).toEqual(['plan']);
     });
 
+    it('an agent with nobody to ask does not answer no for the session, and follows a yes already given', async () => {
+        await (await import('../src/auth/apikey.js')).saveApiKey('sk-test');
+        const api = await LumoApi.fromStoredSession();
+        expect(await api.fallBackToKey(undefined, 'why')).toBe(false);
+        expect(await api.hasKeyFallback()).toBe(true);
+        expect(await api.fallBackToKey(async () => true, 'why')).toBe(true);
+        expect(await api.fallBackToKey(undefined, 'why')).toBe(true);
+    });
+
     it('without a key, says how to add one', async () => {
         expect(await (await agent(async () => true)).run('x', () => undefined)).toMatch(/lumo-cli keys add/);
         expect(calls).toEqual(['plan']);
