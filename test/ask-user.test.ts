@@ -1,3 +1,5 @@
+import { mkdtempSync } from 'node:fs';
+import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -68,7 +70,7 @@ describe('ask_user_questions in the agent', () => {
     const make = async (askUser?: (qs: Question[]) => Promise<any>) =>
         new Agent({
             api: await LumoApi.fromStoredSession(),
-            cwd: tmpdir(),
+            cwd: mkdtempSync(join(tmpdir(), 'lumo-test-')), // an empty folder: lumo-cli looks through it before working
             model: 'lumo-max',
             reasoning: false,
             mode: 'ask',

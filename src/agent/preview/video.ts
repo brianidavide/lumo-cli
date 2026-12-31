@@ -23,7 +23,7 @@ const CUT = 0.6;
 
 export function run(bin: string, args: string[]): Promise<Buffer> {
     return new Promise((ok, fail) =>
-        execFile(bin, args, { encoding: 'buffer', maxBuffer: 512 * 1024 * 1024 }, (err, stdout, stderr) =>
+        execFile(bin, args, { encoding: 'buffer', maxBuffer: 512 * 1024 * 1024, windowsHide: true }, (err, stdout, stderr) =>
             err ? fail((err as NodeJS.ErrnoException).code === 'ENOENT' ? new Error(`${bin} is not installed, so the video could not be looked at: say so in your answer`) : new Error(String(stderr).trim().split('\n').pop() || err.message)) : ok(stdout)
         )
     );

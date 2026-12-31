@@ -1,6 +1,6 @@
 {
   "name": "@brianidavide/lumo-cli",
-  "version": "0.22.1",
+  "version": "0.22.3",
   "description": "Unofficial agentic terminal client for Proton Lumo that uses your Lumo subscription",
   "license": "GPL-3.0-only",
   "type": "module",
@@ -16,7 +16,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json && node scripts/copy-page.mjs",
     "dev": "tsx src/cli/main.ts",
     "check": "tsc --noEmit",
     "test": "vitest run",

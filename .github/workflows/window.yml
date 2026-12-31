@@ -1,0 +1,41 @@
+name: window
+
+# The icon and the window on the three systems: made, opened as a double click does, removed.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feat/gui']
+  pull_request:
+    paths: ['src/gui/**', 'src/cli/main.ts', 'scripts/build-binary.mjs', '.github/workflows/window.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  icon:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - run: npm ci
+      - run: npx vitest run test/launcher.test.ts test/gui-folders.test.ts
+      - run: node scripts/build-binary.mjs
+      - name: The icon on Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update && sudo apt-get install -y xvfb libglib2.0-bin
+          xvfb-run -a node design/gui/costruzione/prova-sistemi.mjs "$PWD/dist-bin/lumo-cli"
+      - name: The icon on macOS
+        if: runner.os == 'macOS'
+        run: node design/gui/costruzione/prova-sistemi.mjs "$PWD/dist-bin/lumo-cli"
+      - name: The icon on Windows
+        if: runner.os == 'Windows'
+        shell: bash
+        run: node design/gui/costruzione/prova-sistemi.mjs "$(cygpath -w "$PWD/dist-bin/lumo-cli.exe")"

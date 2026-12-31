@@ -399,7 +399,7 @@ Paigaldatud versiooni näed käsuga `lumo-cli --version` ja uuemaid väljalaskei
 
 ## nav.all
 
-[Paigalda lumo-cli](#installtitle) · [Esimene seanss](#starttitle) · [Muudatuse näide](#exampletitle) · [Õigused](#permissionstitle) · [Andmed ja salvestamine](#datatitle) · [Integratsioonid](#integrationstitle) · [Mudelid ja kvoot](#quotatitle) · [Agentide võrdlus](#benchmarktitle) · [KKK](#faqtitle)
+[Paigalda lumo-cli](#installtitle) · [Esimene seanss](#starttitle) · [Lumo aknas](#windowtitle) · [Muudatuse näide](#exampletitle) · [Õigused](#permissionstitle) · [Andmed ja salvestamine](#datatitle) · [Integratsioonid](#integrationstitle) · [Mudelid ja kvoot](#quotatitle) · [Agentide võrdlus](#benchmarktitle) · [KKK](#faqtitle)
 
 ## data.replay
 
@@ -884,3 +884,43 @@ Kuidas lumo-cli teistega võrreldes toimib?
 ## faq.compare.answer
 
 [Võrdlustestis](#benchmarktitle) lahendavad lumo-cli, Claude Code, Codex ja Lumo Code samu ülesandeid. Testis on kirjas iga hindaja hinded ja iga ülesande tulemused.
+
+## window.title
+
+Lumo aknas
+
+## window.lead
+
+Linuxis, macOS-is ja Windowsis avab rakenduste seas olev kassipoja ikoon Lumo aknas ilma terminalita. Vestluse kõrval saad vaadata Lumo loodud lehe või faili eelvaadet. Kasutajaliides on inglise keeles.
+
+## window.alt
+
+Vasakul on vestlus Lumoga, paremal Lumo loodud pagariäri veebilehe eelvaade.
+
+## window.cmd.icon
+
+Lisa ikoon ja käivita edaspidi aknas
+
+## window.cmd.gui
+
+Ava praeguse kausta jaoks aken
+
+## window.cmd.move
+
+Vii vestlus terminalist aknasse
+
+## window.cmd.remove
+
+Eemalda ikoon ja käivita taas terminalis
+
+## window.note
+
+Esimesel käivitamisel küsib lumo-cli ühe korra, kas soovid ikooni lisada. Kui avad Lumo ikooni kaudu, töötab see kaustas `~/Lumo`. Enne esimese sõnumi saatmist saad valida teise kausta.
+
+## faq.terminal.question
+
+Kas lumo-cli-d saab kasutada ilma terminalita?
+
+## faq.terminal.answer
+
+Jah. Pärast paigaldamist avab ikoon [Lumo aknas](#windowtitle). lumo-cli paigaldamiseks tuleb endiselt käivitada paigalduskäsk või avada allalaaditud programm ühe korra terminalist.

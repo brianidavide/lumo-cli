@@ -1,6 +1,6 @@
 # lumo-cli
 
-> A lumo-cli a Proton Lumo nem hivatalos terminálügynöke. Íráshoz, kutatáshoz és fejlesztéshez helyi fájlokat olvas és szerkeszt, keres a kódban és a weben, valamint héjparancsokat futtat. Lumo-csomaggal vagy Lumo API-kulccsal használható. A projekt független, nem áll kapcsolatban a Proton céggel.
+> A lumo-cli a Proton Lumo nem hivatalos terminálügynöke. Íráshoz, kutatáshoz és fejlesztéshez helyi fájlokat olvas és szerkeszt, keres a kódban és a weben, valamint héjparancsokat futtat. Telepítés után a kiscicát ábrázoló ikon terminál nélkül, külön ablakban nyitja meg a Lumót. Lumo-csomaggal vagy Lumo API-kulccsal használható. A projekt független, nem áll kapcsolatban a Proton céggel.
 
 A program Linux, macOS és Windows alatt fut. Minden Lumo-kérésben titkosítja az üzenetek tartalmát. A kliens eszközdefiníciói a titkosított üzenettörzsön kívül jutnak el a szolgáltatáshoz. Ha másik szolgáltatót választ, az JSON formátumban kapja meg az adatokat, a Lumo titkosítása nélkül. A program alapértelmezés szerint minden befejezett lépés után helyben, titkosítatlan JSON formátumban menti a beszélgetéseket.
 

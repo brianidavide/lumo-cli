@@ -1,6 +1,6 @@
 # lumo-cli
 
-> lumo-cli huwa aġent tat-terminal mhux uffiċjali għal Proton Lumo. Jaqra u jeditja fajls lokali, ifittex fil-kodiċi u fuq il-web u jħaddem kmandi tax-shell għal xogħol ta’ kitba, riċerka u żvilupp. Uża pjan Lumo jew ċavetta tal-API ta’ Lumo. Il-proġett huwa indipendenti u mhuwiex affiljat ma’ Proton.
+> lumo-cli huwa aġent tat-terminal mhux uffiċjali għal Proton Lumo. Jaqra u jeditja fajls lokali, ifittex fil-kodiċi u fuq il-web u jħaddem kmandi tax-shell għal xogħol ta’ kitba, riċerka u żvilupp. Wara l-installazzjoni, l-ikona tal-qattus żgħir tiftaħ lil Lumo f’tieqa mingħajr terminal. Uża pjan Lumo jew ċavetta tal-API ta’ Lumo. Il-proġett huwa indipendenti u mhuwiex affiljat ma’ Proton.
 
 Is-CLI taħdem fuq Linux, macOS u Windows. Tiċċifra l-kontenut tal-messaġġi f’kull talba lil Lumo. Id-definizzjonijiet tal-għodod tal-klijent jintbagħtu barra l-kontenut iċċifrat tal-messaġġ. Jekk tagħżel fornitur ieħor, dan jirċievi d-data bħala JSON mingħajr iċ-ċifrar ta’ Lumo. B’mod prestabbilit, wara kull pass li jitlesta, is-CLI taħżen il-konversazzjonijiet lokalment bħala JSON mhux iċċifrat.
 

@@ -3,6 +3,7 @@
  * that line was cut. Shared by the renderer (yolo: the call goes ahead, but what ran is shown) and by the
  * confirmation (ask: the person reads it before answering). Plain strings; callers add colours.
  */
+import { showHiddenText } from '../agent/hidden-text.js';
 import { displayWidth } from '../cli/screen.js';
 import { wrapText } from './wrap.js';
 
@@ -43,6 +44,10 @@ function argsText(input: Record<string, unknown>, mainFirst: boolean): string {
 
 /** What the tool line says about a call (after the bullet): the command, the file, what was asked. */
 export function toolLabel(name: string, input: unknown): string {
+    return showHiddenText(rawLabel(name, input).replace(/[\r\n]+/g, ' '));
+}
+
+function rawLabel(name: string, input: unknown): string {
     const i = (input ?? {}) as Record<string, unknown>;
     const mcp = /^mcp__(.+?)__(.+)$/.exec(name);
     if (mcp) {
@@ -200,6 +205,6 @@ export function commandBlock(call: CallLike, look: LineLook): string[] {
     const { label, summary } = splitLabel(call.summary);
     const text = fullText(call, call.name === 'run_shell_command' ? summary.replace(/^\$ /, '') : summary);
     if (lineShowsAll(call, label, text, look)) return [];
-    const source = call.name === 'run_shell_command' ? splitCommand(text).join('\n') : text.trimEnd();
+    const source = showHiddenText(call.name === 'run_shell_command' ? splitCommand(text).join('\n') : text.trimEnd());
     return wrapText(source, Math.max(20, look.cols - 1 - INDENT.length), 2).map((l) => `${INDENT}${l}`);
 }

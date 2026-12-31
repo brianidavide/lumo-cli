@@ -1,6 +1,6 @@
 # lumo-cli
 
-> lumo-cli on epävirallinen pääteagentti Proton Lumolle. Se lukee ja muokkaa paikallisia tiedostoja, hakee tietoa koodista ja verkosta sekä suorittaa komentotulkin komentoja kirjoitus-, tutkimus- ja kehitystyössä. Käytä Lumo-tilausta tai Lumon API-avainta. Projekti on itsenäinen, eikä sillä ole sidoksia Protoniin.
+> lumo-cli on epävirallinen pääteagentti Proton Lumolle. Se lukee ja muokkaa paikallisia tiedostoja, hakee tietoa koodista ja verkosta sekä suorittaa komentotulkin komentoja kirjoitus-, tutkimus- ja kehitystyössä. Asennuksen jälkeen kissanpentukuvake avaa Lumon omaan ikkunaan ilman päätettä. Käytä Lumo-tilausta tai Lumon API-avainta. Projekti on itsenäinen, eikä sillä ole sidoksia Protoniin.
 
 Komentorivityökalu toimii Linuxissa, macOS:ssä ja Windowsissa. Se salaa jokaisen Lumolle lähetettävän pyynnön viestisisällön. Asiakasohjelman työkalumääritykset kulkevat salatun viestisisällön ulkopuolella. Jos valitset toisen palveluntarjoajan, se saa tiedot JSON-muodossa ilman Lumon salausta. Oletusarvoisesti komentorivityökalu tallentaa keskustelun paikallisesti salaamattomassa JSON-muodossa aina vaiheen valmistuttua.
 

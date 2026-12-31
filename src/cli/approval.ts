@@ -6,8 +6,10 @@
  * The choices (y / n / a / f / s) and the permission logic are not touched here.
  */
 import type { ApprovalRequest } from '../agent/agent.js';
+import { showHiddenText } from '../agent/hidden-text.js';
 import { bold, dim, red, yellow } from '../output/text.js';
-import { commandBlock, splitLabel, type LineLook } from '../output/toolline.js';
+import { commandBlock, splitLabel, toolLabel, type LineLook } from '../output/toolline.js';
+import { wrapText } from '../output/wrap.js';
 import { displayWidth, fit } from './screen.js';
 
 export { splitLabel };
@@ -15,13 +17,16 @@ export type ApprovalLook = LineLook;
 
 /** The lines to print under the tool line (grey, indented, broken at `&&` `|` `;` then between words), or none when the line shows it all. */
 export function approvalDetail(req: ApprovalRequest, look: ApprovalLook): string[] {
+    // The tool line shortens long arguments and leaves out lists and objects: whoever answers must see them.
+    if (req.name !== 'run_shell_command' && !req.change && /…|=\[\d+\]/.test(toolLabel(req.name, req.input)))
+        return wrapText(showHiddenText(JSON.stringify(req.input, null, 2)), Math.max(20, look.cols - 5), 2).map((l) => dim(`    ${l}`));
     return commandBlock(req, look).map((l) => dim(l));
 }
 
 /** What the question calls the thing it asks about: a command is "this command"; a short summary stands for itself. */
 function subject(req: ApprovalRequest, summary: string): string {
     if (req.name === 'run_shell_command') return 'this command';
-    const flat = summary.replace(/\s+/g, ' ').trim();
+    const flat = showHiddenText(summary.replace(/\s+/g, ' ').trim());
     return flat ? fit(flat, 44) : 'this call';
 }
 

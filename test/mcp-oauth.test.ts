@@ -1,5 +1,8 @@
 import { createHash } from 'node:crypto';
+import { mkdtempSync } from 'node:fs';
 import { createServer, type IncomingMessage, type Server } from 'node:http';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
@@ -135,7 +138,7 @@ describe('deferred tools', () => {
         try {
             const agent = new Agent({
                 api: await LumoApi.fromStoredSession(),
-                cwd: process.cwd(),
+                cwd: mkdtempSync(join(tmpdir(), 'lumo-test-')), // an empty folder: lumo-cli looks through it before working
                 model: 'lumo-lite',
                 reasoning: false,
                 mode: 'yolo',

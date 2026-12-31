@@ -399,7 +399,7 @@ Rith `lumo-cli --version` chun an leagan suiteáilte a fheiceáil nó `lumo-cli 
 
 ## nav.all
 
-[Suiteáil lumo-cli](#installtitle) · [An chéad seisiún](#starttitle) · [Athrú mar shampla](#exampletitle) · [Ceadanna](#permissionstitle) · [Sonraí agus stóráil](#datatitle) · [Comhtháthú](#integrationstitle) · [Samhlacha agus cuótaí](#quotatitle) · [Comparáid idir gníomhairí](#benchmarktitle) · [Ceisteanna coitianta](#faqtitle)
+[Suiteáil lumo-cli](#installtitle) · [An chéad seisiún](#starttitle) · [Lumo i bhfuinneog](#windowtitle) · [Athrú mar shampla](#exampletitle) · [Ceadanna](#permissionstitle) · [Sonraí agus stóráil](#datatitle) · [Comhtháthú](#integrationstitle) · [Samhlacha agus cuótaí](#quotatitle) · [Comparáid idir gníomhairí](#benchmarktitle) · [Ceisteanna coitianta](#faqtitle)
 
 ## data.replay
 
@@ -884,3 +884,43 @@ Conas a éiríonn le lumo-cli?
 ## faq.compare.answer
 
 Sa [tástáil chomparáideach](#benchmarktitle), déanann lumo-cli, Claude Code, Codex agus Lumo Code na tascanna céanna. Léirítear na gráid a thug gach moltóir agus na torthaí do gach tasc.
+
+## window.title
+
+Lumo i bhfuinneog
+
+## window.lead
+
+Ar Linux, macOS agus Windows, osclaíonn deilbhín an phiscín i measc d’aipeanna Lumo i bhfuinneog gan teirminéal. In aice leis an gcomhrá, feiceann tú réamhamharc ar an leathanach nó ar an gcomhad a chruthaíonn Lumo. Is i mBéarla atá an comhéadan.
+
+## window.alt
+
+An comhrá le Lumo ar chlé agus réamhamharc ar an leathanach gréasáin a rinne Lumo do bhácús ar dheis.
+
+## window.cmd.icon
+
+Cuir deilbhín leis chun fuinneog a réamhshocrú
+
+## window.cmd.gui
+
+Oscail fuinneog don fhillteán reatha
+
+## window.cmd.move
+
+Bog an comhrá seo chun na fuinneoige
+
+## window.cmd.remove
+
+Bain an deilbhín, fill ar an teirminéal
+
+## window.note
+
+An chéad uair a ritheann tú lumo-cli, fiafraíonn sé díot aon uair amháin an mian leat an deilbhín a chur leis. Nuair a osclaíonn tú Lumo leis an deilbhín, oibríonn sé san fhillteán `~/Lumo`. Is féidir leat fillteán eile a roghnú sula seolann tú do chéad teachtaireacht.
+
+## faq.terminal.question
+
+An féidir liom lumo-cli a úsáid gan teirminéal?
+
+## faq.terminal.answer
+
+Is féidir. Tar éis na suiteála, osclaíonn an deilbhín [Lumo i bhfuinneog](#windowtitle). Chun lumo-cli a shuiteáil, beidh teirminéal uait fós chun an t-ordú suiteála a rith nó chun an comhad inrite a d’íoslódáil tú a rith uair amháin.

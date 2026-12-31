@@ -1,6 +1,6 @@
 # lumo-cli
 
-> lumo-cli ist ein inoffizieller Terminal-Agent für Proton Lumo. Er liest und bearbeitet lokale Dateien, durchsucht Code und das Web und führt Shell-Befehle aus. Du kannst ihn zum Schreiben, Recherchieren und Entwickeln nutzen. Verwende einen Lumo-Tarif oder einen Lumo-API-Schlüssel. Das Projekt ist unabhängig und steht in keiner Verbindung zu Proton.
+> lumo-cli ist ein inoffizieller Terminal-Agent für Proton Lumo. Er liest und bearbeitet lokale Dateien, durchsucht Code und das Web und führt Shell-Befehle aus. Du kannst ihn zum Schreiben, Recherchieren und Entwickeln nutzen. Nach der Installation öffnet das Symbol mit dem Kätzchen Lumo in einem Fenster ohne Terminal. Verwende einen Lumo-Tarif oder einen Lumo-API-Schlüssel. Das Projekt ist unabhängig und steht in keiner Verbindung zu Proton.
 
 Die CLI läuft unter Linux, macOS und Windows. Sie verschlüsselt den Nachrichteninhalt bei jeder Anfrage an Lumo. Die Werkzeugdefinitionen des Clients werden außerhalb des verschlüsselten Nachrichteninhalts übertragen. Wenn du einen anderen Anbieter auswählst, erhält dieser die Daten als JSON ohne die Verschlüsselung von Lumo. Standardmäßig speichert die CLI Unterhaltungen nach jedem abgeschlossenen Schritt lokal als unverschlüsseltes JSON.
 

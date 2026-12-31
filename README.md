@@ -40,6 +40,8 @@ npm link        # puts `lumo-cli` on your PATH
 lumo-cli login                 # once
 lumo-cli status                # remaining usage and models
 lumo-cli                       # interactive session in the current folder
+lumo-cli gui                   # interactive session in a browser window
+lumo-cli icon                  # add the kitten icon to your apps: it opens the window (icon remove: take it away)
 lumo-cli -p "explain this repo" --plan     # one prompt, read-only
 lumo-cli -p "add tests for utils.ts" --yolo   # one prompt, acts without asking
 lumo-cli -r <session-id>       # resume a session
@@ -80,6 +82,7 @@ Interactive commands:
 | --- | --- |
 | `/model lumo-max\|lumo-lite\|auto` | switch model |
 | `/mode ask\|auto-edit\|yolo\|plan` | switch mode (or Shift+Tab) |
+| `/gui` | continue this conversation in a window. The terminal stops prompting |
 | `/compact [focus]` | Lumo summarizes the conversation so far, to save room (one message). The context share is in the status line. At 85% (`--compact-at 80%` or `100k`, or `compactAt` in settings.json) lumo-cli first clears old images and old tool output, which costs nothing; only if that is not enough it summarizes the older part and keeps the last exchanges as they are. During a long task it does the same: the request and the latest steps stay as they are, and the earlier steps become a summary (one message), so the task goes on. The size counts images too. If a request still does not fit, lumo-cli makes room and tries the step again. `PreCompact` hooks run first. `--context-window` sets the window when the models list does not say it |
 | `/rewind [n]` | undo the last n exchanges |
 | `/fork` | continue in a copy of this session; the original is kept |
@@ -98,6 +101,26 @@ Outside a session: `lumo-cli sessions`, `lumo-cli sessions search <words> [--all
 Images Lumo generates are saved in `./lumo-images/`. Documents, slide decks, web pages and scripts Lumo creates are saved in the working folder: documents as Markdown plus Word (and PDF on request), presentations as PowerPoint. No pandoc or LibreOffice needed.
 
 Long tool output (a big file, a long build log, an MCP answer) reaches Lumo cut in the middle, but stays whole on this machine for the session: Lumo reads the omitted part with `read_output`, in pages or with a regular expression, instead of running the command again.
+
+## In a window
+
+On first launch in a terminal, `lumo-cli` asks once whether to add the kitten icon and open the window. To add it later, run `lumo-cli icon`. Find it in the Linux applications menu, `~/Applications` on macOS or the Windows Start menu.
+
+When you open the window from the icon, Lumo works in `~/Lumo` without a terminal. Errors go to `~/.config/lumo-cli/gui.log`. Before your first message, choose **Change folder** to start a new conversation in another folder. If asked to sign in, select **Open Proton sign-in page**.
+
+In **View**, **Open this window and keep the icon in my apps** makes the window the default (`"gui": true` in `settings.json`). Turn it off or run `lumo-cli icon remove` to remove the icon and start in the terminal again. Use `lumo-cli --terminal` for one session. The window never opens automatically with `-p`, in scripts or editors, over SSH or without a display.
+
+`lumo-cli gui` opens a window without toolbars in Chrome, Edge, Chromium or Brave if available. Otherwise it opens your browser. `lumo-cli gui -r <id>` resumes a session. Same Lumo, same permissions and rules.
+
+If you started lumo-cli in a terminal, Ctrl+C there stops it immediately. Closing the window lets Lumo finish replying before lumo-cli exits. If Lumo needs your answer, it waits; started from the icon, it exits instead.
+
+Preview pages, images, PDFs and videos beside the conversation. See changes line by line or choose **Open in a new tab**. Undo and redo apply to Lumo's last file edit. Undo skips changes made by commands. While Lumo works, steer the reply or queue messages. You can take them back until Lumo reads them.
+
+The interface runs on `127.0.0.1` and loads nothing from other sites. Its address includes a one-time code. On Linux, only the account that started lumo-cli or `root` can use it. On macOS and Windows, lumo-cli skips this check. Another user on the same computer could use the code if they read it before the window uses it.
+
+**Previews run scripts in pages Lumo writes** while the preview panel is open. A separate origin keeps scripts from reading or controlling the window. Previews block hidden paths (`.env`, `.git`). Scripts can read the project's web files, text, JSON and images and send data online. For untrusted content, choose **Wait until I open it** in **View** so nothing runs before you open it. Review the change when Lumo asks.
+
+We followed WCAG 2.2 through Level AAA. Automated and keyboard tests covered three browser engines. We haven't tested with users or screen readers, so we don't claim conformance.
 
 ## Skills
 

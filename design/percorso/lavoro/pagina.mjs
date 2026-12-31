@@ -90,7 +90,7 @@ export function renderPagina(c) {
 
   // ---- la testata: le voci in riga al computer (nav.sections), tutte nel menu sotto i 64rem (nav.all) ----
   // le voci nell'ordine della pagina (incarico 20); tutte nel menu, Install e il benchmark anche fisse accanto (incarico 25)
-  const ORDINE = ['#installtitle', '#benchmarktitle', '#starttitle', '#exampletitle', '#permissionstitle', '#quotatitle', '#datatitle', '#integrationstitle', '#faqtitle'];
+  const ORDINE = ['#installtitle', '#benchmarktitle', '#starttitle', '#windowtitle', '#exampletitle', '#permissionstitle', '#quotatitle', '#datatitle', '#integrationstitle', '#faqtitle'];
   const tutte = collegamenti(T.p('nav.all')).sort((a, b) => ORDINE.indexOf(a.href) - ORDINE.indexOf(b.href));
   // incarico 25 (scelta 2 di chi coordina): il menu «Sections» c'è a ogni larghezza ed elenca tutte le sezioni; accanto, fisse, Install e il benchmark,
   // finché la testata sta in una riga (pagina.js toglie prima la scritta «Page language», poi Install, poi accorcia la lingua al codice, poi toglie la versione,
@@ -306,6 +306,14 @@ export function renderPagina(c) {
     { id: 'start.cmd.schedule', cosa: 'schedule a weekday run (Linux, macOS); add --mode plan for read-only, 1 line', cmd: T.code('work.schedules') },
   ], 'comandi--avvio');
 
+  // ---- la finestra (v0.23): i quattro comandi; la schermata è vera, fatta da design/gui/costruzione/foto-sito.ts ----
+  const comandiFinestra = elencoComandi([
+    { id: 'window.cmd.icon', cosa: 'add the icon, 3-7 words', cmd: 'lumo-cli icon' },
+    { id: 'window.cmd.gui', cosa: 'open the window for this folder, 3-7 words', cmd: 'lumo-cli gui' },
+    { id: 'window.cmd.move', cosa: 'move the open conversation there, 3-7 words', cmd: '/gui', sessione: true },
+    { id: 'window.cmd.remove', cosa: 'remove the icon, 3-7 words', cmd: 'lumo-cli icon remove' },
+  ], 'comandi--app');
+
   // ---- integrazioni: un paragrafo, poi i comandi per gruppo ----
   const comandiIntegra = elencoComandi([
     { id: 'integrations.cmd.plugin', cosa: 'install a Claude Code plugin, 4 words', cmd: 'lumo-cli plugin add owner/repo' },
@@ -515,6 +523,19 @@ ${sezioneBanco}
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- 3b. La finestra: che cosa si vede, come si apre, come si toglie -->
+<section class="tratto tratto--superficie" aria-labelledby="windowtitle" data-tratto>
+  <div class="tratto__dentro app">
+    <div class="app__testo">
+      <h2 class="tratto__titolo" id="windowtitle">${h('window.title')}</h2>
+      <p>${h('window.lead')}</p>
+      <p class="app__nota">${h('window.note')}</p>
+    </div>
+    <div class="app__comandi">${comandiFinestra}</div>
+    <img class="app__foto" src="${asset('finestra.webp')}" width="1600" height="1000" loading="lazy" decoding="async" alt="${esc(sp('window.alt'))}">
   </div>
 </section>
 

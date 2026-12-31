@@ -93,6 +93,18 @@ describe('the independent review before the answer', () => {
         expect(a.turns.some((t) => t.content.includes('1 + 2 fa 3'))).toBe(true);
     });
 
+    it('asks the person nothing: a reviewer or a chooser in a loop would leave finished work waiting (31/12/2026)', async () => {
+        const again = (id: string) => Array.from({ length: 4 }, (_, i) => call(`${id}${i}`, 'list_directory', { path: '.' }));
+        const correction = call('d', 'write_file', { file_path: 'somma.txt', content: '3' });
+        mock = installMockLumo([...work(), ...again('r'), say('somma.txt: dice 4, ma 1 + 2 fa 3'), correction, say('Fatto: 3.'), ...again('s'), say('KEEP_B')]);
+        const asked: string[] = [];
+        const a = new Agent({ api: await LumoApi.fromStoredSession(), cwd, model: 'lumo-max', reasoning: false, mode: 'yolo', webSearch: false, images: false, clientType: 'frontend', confirmContinue: async (why) => (asked.push(why), true) });
+        const names: string[] = [];
+        expect(await a.run('Somma i numeri', (e) => e.type === 'subagent' && names.push(e.name))).toBe('Fatto: 3.');
+        expect(new Set(names)).toEqual(new Set(['review', 'compare']));
+        expect(asked).toEqual([]);
+    });
+
     it('keeps the answer when the reviewer finds nothing', async () => {
         mock = installMockLumo([...work(), say('REVIEW_OK')]);
         expect(await (await agent()).run('Somma i numeri', () => {})).toBe('Fatto: 4.');

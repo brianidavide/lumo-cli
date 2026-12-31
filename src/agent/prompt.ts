@@ -11,7 +11,7 @@ export function installedTools(): string {
     const bins = ['python3', 'node', 'pandoc', 'soffice', 'libreoffice', 'pdftotext', 'pdftoppm', 'weasyprint', 'wkhtmltopdf', 'magick', 'convert', 'ffmpeg', 'git', 'rg']
         .filter((b) =>
             process.platform === 'win32'
-                ? spawnSync('where', [b], { stdio: 'ignore' }).status === 0
+                ? spawnSync('where', [b], { stdio: 'ignore', windowsHide: true }).status === 0
                 : spawnSync('sh', ['-c', `command -v ${b}`], { stdio: 'ignore' }).status === 0
         );
     let modules: string[] = [];

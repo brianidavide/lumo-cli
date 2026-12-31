@@ -1,3 +1,4 @@
+import { mkdtempSync } from 'node:fs';
 import { mkdtemp, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -148,7 +149,7 @@ describe('Agent loop', () => {
         mock = installMockLumo([sse([{ type: 'rejected' }])]);
         const agent = new Agent({
             api: await LumoApi.fromStoredSession(),
-            cwd: tmpdir(),
+            cwd: mkdtempSync(join(tmpdir(), 'lumo-test-')), // an empty folder: lumo-cli looks through it before working
             model: 'lumo-max',
             reasoning: false,
             mode: 'yolo',
